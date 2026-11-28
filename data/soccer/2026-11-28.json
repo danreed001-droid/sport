@@ -25,7 +25,7 @@
       "awayGK": "Carl Rushworth",
       "awayKeeperSavePct": 54.3,
       "awayMoneyline": 501,
-      "awayScore": null,
+      "awayScore": 0.0,
       "awayStriker": "Cherif (deputizing, Awoniyi out)",
       "awayXGpg": -0.63,
       "competition": "Premier League",
@@ -38,7 +38,7 @@
       "homeGK": "James Trafford",
       "homeKeeperSavePct": 82.2,
       "homeMoneyline": -217,
-      "homeScore": null,
+      "homeScore": 3.0,
       "homeStriker": "Dominic Calvert-Lewin",
       "homeXGpg": 0.27,
       "pick": null,
@@ -51,12 +51,17 @@
         "xG/g (net) +0.27 vs -0.63",
         "Keeper save% 82.2 vs 54.3 (Trafford vs Rushworth)"
       ],
-      "time": "3:00 PM GMT"
+      "time": "3:00 PM GMT",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "Home 1 \u2013 Draw 0 \u2013 Away 5",
       "altConfidence": "lean",
-      "altCorrect": null,
+      "altCorrect": true,
       "altPick": "Brentford",
       "altReasons": [
         "Scoring margin: favors Brentford (+0.45 vs -0.16 GD/g, no confirmed change invalidating either signal for this match)",
@@ -66,7 +71,7 @@
         "Market: favors Manchester United (+125 vs +176, priced as the stronger of two underdogs despite the form gap)",
         "Matchup splits: favors Brentford (recent head-to-head meetings have been competitive and high-scoring, including a heavy recent away win, and their direct approach has troubled United's backline)"
       ],
-      "altReturn": null,
+      "altReturn": 176.0,
       "attackGap": 0.33,
       "away": "Brentford",
       "awayDrawRate": 45.5,
@@ -74,7 +79,7 @@
       "awayGK": "Caoimh\u00edn Kelleher",
       "awayKeeperSavePct": null,
       "awayMoneyline": 176,
-      "awayScore": null,
+      "awayScore": 4.0,
       "awayStriker": "Keane Lewis-Potter (Igor Thiago suspended)",
       "awayXGpg": 0.2,
       "competition": "Premier League",
@@ -87,7 +92,7 @@
       "homeGK": "Senne Lammens",
       "homeKeeperSavePct": 63.5,
       "homeMoneyline": 125,
-      "homeScore": null,
+      "homeScore": 0.0,
       "homeStriker": "unconfirmed (\u0160e\u0161ko out long-term)",
       "homeXGpg": -0.13,
       "pick": null,
@@ -100,7 +105,14 @@
         "xG/g (net) -0.13 vs +0.20",
         "Man Utd on their 3rd manager of the season (Pochettino); lead striker \u0160e\u0161ko out until Jan 2027"
       ],
-      "time": "3:00 PM GMT"
+      "time": "3:00 PM GMT",
+      "final": true,
+      "gradedFields": [
+        "altCorrect",
+        "altReturn",
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "Home 1 \u2013 Draw 0 \u2013 Away 1",
@@ -119,7 +131,7 @@
       "awayGK": "Zion Suzuki",
       "awayKeeperSavePct": null,
       "awayMoneyline": -112,
-      "awayScore": null,
+      "awayScore": 2.0,
       "awayStriker": "Nicolas Jackson",
       "awayXGpg": -0.44,
       "competition": "Premier League",
@@ -132,7 +144,7 @@
       "homeGK": "Christian Walton",
       "homeKeeperSavePct": null,
       "homeMoneyline": 242,
-      "homeScore": null,
+      "homeScore": 2.0,
       "homeStriker": "Emersonn",
       "homeXGpg": -0.78,
       "pick": null,
@@ -173,7 +185,12 @@
           ]
         },
         "checked": "2026-11-28T17:13:19+00:00"
-      }
+      },
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "Home 3 \u2013 Draw 1 \u2013 Away 2",
@@ -196,7 +213,7 @@
       "awayGK": "Emil Audero",
       "awayKeeperSavePct": 66.7,
       "awayMoneyline": 425,
-      "awayScore": null,
+      "awayScore": 1.0,
       "awayStriker": "Sergio Camello",
       "awayXGpg": -0.375,
       "competition": "La Liga",
@@ -209,7 +226,7 @@
       "homeGK": "\u00c1lvaro Vall\u00e9s",
       "homeKeeperSavePct": 70.1,
       "homeMoneyline": -167,
-      "homeScore": null,
+      "homeScore": 0.0,
       "homeStriker": "Cucho Hern\u00e1ndez",
       "homeXGpg": -0.023,
       "pick": null,
@@ -222,7 +239,12 @@
         "xG/g (net) -0.02 vs -0.38",
         "Betis juggling a first Champions League campaign in 21 years (3-day turnaround)"
       ],
-      "time": "2:00 PM CET"
+      "time": "2:00 PM CET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "Home 4 \u2013 Draw 0 \u2013 Away 3",
@@ -245,12 +267,12 @@
       "awayGK": "Unai Sim\u00f3n",
       "awayKeeperSavePct": 64.9,
       "awayMoneyline": -137,
-      "awayScore": null,
+      "awayScore": 4.0,
       "awayStriker": "I\u00f1aki Williams (Guruzeta out long-term)",
       "awayXGpg": 0.55,
       "competition": "La Liga",
       "confidence": "toss-up",
-      "correct": null,
+      "correct": true,
       "drawMoneyline": 275,
       "home": "M\u00e1laga CF",
       "homeDrawRate": 38.5,
@@ -258,18 +280,25 @@
       "homeGK": "Alfonso Herrero",
       "homeKeeperSavePct": null,
       "homeMoneyline": 375,
-      "homeScore": null,
+      "homeScore": 3.0,
       "homeStriker": "Adri\u00e1n Ni\u00f1o",
       "homeXGpg": -0.746,
       "pick": "Athletic Club",
-      "pickReturn": null,
+      "pickReturn": 72.99,
       "result": null,
       "statLines": [
         "GD/g -0.30 vs -0.07 (blended across divisions for M\u00e1laga)",
         "xG/g (net) -0.75 vs +0.55",
         "M\u00e1laga winless at home all season (0W-3D-3L)"
       ],
-      "time": "4:15 PM CET"
+      "time": "4:15 PM CET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickReturn"
+      ]
     },
     {
       "altCategoryTally": "Home 3 \u2013 Draw 0 \u2013 Away 3",
@@ -292,12 +321,12 @@
       "awayGK": "Jan Oblak",
       "awayKeeperSavePct": 76.7,
       "awayMoneyline": -222,
-      "awayScore": null,
+      "awayScore": 3.0,
       "awayStriker": "Jonathan David",
       "awayXGpg": 0.577,
       "competition": "La Liga",
       "confidence": "solid",
-      "correct": null,
+      "correct": true,
       "drawMoneyline": 375,
       "home": "Elche CF",
       "homeDrawRate": 38.5,
@@ -305,11 +334,11 @@
       "homeGK": "Mat\u00edas Dituro",
       "homeKeeperSavePct": 63.8,
       "homeMoneyline": 550,
-      "homeScore": null,
+      "homeScore": 2.0,
       "homeStriker": "Fer Ni\u00f1o",
       "homeXGpg": -0.254,
       "pick": "Atl\u00e9tico de Madrid",
-      "pickReturn": null,
+      "pickReturn": 45.05,
       "result": null,
       "statLines": [
         "GD/g -0.34 vs +0.85 (blended)",
@@ -344,7 +373,14 @@
           ]
         },
         "checked": "2026-11-28T17:13:19+00:00"
-      }
+      },
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickReturn"
+      ]
     },
     {
       "altCategoryTally": "Home 4 \u2013 Draw 0 \u2013 Away 1",
@@ -438,12 +474,12 @@
       "awayGK": "Frederik R\u00f8nnow",
       "awayKeeperSavePct": null,
       "awayMoneyline": 550,
-      "awayScore": null,
+      "awayScore": 1.0,
       "awayStriker": "Andrej Ili\u0107",
       "awayXGpg": null,
       "competition": "Bundesliga",
       "confidence": "solid",
-      "correct": null,
+      "correct": true,
       "drawMoneyline": 350,
       "home": "Mainz 05",
       "homeDrawRate": 10,
@@ -451,18 +487,25 @@
       "homeGK": "Robin Zentner",
       "homeKeeperSavePct": null,
       "homeMoneyline": -222,
-      "homeScore": null,
+      "homeScore": 2.0,
       "homeStriker": "Phillip Tietz",
       "homeXGpg": null,
       "pick": "Mainz 05",
-      "pickReturn": null,
+      "pickReturn": 45.05,
       "result": null,
       "statLines": [
         "GD/g -0.28 vs -1.11 (blended)",
         "xG/g (net) not reliably available this week for either side",
         "Union Berlin dealing with roughly 8 absences/suspensions"
       ],
-      "time": "3:30 PM CET"
+      "time": "3:30 PM CET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickReturn"
+      ]
     },
     {
       "altCategoryTally": "Home 0 \u2013 Draw 0 \u2013 Away 1",
@@ -480,12 +523,12 @@
       "awayGK": "Loris Karius",
       "awayKeeperSavePct": null,
       "awayMoneyline": 160,
-      "awayScore": null,
+      "awayScore": 1.0,
       "awayStriker": "Hee Chan Hwang / Moussa Sylla (unconfirmed)",
       "awayXGpg": null,
       "competition": "Bundesliga",
       "confidence": "toss-up",
-      "correct": null,
+      "correct": false,
       "drawMoneyline": 240,
       "home": "Paderborn",
       "homeDrawRate": 40,
@@ -493,18 +536,25 @@
       "homeGK": "Nahuel Noll (unconfirmed)",
       "homeKeeperSavePct": null,
       "homeMoneyline": 163,
-      "homeScore": null,
+      "homeScore": 8.0,
       "homeStriker": "unconfirmed",
       "homeXGpg": null,
       "pick": "Schalke 04",
-      "pickReturn": null,
+      "pickReturn": -100.0,
       "result": null,
       "statLines": [
         "GD/g -0.14 vs -0.02 (blended, a near-dead heat)",
         "Both promoted sides fighting to avoid the bottom three",
         "Odds source flagged lower-confidence than the rest of the slate"
       ],
-      "time": "3:30 PM CET"
+      "time": "3:30 PM CET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickReturn"
+      ]
     },
     {
       "altCategoryTally": "Home 2 \u2013 Draw 0 \u2013 Away 3",
@@ -525,12 +575,12 @@
       "awayGK": "Nicolas Kristof (doubtful)",
       "awayKeeperSavePct": null,
       "awayMoneyline": 250,
-      "awayScore": null,
+      "awayScore": 0.0,
       "awayStriker": "David Mokwa",
       "awayXGpg": null,
       "competition": "Bundesliga",
       "confidence": "lean",
-      "correct": null,
+      "correct": false,
       "drawMoneyline": 275,
       "home": "K\u00f6ln",
       "homeDrawRate": 40,
@@ -538,18 +588,25 @@
       "homeGK": "Marvin Schw\u00e4be (doubtful)",
       "homeKeeperSavePct": null,
       "homeMoneyline": 100,
-      "homeScore": null,
+      "homeScore": 5.0,
       "homeStriker": "Sa\u00efd El Mala / Marius B\u00fclter (both first-choice strikers out)",
       "homeXGpg": null,
       "pick": "Elversberg",
-      "pickReturn": null,
+      "pickReturn": -100.0,
       "result": null,
       "statLines": [
         "GD/g -0.41 vs +0.27 (blended)",
         "K\u00f6ln missing both first-choice strikers (Dallinga, Rondi\u0107) and a doubtful starting keeper",
         "K\u00f6ln 1W-3D-1L in last 5, better than table position suggests"
       ],
-      "time": "3:30 PM CET"
+      "time": "3:30 PM CET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickReturn"
+      ]
     },
     {
       "altCategoryTally": "Home 3 \u2013 Draw 0 \u2013 Away 2",
@@ -572,12 +629,12 @@
       "awayGK": "Jonas Urbig (Manuel Neuer out, partial foot tendon tear)",
       "awayKeeperSavePct": null,
       "awayMoneyline": -303,
-      "awayScore": null,
+      "awayScore": 0.0,
       "awayStriker": "unconfirmed (Harry Kane out, hamstring)",
       "awayXGpg": 1.91,
       "competition": "Bundesliga",
       "confidence": "solid",
-      "correct": null,
+      "correct": false,
       "drawMoneyline": 475,
       "home": "Hamburger SV",
       "homeDrawRate": 0,
@@ -585,18 +642,25 @@
       "homeGK": "Daniel Heuer Fernandes",
       "homeKeeperSavePct": null,
       "homeMoneyline": 650,
-      "homeScore": null,
+      "homeScore": 0.0,
       "homeStriker": "Ransford K\u00f6nigsd\u00f6rffer",
       "homeXGpg": null,
       "pick": "Bayern Munich",
-      "pickReturn": null,
+      "pickReturn": -100.0,
       "result": null,
       "statLines": [
         "GD/g -0.91 vs +2.26 (blended)",
         "xG/g (net) not found vs +1.91",
         "Bayern without starting GK Neuer and striker Kane, plus several more first-teamers"
       ],
-      "time": "3:30 PM CET"
+      "time": "3:30 PM CET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickReturn"
+      ]
     },
     {
       "altCategoryTally": "Home 2 \u2013 Draw 0 \u2013 Away 1",
@@ -616,12 +680,12 @@
       "awayGK": "Noah Atubolu",
       "awayKeeperSavePct": null,
       "awayMoneyline": 260,
-      "awayScore": null,
+      "awayScore": 2.0,
       "awayStriker": "Jonathan Burkardt",
       "awayXGpg": null,
       "competition": "Bundesliga",
       "confidence": "lean",
-      "correct": null,
+      "correct": false,
       "drawMoneyline": 350,
       "home": "Stuttgart",
       "homeDrawRate": 10,
@@ -629,11 +693,11 @@
       "homeGK": "Dennis Seimen (unconfirmed as #1)",
       "homeKeeperSavePct": null,
       "homeMoneyline": -120,
-      "homeScore": null,
+      "homeScore": 2.0,
       "homeStriker": "Ermedin Demirovi\u0107",
       "homeXGpg": null,
       "pick": "Stuttgart",
-      "pickReturn": null,
+      "pickReturn": -100.0,
       "result": null,
       "statLines": [
         "GD/g +0.32 vs -0.26 (blended)",
@@ -668,7 +732,14 @@
           ]
         },
         "checked": "2026-11-28T17:13:19+00:00"
-      }
+      },
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickReturn"
+      ]
     },
     {
       "altCategoryTally": "Home 3 \u2013 Draw 0 \u2013 Away 0",
@@ -689,12 +760,12 @@
       "awayGK": "Zion Suzuki (unconfirmed)",
       "awayKeeperSavePct": null,
       "awayMoneyline": 525,
-      "awayScore": null,
+      "awayScore": 0.0,
       "awayStriker": "Elphege (Romero out)",
       "awayXGpg": -0.64,
       "competition": "Serie A",
       "confidence": "solid",
-      "correct": null,
+      "correct": true,
       "drawMoneyline": 350,
       "home": "Frosinone",
       "homeDrawRate": 16.7,
@@ -702,18 +773,25 @@
       "homeGK": "Lorenzo Palmisani",
       "homeKeeperSavePct": 70.6,
       "homeMoneyline": -208,
-      "homeScore": null,
+      "homeScore": 3.0,
       "homeStriker": "Bobcek (Raimondo out)",
       "homeXGpg": 0.25,
       "pick": "Frosinone",
-      "pickReturn": null,
+      "pickReturn": 48.08,
       "result": null,
       "statLines": [
         "GD/g +0.76 vs -0.74 (blended, Frosinone's includes a strong Serie B promotion campaign)",
         "xG/g (net) +0.25 vs -0.64",
         "Both sides missing their first-choice lead striker tonight"
       ],
-      "time": "3:00 PM CET"
+      "time": "3:00 PM CET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickReturn"
+      ]
     },
     {
       "altCategoryTally": "Home 2 \u2013 Draw 1 \u2013 Away 4",
@@ -736,12 +814,12 @@
       "awayGK": "Christos Mandas",
       "awayKeeperSavePct": 82,
       "awayMoneyline": 110,
-      "awayScore": null,
+      "awayScore": 2.0,
       "awayStriker": "Tijjani Noslin (rotation doubt) / Pinamonti",
       "awayXGpg": 0.49,
       "competition": "Serie A",
       "confidence": "solid",
-      "correct": null,
+      "correct": true,
       "drawMoneyline": 230,
       "home": "Torino",
       "homeDrawRate": 16.7,
@@ -749,18 +827,25 @@
       "homeGK": "Perri (unconfirmed vs. incumbent Milinkovi\u0107-Savi\u0107)",
       "homeKeeperSavePct": 70.8,
       "homeMoneyline": 250,
-      "homeScore": null,
+      "homeScore": 1.0,
       "homeStriker": "Ch\u00e9 Adams / Giovanni Simeone",
       "homeXGpg": 0.08,
       "pick": "Lazio",
-      "pickReturn": null,
+      "pickReturn": 110.0,
       "result": null,
       "statLines": [
         "GD/g -0.38 vs +0.81 (blended)",
         "xG/g (net) +0.08 vs +0.49",
         "Lazio the surprise Serie A leaders (10-2-0), no European football this season"
       ],
-      "time": "6:00 PM CET"
+      "time": "6:00 PM CET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickReturn"
+      ]
     },
     {
       "altCategoryTally": "Home 1 \u2013 Draw 0 \u2013 Away 3",
@@ -859,12 +944,12 @@
       "awayGK": "unconfirmed",
       "awayKeeperSavePct": null,
       "awayMoneyline": -143,
-      "awayScore": null,
+      "awayScore": 5.0,
       "awayStriker": "Florian Thauvin (Edouard, Ivanovi\u0107, Sima all out)",
       "awayXGpg": 0.14,
       "competition": "Ligue 1",
       "confidence": "solid",
-      "correct": null,
+      "correct": true,
       "drawMoneyline": 300,
       "home": "Angers",
       "homeDrawRate": 18.2,
@@ -872,18 +957,25 @@
       "homeGK": "unconfirmed",
       "homeKeeperSavePct": null,
       "homeMoneyline": 375,
-      "homeScore": null,
+      "homeScore": 2.0,
       "homeStriker": "Amine El Ouazzani (out, groin)",
       "homeXGpg": -0.73,
       "pick": "Lens",
-      "pickReturn": null,
+      "pickReturn": 69.93,
       "result": null,
       "statLines": [
         "GD/g -0.92 vs +0.55 (blended)",
         "xG/g (net) -0.73 vs +0.14",
         "Lens missing all three of their specialist forwards; Angers missing their own top scorer"
       ],
-      "time": "5:15 PM CET"
+      "time": "5:15 PM CET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickReturn"
+      ]
     },
     {
       "altCategoryTally": "Home 4 \u2013 Draw 0 \u2013 Away 0",

@@ -31,7 +31,7 @@
       "altCategoryTally": "4-0",
       "altConfidence": "lean",
       "altCorrect": null,
-      "altCover": null,
+      "altCover": true,
       "altPick": "Notre Dame",
       "altReasons": [
         "Scoring margin: Notre Dame +25.3 PD/g favors Notre Dame",
@@ -40,7 +40,7 @@
         "Matchup splits: Notre Dame 6.6 Yds/play (9th) vs Syracuse 5.3 (82nd) favors Notre Dame"
       ],
       "altReturn": null,
-      "altSpreadReturn": null,
+      "altSpreadReturn": 90.91,
       "altTrendCheck": "Notre Dame's last game was a win (24-3 over SMU); pattern A requires a loss, not applicable. Syracuse lost to Boston College 15-27 (12-point margin, meets the 11+ threshold for pattern A), but box-score detail (total net yards, pass/rush attempt splits) was not available to confirm the 426+ total-yards condition or evaluate patterns B/C/D. No patterns confirmed; marked no data.",
       "altTrendCorrect": null,
       "altTrendCover": null,
@@ -53,7 +53,7 @@
       "awayQB": "CJ Carr",
       "awayQBEff": 161.7,
       "awayRank": 3,
-      "awayScore": null,
+      "awayScore": 52.0,
       "awaySpread": -25.5,
       "awaySpreadOdds": -110,
       "awayYPP": 6.6,
@@ -65,15 +65,15 @@
       "homeQB": "Steve Angeli",
       "homeQBEff": 122,
       "homeRank": null,
-      "homeScore": null,
+      "homeScore": 17.0,
       "homeSpread": 25.5,
       "homeSpreadOdds": -110,
       "homeYPP": 5.3,
       "offGap": 53.28,
       "pick": "Notre Dame",
-      "pickCover": null,
+      "pickCover": true,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": 90.91,
       "statLines": [
         "#3 vs unranked",
         "PD/g +25.3 vs -3.7",
@@ -94,10 +94,20 @@
           "says": "fade",
           "team": "Notre Dame",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         }
       ],
-      "time": "12:00 PM ET"
+      "time": "12:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "altCover",
+        "altSpreadReturn",
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altBlowoutCheck": "Neither team is coming off a win by 17+ points last week (Boston College lost; Miami won by 8), so the blowout-win regression check does not apply to either side.",
@@ -109,7 +119,7 @@
       "altCategoryTally": "5-0",
       "altConfidence": "strong",
       "altCorrect": null,
-      "altCover": null,
+      "altCover": true,
       "altPick": "Miami",
       "altReasons": [
         "Scoring margin: Miami +18.1 PD/g favors Miami",
@@ -119,7 +129,7 @@
         "Matchup splits: Miami 6.6 Yds/play (8th) vs Boston College 5.1 (100th) favors Miami"
       ],
       "altReturn": null,
-      "altSpreadReturn": null,
+      "altSpreadReturn": 86.96,
       "altTrendCheck": "Neither Boston College (lost to Syracuse 15-27, a 12-point margin) nor Miami (won 28-20 over Virginia Tech) triggers a clean pattern-A read from the final score alone, and detailed box-score attempt splits were not available for either team to evaluate patterns B/C/D. Marked no data.",
       "altTrendCorrect": null,
       "altTrendCover": null,
@@ -132,7 +142,7 @@
       "awayQB": "Mason McKenzie",
       "awayQBEff": 118.8,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 11.0,
       "awaySpread": 24.5,
       "awaySpreadOdds": -105,
       "awayYPP": 5.1,
@@ -144,15 +154,15 @@
       "homeQB": "Darian Mensah",
       "homeQBEff": 178.9,
       "homeRank": 4,
-      "homeScore": null,
+      "homeScore": 45.0,
       "homeSpread": -24.5,
       "homeSpreadOdds": -115,
       "homeYPP": 6.6,
       "offGap": 67.15,
       "pick": "Miami",
-      "pickCover": null,
+      "pickCover": true,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": 86.96,
       "statLines": [
         "unranked vs #4",
         "PD/g -7.4 vs +18.1",
@@ -173,10 +183,20 @@
           "says": "back",
           "team": "Miami",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         }
       ],
-      "time": "12:00 PM ET"
+      "time": "12:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "altCover",
+        "altSpreadReturn",
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altBlowoutCheck": "Louisville's last game was a 32-point win (42-10 over Pittsburgh), meeting the 17+ threshold. Checked against today's opponent Kentucky: Kentucky is not favored today (+3, fails condition 2); Kentucky ranks 12th in takeaways forced (just outside top 10), 74th in points allowed, and 91st in pass defense (fails condition 3). With 2 of 5 conditions failing and no box-score detail available for the remaining three, the check does not fire.",
@@ -209,27 +229,27 @@
       "awayQB": "Lincoln Kienholz",
       "awayQBEff": 162,
       "awayRank": 18,
-      "awayScore": null,
+      "awayScore": 21.0,
       "awaySpread": -3,
       "awaySpreadOdds": -102,
       "awayYPP": 6.7,
       "confidence": "lean",
-      "correct": null,
+      "correct": false,
       "home": "Kentucky",
       "homeMoneyline": 120,
       "homePDpg": -1.6,
       "homeQB": "Kenny Minchey",
       "homeQBEff": 141.8,
       "homeRank": null,
-      "homeScore": null,
+      "homeScore": 24.0,
       "homeSpread": 3,
       "homeSpreadOdds": -118,
       "homeYPP": 5.4,
       "offGap": 48.9,
       "pick": "Louisville",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": false,
+      "pickReturn": -100.0,
+      "pickSpreadReturn": -100.0,
       "statLines": [
         "#18 vs unranked",
         "PD/g +12.2 vs -1.6",
@@ -250,10 +270,20 @@
           "says": "back",
           "team": "Kentucky",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         }
       ],
-      "time": "12:00 PM ET"
+      "time": "12:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickCover",
+        "pickReturn",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altBlowoutCheck": "Wake Forest's last game was a 21-point win (50-29 over Georgia Tech), meeting the 17+ threshold. Checked against today's opponent Duke: Duke is not favored today (+14.5, fails condition 2); Duke ranks 73rd in takeaways forced, 11th in points allowed (close but outside top 5), and 49th in pass defense (fails condition 3). With 2 of 5 conditions failing, the check does not fire.",
@@ -663,7 +693,7 @@
       "awayQB": "Bryce Underwood",
       "awayQBEff": 117.5,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 0.0,
       "awaySpread": 10,
       "awaySpreadOdds": -105,
       "awayYPP": 4.7,
@@ -678,7 +708,7 @@
       "homeQB": "Julian Sayin",
       "homeQBEff": 184.5,
       "homeRank": 25,
-      "homeScore": null,
+      "homeScore": 45.0,
       "homeSpread": -10,
       "homeSpreadOdds": -115,
       "homeYPP": 6.4,
@@ -705,9 +735,9 @@
       },
       "offGap": 75.91,
       "pick": "Ohio State",
-      "pickCover": null,
+      "pickCover": true,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": 86.96,
       "statLines": [
         "unranked vs #25",
         "PD/g +0.7 vs +14.7",
@@ -728,7 +758,8 @@
           "says": "back",
           "team": "Ohio State",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         },
         {
           "against": false,
@@ -743,10 +774,18 @@
           "says": "fade",
           "team": "Michigan",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         }
       ],
-      "time": "12:00 PM ET"
+      "time": "12:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altBlowoutCheck": "Neither team is coming off a win by 17+ points last week, so the check does not apply.",
@@ -1147,9 +1186,9 @@
       "awayYPP": 5.3,
       "confidence": "skip",
       "correct": null,
-      "gameTotal": 42.5,
-      "gameTotalOverOdds": -115,
-      "gameTotalUnderOdds": -105,
+      "gameTotal": 43.5,
+      "gameTotalOverOdds": -105,
+      "gameTotalUnderOdds": -115,
       "home": "Vanderbilt",
       "homeMoneyline": 410,
       "homePDpg": -7.3,
