@@ -44,6 +44,16 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   own ESPN game page (`refresh_unfinished_slate_games` in `fetch_scores.py`).
   If a slate is still ungraded at noon ET the next day, the health check
   starts a scoring run and opens its issue naming the games, for entry by hand.
+- **Finished games graded right away** (2026-11-28, the user's ask: run grading
+  by hand without waiting a day): score_slate.py grades every slate dated today
+  or earlier that isn't fully scored; on one still waiting on games, each final
+  game is scored and graded on its own and marked `final` with `gradedFields`
+  (the fields it wrote). `lib/picks.is_final` counts `final` games, so the page,
+  records and your picks grade them at once; the slate gets `scored` (and the
+  per-game marks are dropped) when every game is done. sync_ledger.py keeps a
+  `final` game's `gradedFields` while the database copy is ungraded, so the
+  hourly sync can't undo them. The Refresh button's "run the workflows" link
+  (a `refresh` issue) starts a scoring run that grades whatever is final.
 - **Scoring chaser** (`.github/workflows/score-chaser.yml`, 2026-11-19, the
   user's call): GitHub's hourly schedule skipped every run from 10:31 PM ET on
   2026-11-18 to the next morning (and the 4-hourly health check ran twice a
