@@ -867,7 +867,7 @@
       "awayGK": "Justin Bijlow",
       "awayKeeperSavePct": 71.9,
       "awayMoneyline": null,
-      "awayScore": null,
+      "awayScore": 0.0,
       "awayStriker": "Milutin Osmaji\u0107",
       "awayXGpg": -0.29,
       "competition": "Serie A",
@@ -880,7 +880,7 @@
       "homeGK": "Josep Mart\u00ednez",
       "homeKeeperSavePct": 61,
       "homeMoneyline": null,
-      "homeScore": null,
+      "homeScore": 4.0,
       "homeStriker": "Lautaro Mart\u00ednez (returning from long injury layoff)",
       "homeXGpg": 1.68,
       "pick": null,
@@ -921,7 +921,12 @@
           ]
         },
         "checked": "2026-11-28T17:13:20+00:00"
-      }
+      },
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "Home 3 \u2013 Draw 0 \u2013 Away 3",
@@ -980,7 +985,7 @@
     {
       "altCategoryTally": "Home 4 \u2013 Draw 0 \u2013 Away 0",
       "altConfidence": "lean",
-      "altCorrect": null,
+      "altCorrect": true,
       "altPick": "Nice",
       "altReasons": [
         "Scoring margin: neutral (GD/g is essentially even once Troyes's cross-division blend is accounted for)",
@@ -989,7 +994,7 @@
         "Motivation/Spot: favors Nice (pushing for a European qualification spot)",
         "Market: favors Nice (-149 vs +400)"
       ],
-      "altReturn": null,
+      "altReturn": 67.11,
       "attackGap": 0.19,
       "away": "Troyes",
       "awayDrawRate": 18.2,
@@ -997,7 +1002,7 @@
       "awayGK": "unconfirmed",
       "awayKeeperSavePct": null,
       "awayMoneyline": 400,
-      "awayScore": null,
+      "awayScore": 1.0,
       "awayStriker": "Antoine Mille",
       "awayXGpg": -0.06,
       "competition": "Ligue 1",
@@ -1010,7 +1015,7 @@
       "homeGK": "unconfirmed",
       "homeKeeperSavePct": null,
       "homeMoneyline": -149,
-      "homeScore": null,
+      "homeScore": 4.0,
       "homeStriker": "Mohamed Amoura / Elye Wahi (tied on goals)",
       "homeXGpg": -0.25,
       "pick": null,
@@ -1051,7 +1056,14 @@
           ]
         },
         "checked": "2026-11-28T17:13:20+00:00"
-      }
+      },
+      "final": true,
+      "gradedFields": [
+        "altCorrect",
+        "altReturn",
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "Home 2 \u2013 Draw 1 \u2013 Away 4",
@@ -1075,7 +1087,7 @@
       "awayGK": "unconfirmed",
       "awayKeeperSavePct": null,
       "awayMoneyline": 1400,
-      "awayScore": null,
+      "awayScore": 0.0,
       "awayStriker": "Jean-Victor Makengo / Gabin Bernardeau",
       "awayXGpg": 0.09,
       "competition": "Ligue 1",
@@ -1088,7 +1100,7 @@
       "homeGK": "Matvey Safonov",
       "homeKeeperSavePct": null,
       "homeMoneyline": -500,
-      "homeScore": null,
+      "homeScore": 2.0,
       "homeStriker": "Ferran Torres",
       "homeXGpg": 1.15,
       "pick": "Paris Saint-Germain",
@@ -1127,7 +1139,12 @@
           ]
         },
         "checked": "2026-11-28T17:13:20+00:00"
-      }
+      },
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "Home 1 \u2013 Draw 0 \u2013 Away 5",
@@ -1224,12 +1241,12 @@
       "awayGK": "unconfirmed",
       "awayKeeperSavePct": null,
       "awayMoneyline": 105,
-      "awayScore": null,
+      "awayScore": 1.0,
       "awayStriker": "Olivier Giroud (Igamane, Ueda both out)",
       "awayXGpg": -0.21,
       "competition": "Ligue 1",
       "confidence": "draw-lean",
-      "correct": null,
+      "correct": false,
       "drawMoneyline": 230,
       "home": "Le Mans",
       "homeDrawRate": 45.5,
@@ -1237,11 +1254,11 @@
       "homeGK": "unconfirmed",
       "homeKeeperSavePct": null,
       "homeMoneyline": 275,
-      "homeScore": null,
+      "homeScore": 2.0,
       "homeStriker": "Louis Mafouta",
       "homeXGpg": -0.07,
       "pick": "Draw",
-      "pickReturn": null,
+      "pickReturn": -100.0,
       "result": null,
       "skipped": false,
       "statLines": [
@@ -1277,7 +1294,14 @@
           ]
         },
         "checked": "2026-11-28T17:13:20+00:00"
-      }
+      },
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickReturn"
+      ]
     }
   ]
 }
