@@ -87,6 +87,14 @@ def carry_repo_fields(current, doc):
                 g[k] = old[k]
             else:
                 g.pop(k, None)
+        # A game the repo graded before the rest of its slate finished
+        # (score_slate.py: "final" + "gradedFields") keeps its score and grades
+        # until the database copy is graded itself.
+        if old.get("final") and not doc.get("scored"):
+            for k in old.get("gradedFields") or []:
+                if k in old:
+                    g[k] = old[k]
+            g["final"], g["gradedFields"] = True, old.get("gradedFields") or []
     return doc
 
 

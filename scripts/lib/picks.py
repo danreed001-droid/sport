@@ -77,7 +77,8 @@ def line_for(g, side):
 
 
 def is_final(doc, g):
-    return bool(doc.get("scored")) and _num(g.get("awayScore")) and _num(g.get("homeScore"))
+    # a game graded before the rest of its slate is done carries "final" (score_slate.py)
+    return bool(doc.get("scored") or g.get("final")) and _num(g.get("awayScore")) and _num(g.get("homeScore"))
 
 
 def is_big_dog(sport, spread):

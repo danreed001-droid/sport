@@ -279,6 +279,21 @@ def match_slate(games, scores_for_date, age_days):
     return out
 
 
+def grade_one(cfg, model, sport_key, g, row, swapped):
+    """Scores and grades one finished game (as the full-slate loop below does)."""
+    away_score = _num(row.get("Away_Score"))
+    home_score = _num(row.get("Home_Score"))
+    if swapped:
+        away_score, home_score = home_score, away_score
+    if cfg["kind"] == "three_way" and went_past_90(row.get("Status")):
+        away_score = home_score = None
+    g["awayScore"], g["homeScore"] = away_score, home_score
+    if cfg["kind"] == "three_way":
+        g.update(model.grade_game(g, away_score, home_score))
+    else:
+        grade_two_way_game(g, away_score, home_score, BIG_DOG_LIMIT if sport_key in BIG_DOG_SPORTS else 10)
+
+
 def main(sport_key):
     cfg = sports.get(sport_key)
     today = today_et_str()
@@ -293,8 +308,12 @@ def main(sport_key):
                    or (g.get("ncaabStatsFavors") and "ncaabStatsCorrect" not in g)
                    or (g.get("totalsFavors") and "totalsCorrect" not in g) for g in doc.get("games", []))
 
+    # Today's slate too (2026-11-28, the user's ask: a game that's final should be
+    # graded when a run is started, not the next day): every final game on a slate
+    # that isn't fully done is graded on its own and marked "final"; the slate is
+    # marked scored once every game is.
     pending = sorted(
-        [(d, doc) for d, doc in docs if (not doc.get("scored") or needs_stats_grade(doc)) and d < today],
+        [(d, doc) for d, doc in docs if (not doc.get("scored") or needs_stats_grade(doc)) and d <= today],
         key=lambda x: x[0],
     )
 
@@ -311,7 +330,21 @@ def main(sport_key):
         matches, swapped, voided = m["matches"], m["swapped"], m["voided"]
 
         if m["missing"]:
-            print(f"[{cfg['label']}] {date_str}: leaving unscored, missing/incomplete: {m['missing']}")
+            done = 0
+            for i, g in enumerate(games):
+                if i not in matches or i in voided:
+                    continue
+                before = dict(g)
+                grade_one(cfg, model, sport_key, g, matches[i], swapped.get(i))
+                g["final"] = True
+                g["gradedFields"] = sorted(set(before.get("gradedFields") or [])
+                                           | {k for k in g if k not in ("final", "gradedFields") and g.get(k) != before.get(k)}
+                                           | {"awayScore", "homeScore"})
+                done += g != before
+            if done:
+                store.write_doc(cfg["collection"], date_str, doc)
+            print(f"[{cfg['label']}] {date_str}: graded {sum(1 for i in matches if i not in voided)} finished game(s) so far; "
+                  f"still waiting on: {m['missing']}")
             continue
 
         for i, g in enumerate(games):
@@ -331,6 +364,9 @@ def main(sport_key):
             else:
                 grade_two_way_game(g, away_score, home_score, BIG_DOG_LIMIT if sport_key in BIG_DOG_SPORTS else 10)
 
+        for g in games:
+            g.pop("final", None)
+            g.pop("gradedFields", None)
         doc["scored"] = True
         doc["scoredAt"] = datetime.now(timezone.utc).isoformat()
         store.write_doc(cfg["collection"], date_str, doc)
