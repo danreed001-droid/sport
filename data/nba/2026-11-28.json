@@ -42,9 +42,9 @@
       "awaySpreadOdds": -110,
       "confidence": "skip",
       "correct": null,
-      "gameTotal": 218.5,
-      "gameTotalOverOdds": -112,
-      "gameTotalUnderOdds": -108,
+      "gameTotal": 217.5,
+      "gameTotalOverOdds": -108,
+      "gameTotalUnderOdds": -112,
       "home": "Washington Wizards",
       "homeMoneyline": 142,
       "homeNetRtg": -5.6,
@@ -54,13 +54,14 @@
       "homeSpreadOdds": -110,
       "injuries": {
         "away": {
+          "4712849": "out",
           "4397140": "out",
-          "4712849": "day-to-day",
           "4065654": "out",
           "5107251": "out",
           "5214637": "out"
         },
         "home": {
+          "6583": "day-to-day",
           "4997537": "out",
           "4432187": "out",
           "4432907": "out",
@@ -70,28 +71,28 @@
       "lineMove": {
         "spread": [
           3.5,
-          3.5
+          5.5
         ],
         "total": [
           218.5,
-          218.5
+          217.5
         ],
         "ml": {
           "home": [
             137.0,
-            140.0
+            164.0
           ],
           "away": [
             -163.0,
-            -166.0
+            -196.0
           ]
         },
         "public": {
-          "betsHome": 61,
-          "moneyHome": 63,
+          "betsHome": 59,
+          "moneyHome": 61,
           "rlm": null
         },
-        "checked": "2026-11-28T20:09:00+00:00"
+        "checked": "2026-11-28T20:50:11+00:00"
       },
       "netRtgGap": 6.9,
       "pick": null,
@@ -101,8 +102,19 @@
       "skipReason": "netrtg-gap",
       "skipped": true,
       "starterOut": {
+        "checked": "2026-11-28T20:50:11+00:00",
+        "line": {
+          "open": 3.5,
+          "now": 5.5
+        },
         "away": [
           {
+            "player": "Anthony Black",
+            "pos": "PG",
+            "status": "Out",
+            "out": true,
+            "lastGame": true,
+            "missed": 0,
             "avg": [
               14,
               32.9,
@@ -172,21 +184,89 @@
                   0.3
                 ]
               }
-            ],
-            "lastGame": true,
-            "missed": 0,
-            "out": false,
-            "player": "Anthony Black",
-            "pos": "PG",
-            "status": "Day-To-Day"
+            ]
           }
         ],
-        "checked": "2026-11-28T07:02:09+00:00",
-        "home": [],
-        "line": {
-          "now": 3.5,
-          "open": 3.5
-        }
+        "home": [
+          {
+            "player": "Anthony Davis",
+            "pos": "PF",
+            "status": "Day-To-Day",
+            "out": false,
+            "lastGame": true,
+            "missed": 0,
+            "avg": [
+              17,
+              34.2,
+              25.6,
+              10.1,
+              2.0,
+              0.8
+            ],
+            "gainers": [
+              {
+                "player": "Anthony Gill",
+                "pos": "SF",
+                "with": [
+                  5,
+                  2.8,
+                  1.4,
+                  1.0,
+                  0.2,
+                  0.0
+                ],
+                "without": [
+                  1,
+                  9.0,
+                  1.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "player": "Deandre Ayton",
+                "pos": "C",
+                "with": [
+                  17,
+                  11.8,
+                  3.2,
+                  3.6,
+                  0.6,
+                  0.0
+                ],
+                "without": [
+                  2,
+                  15.0,
+                  5.0,
+                  6.0,
+                  1.5,
+                  0.0
+                ]
+              },
+              {
+                "player": "Alex Sarr",
+                "pos": "C",
+                "with": [
+                  16,
+                  26.2,
+                  10.6,
+                  6.0,
+                  1.5,
+                  1.2
+                ],
+                "without": [
+                  2,
+                  29.0,
+                  14.0,
+                  11.0,
+                  2.0,
+                  1.0
+                ]
+              }
+            ]
+          }
+        ]
       },
       "statLines": [
         "PD/g -4.9 vs -5.6 (2026-27 season)",
@@ -194,16 +274,32 @@
         "Orlando: Paolo Banchero (ankle, 4-6wk), Jonathan Isaac, Kevin Porter Jr., Noah Penda, Colin Castleton out, Anthony Black questionable; Washington: Justin Champagnie, Jamir Watkins (ACL), Reece Beekman, Tristan Vukcevic out"
       ],
       "statsLine": {
-        "homeSpread": 3.5,
-        "awaySpread": -3.5,
-        "homeSpreadOdds": -103,
-        "awaySpreadOdds": -117,
-        "homeMoneyline": 140,
-        "awayMoneyline": -166
+        "homeSpread": 5.5,
+        "awaySpread": -5.5,
+        "homeSpreadOdds": -115,
+        "awaySpreadOdds": -105,
+        "homeMoneyline": 164,
+        "awayMoneyline": -196
       },
-      "statsSpread": 3.5,
+      "statsSpread": 5.5,
       "time": "5:00 PM ET",
-      "totalsLine": 218.5
+      "totalsLine": 217.5,
+      "storylines": [
+        {
+          "weight": 1,
+          "live": "7-5",
+          "key": "emperor",
+          "name": "The emperor's new clothes",
+          "team": "Orlando Magic",
+          "says": "fade",
+          "fact": "Orlando Magic is a -5.5 favorite but has covered 6 of 17 this season.",
+          "record": "183-157",
+          "pct": 53.8,
+          "leans": "Washington Wizards",
+          "leanPct": 53.8,
+          "against": false
+        }
+      ]
     },
     {
       "altCategoryTally": "3-3",
@@ -276,11 +372,11 @@
           ]
         },
         "public": {
-          "betsHome": 58,
-          "moneyHome": 59,
+          "betsHome": 60,
+          "moneyHome": 60,
           "rlm": null
         },
-        "checked": "2026-11-28T20:09:01+00:00"
+        "checked": "2026-11-28T20:50:11+00:00"
       },
       "netRtgGap": 3.45,
       "pick": null,
@@ -601,11 +697,11 @@
           ]
         },
         "public": {
-          "betsHome": 72,
-          "moneyHome": 61,
+          "betsHome": 73,
+          "moneyHome": 62,
           "rlm": null
         },
-        "checked": "2026-11-28T20:09:01+00:00"
+        "checked": "2026-11-28T20:50:11+00:00"
       },
       "netRtgGap": 6.9,
       "pick": null,
@@ -1090,9 +1186,9 @@
       "awaySpreadOdds": -110,
       "confidence": "solid",
       "correct": null,
-      "gameTotal": 224.5,
-      "gameTotalOverOdds": -110,
-      "gameTotalUnderOdds": -110,
+      "gameTotal": 222.5,
+      "gameTotalOverOdds": -113,
+      "gameTotalUnderOdds": -107,
       "home": "Milwaukee Bucks",
       "homeMoneyline": 420,
       "homeNetRtg": -11.2,
@@ -1118,11 +1214,11 @@
       "lineMove": {
         "spread": [
           11.5,
-          13.5
+          12.5
         ],
         "total": [
           228.5,
-          224.5
+          222.5
         ],
         "ml": {
           "home": [
@@ -1135,11 +1231,11 @@
           ]
         },
         "public": {
-          "betsHome": 49,
-          "moneyHome": 49,
+          "betsHome": 46,
+          "moneyHome": 39,
           "rlm": null
         },
-        "checked": "2026-11-28T20:09:01+00:00"
+        "checked": "2026-11-28T20:50:11+00:00"
       },
       "netRtgGap": 62.07,
       "pick": "Oklahoma City Thunder",
@@ -1149,10 +1245,10 @@
       "skipReason": null,
       "skipped": false,
       "starterOut": {
-        "checked": "2026-11-28T20:09:00+00:00",
+        "checked": "2026-11-28T20:50:11+00:00",
         "line": {
           "open": 11.5,
-          "now": 13.5
+          "now": 12.5
         },
         "away": [
           {
@@ -1506,13 +1602,13 @@
         "NetRtg +2.7 (11th) vs -11.2 (29th) of 30 teams -- pct 65.5 vs 3.4, gap 62.07",
         "OKC without Jalen Williams, Chet Holmgren, Cason Wallace, Thomas Sorber, Nikola Topic, Jaylin Williams and Aday Mara; Milwaukee near-full strength (Jakucionis day-to-day) in its first season after trading Giannis Antetokounmpo to Miami"
       ],
-      "statsCheck": "Rule 49: Fading Milwaukee Bucks: only 8 players played 10+ minutes in last night's game (vs Detroit Pistons), now a +13.5 underdog on the second night of a back-to-back -- 69.5% ATS, 82-36 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 20-7; 2024-now 28-13. Rule 61: Fading Milwaukee Bucks: 2-18 on the season and only 8 players played 10+ minutes in its last game (vs Detroit Pistons) -- 61.1% ATS, 118-75 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 33-21; 2024-now 42-22.",
+      "statsCheck": "Rule 49: Fading Milwaukee Bucks: only 8 players played 10+ minutes in last night's game (vs Detroit Pistons), now a +12.5 underdog on the second night of a back-to-back -- 69.5% ATS, 82-36 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 20-7; 2024-now 28-13. Rule 61: Fading Milwaukee Bucks: 2-18 on the season and only 8 players played 10+ minutes in its last game (vs Detroit Pistons) -- 61.1% ATS, 118-75 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 33-21; 2024-now 42-22.",
       "statsFavors": "Oklahoma City Thunder",
       "statsLine": {
-        "homeSpread": 13.5,
-        "awaySpread": -13.5,
-        "homeSpreadOdds": -112,
-        "awaySpreadOdds": -108,
+        "homeSpread": 12.5,
+        "awaySpread": -12.5,
+        "homeSpreadOdds": -106,
+        "awaySpreadOdds": -114,
         "homeMoneyline": 483,
         "awayMoneyline": -670
       },
@@ -1521,7 +1617,7 @@
           "rule": 49,
           "name": "Fade a 7+ point underdog on a back-to-back that used 8 or fewer players (10+ min) last game (on trial)",
           "backtest": "69.5% ATS, 82-36 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 20-7; 2024-now 28-13",
-          "detail": "Fading Milwaukee Bucks: only 8 players played 10+ minutes in last night's game (vs Detroit Pistons), now a +13.5 underdog on the second night of a back-to-back -- 69.5% ATS, 82-36 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 20-7; 2024-now 28-13."
+          "detail": "Fading Milwaukee Bucks: only 8 players played 10+ minutes in last night's game (vs Detroit Pistons), now a +12.5 underdog on the second night of a back-to-back -- 69.5% ATS, 82-36 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 20-7; 2024-now 28-13."
         },
         {
           "rule": 61,
@@ -1530,7 +1626,7 @@
           "detail": "Fading Milwaukee Bucks: 2-18 on the season and only 8 players played 10+ minutes in its last game (vs Detroit Pistons) -- 61.1% ATS, 118-75 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 33-21; 2024-now 42-22."
         }
       ],
-      "statsSpread": 13.5,
+      "statsSpread": 12.5,
       "storylines": [
         {
           "weight": 1,
@@ -1539,7 +1635,7 @@
           "name": "Gutted home underdog",
           "team": "Milwaukee Bucks",
           "says": "back",
-          "fact": "Milwaukee Bucks is a +13.5 home underdog without 3 of its top 5 scorers: Tyler Herro (22.2), Jaime Jaquez Jr. (14.4), Kyle Kuzma (12.5).",
+          "fact": "Milwaukee Bucks is a +12.5 home underdog without 3 of its top 5 scorers: Tyler Herro (22.2), Jaime Jaquez Jr. (14.4), Kyle Kuzma (12.5).",
           "record": "102-153",
           "pct": 40.0,
           "leans": "Oklahoma City Thunder",
@@ -1553,7 +1649,7 @@
           "name": "Rested road favorite",
           "team": "Oklahoma City Thunder",
           "says": "back",
-          "fact": "Oklahoma City Thunder is a -13.5 road favorite on 3 days' rest; Milwaukee Bucks played last night (2026-11-27).",
+          "fact": "Oklahoma City Thunder is a -12.5 road favorite on 3 days' rest; Milwaukee Bucks played last night (2026-11-27).",
           "record": "48-36",
           "pct": 57.1,
           "leans": "Oklahoma City Thunder",
@@ -1562,7 +1658,7 @@
         }
       ],
       "time": "8:00 PM ET",
-      "totalsLine": 224.5
+      "totalsLine": 222.5
     },
     {
       "altCategoryTally": "0-5",
@@ -1627,19 +1723,19 @@
         "ml": {
           "home": [
             -486.0,
-            -597.0
+            -620.0
           ],
           "away": [
             373.0,
-            443.0
+            458.0
           ]
         },
         "public": {
-          "betsHome": 42,
-          "moneyHome": 39,
+          "betsHome": 45,
+          "moneyHome": 43,
           "rlm": null
         },
-        "checked": "2026-11-28T20:09:01+00:00"
+        "checked": "2026-11-28T20:50:12+00:00"
       },
       "netRtgGap": 24.14,
       "pick": null,
@@ -1804,8 +1900,8 @@
         "awaySpread": 13.5,
         "homeSpreadOdds": -108,
         "awaySpreadOdds": -112,
-        "homeMoneyline": -597,
-        "awayMoneyline": 443
+        "homeMoneyline": -620,
+        "awayMoneyline": 458
       },
       "statsSpread": -13.5,
       "storylines": [
