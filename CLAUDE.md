@@ -480,6 +480,10 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   records are W-D-L (`recShade(rec, soc)`). A season of 40+ games (MLB) draws
   compact: small dots, no quarter dots or rings, labels every 25 games; chips show
   the last 15. A 1M/2M/3M range scales to its own games (`o.cut`).
+  Team colors too close to the page background (`needsOutline`: contrast under
+  2.6:1, e.g. the Nets' black on the dark theme) get a light outline on the line
+  and dots (`.lnhalo`, `circle.lnol`), and their labels use the ink color
+  (2026-11-29, the user's ask); the totals trend line too.
   Home games' bars have a white border (`.hm`, every sport, both views and
   tonight's bar; the user's call), with a thin dark ring on the light theme so
   it shows on a light background; a key in the chart's note.
