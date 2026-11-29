@@ -476,7 +476,7 @@ details.rules-tbl th{color:var(--muted);font-weight:600;}
 .tonotes{margin:8px 0 0;padding-left:18px;font-size:12px;color:var(--ink);} .tonotes li{margin:3px 0;}
 .lnhit{fill:transparent;cursor:pointer;} .lnhit:hover{fill:color-mix(in oklab, var(--ink) 5%, transparent);} .lnsel{stroke:var(--ink);stroke-width:1;opacity:.5;}
 .lndet{margin:4px 0 6px;padding:8px 10px;border:1px solid var(--rule-2);border-radius:10px;font-size:12.5px;line-height:1.5;background:var(--surface);} .lndh{font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:3px;}
-.lndr{margin:4px 0;} .lndr i{display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:5px;vertical-align:3px;} .lndet .pos{color:var(--win);} .lndet .neg{color:var(--loss);} .lnhint{font-size:11px;color:var(--muted);margin:2px 0 4px;}
+.lndr{margin:4px 0;} .lndr i{display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:5px;vertical-align:3px;} .lndr:first-of-type i{background-image:none;} .lndet .pos{color:var(--win);} .lndet .neg{color:var(--loss);} .lnhint{font-size:11px;color:var(--muted);margin:2px 0 4px;}
 .lndet:not([hidden]) + .lnhint{display:none;}
 .m-fto{display:none;} html.fbto .m-fto{display:block;} html.fbto .m-fyds{display:none;} .fbctl{display:flex;justify-content:flex-end;margin:16px 0 -4px;}
 .cdwrap .m-cats{display:none;} html.cdats .cdwrap .m-cats{display:block;} html.cdats .cdwrap .m-cpd{display:none;}
@@ -2139,7 +2139,7 @@ footer b{color:var(--ink);}
     out += '<line class="lntn" x1="'+tx.toFixed(1)+'" x2="'+tx.toFixed(1)+'" y1="'+Tp+'" y2="'+(Tp+CH)+'"></line><text class="xl" x="'+tx.toFixed(1)+'" y="'+(Tp-5)+'" text-anchor="middle">tonight</text>';
     // tap / click a game: both teams' game N in a panel under the chart (phones don't show hover titles)
     for(var si = 0; si < N - 1; si++){
-      var det = o.teams.map(function(T){ var k = T.rows[si]; return k && k.det ? '<div class="lndr"><i style="background:'+T.color+'"></i><b>'+esc(teamAbbr(T.name))+'</b> '+k.det+'</div>' : ''; }).join('');
+      var det = o.teams.map(function(T, ti){ var k = T.rows[si]; return k && k.det ? '<div class="lndr"><i style="'+(ti === 0 && o.teams.length > 1 ? 'background:repeating-linear-gradient(90deg,'+T.color+' 0 5px,transparent 5px 8px)' : 'background:'+T.color)+'"></i><b>'+esc(teamAbbr(T.name))+'</b> '+k.det+'</div>' : ''; }).join('');
       if(det) out += '<rect class="lnhit" x="'+xOf(si, 0).toFixed(1)+'" y="'+Tp+'" width="'+((W - L - R) / N).toFixed(1)+'" height="'+CH+'" data-x="'+xOf(si, 1).toFixed(1)+'" data-d="'+esc('<div class="lndh">Game '+(si+1)+'</div>'+det)+'"></rect>';
     }
     out += '<line class="lnsel" x1="0" x2="0" y1="'+Tp+'" y2="'+(Tp+CH)+'" style="display:none"></line>';
@@ -2154,13 +2154,13 @@ footer b{color:var(--ink);}
         dots += '<g><title>'+esc(k.tip)+'</title><circle cx="'+xOf(i, 1).toFixed(1)+'" cy="'+ys(k.v).toFixed(1)+'" r="'+(PH?6:4.5)+'" '+(k.has ? 'fill="'+T.color+'"' : 'fill="var(--surface)" stroke="'+T.color+'" stroke-width="1.6"')+'></circle></g>';
       });
       d += ' L'+tx.toFixed(1)+','+ys(T.end).toFixed(1);
-      out += '<path class="lnp" d="'+d+'" stroke="'+T.color+'"></path>' + dots;
+      out += '<path class="lnp" d="'+d+'" stroke="'+T.color+'"'+(T === o.teams[0] && o.teams.length > 1 ? ' stroke-dasharray="7 4"' : '')+'></path>' + dots;
       ends.push({y: ys(T.end), v: T.end, c: T.color});
     });
     ends.sort(function(a, b){ return a.y - b.y; });
     for(var e = 1; e < ends.length; e++) if(ends[e].y - ends[e-1].y < 14) ends[e].y = ends[e-1].y + 14;
     ends.forEach(function(en){ out += '<text class="endv" x="'+(tx+6).toFixed(1)+'" y="'+(en.y+4).toFixed(1)+'" style="fill:'+en.c+'">'+o.fmt(en.v)+'</text>'; });
-    var leg = '<div class="lnleg">'+o.teams.map(function(T){ return '<span><i style="background:'+T.color+'"></i>'+teamBadge(T.name, true)+' <b>'+esc(teamAbbr(T.name))+'</b> '+o.fmt(T.end)+(T.note ? ' <small>'+esc(T.note)+'</small>' : '')+'</span>'; }).join('')+'</div>';
+    var leg = '<div class="lnleg">'+o.teams.map(function(T, ti){ return '<span><i style="'+(ti === 0 && o.teams.length > 1 ? 'background:repeating-linear-gradient(90deg,'+T.color+' 0 6px,transparent 6px 9px)' : 'background:'+T.color)+'"></i>'+teamBadge(T.name, true)+' <b>'+esc(teamAbbr(T.name))+'</b> '+o.fmt(T.end)+(T.note ? ' <small>'+esc(T.note)+'</small>' : '')+'</span>'; }).join('')+'</div>';
     var tbl = o.table ? '<table class="lnqt"><tr><th>'+esc(o.table.label)+'</th>'+o.table.cols.map(function(c){ return '<th>'+c+'</th>'; }).join('')+'</tr>'
       + o.table.rows.map(function(r){ return '<tr><td><b style="color:'+r[1]+'">'+esc(teamAbbr(r[0]))+'</b></td>'+r[2].map(function(v){ return '<td class="'+(v > 0.05 ? 'pos' : v < -0.05 ? 'neg' : '')+'">'+(v == null ? '—' : o.tfmt(v))+'</td>'; }).join('')+'</tr>'; }).join('')+'</table>' : '';
     return '<div class="atstrend lnblk"><div class="at-head"><b>'+esc(o.title)+'</b><span>'+o.sub+'</span></div>'+leg
@@ -2224,6 +2224,13 @@ footer b{color:var(--ink);}
       table: soc ? null : {label: ATS ? 'avg cover a '+(mlb ? 'third' : pName) : 'avg margin a '+(mlb ? 'third' : pName), cols: cols, rows: [[g.away, gc[0], avg(qsum[0])], [g.home, gc[1], avg(qsum[1])]]}, tfmt: fmt0});
   }
   // football: net yards and turnover margin, the same running lines (row[8] from build_site.py)
+  // a readable short name for an opponent: the pro abbreviation where there is one, else the school without its mascot
+  var MASCOT2 = ['Demon Deacons','Red Raiders','Yellow Jackets','Blue Devils','Crimson Tide','Golden Eagles','Tar Heels','Sun Devils','Nittany Lions','Fighting Irish','Horned Frogs','Red Storm','Mean Green','Black Knights','Golden Gophers','Scarlet Knights','Rainbow Warriors','Golden Bears','Golden Hurricane',"Ragin' Cajuns",'Thundering Herd','Green Wave','Blue Raiders','Golden Flashes','Red Wolves','Blue Hens','Fighting Illini','Wolf Pack','Golden Panthers','Big Red','Black Bears','Blue Hose','Red Foxes','Purple Eagles','Golden Lions','Running Rebels','Fighting Hawks','Golden Griffins','Great Danes'];
+  function oppShort(sport, name){
+    if(sport === 'nfl' || sport === 'nba') return teamAbbr(name);
+    var n = String(name || ''); for(var i = 0; i < MASCOT2.length; i++){ var m = ' '+MASCOT2[i]; if(n.slice(-m.length) === m) return n.slice(0, -m.length); }
+    var w = n.split(' '); return w.length > 1 ? w.slice(0, -1).join(' ') : n;
+  }
   function fbLines(sport, g){
     var C = (DATA.pdCandles || {})[sport]; if(!C) return '';
     var gc = gameColors(g), tonight = (DATA.slate && DATA.slate.date) || todayStr();
@@ -2265,7 +2272,7 @@ footer b{color:var(--ink);}
     [[g.away, gc[0]], [g.home, gc[1]]].forEach(function(tc){
       var T = C[tc[0]] || {r: []}, rs = (T.r || []).filter(function(r){ return r[8] && r[0] >= cutD; });
       if(!rs.length) return;
-      chips += '<div class="tochips"><b style="color:'+tc[1]+'">'+esc(teamAbbr(tc[0]))+'</b>'+rs.map(function(r){ var m = r[8][2]; return '<span class="'+(m>0?'p':m<0?'n':'z')+'" title="'+esc(fmtDay(r[0])+' '+(r[2]?'vs ':'@ ')+r[1]+': turnover margin '+f0(m))+'">'+esc(teamAbbr(r[1]))+' <b>'+f0(m)+'</b></span>'; }).join('')+'</div>';
+      chips += '<div class="tochips"><b style="color:'+tc[1]+'">'+esc(teamAbbr(tc[0]))+'</b>'+rs.map(function(r){ var m = r[8][2]; return '<span class="'+(m>0?'p':m<0?'n':'z')+'" title="'+esc(fmtDay(r[0])+' '+(r[2]?'vs ':'@ ')+r[1]+': turnover margin '+f0(m))+'">'+esc(oppShort(sport, r[1]))+' <b>'+f0(m)+'</b></span>'; }).join('')+'</div>';
       var rec = function(L_){ var w = L_.filter(function(r){ return r[3] > r[4]; }).length, c = L_.filter(function(r){ return r[6] != null; }), cv = c.filter(function(r){ return r[3] - r[4] + r[6] > 0; }).length;
         return w+'-'+(L_.length - w)+' straight up, '+cv+'-'+(c.length - cv)+' ATS'; };
       var plus = rs.filter(function(r){ return r[8][2] > 0; }), minus = rs.filter(function(r){ return r[8][2] < 0; });

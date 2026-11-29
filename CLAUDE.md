@@ -445,6 +445,24 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   scoreboard at limit=1000 and 300 and merges them: ESPN's CFB board gave 25
   games at 1000 (52 at 300), so the CFB schedule had missed most Saturday games
   until 2026-11-21.
+  **Running lines replace the candles** (2026-11-29, the user's ask): the same
+  `pdCandles` rows drawn by `lnBuild`/`lnChart` in site/index.html (`cdBuild` is
+  kept but unused): one chart with both teams (away line dashed), spaced by game
+  (G1, G2...; the user found the calendar spacing squeezed each game's quarters
+  into a vertical jump), each game's step split into its periods (NCAAB halves,
+  MLB innings in thirds, OT folded into the last) with small dots, a big dot per
+  game, and a per-period average table under it. Point diff | ATS switch (soccer
+  Goal diff | Moneyline), Point diff by default (`dl-cdmode`); the 1M/2M/3M/Season
+  range still applies. Tap a game (`.lnhit`) for both teams' game N in a panel
+  (`.lndet`): opponent, score, spread and cover, quarters, net yards/turnovers.
+  Football adds a second chart with a Net yards | Turnovers switch (`fbLines`,
+  `dl-fbmode`, `html.fbto`): running net yards and turnover margin by quarter,
+  per-quarter tables, a chip per game (opponent by school name, `oppShort`) and a
+  note on records when winning / losing the turnover battle. Data: row[7] the
+  soccer moneyline (None elsewhere), row[8] `_yards_turnovers` in build_site.py
+  ([net yds, [Q1..Q4], TO margin, [Q1..Q4]]) from `scripts/archive_team_box.py`
+  (scoring run; `data/raw/team_box/<sport>.json` for nfl/cfb: box-score totals,
+  play-by-play quarter splits scaled to them; 2026 backfilled 168 NFL / 877 CFB).
   Home games' bars have a white border (`.hm`, every sport, both views and
   tonight's bar; the user's call), with a thin dark ring on the light theme so
   it shows on a light background; a key in the chart's note.
