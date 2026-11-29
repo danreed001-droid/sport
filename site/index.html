@@ -474,6 +474,7 @@ details.rules-tbl th{color:var(--muted);font-weight:600;}
 .lnqt{width:100%;min-width:0;border-collapse:collapse;font-size:12px;margin-top:4px;} .lnqt th{color:var(--muted);font-weight:600;text-align:right;padding:3px 6px;background:none;text-transform:none;letter-spacing:0;font-family:inherit;font-size:11.5px;} .lnqt th:first-child,.lnqt td:first-child{text-align:left;} .lnqt td{text-align:right;padding:3px 6px;border-top:1px solid var(--rule-2);} .lnqt td.pos{color:var(--win);} .lnqt td.neg{color:var(--loss);}
 .lnblk{margin-top:14px;} .tochips{display:flex;flex-wrap:wrap;gap:3px;align-items:center;margin:6px 0 0;font-size:10.5px;} .tochips > b{width:36px;font-size:11px;} .tochips span{border-radius:5px;padding:1px 5px;background:var(--rule-2);color:var(--muted);} .tochips span.p{background:color-mix(in oklab, var(--win) 25%, transparent);color:var(--win);} .tochips span.n{background:color-mix(in oklab, var(--loss) 25%, transparent);color:var(--loss);}
 .tonotes{margin:8px 0 0;padding-left:18px;font-size:12px;color:var(--ink);} .tonotes li{margin:3px 0;}
+.lnhalo{stroke:var(--ink) !important;stroke-width:5 !important;stroke-dasharray:none !important;opacity:.55;fill:none;} circle.lnol{stroke:var(--ink);stroke-width:1.3;} .lnleg i.lnol{outline:1px solid var(--ink);outline-offset:0;}
 .lnrec{font-size:11px;font-weight:700;paint-order:stroke;stroke:var(--surface);stroke-width:3px;} .lnhit{fill:transparent;cursor:pointer;} .lnhit:hover{fill:color-mix(in oklab, var(--ink) 5%, transparent);} .lnsel{stroke:var(--ink);stroke-width:1;opacity:.5;}
 .lndet{margin:4px 0 6px;padding:8px 10px;border:1px solid var(--rule-2);border-radius:10px;font-size:12.5px;line-height:1.5;background:var(--surface);} .lndh{font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:3px;}
 .lndr{margin:4px 0;} .lndr i{display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:5px;vertical-align:3px;} .lndr:first-of-type i{background-image:none;} .lndet .pos{color:var(--win);} .lndet .neg{color:var(--loss);} .lnhint{font-size:11px;color:var(--muted);margin:2px 0 4px;}
@@ -1802,6 +1803,28 @@ footer b{color:var(--ink);}
     }
     return [ca, ch];
   }
+  // contrast check for team-colored lines (2026-11-29, the user's ask: some team colors
+  // vanish on the dark background): a color too close to the page background gets an outline
+  function _rgbOf(c){
+    c = String(c || '').trim(); var m;
+    if((m = c.match(/^#([0-9a-f]{3})$/i))) return m[1].split('').map(function(x){ return parseInt(x+x, 16); });
+    if((m = c.match(/^#([0-9a-f]{6})$/i))) return [0,2,4].map(function(i){ return parseInt(m[1].substr(i, 2), 16); });
+    if((m = c.match(/^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/i))) return [+m[1], +m[2], +m[3]];
+    if((m = c.match(/^hsl\(\s*([\d.]+)[,\s]+([\d.]+)%[,\s]+([\d.]+)%/i))){
+      var h = +m[1]/360, sa = +m[2]/100, l = +m[3]/100, q = l < .5 ? l*(1+sa) : l+sa-l*sa, p = 2*l-q;
+      var f = function(t){ t = (t+1) % 1; return t < 1/6 ? p+(q-p)*6*t : t < .5 ? q : t < 2/3 ? p+(q-p)*(2/3-t)*6 : p; };
+      return [f(h+1/3), f(h), f(h-1/3)].map(function(x){ return Math.round(x*255); });
+    }
+    return null;
+  }
+  function _lum(rgb){ return rgb.map(function(v){ v /= 255; return v <= .03928 ? v/12.92 : Math.pow((v+.055)/1.055, 2.4); }).reduce(function(a, v, i){ return a + v*[.2126,.7152,.0722][i]; }, 0); }
+  var _bgLum = null;
+  function needsOutline(col){
+    if(_bgLum == null){ var b = _rgbOf(getComputedStyle(document.body).backgroundColor); _bgLum = b ? _lum(b) : 0.02; }
+    var c = _rgbOf(col); if(!c) return true;
+    var L1 = _lum(c), hi = Math.max(L1, _bgLum), lo = Math.min(L1, _bgLum);
+    return (hi + .05) / (lo + .05) < 2.6;
+  }
   function teamColor(name){
     if(TEAM_COLORS[name]) return TEAM_COLORS[name];
     var h = 0; String(name||'').split('').forEach(function(c){ h = (h*31 + c.charCodeAt(0)) % 360; });
@@ -2165,15 +2188,18 @@ footer b{color:var(--ink);}
         dots += '<g><title>'+esc(k.tip)+'</title><circle cx="'+xOf(i, 1).toFixed(1)+'" cy="'+ys(k.v).toFixed(1)+'" r="'+(dense ? (PH?2:1.6) : PH?4.8:3.6)+'" '+(k.has ? 'fill="'+T.color+'"' : 'fill="var(--surface)" stroke="'+T.color+'" stroke-width="1.6"')+'></circle></g>';
       });
       d += ' L'+tx.toFixed(1)+','+ys(T.end).toFixed(1);
-      out += '<path class="lnp" d="'+d+'" stroke="'+T.color+'"'+(T === o.teams[0] && o.teams.length > 1 ? ' stroke-dasharray="7 4"' : '')+'></path>' + dots;
+      var ol = needsOutline(T.color);
+      if(ol) out += '<path class="lnp lnhalo" d="'+d+'"></path>';
+      out += '<path class="lnp" d="'+d+'" stroke="'+T.color+'"'+(T === o.teams[0] && o.teams.length > 1 ? ' stroke-dasharray="7 4"' : '')+'></path>' + (ol ? dots.replace(/<circle (?![^>]*fill="none")/g, '<circle class="lnol" ') : dots);
       ends.push({y: ys(T.end), v: T.end, c: T.color});
     });
     ends.sort(function(a, b){ return a.y - b.y; });
     for(var e = 1; e < ends.length; e++) if(ends[e].y - ends[e-1].y < 14) ends[e].y = ends[e-1].y + 14;
-    ends.forEach(function(en){ out += '<text class="endv" x="'+(tx+6).toFixed(1)+'" y="'+(en.y+4).toFixed(1)+'" style="fill:'+en.c+'">'+o.fmt(en.v)+'</text>'; });
-    var leg = '<div class="lnleg">'+o.teams.map(function(T, ti){ return '<span><i style="'+(ti === 0 && o.teams.length > 1 ? 'background:repeating-linear-gradient(90deg,'+T.color+' 0 6px,transparent 6px 9px)' : 'background:'+T.color)+'"></i>'+teamBadge(T.name, true)+' <b>'+esc(teamAbbr(T.name))+'</b> '+o.fmt(T.end)+(T.note ? ' <small>'+esc(T.note)+'</small>' : '')+'</span>'; }).join('')+'</div>';
+    var txtCol = function(c){ return needsOutline(c) ? 'var(--ink)' : c; };   // team-colored text that would vanish uses the ink color
+    ends.forEach(function(en){ out += '<text class="endv" x="'+(tx+6).toFixed(1)+'" y="'+(en.y+4).toFixed(1)+'" style="fill:'+txtCol(en.c)+'">'+o.fmt(en.v)+'</text>'; });
+    var leg = '<div class="lnleg">'+o.teams.map(function(T, ti){ return '<span><i'+(needsOutline(T.color) ? ' class="lnol"' : '')+' style="'+(ti === 0 && o.teams.length > 1 ? 'background:repeating-linear-gradient(90deg,'+T.color+' 0 6px,transparent 6px 9px)' : 'background:'+T.color)+'"></i>'+teamBadge(T.name, true)+' <b>'+esc(teamAbbr(T.name))+'</b> '+o.fmt(T.end)+(T.note ? ' <small>'+esc(T.note)+'</small>' : '')+'</span>'; }).join('')+'</div>';
     var tbl = o.table ? '<table class="lnqt"><tr><th>'+esc(o.table.label)+'</th>'+o.table.cols.map(function(c){ return '<th>'+c+'</th>'; }).join('')+'</tr>'
-      + o.table.rows.map(function(r){ return '<tr><td><b style="color:'+r[1]+'">'+esc(teamAbbr(r[0]))+'</b></td>'+r[2].map(function(v){ return '<td class="'+(v > 0.05 ? 'pos' : v < -0.05 ? 'neg' : '')+'">'+(v == null ? '—' : o.tfmt(v))+'</td>'; }).join('')+'</tr>'; }).join('')+'</table>' : '';
+      + o.table.rows.map(function(r){ return '<tr><td><b style="color:'+txtCol(r[1])+'">'+esc(teamAbbr(r[0]))+'</b></td>'+r[2].map(function(v){ return '<td class="'+(v > 0.05 ? 'pos' : v < -0.05 ? 'neg' : '')+'">'+(v == null ? '—' : o.tfmt(v))+'</td>'; }).join('')+'</tr>'; }).join('')+'</table>' : '';
     return '<div class="atstrend lnblk"><div class="at-head"><b>'+esc(o.title)+'</b><span>'+o.sub+'</span></div>'+leg
       + '<svg class="cdk" viewBox="0 0 '+W+' '+(Tp+CH+XB+2)+'" role="img" aria-label="'+esc(o.title)+'">'+out+'</svg><div class="lndet" hidden></div><div class="lnhint">Tap a game for who they played and how it went.'+(anyRec && !dense ? ' Ring'+(showRec ? ' and number' : '')+' on each game: the opponent\u2019s record going in \u2014 <b style="color:var(--recw)">blue winning</b>, <b style="color:var(--recl)">red losing</b>, deeper further from .500.' : '')+'</div>'+tbl+(o.after || '')+'</div>';
   }
@@ -2301,7 +2327,7 @@ footer b{color:var(--ink);}
       var T = C[tc[0]] || {r: []}, rs = (T.r || []).filter(function(r){ return r[8] && r[0] >= cutD; });
       if(!rs.length) return;
       var shown = rs.slice(-15);
-      chips += '<div class="tochips"><b style="color:'+tc[1]+'">'+esc(teamAbbr(tc[0]))+'</b>'+(rs.length > 15 ? '<i class="muted">last 15:</i>' : '')+shown.map(function(r){ var m = r[8][2]; return '<span class="'+(m>0?'p':m<0?'n':'z')+'" title="'+esc(fmtDay(r[0])+' '+(r[2]?'vs ':'@ ')+r[1]+': '+K.bw+' '+f0(m))+'">'+esc(oppShort(sport, r[1]))+' <b>'+f0(m)+'</b></span>'; }).join('')+'</div>';
+      chips += '<div class="tochips"><b style="color:'+(needsOutline(tc[1]) ? 'var(--ink)' : tc[1])+'">'+esc(teamAbbr(tc[0]))+'</b>'+(rs.length > 15 ? '<i class="muted">last 15:</i>' : '')+shown.map(function(r){ var m = r[8][2]; return '<span class="'+(m>0?'p':m<0?'n':'z')+'" title="'+esc(fmtDay(r[0])+' '+(r[2]?'vs ':'@ ')+r[1]+': '+K.bw+' '+f0(m))+'">'+esc(oppShort(sport, r[1]))+' <b>'+f0(m)+'</b></span>'; }).join('')+'</div>';
       var rec = function(L_){
         var w = L_.filter(function(r){ return r[3] > r[4]; }).length, d = L_.filter(function(r){ return r[3] === r[4]; }).length, l = L_.length - w - d;
         var su = soc ? w+'-'+d+'-'+l+' W-D-L' : w+'-'+l+' straight up';
@@ -2311,7 +2337,7 @@ footer b{color:var(--ink);}
       var net = rs.reduce(function(s, r){ return s + r[8][2]; }, 0);
       var won = kindOf === 'mlb' ? 'Made fewer errors in ' : kindOf === 'soccer' ? 'Won more corners in ' : 'Won the turnover battle in ';
       var lost = kindOf === 'mlb' ? 'more in ' : kindOf === 'soccer' ? 'fewer in ' : 'lost it in ';
-      notes += '<li><b style="color:'+tc[1]+'">'+esc(teamAbbr(tc[0]))+'</b> '+K.bw+' '+f0(net)+' in '+rs.length+' games. '+won+plus.length+(plus.length ? ' ('+rec(plus)+')' : '')+', '+lost+minus.length+(minus.length ? ' ('+rec(minus)+')' : '')+'.</li>';
+      notes += '<li><b style="color:'+(needsOutline(tc[1]) ? 'var(--ink)' : tc[1])+'">'+esc(teamAbbr(tc[0]))+'</b> '+K.bw+' '+f0(net)+' in '+rs.length+' games. '+won+plus.length+(plus.length ? ' ('+rec(plus)+')' : '')+', '+lost+minus.length+(minus.length ? ' ('+rec(minus)+')' : '')+'.</li>';
     });
     var cut = cutD ? ' · counted from the season’s start' : '';
     var dots = soc ? 'big dot = each match' : 'big dot = each game, small dots = after each '+QN+(kindOf === 'football' || kindOf === 'bball' ? ' (play-by-play split, scaled to the box score)' : kindOf === 'mlb' ? ' of the game (play-by-play)' : '');
@@ -2488,7 +2514,7 @@ footer b{color:var(--ink);}
         labs.push({x: gx, y: gy, up: up, cls: 'opl'+dk, color: color, t: (r[4]?'':'@')+teamAbbr(r[1]), rec: r[6] || '', last: i === n-1});
       });
       var lx = xs(n-1, n), ly = ys(cs[cs.length-1]);
-      return {line: '<path class="ln'+dk+'" d="'+path+'" stroke="'+color+'"></path>', marks: qd+dots, opp: labs,
+      return {line: (needsOutline(color) ? '<path class="ln'+dk+' lnhalo" d="'+path+'"></path>' : '')+'<path class="ln'+dk+'" d="'+path+'" stroke="'+color+'"></path>', marks: needsOutline(color) ? (qd+dots).replace(/<circle (?![^>]*fill="none")/g, '<circle class="lnol" ') : qd+dots, opp: labs,
         label: [ly, '<text class="endl" x="'+(lx+10).toFixed(1)+'" y="@Y@">'+esc(teamAbbr(team))+' '+fmtSigned(cs[cs.length-1])+'</text>']};
     };
     var sa = series(A, ca, qa, gc[0], g.away, ch), sh = series(H, ch, qh, gc[1], g.home, ca);
