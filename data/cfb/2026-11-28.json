@@ -2,7 +2,7 @@
   "date": "2026-11-28",
   "weekday": "Saturday",
   "sport": "cfb",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-11-28T13:24:36Z",
   "auditChanges": [
     "Duke @ Wake Forest (3:30 PM ET): Ledger pick removed, now skip (off-gap); PD/g and Yds/play corrected to verified season figures (ESPN).",
@@ -98,16 +98,7 @@
           "result": "miss"
         }
       ],
-      "time": "12:00 PM ET",
-      "final": true,
-      "gradedFields": [
-        "altCover",
-        "altSpreadReturn",
-        "awayScore",
-        "homeScore",
-        "pickCover",
-        "pickSpreadReturn"
-      ]
+      "time": "12:00 PM ET"
     },
     {
       "altBlowoutCheck": "Neither team is coming off a win by 17+ points last week (Boston College lost; Miami won by 8), so the blowout-win regression check does not apply to either side.",
@@ -187,16 +178,7 @@
           "result": "hit"
         }
       ],
-      "time": "12:00 PM ET",
-      "final": true,
-      "gradedFields": [
-        "altCover",
-        "altSpreadReturn",
-        "awayScore",
-        "homeScore",
-        "pickCover",
-        "pickSpreadReturn"
-      ]
+      "time": "12:00 PM ET"
     },
     {
       "altBlowoutCheck": "Louisville's last game was a 32-point win (42-10 over Pittsburgh), meeting the 17+ threshold. Checked against today's opponent Kentucky: Kentucky is not favored today (+3, fails condition 2); Kentucky ranks 12th in takeaways forced (just outside top 10), 74th in points allowed, and 91st in pass defense (fails condition 3). With 2 of 5 conditions failing and no box-score detail available for the remaining three, the check does not fire.",
@@ -274,16 +256,7 @@
           "result": "hit"
         }
       ],
-      "time": "12:00 PM ET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickCover",
-        "pickReturn",
-        "pickSpreadReturn"
-      ]
+      "time": "12:00 PM ET"
     },
     {
       "altBlowoutCheck": "Wake Forest's last game was a 21-point win (50-29 over Georgia Tech), meeting the 17+ threshold. Checked against today's opponent Duke: Duke is not favored today (+14.5, fails condition 2); Duke ranks 73rd in takeaways forced, 11th in points allowed (close but outside top 5), and 49th in pass defense (fails condition 3). With 2 of 5 conditions failing, the check does not fire.",
@@ -350,14 +323,7 @@
         "Yds/play 6.0 (35th) vs 7.4 (1st) \u00b7 25-pt gap (below 30 screen)",
         "QB eff 125.0 vs 173.9 (Eget vs Lopez)"
       ],
-      "time": "3:30 PM ET",
-      "final": true,
-      "gradedFields": [
-        "altCover",
-        "altSpreadReturn",
-        "awayScore",
-        "homeScore"
-      ]
+      "time": "3:30 PM ET"
     },
     {
       "altBlowoutCheck": "Georgia's last game was a 28-point win (34-6 over South Carolina), meeting the 17+ threshold. Checked against today's opponent Georgia Tech: Georgia Tech is not favored today (+35.5, fails condition 2); Georgia Tech ranks 133rd in takeaways forced, 122nd in points allowed, and 62nd in pass defense (fails condition 3). The check does not fire.",
@@ -439,14 +405,7 @@
           "result": "miss"
         }
       ],
-      "time": "3:30 PM ET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "pickCover",
-        "pickSpreadReturn"
-      ]
+      "time": "3:30 PM ET"
     },
     {
       "altBlowoutCheck": "Neither team is coming off a win by 17+ points last week (Cincinnati +7, BYU +2), so the check does not apply.",
@@ -530,12 +489,7 @@
           "result": "hit"
         }
       ],
-      "time": "3:30 PM ET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "time": "3:30 PM ET"
     },
     {
       "altBlowoutCheck": "Neither team is coming off a win by 17+ points last week, so the check does not apply.",
@@ -569,12 +523,12 @@
       "awayQB": "Cutter Boley",
       "awayQBEff": 145.7,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 21.0,
       "awaySpread": 7.5,
       "awaySpreadOdds": -108,
       "awayYPP": 5.3,
       "confidence": "lean",
-      "correct": null,
+      "correct": true,
       "gameTotal": 52.5,
       "gameTotalOverOdds": -112,
       "gameTotalUnderOdds": -108,
@@ -584,15 +538,15 @@
       "homeQB": "Noah Fifita",
       "homeQBEff": 164.7,
       "homeRank": 16,
-      "homeScore": null,
+      "homeScore": 42.0,
       "homeSpread": -7.5,
       "homeSpreadOdds": -110,
       "homeYPP": 6.2,
       "offGap": 51.82,
       "pick": "Arizona",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": true,
+      "pickReturn": 33.33,
+      "pickSpreadReturn": 90.91,
       "statLines": [
         "unranked vs #16",
         "PD/g +1.8 vs +12.3",
@@ -633,12 +587,12 @@
       "awayQB": "DJ Lagway",
       "awayQBEff": 122.5,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 27.0,
       "awaySpread": 4.5,
       "awaySpreadOdds": -108,
       "awayYPP": 5.2,
       "confidence": "toss-up",
-      "correct": null,
+      "correct": true,
       "gameTotal": 56.5,
       "gameTotalOverOdds": -112,
       "gameTotalUnderOdds": -108,
@@ -648,15 +602,15 @@
       "homeQB": "Conner Weigman",
       "homeQBEff": 162.8,
       "homeRank": 17,
-      "homeScore": null,
+      "homeScore": 30.0,
       "homeSpread": -4.5,
       "homeSpreadOdds": -112,
       "homeYPP": 6.6,
       "offGap": 65.69,
       "pick": "Houston",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": false,
+      "pickReturn": 50.51,
+      "pickSpreadReturn": -100.0,
       "statLines": [
         "unranked vs #17",
         "PD/g +9.4 vs +10.9",
@@ -677,7 +631,8 @@
           "leans": "Houston",
           "leanPct": 53.6,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         }
       ],
       "time": "9:30 PM ET"
@@ -799,14 +754,7 @@
           "result": "hit"
         }
       ],
-      "time": "12:00 PM ET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "pickCover",
-        "pickSpreadReturn"
-      ]
+      "time": "12:00 PM ET"
     },
     {
       "altBlowoutCheck": "Neither team is coming off a win by 17+ points last week, so the check does not apply.",
@@ -872,12 +820,7 @@
         "Yds/play 6.1 (28th) vs 6.1 (29th) \u00b7 1-pt gap (below 30 screen)",
         "QB eff 150.9 vs 123.5 (Maiava vs Iamaleava)"
       ],
-      "time": "3:30 PM ET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "time": "3:30 PM ET"
     },
     {
       "altBlowoutCheck": "Neither team is coming off a win by 17+ points last week (both lost), so the check does not apply.",
@@ -889,7 +832,7 @@
       "altCategoryTally": "4-0",
       "altConfidence": "lean",
       "altCorrect": null,
-      "altCover": null,
+      "altCover": true,
       "altPick": "Indiana",
       "altReasons": [
         "Scoring margin: Indiana +17.4 PD/g favors Indiana",
@@ -898,7 +841,7 @@
         "Matchup splits: Purdue 5.3 Yds/play (94th) vs Indiana 6.7 (11th) favors Indiana"
       ],
       "altReturn": null,
-      "altSpreadReturn": null,
+      "altSpreadReturn": 92.59,
       "altTrendCheck": "Purdue lost to Wisconsin 10-42 (32-point margin, meets the 11+ threshold), but box-score detail needed to confirm the 426+ total-yards condition was not available. Indiana lost to Washington in 2OT (24-27, a 3-point margin, below the 11+ threshold), so pattern A does not apply to Indiana. Marked no data for Purdue's remaining conditions.",
       "altTrendCorrect": null,
       "altTrendCover": null,
@@ -912,7 +855,7 @@
       "awayQB": "Ryan Browne",
       "awayQBEff": 130,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 14.0,
       "awaySpread": 23.5,
       "awaySpreadOdds": -112,
       "awayYPP": 5.3,
@@ -927,15 +870,15 @@
       "homeQB": "Josh Hoover",
       "homeQBEff": 164.1,
       "homeRank": 12,
-      "homeScore": null,
+      "homeScore": 41.0,
       "homeSpread": -23.5,
       "homeSpreadOdds": -108,
       "homeYPP": 6.7,
       "offGap": 60.58,
       "pick": "Indiana",
-      "pickCover": null,
+      "pickCover": true,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": 92.59,
       "statLines": [
         "unranked vs #12",
         "PD/g -7.2 vs +17.4",
@@ -956,7 +899,8 @@
           "leans": "Purdue",
           "leanPct": 53.6,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         }
       ],
       "time": "7:00 PM ET"
@@ -971,7 +915,7 @@
       "altCategoryTally": "4-0",
       "altConfidence": "lean",
       "altCorrect": null,
-      "altCover": null,
+      "altCover": false,
       "altPick": "Oregon",
       "altReasons": [
         "Scoring margin: Oregon +15.4 PD/g favors Oregon",
@@ -980,7 +924,7 @@
         "Matchup splits: Washington 5.5 Yds/play (75th) vs Oregon 6.0 (32nd) favors Oregon"
       ],
       "altReturn": null,
-      "altSpreadReturn": null,
+      "altSpreadReturn": -100.0,
       "altTrendCheck": "Washington won in 2OT over Indiana, so pattern A does not apply. Oregon won by 38 over Michigan State, so pattern A does not apply either. No further box-score detail available for either team. Marked no data.",
       "altTrendCorrect": null,
       "altTrendCover": null,
@@ -994,7 +938,7 @@
       "awayQB": "Demond Williams Jr.",
       "awayQBEff": 138.6,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 33.0,
       "awaySpread": 13.5,
       "awaySpreadOdds": -108,
       "awayYPP": 5.5,
@@ -1009,15 +953,15 @@
       "homeQB": "Dylan Raiola",
       "homeQBEff": 151,
       "homeRank": 14,
-      "homeScore": null,
+      "homeScore": 27.0,
       "homeSpread": -13.5,
       "homeSpreadOdds": -112,
       "homeYPP": 6,
       "offGap": 31.39,
       "pick": "Oregon",
-      "pickCover": null,
+      "pickCover": false,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": -100.0,
       "statLines": [
         "unranked vs #14",
         "PD/g +4.5 vs +15.4",
@@ -1038,7 +982,8 @@
           "leans": "Oregon",
           "leanPct": 57.3,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         }
       ],
       "time": "7:30 PM ET"
@@ -1062,7 +1007,7 @@
         "Matchup splits: Boise State 6.7 Yds/play (10th) vs Colorado State 6.6 (15th) favors Boise State"
       ],
       "altReturn": null,
-      "altSpreadReturn": null,
+      "altSpreadReturn": 0.0,
       "altTrendCheck": "Boise State lost to San Diego State 20-22 (2-point margin, below the 11+ threshold). Colorado State lost to Fresno State 42-49 (7-point margin, below the 11+ threshold). Pattern A does not apply to either; no further box-score detail available. Marked no data.",
       "altTrendCorrect": null,
       "altTrendCover": null,
@@ -1076,7 +1021,7 @@
       "awayQB": "Maddux Madsen",
       "awayQBEff": 156.6,
       "awayRank": 22,
-      "awayScore": null,
+      "awayScore": 49.0,
       "awaySpread": -21,
       "awaySpreadOdds": -115,
       "awayYPP": 6.7,
@@ -1091,7 +1036,7 @@
       "homeQB": "Hauss Hejny",
       "homeQBEff": 165.2,
       "homeRank": null,
-      "homeScore": null,
+      "homeScore": 28.0,
       "homeSpread": 21,
       "homeSpreadOdds": -105,
       "homeYPP": 6.6,
@@ -1172,16 +1117,7 @@
         "Yds/play 5.0 (112th) vs 6.0 (33rd) \u00b7 58-pt gap",
         "QB eff 139.0 vs 154.5 (Mateer vs Simmons)"
       ],
-      "time": "4:15 PM ET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickCover",
-        "pickReturn",
-        "pickSpreadReturn"
-      ]
+      "time": "4:15 PM ET"
     },
     {
       "altBlowoutCheck": "Neither team is coming off a win by 17+ points last week, so the check does not apply.",
@@ -1215,7 +1151,7 @@
       "awayQB": "George MacIntyre",
       "awayQBEff": 125.4,
       "awayRank": 7,
-      "awayScore": null,
+      "awayScore": 26.0,
       "awaySpread": -13.5,
       "awaySpreadOdds": -110,
       "awayYPP": 5.3,
@@ -1230,7 +1166,7 @@
       "homeQB": "Jared Curtis",
       "homeQBEff": 129.3,
       "homeRank": null,
-      "homeScore": null,
+      "homeScore": 12.0,
       "homeSpread": 13.5,
       "homeSpreadOdds": -110,
       "homeYPP": 5,
@@ -1280,7 +1216,7 @@
       "awayQB": "Byrum Brown",
       "awayQBEff": 132,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 30.0,
       "awaySpread": 15.5,
       "awaySpreadOdds": -112,
       "awayYPP": 5.4,
@@ -1295,15 +1231,15 @@
       "homeQB": "Keelon Russell",
       "homeQBEff": 162.8,
       "homeRank": 6,
-      "homeScore": null,
+      "homeScore": 23.0,
       "homeSpread": -15.5,
       "homeSpreadOdds": -108,
       "homeYPP": 6.2,
       "offGap": 45.26,
       "pick": "Alabama",
-      "pickCover": null,
+      "pickCover": false,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": -100.0,
       "statLines": [
         "unranked vs #6",
         "PD/g +5.1 vs +19.6",
@@ -1415,14 +1351,8 @@
           "result": "hit"
         }
       ],
-      "time": "2:00 PM ET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "pickCover",
-        "pickSpreadReturn"
-      ]
+      "time": "2:00 PM ET"
     }
-  ]
+  ],
+  "scoredAt": "2026-11-29T10:28:16.743993+00:00"
 }

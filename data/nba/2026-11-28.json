@@ -2,7 +2,7 @@
   "date": "2026-11-28",
   "weekday": "Saturday",
   "sport": "nba",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-11-28T16:22:42Z",
   "auditChanges": [
     "Orlando Magic @ Washington Wizards (5:00 PM ET): injury facts corrected from the ESPN injury report; tally 1-0 -> 2-2; Second Opinion pass -> pass.",
@@ -300,11 +300,6 @@
           "against": false,
           "result": "miss"
         }
-      ],
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
       ]
     },
     {
@@ -634,16 +629,7 @@
       "statsCorrect": true,
       "statsReturn": 216.0,
       "statsCover": true,
-      "statsSpreadReturn": 90.09,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "statsCorrect",
-        "statsCover",
-        "statsReturn",
-        "statsSpreadReturn"
-      ]
+      "statsSpreadReturn": 90.09
     },
     {
       "altCategoryTally": "2-3",
@@ -669,7 +655,7 @@
       "awayMoneyline": 119,
       "awayNetRtg": -3.3,
       "awayPDpg": -4.4,
-      "awayScore": null,
+      "awayScore": 107.0,
       "awaySpread": 2.5,
       "awaySpreadOdds": -105,
       "confidence": "skip",
@@ -681,7 +667,7 @@
       "homeMoneyline": -141,
       "homeNetRtg": -6,
       "homePDpg": -6.2,
-      "homeScore": null,
+      "homeScore": 108.0,
       "homeSpread": -2.5,
       "homeSpreadOdds": -115,
       "injuries": {
@@ -1149,7 +1135,8 @@
           "pct": 52.6,
           "leans": "Indiana Pacers",
           "leanPct": 52.6,
-          "against": false
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -1163,7 +1150,8 @@
           "pct": 59.4,
           "leans": "Chicago Bulls",
           "leanPct": 59.4,
-          "against": false
+          "against": false,
+          "result": "hit"
         }
       ],
       "time": "8:00 PM ET",
@@ -1177,7 +1165,13 @@
           "backtest": "64.1% unders, 59-33 (2018-19 and 2021-22 to now); unseen 17-8; 2024-now 19-13"
         }
       ],
-      "totalsCheck": "Rule 21: Chicago Bulls lost the last meeting at home by 19 (Indiana Pacers 145 @ Chicago Bulls 126, 2026-04-02); tonight the underdog with the better record."
+      "totalsCheck": "Rule 21: Chicago Bulls lost the last meeting at home by 19 (Indiana Pacers 145 @ Chicago Bulls 126, 2026-04-02); tonight the underdog with the better record.",
+      "statsCorrect": true,
+      "statsReturn": 102.0,
+      "statsCover": true,
+      "statsSpreadReturn": 90.91,
+      "totalsCorrect": true,
+      "totalsReturn": 90.91
     },
     {
       "altCategoryTally": "2-2",
@@ -1203,7 +1197,7 @@
       "awayMoneyline": -561,
       "awayNetRtg": 2.7,
       "awayPDpg": 2.6,
-      "awayScore": null,
+      "awayScore": 111.0,
       "awaySpread": -11.5,
       "awaySpreadOdds": -110,
       "confidence": "solid",
@@ -1215,7 +1209,7 @@
       "homeMoneyline": 420,
       "homeNetRtg": -11.2,
       "homePDpg": -11.4,
-      "homeScore": null,
+      "homeScore": 119.0,
       "homeSpread": 11.5,
       "homeSpreadOdds": -110,
       "injuries": {
@@ -1261,9 +1255,9 @@
       },
       "netRtgGap": 62.07,
       "pick": "Oklahoma City Thunder",
-      "pickCover": null,
+      "pickCover": false,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -1662,7 +1656,8 @@
           "pct": 40.0,
           "leans": "Oklahoma City Thunder",
           "leanPct": 60.0,
-          "against": true
+          "against": true,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -1676,17 +1671,22 @@
           "pct": 57.1,
           "leans": "Oklahoma City Thunder",
           "leanPct": 57.1,
-          "against": false
+          "against": false,
+          "result": "miss"
         }
       ],
       "time": "8:00 PM ET",
-      "totalsLine": 222.5
+      "totalsLine": 222.5,
+      "statsCorrect": null,
+      "statsReturn": null,
+      "statsCover": false,
+      "statsSpreadReturn": -100.0
     },
     {
       "altCategoryTally": "0-5",
       "altConfidence": "strong",
       "altCorrect": null,
-      "altCover": null,
+      "altCover": true,
       "altPick": "Houston Rockets",
       "altReasons": [
         "Scoring margin: Philadelphia's best player Joel Embiid is out, so Philadelphia's PD/g can't count for Philadelphia per the star-out rule; Houston's own PD/g (+8.1, 5th-best NetRtg in the league) stands on its own -- favors Houston Rockets.",
@@ -1700,13 +1700,13 @@
         "Matchup splits: No specific verified unit-vs-unit mismatch identified -- neutral."
       ],
       "altReturn": null,
-      "altSpreadReturn": null,
+      "altSpreadReturn": 90.91,
       "auditNote": "Injury facts corrected: Philadelphia's absences are Embiid, LeBron James and Jaylen Brown -- Paul George is not on the injury report. The cluster and the star-out rule still hold, so the Second Opinion pick (Houston, strong) and the Ledger skip are unchanged.",
       "away": "Philadelphia 76ers",
       "awayMoneyline": 396,
       "awayNetRtg": 2.1,
       "awayPDpg": 3.2,
-      "awayScore": null,
+      "awayScore": 93.0,
       "awaySpread": 12.5,
       "awaySpreadOdds": -110,
       "confidence": "skip",
@@ -1718,7 +1718,7 @@
       "homeMoneyline": -521,
       "homeNetRtg": 8.4,
       "homePDpg": 8.1,
-      "homeScore": null,
+      "homeScore": 131.0,
       "homeSpread": -12.5,
       "homeSpreadOdds": -110,
       "injuries": {
@@ -2017,7 +2017,8 @@
           "record": "120-82",
           "says": "back",
           "team": "Houston Rockets",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         },
         {
           "against": false,
@@ -2031,7 +2032,8 @@
           "record": "807-694",
           "says": "back",
           "team": "Houston Rockets",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         },
         {
           "against": false,
@@ -2045,11 +2047,13 @@
           "record": "876-778",
           "says": "fade",
           "team": "Philadelphia 76ers",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         }
       ],
       "time": "8:30 PM ET",
       "totalsLine": 220.5
     }
-  ]
+  ],
+  "scoredAt": "2026-11-29T10:28:19.048029+00:00"
 }

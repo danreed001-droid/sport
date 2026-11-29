@@ -2,7 +2,7 @@
   "date": "2026-11-28",
   "weekday": "Saturday",
   "sport": "ncaab",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-11-28T16:22:42Z",
   "games": [
     {
@@ -28,7 +28,7 @@
       "awayMoneyline": 170,
       "awayPDpg": 13.4,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 69.0,
       "awaySpread": 4.5,
       "awaySpreadOdds": -111,
       "confidence": "skip",
@@ -40,7 +40,7 @@
       "homeMoneyline": -205,
       "homePDpg": 12.7,
       "homeRank": 25,
-      "homeScore": null,
+      "homeScore": 96.0,
       "homeSpread": -4.5,
       "homeSpreadOdds": -109,
       "lineMove": {
@@ -91,7 +91,8 @@
           "leans": "Louisville Cardinals",
           "leanPct": 53.0,
           "against": true,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -106,10 +107,12 @@
           "leans": "Creighton Bluejays",
           "leanPct": 54.0,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         }
       ],
       "time": "10:30 PM ET"
     }
-  ]
+  ],
+  "scoredAt": "2026-11-29T10:28:20.702985+00:00"
 }
