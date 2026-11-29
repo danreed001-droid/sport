@@ -331,7 +331,7 @@
       "awayMoneyline": 186,
       "awayNetRtg": -8.2,
       "awayPDpg": -9,
-      "awayScore": null,
+      "awayScore": 118.0,
       "awaySpread": 5.5,
       "awaySpreadOdds": -102,
       "confidence": "skip",
@@ -343,7 +343,7 @@
       "homeMoneyline": -224,
       "homeNetRtg": -10.3,
       "homePDpg": -9.8,
-      "homeScore": null,
+      "homeScore": 116.0,
       "homeSpread": -5.5,
       "homeSpreadOdds": -119,
       "injuries": {
@@ -595,7 +595,8 @@
           "pct": 53.7,
           "leans": "Brooklyn Nets",
           "leanPct": 53.7,
-          "against": false
+          "against": false,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -609,7 +610,8 @@
           "pct": 59.4,
           "leans": "Charlotte Hornets",
           "leanPct": 59.4,
-          "against": false
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -623,11 +625,25 @@
           "pct": 53.0,
           "leans": "Charlotte Hornets",
           "leanPct": 53.0,
-          "against": false
+          "against": false,
+          "result": "miss"
         }
       ],
       "time": "6:00 PM ET",
-      "totalsLine": 212.5
+      "totalsLine": 212.5,
+      "statsCorrect": true,
+      "statsReturn": 216.0,
+      "statsCover": true,
+      "statsSpreadReturn": 90.09,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "statsCorrect",
+        "statsCover",
+        "statsReturn",
+        "statsSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "2-3",
