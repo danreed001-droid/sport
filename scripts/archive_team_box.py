@@ -5,7 +5,11 @@ lines (the user's ask, 2026-11-29). Basketball (NBA, and NCAAB games of teams
 that have been on our slates) the same with rebounds in place of yards
 (2026-11-29): box-score `totalRebounds` and `totalTurnovers` (team turnovers
 included), quarters (NCAAB halves) from the play-by-play's rebound and
-turnover plays.
+turnover plays. MLB (2026-11-29): hits and errors, by innings 1-3 / 4-6 /
+7-9+ from the play-by-play (hits to the batting team, an error to the team in
+the field; ESPN tags a play with the fielding team; play-by-play hits are
+scaled to the box score's). Soccer: shots on target and corners won (box score only,
+no halves), matches of clubs that have been on our slates.
 
 Writes data/raw/team_box/<sport>.json:
   {event id: {team: [total yards, turnovers, [yards Q1..], [turnovers Q1..]]}}
@@ -26,8 +30,11 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib import espn, props, store  # noqa: E402
 
 OUT = os.path.join(store.REPO_ROOT, "data", "raw", "team_box")
-SPORTS = {"nfl": "2026-09-01", "cfb": "2026-08-20", "nba": "2026-10-20", "ncaab": "2026-11-01"}
-NPER = {"nfl": 4, "cfb": 4, "nba": 4, "ncaab": 2}
+SPORTS = {"nfl": "2026-09-01", "cfb": "2026-08-20", "nba": "2026-10-20", "ncaab": "2026-11-01",
+          "mlb": "2026-03-25", "soccer": "2026-07-01"}
+NPER = {"nfl": 4, "cfb": 4, "nba": 4, "ncaab": 2, "mlb": 3}
+HITS = {"Single", "Double", "Triple", "Home Run"}
+URLP = {"soccer": "soccer/all"}
 MAX_FETCH = int(os.environ.get("TEAM_BOX_MAX", "300"))
 OFFENSE = {"Rush", "Pass Reception", "Pass Incompletion", "Sack", "Passing Touchdown", "Rushing Touchdown",
            "Pass Interception Return", "Interception", "Interception Return Touchdown", "Fumble Recovery (Own)",
@@ -66,6 +73,64 @@ def parse_bball(d, sport):
     return out or {"skip": True}
 
 
+def parse_mlb(d):
+    """{team: [hits, errors, [hits by thirds], [errors by thirds]]} from an MLB summary."""
+    comp = ((d.get("header") or {}).get("competitions") or [{}])[0]
+    if not ((comp.get("status") or {}).get("type") or {}).get("completed"):
+        return None
+    out, ids = {}, {}
+    for c in comp.get("competitors") or []:
+        name = (c.get("team") or {}).get("displayName")
+        ids[str((c.get("team") or {}).get("id"))] = name
+        out[name] = [_n(c.get("hits")), _n(c.get("errors")), [0.0] * 3, [0] * 3]
+    names, errs = list(out), []
+    for p in d.get("plays") or []:
+        # ESPN puts the team in the field on a play (checked against the box score's hits)
+        field = ids.get(str((p.get("team") or {}).get("id")))
+        if field not in out:
+            continue
+        bat = next((n for n in names if n != field), None)
+        third = min(2, (max(1, int(((p.get("period") or {}).get("number")) or 1)) - 1) // 3)
+        typ = (p.get("type") or {}).get("text") or ""
+        if typ in HITS and bat:
+            out[bat][2][third] += 1
+        if "error" in (p.get("text") or "").lower() and typ not in HITS and "Pitch" not in typ:
+            errs.append((third, field, bat))
+    # ESPN's team on an error play isn't consistent: use whichever way round matches
+    # the box score's errors, else put each team's errors in the last third
+    for pick in (1, 2):
+        tally = {n: [0, 0, 0] for n in names}
+        for third, f, b in errs:
+            tally[f if pick == 1 else b][third] += 1
+        if all(sum(tally[n]) == (out[n][1] or 0) for n in names):
+            for n in names:
+                out[n][3] = tally[n]
+            break
+    else:
+        for n in names:
+            out[n][3] = [0, 0, int(out[n][1] or 0)]
+    return out or {"skip": True}
+
+
+def parse_soccer(d):
+    """{team: [shots on target, corners won, [], []]} from a soccer summary (no halves)."""
+    comp = ((d.get("header") or {}).get("competitions") or [{}])[0]
+    if not ((comp.get("status") or {}).get("type") or {}).get("completed"):
+        return None
+    out = {}
+    for t in (d.get("boxscore") or {}).get("teams") or []:
+        st = {x.get("name"): x.get("displayValue") for x in t.get("statistics") or []}
+        if st.get("shotsOnTarget") is None:
+            continue
+        out[(t.get("team") or {}).get("displayName")] = [_n(st.get("shotsOnTarget")), _n(st.get("wonCorners")), [], []]
+    return out if len(out) == 2 else {"skip": True}
+
+
+def _norm(n):
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFKD", n or "") if not unicodedata.combining(c)).lower().replace(".", "").strip()
+
+
 def slate_teams(sport):
     """Every team that has been on one of our slates for this sport (NCAAB: only those games are fetched)."""
     import glob
@@ -83,6 +148,10 @@ def slate_teams(sport):
 def parse(d, sport="nfl"):
     if sport in ("nba", "ncaab"):
         return parse_bball(d, sport)
+    if sport == "mlb":
+        return parse_mlb(d)
+    if sport == "soccer":
+        return parse_soccer(d)
     """{team: [yards, turnovers, [q yards x4], [q turnovers x4]]} from an ESPN summary, or None if not final."""
     comp = ((d.get("header") or {}).get("competitions") or [{}])[0]
     if not ((comp.get("status") or {}).get("type") or {}).get("completed"):
@@ -121,14 +190,14 @@ def main():
                 dates = json.load(f).get("dates") or {}
         except (OSError, ValueError):
             continue
-        keep = slate_teams(sport) if sport == "ncaab" else None
+        keep = {_norm(n) for n in slate_teams(sport)} if sport in ("ncaab", "soccer") else None
         todo = [str(r[4]) for d in sorted(dates) if d >= start for r in dates[d]
                 if len(r) > 6 and r[5] is not None and str(r[4]) not in have
-                and (keep is None or r[0] in keep or r[1] in keep)]
+                and (keep is None or _norm(r[0]) in keep or _norm(r[1]) in keep)]
         got = 0
         for eid in todo[:MAX_FETCH]:
             try:
-                d = session.get(f"https://site.api.espn.com/apis/site/v2/sports/{props.espn_path(sport)}/summary?event={eid}",
+                d = session.get(f"https://site.api.espn.com/apis/site/v2/sports/{URLP.get(sport) or props.espn_path(sport)}/summary?event={eid}",
                                 timeout=25).json()
             except Exception as exc:  # noqa: BLE001
                 print(f"{sport} {eid}: {exc.__class__.__name__}")

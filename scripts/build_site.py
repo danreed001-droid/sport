@@ -561,10 +561,11 @@ _TEAM_BOX = {}
 def _yards_turnovers(sport, eid, me, opp):
     """[net yards, [net yards Q1..Q4], turnover margin, [margin Q1..Q4]] for one
     team in one football game (basketball: net rebounds in place of yards, NCAAB
-    by half) (data/raw/team_box/<sport>.json, archive_team_box.py),
+    by half; MLB net hits and error margin by thirds; soccer net shots on target
+    and net corners, no halves) (data/raw/team_box/<sport>.json, archive_team_box.py),
     else None. The play-by-play's quarter yards are scaled to the box-score totals;
     quarter turnovers that don't add up to the box score's are settled in Q4."""
-    if sport not in ("nfl", "cfb", "nba", "ncaab"):
+    if sport not in ("nfl", "cfb", "nba", "ncaab", "mlb", "soccer"):
         return None
     if sport not in _TEAM_BOX:
         try:
@@ -576,6 +577,8 @@ def _yards_turnovers(sport, eid, me, opp):
     a, b = e.get(me), e.get(opp)
     if not a or not b or a[0] is None or b[0] is None or a[1] is None or b[1] is None:
         return None
+    if sport == "soccer":   # shots on target, corners won: both "net", no halves saved
+        return [round(a[0] - b[0]), None, int((a[1] or 0) - (b[1] or 0)), None]
     n = len(a[2])
     def scaled(t):
         s_ = sum(t[2])

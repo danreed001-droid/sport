@@ -145,7 +145,7 @@ jobs:
         continue-on-error: true
         run: python scripts/archive_schedule.py
 
-      - name: Save football team yards and turnovers by quarter (net yards / turnover lines)
+      - name: Save team stats by quarter for the second trend chart (football yards/turnovers, basketball rebounds/turnovers, MLB hits/errors, soccer shots on target/corners)
         continue-on-error: true
         run: python scripts/archive_team_box.py
 
