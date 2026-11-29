@@ -145,6 +145,10 @@ jobs:
         continue-on-error: true
         run: python scripts/archive_schedule.py
 
+      - name: Save football team yards and turnovers by quarter (net yards / turnover lines)
+        continue-on-error: true
+        run: python scripts/archive_team_box.py
+
       - name: Save MLB player box scores (Team strength injury adjustment)
         continue-on-error: true
         run: python scripts/archive_mlb_player_box.py

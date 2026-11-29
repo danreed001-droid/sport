@@ -469,6 +469,11 @@ details.rules-tbl th{color:var(--muted);font-weight:600;}
 .abwrap .at-head{padding-right:170px;}
 @media (max-width:600px){.abtog{position:static;margin:4px 0 6px;} .abwrap .at-head{padding-right:0;}}
 .cdwrap{position:relative;} .cdctl{position:absolute;right:0;top:0;z-index:1;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;} .cdctl button{font-size:11.5px;padding:3px 9px;}
+.lnp{fill:none;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;} .lntn{stroke:var(--muted);stroke-dasharray:3 4;}
+.lnleg{display:flex;flex-wrap:wrap;gap:6px 16px;margin:6px 0 2px;font-size:13px;} .lnleg span{display:inline-flex;align-items:center;gap:5px;} .lnleg i{display:inline-block;width:16px;height:3px;border-radius:2px;} .lnleg small{color:var(--muted);}
+.lnqt{width:100%;min-width:0;border-collapse:collapse;font-size:12px;margin-top:4px;} .lnqt th{color:var(--muted);font-weight:600;text-align:right;padding:3px 6px;background:none;text-transform:none;letter-spacing:0;font-family:inherit;font-size:11.5px;} .lnqt th:first-child,.lnqt td:first-child{text-align:left;} .lnqt td{text-align:right;padding:3px 6px;border-top:1px solid var(--rule-2);} .lnqt td.pos{color:var(--win);} .lnqt td.neg{color:var(--loss);}
+.lnblk{margin-top:14px;} .tochips{display:flex;flex-wrap:wrap;gap:3px;align-items:center;margin:6px 0 0;font-size:10.5px;} .tochips > b{width:36px;font-size:11px;} .tochips span{border-radius:5px;padding:1px 5px;background:var(--rule-2);color:var(--muted);} .tochips span.p{background:color-mix(in oklab, var(--win) 25%, transparent);color:var(--win);} .tochips span.n{background:color-mix(in oklab, var(--loss) 25%, transparent);color:var(--loss);}
+.tonotes{margin:8px 0 0;padding-left:18px;font-size:12px;color:var(--ink);} .tonotes li{margin:3px 0;}
 .cdwrap .m-cats{display:none;} html.cdats .cdwrap .m-cats{display:block;} html.cdats .cdwrap .m-cpd{display:none;}
 .cdwrap .at-head{padding-right:330px;}
 @media (max-width:600px){.cdctl{position:static;margin:4px 0 6px;justify-content:flex-start;} .cdwrap .at-head{padding-right:0;}}
@@ -2098,10 +2103,157 @@ footer b{color:var(--ink);}
     var rg = cdRange();
     var ctl = '<div class="cdctl"><div class="segctl cdrng" role="group" aria-label="Date range">'
       + CD_RANGES.map(function(r){ return '<button type="button" data-cdr="'+r[0]+'" aria-pressed="'+(r[0]===rg)+'">'+r[1]+'</button>'; }).join('')+'</div>'
-      + (soc ? '' : '<div class="segctl cdtog" role="group" aria-label="Candles show"><button type="button" data-cd="pd" aria-pressed="'+(!ats)+'">'+(sport==='mlb'?'Run':isSoc?'Goal':'Point')+' diff</button><button type="button" data-cd="ats" aria-pressed="'+ats+'">'+(sport==='mlb'?'Run line':isSoc?'Moneyline':'ATS')+'</button></div>')
+      + (soc ? '' : '<div class="segctl cdtog" role="group" aria-label="Trend shows"><button type="button" data-cd="pd" aria-pressed="'+(!ats)+'">'+(sport==='mlb'?'Run':isSoc?'Goal':'Point')+' diff</button><button type="button" data-cd="ats" aria-pressed="'+ats+'">'+(sport==='mlb'?'Run line':isSoc?'Moneyline':'ATS')+'</button></div>')
       + '</div>';
-    if(soc) return ctl + cdBuild(sport, g, C[g.away], C[g.home], false);
-    return ctl + '<div class="m-cpd">'+cdBuild(sport, g, C[g.away], C[g.home], false)+'</div><div class="m-cats">'+cdBuild(sport, g, C[g.away], C[g.home], true)+'</div>';
+    var fbx = (sport === 'nfl' || sport === 'cfb') ? fbLines(sport, g) : '';
+    if(soc) return ctl + lnBuild(sport, g, C[g.away], C[g.home], false) + fbx;
+    return ctl + '<div class="m-cpd">'+lnBuild(sport, g, C[g.away], C[g.home], false)+'</div><div class="m-cats">'+lnBuild(sport, g, C[g.away], C[g.home], true)+'</div>' + fbx;
+  }
+  // ---- running lines (2026-11-29, the user's ask: replace the candles with both
+  // teams' running lines, by quarter, spaced by game; plus net yards and turnovers
+  // for football). One slot per game (G1, G2...), its quarters evenly inside it.
+  function lnChart(o){
+    // o: {title, sub, fmt, teams: [{name, color, start, end, rows: [{has, pts: [values after each period], v, tip}]}], table, after}
+    var PH = window.innerWidth < 600, W = 600, L = PH ? 54 : 44, R = PH ? 64 : 52, Tp = 16, CH = PH ? 230 : 180, XB = PH ? 24 : 16;
+    var N = Math.max.apply(null, o.teams.map(function(t){ return t.rows.length; }).concat([1])) + 1;
+    var xOf = function(i, f){ return L + (i + f) / N * (W - L - R); };
+    var vals = [0]; o.teams.forEach(function(t){ vals.push(t.start, t.end); t.rows.forEach(function(k){ vals.push.apply(vals, k.pts.concat([k.v])); }); });
+    var mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals), span = Math.max(mx - mn, o.minSpan || 4);
+    var steps = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 2500, 5000], step = steps.filter(function(x){ return span / x <= 5; })[0] || 10000;
+    var lo = Math.floor((mn - span*0.05) / step) * step, hi = Math.ceil((mx + span*0.05) / step) * step;
+    var ys = function(v){ return Tp + (hi - v) / (hi - lo) * CH; };
+    var out = '';
+    for(var t = lo; t <= hi + 1e-9; t += step){
+      var y = ys(t);
+      out += '<line class="'+(Math.abs(t) < 1e-9 ? 'zero0' : 'grid0')+'" x1="'+L+'" x2="'+(W-R)+'" y1="'+y.toFixed(1)+'" y2="'+y.toFixed(1)+'"></line><text class="yl" x="'+(L-5)+'" y="'+(y+4).toFixed(1)+'" text-anchor="end">'+o.fmt(t)+'</text>';
+    }
+    var every = N > 24 ? 5 : N > 12 ? 2 : 1;
+    // game labels under each game's dot (the end of its slot)
+    for(var i = 0; i < N - 1; i++) if((i + 1) % every === 0 || every === 1) out += '<text class="xl" x="'+xOf(i, 1).toFixed(1)+'" y="'+(Tp+CH+XB-4)+'" text-anchor="middle">G'+(i+1)+'</text>';
+    var tx = xOf(N - 1, 0.6);
+    out += '<line class="lntn" x1="'+tx.toFixed(1)+'" x2="'+tx.toFixed(1)+'" y1="'+Tp+'" y2="'+(Tp+CH)+'"></line><text class="xl" x="'+tx.toFixed(1)+'" y="'+(Tp-5)+'" text-anchor="middle">tonight</text>';
+    var ends = [];
+    o.teams.forEach(function(T){
+      var d = 'M'+xOf(0, 0).toFixed(1)+','+ys(T.start).toFixed(1), dots = '';
+      T.rows.forEach(function(k, i){
+        var np = k.has ? k.pts.length : 0;
+        if(np) k.pts.forEach(function(v, j){ d += ' L'+xOf(i, (j+1)/np).toFixed(1)+','+ys(v).toFixed(1); });
+        else d += ' L'+xOf(i, 1).toFixed(1)+','+ys(k.v).toFixed(1);
+        if(np > 1) k.pts.slice(0, -1).forEach(function(v, j){ dots += '<circle class="lnq" cx="'+xOf(i, (j+1)/np).toFixed(1)+'" cy="'+ys(v).toFixed(1)+'" r="'+(PH?2.6:2)+'" fill="'+T.color+'"></circle>'; });
+        dots += '<g><title>'+esc(k.tip)+'</title><circle cx="'+xOf(i, 1).toFixed(1)+'" cy="'+ys(k.v).toFixed(1)+'" r="'+(PH?6:4.5)+'" '+(k.has ? 'fill="'+T.color+'"' : 'fill="var(--surface)" stroke="'+T.color+'" stroke-width="1.6"')+'></circle></g>';
+      });
+      d += ' L'+tx.toFixed(1)+','+ys(T.end).toFixed(1);
+      out += '<path class="lnp" d="'+d+'" stroke="'+T.color+'"></path>' + dots;
+      ends.push({y: ys(T.end), v: T.end, c: T.color});
+    });
+    ends.sort(function(a, b){ return a.y - b.y; });
+    for(var e = 1; e < ends.length; e++) if(ends[e].y - ends[e-1].y < 14) ends[e].y = ends[e-1].y + 14;
+    ends.forEach(function(en){ out += '<text class="endv" x="'+(tx+6).toFixed(1)+'" y="'+(en.y+4).toFixed(1)+'" style="fill:'+en.c+'">'+o.fmt(en.v)+'</text>'; });
+    var leg = '<div class="lnleg">'+o.teams.map(function(T){ return '<span><i style="background:'+T.color+'"></i>'+teamBadge(T.name, true)+' <b>'+esc(teamAbbr(T.name))+'</b> '+o.fmt(T.end)+(T.note ? ' <small>'+esc(T.note)+'</small>' : '')+'</span>'; }).join('')+'</div>';
+    var tbl = o.table ? '<table class="lnqt"><tr><th>'+esc(o.table.label)+'</th>'+o.table.cols.map(function(c){ return '<th>'+c+'</th>'; }).join('')+'</tr>'
+      + o.table.rows.map(function(r){ return '<tr><td><b style="color:'+r[1]+'">'+esc(teamAbbr(r[0]))+'</b></td>'+r[2].map(function(v){ return '<td class="'+(v > 0.05 ? 'pos' : v < -0.05 ? 'neg' : '')+'">'+(v == null ? '—' : o.tfmt(v))+'</td>'; }).join('')+'</tr>'; }).join('')+'</table>' : '';
+    return '<div class="atstrend lnblk"><div class="at-head"><b>'+esc(o.title)+'</b><span>'+o.sub+'</span></div>'+leg
+      + '<svg class="cdk" viewBox="0 0 '+W+' '+(Tp+CH+XB+2)+'" role="img" aria-label="'+esc(o.title)+'">'+out+'</svg>'+tbl+(o.after || '')+'</div>';
+  }
+  function lnBuild(sport, g, A, H, ATS){
+    var soc = sport==='soccer' || sport==='epl', ML = ATS && soc, mlb = sport==='mlb';
+    var unit = mlb ? 'run' : soc ? 'goal' : 'point', RL = ML ? 'moneyline' : mlb ? 'run line' : 'spread';
+    var mlPay = function(ml){ return ml > 0 ? ml : 10000 / -ml; };
+    var gc = gameColors(g), tonight = (DATA.slate && DATA.slate.date) || todayStr();
+    var dayN = function(d){ return Math.floor(Date.parse(d+'T00:00:00Z')/864e5); };
+    var dayS = function(n){ return new Date(n*864e5).toISOString().slice(0,10); };
+    var fmt0 = function(v){ v = Math.round(v*10)/10; return (v>0?'+':v<0?'−':'')+Math.abs(v); };
+    var fmt = ML ? function(v){ v = Math.round(v); return (v>0?'+':v<0?'−':'')+'$'+Math.abs(v); } : fmt0;
+    var nReg = sport==='ncaab' ? 2 : mlb ? 9 : 4;
+    var pName = mlb ? 'inning' : qName(sport), pLab = function(j){ return mlb ? 'Inn '+(j+1) : qLabel(sport, j); };
+    var rDays = (CD_RANGES.filter(function(r){ return r[0] === cdRange(); })[0] || [0,0,0])[2];
+    var cutD = rDays ? dayS(dayN(tonight) - rDays) : '';
+    // periods: football/NBA quarters, NCAAB halves, MLB innings grouped in threes; overtime folded into the last
+    var groups = mlb ? [[0,3],[3,6],[6,99]] : null;
+    var fold = function(q){ if(!q || !q.length) return null; var a = q.slice(0, nReg); if(q.length > nReg) a[nReg-1] += q.slice(nReg).reduce(function(x, y){ return x + y; }, 0);
+      if(!groups) return a; return groups.map(function(gp){ return a.slice(gp[0], gp[1]).reduce(function(x, y){ return x + y; }, 0); }); };
+    var nP = groups ? 3 : nReg, cols = mlb ? ['1–3','4–6','7–9'] : nReg === 2 ? ['1st half','2nd half'] : ['Q1','Q2','Q3','Q4'];
+    var qsum = [[], []];
+    var team = function(T, name, col, ti){
+      var cum = T ? (ATS ? T.a0 : T.c0) : 0, rows = [], start = null;
+      ((T && T.r) || []).forEach(function(r){
+        var mg = r[3] - r[4], sp = r[6], ml = ML ? r[7] : null, has = !ATS || (ML ? ml != null : sp != null);
+        var dl = !has ? 0 : ML ? (mg > 0 ? mlPay(ml) : -100) : mg + (ATS ? sp : 0);
+        var q = (has && !ML) ? fold(r[5]) : null, pts = [];
+        if(q){ var run = cum; q.forEach(function(x){ run += x + (ATS ? sp / q.length : 0); pts.push(run); }); pts[pts.length-1] = cum + dl; }
+        else pts = [cum + dl];
+        if(r[0] >= cutD){
+          if(start == null) start = cum;
+          if(q && has) qsum[ti].push(q.map(function(x){ return x + (ATS ? sp / q.length : 0); }));
+          var res = mg > 0 ? 'won' : mg < 0 ? 'lost' : 'tied';
+          var tip = name+' — '+fmtDay(r[0])+' '+(r[2]===2?'neutral vs ':r[2]?'vs ':'@ ')+r[1]+': '+res+' '+Math.max(r[3],r[4])+'-'+Math.min(r[3],r[4])
+            + (ML ? (ml != null ? ', moneyline '+sgn(ml)+' → '+(mg > 0 ? 'won '+fmt(mlPay(ml)) : 'lost $100') : ', no moneyline saved (flat)')
+               : sp != null ? ', '+RL+' '+sgn(sp)+(ATS ? ' → '+(dl>0?'covered by '+fmt0(dl):dl<0?'missed by '+fmt0(-dl):'push') : '') : (ATS ? ', no '+RL+' saved (flat)' : ''))
+            + ' · running '+fmt(cum + dl)+(r[5] && r[5].length && has && !ML ? ' · by '+pName+': '+r[5].map(function(x, j){ return pLab(j)+' '+fmt0(x); }).join(', ') : '');
+          rows.push({has: has, pts: has ? pts : [], v: cum + dl, tip: tip});
+        }
+        cum += dl;
+      });
+      return {name: name, color: col, start: start == null ? cum : start, end: cum, rows: rows};
+    };
+    var TA = team(A, g.away, gc[0], 0), TH = team(H, g.home, gc[1], 1);
+    var avg = function(L_){ if(!L_.length) return cols.map(function(){ return null; }); return cols.map(function(c, j){ return L_.reduce(function(s, x){ return s + (x[j] || 0); }, 0) / L_.length; }); };
+    var title = ML ? 'Moneyline trend' : ATS ? (mlb ? 'Run line trend' : 'ATS trend') : (mlb ? 'Run' : soc ? 'Goal' : 'Point')+' differential';
+    var sub = (ML ? 'running profit from $100 on the team to win each match at its closing moneyline' : ATS ? 'running cover margin (margin + closing '+RL+'); hollow dot = no '+RL+' saved, flat' : 'running '+unit+'s scored − allowed')
+      + ' · big dot = each game'+(soc ? '' : ', small dots = after each '+(mlb ? 'third of the game' : pName))+(cutD ? ' · counted from the season’s start' : '');
+    return lnChart({title: title, sub: sub, fmt: fmt, minSpan: ML ? 300 : soc ? 2 : 10, teams: [TA, TH],
+      table: soc ? null : {label: ATS ? 'avg cover a '+(mlb ? 'third' : pName) : 'avg margin a '+(mlb ? 'third' : pName), cols: cols, rows: [[g.away, gc[0], avg(qsum[0])], [g.home, gc[1], avg(qsum[1])]]}, tfmt: fmt0});
+  }
+  // football: net yards and turnover margin, the same running lines (row[8] from build_site.py)
+  function fbLines(sport, g){
+    var C = (DATA.pdCandles || {})[sport]; if(!C) return '';
+    var gc = gameColors(g), tonight = (DATA.slate && DATA.slate.date) || todayStr();
+    var dayN = function(d){ return Math.floor(Date.parse(d+'T00:00:00Z')/864e5); };
+    var dayS = function(n){ return new Date(n*864e5).toISOString().slice(0,10); };
+    var rDays = (CD_RANGES.filter(function(r){ return r[0] === cdRange(); })[0] || [0,0,0])[2];
+    var cutD = rDays ? dayS(dayN(tonight) - rDays) : '';
+    var f0 = function(v){ v = Math.round(v); return (v>0?'+':v<0?'−':'')+Math.abs(v); };
+    var f1 = function(v){ v = Math.round(v*10)/10; return (v>0?'+':v<0?'−':'')+Math.abs(v); };
+    var any = false;
+    var build = function(kind){
+      var qs = [[], []];
+      var teams = [[g.away, gc[0]], [g.home, gc[1]]].map(function(tc, ti){
+        var T = C[tc[0]] || {r: []}, cum = 0, rows = [], start = null, gp = 0, tk = 0, gv = 0;
+        (T.r || []).forEach(function(r){
+          var x = r[8], has = !!x, tot = has ? (kind === 'y' ? x[0] : x[2]) : 0, q = has ? (kind === 'y' ? x[1] : x[3]) : null;
+          if(has) any = true;
+          var pts = []; if(has){ var run = cum; q.forEach(function(v){ run += v; pts.push(run); }); pts[pts.length-1] = cum + tot; }
+          if(r[0] >= cutD){
+            if(start == null) start = cum;
+            if(has){ qs[ti].push(q); gp++; }
+            rows.push({has: has, pts: pts, v: cum + tot, tip: tc[0]+' — '+fmtDay(r[0])+' '+(r[2]===2?'neutral vs ':r[2]?'vs ':'@ ')+r[1]+': '+(has ? (kind === 'y' ? 'net yards '+f0(tot)+' (by quarter '+q.map(f0).join(', ')+')' : 'turnover margin '+f0(tot)+(q.some(function(v){ return v; }) ? ' (by quarter '+q.map(f0).join(', ')+')' : '')) : 'no box score saved')+' · running '+f0(cum + tot)});
+          }
+          cum += tot;
+        });
+        return {name: tc[0], color: tc[1], start: start == null ? cum : start, end: cum, rows: rows, note: kind === 'y' && gp ? f0((cum - (start || 0)) / gp)+' a game' : ''};
+      });
+      var avg = function(L_){ return [0,1,2,3].map(function(j){ return L_.length ? L_.reduce(function(s, x){ return s + x[j]; }, 0) / L_.length : null; }); };
+      return {teams: teams, table: {label: kind === 'y' ? 'avg net yards a quarter' : 'avg TO margin a quarter', cols: ['Q1','Q2','Q3','Q4'], rows: [[g.away, gc[0], avg(qs[0])], [g.home, gc[1], avg(qs[1])]]}};
+    };
+    var Y = build('y'), TO = build('t');
+    if(!any) return '';
+    // turnover chips and notes: each game's margin, and how the team did winning / losing the turnover battle
+    var chips = '', notes = '';
+    [[g.away, gc[0]], [g.home, gc[1]]].forEach(function(tc){
+      var T = C[tc[0]] || {r: []}, rs = (T.r || []).filter(function(r){ return r[8] && r[0] >= cutD; });
+      if(!rs.length) return;
+      chips += '<div class="tochips"><b style="color:'+tc[1]+'">'+esc(teamAbbr(tc[0]))+'</b>'+rs.map(function(r){ var m = r[8][2]; return '<span class="'+(m>0?'p':m<0?'n':'z')+'" title="'+esc(fmtDay(r[0])+' '+(r[2]?'vs ':'@ ')+r[1]+': turnover margin '+f0(m))+'">'+esc(teamAbbr(r[1]))+' <b>'+f0(m)+'</b></span>'; }).join('')+'</div>';
+      var rec = function(L_){ var w = L_.filter(function(r){ return r[3] > r[4]; }).length, c = L_.filter(function(r){ return r[6] != null; }), cv = c.filter(function(r){ return r[3] - r[4] + r[6] > 0; }).length;
+        return w+'-'+(L_.length - w)+' straight up, '+cv+'-'+(c.length - cv)+' ATS'; };
+      var plus = rs.filter(function(r){ return r[8][2] > 0; }), minus = rs.filter(function(r){ return r[8][2] < 0; });
+      var tk = rs.reduce(function(s, r){ return s + Math.max(0, r[8][2]); }, 0);
+      var net = rs.reduce(function(s, r){ return s + r[8][2]; }, 0);
+      notes += '<li><b style="color:'+tc[1]+'">'+esc(teamAbbr(tc[0]))+'</b> turnover margin '+f0(net)+' in '+rs.length+' games. Won the turnover battle in '+plus.length+(plus.length ? ' ('+rec(plus)+')' : '')+', lost it in '+minus.length+(minus.length ? ' ('+rec(minus)+')' : '')+'.</li>';
+    });
+    var cut = cutD ? ' · counted from the season’s start' : '';
+    return lnChart({title: 'Net yards', sub: 'running yards gained − allowed · big dot = each game, small dots = after each quarter (play-by-play split, scaled to the box score)'+cut, fmt: f0, minSpan: 100, teams: Y.teams, table: Y.table, tfmt: f0})
+      + lnChart({title: 'Turnover margin', sub: 'running takeaways − giveaways · big dot = each game, small dots = after each quarter'+cut, fmt: f0, minSpan: 4, teams: TO.teams, table: TO.table, tfmt: f1,
+          after: chips + (notes ? '<ul class="tonotes">'+notes+'</ul>' : '')});
   }
   function cdBuild(sport, g, A, H, ATS){
     var soc = sport==='soccer' || sport==='epl', fb = sport==='nfl' || sport==='cfb';

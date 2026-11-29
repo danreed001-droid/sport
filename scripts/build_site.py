@@ -449,8 +449,8 @@ def pd_candles(slate_date, slate_sports):
                         q = [round(y - x) if me else round(x - y) for x, y in zip(r[7], r[8])]
                     else:
                         q = quarters(sport, d, {"away": r[0], "home": r[1]}, "home" if me else "away", False)
-                    rows.append([d, r[0] if me else r[1], 2 if str(r[4]) in (_neutral_map().get(sport) or {}) else me, pf, pa, q, sp]
-                                + ([ml] if sport == "soccer" else []))
+                    rows.append([d, r[0] if me else r[1], 2 if str(r[4]) in (_neutral_map().get(sport) or {}) else me, pf, pa, q, sp,
+                                 ml, _yards_turnovers(sport, str(r[4]), r[1] if me else r[0], r[0] if me else r[1])])
             if rows or c0:
                 res[t] = {"c0": round(c0, 1), "a0": round(a0, 1), "r": rows}
         if res:
@@ -550,6 +550,37 @@ def tag_neutral(rows, sport_key, date_key, game_key):
 def tagged_plays(plays):
     tag_neutral(plays, "s", "d", "g")
     return plays
+
+
+_TEAM_BOX = {}
+
+
+def _yards_turnovers(sport, eid, me, opp):
+    """[net yards, [net yards Q1..Q4], turnover margin, [margin Q1..Q4]] for one
+    team in one football game (data/raw/team_box/<sport>.json, archive_team_box.py),
+    else None. The play-by-play's quarter yards are scaled to the box-score totals;
+    quarter turnovers that don't add up to the box score's are settled in Q4."""
+    if sport not in ("nfl", "cfb"):
+        return None
+    if sport not in _TEAM_BOX:
+        try:
+            with open(os.path.join(store.REPO_ROOT, "data", "raw", "team_box", f"{sport}.json"), encoding="utf-8") as f:
+                _TEAM_BOX[sport] = json.load(f)
+        except (OSError, ValueError):
+            _TEAM_BOX[sport] = {}
+    e = _TEAM_BOX[sport].get(eid) or {}
+    a, b = e.get(me), e.get(opp)
+    if not a or not b or a[0] is None or b[0] is None or a[1] is None or b[1] is None:
+        return None
+    def scaled(t):
+        s_ = sum(t[2])
+        return [x / s_ * t[0] for x in t[2]] if s_ > 0 else [t[0] / 4] * 4
+    qa, qb = scaled(a), scaled(b)
+    qy = [round(x - y, 1) for x, y in zip(qa, qb)]
+    tom = int(b[1] - a[1])
+    qt = [int(y - x) for x, y in zip(a[3], b[3])]
+    qt[3] += tom - sum(qt)
+    return [round(a[0] - b[0]), qy, tom, qt]
 
 
 def _home_flag(sport, date_str, g, side):

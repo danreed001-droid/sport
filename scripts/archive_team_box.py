@@ -1,0 +1,99 @@
+#!/usr/bin/env python3
+"""Each finished NFL and college football game's team yards and turnovers, in
+total and by quarter, for the cards' "Net yards" and "Turnover margin" running
+lines (the user's ask, 2026-11-29).
+
+Writes data/raw/team_box/<sport>.json:
+  {event id: {team: [total yards, turnovers, [yards Q1..], [turnovers Q1..]]}}
+Totals are ESPN's box score (`totalYards`, `turnovers`). The quarter split
+comes from the play-by-play: each offensive play's yards (rushes, passes,
+sacks; not kicks, returns or penalties) and each turnover, credited to the
+drive's offense; build_site.py scales a team's quarter yards to its box-score
+total (the play-by-play runs up to ~150 yards off it). Overtime is folded into
+the fourth quarter. Every finished game in data/raw/schedule/<sport>.json, once;
+at most MAX_FETCH a sport a run (env TEAM_BOX_MAX). Scoring run, after
+archive_schedule.py.
+"""
+import json
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from lib import espn, props, store  # noqa: E402
+
+OUT = os.path.join(store.REPO_ROOT, "data", "raw", "team_box")
+SPORTS = {"nfl": "2026-09-01", "cfb": "2026-08-20"}
+MAX_FETCH = int(os.environ.get("TEAM_BOX_MAX", "300"))
+OFFENSE = {"Rush", "Pass Reception", "Pass Incompletion", "Sack", "Passing Touchdown", "Rushing Touchdown",
+           "Pass Interception Return", "Interception", "Interception Return Touchdown", "Fumble Recovery (Own)",
+           "Fumble Recovery (Opponent)", "Fumble Return Touchdown", "Fumble", "Safety", "Pass"}
+
+
+def _n(v):
+    try:
+        return float(str(v).split("-")[0])
+    except (TypeError, ValueError):
+        return None
+
+
+def parse(d):
+    """{team: [yards, turnovers, [q yards x4], [q turnovers x4]]} from an ESPN summary, or None if not final."""
+    comp = ((d.get("header") or {}).get("competitions") or [{}])[0]
+    if not ((comp.get("status") or {}).get("type") or {}).get("completed"):
+        return None
+    out = {}
+    for t in (d.get("boxscore") or {}).get("teams") or []:
+        name = (t.get("team") or {}).get("displayName")
+        st = {x.get("name"): x.get("displayValue") for x in t.get("statistics") or []}
+        out[name] = [_n(st.get("totalYards")), _n(st.get("turnovers")), [0.0] * 4, [0] * 4]
+    for dr in (d.get("drives") or {}).get("previous") or []:
+        off = (dr.get("team") or {}).get("displayName")
+        if off not in out:
+            continue
+        for p in dr.get("plays") or []:
+            q = min(4, max(1, int(((p.get("period") or {}).get("number")) or 1))) - 1
+            typ = (p.get("type") or {}).get("text") or ""
+            if typ in OFFENSE and not p.get("isPenalty"):
+                out[off][2][q] += float(p.get("statYardage") or 0)
+            if p.get("isTurnover"):
+                out[off][3][q] += 1
+    return out or {"skip": True}
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    session = espn.make_session()
+    for sport, start in SPORTS.items():
+        path = os.path.join(OUT, f"{sport}.json")
+        try:
+            with open(path, encoding="utf-8") as f:
+                have = json.load(f)
+        except (OSError, ValueError):
+            have = {}
+        try:
+            with open(os.path.join(store.REPO_ROOT, "data", "raw", "schedule", f"{sport}.json"), encoding="utf-8") as f:
+                dates = json.load(f).get("dates") or {}
+        except (OSError, ValueError):
+            continue
+        todo = [str(r[4]) for d in sorted(dates) if d >= start for r in dates[d]
+                if len(r) > 6 and r[5] is not None and str(r[4]) not in have]
+        got = 0
+        for eid in todo[:MAX_FETCH]:
+            try:
+                d = session.get(f"https://site.api.espn.com/apis/site/v2/sports/{props.espn_path(sport)}/summary?event={eid}",
+                                timeout=25).json()
+            except Exception as exc:  # noqa: BLE001
+                print(f"{sport} {eid}: {exc.__class__.__name__}")
+                continue
+            res = parse(d)
+            if res is not None:
+                have[eid] = res
+                got += 1
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(have, f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+            f.write("\n")
+        print(f"{sport} team box: {got} fetched, {max(0, len(todo) - got)} still to fetch, {len(have)} saved")
+
+
+if __name__ == "__main__":
+    main()
