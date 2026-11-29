@@ -463,6 +463,14 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   ([net yds, [Q1..Q4], TO margin, [Q1..Q4]]) from `scripts/archive_team_box.py`
   (scoring run; `data/raw/team_box/<sport>.json` for nfl/cfb: box-score totals,
   play-by-play quarter splits scaled to them; 2026 backfilled 168 NFL / 877 CFB).
+  Basketball (2026-11-29, the user's ask) gets the same second chart as Net
+  rebounds | Turnovers (NBA quarters, NCAAB halves; `totalRebounds`/
+  `totalTurnovers` with the play-by-play's rebound and turnover plays; NCAAB only
+  games of teams that have been on our slates, `slate_teams`; backfilled 283 NBA /
+  917 NCAAB). Opponents' records going in (row[9], from the schedule rows) ring
+  each game dot on the Point diff / ATS line in `recShade` colors (blue winning,
+  red losing, deeper further from .500), printed over the dot when the slots are
+  wide enough (football; NBA too crowded) and in the tap panel.
   Home games' bars have a white border (`.hm`, every sport, both views and
   tonight's bar; the user's call), with a thin dark ring on the light theme so
   it shows on a light background; a key in the chart's note.
