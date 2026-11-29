@@ -1962,8 +1962,10 @@ footer b{color:var(--ink);}
   // kind 'ats': running cover margin; 'ou': running points over (+) / under (-) the closing total.
   // An opponent's record going in -> a color: blue winning, red losing, deeper
   // the further from .500 (full at .750 / .250); .500 or no games gray.
-  function recShade(rec){
-    var p = (rec || '').split('-').map(Number), gp = (p[0]||0) + (p[1]||0) + (p[2]||0);
+  function recShade(rec, soc){
+    var p = (rec || '').split('-').map(Number);
+    if(soc && p.length === 3) p = [p[0], p[2], p[1]];   // soccer records are W-D-L
+    var gp = (p[0]||0) + (p[1]||0) + (p[2]||0);
     if(!gp || isNaN(gp)) return 'var(--recn)';
     var t = ((p[0] + (p[2]||0)/2) / gp - 0.5) / 0.25, a = Math.round(Math.min(1, Math.abs(t)) * 100);
     return a ? 'color-mix(in oklab, var(--rec'+(t > 0 ? 'w' : 'l')+') '+a+'%, var(--recn))' : 'var(--recn)';
@@ -2110,7 +2112,7 @@ footer b{color:var(--ink);}
       + CD_RANGES.map(function(r){ return '<button type="button" data-cdr="'+r[0]+'" aria-pressed="'+(r[0]===rg)+'">'+r[1]+'</button>'; }).join('')+'</div>'
       + (soc ? '' : '<div class="segctl cdtog" role="group" aria-label="Trend shows"><button type="button" data-cd="pd" aria-pressed="'+(!ats)+'">'+(sport==='mlb'?'Run':isSoc?'Goal':'Point')+' diff</button><button type="button" data-cd="ats" aria-pressed="'+ats+'">'+(sport==='mlb'?'Run line':isSoc?'Moneyline':'ATS')+'</button></div>')
       + '</div>';
-    var fbx = (sport === 'nfl' || sport === 'cfb' || sport === 'nba' || sport === 'ncaab') ? fbLines(sport, g) : '';
+    var fbx = fbLines(sport, g);
     if(soc) return ctl + lnBuild(sport, g, C[g.away], C[g.home], false) + fbx;
     return ctl + '<div class="m-cpd">'+lnBuild(sport, g, C[g.away], C[g.home], false)+'</div><div class="m-cats">'+lnBuild(sport, g, C[g.away], C[g.home], true)+'</div>' + fbx;
   }
@@ -2123,9 +2125,10 @@ footer b{color:var(--ink);}
     var N = Math.max.apply(null, o.teams.map(function(t){ return t.rows.length; }).concat([1])) + 1;
     var xOf = function(i, f){ return L + (i + f) / N * (W - L - R); };
     // the opponents' records as text over each game dot when there's room (else the colored ring only; tap for it)
-    var recFs = PH ? 15 : 11, showRec = (W - L - R) / N >= recFs * 2.3;
+    var dense = N > 40;   // a long season (MLB): small dots, no quarter dots or record rings (tap still works), sparse labels
+    var recFs = PH ? 15 : 11, showRec = !dense && (W - L - R) / N >= recFs * 2.3;
     var anyRec = o.teams.some(function(T){ return T.rows.some(function(k){ return k.rec; }); });
-    var vals = [0]; o.teams.forEach(function(t){ vals.push(t.start, t.end); t.rows.forEach(function(k){ vals.push.apply(vals, k.pts.concat([k.v])); }); });
+    var vals = o.cut ? [] : [0]; o.teams.forEach(function(t){ vals.push(t.start, t.end); t.rows.forEach(function(k){ vals.push.apply(vals, k.pts.concat([k.v])); }); });
     var mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals), span = Math.max(mx - mn, o.minSpan || 4);
     var steps = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 2500, 5000], step = steps.filter(function(x){ return span / x <= 5; })[0] || 10000;
     var lo = Math.floor((mn - span*0.05) / step) * step, hi = Math.ceil((mx + span*0.05) / step) * step;
@@ -2135,7 +2138,7 @@ footer b{color:var(--ink);}
       var y = ys(t);
       out += '<line class="'+(Math.abs(t) < 1e-9 ? 'zero0' : 'grid0')+'" x1="'+L+'" x2="'+(W-R)+'" y1="'+y.toFixed(1)+'" y2="'+y.toFixed(1)+'"></line><text class="yl" x="'+(L-5)+'" y="'+(y+4).toFixed(1)+'" text-anchor="end">'+o.fmt(t)+'</text>';
     }
-    var every = N > 24 ? 5 : N > 12 ? 2 : 1;
+    var every = N > 120 ? 25 : N > 60 ? 10 : N > 24 ? 5 : N > 12 ? 2 : 1;
     // game labels under each game's dot (the end of its slot)
     for(var i = 0; i < N - 1; i++) if((i + 1) % every === 0 || every === 1) out += '<text class="xl" x="'+xOf(i, 1).toFixed(1)+'" y="'+(Tp+CH+XB-4)+'" text-anchor="middle">G'+(i+1)+'</text>';
     var tx = xOf(N - 1, 0.6);
@@ -2153,13 +2156,13 @@ footer b{color:var(--ink);}
         var np = k.has ? k.pts.length : 0;
         if(np) k.pts.forEach(function(v, j){ d += ' L'+xOf(i, (j+1)/np).toFixed(1)+','+ys(v).toFixed(1); });
         else d += ' L'+xOf(i, 1).toFixed(1)+','+ys(k.v).toFixed(1);
-        if(np > 1) k.pts.slice(0, -1).forEach(function(v, j){ dots += '<circle class="lnq" cx="'+xOf(i, (j+1)/np).toFixed(1)+'" cy="'+ys(v).toFixed(1)+'" r="'+(PH?2.6:2)+'" fill="'+T.color+'"></circle>'; });
-        if(k.rec){
-          var rc = recShade(k.rec), other = o.teams.filter(function(T2){ return T2 !== T; })[0], ok = other && other.rows[i], up = !ok || k.v >= ok.v;
+        if(np > 1 && !dense) k.pts.slice(0, -1).forEach(function(v, j){ dots += '<circle class="lnq" cx="'+xOf(i, (j+1)/np).toFixed(1)+'" cy="'+ys(v).toFixed(1)+'" r="'+(PH?2.6:2)+'" fill="'+T.color+'"></circle>'; });
+        if(k.rec && !dense){
+          var rc = recShade(k.rec, o.soc), other = o.teams.filter(function(T2){ return T2 !== T; })[0], ok = other && other.rows[i], up = !ok || k.v >= ok.v;
           dots += '<circle cx="'+xOf(i, 1).toFixed(1)+'" cy="'+ys(k.v).toFixed(1)+'" r="'+(PH?7.5:5.8)+'" fill="none" stroke="'+rc+'" stroke-width="'+(PH?2.6:2)+'"></circle>';
           if(showRec) dots += '<text class="lnrec" x="'+xOf(i, 1).toFixed(1)+'" y="'+(ys(k.v) + (up ? -(PH?13:10) : (PH?25:17))).toFixed(1)+'" text-anchor="middle" style="fill:'+rc+';font-size:'+recFs+'px">'+esc(k.rec)+'</text>';
         }
-        dots += '<g><title>'+esc(k.tip)+'</title><circle cx="'+xOf(i, 1).toFixed(1)+'" cy="'+ys(k.v).toFixed(1)+'" r="'+(PH?4.8:3.6)+'" '+(k.has ? 'fill="'+T.color+'"' : 'fill="var(--surface)" stroke="'+T.color+'" stroke-width="1.6"')+'></circle></g>';
+        dots += '<g><title>'+esc(k.tip)+'</title><circle cx="'+xOf(i, 1).toFixed(1)+'" cy="'+ys(k.v).toFixed(1)+'" r="'+(dense ? (PH?2:1.6) : PH?4.8:3.6)+'" '+(k.has ? 'fill="'+T.color+'"' : 'fill="var(--surface)" stroke="'+T.color+'" stroke-width="1.6"')+'></circle></g>';
       });
       d += ' L'+tx.toFixed(1)+','+ys(T.end).toFixed(1);
       out += '<path class="lnp" d="'+d+'" stroke="'+T.color+'"'+(T === o.teams[0] && o.teams.length > 1 ? ' stroke-dasharray="7 4"' : '')+'></path>' + dots;
@@ -2172,7 +2175,7 @@ footer b{color:var(--ink);}
     var tbl = o.table ? '<table class="lnqt"><tr><th>'+esc(o.table.label)+'</th>'+o.table.cols.map(function(c){ return '<th>'+c+'</th>'; }).join('')+'</tr>'
       + o.table.rows.map(function(r){ return '<tr><td><b style="color:'+r[1]+'">'+esc(teamAbbr(r[0]))+'</b></td>'+r[2].map(function(v){ return '<td class="'+(v > 0.05 ? 'pos' : v < -0.05 ? 'neg' : '')+'">'+(v == null ? '—' : o.tfmt(v))+'</td>'; }).join('')+'</tr>'; }).join('')+'</table>' : '';
     return '<div class="atstrend lnblk"><div class="at-head"><b>'+esc(o.title)+'</b><span>'+o.sub+'</span></div>'+leg
-      + '<svg class="cdk" viewBox="0 0 '+W+' '+(Tp+CH+XB+2)+'" role="img" aria-label="'+esc(o.title)+'">'+out+'</svg><div class="lndet" hidden></div><div class="lnhint">Tap a game for who they played and how it went.'+(anyRec ? ' Ring'+(showRec ? ' and number' : '')+' on each game: the opponent\u2019s record going in \u2014 <b style="color:var(--recw)">blue winning</b>, <b style="color:var(--recl)">red losing</b>, deeper further from .500.' : '')+'</div>'+tbl+(o.after || '')+'</div>';
+      + '<svg class="cdk" viewBox="0 0 '+W+' '+(Tp+CH+XB+2)+'" role="img" aria-label="'+esc(o.title)+'">'+out+'</svg><div class="lndet" hidden></div><div class="lnhint">Tap a game for who they played and how it went.'+(anyRec && !dense ? ' Ring'+(showRec ? ' and number' : '')+' on each game: the opponent\u2019s record going in \u2014 <b style="color:var(--recw)">blue winning</b>, <b style="color:var(--recl)">red losing</b>, deeper further from .500.' : '')+'</div>'+tbl+(o.after || '')+'</div>';
   }
   function lnBuild(sport, g, A, H, ATS){
     var soc = sport==='soccer' || sport==='epl', ML = ATS && soc, mlb = sport==='mlb';
@@ -2210,7 +2213,7 @@ footer b{color:var(--ink);}
                : sp != null ? ', '+RL+' '+sgn(sp)+(ATS ? ' → '+(dl>0?'covered by '+fmt0(dl):dl<0?'missed by '+fmt0(-dl):'push') : '') : (ATS ? ', no '+RL+' saved (flat)' : ''))
             + ' · running '+fmt(cum + dl)+(r[5] && r[5].length && has && !ML ? ' · by '+pName+': '+r[5].map(function(x, j){ return pLab(j)+' '+fmt0(x); }).join(', ') : '');
           var x8 = r[8], at = r[2]===2 ? 'vs ' : r[2] ? 'vs ' : '@ ';
-          var det = '<span class="muted">'+esc(fmtDay(r[0]))+'</span> '+at+'<b>'+esc(r[1])+'</b>'+(r[9] ? ' <b style="color:'+recShade(r[9])+'">('+esc(r[9])+')</b>' : '')+(r[2]===2 ? ' <span class="muted">(neutral)</span>' : '')
+          var det = '<span class="muted">'+esc(fmtDay(r[0]))+'</span> '+at+'<b>'+esc(r[1])+'</b>'+(r[9] ? ' <b style="color:'+recShade(r[9], soc)+'">('+esc(r[9])+(soc ? ' W-D-L' : '')+')</b>' : '')+(r[2]===2 ? ' <span class="muted">(neutral)</span>' : '')
             + ' \u00b7 <span class="'+(mg>0?'pos':mg<0?'neg':'')+'">'+(mg>0?'W':mg<0?'L':'T')+' '+r[3]+'-'+r[4]+'</span>'
             + (ML ? (ml != null ? ' \u00b7 ML '+sgn(ml)+' \u2192 '+(mg > 0 ? '+'+fmt(mlPay(ml)).replace('+','') : '\u2212$100') : ' \u00b7 no moneyline')
                : sp != null ? ' \u00b7 '+RL+' '+sgn(sp)+' \u2192 <span class="'+(mg+sp>0?'pos':mg+sp<0?'neg':'')+'">'+(mg+sp>0?'covered by '+fmt0(mg+sp):mg+sp<0?'missed by '+fmt0(-(mg+sp)):'push')+'</span>' : ' \u00b7 no '+RL)
@@ -2228,22 +2231,34 @@ footer b{color:var(--ink);}
     var title = ML ? 'Moneyline trend' : ATS ? (mlb ? 'Run line trend' : 'ATS trend') : (mlb ? 'Run' : soc ? 'Goal' : 'Point')+' differential';
     var sub = (ML ? 'running profit from $100 on the team to win each match at its closing moneyline' : ATS ? 'running cover margin (margin + closing '+RL+'); hollow dot = no '+RL+' saved, flat' : 'running '+unit+'s scored − allowed')
       + ' · big dot = each game'+(soc ? '' : ', small dots = after each '+(mlb ? 'third of the game' : pName))+(cutD ? ' · counted from the season’s start' : '');
-    return lnChart({title: title, sub: sub, fmt: fmt, minSpan: ML ? 300 : soc ? 2 : 10, teams: [TA, TH],
+    return lnChart({title: title, sub: sub, fmt: fmt, soc: soc, cut: !!cutD, minSpan: ML ? 300 : soc ? 2 : 10, teams: [TA, TH],
       table: soc ? null : {label: ATS ? 'avg cover a '+(mlb ? 'third' : pName) : 'avg margin a '+(mlb ? 'third' : pName), cols: cols, rows: [[g.away, gc[0], avg(qsum[0])], [g.home, gc[1], avg(qsum[1])]]}, tfmt: fmt0});
   }
   // football: net yards and turnover margin, the same running lines (row[8] from build_site.py)
   // a readable short name for an opponent: the pro abbreviation where there is one, else the school without its mascot
   var MASCOT2 = ['Demon Deacons','Red Raiders','Yellow Jackets','Blue Devils','Crimson Tide','Golden Eagles','Tar Heels','Sun Devils','Nittany Lions','Fighting Irish','Horned Frogs','Red Storm','Mean Green','Black Knights','Golden Gophers','Scarlet Knights','Rainbow Warriors','Golden Bears','Golden Hurricane',"Ragin' Cajuns",'Thundering Herd','Green Wave','Blue Raiders','Golden Flashes','Red Wolves','Blue Hens','Fighting Illini','Wolf Pack','Golden Panthers','Big Red','Black Bears','Blue Hose','Red Foxes','Purple Eagles','Golden Lions','Running Rebels','Fighting Hawks','Golden Griffins','Great Danes'];
   function oppShort(sport, name){
-    if(sport === 'nfl' || sport === 'nba') return teamAbbr(name);
+    if(sport === 'nfl' || sport === 'nba' || sport === 'mlb') return teamAbbr(name);
+    if(sport === 'soccer' || sport === 'epl') return String(name || '');
     var n = String(name || ''); for(var i = 0; i < MASCOT2.length; i++){ var m = ' '+MASCOT2[i]; if(n.slice(-m.length) === m) return n.slice(0, -m.length); }
     var w = n.split(' '); return w.length > 1 ? w.slice(0, -1).join(' ') : n;
   }
+  // the second running-line chart (row[8] from build_site.py): football net yards | turnovers,
+  // basketball net rebounds | turnovers, MLB net hits | errors, soccer net shots on target | corners
+  var X2 = {
+    football: {a: 'Net yards', aw: 'yards', asub: 'yards gained − allowed', b: 'Turnover margin', bb: 'Turnovers', bw: 'turnover margin', bsub: 'takeaways − giveaways (opponent’s turnovers − its own)', bat: 'turnover battle', minA: 100, minB: 4},
+    bball: {a: 'Net rebounds', aw: 'rebounds', asub: 'rebounds grabbed − allowed', b: 'Turnover margin', bb: 'Turnovers', bw: 'turnover margin', bsub: 'takeaways − giveaways (opponent’s turnovers − its own)', bat: 'turnover battle', minA: 10, minB: 10},
+    mlb: {a: 'Net hits', aw: 'hits', asub: 'hits − hits allowed', b: 'Error margin', bb: 'Errors', bw: 'error margin', bsub: 'opponent’s errors − its own', bat: 'error count', minA: 10, minB: 4},
+    soccer: {a: 'Net shots on target', aw: 'shots on target', asub: 'shots on target − allowed', b: 'Net corners', bb: 'Corners', bw: 'corner margin', bsub: 'corners won − conceded', bat: 'corner count', minA: 10, minB: 10}
+  };
   function fbLines(sport, g){
     var C = (DATA.pdCandles || {})[sport]; if(!C) return '';
-    // basketball (2026-11-29): rebounds in place of yards; NCAAB by half
-    var BB = sport === 'nba' || sport === 'ncaab', YW = BB ? 'rebounds' : 'yards', NQ = sport === 'ncaab' ? 2 : 4;
-    var QC = NQ === 2 ? ['1st half','2nd half'] : ['Q1','Q2','Q3','Q4'], QL = NQ === 2 ? function(j){ return 'H'+(j+1); } : function(j){ return 'Q'+(j+1); }, QN = NQ === 2 ? 'half' : 'quarter';
+    var kindOf = sport === 'nfl' || sport === 'cfb' ? 'football' : sport === 'nba' || sport === 'ncaab' ? 'bball' : sport === 'mlb' ? 'mlb' : 'soccer';
+    var K = X2[kindOf], soc = kindOf === 'soccer';
+    var NQ = sport === 'ncaab' ? 2 : sport === 'mlb' ? 3 : 4;
+    var QC = soc ? null : NQ === 2 ? ['1st half','2nd half'] : NQ === 3 ? ['1–3','4–6','7–9'] : ['Q1','Q2','Q3','Q4'];
+    var QL = NQ === 2 ? function(j){ return 'H'+(j+1); } : NQ === 3 ? function(j){ return 'Inn '+['1–3','4–6','7–9'][j]; } : function(j){ return 'Q'+(j+1); };
+    var QN = NQ === 2 ? 'half' : NQ === 3 ? 'third' : 'quarter';
     var gc = gameColors(g), tonight = (DATA.slate && DATA.slate.date) || todayStr();
     var dayN = function(d){ return Math.floor(Date.parse(d+'T00:00:00Z')/864e5); };
     var dayS = function(n){ return new Date(n*864e5).toISOString().slice(0,10); };
@@ -2251,53 +2266,60 @@ footer b{color:var(--ink);}
     var cutD = rDays ? dayS(dayN(tonight) - rDays) : '';
     var f0 = function(v){ v = Math.round(v); return (v>0?'+':v<0?'−':'')+Math.abs(v); };
     var f1 = function(v){ v = Math.round(v*10)/10; return (v>0?'+':v<0?'−':'')+Math.abs(v); };
+    var res = function(r){ return r[3]>r[4]?'W':r[3]<r[4]?'L':soc?'D':'T'; };
     var any = false;
     var build = function(kind){
       var qs = [[], []];
       var teams = [[g.away, gc[0]], [g.home, gc[1]]].map(function(tc, ti){
-        var T = C[tc[0]] || {r: []}, cum = 0, rows = [], start = null, gp = 0, tk = 0, gv = 0;
+        var T = C[tc[0]] || {r: []}, cum = 0, rows = [], start = null, gp = 0;
         (T.r || []).forEach(function(r){
-          var x = r[8], has = !!x, tot = has ? (kind === 'y' ? x[0] : x[2]) : 0, q = has ? (kind === 'y' ? x[1] : x[3]) : null;
+          var x = r[8], has = !!x, tot = has ? (kind === 'a' ? x[0] : x[2]) : 0, q = has ? (kind === 'a' ? x[1] : x[3]) : null;
           if(has) any = true;
-          var pts = []; if(has){ var run = cum; q.forEach(function(v){ run += v; pts.push(run); }); pts[pts.length-1] = cum + tot; }
+          var pts = []; if(has && q){ var run = cum; q.forEach(function(v){ run += v; pts.push(run); }); pts[pts.length-1] = cum + tot; } else if(has) pts = [cum + tot];
           if(r[0] >= cutD){
             if(start == null) start = cum;
-            if(has){ qs[ti].push(q); gp++; }
-            var det2 = '<span class="muted">'+esc(fmtDay(r[0]))+'</span> '+(r[2]?'vs ':'@ ')+'<b>'+esc(r[1])+'</b> \u00b7 '+(r[3]>r[4]?'W':r[3]<r[4]?'L':'T')+' '+r[3]+'-'+r[4]
-              + (has ? '<br><span class="muted">'+(kind === 'y' ? 'net '+YW : 'turnover margin')+'</span> <b>'+f0(tot)+'</b> \u00b7 <span class="muted">by '+QN+':</span> '+q.map(function(v, j){ return QL(j)+' '+f0(v); }).join(' \u00b7 ')
-                 + (kind === 'y' ? ' \u00b7 <span class="muted">turnovers</span> '+f0(x[2]) : ' \u00b7 <span class="muted">net '+YW+'</span> '+f0(x[0])) : '<br><span class="muted">no box score saved</span>')
+            if(has){ if(q) qs[ti].push(q); gp++; }
+            var oth = has ? (kind === 'a' ? K.bw+' '+f0(x[2]) : 'net '+K.aw+' '+f0(x[0])) : '';
+            var det2 = '<span class="muted">'+esc(fmtDay(r[0]))+'</span> '+(r[2]===2?'vs ':r[2]?'vs ':'@ ')+'<b>'+esc(r[1])+'</b>'+(r[9] ? ' <b style="color:'+recShade(r[9], soc)+'">('+esc(r[9])+')</b>' : '')+' · '+res(r)+' '+r[3]+'-'+r[4]
+              + (has ? '<br><span class="muted">'+(kind === 'a' ? 'net '+K.aw : K.bw)+'</span> <b>'+f0(tot)+'</b>'+(q ? ' · <span class="muted">by '+QN+':</span> '+q.map(function(v, j){ return QL(j)+' '+f0(v); }).join(' · ') : '')
+                 + ' · <span class="muted">'+oth+'</span>' : '<br><span class="muted">no box score saved</span>')
               + '<br><span class="muted">running after it:</span> '+f0(cum + tot);
-            rows.push({has: has, pts: pts, v: cum + tot, det: det2, tip: tc[0]+' — '+fmtDay(r[0])+' '+(r[2]===2?'neutral vs ':r[2]?'vs ':'@ ')+r[1]+': '+(has ? (kind === 'y' ? 'net '+YW+' '+f0(tot)+' (by '+QN+' '+q.map(f0).join(', ')+')' : 'turnover margin '+f0(tot)+(q.some(function(v){ return v; }) ? ' (by '+QN+' '+q.map(f0).join(', ')+')' : '')) : 'no box score saved')+' · running '+f0(cum + tot)});
+            rows.push({has: has, pts: pts, v: cum + tot, det: det2, rec: r[9] || '', tip: tc[0]+' — '+fmtDay(r[0])+' '+(r[2]===2?'neutral vs ':r[2]?'vs ':'@ ')+r[1]+': '+(has ? (kind === 'a' ? 'net '+K.aw : K.bw)+' '+f0(tot) : 'no box score saved')+' · running '+f0(cum + tot)});
           }
           cum += tot;
         });
-        return {name: tc[0], color: tc[1], start: start == null ? cum : start, end: cum, rows: rows, note: kind === 'y' && gp ? f0((cum - (start || 0)) / gp)+' a game' : ''};
+        return {name: tc[0], color: tc[1], start: start == null ? cum : start, end: cum, rows: rows, note: kind === 'a' && gp ? f1((cum - (start || 0)) / gp)+' a game' : ''};
       });
       var avg = function(L_){ return QC.map(function(c, j){ return L_.length ? L_.reduce(function(s, x){ return s + (x[j] || 0); }, 0) / L_.length : null; }); };
-      return {teams: teams, table: {label: kind === 'y' ? 'avg net '+YW+' a '+QN : 'avg TO margin a '+QN, cols: QC, rows: [[g.away, gc[0], avg(qs[0])], [g.home, gc[1], avg(qs[1])]]}};
+      return {teams: teams, table: QC ? {label: kind === 'a' ? 'avg net '+K.aw+' a '+QN : 'avg '+K.bw+' a '+QN, cols: QC, rows: [[g.away, gc[0], avg(qs[0])], [g.home, gc[1], avg(qs[1])]]} : null};
     };
-    var Y = build('y'), TO = build('t');
+    var A_ = build('a'), B_ = build('b');
     if(!any) return '';
-    // turnover chips and notes: each game's margin, and how the team did winning / losing the turnover battle
+    // chips for the second stat, and how each team did when it won / lost that count
     var chips = '', notes = '';
     [[g.away, gc[0]], [g.home, gc[1]]].forEach(function(tc){
       var T = C[tc[0]] || {r: []}, rs = (T.r || []).filter(function(r){ return r[8] && r[0] >= cutD; });
       if(!rs.length) return;
-      chips += '<div class="tochips"><b style="color:'+tc[1]+'">'+esc(teamAbbr(tc[0]))+'</b>'+rs.map(function(r){ var m = r[8][2]; return '<span class="'+(m>0?'p':m<0?'n':'z')+'" title="'+esc(fmtDay(r[0])+' '+(r[2]?'vs ':'@ ')+r[1]+': turnover margin '+f0(m))+'">'+esc(oppShort(sport, r[1]))+' <b>'+f0(m)+'</b></span>'; }).join('')+'</div>';
-      var rec = function(L_){ var w = L_.filter(function(r){ return r[3] > r[4]; }).length, c = L_.filter(function(r){ return r[6] != null; }), cv = c.filter(function(r){ return r[3] - r[4] + r[6] > 0; }).length;
-        return w+'-'+(L_.length - w)+' straight up, '+cv+'-'+(c.length - cv)+' ATS'; };
+      var shown = rs.slice(-15);
+      chips += '<div class="tochips"><b style="color:'+tc[1]+'">'+esc(teamAbbr(tc[0]))+'</b>'+(rs.length > 15 ? '<i class="muted">last 15:</i>' : '')+shown.map(function(r){ var m = r[8][2]; return '<span class="'+(m>0?'p':m<0?'n':'z')+'" title="'+esc(fmtDay(r[0])+' '+(r[2]?'vs ':'@ ')+r[1]+': '+K.bw+' '+f0(m))+'">'+esc(oppShort(sport, r[1]))+' <b>'+f0(m)+'</b></span>'; }).join('')+'</div>';
+      var rec = function(L_){
+        var w = L_.filter(function(r){ return r[3] > r[4]; }).length, d = L_.filter(function(r){ return r[3] === r[4]; }).length, l = L_.length - w - d;
+        var su = soc ? w+'-'+d+'-'+l+' W-D-L' : w+'-'+l+' straight up';
+        var c = L_.filter(function(r){ return r[6] != null; }), cv = c.filter(function(r){ return r[3] - r[4] + r[6] > 0; }).length;
+        return su + (c.length ? ', '+cv+'-'+(c.length - cv)+(sport === 'mlb' ? ' on the run line' : ' ATS') : ''); };
       var plus = rs.filter(function(r){ return r[8][2] > 0; }), minus = rs.filter(function(r){ return r[8][2] < 0; });
-      var tk = rs.reduce(function(s, r){ return s + Math.max(0, r[8][2]); }, 0);
       var net = rs.reduce(function(s, r){ return s + r[8][2]; }, 0);
-      notes += '<li><b style="color:'+tc[1]+'">'+esc(teamAbbr(tc[0]))+'</b> turnover margin '+f0(net)+' in '+rs.length+' games. Won the turnover battle in '+plus.length+(plus.length ? ' ('+rec(plus)+')' : '')+', lost it in '+minus.length+(minus.length ? ' ('+rec(minus)+')' : '')+'.</li>';
+      var won = kindOf === 'mlb' ? 'Made fewer errors in ' : kindOf === 'soccer' ? 'Won more corners in ' : 'Won the turnover battle in ';
+      var lost = kindOf === 'mlb' ? 'more in ' : kindOf === 'soccer' ? 'fewer in ' : 'lost it in ';
+      notes += '<li><b style="color:'+tc[1]+'">'+esc(teamAbbr(tc[0]))+'</b> '+K.bw+' '+f0(net)+' in '+rs.length+' games. '+won+plus.length+(plus.length ? ' ('+rec(plus)+')' : '')+', '+lost+minus.length+(minus.length ? ' ('+rec(minus)+')' : '')+'.</li>';
     });
     var cut = cutD ? ' · counted from the season’s start' : '';
-    // one chart with a Net yards | Turnovers switch (the user's ask, 2026-11-29), net yards first
+    var dots = soc ? 'big dot = each match' : 'big dot = each game, small dots = after each '+QN+(kindOf === 'football' || kindOf === 'bball' ? ' (play-by-play split, scaled to the box score)' : kindOf === 'mlb' ? ' of the game (play-by-play)' : '');
     var fto = false; try { fto = localStorage.getItem('dl-fbmode') === 'to'; } catch(e){}
     document.documentElement.classList.toggle('fbto', fto);
-    var tog = '<div class="fbctl"><div class="segctl fbtog" role="group" aria-label="Football trend shows"><button type="button" data-fb="yds" aria-pressed="'+(!fto)+'">Net '+YW+'</button><button type="button" data-fb="to" aria-pressed="'+fto+'">Turnovers</button></div></div>';
-    return tog + '<div class="m-fyds">' + lnChart({title: 'Net '+YW, sub: 'running '+YW+(BB ? ' grabbed − allowed' : ' gained − allowed')+' · big dot = each game, small dots = after each '+QN+' (play-by-play split, scaled to the box score)'+cut, fmt: f0, minSpan: BB ? 10 : 100, teams: Y.teams, table: Y.table, tfmt: BB ? f1 : f0})
-      + '</div><div class="m-fto">' + lnChart({title: 'Turnover margin', sub: 'running takeaways − giveaways (opponent’s turnovers − its own) · big dot = each game, small dots = after each '+QN+cut, fmt: f0, minSpan: BB ? 10 : 4, teams: TO.teams, table: TO.table, tfmt: f1,
+    var tog = '<div class="fbctl"><div class="segctl fbtog" role="group" aria-label="Second trend shows"><button type="button" data-fb="yds" aria-pressed="'+(!fto)+'">'+(soc ? 'Shots on target' : K.a)+'</button><button type="button" data-fb="to" aria-pressed="'+fto+'">'+K.bb+'</button></div></div>';
+    return tog + '<div class="m-fyds">' + lnChart({title: K.a, sub: 'running '+K.asub+' · '+dots+cut, cut: !!cutD, fmt: f0, minSpan: K.minA, teams: A_.teams, table: A_.table, tfmt: f1, soc: soc})
+      + '</div><div class="m-fto">' + lnChart({title: K.b, sub: 'running '+K.bsub+' · '+dots+cut, cut: !!cutD, fmt: f0, minSpan: K.minB, teams: B_.teams, table: B_.table, tfmt: f1, soc: soc,
           after: chips + (notes ? '<ul class="tonotes">'+notes+'</ul>' : '')}) + '</div>';
   }
   function cdBuild(sport, g, A, H, ATS){
