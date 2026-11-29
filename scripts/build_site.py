@@ -449,8 +449,11 @@ def pd_candles(slate_date, slate_sports):
                         q = [round(y - x) if me else round(x - y) for x, y in zip(r[7], r[8])]
                     else:
                         q = quarters(sport, d, {"away": r[0], "home": r[1]}, "home" if me else "away", False)
+                    # row[9]: the opponent's record going into the game (archive_schedule.py keeps
+                    # ESPN's record with the result taken back off for a finished game)
                     rows.append([d, r[0] if me else r[1], 2 if str(r[4]) in (_neutral_map().get(sport) or {}) else me, pf, pa, q, sp,
-                                 ml, _yards_turnovers(sport, str(r[4]), r[1] if me else r[0], r[0] if me else r[1])])
+                                 ml, _yards_turnovers(sport, str(r[4]), r[1] if me else r[0], r[0] if me else r[1]),
+                                 r[2] if me else r[3]])
             if rows or c0:
                 res[t] = {"c0": round(c0, 1), "a0": round(a0, 1), "r": rows}
         if res:
@@ -557,10 +560,11 @@ _TEAM_BOX = {}
 
 def _yards_turnovers(sport, eid, me, opp):
     """[net yards, [net yards Q1..Q4], turnover margin, [margin Q1..Q4]] for one
-    team in one football game (data/raw/team_box/<sport>.json, archive_team_box.py),
+    team in one football game (basketball: net rebounds in place of yards, NCAAB
+    by half) (data/raw/team_box/<sport>.json, archive_team_box.py),
     else None. The play-by-play's quarter yards are scaled to the box-score totals;
     quarter turnovers that don't add up to the box score's are settled in Q4."""
-    if sport not in ("nfl", "cfb"):
+    if sport not in ("nfl", "cfb", "nba", "ncaab"):
         return None
     if sport not in _TEAM_BOX:
         try:
@@ -572,14 +576,15 @@ def _yards_turnovers(sport, eid, me, opp):
     a, b = e.get(me), e.get(opp)
     if not a or not b or a[0] is None or b[0] is None or a[1] is None or b[1] is None:
         return None
+    n = len(a[2])
     def scaled(t):
         s_ = sum(t[2])
-        return [x / s_ * t[0] for x in t[2]] if s_ > 0 else [t[0] / 4] * 4
+        return [x / s_ * t[0] for x in t[2]] if s_ > 0 else [t[0] / n] * n
     qa, qb = scaled(a), scaled(b)
     qy = [round(x - y, 1) for x, y in zip(qa, qb)]
     tom = int(b[1] - a[1])
     qt = [int(y - x) for x, y in zip(a[3], b[3])]
-    qt[3] += tom - sum(qt)
+    qt[-1] += tom - sum(qt)
     return [round(a[0] - b[0]), qy, tom, qt]
 
 

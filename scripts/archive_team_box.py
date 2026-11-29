@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """Each finished NFL and college football game's team yards and turnovers, in
 total and by quarter, for the cards' "Net yards" and "Turnover margin" running
-lines (the user's ask, 2026-11-29).
+lines (the user's ask, 2026-11-29). Basketball (NBA, and NCAAB games of teams
+that have been on our slates) the same with rebounds in place of yards
+(2026-11-29): box-score `totalRebounds` and `totalTurnovers` (team turnovers
+included), quarters (NCAAB halves) from the play-by-play's rebound and
+turnover plays.
 
 Writes data/raw/team_box/<sport>.json:
   {event id: {team: [total yards, turnovers, [yards Q1..], [turnovers Q1..]]}}
@@ -22,7 +26,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib import espn, props, store  # noqa: E402
 
 OUT = os.path.join(store.REPO_ROOT, "data", "raw", "team_box")
-SPORTS = {"nfl": "2026-09-01", "cfb": "2026-08-20"}
+SPORTS = {"nfl": "2026-09-01", "cfb": "2026-08-20", "nba": "2026-10-20", "ncaab": "2026-11-01"}
+NPER = {"nfl": 4, "cfb": 4, "nba": 4, "ncaab": 2}
 MAX_FETCH = int(os.environ.get("TEAM_BOX_MAX", "300"))
 OFFENSE = {"Rush", "Pass Reception", "Pass Incompletion", "Sack", "Passing Touchdown", "Rushing Touchdown",
            "Pass Interception Return", "Interception", "Interception Return Touchdown", "Fumble Recovery (Own)",
@@ -36,7 +41,48 @@ def _n(v):
         return None
 
 
-def parse(d):
+def parse_bball(d, sport):
+    """{team: [rebounds, turnovers, [q rebounds], [q turnovers]]} from a basketball summary."""
+    comp = ((d.get("header") or {}).get("competitions") or [{}])[0]
+    if not ((comp.get("status") or {}).get("type") or {}).get("completed"):
+        return None
+    n = NPER[sport]
+    out, ids = {}, {}
+    for t in (d.get("boxscore") or {}).get("teams") or []:
+        name = (t.get("team") or {}).get("displayName")
+        ids[str((t.get("team") or {}).get("id"))] = name
+        st = {x.get("name"): x.get("displayValue") for x in t.get("statistics") or []}
+        out[name] = [_n(st.get("totalRebounds")), _n(st.get("totalTurnovers") or st.get("turnovers")), [0.0] * n, [0] * n]
+    for p in d.get("plays") or []:
+        name = ids.get(str((p.get("team") or {}).get("id")))
+        if name not in out:
+            continue
+        q = min(n, max(1, int(((p.get("period") or {}).get("number")) or 1))) - 1
+        typ = (p.get("type") or {}).get("text") or ""
+        if "Rebound" in typ:
+            out[name][2][q] += 1
+        if "Turnover" in typ:
+            out[name][3][q] += 1
+    return out or {"skip": True}
+
+
+def slate_teams(sport):
+    """Every team that has been on one of our slates for this sport (NCAAB: only those games are fetched)."""
+    import glob
+    names = set()
+    for path in glob.glob(os.path.join(store.REPO_ROOT, "data", sport, "*.json")):
+        try:
+            with open(path, encoding="utf-8") as f:
+                for g in json.load(f).get("games") or []:
+                    names.update(x for x in (g.get("away"), g.get("home")) if x)
+        except (OSError, ValueError):
+            continue
+    return names
+
+
+def parse(d, sport="nfl"):
+    if sport in ("nba", "ncaab"):
+        return parse_bball(d, sport)
     """{team: [yards, turnovers, [q yards x4], [q turnovers x4]]} from an ESPN summary, or None if not final."""
     comp = ((d.get("header") or {}).get("competitions") or [{}])[0]
     if not ((comp.get("status") or {}).get("type") or {}).get("completed"):
@@ -75,8 +121,10 @@ def main():
                 dates = json.load(f).get("dates") or {}
         except (OSError, ValueError):
             continue
+        keep = slate_teams(sport) if sport == "ncaab" else None
         todo = [str(r[4]) for d in sorted(dates) if d >= start for r in dates[d]
-                if len(r) > 6 and r[5] is not None and str(r[4]) not in have]
+                if len(r) > 6 and r[5] is not None and str(r[4]) not in have
+                and (keep is None or r[0] in keep or r[1] in keep)]
         got = 0
         for eid in todo[:MAX_FETCH]:
             try:
@@ -85,7 +133,7 @@ def main():
             except Exception as exc:  # noqa: BLE001
                 print(f"{sport} {eid}: {exc.__class__.__name__}")
                 continue
-            res = parse(d)
+            res = parse(d, sport)
             if res is not None:
                 have[eid] = res
                 got += 1
