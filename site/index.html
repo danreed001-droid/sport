@@ -474,6 +474,7 @@ details.rules-tbl th{color:var(--muted);font-weight:600;}
 .lnqt{width:100%;min-width:0;border-collapse:collapse;font-size:12px;margin-top:4px;} .lnqt th{color:var(--muted);font-weight:600;text-align:right;padding:3px 6px;background:none;text-transform:none;letter-spacing:0;font-family:inherit;font-size:11.5px;} .lnqt th:first-child,.lnqt td:first-child{text-align:left;} .lnqt td{text-align:right;padding:3px 6px;border-top:1px solid var(--rule-2);} .lnqt td.pos{color:var(--win);} .lnqt td.neg{color:var(--loss);}
 .lnblk{margin-top:14px;} .tochips{display:flex;flex-wrap:wrap;gap:3px;align-items:center;margin:6px 0 0;font-size:10.5px;} .tochips > b{width:36px;font-size:11px;} .tochips span{border-radius:5px;padding:1px 5px;background:var(--rule-2);color:var(--muted);} .tochips span.p{background:color-mix(in oklab, var(--win) 25%, transparent);color:var(--win);} .tochips span.n{background:color-mix(in oklab, var(--loss) 25%, transparent);color:var(--loss);}
 .tonotes{margin:8px 0 0;padding-left:18px;font-size:12px;color:var(--ink);} .tonotes li{margin:3px 0;}
+.m-fto{display:none;} html.fbto .m-fto{display:block;} html.fbto .m-fyds{display:none;} .fbctl{display:flex;justify-content:flex-end;margin:16px 0 -4px;}
 .cdwrap .m-cats{display:none;} html.cdats .cdwrap .m-cats{display:block;} html.cdats .cdwrap .m-cpd{display:none;}
 .cdwrap .at-head{padding-right:330px;}
 @media (max-width:600px){.cdctl{position:static;margin:4px 0 6px;justify-content:flex-start;} .cdwrap .at-head{padding-right:0;}}
@@ -2251,9 +2252,13 @@ footer b{color:var(--ink);}
       notes += '<li><b style="color:'+tc[1]+'">'+esc(teamAbbr(tc[0]))+'</b> turnover margin '+f0(net)+' in '+rs.length+' games. Won the turnover battle in '+plus.length+(plus.length ? ' ('+rec(plus)+')' : '')+', lost it in '+minus.length+(minus.length ? ' ('+rec(minus)+')' : '')+'.</li>';
     });
     var cut = cutD ? ' · counted from the season’s start' : '';
-    return lnChart({title: 'Net yards', sub: 'running yards gained − allowed · big dot = each game, small dots = after each quarter (play-by-play split, scaled to the box score)'+cut, fmt: f0, minSpan: 100, teams: Y.teams, table: Y.table, tfmt: f0})
-      + lnChart({title: 'Turnover margin', sub: 'running takeaways − giveaways · big dot = each game, small dots = after each quarter'+cut, fmt: f0, minSpan: 4, teams: TO.teams, table: TO.table, tfmt: f1,
-          after: chips + (notes ? '<ul class="tonotes">'+notes+'</ul>' : '')});
+    // one chart with a Net yards | Turnovers switch (the user's ask, 2026-11-29), net yards first
+    var fto = false; try { fto = localStorage.getItem('dl-fbmode') === 'to'; } catch(e){}
+    document.documentElement.classList.toggle('fbto', fto);
+    var tog = '<div class="fbctl"><div class="segctl fbtog" role="group" aria-label="Football trend shows"><button type="button" data-fb="yds" aria-pressed="'+(!fto)+'">Net yards</button><button type="button" data-fb="to" aria-pressed="'+fto+'">Turnovers</button></div></div>';
+    return tog + '<div class="m-fyds">' + lnChart({title: 'Net yards', sub: 'running yards gained − allowed · big dot = each game, small dots = after each quarter (play-by-play split, scaled to the box score)'+cut, fmt: f0, minSpan: 100, teams: Y.teams, table: Y.table, tfmt: f0})
+      + '</div><div class="m-fto">' + lnChart({title: 'Turnover margin', sub: 'running takeaways − giveaways · big dot = each game, small dots = after each quarter'+cut, fmt: f0, minSpan: 4, teams: TO.teams, table: TO.table, tfmt: f1,
+          after: chips + (notes ? '<ul class="tonotes">'+notes+'</ul>' : '')}) + '</div>';
   }
   function cdBuild(sport, g, A, H, ATS){
     var soc = sport==='soccer' || sport==='epl', fb = sport==='nfl' || sport==='cfb';
@@ -3150,6 +3155,10 @@ footer b{color:var(--ink);}
         var gg = ((((DATA.slate || {}).sports || {})[sp] || {}).games || []).filter(function(x){ return x.id === id; })[0];
         if(gg) w.innerHTML = cdInner(sp, gg);
       }); }
+    var fbt = e.target.closest('.fbtog button');
+    if(fbt){ var fm = fbt.getAttribute('data-fb'); try { localStorage.setItem('dl-fbmode', fm); } catch(err){}
+      document.documentElement.classList.toggle('fbto', fm === 'to');
+      document.querySelectorAll('.fbtog button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-fb') === fm)); }); }
     var cdt = e.target.closest('.cdtog button');
     if(cdt){ var cm = cdt.getAttribute('data-cd'); try { localStorage.setItem('dl-cdmode', cm); } catch(err){}
       document.documentElement.classList.toggle('cdats', cm === 'ats');
