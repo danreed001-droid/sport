@@ -2,7 +2,7 @@
   "date": "2026-11-29",
   "weekday": "Sunday",
   "sport": "soccer",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-11-29T13:11:53Z",
   "auditChanges": [
     "Soccer Dortmund v Leverkusen \u2014 Form reason corrected: Leverkusen are on a three-match winning streak (incl. 2-0 at Dinamo Zagreb), not back-to-back losses. Category now neutral, tally Home 6-0-0 -> Home 5-0-0; strong Dortmund altPick and attack-gap skip unchanged.",
@@ -53,12 +53,7 @@
         "xG/g (net) -0.40 vs +0.70",
         "Keeper save% 73.7 vs 74.4 (Pickford vs Alisson)"
       ],
-      "time": "12:00 PM GMT",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "time": "12:00 PM GMT"
     },
     {
       "altCategoryTally": "Home 1 - Draw 0 - Away 2",
@@ -129,14 +124,7 @@
         "xG/g (net) +0.52 vs -0.47",
         "Keeper save% 76.3 vs 67.9 (Verbruggen vs Horn\u00ed\u010dek)"
       ],
-      "time": "2:05 PM GMT",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ]
+      "time": "2:05 PM GMT"
     },
     {
       "altCategoryTally": "Home 0 - Draw 0 - Away 1",
@@ -208,12 +196,7 @@
         "xG/g (net) +0.16 vs +0.56",
         "Keeper save% 69.0 vs 56.3 (Leno vs Petrovi\u0107)"
       ],
-      "time": "2:05 PM GMT",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "time": "2:05 PM GMT"
     },
     {
       "altCategoryTally": "Home 1 - Draw 0 - Away 2",
@@ -285,14 +268,7 @@
         "xG/g (net) -1.00 vs -0.52 (worst defensive xG in the league for Palace)",
         "Keeper save% 56.0 vs 81.4 (Ben\u00edtez vs Tzolakis)"
       ],
-      "time": "2:05 PM GMT",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ]
+      "time": "2:05 PM GMT"
     },
     {
       "altCategoryTally": "Home 1 - Draw 1 - Away 0",
@@ -363,14 +339,7 @@
         "xG/g (net) +0.01 vs +0.28",
         "Draw rate 27.3% vs 27.3%"
       ],
-      "time": "2:05 PM GMT",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ]
+      "time": "2:05 PM GMT"
     },
     {
       "altCategoryTally": "Home 1 - Draw 0 - Away 0",
@@ -442,12 +411,7 @@
         "xG/g (net) +0.71 vs +0.92",
         "Draw rate 9.1% vs 9.1% (too low for a draw-lean)"
       ],
-      "time": "4:30 PM GMT",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "time": "4:30 PM GMT"
     },
     {
       "altCategoryTally": "Home 2 - Draw 0 - Away 1",
@@ -493,12 +457,7 @@
         "xG/g (net) -0.53 vs -0.11",
         "Keeper save% 71.0 vs 64.4 (Dimitrievski vs Herrera, blended)"
       ],
-      "time": "2:00 PM CET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "time": "2:00 PM CET"
     },
     {
       "altCategoryTally": "Home 3 - Draw 0 - Away 3",
@@ -575,12 +534,7 @@
         "xG/g (net) -0.18 vs +2.25",
         "Keeper save% 70.7 vs 67.6 (Rom\u00e1n vs Joan Garc\u00eda)"
       ],
-      "time": "4:15 PM CET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "time": "4:15 PM CET"
     },
     {
       "altCategoryTally": "Home 3 - Draw 0 - Away 2",
@@ -602,7 +556,7 @@
       "awayGK": "P\u00e9ter Gul\u00e1csi",
       "awayKeeperSavePct": 70,
       "awayMoneyline": 150,
-      "awayScore": null,
+      "awayScore": 2.0,
       "awayStriker": "Georges Mikautadze",
       "awayXGpg": 0.64,
       "competition": "La Liga",
@@ -618,7 +572,7 @@
       "homeGK": "Ionu\u021b Radu",
       "homeKeeperSavePct": 70.6,
       "homeMoneyline": 180,
-      "homeScore": null,
+      "homeScore": 1.0,
       "homeStriker": "Pablo Dur\u00e1n",
       "homeXGpg": -0.15,
       "lineMove": {
@@ -677,7 +631,7 @@
       "awayGK": "Odysseas Vlachodimos",
       "awayKeeperSavePct": 64.3,
       "awayMoneyline": 220,
-      "awayScore": null,
+      "awayScore": 4.0,
       "awayStriker": "Isaac Romero",
       "awayXGpg": -0.06,
       "competition": "La Liga",
@@ -693,7 +647,7 @@
       "homeGK": "\u00c1lex Remiro",
       "homeKeeperSavePct": 66.1,
       "homeMoneyline": 115,
-      "homeScore": null,
+      "homeScore": 2.0,
       "homeStriker": "Jonathan Oskarsson",
       "homeXGpg": -0.15,
       "lineMove": {
@@ -804,14 +758,7 @@
         "xG/g (net) +0.68 vs +1.32",
         "Keeper save% 67.7 vs 77.8 (Backhaus vs Vandevoordt)"
       ],
-      "time": "2:30 PM CET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ]
+      "time": "2:30 PM CET"
     },
     {
       "altCategoryTally": "Home 3 - Draw 0 - Away 1",
@@ -887,17 +834,12 @@
         "xG/g (net) +0.34 vs -0.33",
         "Keeper save% 59.1 vs 64.4 (Baumann vs Dahmen)"
       ],
-      "time": "4:30 PM CET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "time": "4:30 PM CET"
     },
     {
       "altCategoryTally": "Home 5 - Draw 0 - Away 0",
       "altConfidence": "strong",
-      "altCorrect": null,
+      "altCorrect": false,
       "altPick": "Borussia Dortmund",
       "altReasons": [
         "Scoring margin: favors Dortmund (season GD/g +1.0295 vs Leverkusen's +0.659)",
@@ -907,7 +849,7 @@
         "Market: favors Dortmund (pre-match odds show Dortmund's price shortening across books)",
         "Matchup splits: favors Dortmund (lead the all-time head-to-head 17-6-10 in wins-draws-losses)"
       ],
-      "altReturn": null,
+      "altReturn": -100.0,
       "attackGap": 0.14,
       "auditNote": "Leverkusen are on a three-match winning streak, not back-to-back losses, so the Form category is neutral rather than a Dortmund edge; the tally falls to 5-0, which is still a 5+ lead, so the strong Dortmund Second Opinion pick and the attack-gap skip stand.",
       "away": "Bayer Leverkusen",
@@ -916,7 +858,7 @@
       "awayGK": "Mark Flekken",
       "awayKeeperSavePct": 57.5,
       "awayMoneyline": 198,
-      "awayScore": null,
+      "awayScore": 2.0,
       "awayStriker": "Patrik Schick",
       "awayXGpg": 0.58,
       "competition": "Bundesliga",
@@ -932,7 +874,7 @@
       "homeGK": "Gregor Kobel",
       "homeKeeperSavePct": 80,
       "homeMoneyline": 110,
-      "homeScore": null,
+      "homeScore": 1.0,
       "homeStriker": "Serhou Guirassy",
       "homeXGpg": 0.44,
       "lineMove": {
@@ -998,13 +940,6 @@
       "confidence": "toss-up",
       "correct": false,
       "drawMoneyline": 250,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ],
       "home": "Udinese",
       "homeDrawRate": 0.25,
       "homeGDpg": -0.58,
@@ -1096,14 +1031,7 @@
         "xG/g (net) -0.6 vs +0.5",
         "Keeper save% not found for either starter"
       ],
-      "time": "3:00 PM CET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ]
+      "time": "3:00 PM CET"
     },
     {
       "altCategoryTally": "Home 3 - Draw 0 - Away 3",
@@ -1177,17 +1105,12 @@
         "xG/g (net) +1.0 vs 0.0",
         "Keeper save% not found for either starter"
       ],
-      "time": "6:00 PM CET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "time": "6:00 PM CET"
     },
     {
       "altCategoryTally": "Home 5 - Draw 0 - Away 0",
       "altConfidence": "strong",
-      "altCorrect": null,
+      "altCorrect": true,
       "altPick": "Como",
       "altReasons": [
         "Scoring margin: favors Como (season GD/g blend +0.89 vs Juventus's +0.647; Como's attack has stayed consistent with Georgios Douvikas now on an established 6-game starting run up front in place of injured Moise Kean)",
@@ -1195,7 +1118,7 @@
         "Injuries/Lineup (weighted x2 \u2014 multi-player cluster): favors Como (Juventus missing primary creative midfielder Manuel Locatelli long-term after knee surgery and attacker Kenan Y\u0131ld\u0131z with a fractured foot, with Khephren Thuram and Nico Gonz\u00e1lez also out; no current injury report was found for Daniele Rugani)",
         "Matchup splits: favors Como (have swept both meetings this cycle, 2-0 and 2-0)"
       ],
-      "altReturn": null,
+      "altReturn": 100.0,
       "attackGap": 0.3,
       "auditNote": "Juventus's blended GD/g corrected from 0.56 to 0.647 (0.583 this season, 0.711 last) and the injury list corrected \u2014 Rugani is not on a current injury report, but Locatelli, Y\u0131ld\u0131z, Thuram and Gonz\u00e1lez are, so the x2 cluster stands. Scoring margin still favors Como, the 5-0 tally and strong Como pick hold, and attackGap 0.3 still triggers the attack-gap skip.",
       "away": "Juventus",
@@ -1204,7 +1127,7 @@
       "awayGK": "Guglielmo Vicario",
       "awayKeeperSavePct": null,
       "awayMoneyline": 280,
-      "awayScore": null,
+      "awayScore": 0.0,
       "awayStriker": "Nick Woltemade",
       "awayXGpg": 0.6,
       "competition": "Serie A",
@@ -1220,7 +1143,7 @@
       "homeGK": "Jean Butez",
       "homeKeeperSavePct": null,
       "homeMoneyline": 100,
-      "homeScore": null,
+      "homeScore": 3.0,
       "homeStriker": "Georgios Douvikas",
       "homeXGpg": 0.3,
       "lineMove": {
@@ -1334,14 +1257,7 @@
         "xG/g (net) -0.8 vs -0.6",
         "Keeper save% 59.4 vs 73.4 (Nardi blended vs De Lange)"
       ],
-      "time": "3:00 PM CET",
-      "final": true,
-      "gradedFields": [
-        "altCorrect",
-        "altReturn",
-        "awayScore",
-        "homeScore"
-      ]
+      "time": "3:00 PM CET"
     },
     {
       "altCategoryTally": "Home 5 - Draw 0 - Away 2",
@@ -1418,17 +1334,12 @@
         "xG/g (net) +0.1 vs -0.1",
         "Draw rate 45% vs 18% (away too low for a draw-lean)"
       ],
-      "time": "5:15 PM CET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "time": "5:15 PM CET"
     },
     {
       "altCategoryTally": "Home 6 - Draw 0 - Away 0",
       "altConfidence": "strong",
-      "altCorrect": null,
+      "altCorrect": false,
       "altPick": "Lyon",
       "altReasons": [
         "Scoring margin: favors Lyon (season GD/g +0.509 vs Monaco's +0.179)",
@@ -1437,7 +1348,7 @@
         "Injuries/Lineup (weighted x2 \u2014 multi-player cluster): favors Lyon (Monaco missing starting center-back Mohammed Salisu and primary creative midfielder Aleksandr Golovin, plus multiple forwards out and a suspension)",
         "Matchup splits: favors Lyon (lead the all-time head-to-head 15-11-4 in wins-draws-losses)"
       ],
-      "altReturn": null,
+      "altReturn": -100.0,
       "attackGap": 0.6,
       "away": "Monaco",
       "awayDrawRate": 0.45,
@@ -1445,12 +1356,12 @@
       "awayGK": "Luk\u00e1\u0161 Hr\u00e1decky",
       "awayKeeperSavePct": 75,
       "awayMoneyline": 193,
-      "awayScore": null,
+      "awayScore": 3.0,
       "awayStriker": "Folarin Balogun",
       "awayXGpg": -0.1,
       "competition": "Ligue 1",
       "confidence": "lean",
-      "correct": null,
+      "correct": false,
       "drawMoneyline": 237,
       "gameTotal": 2.5,
       "gameTotalOverOdds": -125,
@@ -1461,7 +1372,7 @@
       "homeGK": "Dominik Greif",
       "homeKeeperSavePct": 81.8,
       "homeMoneyline": 121,
-      "homeScore": null,
+      "homeScore": 1.0,
       "homeStriker": "Ernest Nuamah",
       "homeXGpg": 0.5,
       "lineMove": {
@@ -1490,7 +1401,7 @@
         "checked": "2026-11-29T19:17:23+00:00"
       },
       "pick": "Lyon",
-      "pickReturn": null,
+      "pickReturn": -100.0,
       "result": null,
       "statLines": [
         "GD/g +0.509 vs +0.179",
@@ -1499,5 +1410,6 @@
       ],
       "time": "8:45 PM CET"
     }
-  ]
+  ],
+  "scoredAt": "2026-11-29T22:55:24.578328+00:00"
 }

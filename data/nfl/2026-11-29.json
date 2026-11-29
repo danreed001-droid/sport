@@ -44,7 +44,7 @@
       "awayPDpg": -1.6,
       "awayQB": "Jacoby Brissett",
       "awayQBRating": 80,
-      "awayScore": null,
+      "awayScore": 23.0,
       "awaySpread": 6.5,
       "awaySpreadOdds": -107,
       "awayYPP": 5.6,
@@ -58,7 +58,7 @@
       "homePDpg": 5.05,
       "homeQB": "C.J. Stroud",
       "homeQBRating": 103.6,
-      "homeScore": null,
+      "homeScore": 26.0,
       "homeSpread": -6.5,
       "homeSpreadOdds": -112,
       "homeYPP": 5.6,
@@ -131,7 +131,20 @@
       ],
       "thirdReturn": null,
       "thirdSpreadReturn": null,
-      "time": "1:00 PM ET"
+      "time": "1:00 PM ET",
+      "altTrendCorrect": null,
+      "altTrendReturn": null,
+      "altTrendCover": null,
+      "altTrendSpreadReturn": null,
+      "altBlowoutCorrect": null,
+      "altBlowoutReturn": null,
+      "altBlowoutCover": null,
+      "altBlowoutSpreadReturn": null,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altBlowoutCheck": "Not applicable \u2014 neither team's most recent game was a win (Falcons lost by 22, Vikings lost by 25).",
@@ -160,12 +173,12 @@
       "awayPDpg": -4.25,
       "awayQB": "Michael Penix Jr.",
       "awayQBRating": 84.2,
-      "awayScore": null,
+      "awayScore": 14.0,
       "awaySpread": 7,
       "awaySpreadOdds": -115,
       "awayYPP": 5.5,
       "confidence": "toss-up",
-      "correct": null,
+      "correct": true,
       "gameTotal": 41.5,
       "gameTotalOverOdds": -104,
       "gameTotalUnderOdds": -115,
@@ -174,7 +187,7 @@
       "homePDpg": 1.55,
       "homeQB": "Kirk Cousins",
       "homeQBRating": 94.6,
-      "homeScore": null,
+      "homeScore": 28.0,
       "homeSpread": -7,
       "homeSpreadOdds": -101,
       "homeYPP": 4.7,
@@ -217,9 +230,9 @@
       },
       "offGap": 48.4,
       "pick": "Minnesota Vikings",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": true,
+      "pickReturn": 31.15,
+      "pickSpreadReturn": 99.01,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -322,7 +335,8 @@
           "leans": "Atlanta Falcons",
           "leanPct": 55.8,
           "against": true,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "hit"
         }
       ],
       "thirdConfidence": "lean",
@@ -345,7 +359,24 @@
       ],
       "thirdReturn": null,
       "thirdSpreadReturn": null,
-      "time": "1:00 PM ET"
+      "time": "1:00 PM ET",
+      "altTrendCorrect": null,
+      "altTrendReturn": null,
+      "altTrendCover": null,
+      "altTrendSpreadReturn": null,
+      "altBlowoutCorrect": null,
+      "altBlowoutReturn": null,
+      "altBlowoutCover": null,
+      "altBlowoutSpreadReturn": null,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickCover",
+        "pickReturn",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altBlowoutCheck": "Not applicable \u2014 neither team's most recent game was a win (Bengals lost by 2, Saints lost by 8).",
@@ -353,7 +384,7 @@
       "altCategoryTally": "0-7",
       "altConfidence": "strong",
       "altCorrect": null,
-      "altCover": null,
+      "altCover": true,
       "altPick": "Cincinnati Bengals",
       "altReasons": [
         "Scoring margin: favors Cincinnati (PD/g blend +1.9 vs -4.4; no QB change for either team)",
@@ -367,7 +398,7 @@
         "Matchup splits: favors Cincinnati (Saints' depleted O-line vs Mafe's 9.5 sacks; Chase vs a Saints secondary with its own injury question)"
       ],
       "altReturn": null,
-      "altSpreadReturn": null,
+      "altSpreadReturn": 90.91,
       "altTrendCheck": "Bengals prior game (L 20-22 at WAS, Nov 23): 312 total yds, 28/40 passing (7.03 YPA net), 14 rush att \u2014 no pattern matched (close on Pattern D's pass-attempt threshold, 40 vs 41 needed). Saints prior game (L 13-21 at CHI, Nov 22): 307 total yds, 25/43 passing (4.35 YPA), 22 rush att \u2014 no pattern matched.",
       "altTrendFavors": null,
       "auditNote": "Yards/play percentiles and offGap corrected (74.2, not 83.9); still far above the 30-point screen, so the Cincinnati lean stands.",
@@ -376,7 +407,7 @@
       "awayPDpg": -4.35,
       "awayQB": "Tyler Shough",
       "awayQBRating": 88.2,
-      "awayScore": null,
+      "awayScore": 9.0,
       "awaySpread": 9.5,
       "awaySpreadOdds": -110,
       "awayYPP": 4.7,
@@ -390,7 +421,7 @@
       "homePDpg": 1.85,
       "homeQB": "Joe Burrow",
       "homeQBRating": 116.7,
-      "homeScore": null,
+      "homeScore": 19.0,
       "homeSpread": -9.5,
       "homeSpreadOdds": -110,
       "homeYPP": 6.2,
@@ -433,9 +464,9 @@
       },
       "offGap": 74.2,
       "pick": "Cincinnati Bengals",
-      "pickCover": null,
+      "pickCover": true,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": 90.91,
       "skipped": false,
       "starterOut": {
         "away": [
@@ -561,7 +592,8 @@
           "says": "fade",
           "team": "Cincinnati Bengals",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         }
       ],
       "thirdConfidence": "lean",
@@ -584,15 +616,32 @@
       ],
       "thirdReturn": null,
       "thirdSpreadReturn": null,
-      "time": "1:00 PM ET"
+      "time": "1:00 PM ET",
+      "altTrendCorrect": null,
+      "altTrendReturn": null,
+      "altTrendCover": null,
+      "altTrendSpreadReturn": null,
+      "altBlowoutCorrect": null,
+      "altBlowoutReturn": null,
+      "altBlowoutCover": null,
+      "altBlowoutSpreadReturn": null,
+      "final": true,
+      "gradedFields": [
+        "altCover",
+        "altSpreadReturn",
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altBlowoutCheck": "Not applicable \u2014 neither team's most recent game was a win by 17+ (Giants won by 5, Colts lost by 23).",
       "altBlowoutFavors": null,
       "altCategoryTally": "6-1",
       "altConfidence": "strong",
-      "altCorrect": null,
-      "altCover": null,
+      "altCorrect": true,
+      "altCover": false,
       "altPick": "New York Giants",
       "altReasons": [
         "Scoring margin: favors Giants (PD/g blend -1.1 vs -2.3; no discount needed, McCarthy is Giants' settled recent starter)",
@@ -605,8 +654,8 @@
         "Market: neutral (sources disagree on the exact number, -4.5 to -6.5, with no confirmed single movement direction)",
         "Matchup splits: favors Giants (Colts rank 31st in takeaways forced, -12 turnover margin, vs a Giants defense leading the NFL in three-and-outs forced)"
       ],
-      "altReturn": null,
-      "altSpreadReturn": null,
+      "altReturn": 40.16,
+      "altSpreadReturn": -100.0,
       "altTrendCheck": "Giants prior game (W 23-18 vs JAX, Nov 22): 238 total yds, 18/38 passing (4.13 YPA), 25 rush att \u2014 no pattern matched. Colts prior game (L 3-26 at HOU, Thu Nov 19): 167 total yds, 12/29 passing (4.45 YPA), 17 rush att \u2014 no pattern matched.",
       "altTrendFavors": null,
       "auditNote": "Second Opinion had used the Colts' Nov 15 win over Miami as their prior game; their actual last game was the Nov 19 loss at Houston (167 yds, 12/29, 17 carries). Still no trend pattern, so the tally and pick are unchanged.",
@@ -615,12 +664,12 @@
       "awayPDpg": -1.1,
       "awayQB": "J.J. McCarthy",
       "awayQBRating": 84.5,
-      "awayScore": null,
+      "awayScore": 34.0,
       "awaySpread": -4.5,
       "awaySpreadOdds": -104,
       "awayYPP": 5,
       "confidence": "toss-up",
-      "correct": null,
+      "correct": true,
       "gameTotal": 41.5,
       "gameTotalOverOdds": -112,
       "gameTotalUnderOdds": -107,
@@ -629,7 +678,7 @@
       "homePDpg": -2.3,
       "homeQB": "Anthony Richardson",
       "homeQBRating": 62.5,
-      "homeScore": null,
+      "homeScore": 30.0,
       "homeSpread": 4.5,
       "homeSpreadOdds": 100,
       "homeYPP": 4.5,
@@ -672,9 +721,9 @@
       },
       "offGap": 35.5,
       "pick": "New York Giants",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": false,
+      "pickReturn": 40.16,
+      "pickSpreadReturn": -100.0,
       "skipped": false,
       "statLines": [
         "PD/g (blend) -1.1 vs -2.3",
@@ -695,7 +744,8 @@
           "leans": "Indianapolis Colts",
           "leanPct": 56.9,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "hit"
         }
       ],
       "thirdConfidence": "strong",
@@ -718,15 +768,36 @@
       ],
       "thirdReturn": null,
       "thirdSpreadReturn": null,
-      "time": "1:00 PM ET"
+      "time": "1:00 PM ET",
+      "altTrendCorrect": null,
+      "altTrendReturn": null,
+      "altTrendCover": null,
+      "altTrendSpreadReturn": null,
+      "altBlowoutCorrect": null,
+      "altBlowoutReturn": null,
+      "altBlowoutCover": null,
+      "altBlowoutSpreadReturn": null,
+      "final": true,
+      "gradedFields": [
+        "altCorrect",
+        "altCover",
+        "altReturn",
+        "altSpreadReturn",
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickCover",
+        "pickReturn",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altBlowoutCheck": "Not applicable \u2014 neither team's most recent game was a win by 17+ (Jets won by 3, Dolphins lost).",
       "altBlowoutFavors": null,
       "altCategoryTally": "4-0",
       "altConfidence": "lean",
-      "altCorrect": null,
-      "altCover": null,
+      "altCorrect": true,
+      "altCover": true,
       "altPick": "New York Jets",
       "altReasons": [
         "Scoring margin: neutral (Dolphins' -6.9 blend PD/g built mostly under Malik Willis, not tonight's starter McCord; Jets' own -8.6 PD/g isn't independently strong enough to carry the category alone)",
@@ -735,8 +806,8 @@
         "Market: favors New York (a ~7-point steam move from Miami -1.5 to Jets -5.5/-6 since the Willis injury/McCord news)",
         "Matchup splits: favors New York (Jets K Jason Sanders, a former Dolphin, leads the NFL with 27 field goals)"
       ],
-      "altReturn": null,
-      "altSpreadReturn": null,
+      "altReturn": 40.98,
+      "altSpreadReturn": 90.91,
       "altTrendCheck": "Jets prior game (W 27-24 at LAC, Nov 22): 341 total yds, 17/21 passing (8.38 YPA, clears Pattern B's passing threshold) but overall YPP 5.88 (needs \u22645.15) \u2014 Pattern B not triggered. No pattern matched. Dolphins prior game (L 9-26 at BUF, Nov 22): 185 total yds, 12/33 passing (2.6 YPA net), 20 rush att \u2014 no pattern matched (lost by 17 but only 185 total yards, well short of Pattern A's 426-yard bad-beat threshold).",
       "altTrendFavors": null,
       "auditNote": "Miami's last-3 losing margin corrected to 29 points (10+2+17); the off-gap skip and the Jets lean are unaffected.",
@@ -745,7 +816,7 @@
       "awayPDpg": -8.55,
       "awayQB": "Geno Smith",
       "awayQBRating": 102.7,
-      "awayScore": null,
+      "awayScore": 23.0,
       "awaySpread": -5.5,
       "awaySpreadOdds": -110,
       "awayYPP": 5.3,
@@ -759,7 +830,7 @@
       "homePDpg": -6.9,
       "homeQB": "Kyle McCord",
       "homeQBRating": 52.8,
-      "homeScore": null,
+      "homeScore": 12.0,
       "homeSpread": 5.5,
       "homeSpreadOdds": -110,
       "homeYPP": 4.8,
@@ -832,7 +903,24 @@
       ],
       "thirdReturn": null,
       "thirdSpreadReturn": null,
-      "time": "1:00 PM ET"
+      "time": "1:00 PM ET",
+      "altTrendCorrect": null,
+      "altTrendReturn": null,
+      "altTrendCover": null,
+      "altTrendSpreadReturn": null,
+      "altBlowoutCorrect": null,
+      "altBlowoutReturn": null,
+      "altBlowoutCover": null,
+      "altBlowoutSpreadReturn": null,
+      "final": true,
+      "gradedFields": [
+        "altCorrect",
+        "altCover",
+        "altReturn",
+        "altSpreadReturn",
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altBlowoutCheck": "Not applicable \u2014 neither team's most recent game was a win (Titans lost by 21, Jaguars lost by 5).",
@@ -860,7 +948,7 @@
       "awayPDpg": -10.35,
       "awayQB": "Cam Ward",
       "awayQBRating": 84.1,
-      "awayScore": null,
+      "awayScore": 20.0,
       "awaySpread": 14,
       "awaySpreadOdds": -110,
       "awayYPP": 5,
@@ -874,7 +962,7 @@
       "homePDpg": 10.05,
       "homeQB": "Trevor Lawrence",
       "homeQBRating": 105.1,
-      "homeScore": null,
+      "homeScore": 37.0,
       "homeSpread": -14,
       "homeSpreadOdds": -110,
       "homeYPP": 5.9,
@@ -917,9 +1005,9 @@
       },
       "offGap": 54.8,
       "pick": "Jacksonville Jaguars",
-      "pickCover": null,
+      "pickCover": true,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": 90.91,
       "skipped": false,
       "starterOut": {
         "away": [],
@@ -1062,7 +1150,22 @@
       ],
       "thirdReturn": null,
       "thirdSpreadReturn": null,
-      "time": "1:00 PM ET"
+      "time": "1:00 PM ET",
+      "altTrendCorrect": null,
+      "altTrendReturn": null,
+      "altTrendCover": null,
+      "altTrendSpreadReturn": null,
+      "altBlowoutCorrect": null,
+      "altBlowoutReturn": null,
+      "altBlowoutCover": null,
+      "altBlowoutSpreadReturn": null,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altBlowoutCheck": "Not applicable \u2014 neither team's most recent game was a win (Patriots lost by 25, Chargers lost by 3).",
@@ -1500,8 +1603,8 @@
       "confidence": "skip",
       "correct": null,
       "gameTotal": 37.5,
-      "gameTotalOverOdds": -113,
-      "gameTotalUnderOdds": -106,
+      "gameTotalOverOdds": -104,
+      "gameTotalUnderOdds": -115,
       "home": "Cleveland Browns",
       "homeMoneyline": -230,
       "homePDpg": -4.55,
@@ -1539,14 +1642,14 @@
         "ml": {
           "home": [
             -130.0,
-            -254.0
+            -256.0
           ],
           "away": [
             110.0,
-            210.0
+            211.0
           ]
         },
-        "checked": "2026-11-29T19:17:23+00:00"
+        "checked": "2026-11-29T22:55:36+00:00"
       },
       "nflStatsCheck": "Rule 4: Fading Cleveland Browns: Deshaun Watson threw for 312 yards in last game's win (300+), and Cleveland Browns is home vs. a worse-record opponent -- teams in this spot were faded 60.3% of the time ATS, 2017-2025 (n=121), every season 55%+.",
       "nflStatsFavors": "Las Vegas Raiders",

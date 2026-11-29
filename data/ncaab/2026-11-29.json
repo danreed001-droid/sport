@@ -34,11 +34,11 @@
       "awayMoneyline": -305,
       "awayPDpg": 5.3,
       "awayRank": 24,
-      "awayScore": null,
+      "awayScore": 70.0,
       "awaySpread": -6.5,
       "awaySpreadOdds": -114,
       "confidence": "toss-up",
-      "correct": null,
+      "correct": false,
       "gameTotal": 152.5,
       "gameTotalOverOdds": -112,
       "gameTotalUnderOdds": -108,
@@ -46,7 +46,7 @@
       "homeMoneyline": 245,
       "homePDpg": 1.6,
       "homeRank": null,
-      "homeScore": null,
+      "homeScore": 78.0,
       "homeSpread": 6.5,
       "homeSpreadOdds": -106,
       "lineMove": {
@@ -72,9 +72,9 @@
       },
       "offGap": 32.97,
       "pick": "Memphis Tigers",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": false,
+      "pickReturn": -100.0,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "statLines": [
@@ -83,7 +83,16 @@
         "AdjDE 107.1 (rank 143) vs 105.3 (rank 114) -- Memphis (the pick) worse by 1.8, below the 3.0 def-veto threshold",
         "Neutral site: A-10/American Showcase at Nationwide Arena, Columbus OH; no verified current injuries for either team"
       ],
-      "time": "1:00 PM ET"
+      "time": "1:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickCover",
+        "pickReturn",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "1-4",
