@@ -471,6 +471,15 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   each game dot on the Point diff / ATS line in `recShade` colors (blue winning,
   red losing, deeper further from .500), printed over the dot when the slots are
   wide enough (football; NBA too crowded) and in the tap panel.
+  MLB and soccer (2026-11-29, the user's ask) get the second chart too
+  (`fbLines`, per-sport labels in `X2`): MLB Net hits | Errors (error margin =
+  opponent's errors - own; innings in thirds; ESPN tags a play with the team in
+  the field; error plays are matched to the box score's errors either way round,
+  else put in the last third; 2,470 games backfilled), soccer Net shots on target
+  | Net corners (box score only, no halves; 1,614 matches of slate clubs). Soccer
+  records are W-D-L (`recShade(rec, soc)`). A season of 40+ games (MLB) draws
+  compact: small dots, no quarter dots or rings, labels every 25 games; chips show
+  the last 15. A 1M/2M/3M range scales to its own games (`o.cut`).
   Home games' bars have a white border (`.hm`, every sport, both views and
   tonight's bar; the user's call), with a thin dark ring on the light theme so
   it shows on a light background; a key in the chart's note.
