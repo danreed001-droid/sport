@@ -37,7 +37,7 @@
       "awayMoneyline": -169,
       "awayNetRtg": -3.1,
       "awayPDpg": -4.9,
-      "awayScore": null,
+      "awayScore": 116.0,
       "awaySpread": -3.5,
       "awaySpreadOdds": -110,
       "confidence": "skip",
@@ -49,7 +49,7 @@
       "homeMoneyline": 142,
       "homeNetRtg": -5.6,
       "homePDpg": -5.6,
-      "homeScore": null,
+      "homeScore": 91.0,
       "homeSpread": 3.5,
       "homeSpreadOdds": -110,
       "injuries": {
@@ -297,8 +297,14 @@
           "pct": 53.8,
           "leans": "Washington Wizards",
           "leanPct": 53.8,
-          "against": false
+          "against": false,
+          "result": "miss"
         }
+      ],
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
       ]
     },
     {
@@ -1689,9 +1695,9 @@
       "awaySpreadOdds": -110,
       "confidence": "skip",
       "correct": null,
-      "gameTotal": 219.5,
-      "gameTotalOverOdds": -115,
-      "gameTotalUnderOdds": -105,
+      "gameTotal": 220.5,
+      "gameTotalOverOdds": -110,
+      "gameTotalUnderOdds": -110,
       "home": "Houston Rockets",
       "homeMoneyline": -521,
       "homeNetRtg": 8.4,
@@ -1702,10 +1708,10 @@
       "injuries": {
         "away": {
           "3912848": "out",
-          "2581018": "day-to-day",
           "4870562": "out",
           "3059318": "out",
-          "1966": "out"
+          "1966": "out",
+          "3917376": "out"
         },
         "home": {
           "2991235": "out"
@@ -1718,7 +1724,7 @@
         ],
         "total": [
           220.5,
-          219.5
+          220.5
         ],
         "ml": {
           "home": [
@@ -1727,15 +1733,15 @@
           ],
           "away": [
             373.0,
-            458.0
+            453.0
           ]
         },
         "public": {
-          "betsHome": 45,
-          "moneyHome": 43,
+          "betsHome": 46,
+          "moneyHome": 49,
           "rlm": null
         },
-        "checked": "2026-11-28T20:50:12+00:00"
+        "checked": "2026-11-29T01:20:01+00:00"
       },
       "netRtgGap": 24.14,
       "pick": null,
@@ -1745,7 +1751,7 @@
       "skipReason": "netrtg-gap",
       "skipped": true,
       "starterOut": {
-        "checked": "2026-11-28T20:09:00+00:00",
+        "checked": "2026-11-29T01:20:01+00:00",
         "line": {
           "open": -11.5,
           "now": -13.5
@@ -1886,6 +1892,84 @@
                 ]
               }
             ]
+          },
+          {
+            "player": "Jaylen Brown",
+            "pos": "SG",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 1,
+            "avg": [
+              16,
+              33.2,
+              21.4,
+              6.0,
+              3.4,
+              1.8
+            ],
+            "gainers": [
+              {
+                "player": "Anfernee Simons",
+                "pos": "SG",
+                "with": [
+                  16,
+                  20.3,
+                  8.9,
+                  1.8,
+                  1.1,
+                  1.9
+                ],
+                "without": [
+                  4,
+                  30.0,
+                  19.0,
+                  1.5,
+                  1.8,
+                  4.2
+                ]
+              },
+              {
+                "player": "Justin Edwards",
+                "pos": "SF",
+                "with": [
+                  7,
+                  2.7,
+                  1.4,
+                  0.7,
+                  0.0,
+                  0.3
+                ],
+                "without": [
+                  2,
+                  10.0,
+                  2.5,
+                  1.0,
+                  0.0,
+                  0.5
+                ]
+              },
+              {
+                "player": "Caleb Love",
+                "pos": "SG",
+                "with": [
+                  2,
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "without": [
+                  1,
+                  6.0,
+                  3.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              }
+            ]
           }
         ],
         "home": []
@@ -1898,10 +1982,10 @@
       "statsLine": {
         "homeSpread": -13.5,
         "awaySpread": 13.5,
-        "homeSpreadOdds": -108,
-        "awaySpreadOdds": -112,
+        "homeSpreadOdds": -110,
+        "awaySpreadOdds": -110,
         "homeMoneyline": -620,
-        "awayMoneyline": 458
+        "awayMoneyline": 453
       },
       "statsSpread": -13.5,
       "storylines": [
@@ -1949,7 +2033,7 @@
         }
       ],
       "time": "8:30 PM ET",
-      "totalsLine": 219.5
+      "totalsLine": 220.5
     }
   ]
 }

@@ -295,7 +295,7 @@
       "altCategoryTally": "4-0",
       "altConfidence": "lean",
       "altCorrect": null,
-      "altCover": null,
+      "altCover": true,
       "altPick": "Wake Forest",
       "altReasons": [
         "Scoring margin: Wake Forest +28.2 PD/g favors Wake Forest",
@@ -304,7 +304,7 @@
         "Matchup splits: Duke 6.0 Yds/play (35th) vs Wake Forest 7.4 (1st) favors Wake Forest"
       ],
       "altReturn": null,
-      "altSpreadReturn": null,
+      "altSpreadReturn": 92.59,
       "altTrendCheck": "Duke lost to Clemson 10-20 (10-point margin, below the 11+ threshold for pattern A). Wake Forest won by 21 over Georgia Tech (607 total yards on 70 plays = 8.67 yds/play, which does not meet pattern B's \u22645.15 yards/play condition; estimated rush/pass attempt split does not meet pattern C or D thresholds). No patterns fire for either team.",
       "altTrendCorrect": null,
       "altTrendCover": null,
@@ -318,7 +318,7 @@
       "awayQB": "Walker Eget",
       "awayQBEff": 125,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 7.0,
       "awaySpread": 14.5,
       "awaySpreadOdds": -112,
       "awayYPP": 6,
@@ -333,7 +333,7 @@
       "homeQB": "Gio Lopez",
       "homeQBEff": 173.9,
       "homeRank": 8,
-      "homeScore": null,
+      "homeScore": 31.0,
       "homeSpread": -14.5,
       "homeSpreadOdds": -108,
       "homeYPP": 7.4,
@@ -350,7 +350,14 @@
         "Yds/play 6.0 (35th) vs 7.4 (1st) \u00b7 25-pt gap (below 30 screen)",
         "QB eff 125.0 vs 173.9 (Eget vs Lopez)"
       ],
-      "time": "3:30 PM ET"
+      "time": "3:30 PM ET",
+      "final": true,
+      "gradedFields": [
+        "altCover",
+        "altSpreadReturn",
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altBlowoutCheck": "Georgia's last game was a 28-point win (34-6 over South Carolina), meeting the 17+ threshold. Checked against today's opponent Georgia Tech: Georgia Tech is not favored today (+35.5, fails condition 2); Georgia Tech ranks 133rd in takeaways forced, 122nd in points allowed, and 62nd in pass defense (fails condition 3). The check does not fire.",
@@ -384,7 +391,7 @@
       "awayQB": "Alberto Mendoza",
       "awayQBEff": 137.5,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 0.0,
       "awaySpread": 35.5,
       "awaySpreadOdds": -110,
       "awayYPP": 5.5,
@@ -399,15 +406,15 @@
       "homeQB": "Gunner Stockton",
       "homeQBEff": 181.6,
       "homeRank": 1,
-      "homeScore": null,
+      "homeScore": 63.0,
       "homeSpread": -35.5,
       "homeSpreadOdds": -108,
       "homeYPP": 7.2,
       "offGap": 58.39,
       "pick": "Georgia",
-      "pickCover": null,
+      "pickCover": true,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": 92.59,
       "statLines": [
         "unranked vs #1",
         "PD/g -7.5 vs +27.2",
@@ -428,10 +435,18 @@
           "says": "fade",
           "team": "Georgia",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         }
       ],
-      "time": "3:30 PM ET"
+      "time": "3:30 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altBlowoutCheck": "Neither team is coming off a win by 17+ points last week (Cincinnati +7, BYU +2), so the check does not apply.",
@@ -465,7 +480,7 @@
       "awayQB": "JC French IV",
       "awayQBEff": 154.5,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 10.0,
       "awaySpread": 15.5,
       "awaySpreadOdds": -108,
       "awayYPP": 6.3,
@@ -480,7 +495,7 @@
       "homeQB": "Bear Bachmeier",
       "homeQBEff": 136.6,
       "homeRank": 11,
-      "homeScore": null,
+      "homeScore": 42.0,
       "homeSpread": -15.5,
       "homeSpreadOdds": -112,
       "homeYPP": 5.9,
@@ -511,10 +526,16 @@
           "says": "fade",
           "team": "Cincinnati",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         }
       ],
-      "time": "3:30 PM ET"
+      "time": "3:30 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altBlowoutCheck": "Neither team is coming off a win by 17+ points last week, so the check does not apply.",
@@ -554,9 +575,9 @@
       "awayYPP": 5.3,
       "confidence": "lean",
       "correct": null,
-      "gameTotal": 53.5,
-      "gameTotalOverOdds": -105,
-      "gameTotalUnderOdds": -115,
+      "gameTotal": 52.5,
+      "gameTotalOverOdds": -112,
+      "gameTotalUnderOdds": -108,
       "home": "Arizona",
       "homeMoneyline": -300,
       "homePDpg": 12.3,
@@ -819,7 +840,7 @@
       "awayQB": "Jayden Maiava",
       "awayQBEff": 150.9,
       "awayRank": 15,
-      "awayScore": null,
+      "awayScore": 45.0,
       "awaySpread": -6.5,
       "awaySpreadOdds": -115,
       "awayYPP": 6.1,
@@ -834,7 +855,7 @@
       "homeQB": "Nico Iamaleava",
       "homeQBEff": 123.5,
       "homeRank": 10,
-      "homeScore": null,
+      "homeScore": 10.0,
       "homeSpread": 6.5,
       "homeSpreadOdds": -105,
       "homeYPP": 6.1,
@@ -851,7 +872,12 @@
         "Yds/play 6.1 (28th) vs 6.1 (29th) \u00b7 1-pt gap (below 30 screen)",
         "QB eff 150.9 vs 123.5 (Maiava vs Iamaleava)"
       ],
-      "time": "3:30 PM ET"
+      "time": "3:30 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altBlowoutCheck": "Neither team is coming off a win by 17+ points last week (both lost), so the check does not apply.",
@@ -1116,12 +1142,12 @@
       "awayQB": "John Mateer",
       "awayQBEff": 139,
       "awayRank": 19,
-      "awayScore": null,
+      "awayScore": 34.0,
       "awaySpread": 2.5,
       "awaySpreadOdds": -115,
       "awayYPP": 5,
       "confidence": "toss-up",
-      "correct": null,
+      "correct": false,
       "gameTotal": 41.5,
       "gameTotalOverOdds": -112,
       "gameTotalUnderOdds": -108,
@@ -1131,22 +1157,31 @@
       "homeQB": "Austin Simmons",
       "homeQBEff": 154.5,
       "homeRank": 24,
-      "homeScore": null,
+      "homeScore": 31.0,
       "homeSpread": -2.5,
       "homeSpreadOdds": -105,
       "homeYPP": 6,
       "offGap": 57.66,
       "pick": "Missouri",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": false,
+      "pickReturn": -100.0,
+      "pickSpreadReturn": -100.0,
       "statLines": [
         "#19 vs #24",
         "PD/g +4.9 vs +7.1",
         "Yds/play 5.0 (112th) vs 6.0 (33rd) \u00b7 58-pt gap",
         "QB eff 139.0 vs 154.5 (Mateer vs Simmons)"
       ],
-      "time": "4:15 PM ET"
+      "time": "4:15 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickCover",
+        "pickReturn",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altBlowoutCheck": "Neither team is coming off a win by 17+ points last week, so the check does not apply.",
@@ -1311,7 +1346,7 @@
       "awayQB": "Deshawn Purdie",
       "awayQBEff": 163.8,
       "awayRank": 21,
-      "awayScore": null,
+      "awayScore": 52.0,
       "awaySpread": -18.5,
       "awaySpreadOdds": -105,
       "awayYPP": 6.5,
@@ -1326,7 +1361,7 @@
       "homeQB": "Henry Belin IV",
       "homeQBEff": 133.2,
       "homeRank": null,
-      "homeScore": null,
+      "homeScore": 29.0,
       "homeSpread": 18.5,
       "homeSpreadOdds": -115,
       "homeYPP": 5.2,
@@ -1353,9 +1388,9 @@
       },
       "offGap": 62.77,
       "pick": "Liberty",
-      "pickCover": null,
+      "pickCover": true,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": 95.24,
       "statLines": [
         "#21 vs unranked",
         "PD/g +19.4 vs -4.9",
@@ -1376,10 +1411,18 @@
           "leans": "Missouri State",
           "leanPct": 54.2,
           "against": true,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "hit"
         }
       ],
-      "time": "2:00 PM ET"
+      "time": "2:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     }
   ]
 }
