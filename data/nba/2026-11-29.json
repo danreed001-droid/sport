@@ -42,7 +42,7 @@
       "awayMoneyline": -113,
       "awayNetRtg": 0.9,
       "awayPDpg": 0.89,
-      "awayScore": null,
+      "awayScore": 124.0,
       "awaySpread": -1.5,
       "awaySpreadOdds": -106,
       "confidence": "skip",
@@ -54,7 +54,7 @@
       "homeMoneyline": -108,
       "homeNetRtg": 0.4,
       "homePDpg": 0.37,
-      "homeScore": null,
+      "homeScore": 119.0,
       "homeSpread": 1.5,
       "homeSpreadOdds": -114,
       "injuries": {
@@ -210,7 +210,20 @@
       ],
       "statsSpread": -1.5,
       "time": "3:30 PM ET",
-      "totalsLine": 241.5
+      "totalsLine": 241.5,
+      "statsCorrect": false,
+      "statsReturn": -100.0,
+      "statsCover": false,
+      "statsSpreadReturn": -100.0,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "statsCorrect",
+        "statsCover",
+        "statsReturn",
+        "statsSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "2-2",
@@ -236,7 +249,7 @@
       "awayMoneyline": -190,
       "awayNetRtg": 6.2,
       "awayPDpg": 6.16,
-      "awayScore": null,
+      "awayScore": 103.0,
       "awaySpread": -4.5,
       "awaySpreadOdds": -114,
       "confidence": "skip",
@@ -248,7 +261,7 @@
       "homeMoneyline": 156,
       "homeNetRtg": 9.3,
       "homePDpg": 9.15,
-      "homeScore": null,
+      "homeScore": 95.0,
       "homeSpread": 4.5,
       "homeSpreadOdds": -106,
       "injuries": {
@@ -487,11 +500,17 @@
           "record": "808-694",
           "says": "back",
           "team": "Memphis Grizzlies",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         }
       ],
       "time": "4:00 PM ET",
-      "totalsLine": 230.5
+      "totalsLine": 230.5,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "2-3",
@@ -517,7 +536,7 @@
       "awayMoneyline": 165,
       "awayNetRtg": 9.3,
       "awayPDpg": 8.89,
-      "awayScore": null,
+      "awayScore": 105.0,
       "awaySpread": 4.5,
       "awaySpreadOdds": -105,
       "confidence": "skip",
@@ -529,7 +548,7 @@
       "homeMoneyline": -200,
       "homeNetRtg": 11,
       "homePDpg": 10.85,
-      "homeScore": null,
+      "homeScore": 126.0,
       "homeSpread": -4.5,
       "homeSpreadOdds": -115,
       "injuries": {
@@ -602,7 +621,8 @@
           "record": "159-139",
           "says": "back",
           "team": "Boston Celtics",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         }
       ],
       "time": "4:00 PM ET",
@@ -616,6 +636,15 @@
           "name": "Under when a team lost at home to a worse-record team and now plays on the road vs. a better-record team (on trial)",
           "backtest": "62.2% unders, 107-65 (2018-19 and 2021-22 to now; 2019-20 and 2020-21 left out); unseen when found, 2018-19 + 2021-22: 38-30"
         }
+      ],
+      "totalsCorrect": false,
+      "totalsReturn": -100.0,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "totalsCorrect",
+        "totalsReturn"
       ]
     },
     {
@@ -642,7 +671,7 @@
       "awayMoneyline": -203,
       "awayNetRtg": -1.4,
       "awayPDpg": -1.39,
-      "awayScore": null,
+      "awayScore": 105.0,
       "awaySpread": -4.5,
       "awaySpreadOdds": -114,
       "confidence": "skip",
@@ -654,7 +683,7 @@
       "homeMoneyline": 169,
       "homeNetRtg": -7.8,
       "homePDpg": -7.8,
-      "homeScore": null,
+      "homeScore": 112.0,
       "homeSpread": 4.5,
       "homeSpreadOdds": -106,
       "injuries": {
@@ -894,7 +923,8 @@
           "record": "223-184",
           "says": "back",
           "team": "Utah Jazz",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         },
         {
           "against": true,
@@ -908,11 +938,17 @@
           "record": "77-88",
           "says": "back",
           "team": "Phoenix Suns",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         }
       ],
       "time": "5:00 PM ET",
-      "totalsLine": 221.5
+      "totalsLine": 221.5,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "0-1",
@@ -1241,7 +1277,7 @@
       "awayMoneyline": 185,
       "awayNetRtg": 3,
       "awayPDpg": 3,
-      "awayScore": null,
+      "awayScore": 132.0,
       "awaySpread": 5.5,
       "awaySpreadOdds": -112,
       "confidence": "skip",
@@ -1253,7 +1289,7 @@
       "homeMoneyline": -235,
       "homeNetRtg": 6.3,
       "homePDpg": 5.95,
-      "homeScore": null,
+      "homeScore": 108.0,
       "homeSpread": -5.5,
       "homeSpreadOdds": -108,
       "injuries": {
@@ -1496,7 +1532,8 @@
           "record": "808-694",
           "says": "back",
           "team": "New York Knicks",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         },
         {
           "against": false,
@@ -1510,11 +1547,17 @@
           "record": "99-76",
           "says": "fade",
           "team": "Atlanta Hawks",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         }
       ],
       "time": "6:00 PM ET",
-      "totalsLine": 217.5
+      "totalsLine": 217.5,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "3-1",
@@ -2143,7 +2186,6 @@
           "4396818": "out"
         },
         "home": {
-          "4997536": "day-to-day",
           "3975": "out",
           "3102531": "out",
           "4432171": "out",
@@ -2170,11 +2212,11 @@
           ]
         },
         "public": {
-          "betsHome": 46,
-          "moneyHome": 48,
+          "betsHome": 49,
+          "moneyHome": 44,
           "rlm": null
         },
-        "checked": "2026-11-29T22:55:35+00:00"
+        "checked": "2026-11-30T01:28:58+00:00"
       },
       "netRtgGap": 20.69,
       "pick": null,
@@ -2280,7 +2322,7 @@
         "homeSpread": -3.5,
         "awaySpread": 3.5,
         "homeSpreadOdds": -101,
-        "awaySpreadOdds": -119,
+        "awaySpreadOdds": -120,
         "homeMoneyline": -154,
         "awayMoneyline": 130
       },
@@ -2317,9 +2359,9 @@
       "awaySpreadOdds": -115,
       "confidence": "solid",
       "correct": null,
-      "gameTotal": 220.5,
-      "gameTotalOverOdds": -110,
-      "gameTotalUnderOdds": -110,
+      "gameTotal": 218.5,
+      "gameTotalOverOdds": -113,
+      "gameTotalUnderOdds": -107,
       "home": "Sacramento Kings",
       "homeMoneyline": 280,
       "homeNetRtg": -13,
@@ -2331,9 +2373,9 @@
         "away": {
           "4432247": "out",
           "5157587": "day-to-day",
-          "3032976": "day-to-day",
           "4432816": "out",
-          "3934673": "out"
+          "3934673": "out",
+          "4594268": "out"
         },
         "home": {
           "3064440": "out",
@@ -2348,24 +2390,24 @@
         ],
         "total": [
           220.5,
-          220.5
+          217.5
         ],
         "ml": {
           "home": [
             284.0,
-            301.0
+            312.0
           ],
           "away": [
             -356.0,
-            -380.0
+            -396.0
           ]
         },
         "public": {
-          "betsHome": 32,
-          "moneyHome": 19,
+          "betsHome": 37,
+          "moneyHome": 18,
           "rlm": null
         },
-        "checked": "2026-11-29T22:55:36+00:00"
+        "checked": "2026-11-30T01:28:58+00:00"
       },
       "netRtgGap": 93.1,
       "pick": "Minnesota Timberwolves",
@@ -2375,12 +2417,90 @@
       "skipReason": null,
       "skipped": false,
       "starterOut": {
-        "checked": "2026-11-29T22:55:35+00:00",
+        "checked": "2026-11-30T01:28:57+00:00",
         "line": {
           "open": 7.5,
           "now": 9.5
         },
         "away": [
+          {
+            "player": "Anthony Edwards",
+            "pos": "SG",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 16,
+            "avg": [
+              4,
+              33.8,
+              33.2,
+              4.8,
+              3.5,
+              4.5
+            ],
+            "gainers": [
+              {
+                "player": "Bones Hyland",
+                "pos": "PG",
+                "with": [
+                  4,
+                  8.0,
+                  2.2,
+                  1.5,
+                  1.0,
+                  0.5
+                ],
+                "without": [
+                  16,
+                  16.8,
+                  11.9,
+                  1.4,
+                  3.5,
+                  2.2
+                ]
+              },
+              {
+                "player": "Ayo Dosunmu",
+                "pos": "SG",
+                "with": [
+                  4,
+                  26.2,
+                  12.0,
+                  4.0,
+                  4.0,
+                  1.0
+                ],
+                "without": [
+                  16,
+                  33.6,
+                  20.1,
+                  4.3,
+                  3.7,
+                  2.7
+                ]
+              },
+              {
+                "player": "Jonathan Kuminga",
+                "pos": "SF",
+                "with": [
+                  4,
+                  29.8,
+                  11.5,
+                  5.8,
+                  2.5,
+                  1.8
+                ],
+                "without": [
+                  15,
+                  31.7,
+                  13.8,
+                  5.3,
+                  2.7,
+                  1.4
+                ]
+              }
+            ]
+          },
           {
             "player": "LaMelo Ball",
             "pos": "PG",
@@ -2455,84 +2575,6 @@
                   4.0,
                   8.0,
                   4.0
-                ]
-              }
-            ]
-          },
-          {
-            "player": "Rudy Gobert",
-            "pos": "C",
-            "status": "Day-To-Day",
-            "out": false,
-            "lastGame": true,
-            "missed": 0,
-            "avg": [
-              19,
-              29.7,
-              7.9,
-              10.1,
-              1.8,
-              0.0
-            ],
-            "gainers": [
-              {
-                "player": "Joan Beringer",
-                "pos": "PF",
-                "with": [
-                  19,
-                  15.8,
-                  4.2,
-                  5.9,
-                  0.3,
-                  0.0
-                ],
-                "without": [
-                  1,
-                  34.0,
-                  12.0,
-                  6.0,
-                  2.0,
-                  0.0
-                ]
-              },
-              {
-                "player": "Jaden McDaniels",
-                "pos": "PF",
-                "with": [
-                  19,
-                  33.6,
-                  18.8,
-                  6.6,
-                  3.7,
-                  1.7
-                ],
-                "without": [
-                  1,
-                  39.0,
-                  19.0,
-                  3.0,
-                  3.0,
-                  2.0
-                ]
-              },
-              {
-                "player": "Trey Lyles",
-                "pos": "PF",
-                "with": [
-                  19,
-                  19.4,
-                  6.4,
-                  4.4,
-                  1.3,
-                  1.1
-                ],
-                "without": [
-                  1,
-                  17.0,
-                  6.0,
-                  0.0,
-                  0.0,
-                  1.0
                 ]
               }
             ]
@@ -2627,14 +2669,14 @@
       "statsLine": {
         "homeSpread": 9.5,
         "awaySpread": -9.5,
-        "homeSpreadOdds": -112,
-        "awaySpreadOdds": -108,
-        "homeMoneyline": 301,
-        "awayMoneyline": -380
+        "homeSpreadOdds": -104,
+        "awaySpreadOdds": -116,
+        "homeMoneyline": 312,
+        "awayMoneyline": -396
       },
       "statsSpread": 9.5,
       "time": "9:00 PM ET",
-      "totalsLine": 220.5
+      "totalsLine": 218.5
     }
   ]
 }

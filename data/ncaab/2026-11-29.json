@@ -2,7 +2,7 @@
   "date": "2026-11-29",
   "weekday": "Sunday",
   "sport": "ncaab",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-11-29T16:45:00Z",
   "auditChanges": [
     "NCAAB Memphis @ Dayton \u2014 Dayton form \"lost 3 of its last 4\" corrected to 2 of its last 4. Form still favors Memphis; pick unchanged.",
@@ -83,16 +83,7 @@
         "AdjDE 107.1 (rank 143) vs 105.3 (rank 114) -- Memphis (the pick) worse by 1.8, below the 3.0 def-veto threshold",
         "Neutral site: A-10/American Showcase at Nationwide Arena, Columbus OH; no verified current injuries for either team"
       ],
-      "time": "1:00 PM ET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickCover",
-        "pickReturn",
-        "pickSpreadReturn"
-      ]
+      "time": "1:00 PM ET"
     },
     {
       "altCategoryTally": "1-4",
@@ -118,7 +109,7 @@
       "awayMoneyline": null,
       "awayPDpg": -13.57,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 60.0,
       "awaySpread": 36.5,
       "awaySpreadOdds": -110,
       "confidence": "skip",
@@ -130,7 +121,7 @@
       "homeMoneyline": null,
       "homePDpg": 23.6,
       "homeRank": 1,
-      "homeScore": null,
+      "homeScore": 95.0,
       "homeSpread": -36.5,
       "homeSpreadOdds": -110,
       "lineMove": {
@@ -171,7 +162,8 @@
           "says": "fade",
           "team": "Houston Cougars",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         },
         {
           "against": true,
@@ -186,10 +178,12 @@
           "says": "fade",
           "team": "Houston Cougars",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         }
       ],
       "time": "4:00 PM ET"
     }
-  ]
+  ],
+  "scoredAt": "2026-11-30T01:28:14.059810+00:00"
 }
