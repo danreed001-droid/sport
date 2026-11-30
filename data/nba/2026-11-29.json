@@ -974,11 +974,11 @@
       "awayMoneyline": 165,
       "awayNetRtg": -3.4,
       "awayPDpg": -3.28,
-      "awayScore": null,
+      "awayScore": 108.0,
       "awaySpread": 4.5,
       "awaySpreadOdds": -105,
       "confidence": "solid",
-      "correct": null,
+      "correct": false,
       "gameTotal": 206.5,
       "gameTotalOverOdds": -115,
       "gameTotalUnderOdds": -106,
@@ -986,7 +986,7 @@
       "homeMoneyline": -200,
       "homeNetRtg": 6.2,
       "homePDpg": 6.11,
-      "homeScore": null,
+      "homeScore": 101.0,
       "homeSpread": -4.5,
       "homeSpreadOdds": -115,
       "injuries": {
@@ -1033,9 +1033,9 @@
       },
       "netRtgGap": 41.38,
       "pick": "Detroit Pistons",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": false,
+      "pickReturn": -100.0,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -1236,22 +1236,40 @@
       "statsSpread": -3.5,
       "storylines": [
         {
-          "against": false,
-          "fact": "Detroit Pistons held Milwaukee Bucks to 98 and Orlando Magic to 86, 20.9 under the league's 112.9 a game, and is at home.",
+          "weight": 1,
+          "live": "17-25",
           "key": "lockdown",
-          "leanPct": 53.8,
-          "leans": "Detroit Pistons",
-          "live": "17-23",
           "name": "Lockdown at home",
-          "pct": 53.8,
-          "record": "808-694",
-          "says": "back",
           "team": "Detroit Pistons",
-          "weight": 1
+          "says": "back",
+          "fact": "Detroit Pistons held Milwaukee Bucks to 98 and Orlando Magic to 86, 20.9 under the league's 112.9 a game, and is at home.",
+          "record": "808-696",
+          "pct": 53.7,
+          "leans": "Detroit Pistons",
+          "leanPct": 53.7,
+          "against": false,
+          "result": "miss"
         }
       ],
       "time": "6:00 PM ET",
-      "totalsLine": 206.5
+      "totalsLine": 206.5,
+      "statsCorrect": false,
+      "statsReturn": -100.0,
+      "statsCover": false,
+      "statsSpreadReturn": -100.0,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickCover",
+        "pickReturn",
+        "pickSpreadReturn",
+        "statsCorrect",
+        "statsCover",
+        "statsReturn",
+        "statsSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "1-1",
@@ -1583,7 +1601,7 @@
       "awayMoneyline": -169,
       "awayNetRtg": 1.2,
       "awayPDpg": 1.24,
-      "awayScore": null,
+      "awayScore": 105.0,
       "awaySpread": -3.5,
       "awaySpreadOdds": -110,
       "confidence": "skip",
@@ -1595,7 +1613,7 @@
       "homeMoneyline": 140,
       "homeNetRtg": 1.3,
       "homePDpg": 1.22,
-      "homeScore": null,
+      "homeScore": 118.0,
       "homeSpread": 3.5,
       "homeSpreadOdds": -110,
       "injuries": {
@@ -1753,11 +1771,17 @@
           "record": "110-90",
           "says": "back",
           "team": "Toronto Raptors",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         }
       ],
       "time": "6:00 PM ET",
-      "totalsLine": 224.5
+      "totalsLine": 224.5,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "2-0",
@@ -1783,7 +1807,7 @@
       "awayMoneyline": 350,
       "awayNetRtg": -7.4,
       "awayPDpg": -7.55,
-      "awayScore": null,
+      "awayScore": 109.0,
       "awaySpread": 10.5,
       "awaySpreadOdds": -110,
       "confidence": "solid",
@@ -1795,7 +1819,7 @@
       "homeMoneyline": -450,
       "homeNetRtg": 7.2,
       "homePDpg": 7.21,
-      "homeScore": null,
+      "homeScore": 112.0,
       "homeSpread": -10.5,
       "homeSpreadOdds": -110,
       "injuries": {
@@ -1841,9 +1865,9 @@
       },
       "netRtgGap": 65.52,
       "pick": "Portland Trail Blazers",
-      "pickCover": null,
+      "pickCover": false,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -2123,22 +2147,36 @@
       "statsSpread": -12.5,
       "storylines": [
         {
-          "against": false,
-          "fact": "Portland Trail Blazers held Golden State Warriors to 94 and San Antonio Spurs to 111, 10.4 under the league's 112.9 a game, and is at home.",
+          "weight": 1,
+          "live": "17-25",
           "key": "lockdown",
-          "leanPct": 53.8,
-          "leans": "Portland Trail Blazers",
-          "live": "17-23",
           "name": "Lockdown at home",
-          "pct": 53.8,
-          "record": "808-694",
-          "says": "back",
           "team": "Portland Trail Blazers",
-          "weight": 1
+          "says": "back",
+          "fact": "Portland Trail Blazers held Golden State Warriors to 94 and San Antonio Spurs to 111, 10.4 under the league's 112.9 a game, and is at home.",
+          "record": "808-696",
+          "pct": 53.7,
+          "leans": "Portland Trail Blazers",
+          "leanPct": 53.7,
+          "against": false,
+          "result": "miss"
         }
       ],
       "time": "6:00 PM ET",
-      "totalsLine": 228.5
+      "totalsLine": 228.5,
+      "statsCorrect": null,
+      "statsReturn": null,
+      "statsCover": false,
+      "statsSpreadReturn": -100.0,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn",
+        "statsCover",
+        "statsSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "2-0",
@@ -2359,9 +2397,9 @@
       "awaySpreadOdds": -115,
       "confidence": "solid",
       "correct": null,
-      "gameTotal": 218.5,
-      "gameTotalOverOdds": -113,
-      "gameTotalUnderOdds": -107,
+      "gameTotal": 217.5,
+      "gameTotalOverOdds": -115,
+      "gameTotalUnderOdds": -105,
       "home": "Sacramento Kings",
       "homeMoneyline": 280,
       "homeNetRtg": -13,
@@ -2669,14 +2707,14 @@
       "statsLine": {
         "homeSpread": 9.5,
         "awaySpread": -9.5,
-        "homeSpreadOdds": -104,
-        "awaySpreadOdds": -116,
+        "homeSpreadOdds": -108,
+        "awaySpreadOdds": -111,
         "homeMoneyline": 312,
         "awayMoneyline": -396
       },
       "statsSpread": 9.5,
       "time": "9:00 PM ET",
-      "totalsLine": 218.5
+      "totalsLine": 217.5
     }
   ]
 }
