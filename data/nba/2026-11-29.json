@@ -2,7 +2,7 @@
   "date": "2026-11-29",
   "weekday": "Sunday",
   "sport": "nba",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-11-29T16:45:00Z",
   "auditChanges": [
     "NBA MIA @ CLE \u2014 rest dates corrected (CLE last played Nov 26, MIA Nov 28 on a back-to-back). Rest still favors Cleveland; skip unchanged.",
@@ -214,16 +214,7 @@
       "statsCorrect": false,
       "statsReturn": -100.0,
       "statsCover": false,
-      "statsSpreadReturn": -100.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "statsCorrect",
-        "statsCover",
-        "statsReturn",
-        "statsSpreadReturn"
-      ]
+      "statsSpreadReturn": -100.0
     },
     {
       "altCategoryTally": "2-2",
@@ -505,12 +496,7 @@
         }
       ],
       "time": "4:00 PM ET",
-      "totalsLine": 230.5,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "totalsLine": 230.5
     },
     {
       "altCategoryTally": "2-3",
@@ -638,14 +624,7 @@
         }
       ],
       "totalsCorrect": false,
-      "totalsReturn": -100.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "totalsCorrect",
-        "totalsReturn"
-      ]
+      "totalsReturn": -100.0
     },
     {
       "altCategoryTally": "2-1",
@@ -943,12 +922,7 @@
         }
       ],
       "time": "5:00 PM ET",
-      "totalsLine": 221.5,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "totalsLine": 221.5
     },
     {
       "altCategoryTally": "0-1",
@@ -1256,20 +1230,7 @@
       "statsCorrect": false,
       "statsReturn": -100.0,
       "statsCover": false,
-      "statsSpreadReturn": -100.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickCover",
-        "pickReturn",
-        "pickSpreadReturn",
-        "statsCorrect",
-        "statsCover",
-        "statsReturn",
-        "statsSpreadReturn"
-      ]
+      "statsSpreadReturn": -100.0
     },
     {
       "altCategoryTally": "1-1",
@@ -1570,12 +1531,7 @@
         }
       ],
       "time": "6:00 PM ET",
-      "totalsLine": 217.5,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "totalsLine": 217.5
     },
     {
       "altCategoryTally": "3-1",
@@ -1776,12 +1732,7 @@
         }
       ],
       "time": "6:00 PM ET",
-      "totalsLine": 224.5,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "totalsLine": 224.5
     },
     {
       "altCategoryTally": "2-0",
@@ -2167,16 +2118,7 @@
       "statsCorrect": null,
       "statsReturn": null,
       "statsCover": false,
-      "statsSpreadReturn": -100.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "pickCover",
-        "pickSpreadReturn",
-        "statsCover",
-        "statsSpreadReturn"
-      ]
+      "statsSpreadReturn": -100.0
     },
     {
       "altCategoryTally": "2-0",
@@ -2202,7 +2144,7 @@
       "awayMoneyline": 129,
       "awayNetRtg": -7.2,
       "awayPDpg": -7.11,
-      "awayScore": null,
+      "awayScore": 103.0,
       "awaySpread": 2.5,
       "awaySpreadOdds": -102,
       "confidence": "skip",
@@ -2214,7 +2156,7 @@
       "homeMoneyline": -155,
       "homeNetRtg": -0.9,
       "homePDpg": -0.89,
-      "homeScore": null,
+      "homeScore": 105.0,
       "homeSpread": -2.5,
       "homeSpreadOdds": -118,
       "injuries": {
@@ -2371,8 +2313,8 @@
     {
       "altCategoryTally": "0-4",
       "altConfidence": "lean",
-      "altCorrect": null,
-      "altCover": null,
+      "altCorrect": false,
+      "altCover": false,
       "altPick": "Sacramento Kings",
       "altReasons": [
         "Scoring margin: Minnesota's top two players (Edwards, Ball) are out, so its elite season margin can't count for Minnesota; Sacramento's own PD/g is very poor (-12.89), not independently favorable -- neutral",
@@ -2385,18 +2327,18 @@
         "Market: 73% of spread bets on Minnesota (away favorite), line unchanged at Kings +8.5 -- no reverse line movement, neutral",
         "Matchup splits: no specific verified unit mismatch -- neutral"
       ],
-      "altReturn": null,
-      "altSpreadReturn": null,
+      "altReturn": -100.0,
+      "altSpreadReturn": -100.0,
       "auditNote": "Stored spread corrected from Minnesota -7.5 to -8.5, the current DraftKings number and the one the game's own Market note describes; rest dates corrected to Nov 26 for Sacramento and Nov 28 for Minnesota. Rest still favors Sacramento, so the 0-4 tally, the Sacramento lean and the solid Minnesota pick all stand.",
       "away": "Minnesota Timberwolves",
       "awayMoneyline": -350,
       "awayNetRtg": 9.6,
       "awayPDpg": 9.65,
-      "awayScore": null,
+      "awayScore": 116.0,
       "awaySpread": -8.5,
       "awaySpreadOdds": -115,
       "confidence": "solid",
-      "correct": null,
+      "correct": true,
       "gameTotal": 217.5,
       "gameTotalOverOdds": -115,
       "gameTotalUnderOdds": -105,
@@ -2404,7 +2346,7 @@
       "homeMoneyline": 280,
       "homeNetRtg": -13,
       "homePDpg": -12.89,
-      "homeScore": null,
+      "homeScore": 98.0,
       "homeSpread": 8.5,
       "homeSpreadOdds": -105,
       "injuries": {
@@ -2449,9 +2391,9 @@
       },
       "netRtgGap": 93.1,
       "pick": "Minnesota Timberwolves",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": true,
+      "pickReturn": 28.57,
+      "pickSpreadReturn": 86.96,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -2716,5 +2658,6 @@
       "time": "9:00 PM ET",
       "totalsLine": 217.5
     }
-  ]
+  ],
+  "scoredAt": "2026-11-30T09:00:28.076319+00:00"
 }
