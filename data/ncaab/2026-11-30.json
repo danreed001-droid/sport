@@ -2,11 +2,101 @@
   "date": "2026-11-30",
   "weekday": "Monday",
   "sport": "ncaab",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-11-30T16:20:00Z",
-  "auditChanges": ["NCAAB UConn/Rider: Rest category corrected (UConn last played Nov 25 not Nov 18; Rider Nov 28 not Nov 24) -- now favors UConn instead of neutral.", "NCAAB UConn/Rider: Form corrected -- UConn is 3-2 in its last 5 (also lost to Duke Nov 25), not 4-1 with Arizona its only loss; Rider is 1-4, not 2-3.", "NCAAB UConn/Rider: altCategoryTally 1-3 -> 1-4 (UConn gains Rest). Lead of 3 still a pass, altPick stays null.", "NCAAB UConn/Rider: statLine corrected -- Rider lost 4 of its last 5 (most recent: 64-65 at Army), not 3 of 5 by ~33 points.", "NCAAB UConn/Rider: spread corrected UConn -45.5 -> -44.5 (consensus at most books per Predictem/FoxSports; no source showed -45.5)."],
+  "auditChanges": [
+    "NCAAB UConn/Rider: Rest category corrected (UConn last played Nov 25 not Nov 18; Rider Nov 28 not Nov 24) -- now favors UConn instead of neutral.",
+    "NCAAB UConn/Rider: Form corrected -- UConn is 3-2 in its last 5 (also lost to Duke Nov 25), not 4-1 with Arizona its only loss; Rider is 1-4, not 2-3.",
+    "NCAAB UConn/Rider: altCategoryTally 1-3 -> 1-4 (UConn gains Rest). Lead of 3 still a pass, altPick stays null.",
+    "NCAAB UConn/Rider: statLine corrected -- Rider lost 4 of its last 5 (most recent: 64-65 at Army), not 3 of 5 by ~33 points.",
+    "NCAAB UConn/Rider: spread corrected UConn -45.5 -> -44.5 (consensus at most books per Predictem/FoxSports; no source showed -45.5)."
+  ],
   "auditedAt": "2026-11-30T16:55:45Z",
   "games": [
-    {"altCategoryTally":"1-4","altConfidence":"pass","altCorrect":null,"altCover":null,"altPick":null,"altReasons":["Scoring margin: favors UConn (PD/g +14.3 vs Rider -20.0).","Rest: favors UConn -- UConn last played Nov 25 (77-63 loss to Duke in Las Vegas, 5 days' rest) and Rider last played Nov 28 (64-65 loss at Army, 2 days' rest), so the Huskies are clearly the better-rested side.","Travel: neutral -- routine NJ-to-Storrs, CT trip for Rider, no notable burden.","Injuries/Lineup: neutral -- could not independently verify either team's current-week injury status with confidence.","Form (last 5): favors UConn (3-2 -- losses at Arizona 79-85 and to Duke 63-77 on Nov 25) over Rider (1-4, its only win Nov 21 vs Navy; earlier blowout losses to Miami by 47 and Villanova by 37).","Motivation/Spot: favors Rider -- UConn's next game (Dec 4, neutral site vs Illinois) is a marquee lookahead matchup, a classic trap-game spot for the heavy favorite.","Venue/Crowd: neutral -- no specific additional home-court factor beyond the baseline home edge.","Market: neutral -- line moved slightly toward UConn (roughly 43.5-44.5 across books) with no reverse-line-movement signal found.","Matchup splits: favors UConn (51.0% total rebound rate, 140th nationally, vs Rider's 45.4%, 311th)."],"altReturn":null,"altSpreadReturn":null,"auditNote":"Corrected Rest and Form facts (UConn last played Nov 25 vs Duke and is 3-2 in its last 5; Rider last played Nov 28 at Army and is 1-4) and the spread to the -44.5 consensus; Rest flips to UConn so the tally is 1-4, still a pass. Ledger pick UConn 'solid' unchanged -- PD/g +14.3 and -20.0 both verified correct.","away":"Rider Broncs","awayMoneyline":3300,"awayPDpg":-20,"awayRank":null,"awayScore":null,"awaySpread":44.5,"awaySpreadOdds":-116,"confidence":"solid","correct":null,"gameTotal":138.5,"gameTotalOverOdds":-113,"gameTotalUnderOdds":-107,"home":"UConn Huskies","homeMoneyline":-10000,"homePDpg":14.3,"homeRank":10,"homeScore":null,"homeSpread":-44.5,"homeSpreadOdds":-104,"lineMove":{"checked":"2026-11-30T11:40:14+00:00","ml":{},"spread":[-43.5,-45.5],"total":[138.5,138.5]},"offGap":78.3,"pick":"UConn Huskies","pickCover":null,"pickReturn":null,"pickSpreadReturn":null,"skipReason":null,"skipped":false,"statLines":["PD/g -20.0 vs +14.3 (season-to-date)","Adj. offensive efficiency rank 345th vs 60th of 365 D-I teams (5.5 vs 83.8 pct -- gap 78.3)","Adj. defensive efficiency rank 316th vs 52nd of 365 D-I teams (13.5 vs 86.0 pct) -- UConn's defense is not worse, so no def-veto","UConn unbeaten at home this season; Rider has lost 4 of its last 5, most recently 64-65 at Army on Nov 28"],"storylines":[{"against":false,"fact":"#10 UConn is between #16 Duke and #4 Illinois (2026-12-04).","key":"sandwich","leanPct":53.8,"leans":"Rider Broncs","live":"4-2","name":"Sandwich game","pct":53.8,"record":"148-127","says":"fade","team":"UConn Huskies","unit":"ATS","weight":1}],"time":"6:30 PM ET"}
-  ]
+    {
+      "altCategoryTally": "1-4",
+      "altConfidence": "pass",
+      "altCorrect": null,
+      "altCover": null,
+      "altPick": null,
+      "altReasons": [
+        "Scoring margin: favors UConn (PD/g +14.3 vs Rider -20.0).",
+        "Rest: favors UConn -- UConn last played Nov 25 (77-63 loss to Duke in Las Vegas, 5 days' rest) and Rider last played Nov 28 (64-65 loss at Army, 2 days' rest), so the Huskies are clearly the better-rested side.",
+        "Travel: neutral -- routine NJ-to-Storrs, CT trip for Rider, no notable burden.",
+        "Injuries/Lineup: neutral -- could not independently verify either team's current-week injury status with confidence.",
+        "Form (last 5): favors UConn (3-2 -- losses at Arizona 79-85 and to Duke 63-77 on Nov 25) over Rider (1-4, its only win Nov 21 vs Navy; earlier blowout losses to Miami by 47 and Villanova by 37).",
+        "Motivation/Spot: favors Rider -- UConn's next game (Dec 4, neutral site vs Illinois) is a marquee lookahead matchup, a classic trap-game spot for the heavy favorite.",
+        "Venue/Crowd: neutral -- no specific additional home-court factor beyond the baseline home edge.",
+        "Market: neutral -- line moved slightly toward UConn (roughly 43.5-44.5 across books) with no reverse-line-movement signal found.",
+        "Matchup splits: favors UConn (51.0% total rebound rate, 140th nationally, vs Rider's 45.4%, 311th)."
+      ],
+      "altReturn": null,
+      "altSpreadReturn": null,
+      "auditNote": "Corrected Rest and Form facts (UConn last played Nov 25 vs Duke and is 3-2 in its last 5; Rider last played Nov 28 at Army and is 1-4) and the spread to the -44.5 consensus; Rest flips to UConn so the tally is 1-4, still a pass. Ledger pick UConn 'solid' unchanged -- PD/g +14.3 and -20.0 both verified correct.",
+      "away": "Rider Broncs",
+      "awayMoneyline": 3300,
+      "awayPDpg": -20,
+      "awayRank": null,
+      "awayScore": 49.0,
+      "awaySpread": 44.5,
+      "awaySpreadOdds": -116,
+      "confidence": "solid",
+      "correct": null,
+      "gameTotal": 138.5,
+      "gameTotalOverOdds": -113,
+      "gameTotalUnderOdds": -107,
+      "home": "UConn Huskies",
+      "homeMoneyline": -10000,
+      "homePDpg": 14.3,
+      "homeRank": 10,
+      "homeScore": 103.0,
+      "homeSpread": -44.5,
+      "homeSpreadOdds": -104,
+      "lineMove": {
+        "checked": "2026-11-30T11:40:14+00:00",
+        "ml": {},
+        "spread": [
+          -43.5,
+          -45.5
+        ],
+        "total": [
+          138.5,
+          138.5
+        ]
+      },
+      "offGap": 78.3,
+      "pick": "UConn Huskies",
+      "pickCover": true,
+      "pickReturn": null,
+      "pickSpreadReturn": 96.15,
+      "skipReason": null,
+      "skipped": false,
+      "statLines": [
+        "PD/g -20.0 vs +14.3 (season-to-date)",
+        "Adj. offensive efficiency rank 345th vs 60th of 365 D-I teams (5.5 vs 83.8 pct -- gap 78.3)",
+        "Adj. defensive efficiency rank 316th vs 52nd of 365 D-I teams (13.5 vs 86.0 pct) -- UConn's defense is not worse, so no def-veto",
+        "UConn unbeaten at home this season; Rider has lost 4 of its last 5, most recently 64-65 at Army on Nov 28"
+      ],
+      "storylines": [
+        {
+          "weight": 1,
+          "live": "4-2",
+          "key": "sandwich",
+          "name": "Sandwich game",
+          "team": "UConn Huskies",
+          "says": "fade",
+          "fact": "#16 UConn is between #16 Duke and #4 Illinois (2026-12-04).",
+          "record": "148-127",
+          "pct": 53.8,
+          "leans": "Rider Broncs",
+          "leanPct": 53.8,
+          "against": false,
+          "unit": "ATS",
+          "result": "miss"
+        }
+      ],
+      "time": "6:30 PM ET"
+    }
+  ],
+  "scoredAt": "2026-12-01T02:12:46.909504+00:00"
 }
