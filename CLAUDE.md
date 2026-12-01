@@ -64,6 +64,16 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   main, and starts a scoring run unless one is queued or running. Each run
   finishing starts the chaser again (a newer one cancels a waiting one), so it
   stops once everything is graded; the 14-hour cap stops it on postponed games.
+- **Game-time chaser** (`.github/workflows/gametime-chaser.yml`, 2026-12-01, the
+  user's call): GitHub ran none of the every-15-minutes NBA game-time runs on the
+  evening of 2026-11-30 (and the scoring run went 6:40 AM-9:11 PM ET without one),
+  so Wembanyama's late scratch (line -13.5 to -8.5) never reached the card. After
+  every game-time or scoring run, `scripts/gametime_next.py` gives a wait (15
+  minutes from 3:30 PM ET until the day's last NBA tip-off, else until 3:30 PM on
+  the next NBA day, at most 5.5 hours at a time), then the chaser starts
+  `nba-gametime.yml` unless one is queued or running; that run finishing starts it
+  again. It stops when no NBA games are in the next two days (a scoring run
+  restarts it); a newer run finishing cancels a waiting one.
 - `data/health.json` holds each step's last status (dates only, so it changes
   about once a day: that daily bot commit keeps GitHub from switching off the
   scheduled workflows after 60 days without repo activity in the off-season).

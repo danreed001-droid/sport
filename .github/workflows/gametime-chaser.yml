@@ -1,0 +1,56 @@
+name: Game-time chaser
+
+# Backup for GitHub's scheduler, which skips most of the every-15-minutes
+# evening NBA game-time runs (none ran on the evening of 2026-11-30, so
+# Wembanyama's late scratch never reached the card; the scoring run went 14.5
+# hours without one). After every game-time or scoring run,
+# scripts/gametime_next.py says how long to wait: 15 minutes from 3:30 PM ET
+# until the day's last tip-off, else until 3:30 PM on the next NBA day (at most
+# 5.5 hours at a time). Then it starts a game-time run, whose finishing starts
+# this again, so the chain keeps itself going; it stops when there are no NBA
+# games in the next two days, and the next scoring run starts it again. A newer
+# run finishing cancels a waiting chaser (concurrency), and nothing is started
+# while a game-time run is already queued or running.
+
+on:
+  workflow_run:
+    workflows: ["NBA game-time picks", "Diamond Ledger (scoring)"]
+    types: [completed]
+
+permissions:
+  contents: read
+  actions: write   # start the game-time run
+
+concurrency:
+  group: gametime-chaser
+  cancel-in-progress: true
+
+jobs:
+  chase:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: How long until the next check?
+        id: when
+        run: python scripts/gametime_next.py
+
+      - name: Wait, then start a game-time run
+        if: steps.when.outputs.wait != 'none'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WAIT: ${{ steps.when.outputs.wait }}
+        run: |
+          sleep "$WAIT"
+          busy=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow nba-gametime.yml --limit 5 --json status \
+                 --jq '[.[] | select(.status == "queued" or .status == "in_progress" or .status == "waiting")] | length')
+          if [ "$busy" != "0" ]; then echo "A game-time run is already queued or running."; exit 0; fi
+          gh workflow run nba-gametime.yml --repo "$GITHUB_REPOSITORY" --ref main
+          echo "Started a game-time run."
