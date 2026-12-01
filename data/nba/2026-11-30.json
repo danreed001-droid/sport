@@ -39,7 +39,7 @@
       "awayMoneyline": 125,
       "awayNetRtg": -6.4,
       "awayPDpg": -6.6,
-      "awayScore": null,
+      "awayScore": 103.0,
       "awaySpread": 3.5,
       "awaySpreadOdds": -108,
       "confidence": "skip",
@@ -51,7 +51,7 @@
       "homeMoneyline": -148,
       "homeNetRtg": -9.5,
       "homePDpg": -9.3,
-      "homeScore": null,
+      "homeScore": 115.0,
       "homeSpread": -3.5,
       "homeSpreadOdds": -112,
       "injuries": {
@@ -213,7 +213,20 @@
       ],
       "statsSpread": -3.5,
       "time": "7:00 PM ET",
-      "totalsLine": 214.5
+      "totalsLine": 214.5,
+      "statsCorrect": true,
+      "statsReturn": 67.57,
+      "statsCover": true,
+      "statsSpreadReturn": 96.15,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "statsCorrect",
+        "statsCover",
+        "statsReturn",
+        "statsSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "2-2",
@@ -239,7 +252,7 @@
       "awayMoneyline": 105,
       "awayNetRtg": 0.5,
       "awayPDpg": 0.4,
-      "awayScore": null,
+      "awayScore": 99.0,
       "awaySpread": 1.5,
       "awaySpreadOdds": -108,
       "confidence": "skip",
@@ -251,7 +264,7 @@
       "homeMoneyline": -124,
       "homeNetRtg": 5.6,
       "homePDpg": 5.4,
-      "homeScore": null,
+      "homeScore": 112.0,
       "homeSpread": -1.5,
       "homeSpreadOdds": -112,
       "injuries": {
@@ -492,17 +505,23 @@
           "record": "808-698",
           "says": "back",
           "team": "Detroit Pistons",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         }
       ],
       "time": "7:00 PM ET",
-      "totalsLine": 218.5
+      "totalsLine": 218.5,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "1-5",
       "altConfidence": "lean",
-      "altCorrect": null,
-      "altCover": null,
+      "altCorrect": false,
+      "altCover": true,
       "altPick": "Brooklyn Nets",
       "altReasons": [
         "Scoring margin: favors OKC (PD/g +2.1 vs Brooklyn -8.4).",
@@ -515,18 +534,18 @@
         "Market: neutral -- Action Network rlmFavorite is null (54% of bets/money on home Brooklyn, line moved 1 pt toward OKC since open -- no reverse line movement).",
         "Matchup splits: favors Brooklyn (shoots 36.5% from 3, 6th-best in the NBA, against an OKC defense that is only middle-of-the-pack defending the arc, 35.8% allowed, 19th)."
       ],
-      "altReturn": null,
-      "altSpreadReturn": null,
+      "altReturn": -100.0,
+      "altSpreadReturn": 94.34,
       "auditNote": "OKC's official Nov 30 report lists seven players out, not six -- Nikola Topic was missing from the list. This only strengthens the Brooklyn injuries edge; tally stays 1-5 and both the Ledger (OKC 'solid') and alt (Brooklyn 'lean') picks are unchanged.",
       "away": "Oklahoma City Thunder",
       "awayMoneyline": -330,
       "awayNetRtg": 2,
       "awayPDpg": 2.1,
-      "awayScore": null,
+      "awayScore": 109.0,
       "awaySpread": -8.5,
       "awaySpreadOdds": -114,
       "confidence": "solid",
-      "correct": null,
+      "correct": true,
       "gameTotal": 225.5,
       "gameTotalOverOdds": -108,
       "gameTotalUnderOdds": -112,
@@ -534,7 +553,7 @@
       "homeMoneyline": 265,
       "homeNetRtg": -8.2,
       "homePDpg": -8.4,
-      "homeScore": null,
+      "homeScore": 101.0,
       "homeSpread": 8.5,
       "homeSpreadOdds": -106,
       "injuries": {
@@ -578,9 +597,9 @@
       },
       "netRtgGap": 55.17,
       "pick": "Oklahoma City Thunder",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": false,
+      "pickReturn": 30.3,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -813,8 +832,30 @@
           "pct": 54.8,
           "leans": "Oklahoma City Thunder",
           "leanPct": 54.8,
-          "against": false
+          "against": false,
+          "result": "miss"
         }
+      ],
+      "statsCorrect": true,
+      "statsReturn": 29.76,
+      "statsCover": false,
+      "statsSpreadReturn": -100.0,
+      "final": true,
+      "gradedFields": [
+        "altCorrect",
+        "altCover",
+        "altReturn",
+        "altSpreadReturn",
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickCover",
+        "pickReturn",
+        "pickSpreadReturn",
+        "statsCorrect",
+        "statsCover",
+        "statsReturn",
+        "statsSpreadReturn"
       ]
     },
     {
