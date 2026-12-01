@@ -2,11 +2,160 @@
   "date": "2026-11-30",
   "weekday": "Monday",
   "sport": "nfl",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-11-30T13:21:49Z",
-  "auditChanges": ["NFL CAR@TB: Weather/Venue corrected -- no 95% thunderstorm forecast; Monday evening is likely light showers (~74-90%), with thunderstorms forecast mainly for Tuesday. Category still favors Carolina on wet-ball risk.", "NFL CAR@TB: Matchup splits corrected -- Tampa Bay's run defense is 2nd (~82 yds/g), not #1, and the '8 straight opponents under 100 rushing yards' claim is unsupported (106 allowed at Cincinnati). Category still favors Tampa Bay.", "NFL CAR@TB: corrected the same weather and run-defense facts in thirdResearch/thirdReasoning. thirdPick (Carolina) left as-is -- the Third Opinion has no mechanical rules to re-run, but its decisive weather angle is weaker than stated."],
+  "auditChanges": [
+    "NFL CAR@TB: Weather/Venue corrected -- no 95% thunderstorm forecast; Monday evening is likely light showers (~74-90%), with thunderstorms forecast mainly for Tuesday. Category still favors Carolina on wet-ball risk.",
+    "NFL CAR@TB: Matchup splits corrected -- Tampa Bay's run defense is 2nd (~82 yds/g), not #1, and the '8 straight opponents under 100 rushing yards' claim is unsupported (106 allowed at Cincinnati). Category still favors Tampa Bay.",
+    "NFL CAR@TB: corrected the same weather and run-defense facts in thirdResearch/thirdReasoning. thirdPick (Carolina) left as-is -- the Third Opinion has no mechanical rules to re-run, but its decisive weather angle is weaker than stated."
+  ],
   "auditedAt": "2026-11-30T16:55:45Z",
   "games": [
-    {"altBlowoutCheck":"Neither team's most recent game was a 17+ point win (Panthers won by 2 over Baltimore; Buccaneers lost by 10 at Detroit), so the blowout-win regression check does not apply to either side this week -- no sub-conditions evaluated, no points either way.","altBlowoutFavors":null,"altCategoryTally":"5-2 Panthers","altConfidence":"pass","altCorrect":null,"altCover":null,"altPick":null,"altReasons":["Scoring margin: favors Buccaneers (blended PD/g -0.2 vs Panthers -2.8). Checked for WEIGHTED-RULE major-QB-change discount: does not apply -- Mayfield has started every Bucs game since returning in Week 7 (missed Weeks 4-6 with a dislocated thumb) and Young has started every Panthers game this season, so both tonight's starters are the QBs who played the majority of their team's games.","Form (last 3 games): favors Panthers (2-1: L @DEN 21-26, W @NO 20-17, W vs BAL 35-33) over Buccaneers (1-2: W vs ATL 16-0, L @CHI 24-27, L @DET 21-31). Same major-QB-change check as Scoring margin applies -- no discount, both teams' last 3 starts were made by tonight's confirmed starters.","Injuries/Lineup: favors Panthers. Buccaneers are without S Antoine Winfield Jr. (ankle, out), have placed CB Benjamin Morrison on IR, and CB Josh Hayes is out (knee/hamstring) -- a thinned secondary. NOT double-weighted: Tampa Bay's CB1 Zyon McCollum is healthy and S is outside this skill's defined premium-position list (QB/OL/edge/WR1/CB1), so the multi-starter cluster rule does not strictly fire despite the real secondary attrition. Panthers are missing LB Bobby Okereke (foot, not a premium position) and OLB Patrick Jones II (ankle, an edge/premium position) -- a single qualifying premium-position loss, also not a cluster.","Motivation/Spot: favors Panthers. Carolina (5-5) leads the NFC South and would open a two-game division cushion with a win; Tampa Bay (3-7) has lost back-to-back games. Carolina also carries a revenge angle after being routed 43-13 by this same Buccaneers team in the Week 7 meeting (Oct 25, 2026).","Weather/Venue: favors Panthers. Tampa's Monday-evening forecast calls for likely showers -- The Weather Network has evening rain at 90% with ~5mm, and The Weather Channel's hourly rises from ~30% at 7pm to ~74% by 10pm, in light amounts (0.01-0.05 in/hr). Thunderstorms are forecast mainly for Tuesday as a cold front passes, not Monday evening. Wet-ball conditions are still a tangible risk for Mayfield, who is wearing a glove on his throwing hand after returning Oct. 25 from a dislocated right thumb; Carolina's attack currently leans on a hot rushing game (Chuba Hubbard) that is less weather-sensitive.","Market: favors Panthers. The spread has moved from an opening Tampa Bay -3.5 toward -3, and the total has come down from 44.5 to 43.5 -- both modest moves toward Carolina since the line opened.","Matchup splits: favors Buccaneers. Tampa Bay carries the NFL's #2-ranked run defense into the game (821 rush yds allowed in 10 games, ~82/g, behind only San Francisco) and has not allowed an individual 100-yard rusher all season -- a direct, checkable counter to Carolina's Chuba Hubbard, who has 212 rushing yards and 4 TDs over his last two games.","Rest and Travel categories were neutral: both teams are coming off a normal week of rest from Sunday, Nov. 22 games (no short week for either), and it's a routine short divisional trip (Charlotte to Tampa) with no time-zone or altitude factor."],"altReturn":null,"altSpreadReturn":null,"altTrendCheck":"Panthers prior game (Nov 22 vs BAL, CBS Sports box score): W 35-33, 378 total net yards, 35 rush att, 30 pass att, 22/30 passing for 254 yds (7.7 YPA net) -- YPA>=7.5 holds but overall YPP=378/65=5.8 (not <=5.15), Pattern B fails; rush/pass ratio 35/30=1.17 (not <=1.0), Pattern C fails; pass att 30 (<41), Pattern D fails -- no pattern matched (and team won, so Pattern A, which needs an 11+ point loss, doesn't apply). Buccaneers prior game (Nov 22 @DET, CBS Sports box score): L 21-31 (lost by 10, not 11+, so Pattern A fails), 274 total net yards, 28 rush att, 33 pass att, 20/33 passing for 187 yds (5.7 YPA) -- YPA<7.5, Pattern B fails; rush att 28 (<34), Pattern C fails; pass att 33 (<41), Pattern D fails -- no pattern matched.","altTrendFavors":null,"auditNote":"Corrected the weather claim (no 95% thunderstorm forecast; Monday evening is likely light showers, thunderstorms mainly Tuesday) and Tampa Bay's run-defense rank (2nd at ~82 yds/g, not #1; the 8-game sub-100 streak is unsupported). Both categories keep their direction, so the tally stays 5-2 Panthers and remains a pass. Ledger skip stands and PD/g (-2.8 / -0.2 from -15 and +14 differentials) and QB ratings (91.4 / 79.0) were all verified correct.","away":"Carolina Panthers","awayMoneyline":154,"awayPDpg":-2.8,"awayQB":"Bryce Young","awayQBRating":91.4,"awayScore":null,"awaySpread":3.5,"awaySpreadOdds":-110,"awayYPP":5.4,"confidence":"skip","correct":null,"gameTotal":43.5,"gameTotalOverOdds":-114,"gameTotalUnderOdds":-105,"home":"Tampa Bay Buccaneers","homeMoneyline":-181,"homePDpg":-0.2,"homeQB":"Baker Mayfield","homeQBRating":79,"homeScore":null,"homeSpread":-3.5,"homeSpreadOdds":-110,"homeYPP":4.8,"injuries":{"away":{"3117253":"out","4034948":"questionable","4036063":"out","4678008":"injured reserve","4875592":"questionable"},"home":{"4034790":"out","4248533":"injured reserve","4430834":"injured reserve","4608810":"questionable","4816107":"injured reserve"}},"lineMove":{"checked":"2026-11-30T11:40:14+00:00","ml":{"away":[160.0,156.0],"home":[-192.0,-186.0]},"spread":[-3.5,-3.5],"total":[44.5,43.5]},"offGap":29,"pick":null,"pickCover":null,"pickReturn":null,"pickSpreadReturn":null,"skipReason":"off-gap","skipped":true,"statLines":["PD/g (blended 0.5x2026+0.5x2025) -2.8 vs -0.2","Yds/play 5.4 vs 4.8 (CAR 15th of 32, TB 24th of 32 in YPP)","QB rating 91.4 vs 79.0 (Young vs Mayfield, both season-only, both >=2 starts)"],"storylines":[{"against":false,"fact":"Tampa Bay Buccaneers is 3-7 but has scored 223 and allowed 209, which usually goes with about 5.4 wins in 10 games.","key":"hidden_gem","leanPct":55.7,"leans":"Tampa Bay Buccaneers","live":"4-3","name":"Better than its record","pct":55.7,"record":"64-51","says":"back","team":"Tampa Bay Buccaneers","unit":"ATS","weight":1}],"thirdConfidence":"lean","thirdCorrect":null,"thirdCover":null,"thirdPick":"Carolina Panthers","thirdProjectedMargin":-1,"thirdReasoning":"The deciding factors are the thinned Tampa Bay secondary (Winfield Jr. out, Morrison on IR, Hayes out) running into a Carolina team playing better recent football (2-1 in its last three) with real division-lead motivation and a revenge spot off a 43-13 Week 7 loss to this same opponent. The most surprising angle is the weather: a forecast for likely evening showers (~74-90%, though not the thunderstorms originally reported) creates a wet-ball risk specifically for Mayfield, who is still managing a dislocated-thumb recovery with a glove on his throwing hand, while Carolina's offense currently leans on a hot, weather-neutral rushing attack. That said, Tampa Bay's NFL-best run defense (8 straight games under 100 rushing yards allowed) is a real counterweight to Carolina's Chuba Hubbard and is the main reason this projects as close to the number rather than a clear cover -- if the weather forecast clears up by kickoff or Winfield/Morrison/Hayes see the field, the lean would move back toward the number holding or even toward Tampa Bay given the series history.","thirdResearch":["[angle] Carolina enters seeking revenge after a 43-13 blowout loss to this same Buccaneers team in the Week 7 meeting on Oct. 25, 2026 -- rematch revenge spots after a lopsided first meeting are a commonly cited bounce-back angle for the team that got routed. (CBS Sports Gametracker storylines)","[angle] Panthers fired defensive coordinator Ejiro Evero on Oct. 30, 2026 after a 27-19 loss to the Packers, promoting Todd Wash to interim DC -- the new defensive system has now had roughly a month to install, adding real scheme uncertainty for Carolina entering a divisional rematch. (NFL.com, CBS Sports, Oct. 30, 2026)","[angle] Tampa's Monday-evening forecast is for likely but light showers -- The Weather Network lists evening rain at 90% (~5mm) and The Weather Channel's hourly climbs from ~30% at 7pm to ~74% by 10pm at 0.01-0.05 in/hr; thunderstorms are forecast mainly for Tuesday as a cold front arrives, not Monday night. Still a wet-ball risk for Baker Mayfield, who is playing with a glove on his throwing hand after returning Oct. 25 from a dislocated right thumb. (The Weather Network / The Weather Channel Tampa forecasts; NFL.com Mayfield-return article)","Tampa Bay's defense ranks 2nd in the NFL against the run (821 rush yds allowed in 10 games, ~82/g, behind only San Francisco) and has yet to allow an individual 100-yard rusher in 2026 -- a direct check on Panthers RB Chuba Hubbard, who has 212 yards and 4 TDs over his last two games. (Statz NFL run-defense rankings; Buccaneers.com 'by the numbers')","Tampa Bay is missing All-Pro S Antoine Winfield Jr. (ankle, out), has placed CB Benjamin Morrison on IR, and CB Josh Hayes is also out -- a thinned secondary facing a Carolina passing game that has leaned on tight-window throws from Young. (Buccaneers.com Week 12 injury report, Nov. 26-28)","Carolina is without OLB Patrick Jones II (ankle) and starting LB Bobby Okereke (foot), continuing a pass-rush attrition story that already includes 2nd-year OLB Nic Scourton's season-ending ACL tear suffered on the first day of training camp in July 2026. (Panthers.com injury report; AJC/Fox Sports training-camp injury reports)","Carolina (5-5) currently leads the NFC South and would open a two-game division cushion with a win tonight, while Tampa Bay (3-7) has lost back-to-back games and is fighting to stay relevant in the race -- a clear motivation asymmetry favoring Carolina. (Official 2026 NFC South standings via Panthers.com/Buccaneers.com)","[spread] This game opened at Tampa Bay -3.5 and has mostly traded between -3 and -3.5 since, with the total dropping from an opening 44.5 to 43.5 -- a modest but real half-point move toward Carolina since the opener. (VegasInsider line-movement page)","[spread] Baker Mayfield is 6-1 against Carolina since the Panthers released him in 2022, and Tampa Bay has won 11 of the past 13 meetings in this series, including the 43-13 rout five weeks ago -- recent head-to-head history is clearly baked into the market's number even as the Bucs have scuffled to 3-7. (CBS Sports Gametracker storylines)","[spread] Despite its 3-7 record, Tampa Bay's underlying point differential is positive this season (+14, 223 scored-209 allowed) while Carolina's is negative (-15, 254-269) -- the Bucs have lost a number of close games, a profile that sometimes regresses toward more backdoor/full covers as variance normalizes, which cuts somewhat against taking the field goal with Carolina. (Official 2026 NFC South standings)","[spread] Carolina is coming off back-to-back wins (@NO, vs BAL) decided by a combined 5 points, showing an ability to play close games down the stretch, while Tampa Bay's last three results (W-L-L) have featured two losses by a touchdown or less -- both teams' recent games have trended tight, consistent with a spread this small staying live into the fourth quarter. (CBS Sports box scores, Nov. 8-22)","[spread] The total has come down a full point since the open (44.5 to 43.5), and combined with a forecast for likely evening showers, points to a game that could play under the number and stay within a score, which favors the underdog getting 3.5 points rather than needing a shootout to cover. (VegasInsider; AccuWeather)"],"thirdReturn":null,"thirdSpreadReturn":null,"time":"8:15 PM ET"}
-  ]
+    {
+      "altBlowoutCheck": "Neither team's most recent game was a 17+ point win (Panthers won by 2 over Baltimore; Buccaneers lost by 10 at Detroit), so the blowout-win regression check does not apply to either side this week -- no sub-conditions evaluated, no points either way.",
+      "altBlowoutFavors": null,
+      "altCategoryTally": "5-2 Panthers",
+      "altConfidence": "pass",
+      "altCorrect": null,
+      "altCover": null,
+      "altPick": null,
+      "altReasons": [
+        "Scoring margin: favors Buccaneers (blended PD/g -0.2 vs Panthers -2.8). Checked for WEIGHTED-RULE major-QB-change discount: does not apply -- Mayfield has started every Bucs game since returning in Week 7 (missed Weeks 4-6 with a dislocated thumb) and Young has started every Panthers game this season, so both tonight's starters are the QBs who played the majority of their team's games.",
+        "Form (last 3 games): favors Panthers (2-1: L @DEN 21-26, W @NO 20-17, W vs BAL 35-33) over Buccaneers (1-2: W vs ATL 16-0, L @CHI 24-27, L @DET 21-31). Same major-QB-change check as Scoring margin applies -- no discount, both teams' last 3 starts were made by tonight's confirmed starters.",
+        "Injuries/Lineup: favors Panthers. Buccaneers are without S Antoine Winfield Jr. (ankle, out), have placed CB Benjamin Morrison on IR, and CB Josh Hayes is out (knee/hamstring) -- a thinned secondary. NOT double-weighted: Tampa Bay's CB1 Zyon McCollum is healthy and S is outside this skill's defined premium-position list (QB/OL/edge/WR1/CB1), so the multi-starter cluster rule does not strictly fire despite the real secondary attrition. Panthers are missing LB Bobby Okereke (foot, not a premium position) and OLB Patrick Jones II (ankle, an edge/premium position) -- a single qualifying premium-position loss, also not a cluster.",
+        "Motivation/Spot: favors Panthers. Carolina (5-5) leads the NFC South and would open a two-game division cushion with a win; Tampa Bay (3-7) has lost back-to-back games. Carolina also carries a revenge angle after being routed 43-13 by this same Buccaneers team in the Week 7 meeting (Oct 25, 2026).",
+        "Weather/Venue: favors Panthers. Tampa's Monday-evening forecast calls for likely showers -- The Weather Network has evening rain at 90% with ~5mm, and The Weather Channel's hourly rises from ~30% at 7pm to ~74% by 10pm, in light amounts (0.01-0.05 in/hr). Thunderstorms are forecast mainly for Tuesday as a cold front passes, not Monday evening. Wet-ball conditions are still a tangible risk for Mayfield, who is wearing a glove on his throwing hand after returning Oct. 25 from a dislocated right thumb; Carolina's attack currently leans on a hot rushing game (Chuba Hubbard) that is less weather-sensitive.",
+        "Market: favors Panthers. The spread has moved from an opening Tampa Bay -3.5 toward -3, and the total has come down from 44.5 to 43.5 -- both modest moves toward Carolina since the line opened.",
+        "Matchup splits: favors Buccaneers. Tampa Bay carries the NFL's #2-ranked run defense into the game (821 rush yds allowed in 10 games, ~82/g, behind only San Francisco) and has not allowed an individual 100-yard rusher all season -- a direct, checkable counter to Carolina's Chuba Hubbard, who has 212 rushing yards and 4 TDs over his last two games.",
+        "Rest and Travel categories were neutral: both teams are coming off a normal week of rest from Sunday, Nov. 22 games (no short week for either), and it's a routine short divisional trip (Charlotte to Tampa) with no time-zone or altitude factor."
+      ],
+      "altReturn": null,
+      "altSpreadReturn": null,
+      "altTrendCheck": "Panthers prior game (Nov 22 vs BAL, CBS Sports box score): W 35-33, 378 total net yards, 35 rush att, 30 pass att, 22/30 passing for 254 yds (7.7 YPA net) -- YPA>=7.5 holds but overall YPP=378/65=5.8 (not <=5.15), Pattern B fails; rush/pass ratio 35/30=1.17 (not <=1.0), Pattern C fails; pass att 30 (<41), Pattern D fails -- no pattern matched (and team won, so Pattern A, which needs an 11+ point loss, doesn't apply). Buccaneers prior game (Nov 22 @DET, CBS Sports box score): L 21-31 (lost by 10, not 11+, so Pattern A fails), 274 total net yards, 28 rush att, 33 pass att, 20/33 passing for 187 yds (5.7 YPA) -- YPA<7.5, Pattern B fails; rush att 28 (<34), Pattern C fails; pass att 33 (<41), Pattern D fails -- no pattern matched.",
+      "altTrendFavors": null,
+      "auditNote": "Corrected the weather claim (no 95% thunderstorm forecast; Monday evening is likely light showers, thunderstorms mainly Tuesday) and Tampa Bay's run-defense rank (2nd at ~82 yds/g, not #1; the 8-game sub-100 streak is unsupported). Both categories keep their direction, so the tally stays 5-2 Panthers and remains a pass. Ledger skip stands and PD/g (-2.8 / -0.2 from -15 and +14 differentials) and QB ratings (91.4 / 79.0) were all verified correct.",
+      "away": "Carolina Panthers",
+      "awayMoneyline": 154,
+      "awayPDpg": -2.8,
+      "awayQB": "Bryce Young",
+      "awayQBRating": 91.4,
+      "awayScore": 38.0,
+      "awaySpread": 3.5,
+      "awaySpreadOdds": -110,
+      "awayYPP": 5.4,
+      "confidence": "skip",
+      "correct": null,
+      "gameTotal": 43.5,
+      "gameTotalOverOdds": -114,
+      "gameTotalUnderOdds": -105,
+      "home": "Tampa Bay Buccaneers",
+      "homeMoneyline": -181,
+      "homePDpg": -0.2,
+      "homeQB": "Baker Mayfield",
+      "homeQBRating": 79,
+      "homeScore": 20.0,
+      "homeSpread": -3.5,
+      "homeSpreadOdds": -110,
+      "homeYPP": 4.8,
+      "injuries": {
+        "away": {
+          "3117253": "out",
+          "4034948": "questionable",
+          "4036063": "out",
+          "4678008": "injured reserve",
+          "4875592": "questionable"
+        },
+        "home": {
+          "4034790": "out",
+          "4248533": "injured reserve",
+          "4430834": "injured reserve",
+          "4608810": "questionable",
+          "4816107": "injured reserve"
+        }
+      },
+      "lineMove": {
+        "checked": "2026-11-30T11:40:14+00:00",
+        "ml": {
+          "away": [
+            160.0,
+            156.0
+          ],
+          "home": [
+            -192.0,
+            -186.0
+          ]
+        },
+        "spread": [
+          -3.5,
+          -3.5
+        ],
+        "total": [
+          44.5,
+          43.5
+        ]
+      },
+      "offGap": 29,
+      "pick": null,
+      "pickCover": null,
+      "pickReturn": null,
+      "pickSpreadReturn": null,
+      "skipReason": "off-gap",
+      "skipped": true,
+      "statLines": [
+        "PD/g (blended 0.5x2026+0.5x2025) -2.8 vs -0.2",
+        "Yds/play 5.4 vs 4.8 (CAR 15th of 32, TB 24th of 32 in YPP)",
+        "QB rating 91.4 vs 79.0 (Young vs Mayfield, both season-only, both >=2 starts)"
+      ],
+      "storylines": [
+        {
+          "against": false,
+          "fact": "Tampa Bay Buccaneers is 3-7 but has scored 223 and allowed 209, which usually goes with about 5.4 wins in 10 games.",
+          "key": "hidden_gem",
+          "leanPct": 55.7,
+          "leans": "Tampa Bay Buccaneers",
+          "live": "4-3",
+          "name": "Better than its record",
+          "pct": 55.7,
+          "record": "64-51",
+          "says": "back",
+          "team": "Tampa Bay Buccaneers",
+          "unit": "ATS",
+          "weight": 1,
+          "result": "miss"
+        }
+      ],
+      "thirdConfidence": "lean",
+      "thirdCorrect": null,
+      "thirdCover": null,
+      "thirdPick": "Carolina Panthers",
+      "thirdProjectedMargin": -1,
+      "thirdReasoning": "The deciding factors are the thinned Tampa Bay secondary (Winfield Jr. out, Morrison on IR, Hayes out) running into a Carolina team playing better recent football (2-1 in its last three) with real division-lead motivation and a revenge spot off a 43-13 Week 7 loss to this same opponent. The most surprising angle is the weather: a forecast for likely evening showers (~74-90%, though not the thunderstorms originally reported) creates a wet-ball risk specifically for Mayfield, who is still managing a dislocated-thumb recovery with a glove on his throwing hand, while Carolina's offense currently leans on a hot, weather-neutral rushing attack. That said, Tampa Bay's NFL-best run defense (8 straight games under 100 rushing yards allowed) is a real counterweight to Carolina's Chuba Hubbard and is the main reason this projects as close to the number rather than a clear cover -- if the weather forecast clears up by kickoff or Winfield/Morrison/Hayes see the field, the lean would move back toward the number holding or even toward Tampa Bay given the series history.",
+      "thirdResearch": [
+        "[angle] Carolina enters seeking revenge after a 43-13 blowout loss to this same Buccaneers team in the Week 7 meeting on Oct. 25, 2026 -- rematch revenge spots after a lopsided first meeting are a commonly cited bounce-back angle for the team that got routed. (CBS Sports Gametracker storylines)",
+        "[angle] Panthers fired defensive coordinator Ejiro Evero on Oct. 30, 2026 after a 27-19 loss to the Packers, promoting Todd Wash to interim DC -- the new defensive system has now had roughly a month to install, adding real scheme uncertainty for Carolina entering a divisional rematch. (NFL.com, CBS Sports, Oct. 30, 2026)",
+        "[angle] Tampa's Monday-evening forecast is for likely but light showers -- The Weather Network lists evening rain at 90% (~5mm) and The Weather Channel's hourly climbs from ~30% at 7pm to ~74% by 10pm at 0.01-0.05 in/hr; thunderstorms are forecast mainly for Tuesday as a cold front arrives, not Monday night. Still a wet-ball risk for Baker Mayfield, who is playing with a glove on his throwing hand after returning Oct. 25 from a dislocated right thumb. (The Weather Network / The Weather Channel Tampa forecasts; NFL.com Mayfield-return article)",
+        "Tampa Bay's defense ranks 2nd in the NFL against the run (821 rush yds allowed in 10 games, ~82/g, behind only San Francisco) and has yet to allow an individual 100-yard rusher in 2026 -- a direct check on Panthers RB Chuba Hubbard, who has 212 yards and 4 TDs over his last two games. (Statz NFL run-defense rankings; Buccaneers.com 'by the numbers')",
+        "Tampa Bay is missing All-Pro S Antoine Winfield Jr. (ankle, out), has placed CB Benjamin Morrison on IR, and CB Josh Hayes is also out -- a thinned secondary facing a Carolina passing game that has leaned on tight-window throws from Young. (Buccaneers.com Week 12 injury report, Nov. 26-28)",
+        "Carolina is without OLB Patrick Jones II (ankle) and starting LB Bobby Okereke (foot), continuing a pass-rush attrition story that already includes 2nd-year OLB Nic Scourton's season-ending ACL tear suffered on the first day of training camp in July 2026. (Panthers.com injury report; AJC/Fox Sports training-camp injury reports)",
+        "Carolina (5-5) currently leads the NFC South and would open a two-game division cushion with a win tonight, while Tampa Bay (3-7) has lost back-to-back games and is fighting to stay relevant in the race -- a clear motivation asymmetry favoring Carolina. (Official 2026 NFC South standings via Panthers.com/Buccaneers.com)",
+        "[spread] This game opened at Tampa Bay -3.5 and has mostly traded between -3 and -3.5 since, with the total dropping from an opening 44.5 to 43.5 -- a modest but real half-point move toward Carolina since the opener. (VegasInsider line-movement page)",
+        "[spread] Baker Mayfield is 6-1 against Carolina since the Panthers released him in 2022, and Tampa Bay has won 11 of the past 13 meetings in this series, including the 43-13 rout five weeks ago -- recent head-to-head history is clearly baked into the market's number even as the Bucs have scuffled to 3-7. (CBS Sports Gametracker storylines)",
+        "[spread] Despite its 3-7 record, Tampa Bay's underlying point differential is positive this season (+14, 223 scored-209 allowed) while Carolina's is negative (-15, 254-269) -- the Bucs have lost a number of close games, a profile that sometimes regresses toward more backdoor/full covers as variance normalizes, which cuts somewhat against taking the field goal with Carolina. (Official 2026 NFC South standings)",
+        "[spread] Carolina is coming off back-to-back wins (@NO, vs BAL) decided by a combined 5 points, showing an ability to play close games down the stretch, while Tampa Bay's last three results (W-L-L) have featured two losses by a touchdown or less -- both teams' recent games have trended tight, consistent with a spread this small staying live into the fourth quarter. (CBS Sports box scores, Nov. 8-22)",
+        "[spread] The total has come down a full point since the open (44.5 to 43.5), and combined with a forecast for likely evening showers, points to a game that could play under the number and stay within a score, which favors the underdog getting 3.5 points rather than needing a shootout to cover. (VegasInsider; AccuWeather)"
+      ],
+      "thirdReturn": null,
+      "thirdSpreadReturn": null,
+      "time": "8:15 PM ET",
+      "altTrendCorrect": null,
+      "altTrendReturn": null,
+      "altTrendCover": null,
+      "altTrendSpreadReturn": null,
+      "altBlowoutCorrect": null,
+      "altBlowoutReturn": null,
+      "altBlowoutCover": null,
+      "altBlowoutSpreadReturn": null
+    }
+  ],
+  "scoredAt": "2026-12-01T19:23:40.603286+00:00"
 }

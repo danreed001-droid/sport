@@ -4,19 +4,1335 @@
   "sport": "ncaab",
   "scored": false,
   "generatedAt": "2026-12-01T16:23:22Z",
-  "auditChanges": ["NCAAB Columbia Lions @ St. John's Red Storm: corrected adj. offensive efficiency ranks (gap 29.2 -> 47.5); now passes both screens - PICK CHANGED from skip to St. John's Red Storm (lean).", "NCAAB Florida State Seminoles @ Tennessee Volunteers: corrected adj. offensive efficiency ranks (gap 50.1 -> 5.2); skipReason def-veto -> off-gap, Tennessee record 7-0 -> 7-1; still a skip.", "NCAAB Pittsburgh Panthers @ Missouri Tigers: corrected efficiency ranks (gap 14.1 -> 12.4) and Missouri record; pick unchanged (skip).", "NCAAB Rutgers Scarlet Knights @ Indiana Hoosiers: corrected efficiency ranks (gap 0.3 -> 5.5) and Indiana record; pick unchanged (skip).", "NCAAB Northern Iowa Panthers @ Kansas Jayhawks: verified Kansas adj. defensive efficiency (rank 3), completing screen 2 - PICK CHANGED from skip (no-data) to Kansas Jayhawks (solid).", "NCAAB Texas Longhorns @ Louisville Cardinals: corrected efficiency ranks (gap 0.8 -> 4.7) and both records; pick unchanged (skip).", "NCAAB Ole Miss Rebels @ Virginia Tech Hokies: corrected efficiency ranks (gap 13.5 -> 12.9) and Virginia Tech record; pick unchanged (skip).", "NCAAB Wake Forest Demon Deacons @ LSU Tigers: corrected efficiency ranks (gap 19.0 -> 16.5) and Wake Forest record; pick unchanged (skip).", "NCAAB LSU New Orleans Privateers @ Arizona Wildcats: verified New Orleans adj. offensive efficiency (rank 249/365), completing screen 1 - PICK CHANGED from skip (no-data) to Arizona Wildcats (solid).", "NCAAB Duke Blue Devils @ Florida Gators: corrected efficiency ranks (gap 14.6 -> 4.1); pick unchanged (skip).", "NCAAB Oregon Ducks @ UCLA Bruins: corrected efficiency ranks (gap 4.4 -> 0.3) and both records; pick unchanged (skip)."],
+  "auditChanges": [
+    "NCAAB Columbia Lions @ St. John's Red Storm: corrected adj. offensive efficiency ranks (gap 29.2 -> 47.5); now passes both screens - PICK CHANGED from skip to St. John's Red Storm (lean).",
+    "NCAAB Florida State Seminoles @ Tennessee Volunteers: corrected adj. offensive efficiency ranks (gap 50.1 -> 5.2); skipReason def-veto -> off-gap, Tennessee record 7-0 -> 7-1; still a skip.",
+    "NCAAB Pittsburgh Panthers @ Missouri Tigers: corrected efficiency ranks (gap 14.1 -> 12.4) and Missouri record; pick unchanged (skip).",
+    "NCAAB Rutgers Scarlet Knights @ Indiana Hoosiers: corrected efficiency ranks (gap 0.3 -> 5.5) and Indiana record; pick unchanged (skip).",
+    "NCAAB Northern Iowa Panthers @ Kansas Jayhawks: verified Kansas adj. defensive efficiency (rank 3), completing screen 2 - PICK CHANGED from skip (no-data) to Kansas Jayhawks (solid).",
+    "NCAAB Texas Longhorns @ Louisville Cardinals: corrected efficiency ranks (gap 0.8 -> 4.7) and both records; pick unchanged (skip).",
+    "NCAAB Ole Miss Rebels @ Virginia Tech Hokies: corrected efficiency ranks (gap 13.5 -> 12.9) and Virginia Tech record; pick unchanged (skip).",
+    "NCAAB Wake Forest Demon Deacons @ LSU Tigers: corrected efficiency ranks (gap 19.0 -> 16.5) and Wake Forest record; pick unchanged (skip).",
+    "NCAAB LSU New Orleans Privateers @ Arizona Wildcats: verified New Orleans adj. offensive efficiency (rank 249/365), completing screen 1 - PICK CHANGED from skip (no-data) to Arizona Wildcats (solid).",
+    "NCAAB Duke Blue Devils @ Florida Gators: corrected efficiency ranks (gap 14.6 -> 4.1); pick unchanged (skip).",
+    "NCAAB Oregon Ducks @ UCLA Bruins: corrected efficiency ranks (gap 4.4 -> 0.3) and both records; pick unchanged (skip)."
+  ],
   "auditedAt": "2026-12-01T16:54:04Z",
   "games": [
-    {"altCategoryTally":"1-1","altConfidence":"pass","altCorrect":null,"altCover":null,"altPick":null,"altReasons":["Scoring margin: Columbia +10.4 PD/g vs St. John's +20.3 - favors St. John's","Rest: no back-to-back confirmed for either team - neutral","Travel: both programs are based in New York City - essentially no travel for either side, neutral","Injuries/Lineup: no verified absences for either team tonight - neutral","Form: Columbia is 6-2 (a W6 streak was reported but is not independently verified); St. John's is 7-1 - favors Columbia","Motivation/Spot: an early-season non-conference game with no rivalry or revenge angle identified - neutral","Venue/Crowd: no notable edge beyond standard home court - neutral","Market: Columbia +27.5 / St. John's -27.5 - no line-movement or public-betting data available for this game - neutral","Matchup splits: no specific unit mismatch verified - neutral"],"altReturn":null,"altSpreadReturn":null,"auditNote":"Stored offensive-efficiency ranks were not adjusted efficiency (Columbia 131 / St. John's 25); Torvik has Columbia 185/365 and St. John's 12/365, so the gap is 47.5 not 29.2 and screen 1 now passes, St. John's has the better defense so no def-veto, and the PD/g gap of 9.9 makes it a lean on St. John's.","away":"Columbia Lions","awayMoneyline":1900,"awayPDpg":10.4,"awayRank":null,"awayScore":null,"awaySpread":27.5,"awaySpreadOdds":-105,"confidence":"lean","correct":null,"home":"St. John's Red Storm","homeMoneyline":-10000,"homePDpg":20.3,"homeRank":15,"homeScore":null,"homeSpread":-27.5,"homeSpreadOdds":-115,"offGap":47.53,"pick":"St. John's Red Storm","pickCover":null,"pickReturn":null,"pickSpreadReturn":null,"skipReason":null,"skipped":false,"statLines":["PD/g +10.4 vs +20.3 (2026-27 season)","Adj. offensive efficiency (Torvik): Columbia rank 185/365 (49.5 pct) vs St. John's rank 12/365 (97.0 pct) - gap 47.5, passes screen 1","Adj. defensive efficiency (Torvik): St. John's 96.6 vs Columbia 107.0 - the picked team is the better defense, no def-veto","Columbia 6-2; St. John's 7-1"],"time":"6:30 PM ET"},
-    {"altCategoryTally":"1-0","altConfidence":"pass","altCorrect":null,"altCover":null,"altPick":null,"altReasons":["Scoring margin: Florida State +22.1 PD/g vs Tennessee +12.5 - favors Florida State","Rest: no back-to-back confirmed for either team - neutral","Travel: a mid-length ACC-to-SEC regional trip for FSU, nothing extreme confirmed - neutral","Injuries/Lineup: no verified current absences for either team tonight - neutral","Form: Tennessee is 7-1 and Florida State is 7-1 - no verified separation - neutral","Motivation/Spot: no rivalry or revenge angle identified - neutral","Venue/Crowd: no notable edge beyond standard home court confirmed for tonight - neutral","Market: Florida State +5.5 / Tennessee -5.5 - no line-movement or public-betting data available - neutral","Matchup splits: no specific unit mismatch verified - neutral"],"altReturn":null,"altSpreadReturn":null,"auditNote":"Stored offensive-efficiency ranks were wrong (FSU 7 / Tennessee 189 are close to raw scoring ranks, not adjusted efficiency); Torvik has FSU 47/365 and Tennessee 66/365, so the gap is 5.2 and the game now fails screen 1 - skipReason moves from def-veto to off-gap and Tennessee is 7-1, not 7-0, so Form is neutral (tally 1-1 -> 1-0). Still a skip.","away":"Florida State Seminoles","awayMoneyline":193,"awayPDpg":22.1,"awayRank":null,"awayScore":null,"awaySpread":5.5,"awaySpreadOdds":-110,"confidence":"skip","correct":null,"home":"Tennessee Volunteers","homeMoneyline":-235,"homePDpg":12.5,"homeRank":11,"homeScore":null,"homeSpread":-5.5,"homeSpreadOdds":-110,"offGap":5.22,"pick":null,"pickCover":null,"pickReturn":null,"pickSpreadReturn":null,"skipReason":"off-gap","skipped":true,"statLines":["PD/g +22.1 vs +12.5 (2026-27 season)","Adj. offensive efficiency (Torvik): FSU rank 47/365 (87.4 pct) vs Tennessee rank 66/365 (82.1 pct) - gap 5.2, fails screen 1","Tennessee 7-1; Florida State 7-1"],"time":"7:00 PM ET"},
-    {"altCategoryTally":"1-1","altConfidence":"pass","altCorrect":null,"altCover":null,"altPick":null,"altReasons":["Scoring margin: Pittsburgh +16.9 PD/g vs Missouri +29.1 - favors Missouri","Rest: no back-to-back confirmed for either team - neutral","Travel: a mid-length ACC-to-SEC/regional trip for Pittsburgh, nothing extreme confirmed - neutral","Injuries/Lineup: a Missouri-side injury note surfaced in research but could not be confirmed with a specific player/status for tonight - neutral","Form: Pittsburgh is undefeated at 8-0; Missouri is 7-1 - Pittsburgh's unbeaten record is the more extreme form signal - favors Pittsburgh","Motivation/Spot: no rivalry or revenge angle identified - neutral","Venue/Crowd: no notable edge beyond standard home court - neutral","Market: Pittsburgh +7.5 / Missouri -7.5 - no line-movement or public-betting data available - neutral","Matchup splits: no specific unit mismatch verified - neutral"],"altReturn":null,"altSpreadReturn":null,"auditNote":"Corrected adj. offensive efficiency ranks (gap 14.1 -> 12.4) and Missouri's record (6-1 -> 7-1); still skipped on off-gap.","away":"Pittsburgh Panthers","awayMoneyline":255,"awayPDpg":16.9,"awayRank":25,"awayScore":null,"awaySpread":7.5,"awaySpreadOdds":-110,"confidence":"skip","correct":null,"home":"Missouri Tigers","homeMoneyline":-319,"homePDpg":29.1,"homeRank":null,"homeScore":null,"homeSpread":-7.5,"homeSpreadOdds":-110,"offGap":12.37,"pick":null,"pickCover":null,"pickReturn":null,"pickSpreadReturn":null,"skipReason":"off-gap","skipped":true,"statLines":["PD/g +16.9 vs +29.1 (2026-27 season)","Adj. offensive efficiency (Torvik): Pittsburgh rank 68/365 (81.6 pct) vs Missouri rank 23/365 (94.0 pct) - gap 12.4","Pittsburgh 8-0 (undefeated); Missouri 7-1"],"time":"7:00 PM ET"},
-    {"altCategoryTally":"0-2","altConfidence":"pass","altCorrect":null,"altCover":null,"altPick":null,"altReasons":["Scoring margin: Rutgers +16.4 PD/g vs Indiana +19.6 - favors Indiana","Rest: no back-to-back confirmed for either team - neutral","Travel: a mid-length Big Ten road trip for Rutgers, nothing extreme confirmed - neutral","Injuries/Lineup: no verified current absences for either team tonight - neutral","Form: Indiana is undefeated at 8-0; Rutgers is 5-2 - favors Indiana","Motivation/Spot: no rivalry or revenge angle identified - neutral","Venue/Crowd: no notable edge beyond standard home court confirmed for tonight - neutral","Market: Rutgers +11.5 / Indiana -11.5 - no line-movement or public-betting data available - neutral","Matchup splits: no specific unit mismatch verified - neutral"],"altReturn":null,"altSpreadReturn":null,"auditNote":"Corrected adj. offensive efficiency ranks (gap 0.3 -> 5.5) and Indiana's record (7-0 -> 8-0); still skipped on off-gap.","away":"Rutgers Scarlet Knights","awayMoneyline":527,"awayPDpg":16.4,"awayRank":null,"awayScore":null,"awaySpread":11.5,"awaySpreadOdds":-115,"confidence":"skip","correct":null,"home":"Indiana Hoosiers","homeMoneyline":-758,"homePDpg":19.6,"homeRank":19,"homeScore":null,"homeSpread":-11.5,"homeSpreadOdds":-105,"offGap":5.5,"pick":null,"pickCover":null,"pickReturn":null,"pickSpreadReturn":null,"skipReason":"off-gap","skipped":true,"statLines":["PD/g +16.4 vs +19.6 (2026-27 season)","Adj. offensive efficiency (Torvik): Rutgers rank 30/365 (92.0 pct) vs Indiana rank 10/365 (97.5 pct) - gap 5.5","Indiana 8-0 (undefeated); Rutgers 5-2"],"time":"8:00 PM ET"},
-    {"altCategoryTally":"1-1","altConfidence":"pass","altCorrect":null,"altCover":null,"altPick":null,"altReasons":["Scoring margin: N. Iowa -8.3 PD/g vs Kansas +18.3 - neutral (Kansas's best player Darryn Peterson has an uncertain/limited availability status this season, so Kansas's number isn't a clean read tonight)","Rest: no back-to-back confirmed for either team - neutral","Travel: a short regional Midwest trip for Northern Iowa - neutral","Injuries/Lineup: Kansas's top prospect Darryn Peterson's continued availability questions are the headline lineup story in this game - favors Northern Iowa","Form: Kansas is 7-1 but its form is clouded by Peterson's uncertain status; Northern Iowa is 4-5, nothing to credit there either - neutral","Motivation/Spot: no rivalry or revenge angle identified - neutral","Venue/Crowd: Allen Fieldhouse is one of the sport's most well-established and difficult home environments - favors Kansas","Market: Northern Iowa +30.5 / Kansas -30.5 - no line-movement or public-betting data available - neutral","Matchup splits: no specific unit mismatch verified - neutral"],"altReturn":null,"altSpreadReturn":null,"auditNote":"Kansas's adjusted defensive efficiency is available (Torvik 93.8, rank 3), so screen 2 completes instead of failing as no-data; with corrected offense ranks the off-gap is 35.7 and both screens pass, and the PD/g gap of 26.6 makes it a solid pick on Kansas.","away":"Northern Iowa Panthers","awayMoneyline":3500,"awayPDpg":-8.3,"awayRank":null,"awayScore":null,"awaySpread":30.5,"awaySpreadOdds":-110,"confidence":"solid","correct":null,"home":"Kansas Jayhawks","homeMoneyline":-50000,"homePDpg":18.3,"homeRank":10,"homeScore":null,"homeSpread":-30.5,"homeSpreadOdds":-110,"offGap":35.71,"pick":"Kansas Jayhawks","pickCover":null,"pickReturn":null,"pickSpreadReturn":null,"skipReason":null,"skipped":false,"statLines":["PD/g -8.3 vs +18.3 (2026-27 season)","Adj. offensive efficiency (Torvik): N. Iowa rank 141/365 (61.5 pct) vs Kansas rank 11/365 (97.3 pct) - gap 35.7, passes screen 1","Adj. defensive efficiency (Torvik): Kansas 93.8 (rank 3) vs N. Iowa 111.2 - the picked team is far the better defense, no def-veto","N. Iowa 4-5; Kansas 7-1. Peterson's status for tonight not independently confirmed"],"time":"8:00 PM ET"},
-    {"altCategoryTally":"3-0","altConfidence":"pass","altCorrect":null,"altCover":null,"altPick":null,"altReasons":["Scoring margin: Texas +25.5 PD/g vs Louisville +14.5 - favors Texas on its own standalone number (Louisville's top guard Mikel Brown Jr.'s availability is uncertain, so Louisville's side isn't credited comparatively)","Rest: no back-to-back confirmed for either team - neutral","Travel: a mid-length cross-regional trip for Texas, nothing extreme confirmed - neutral","Injuries/Lineup: Louisville's point guard Mikel Brown Jr. has been working back from injury with his availability for tonight unclear - favors Texas","Form: Texas is undefeated at 8-0, the better record in this game; Louisville is 7-1 but its form is clouded by the Brown Jr. uncertainty - favors Texas on its own standalone record","Motivation/Spot: a marquee top-10 non-conference matchup, but the spotlight cuts both ways - neutral","Venue/Crowd: standard loud home environment at the KFC Yum! Center, nothing extraordinary confirmed beyond the norm - neutral","Market: Texas +4.5 (-102) / Louisville -4.5 (-118) - no open-line or public-betting data available to assess movement - neutral","Matchup splits: no specific unit mismatch verified - neutral"],"altReturn":null,"altSpreadReturn":null,"auditNote":"Corrected adj. offensive efficiency ranks (gap 0.8 -> 4.7) and both records (Texas 8-0, Louisville 7-1 not 5-1); still skipped on off-gap.","away":"Texas Longhorns","awayMoneyline":181,"awayPDpg":25.5,"awayRank":5,"awayScore":null,"awaySpread":4.5,"awaySpreadOdds":-102,"confidence":"skip","correct":null,"home":"Louisville Cardinals","homeMoneyline":-220,"homePDpg":14.5,"homeRank":7,"homeScore":null,"homeSpread":-4.5,"homeSpreadOdds":-118,"offGap":4.67,"pick":null,"pickCover":null,"pickReturn":null,"pickSpreadReturn":null,"skipReason":"off-gap","skipped":true,"statLines":["PD/g +25.5 vs +14.5 (2026-27 season)","Adj. offensive efficiency (Torvik): Texas rank 20/365 (94.8 pct) vs Louisville rank 3/365 (99.5 pct) - gap 4.7","Texas 8-0 (undefeated); Louisville 7-1. Louisville PG Mikel Brown Jr. was reported resuming practice this week - tonight's status uncertain"],"time":"9:00 PM ET"},
-    {"altCategoryTally":"1-1","altConfidence":"pass","altCorrect":null,"altCover":null,"altPick":null,"altReasons":["Scoring margin: Ole Miss +23.9 PD/g vs Virginia Tech +13.1 - favors Ole Miss","Rest: no back-to-back confirmed for either team - neutral","Travel: a longer SEC-to-ACC regional trip for Ole Miss, but no specific fatigue narrative confirmed - neutral","Injuries/Lineup: no verified current absences for either team tonight - neutral","Form: Ole Miss is 6-1 coming off a loss; Virginia Tech is 7-1 with no negative recent signal found - favors Virginia Tech","Motivation/Spot: no rivalry or revenge angle identified - neutral","Venue/Crowd: no notable edge beyond standard home court - neutral","Market: Ole Miss +1.5 / Virginia Tech -1.5 - a tight line despite the PD/g gap, but no line-movement or public-betting data available - neutral","Matchup splits: no specific unit mismatch verified - neutral"],"altReturn":null,"altSpreadReturn":null,"auditNote":"Corrected adj. offensive efficiency ranks (gap 13.5 -> 12.9) and Virginia Tech's record (6-1 -> 7-1); still skipped on off-gap.","away":"Ole Miss Rebels","awayMoneyline":105,"awayPDpg":23.9,"awayRank":23,"awayScore":null,"awaySpread":1.5,"awaySpreadOdds":-110,"confidence":"skip","correct":null,"home":"Virginia Tech Hokies","homeMoneyline":-125,"homePDpg":13.1,"homeRank":null,"homeScore":null,"homeSpread":-1.5,"homeSpreadOdds":-110,"offGap":12.91,"pick":null,"pickCover":null,"pickReturn":null,"pickSpreadReturn":null,"skipReason":"off-gap","skipped":true,"statLines":["PD/g +23.9 vs +13.1 (2026-27 season)","Adj. offensive efficiency (Torvik): Ole Miss rank 64/365 (82.7 pct) vs Virginia Tech rank 17/365 (95.6 pct) - gap 12.9","Ole Miss 6-1; Virginia Tech 7-1"],"time":"9:00 PM ET"},
-    {"altCategoryTally":"0-2","altConfidence":"pass","altCorrect":null,"altCover":null,"altPick":null,"altReasons":["Scoring margin: Wake Forest +11.3 PD/g vs LSU +22.4 - favors LSU","Rest: no back-to-back confirmed for either team - neutral","Travel: a mid-length ACC-to-SEC trip for Wake Forest, nothing extreme confirmed - neutral","Injuries/Lineup: no verified current absences for either team tonight - neutral","Form: LSU is undefeated at 8-0, the best record on this slate; Wake Forest is 6-2 - favors LSU","Motivation/Spot: no rivalry or revenge angle identified - neutral","Venue/Crowd: no notable edge beyond standard home court - neutral","Market: Wake Forest +10.5 / LSU -10.5 - no line-movement or public-betting data available - neutral","Matchup splits: no specific unit mismatch verified - neutral"],"altReturn":null,"altSpreadReturn":null,"auditNote":"Corrected adj. offensive efficiency ranks (gap 19.0 -> 16.5) and Wake Forest's record (6-1 -> 6-2); still skipped on off-gap.","away":"Wake Forest Demon Deacons","awayMoneyline":425,"awayPDpg":11.3,"awayRank":null,"awayScore":null,"awaySpread":10.5,"awaySpreadOdds":-115,"confidence":"skip","correct":null,"home":"LSU Tigers","homeMoneyline":-599,"homePDpg":22.4,"homeRank":17,"homeScore":null,"homeSpread":-10.5,"homeSpreadOdds":-105,"offGap":16.48,"pick":null,"pickCover":null,"pickReturn":null,"pickSpreadReturn":null,"skipReason":"off-gap","skipped":true,"statLines":["PD/g +11.3 vs +22.4 (2026-27 season)","Adj. offensive efficiency (Torvik): Wake Forest rank 103/365 (72.0 pct) vs LSU rank 43/365 (88.5 pct) - gap 16.5","LSU 8-0 (undefeated); Wake Forest 6-2"],"time":"9:00 PM ET"},
-    {"altCategoryTally":"0-3","altConfidence":"pass","altCorrect":null,"altCover":null,"altPick":null,"altReasons":["Scoring margin: New Orleans -18.6 PD/g vs Arizona +12.6 - favors Arizona","Rest: no back-to-back confirmed for either team - neutral","Travel: a long cross-country trip for New Orleans (two time zones), typical for an early-season road buy-game but nothing exceptional confirmed - neutral","Injuries/Lineup: no verified current absences for either team tonight - neutral","Form: Arizona (7-1) is clearly the stronger season-long form; New Orleans (3-4) has no countervailing signal - favors Arizona","Motivation/Spot: a standard non-conference buy-game for a high-major host, no rivalry/revenge angle - neutral","Venue/Crowd: McKale Center is a well-established, notably difficult home environment - favors Arizona","Market: New Orleans +36.5 / Arizona -36.5 - no line-movement or public-betting data available - neutral","Matchup splits: no specific unit mismatch verified - neutral"],"altReturn":null,"altSpreadReturn":null,"auditNote":"New Orleans's adjusted offensive efficiency is available (Torvik rank 249/365), so screen 1 completes instead of failing as no-data; the off-gap is 67.0 and Arizona has the better defense, and the PD/g gap of 31.2 makes it a solid pick on Arizona.","away":"New Orleans Privateers","awayMoneyline":20000,"awayPDpg":-18.6,"awayRank":null,"awayScore":null,"awaySpread":36.5,"awaySpreadOdds":-110,"confidence":"solid","correct":null,"home":"Arizona Wildcats","homeMoneyline":-100000,"homePDpg":12.6,"homeRank":6,"homeScore":null,"homeSpread":-36.5,"homeSpreadOdds":-110,"offGap":67.03,"pick":"Arizona Wildcats","pickCover":null,"pickReturn":null,"pickSpreadReturn":null,"skipReason":null,"skipped":false,"statLines":["PD/g -18.6 vs +12.6 (2026-27 season)","Adj. offensive efficiency (Torvik): New Orleans rank 249/365 (31.9 pct) vs Arizona rank 5/365 (98.9 pct) - gap 67.0, passes screen 1","Adj. defensive efficiency (Torvik): Arizona 96.6 vs New Orleans 114.7 - the picked team is the better defense, no def-veto","New Orleans 3-4; Arizona 7-1"],"time":"9:00 PM ET"},
-    {"altCategoryTally":"1-2","altConfidence":"pass","altCorrect":null,"altCover":null,"altPick":null,"altReasons":["Scoring margin: Duke +18.4 PD/g vs Florida +12.4 - favors Duke (no best-player absence confirmed for either side)","Rest: no back-to-back confirmed for either team - neutral","Travel: a mid-length ACC-to-SEC trip for Duke, nothing extreme confirmed - neutral","Injuries/Lineup: Duke is missing reserve center Roach (toe), a depth piece rather than a starter - favors Florida on bench depth","Form: Florida (7-1, W2) has the better record and active streak; Duke is 5-2 - favors Florida","Motivation/Spot: a rematch of last season's NCAA title game raises the stakes for both sides equally - neutral","Venue/Crowd: standard home-court setting at the O'Connell Center, nothing extraordinary confirmed - neutral","Market: Duke +3.5 / Florida -3.5 - no line-movement or public-betting data available - neutral","Matchup splits: no specific unit mismatch verified - neutral"],"altReturn":null,"altSpreadReturn":null,"auditNote":"Corrected adj. offensive efficiency ranks (gap 14.6 -> 4.1); still skipped on off-gap.","away":"Duke Blue Devils","awayMoneyline":142,"awayPDpg":18.4,"awayRank":13,"awayScore":null,"awaySpread":3.5,"awaySpreadOdds":-105,"confidence":"skip","correct":null,"home":"Florida Gators","homeMoneyline":-170,"homePDpg":12.4,"homeRank":3,"homeScore":null,"homeSpread":-3.5,"homeSpreadOdds":-115,"offGap":4.13,"pick":null,"pickCover":null,"pickReturn":null,"pickSpreadReturn":null,"skipReason":"off-gap","skipped":true,"statLines":["PD/g +18.4 vs +12.4 (2026-27 season)","Adj. offensive efficiency (Torvik): Duke rank 19/365 (95.1 pct) vs Florida rank 4/365 (99.2 pct) - gap 4.1","Duke 5-2; Florida 7-1. Duke's reserve center Roach is out (toe); no starter-level absence confirmed for either team","A rematch of last season's NCAA championship game"],"time":"9:30 PM ET"},
-    {"altCategoryTally":"0-2","altConfidence":"pass","altCorrect":null,"altCover":null,"altPick":null,"altReasons":["Scoring margin: Oregon +9.9 PD/g vs UCLA +25.8 - favors UCLA","Rest: no back-to-back confirmed for either team - neutral","Travel: a short conference-regional trip for Oregon - neutral","Injuries/Lineup: no verified current absences for either team tonight - neutral","Form: UCLA is 7-1 and well ahead of Oregon, which is 4-3 - favors UCLA","Motivation/Spot: no rivalry or revenge angle identified - neutral","Venue/Crowd: no notable edge beyond standard home court at Pauley Pavilion - neutral","Market: Oregon +11.5 / UCLA -11.5 - no line-movement or public-betting data available - neutral","Matchup splits: no specific unit mismatch verified - neutral"],"altReturn":null,"altSpreadReturn":null,"auditNote":"Corrected adj. offensive efficiency ranks (gap 4.4 -> 0.3) and both records (Oregon 4-3, UCLA 7-1); still skipped on off-gap.","away":"Oregon Ducks","awayMoneyline":568,"awayPDpg":9.9,"awayRank":null,"awayScore":null,"awaySpread":11.5,"awaySpreadOdds":-110,"confidence":"skip","correct":null,"home":"UCLA Bruins","homeMoneyline":-840,"homePDpg":25.8,"homeRank":14,"homeScore":null,"homeSpread":-11.5,"homeSpreadOdds":-110,"offGap":0.28,"pick":null,"pickCover":null,"pickReturn":null,"pickSpreadReturn":null,"skipReason":"off-gap","skipped":true,"statLines":["PD/g +9.9 vs +25.8 (2026-27 season)","Adj. offensive efficiency (Torvik): Oregon rank 22/365 (94.2 pct) vs UCLA rank 21/365 (94.5 pct) - gap 0.3","Oregon 4-3; UCLA 7-1"],"time":"10:00 PM ET"}
+    {
+      "altCategoryTally": "1-1",
+      "altConfidence": "pass",
+      "altCorrect": null,
+      "altCover": null,
+      "altPick": null,
+      "altReasons": [
+        "Scoring margin: Columbia +10.4 PD/g vs St. John's +20.3 - favors St. John's",
+        "Rest: no back-to-back confirmed for either team - neutral",
+        "Travel: both programs are based in New York City - essentially no travel for either side, neutral",
+        "Injuries/Lineup: no verified absences for either team tonight - neutral",
+        "Form: Columbia is 6-2 (a W6 streak was reported but is not independently verified); St. John's is 7-1 - favors Columbia",
+        "Motivation/Spot: an early-season non-conference game with no rivalry or revenge angle identified - neutral",
+        "Venue/Crowd: no notable edge beyond standard home court - neutral",
+        "Market: Columbia +27.5 / St. John's -27.5 - no line-movement or public-betting data available for this game - neutral",
+        "Matchup splits: no specific unit mismatch verified - neutral"
+      ],
+      "altReturn": null,
+      "altSpreadReturn": null,
+      "auditNote": "Stored offensive-efficiency ranks were not adjusted efficiency (Columbia 131 / St. John's 25); Torvik has Columbia 185/365 and St. John's 12/365, so the gap is 47.5 not 29.2 and screen 1 now passes, St. John's has the better defense so no def-veto, and the PD/g gap of 9.9 makes it a lean on St. John's.",
+      "away": "Columbia Lions",
+      "awayMoneyline": 1900,
+      "awayPDpg": 10.4,
+      "awayRank": null,
+      "awayScore": null,
+      "awaySpread": 27.5,
+      "awaySpreadOdds": -105,
+      "confidence": "lean",
+      "correct": null,
+      "home": "St. John's Red Storm",
+      "homeMoneyline": -10000,
+      "homePDpg": 20.3,
+      "homeRank": 15,
+      "homeScore": null,
+      "homeSpread": -27.5,
+      "homeSpreadOdds": -115,
+      "offGap": 47.53,
+      "pick": "St. John's Red Storm",
+      "pickCover": null,
+      "pickReturn": null,
+      "pickSpreadReturn": null,
+      "skipReason": null,
+      "skipped": false,
+      "statLines": [
+        "PD/g +10.4 vs +20.3 (2026-27 season)",
+        "Adj. offensive efficiency (Torvik): Columbia rank 185/365 (49.5 pct) vs St. John's rank 12/365 (97.0 pct) - gap 47.5, passes screen 1",
+        "Adj. defensive efficiency (Torvik): St. John's 96.6 vs Columbia 107.0 - the picked team is the better defense, no def-veto",
+        "Columbia 6-2; St. John's 7-1"
+      ],
+      "time": "6:30 PM ET",
+      "gameTotal": 156.5,
+      "gameTotalOverOdds": -107,
+      "gameTotalUnderOdds": -113,
+      "storylines": [
+        {
+          "weight": 1,
+          "live": "3-0",
+          "key": "mte_hangover",
+          "name": "Tournament-trip hangover",
+          "team": "St. John's Red Storm",
+          "says": "fade",
+          "fact": "St. John's' first game back from neutral-site games (Players Era 16 - Third Place Game).",
+          "record": "127-109",
+          "pct": 53.8,
+          "leans": "Columbia Lions",
+          "leanPct": 53.8,
+          "against": false,
+          "unit": "ATS"
+        }
+      ],
+      "lineMove": {
+        "spread": [
+          -29.5,
+          -27.5
+        ],
+        "total": [
+          152.5,
+          156.5
+        ],
+        "ml": {
+          "home": [
+            -100000.0,
+            -20000.0
+          ],
+          "away": [
+            5000.0,
+            3500.0
+          ]
+        },
+        "checked": "2026-12-01T19:24:16+00:00"
+      }
+    },
+    {
+      "altCategoryTally": "1-0",
+      "altConfidence": "pass",
+      "altCorrect": null,
+      "altCover": null,
+      "altPick": null,
+      "altReasons": [
+        "Scoring margin: Florida State +22.1 PD/g vs Tennessee +12.5 - favors Florida State",
+        "Rest: no back-to-back confirmed for either team - neutral",
+        "Travel: a mid-length ACC-to-SEC regional trip for FSU, nothing extreme confirmed - neutral",
+        "Injuries/Lineup: no verified current absences for either team tonight - neutral",
+        "Form: Tennessee is 7-1 and Florida State is 7-1 - no verified separation - neutral",
+        "Motivation/Spot: no rivalry or revenge angle identified - neutral",
+        "Venue/Crowd: no notable edge beyond standard home court confirmed for tonight - neutral",
+        "Market: Florida State +5.5 / Tennessee -5.5 - no line-movement or public-betting data available - neutral",
+        "Matchup splits: no specific unit mismatch verified - neutral"
+      ],
+      "altReturn": null,
+      "altSpreadReturn": null,
+      "auditNote": "Stored offensive-efficiency ranks were wrong (FSU 7 / Tennessee 189 are close to raw scoring ranks, not adjusted efficiency); Torvik has FSU 47/365 and Tennessee 66/365, so the gap is 5.2 and the game now fails screen 1 - skipReason moves from def-veto to off-gap and Tennessee is 7-1, not 7-0, so Form is neutral (tally 1-1 -> 1-0). Still a skip.",
+      "away": "Florida State Seminoles",
+      "awayMoneyline": 193,
+      "awayPDpg": 22.1,
+      "awayRank": null,
+      "awayScore": null,
+      "awaySpread": 5.5,
+      "awaySpreadOdds": -110,
+      "confidence": "skip",
+      "correct": null,
+      "home": "Tennessee Volunteers",
+      "homeMoneyline": -235,
+      "homePDpg": 12.5,
+      "homeRank": 11,
+      "homeScore": null,
+      "homeSpread": -5.5,
+      "homeSpreadOdds": -110,
+      "offGap": 5.22,
+      "pick": null,
+      "pickCover": null,
+      "pickReturn": null,
+      "pickSpreadReturn": null,
+      "skipReason": "off-gap",
+      "skipped": true,
+      "statLines": [
+        "PD/g +22.1 vs +12.5 (2026-27 season)",
+        "Adj. offensive efficiency (Torvik): FSU rank 47/365 (87.4 pct) vs Tennessee rank 66/365 (82.1 pct) - gap 5.2, fails screen 1",
+        "Tennessee 7-1; Florida State 7-1"
+      ],
+      "time": "7:00 PM ET",
+      "gameTotal": 149.5,
+      "gameTotalOverOdds": -115,
+      "gameTotalUnderOdds": -105,
+      "storylines": [
+        {
+          "weight": 1,
+          "live": "3-0",
+          "key": "mte_hangover",
+          "name": "Tournament-trip hangover",
+          "team": "Tennessee Volunteers",
+          "says": "fade",
+          "fact": "Tennessee's first game back from neutral-site games (Players Era 16 - Bracket Final).",
+          "record": "127-109",
+          "pct": 53.8,
+          "leans": "Florida State Seminoles",
+          "leanPct": 53.8,
+          "against": false,
+          "unit": "ATS"
+        },
+        {
+          "weight": 1,
+          "live": "7-4",
+          "key": "rolling_dog",
+          "name": "Rolling underdog",
+          "team": "Florida State Seminoles",
+          "says": "back",
+          "fact": "Florida State has won 5 straight and is a +5.5 underdog.",
+          "record": "271-306",
+          "pct": 47.0,
+          "leans": "Tennessee Volunteers",
+          "leanPct": 53.0,
+          "against": true,
+          "unit": "ATS"
+        },
+        {
+          "weight": 1,
+          "live": "7-11",
+          "key": "steamroller",
+          "name": "Steamroller",
+          "team": "Florida State Seminoles",
+          "says": "fade",
+          "fact": "Florida State won its last three by 21, 36, 24.",
+          "record": "122-149",
+          "pct": 45.0,
+          "leans": "Florida State Seminoles",
+          "leanPct": 55.0,
+          "against": true,
+          "unit": "ATS"
+        }
+      ],
+      "lineMove": {
+        "spread": [
+          -6.5,
+          -5.5
+        ],
+        "total": [
+          149.5,
+          149.5
+        ],
+        "ml": {
+          "home": [
+            -258.0,
+            -230.0
+          ],
+          "away": [
+            210.0,
+            190.0
+          ]
+        },
+        "checked": "2026-12-01T19:24:16+00:00"
+      }
+    },
+    {
+      "altCategoryTally": "1-1",
+      "altConfidence": "pass",
+      "altCorrect": null,
+      "altCover": null,
+      "altPick": null,
+      "altReasons": [
+        "Scoring margin: Pittsburgh +16.9 PD/g vs Missouri +29.1 - favors Missouri",
+        "Rest: no back-to-back confirmed for either team - neutral",
+        "Travel: a mid-length ACC-to-SEC/regional trip for Pittsburgh, nothing extreme confirmed - neutral",
+        "Injuries/Lineup: a Missouri-side injury note surfaced in research but could not be confirmed with a specific player/status for tonight - neutral",
+        "Form: Pittsburgh is undefeated at 8-0; Missouri is 7-1 - Pittsburgh's unbeaten record is the more extreme form signal - favors Pittsburgh",
+        "Motivation/Spot: no rivalry or revenge angle identified - neutral",
+        "Venue/Crowd: no notable edge beyond standard home court - neutral",
+        "Market: Pittsburgh +7.5 / Missouri -7.5 - no line-movement or public-betting data available - neutral",
+        "Matchup splits: no specific unit mismatch verified - neutral"
+      ],
+      "altReturn": null,
+      "altSpreadReturn": null,
+      "auditNote": "Corrected adj. offensive efficiency ranks (gap 14.1 -> 12.4) and Missouri's record (6-1 -> 7-1); still skipped on off-gap.",
+      "away": "Pittsburgh Panthers",
+      "awayMoneyline": 255,
+      "awayPDpg": 16.9,
+      "awayRank": 25,
+      "awayScore": null,
+      "awaySpread": 7.5,
+      "awaySpreadOdds": -110,
+      "confidence": "skip",
+      "correct": null,
+      "home": "Missouri Tigers",
+      "homeMoneyline": -319,
+      "homePDpg": 29.1,
+      "homeRank": null,
+      "homeScore": null,
+      "homeSpread": -7.5,
+      "homeSpreadOdds": -110,
+      "offGap": 12.37,
+      "pick": null,
+      "pickCover": null,
+      "pickReturn": null,
+      "pickSpreadReturn": null,
+      "skipReason": "off-gap",
+      "skipped": true,
+      "statLines": [
+        "PD/g +16.9 vs +29.1 (2026-27 season)",
+        "Adj. offensive efficiency (Torvik): Pittsburgh rank 68/365 (81.6 pct) vs Missouri rank 23/365 (94.0 pct) - gap 12.4",
+        "Pittsburgh 8-0 (undefeated); Missouri 7-1"
+      ],
+      "time": "7:00 PM ET",
+      "gameTotal": 150.5,
+      "gameTotalOverOdds": -107,
+      "gameTotalUnderOdds": -113,
+      "storylines": [
+        {
+          "weight": 1,
+          "live": "4-3",
+          "key": "midweek_road",
+          "name": "School night on the road",
+          "team": "Pittsburgh Panthers",
+          "says": "fade",
+          "fact": "#25 Pittsburgh plays at Missouri on a Tuesday.",
+          "record": "635-542",
+          "pct": 54.0,
+          "leans": "Missouri Tigers",
+          "leanPct": 54.0,
+          "against": false,
+          "unit": "ATS"
+        },
+        {
+          "weight": 1,
+          "live": "1-1",
+          "key": "ranked_road_dog",
+          "name": "Disrespected on the road",
+          "team": "Pittsburgh Panthers",
+          "says": "back",
+          "fact": "#25 Pittsburgh is a +7.5 underdog at Missouri.",
+          "record": "447-516",
+          "pct": 46.4,
+          "leans": "Missouri Tigers",
+          "leanPct": 53.6,
+          "against": true,
+          "unit": "ATS"
+        },
+        {
+          "weight": 1,
+          "live": "7-4",
+          "key": "nonconf_road",
+          "name": "Non-conference road trip",
+          "team": "Pittsburgh Panthers",
+          "says": "fade",
+          "fact": "#25 Pittsburgh plays a non-conference game at Missouri.",
+          "record": "207-170",
+          "pct": 54.9,
+          "leans": "Missouri Tigers",
+          "leanPct": 54.9,
+          "against": false,
+          "unit": "ATS"
+        },
+        {
+          "weight": 1,
+          "live": "7-4",
+          "key": "rolling_dog",
+          "name": "Rolling underdog",
+          "team": "Pittsburgh Panthers",
+          "says": "back",
+          "fact": "Pittsburgh has won 8 straight and is a +7.5 underdog.",
+          "record": "271-306",
+          "pct": 47.0,
+          "leans": "Missouri Tigers",
+          "leanPct": 53.0,
+          "against": true,
+          "unit": "ATS"
+        },
+        {
+          "weight": 1,
+          "live": "3-0",
+          "key": "mte_hangover",
+          "name": "Tournament-trip hangover",
+          "team": "Pittsburgh Panthers",
+          "says": "fade",
+          "fact": "Pittsburgh's first game back from neutral-site games (Fort Myers Tip-Off - Beach Division).",
+          "record": "127-109",
+          "pct": 53.8,
+          "leans": "Missouri Tigers",
+          "leanPct": 53.8,
+          "against": false,
+          "unit": "ATS"
+        }
+      ],
+      "lineMove": {
+        "spread": [
+          -5.5,
+          -7.5
+        ],
+        "total": [
+          151.5,
+          150.5
+        ],
+        "ml": {
+          "home": [
+            -238.0,
+            -310.0
+          ],
+          "away": [
+            195.0,
+            250.0
+          ]
+        },
+        "checked": "2026-12-01T19:24:16+00:00"
+      }
+    },
+    {
+      "altCategoryTally": "0-2",
+      "altConfidence": "pass",
+      "altCorrect": null,
+      "altCover": null,
+      "altPick": null,
+      "altReasons": [
+        "Scoring margin: Rutgers +16.4 PD/g vs Indiana +19.6 - favors Indiana",
+        "Rest: no back-to-back confirmed for either team - neutral",
+        "Travel: a mid-length Big Ten road trip for Rutgers, nothing extreme confirmed - neutral",
+        "Injuries/Lineup: no verified current absences for either team tonight - neutral",
+        "Form: Indiana is undefeated at 8-0; Rutgers is 5-2 - favors Indiana",
+        "Motivation/Spot: no rivalry or revenge angle identified - neutral",
+        "Venue/Crowd: no notable edge beyond standard home court confirmed for tonight - neutral",
+        "Market: Rutgers +11.5 / Indiana -11.5 - no line-movement or public-betting data available - neutral",
+        "Matchup splits: no specific unit mismatch verified - neutral"
+      ],
+      "altReturn": null,
+      "altSpreadReturn": null,
+      "auditNote": "Corrected adj. offensive efficiency ranks (gap 0.3 -> 5.5) and Indiana's record (7-0 -> 8-0); still skipped on off-gap.",
+      "away": "Rutgers Scarlet Knights",
+      "awayMoneyline": 527,
+      "awayPDpg": 16.4,
+      "awayRank": null,
+      "awayScore": null,
+      "awaySpread": 11.5,
+      "awaySpreadOdds": -115,
+      "confidence": "skip",
+      "correct": null,
+      "home": "Indiana Hoosiers",
+      "homeMoneyline": -758,
+      "homePDpg": 19.6,
+      "homeRank": 19,
+      "homeScore": null,
+      "homeSpread": -11.5,
+      "homeSpreadOdds": -105,
+      "offGap": 5.5,
+      "pick": null,
+      "pickCover": null,
+      "pickReturn": null,
+      "pickSpreadReturn": null,
+      "skipReason": "off-gap",
+      "skipped": true,
+      "statLines": [
+        "PD/g +16.4 vs +19.6 (2026-27 season)",
+        "Adj. offensive efficiency (Torvik): Rutgers rank 30/365 (92.0 pct) vs Indiana rank 10/365 (97.5 pct) - gap 5.5",
+        "Indiana 8-0 (undefeated); Rutgers 5-2"
+      ],
+      "time": "8:00 PM ET",
+      "gameTotal": 157.5,
+      "gameTotalOverOdds": -105,
+      "gameTotalUnderOdds": -116,
+      "storylines": [
+        {
+          "weight": 1,
+          "live": "20-11",
+          "key": "last_season_grudge",
+          "name": "Last year's grudge",
+          "team": "Rutgers Scarlet Knights",
+          "says": "back",
+          "fact": "Rutgers lost to Indiana 59-82 last season (2026-01-23).",
+          "record": "1425-1285",
+          "pct": 52.6,
+          "leans": "Rutgers Scarlet Knights",
+          "leanPct": 52.6,
+          "against": false,
+          "unit": "ATS"
+        },
+        {
+          "weight": 1,
+          "live": "1-0",
+          "key": "conf_opener_dog",
+          "name": "Conference-opener underdog",
+          "team": "Rutgers Scarlet Knights",
+          "says": "back",
+          "fact": "Rutgers' first conference game; it's a +11.5 underdog.",
+          "record": "101-119",
+          "pct": 45.9,
+          "leans": "Indiana Hoosiers",
+          "leanPct": 54.1,
+          "against": true,
+          "unit": "ATS"
+        }
+      ],
+      "lineMove": {
+        "spread": [
+          -11.5,
+          -11.5
+        ],
+        "total": [
+          154.5,
+          157.5
+        ],
+        "ml": {
+          "home": [
+            -750.0,
+            -750.0
+          ],
+          "away": [
+            525.0,
+            525.0
+          ]
+        },
+        "checked": "2026-12-01T19:24:16+00:00"
+      }
+    },
+    {
+      "altCategoryTally": "1-1",
+      "altConfidence": "pass",
+      "altCorrect": null,
+      "altCover": null,
+      "altPick": null,
+      "altReasons": [
+        "Scoring margin: N. Iowa -8.3 PD/g vs Kansas +18.3 - neutral (Kansas's best player Darryn Peterson has an uncertain/limited availability status this season, so Kansas's number isn't a clean read tonight)",
+        "Rest: no back-to-back confirmed for either team - neutral",
+        "Travel: a short regional Midwest trip for Northern Iowa - neutral",
+        "Injuries/Lineup: Kansas's top prospect Darryn Peterson's continued availability questions are the headline lineup story in this game - favors Northern Iowa",
+        "Form: Kansas is 7-1 but its form is clouded by Peterson's uncertain status; Northern Iowa is 4-5, nothing to credit there either - neutral",
+        "Motivation/Spot: no rivalry or revenge angle identified - neutral",
+        "Venue/Crowd: Allen Fieldhouse is one of the sport's most well-established and difficult home environments - favors Kansas",
+        "Market: Northern Iowa +30.5 / Kansas -30.5 - no line-movement or public-betting data available - neutral",
+        "Matchup splits: no specific unit mismatch verified - neutral"
+      ],
+      "altReturn": null,
+      "altSpreadReturn": null,
+      "auditNote": "Kansas's adjusted defensive efficiency is available (Torvik 93.8, rank 3), so screen 2 completes instead of failing as no-data; with corrected offense ranks the off-gap is 35.7 and both screens pass, and the PD/g gap of 26.6 makes it a solid pick on Kansas.",
+      "away": "Northern Iowa Panthers",
+      "awayMoneyline": 3500,
+      "awayPDpg": -8.3,
+      "awayRank": null,
+      "awayScore": null,
+      "awaySpread": 30.5,
+      "awaySpreadOdds": -110,
+      "confidence": "solid",
+      "correct": null,
+      "home": "Kansas Jayhawks",
+      "homeMoneyline": -50000,
+      "homePDpg": 18.3,
+      "homeRank": 10,
+      "homeScore": null,
+      "homeSpread": -30.5,
+      "homeSpreadOdds": -110,
+      "offGap": 35.71,
+      "pick": "Kansas Jayhawks",
+      "pickCover": null,
+      "pickReturn": null,
+      "pickSpreadReturn": null,
+      "skipReason": null,
+      "skipped": false,
+      "statLines": [
+        "PD/g -8.3 vs +18.3 (2026-27 season)",
+        "Adj. offensive efficiency (Torvik): N. Iowa rank 141/365 (61.5 pct) vs Kansas rank 11/365 (97.3 pct) - gap 35.7, passes screen 1",
+        "Adj. defensive efficiency (Torvik): Kansas 93.8 (rank 3) vs N. Iowa 111.2 - the picked team is far the better defense, no def-veto",
+        "N. Iowa 4-5; Kansas 7-1. Peterson's status for tonight not independently confirmed"
+      ],
+      "time": "8:00 PM ET",
+      "gameTotal": 157.5,
+      "gameTotalOverOdds": -116,
+      "gameTotalUnderOdds": -105,
+      "lineMove": {
+        "spread": [
+          -33.5,
+          -28.5
+        ],
+        "total": [
+          158.5,
+          157.5
+        ],
+        "ml": {},
+        "checked": "2026-12-01T19:24:16+00:00"
+      }
+    },
+    {
+      "altCategoryTally": "3-0",
+      "altConfidence": "pass",
+      "altCorrect": null,
+      "altCover": null,
+      "altPick": null,
+      "altReasons": [
+        "Scoring margin: Texas +25.5 PD/g vs Louisville +14.5 - favors Texas on its own standalone number (Louisville's top guard Mikel Brown Jr.'s availability is uncertain, so Louisville's side isn't credited comparatively)",
+        "Rest: no back-to-back confirmed for either team - neutral",
+        "Travel: a mid-length cross-regional trip for Texas, nothing extreme confirmed - neutral",
+        "Injuries/Lineup: Louisville's point guard Mikel Brown Jr. has been working back from injury with his availability for tonight unclear - favors Texas",
+        "Form: Texas is undefeated at 8-0, the better record in this game; Louisville is 7-1 but its form is clouded by the Brown Jr. uncertainty - favors Texas on its own standalone record",
+        "Motivation/Spot: a marquee top-10 non-conference matchup, but the spotlight cuts both ways - neutral",
+        "Venue/Crowd: standard loud home environment at the KFC Yum! Center, nothing extraordinary confirmed beyond the norm - neutral",
+        "Market: Texas +4.5 (-102) / Louisville -4.5 (-118) - no open-line or public-betting data available to assess movement - neutral",
+        "Matchup splits: no specific unit mismatch verified - neutral"
+      ],
+      "altReturn": null,
+      "altSpreadReturn": null,
+      "auditNote": "Corrected adj. offensive efficiency ranks (gap 0.8 -> 4.7) and both records (Texas 8-0, Louisville 7-1 not 5-1); still skipped on off-gap.",
+      "away": "Texas Longhorns",
+      "awayMoneyline": 181,
+      "awayPDpg": 25.5,
+      "awayRank": 5,
+      "awayScore": null,
+      "awaySpread": 4.5,
+      "awaySpreadOdds": -102,
+      "confidence": "skip",
+      "correct": null,
+      "home": "Louisville Cardinals",
+      "homeMoneyline": -220,
+      "homePDpg": 14.5,
+      "homeRank": 7,
+      "homeScore": null,
+      "homeSpread": -4.5,
+      "homeSpreadOdds": -118,
+      "offGap": 4.67,
+      "pick": null,
+      "pickCover": null,
+      "pickReturn": null,
+      "pickSpreadReturn": null,
+      "skipReason": "off-gap",
+      "skipped": true,
+      "statLines": [
+        "PD/g +25.5 vs +14.5 (2026-27 season)",
+        "Adj. offensive efficiency (Torvik): Texas rank 20/365 (94.8 pct) vs Louisville rank 3/365 (99.5 pct) - gap 4.7",
+        "Texas 8-0 (undefeated); Louisville 7-1. Louisville PG Mikel Brown Jr. was reported resuming practice this week - tonight's status uncertain"
+      ],
+      "time": "9:00 PM ET",
+      "gameTotal": 160.5,
+      "gameTotalOverOdds": -106,
+      "gameTotalUnderOdds": -115,
+      "storylines": [
+        {
+          "weight": 1,
+          "live": "5-8",
+          "key": "poll_riser",
+          "name": "Poll riser",
+          "team": "Louisville Cardinals",
+          "says": "fade",
+          "fact": "Louisville moved up from #25 to #7 in this week's AP poll.",
+          "record": "240-273",
+          "pct": 46.8,
+          "leans": "Louisville Cardinals",
+          "leanPct": 53.2,
+          "against": true,
+          "unit": "ATS"
+        },
+        {
+          "weight": 1,
+          "live": "4-3",
+          "key": "midweek_road",
+          "name": "School night on the road",
+          "team": "Texas Longhorns",
+          "says": "fade",
+          "fact": "#5 Texas plays at Louisville on a Tuesday.",
+          "record": "635-542",
+          "pct": 54.0,
+          "leans": "Louisville Cardinals",
+          "leanPct": 54.0,
+          "against": false,
+          "unit": "ATS"
+        },
+        {
+          "weight": 1,
+          "live": "1-1",
+          "key": "ranked_road_dog",
+          "name": "Disrespected on the road",
+          "team": "Texas Longhorns",
+          "says": "back",
+          "fact": "#5 Texas is a +4.5 underdog at Louisville.",
+          "record": "447-516",
+          "pct": 46.4,
+          "leans": "Louisville Cardinals",
+          "leanPct": 53.6,
+          "against": true,
+          "unit": "ATS"
+        },
+        {
+          "weight": 1,
+          "live": "7-4",
+          "key": "nonconf_road",
+          "name": "Non-conference road trip",
+          "team": "Texas Longhorns",
+          "says": "fade",
+          "fact": "#5 Texas plays a non-conference game at Louisville.",
+          "record": "207-170",
+          "pct": 54.9,
+          "leans": "Louisville Cardinals",
+          "leanPct": 54.9,
+          "against": false,
+          "unit": "ATS"
+        },
+        {
+          "weight": 1,
+          "live": "7-3",
+          "key": "first_road",
+          "name": "Leaving home",
+          "team": "Texas Longhorns",
+          "says": "fade",
+          "fact": "#5 Texas' first true road game of the season.",
+          "record": "137-115",
+          "pct": 54.4,
+          "leans": "Louisville Cardinals",
+          "leanPct": 54.4,
+          "against": false,
+          "unit": "ATS"
+        },
+        {
+          "weight": 1,
+          "live": "7-4",
+          "key": "rolling_dog",
+          "name": "Rolling underdog",
+          "team": "Texas Longhorns",
+          "says": "back",
+          "fact": "Texas has won 8 straight and is a +4.5 underdog.",
+          "record": "271-306",
+          "pct": 47.0,
+          "leans": "Louisville Cardinals",
+          "leanPct": 53.0,
+          "against": true,
+          "unit": "ATS"
+        },
+        {
+          "weight": 1,
+          "live": "10-5",
+          "key": "close_call",
+          "name": "Close call",
+          "team": "Texas Longhorns",
+          "says": "fade",
+          "fact": "Texas beat Saint Mary's 76-73 last time out.",
+          "record": "654-567",
+          "pct": 53.6,
+          "leans": "Louisville Cardinals",
+          "leanPct": 53.6,
+          "against": false,
+          "unit": "ATS"
+        }
+      ],
+      "lineMove": {
+        "spread": [
+          -4.5,
+          -5.5
+        ],
+        "total": [
+          162.5,
+          160.5
+        ],
+        "ml": {
+          "home": [
+            -185.0,
+            -218.0
+          ],
+          "away": [
+            154.0,
+            180.0
+          ]
+        },
+        "checked": "2026-12-01T19:24:16+00:00"
+      }
+    },
+    {
+      "altCategoryTally": "1-1",
+      "altConfidence": "pass",
+      "altCorrect": null,
+      "altCover": null,
+      "altPick": null,
+      "altReasons": [
+        "Scoring margin: Ole Miss +23.9 PD/g vs Virginia Tech +13.1 - favors Ole Miss",
+        "Rest: no back-to-back confirmed for either team - neutral",
+        "Travel: a longer SEC-to-ACC regional trip for Ole Miss, but no specific fatigue narrative confirmed - neutral",
+        "Injuries/Lineup: no verified current absences for either team tonight - neutral",
+        "Form: Ole Miss is 6-1 coming off a loss; Virginia Tech is 7-1 with no negative recent signal found - favors Virginia Tech",
+        "Motivation/Spot: no rivalry or revenge angle identified - neutral",
+        "Venue/Crowd: no notable edge beyond standard home court - neutral",
+        "Market: Ole Miss +1.5 / Virginia Tech -1.5 - a tight line despite the PD/g gap, but no line-movement or public-betting data available - neutral",
+        "Matchup splits: no specific unit mismatch verified - neutral"
+      ],
+      "altReturn": null,
+      "altSpreadReturn": null,
+      "auditNote": "Corrected adj. offensive efficiency ranks (gap 13.5 -> 12.9) and Virginia Tech's record (6-1 -> 7-1); still skipped on off-gap.",
+      "away": "Ole Miss Rebels",
+      "awayMoneyline": 105,
+      "awayPDpg": 23.9,
+      "awayRank": 23,
+      "awayScore": null,
+      "awaySpread": 1.5,
+      "awaySpreadOdds": -110,
+      "confidence": "skip",
+      "correct": null,
+      "home": "Virginia Tech Hokies",
+      "homeMoneyline": -125,
+      "homePDpg": 13.1,
+      "homeRank": null,
+      "homeScore": null,
+      "homeSpread": -1.5,
+      "homeSpreadOdds": -110,
+      "offGap": 12.91,
+      "pick": null,
+      "pickCover": null,
+      "pickReturn": null,
+      "pickSpreadReturn": null,
+      "skipReason": "off-gap",
+      "skipped": true,
+      "statLines": [
+        "PD/g +23.9 vs +13.1 (2026-27 season)",
+        "Adj. offensive efficiency (Torvik): Ole Miss rank 64/365 (82.7 pct) vs Virginia Tech rank 17/365 (95.6 pct) - gap 12.9",
+        "Ole Miss 6-1; Virginia Tech 7-1"
+      ],
+      "time": "9:00 PM ET",
+      "gameTotal": 145.5,
+      "gameTotalOverOdds": -115,
+      "gameTotalUnderOdds": -105,
+      "storylines": [
+        {
+          "weight": 1,
+          "live": "4-3",
+          "key": "midweek_road",
+          "name": "School night on the road",
+          "team": "Ole Miss Rebels",
+          "says": "fade",
+          "fact": "#23 Ole Miss plays at Virginia Tech on a Tuesday.",
+          "record": "635-542",
+          "pct": 54.0,
+          "leans": "Virginia Tech Hokies",
+          "leanPct": 54.0,
+          "against": false,
+          "unit": "ATS"
+        },
+        {
+          "weight": 1,
+          "live": "1-1",
+          "key": "ranked_road_dog",
+          "name": "Disrespected on the road",
+          "team": "Ole Miss Rebels",
+          "says": "back",
+          "fact": "#23 Ole Miss is a +1.5 underdog at Virginia Tech.",
+          "record": "447-516",
+          "pct": 46.4,
+          "leans": "Virginia Tech Hokies",
+          "leanPct": 53.6,
+          "against": true,
+          "unit": "ATS"
+        },
+        {
+          "weight": 1,
+          "live": "7-4",
+          "key": "nonconf_road",
+          "name": "Non-conference road trip",
+          "team": "Ole Miss Rebels",
+          "says": "fade",
+          "fact": "#23 Ole Miss plays a non-conference game at Virginia Tech.",
+          "record": "207-170",
+          "pct": 54.9,
+          "leans": "Virginia Tech Hokies",
+          "leanPct": 54.9,
+          "against": false,
+          "unit": "ATS"
+        },
+        {
+          "weight": 1,
+          "live": "7-3",
+          "key": "first_road",
+          "name": "Leaving home",
+          "team": "Ole Miss Rebels",
+          "says": "fade",
+          "fact": "#23 Ole Miss' first true road game of the season.",
+          "record": "137-115",
+          "pct": 54.4,
+          "leans": "Virginia Tech Hokies",
+          "leanPct": 54.4,
+          "against": false,
+          "unit": "ATS"
+        },
+        {
+          "weight": 1,
+          "live": "3-0",
+          "key": "mte_hangover",
+          "name": "Tournament-trip hangover",
+          "team": "Ole Miss Rebels",
+          "says": "fade",
+          "fact": "Ole Miss' first game back from neutral-site games (Southwest Maui Invitational - Championship).",
+          "record": "127-109",
+          "pct": 53.8,
+          "leans": "Virginia Tech Hokies",
+          "leanPct": 53.8,
+          "against": false,
+          "unit": "ATS"
+        }
+      ],
+      "lineMove": {
+        "spread": [
+          1.5,
+          -1.5
+        ],
+        "total": [
+          151.5,
+          145.5
+        ],
+        "ml": {
+          "home": [
+            -118.0,
+            -125.0
+          ],
+          "away": [
+            -102.0,
+            105.0
+          ]
+        },
+        "checked": "2026-12-01T19:24:16+00:00"
+      }
+    },
+    {
+      "altCategoryTally": "0-2",
+      "altConfidence": "pass",
+      "altCorrect": null,
+      "altCover": null,
+      "altPick": null,
+      "altReasons": [
+        "Scoring margin: Wake Forest +11.3 PD/g vs LSU +22.4 - favors LSU",
+        "Rest: no back-to-back confirmed for either team - neutral",
+        "Travel: a mid-length ACC-to-SEC trip for Wake Forest, nothing extreme confirmed - neutral",
+        "Injuries/Lineup: no verified current absences for either team tonight - neutral",
+        "Form: LSU is undefeated at 8-0, the best record on this slate; Wake Forest is 6-2 - favors LSU",
+        "Motivation/Spot: no rivalry or revenge angle identified - neutral",
+        "Venue/Crowd: no notable edge beyond standard home court - neutral",
+        "Market: Wake Forest +10.5 / LSU -10.5 - no line-movement or public-betting data available - neutral",
+        "Matchup splits: no specific unit mismatch verified - neutral"
+      ],
+      "altReturn": null,
+      "altSpreadReturn": null,
+      "auditNote": "Corrected adj. offensive efficiency ranks (gap 19.0 -> 16.5) and Wake Forest's record (6-1 -> 6-2); still skipped on off-gap.",
+      "away": "Wake Forest Demon Deacons",
+      "awayMoneyline": 425,
+      "awayPDpg": 11.3,
+      "awayRank": null,
+      "awayScore": null,
+      "awaySpread": 10.5,
+      "awaySpreadOdds": -115,
+      "confidence": "skip",
+      "correct": null,
+      "home": "LSU Tigers",
+      "homeMoneyline": -599,
+      "homePDpg": 22.4,
+      "homeRank": 17,
+      "homeScore": null,
+      "homeSpread": -10.5,
+      "homeSpreadOdds": -105,
+      "offGap": 16.48,
+      "pick": null,
+      "pickCover": null,
+      "pickReturn": null,
+      "pickSpreadReturn": null,
+      "skipReason": "off-gap",
+      "skipped": true,
+      "statLines": [
+        "PD/g +11.3 vs +22.4 (2026-27 season)",
+        "Adj. offensive efficiency (Torvik): Wake Forest rank 103/365 (72.0 pct) vs LSU rank 43/365 (88.5 pct) - gap 16.5",
+        "LSU 8-0 (undefeated); Wake Forest 6-2"
+      ],
+      "time": "9:00 PM ET",
+      "gameTotal": 149.5,
+      "gameTotalOverOdds": -110,
+      "gameTotalUnderOdds": -110,
+      "storylines": [
+        {
+          "weight": 1,
+          "live": "10-5",
+          "key": "close_call",
+          "name": "Close call",
+          "team": "LSU Tigers",
+          "says": "fade",
+          "fact": "LSU beat SMU 95-86 in overtime last time out.",
+          "record": "654-567",
+          "pct": 53.6,
+          "leans": "Wake Forest Demon Deacons",
+          "leanPct": 53.6,
+          "against": false,
+          "unit": "ATS"
+        }
+      ],
+      "lineMove": {
+        "spread": [
+          -11.5,
+          -10.5
+        ],
+        "total": [
+          155.5,
+          149.5
+        ],
+        "ml": {
+          "home": [
+            -650.0,
+            -600.0
+          ],
+          "away": [
+            470.0,
+            440.0
+          ]
+        },
+        "checked": "2026-12-01T19:24:16+00:00"
+      }
+    },
+    {
+      "altCategoryTally": "0-3",
+      "altConfidence": "pass",
+      "altCorrect": null,
+      "altCover": null,
+      "altPick": null,
+      "altReasons": [
+        "Scoring margin: New Orleans -18.6 PD/g vs Arizona +12.6 - favors Arizona",
+        "Rest: no back-to-back confirmed for either team - neutral",
+        "Travel: a long cross-country trip for New Orleans (two time zones), typical for an early-season road buy-game but nothing exceptional confirmed - neutral",
+        "Injuries/Lineup: no verified current absences for either team tonight - neutral",
+        "Form: Arizona (7-1) is clearly the stronger season-long form; New Orleans (3-4) has no countervailing signal - favors Arizona",
+        "Motivation/Spot: a standard non-conference buy-game for a high-major host, no rivalry/revenge angle - neutral",
+        "Venue/Crowd: McKale Center is a well-established, notably difficult home environment - favors Arizona",
+        "Market: New Orleans +36.5 / Arizona -36.5 - no line-movement or public-betting data available - neutral",
+        "Matchup splits: no specific unit mismatch verified - neutral"
+      ],
+      "altReturn": null,
+      "altSpreadReturn": null,
+      "auditNote": "New Orleans's adjusted offensive efficiency is available (Torvik rank 249/365), so screen 1 completes instead of failing as no-data; the off-gap is 67.0 and Arizona has the better defense, and the PD/g gap of 31.2 makes it a solid pick on Arizona.",
+      "away": "New Orleans Privateers",
+      "awayMoneyline": 20000,
+      "awayPDpg": -18.6,
+      "awayRank": null,
+      "awayScore": null,
+      "awaySpread": 36.5,
+      "awaySpreadOdds": -110,
+      "confidence": "solid",
+      "correct": null,
+      "home": "Arizona Wildcats",
+      "homeMoneyline": -100000,
+      "homePDpg": 12.6,
+      "homeRank": 6,
+      "homeScore": null,
+      "homeSpread": -36.5,
+      "homeSpreadOdds": -110,
+      "offGap": 67.03,
+      "pick": "Arizona Wildcats",
+      "pickCover": null,
+      "pickReturn": null,
+      "pickSpreadReturn": null,
+      "skipReason": null,
+      "skipped": false,
+      "statLines": [
+        "PD/g -18.6 vs +12.6 (2026-27 season)",
+        "Adj. offensive efficiency (Torvik): New Orleans rank 249/365 (31.9 pct) vs Arizona rank 5/365 (98.9 pct) - gap 67.0, passes screen 1",
+        "Adj. defensive efficiency (Torvik): Arizona 96.6 vs New Orleans 114.7 - the picked team is the better defense, no def-veto",
+        "New Orleans 3-4; Arizona 7-1"
+      ],
+      "time": "9:00 PM ET",
+      "gameTotal": 159.5,
+      "gameTotalOverOdds": -110,
+      "gameTotalUnderOdds": -110,
+      "storylines": [
+        {
+          "weight": 1,
+          "live": "3-0",
+          "key": "mte_hangover",
+          "name": "Tournament-trip hangover",
+          "team": "Arizona Wildcats",
+          "says": "fade",
+          "fact": "Arizona's first game back from neutral-site games (Southwest Maui Invitational - Championship).",
+          "record": "127-109",
+          "pct": 53.8,
+          "leans": "New Orleans Privateers",
+          "leanPct": 53.8,
+          "against": false,
+          "unit": "ATS"
+        }
+      ],
+      "lineMove": {
+        "spread": [
+          -33.5,
+          -36.5
+        ],
+        "total": [
+          161.5,
+          159.5
+        ],
+        "ml": {},
+        "checked": "2026-12-01T19:24:16+00:00"
+      }
+    },
+    {
+      "altCategoryTally": "1-2",
+      "altConfidence": "pass",
+      "altCorrect": null,
+      "altCover": null,
+      "altPick": null,
+      "altReasons": [
+        "Scoring margin: Duke +18.4 PD/g vs Florida +12.4 - favors Duke (no best-player absence confirmed for either side)",
+        "Rest: no back-to-back confirmed for either team - neutral",
+        "Travel: a mid-length ACC-to-SEC trip for Duke, nothing extreme confirmed - neutral",
+        "Injuries/Lineup: Duke is missing reserve center Roach (toe), a depth piece rather than a starter - favors Florida on bench depth",
+        "Form: Florida (7-1, W2) has the better record and active streak; Duke is 5-2 - favors Florida",
+        "Motivation/Spot: a rematch of last season's NCAA title game raises the stakes for both sides equally - neutral",
+        "Venue/Crowd: standard home-court setting at the O'Connell Center, nothing extraordinary confirmed - neutral",
+        "Market: Duke +3.5 / Florida -3.5 - no line-movement or public-betting data available - neutral",
+        "Matchup splits: no specific unit mismatch verified - neutral"
+      ],
+      "altReturn": null,
+      "altSpreadReturn": null,
+      "auditNote": "Corrected adj. offensive efficiency ranks (gap 14.6 -> 4.1); still skipped on off-gap.",
+      "away": "Duke Blue Devils",
+      "awayMoneyline": 142,
+      "awayPDpg": 18.4,
+      "awayRank": 13,
+      "awayScore": null,
+      "awaySpread": 3.5,
+      "awaySpreadOdds": -105,
+      "confidence": "skip",
+      "correct": null,
+      "home": "Florida Gators",
+      "homeMoneyline": -170,
+      "homePDpg": 12.4,
+      "homeRank": 3,
+      "homeScore": null,
+      "homeSpread": -3.5,
+      "homeSpreadOdds": -115,
+      "offGap": 4.13,
+      "pick": null,
+      "pickCover": null,
+      "pickReturn": null,
+      "pickSpreadReturn": null,
+      "skipReason": "off-gap",
+      "skipped": true,
+      "statLines": [
+        "PD/g +18.4 vs +12.4 (2026-27 season)",
+        "Adj. offensive efficiency (Torvik): Duke rank 19/365 (95.1 pct) vs Florida rank 4/365 (99.2 pct) - gap 4.1",
+        "Duke 5-2; Florida 7-1. Duke's reserve center Roach is out (toe); no starter-level absence confirmed for either team",
+        "A rematch of last season's NCAA championship game"
+      ],
+      "time": "9:30 PM ET",
+      "gameTotal": 151.5,
+      "gameTotalOverOdds": -107,
+      "gameTotalUnderOdds": -113,
+      "storylines": [
+        {
+          "weight": 1,
+          "live": "20-11",
+          "key": "last_season_grudge",
+          "name": "Last year's grudge",
+          "team": "Florida Gators",
+          "says": "back",
+          "fact": "Florida lost to Duke 66-67 last season (2025-12-02).",
+          "record": "1425-1285",
+          "pct": 52.6,
+          "leans": "Florida Gators",
+          "leanPct": 52.6,
+          "against": false,
+          "unit": "ATS"
+        },
+        {
+          "weight": 1,
+          "live": "4-3",
+          "key": "midweek_road",
+          "name": "School night on the road",
+          "team": "Duke Blue Devils",
+          "says": "fade",
+          "fact": "#13 Duke plays at Florida on a Tuesday.",
+          "record": "635-542",
+          "pct": 54.0,
+          "leans": "Florida Gators",
+          "leanPct": 54.0,
+          "against": false,
+          "unit": "ATS"
+        },
+        {
+          "weight": 1,
+          "live": "1-1",
+          "key": "ranked_road_dog",
+          "name": "Disrespected on the road",
+          "team": "Duke Blue Devils",
+          "says": "back",
+          "fact": "#13 Duke is a +3.5 underdog at Florida.",
+          "record": "447-516",
+          "pct": 46.4,
+          "leans": "Florida Gators",
+          "leanPct": 53.6,
+          "against": true,
+          "unit": "ATS"
+        },
+        {
+          "weight": 1,
+          "live": "7-4",
+          "key": "nonconf_road",
+          "name": "Non-conference road trip",
+          "team": "Duke Blue Devils",
+          "says": "fade",
+          "fact": "#13 Duke plays a non-conference game at Florida.",
+          "record": "207-170",
+          "pct": 54.9,
+          "leans": "Florida Gators",
+          "leanPct": 54.9,
+          "against": false,
+          "unit": "ATS"
+        },
+        {
+          "weight": 1,
+          "live": "7-3",
+          "key": "first_road",
+          "name": "Leaving home",
+          "team": "Duke Blue Devils",
+          "says": "fade",
+          "fact": "#13 Duke's first true road game of the season.",
+          "record": "137-115",
+          "pct": 54.4,
+          "leans": "Florida Gators",
+          "leanPct": 54.4,
+          "against": false,
+          "unit": "ATS"
+        },
+        {
+          "weight": 1,
+          "live": "3-0",
+          "key": "mte_hangover",
+          "name": "Tournament-trip hangover",
+          "team": "Duke Blue Devils",
+          "says": "fade",
+          "fact": "Duke's first game back from neutral-site games.",
+          "record": "127-109",
+          "pct": 53.8,
+          "leans": "Florida Gators",
+          "leanPct": 53.8,
+          "against": false,
+          "unit": "ATS"
+        }
+      ],
+      "lineMove": {
+        "spread": [
+          -3.5,
+          -3.5
+        ],
+        "total": [
+          155.5,
+          151.5
+        ],
+        "ml": {
+          "home": [
+            -175.0,
+            -166.0
+          ],
+          "away": [
+            145.0,
+            140.0
+          ]
+        },
+        "checked": "2026-12-01T19:24:16+00:00"
+      }
+    },
+    {
+      "altCategoryTally": "0-2",
+      "altConfidence": "pass",
+      "altCorrect": null,
+      "altCover": null,
+      "altPick": null,
+      "altReasons": [
+        "Scoring margin: Oregon +9.9 PD/g vs UCLA +25.8 - favors UCLA",
+        "Rest: no back-to-back confirmed for either team - neutral",
+        "Travel: a short conference-regional trip for Oregon - neutral",
+        "Injuries/Lineup: no verified current absences for either team tonight - neutral",
+        "Form: UCLA is 7-1 and well ahead of Oregon, which is 4-3 - favors UCLA",
+        "Motivation/Spot: no rivalry or revenge angle identified - neutral",
+        "Venue/Crowd: no notable edge beyond standard home court at Pauley Pavilion - neutral",
+        "Market: Oregon +11.5 / UCLA -11.5 - no line-movement or public-betting data available - neutral",
+        "Matchup splits: no specific unit mismatch verified - neutral"
+      ],
+      "altReturn": null,
+      "altSpreadReturn": null,
+      "auditNote": "Corrected adj. offensive efficiency ranks (gap 4.4 -> 0.3) and both records (Oregon 4-3, UCLA 7-1); still skipped on off-gap.",
+      "away": "Oregon Ducks",
+      "awayMoneyline": 568,
+      "awayPDpg": 9.9,
+      "awayRank": null,
+      "awayScore": null,
+      "awaySpread": 11.5,
+      "awaySpreadOdds": -110,
+      "confidence": "skip",
+      "correct": null,
+      "home": "UCLA Bruins",
+      "homeMoneyline": -840,
+      "homePDpg": 25.8,
+      "homeRank": 14,
+      "homeScore": null,
+      "homeSpread": -11.5,
+      "homeSpreadOdds": -110,
+      "offGap": 0.28,
+      "pick": null,
+      "pickCover": null,
+      "pickReturn": null,
+      "pickSpreadReturn": null,
+      "skipReason": "off-gap",
+      "skipped": true,
+      "statLines": [
+        "PD/g +9.9 vs +25.8 (2026-27 season)",
+        "Adj. offensive efficiency (Torvik): Oregon rank 22/365 (94.2 pct) vs UCLA rank 21/365 (94.5 pct) - gap 0.3",
+        "Oregon 4-3; UCLA 7-1"
+      ],
+      "time": "10:00 PM ET",
+      "gameTotal": 145.5,
+      "gameTotalOverOdds": -112,
+      "gameTotalUnderOdds": -108,
+      "storylines": [
+        {
+          "weight": 1,
+          "live": "3-0",
+          "key": "mte_hangover",
+          "name": "Tournament-trip hangover",
+          "team": "UCLA Bruins",
+          "says": "fade",
+          "fact": "UCLA's first game back from neutral-site games (Rady Children's Invitational - Consolation).",
+          "record": "127-109",
+          "pct": 53.8,
+          "leans": "Oregon Ducks",
+          "leanPct": 53.8,
+          "against": false,
+          "unit": "ATS"
+        },
+        {
+          "weight": 1,
+          "live": "20-11",
+          "key": "last_season_grudge",
+          "name": "Last year's grudge",
+          "team": "Oregon Ducks",
+          "says": "back",
+          "fact": "Oregon lost to UCLA 57-73 last season (2026-01-28).",
+          "record": "1425-1285",
+          "pct": 52.6,
+          "leans": "Oregon Ducks",
+          "leanPct": 52.6,
+          "against": false,
+          "unit": "ATS"
+        }
+      ],
+      "lineMove": {
+        "spread": [
+          -11.5,
+          -10.5
+        ],
+        "total": [
+          149.5,
+          145.5
+        ],
+        "ml": {
+          "home": [
+            -900.0,
+            -700.0
+          ],
+          "away": [
+            600.0,
+            500.0
+          ]
+        },
+        "checked": "2026-12-01T19:24:16+00:00"
+      }
+    }
   ]
 }
