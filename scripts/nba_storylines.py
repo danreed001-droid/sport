@@ -113,6 +113,16 @@ STORIES = {
     # against what those two opponents usually score it's weaker (p=0.04), so part
     # of it may be slow, low-scoring games. Pairing it with a road team that won on
     # hot 3-point shooting added nothing.
+    # 2026-12-01, from UCLA @ Michigan (Michigan won 18-16 in triple overtime while
+    # outgained, then lost 45-0 at Ohio State): a "lucky win" test across six sports.
+    # A team that won its last game by 3 or fewer, or in overtime, covered 44.5%
+    # next time out (fade 54.9%, p<0.001 with the escape-artist games left out),
+    # under 50% in 5 of 6 counted seasons; a win by 4-6 was 50.4%, so it stops at
+    # 3 points. Winning while out-shot (worse eFG%) by 4+ was exactly 50%: it's the
+    # close finish, not the shooting. College basketball showed the same (fade
+    # 53.4%); NFL, MLB and soccer didn't. Skipped when Escape artists fires (that
+    # game's comeback is already counted).
+    "close_call": ("Close call", "fade", (647, 531), "won its last game by 3 or fewer or in overtime"),
     "lockdown": ("Lockdown at home", "back", (791, 671),
                  "home team whose last two opponents scored 7+ under the league average (points a game, season to date)"),
 }
@@ -314,6 +324,12 @@ def team_side(session, points, q_cache, date_str, team, opp, is_home, prior, opp
     q = ns.quarter_data(session, q_cache, last["date"])
     qe = next((v for v in q.values() if team in v["teams"] and last["opp"] in v["teams"]), None)
     trailed = ns.trailed_after_three(qe, team, last["opp"]) if qe else None
+    escaped = trailed is not None and trailed >= 10 and last["won"] and rest >= 2
+    lm = last["team_score"] - last["opp_score"]
+    ot = bool(qe) and len(qe["teams"].get(team) or []) > 4
+    if lm > 0 and (lm <= 3 or ot) and not escaped:
+        out.append(entry("close_call", team, opp, f"{team} beat {last['opp']} {last['team_score']:g}-{last['opp_score']:g}"
+                                                  f"{' in overtime' if ot else ''} last time out."))
     if trailed is not None:
         if trailed >= 10 and last["won"] and rest >= 2:
             out.append(entry("escape", team, opp, f"{team} trailed {last['opp']} by {trailed:g} after three quarters and won "

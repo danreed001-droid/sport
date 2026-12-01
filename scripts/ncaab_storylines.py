@@ -94,6 +94,11 @@ STORIES = {
     "top5_huge": ("Top-5 laying 25", "fade", (95, 117), "an AP top-5 team favored by 25+"),
     "ot_loser": ("Overtime heartbreak", "back", (151, 126), "lost its last game in overtime"),
     "steamroller": ("Steamroller", "fade", (115, 138), "won each of its last three games by 20+"),
+    # 2026-12-01 "lucky win" test (see nba_storylines.py close_call): a team whose
+    # last game was a win by 3 or fewer or in OT, tonight in a game with an AP Top
+    # 25 team and a closing spread: fade 644-562 (53.4%, p=0.02), 7 of 10 seasons;
+    # wins by 4-6 were 51.8% for the team, so it stops at 3 points.
+    "close_call": ("Close call", "fade", (644, 562), "won its last game by 3 or fewer or in overtime"),
     "home_skid": ("Home skid", "back", (179, 154), "unranked, at home, on a 3+ game losing streak"),
     "poll_riser": ("Poll riser", "fade", (235, 265), "AP-ranked and up 5+ spots in this week's poll"),
     "conf_opener_dog": ("Conference-opener underdog", "back", (100, 119), "an underdog in its first conference game"),
@@ -396,6 +401,8 @@ def team_side(c):
         add("top5_huge", f"#{rk} {T} is a {sp:+g} favorite.")
     if last and last["ot"] and _m(last) < 0:
         add("ot_loser", f"{T} lost to {last['opp']} {_score(last)} in overtime last time out.")
+    if last and _m(last) > 0 and (_m(last) <= 3 or last["ot"]):
+        add("close_call", f"{T} beat {last['opp']} {_score(last)}{' in overtime' if last['ot'] else ''} last time out.")
     if len(P) >= 3 and all(_m(r) >= 20 for r in P[-3:]):
         add("steamroller", f"{T} won its last three by {', '.join(f'{_m(r):g}' for r in reversed(P[-3:]))}.")
     if not rk and site == "home" and c["streak"] <= -3:
@@ -643,7 +650,10 @@ def main():
     args = sys.argv[1:]
     dry = "--dry-run" in args
     backfill = "--backfill" in args
-    include_final = "--include-final" in args or backfill
+    # --only=KEY[,KEY]: on finished games, add just these storylines and leave the
+    # rest as frozen before tip-off (for a storyline added later).
+    only = next((a.split("=", 1)[1].split(",") for a in args if a.startswith("--only=")), None)
+    include_final = "--include-final" in args or backfill or bool(only)
     if "--include-final" in args and not dry and not backfill:
         sys.exit("--include-final only works with --dry-run or --backfill (finished games keep their pre-tip storylines).")
     dates = [a for a in args if not a.startswith("--")] or [today_et_str()]
@@ -655,7 +665,8 @@ def main():
             print(f"{date_str}: no NCAAB slate.")
             continue
         todo = [g for g in doc.get("games", []) if g.get("away") and g.get("home")
-                and (include_final or not isinstance(g.get("awayScore"), (int, float)))]
+                and (include_final or not isinstance(g.get("awayScore"), (int, float)))
+                and (not only or isinstance(g.get("awayScore"), (int, float)))]
         if not todo:
             print(f"{date_str}: every game has started -- storylines left as they were.")
             continue
@@ -678,6 +689,10 @@ def main():
             if new is None:
                 print(f"  {g['away']} @ {g['home']}: not found on ESPN's D-I board -- left as it was.")
                 continue
+            if only:
+                old = g.get("storylines") or []
+                have = {(e["key"], e["team"]) for e in old}
+                new = old + [dict(e, backfill=True) for e in new if e["key"] in only and (e["key"], e["team"]) not in have]
             if new != (g.get("storylines") or []):
                 if new:
                     g["storylines"] = new

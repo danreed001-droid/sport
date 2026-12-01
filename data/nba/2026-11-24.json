@@ -630,7 +630,41 @@
       },
       "statsSpread": -8.5,
       "time": "10:00 PM ET",
-      "totalsLine": 234.5
+      "totalsLine": 234.5,
+      "storylines": [
+        {
+          "weight": 1,
+          "live": "0-0",
+          "key": "close_call",
+          "name": "Close call",
+          "team": "Denver Nuggets",
+          "says": "fade",
+          "fact": "Denver Nuggets beat Chicago Bulls 151-145 in overtime last time out.",
+          "record": "647-531",
+          "pct": 54.9,
+          "leans": "Dallas Mavericks",
+          "leanPct": 54.9,
+          "against": false,
+          "backfill": true,
+          "result": "hit"
+        },
+        {
+          "weight": 1,
+          "live": "0-0",
+          "key": "close_call",
+          "name": "Close call",
+          "team": "Dallas Mavericks",
+          "says": "fade",
+          "fact": "Dallas Mavericks beat Utah Jazz 116-114 last time out.",
+          "record": "647-531",
+          "pct": 54.9,
+          "leans": "Denver Nuggets",
+          "leanPct": 54.9,
+          "against": false,
+          "backfill": true,
+          "result": "miss"
+        }
+      ]
     }
   ],
   "scoredAt": "2026-11-25T14:37:28.075615+00:00"

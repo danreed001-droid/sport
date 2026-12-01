@@ -823,6 +823,19 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   Pairing it with a road team that won on hot threes added nothing. Backfilled
   for 2026-27 (`--only=lockdown`; Nov 22 added before that slate was graded):
   8-17 on the season's graded games at backfill.
+  "Close call" (2026-12-01, the user's ask after UCLA @ Michigan: Michigan won
+  18-16 in 3OT while outgained, then lost 45-0 at Ohio State): fades a team that
+  won its last game by 3 or fewer or in overtime. From a "lucky win" test in six
+  sports (scratchpad lucky/): NBA fade 647-531 (54.9%, p<0.001; skipped when
+  Escape artists fires), wins by 4-6 50.4%; winning while out-shot (worse eFG)
+  by 4+ was exactly 50%, so it's the close finish; NCAAB (`ncaab_storylines.py`,
+  the team's actual last game, tonight an AP-set game) fade 644-562 (53.4%,
+  p=0.02). CFB (2017-25: won by 1-3 48.9%, outgained 49.6%, outgained +
+  turnovers +2 47.8%, OT 49.3%), NFL (won by 1-3 50.5%, outgained 49.3%, outgained + turnovers +2
+  49.8%, OT win 41.8% on 110), MLB (outhit, 1-run, extra innings: at the
+  moneyline's implied %) and soccer (fewer shots on target: at the implied %)
+  showed nothing, so no storyline there. `ncaab_storylines.py` takes `--only=KEY`
+  too. Backfilled 2026-27 with `--only=close_call`: NBA 15-16, NCAAB 10-5.
   Live records: `scripts/storyline_records.py` (after scoring, each run)
   marks each storyline on a finished game `result` hit/miss/push for the
   story's bet (ATS at the slate's line, NBA at statsSpread; soccer/MLB the
