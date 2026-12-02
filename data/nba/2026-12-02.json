@@ -449,11 +449,11 @@
           "4592427": "out"
         },
         "home": {
+          "1966": "out",
           "4870562": "out",
           "3912848": "out",
           "3917376": "out",
-          "3059318": "out",
-          "1966": "day-to-day"
+          "3059318": "out"
         }
       },
       "lineMove": {
@@ -490,7 +490,7 @@
       "skipReason": "netrtg-gap",
       "skipped": true,
       "starterOut": {
-        "checked": "2026-12-02T18:57:44+00:00",
+        "checked": "2026-12-02T22:23:38+00:00",
         "line": {
           "open": 5.5,
           "now": 8.5
@@ -577,6 +577,84 @@
         ],
         "home": [
           {
+            "player": "LeBron James",
+            "pos": "PF",
+            "status": "Out",
+            "out": true,
+            "lastGame": true,
+            "missed": 0,
+            "avg": [
+              17,
+              32.6,
+              17.5,
+              6.9,
+              6.8,
+              1.4
+            ],
+            "gainers": [
+              {
+                "player": "Adem Bona",
+                "pos": "C",
+                "with": [
+                  11,
+                  12.5,
+                  1.9,
+                  4.0,
+                  0.3,
+                  0.0
+                ],
+                "without": [
+                  3,
+                  19.7,
+                  3.3,
+                  4.3,
+                  2.0,
+                  0.0
+                ]
+              },
+              {
+                "player": "Jabari Walker",
+                "pos": "SF",
+                "with": [
+                  13,
+                  14.5,
+                  5.6,
+                  4.2,
+                  1.1,
+                  0.5
+                ],
+                "without": [
+                  5,
+                  17.2,
+                  9.0,
+                  5.4,
+                  0.6,
+                  0.6
+                ]
+              },
+              {
+                "player": "Tacko Fall",
+                "pos": "C",
+                "with": [
+                  4,
+                  5.5,
+                  1.5,
+                  2.0,
+                  0.0,
+                  0.0
+                ],
+                "without": [
+                  2,
+                  7.5,
+                  1.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            ]
+          },
+          {
             "player": "Joel Embiid",
             "pos": "C",
             "status": "Out",
@@ -630,26 +708,6 @@
                   2.5,
                   0.0,
                   0.0
-                ]
-              },
-              {
-                "player": "LeBron James",
-                "pos": "PF",
-                "with": [
-                  13,
-                  32.5,
-                  16.7,
-                  7.2,
-                  6.5,
-                  1.2
-                ],
-                "without": [
-                  4,
-                  32.8,
-                  20.2,
-                  6.2,
-                  7.8,
-                  2.0
                 ]
               }
             ]
@@ -731,84 +789,6 @@
                 ]
               }
             ]
-          },
-          {
-            "player": "LeBron James",
-            "pos": "PF",
-            "status": "Day-To-Day",
-            "out": false,
-            "lastGame": true,
-            "missed": 0,
-            "avg": [
-              17,
-              32.6,
-              17.5,
-              6.9,
-              6.8,
-              1.4
-            ],
-            "gainers": [
-              {
-                "player": "Adem Bona",
-                "pos": "C",
-                "with": [
-                  11,
-                  12.5,
-                  1.9,
-                  4.0,
-                  0.3,
-                  0.0
-                ],
-                "without": [
-                  3,
-                  19.7,
-                  3.3,
-                  4.3,
-                  2.0,
-                  0.0
-                ]
-              },
-              {
-                "player": "Jabari Walker",
-                "pos": "SF",
-                "with": [
-                  13,
-                  14.5,
-                  5.6,
-                  4.2,
-                  1.1,
-                  0.5
-                ],
-                "without": [
-                  5,
-                  17.2,
-                  9.0,
-                  5.4,
-                  0.6,
-                  0.6
-                ]
-              },
-              {
-                "player": "Tacko Fall",
-                "pos": "C",
-                "with": [
-                  4,
-                  5.5,
-                  1.5,
-                  2.0,
-                  0.0,
-                  0.0
-                ],
-                "without": [
-                  2,
-                  7.5,
-                  1.0,
-                  1.0,
-                  0.0,
-                  0.0
-                ]
-              }
-            ]
           }
         ]
       },
@@ -843,7 +823,23 @@
       ],
       "statsSpread": 8.5,
       "time": "7:00 PM ET",
-      "totalsLine": 227.5
+      "totalsLine": 227.5,
+      "storylines": [
+        {
+          "weight": 1,
+          "live": "3-1",
+          "key": "gutted",
+          "name": "Gutted home underdog",
+          "team": "Philadelphia 76ers",
+          "says": "back",
+          "fact": "Philadelphia 76ers is a +8.5 home underdog without 3 of its top 5 scorers: Jaylen Brown (21.4), Joel Embiid (19.6), LeBron James (17.5).",
+          "record": "103-153",
+          "pct": 40.2,
+          "leans": "Denver Nuggets",
+          "leanPct": 59.8,
+          "against": true
+        }
+      ]
     },
     {
       "altCategoryTally": "0-4",
@@ -1611,8 +1607,8 @@
       "statsLine": {
         "homeSpread": 7.5,
         "awaySpread": -7.5,
-        "homeSpreadOdds": -109,
-        "awaySpreadOdds": -111,
+        "homeSpreadOdds": -115,
+        "awaySpreadOdds": -106,
         "homeMoneyline": 231,
         "awayMoneyline": -284
       },
