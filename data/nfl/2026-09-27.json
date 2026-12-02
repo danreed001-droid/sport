@@ -1037,7 +1037,26 @@
         "Yds/play 6.59 vs 5.36",
         "QB rating 101.9 vs 83.9 (Stafford vs Nix)"
       ],
-      "time": "8:20 PM ET"
+      "time": "8:20 PM ET",
+      "storylines": [
+        {
+          "weight": 0.5,
+          "live": "0-0",
+          "key": "every_quarter",
+          "name": "Won every quarter",
+          "team": "Los Angeles Rams",
+          "says": "fade",
+          "fact": "Los Angeles Rams won all four quarters against New York Giants last game (28-6).",
+          "record": "73-48",
+          "pct": 60.3,
+          "leans": "Denver Broncos",
+          "leanPct": 60.3,
+          "against": false,
+          "unit": "ATS",
+          "backfill": true,
+          "result": "hit"
+        }
+      ]
     }
   ]
 }

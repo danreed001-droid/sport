@@ -80,6 +80,12 @@ STORIES = {
     "qb_former": ("QB vs his old team", "back", (41, 50),
                   "its starting QB made 8+ starts for tonight's opponent in earlier seasons"),
     "escape": ("Escape artists", "fade", (58, 37), "trailed by 10+ after three quarters last game and won"),
+    # 2026-12-02, the user's ask after a quarters-won test (nflverse play-by-play
+    # 2016-2025, 2020 out): a team that won all four quarters of its last game
+    # covered 48-73 (39.7%, p=0.03) next time out while winning 56% of those games
+    # -- the market seems to overrate a wire-to-wire win. 0-3 quarters won were all
+    # 50-51%; one of ~9 cuts tested and 121 games, so it's counted half (WEAK).
+    "every_quarter": ("Won every quarter", "fade", (73, 48), "won all four quarters of its last game"),
     "unbeaten": ("Target on their back", "fade", (57, 48), "unbeaten after 4+ games"),
     "hidden_gem": ("Better than its record", "back", (60, 48),
                    "its record is .200+ worse than its points scored and allowed suggest (Pythagorean, 6+ games)"),
@@ -205,7 +211,7 @@ STRONG = {'escape'}
 # Storylines counted as half a point (2026-11-13): their record doesn't hold
 # up in both halves of the seasons, or the same idea went the other way in
 # another sport.
-WEAK = {'west_early', 'ot_short', 'west_night'}
+WEAK = {'west_early', 'ot_short', 'west_night', 'every_quarter'}
 
 
 def entry(key, team, opp, fact):
@@ -302,9 +308,11 @@ def team_log(games, team):
         known = len(mq) >= 3 and len(oq) >= 3 and None not in mq[:3] + oq[:3]
         q3 = sum(mq[:3]) - sum(oq[:3]) if known else None
         lead = max(sum(mq[:i]) - sum(oq[:i]) for i in (1, 2, 3)) if known else None
+        known4 = len(mq) >= 4 and len(oq) >= 4 and None not in mq[:4] + oq[:4]
+        qw = sum(1 for j in range(4) if mq[j] > oq[j]) if known4 else None
         out.append({"date": g["date"], "opp": g["away"] if h else g["home"], "venue": "N" if g["neutral"] else ("H" if h else "A"),
                     "final": g["final"] and pf is not None and pa is not None, "pf": pf, "pa": pa,
-                    "m": None if pf is None or pa is None else pf - pa, "ot": g["ot"], "q3": q3, "lead": lead, "eid": g["eid"]})
+                    "m": None if pf is None or pa is None else pf - pa, "ot": g["ot"], "q3": q3, "lead": lead, "qw": qw, "eid": g["eid"]})
     return out
 
 
@@ -405,6 +413,9 @@ def team_side(session, date_str, week, team, opp, is_home, prior, oprior, nxt, l
     if last and last["q3"] is not None and last["q3"] <= -10 and last["m"] > 0:
         out.append(entry("escape", team, opp, f"{team} trailed {last['opp']} by {-last['q3']:g} after three quarters last "
                                               f"game and won {last['pf']:g}-{last['pa']:g}."))
+    if last and last.get("qw") == 4:
+        out.append(entry("every_quarter", team, opp, f"{team} won all four quarters against {last['opp']} last game "
+                                                     f"({last['pf']:g}-{last['pa']:g})."))
     if len(prior) >= 4 and all(p["m"] > 0 for p in prior):
         out.append(entry("unbeaten", team, opp, f"{team} is {len(prior)}-0."))
     if len(prior) >= 6:

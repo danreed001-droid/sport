@@ -294,7 +294,26 @@
       "nflStatsCorrect": null,
       "nflStatsReturn": null,
       "nflStatsCover": false,
-      "nflStatsSpreadReturn": -100.0
+      "nflStatsSpreadReturn": -100.0,
+      "storylines": [
+        {
+          "weight": 0.5,
+          "live": "0-0",
+          "key": "every_quarter",
+          "name": "Won every quarter",
+          "team": "Kansas City Chiefs",
+          "says": "fade",
+          "fact": "Kansas City Chiefs won all four quarters against Atlanta Falcons last game (35-13).",
+          "record": "73-48",
+          "pct": 60.3,
+          "leans": "Arizona Cardinals",
+          "leanPct": 60.3,
+          "against": false,
+          "unit": "ATS",
+          "backfill": true,
+          "result": "miss"
+        }
+      ]
     },
     {
       "altBlowoutCheck": "Bills' last game was a 19-point win (31-12 over Jets) \u2014 checked: takeaway margin was roughly even and halftime score could not be confirmed (padded-win condition not established); Bills are big favorites today (>3 pts, condition met); Miami's defense is not a top-10/top-5 unit by any measure (condition not met \u2014 this actually lowers regression risk); team rush-attempt volume in that win could not be confirmed at 33+ (data gap, treated as not met); Buffalo does have a turnover-prone history this season (giveaways were decisive in their only loss, to New England) \u2014 condition met. Only 2 of 5 conditions confirmed true, below the 3-needed threshold \u2014 check does not fire. Dolphins' last game was a loss \u2014 not applicable.",
@@ -1204,6 +1223,23 @@
           "team": "Jacksonville Jaguars",
           "unit": "ATS",
           "weight": 1,
+          "result": "hit"
+        },
+        {
+          "weight": 0.5,
+          "live": "0-0",
+          "key": "every_quarter",
+          "name": "Won every quarter",
+          "team": "Jacksonville Jaguars",
+          "says": "fade",
+          "fact": "Jacksonville Jaguars won all four quarters against Tennessee Titans last game (40-23).",
+          "record": "73-48",
+          "pct": 60.3,
+          "leans": "New York Giants",
+          "leanPct": 60.3,
+          "against": false,
+          "unit": "ATS",
+          "backfill": true,
           "result": "hit"
         }
       ],

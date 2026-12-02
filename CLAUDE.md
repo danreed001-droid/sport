@@ -796,7 +796,13 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   means nothing; split cells beat luck (13 vs 6.3, p=0.01). Live from ESPN's box
   score `totalPenaltiesYards` (`penalty_yards`). `nfl_storylines.py --only=KEY
   DATE...` adds just those storylines to finished games (others stay frozen);
-  backfilled 2026: beat_refs 7-6-1, flag_help 8-4 (fade). CFB:
+  backfilled 2026: beat_refs 7-6-1, flag_help 8-4 (fade). "Won every quarter"
+  (2026-12-02, the user's ask after a quarters-won test, nflverse 2016-2025, 2020
+  out): fades a team that won all four quarters of its last game, 73-48 for the
+  fade (48-73 for the team, 39.7%, p=0.03; it won 56% of those games); 0-3
+  quarters won were 50-51%; one of ~9 cuts, so WEAK (half weight). `qw` in
+  `team_log`. Backfilled 2026 with `--only=every_quarter`. The same quarters test
+  on NBA found only the close-win fade (Close call). CFB:
   `scripts/cfb_storylines.py` (FBS vs FBS, 2015-2025, 2020 left out; 53
   tested, none at p<0.05 vs 2.7 by chance, 14 shown; AP poll from ESPN's
   weekly rankings, the date is skipped until that week's poll exists; bowls,

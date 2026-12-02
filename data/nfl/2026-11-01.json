@@ -230,7 +230,26 @@
       "altBlowoutCorrect": null,
       "altBlowoutReturn": null,
       "altBlowoutCover": true,
-      "altBlowoutSpreadReturn": 88.5
+      "altBlowoutSpreadReturn": 88.5,
+      "storylines": [
+        {
+          "weight": 0.5,
+          "live": "0-0",
+          "key": "every_quarter",
+          "name": "Won every quarter",
+          "team": "Dallas Cowboys",
+          "says": "fade",
+          "fact": "Dallas Cowboys won all four quarters against Philadelphia Eagles last game (38-21).",
+          "record": "73-48",
+          "pct": 60.3,
+          "leans": "Arizona Cardinals",
+          "leanPct": 60.3,
+          "against": false,
+          "unit": "ATS",
+          "backfill": true,
+          "result": "hit"
+        }
+      ]
     },
     {
       "altBlowoutCheck": "Neither team's most recent game was a win by 17+ (Vikings won by 6, Lions won by 3) \u2014 check not applicable.",

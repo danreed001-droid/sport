@@ -748,6 +748,23 @@
           "unit": "ATS",
           "backfill": true,
           "result": "push"
+        },
+        {
+          "weight": 0.5,
+          "live": "0-0",
+          "key": "every_quarter",
+          "name": "Won every quarter",
+          "team": "New England Patriots",
+          "says": "fade",
+          "fact": "New England Patriots won all four quarters against Las Vegas Raiders last game (45-17).",
+          "record": "73-48",
+          "pct": 60.3,
+          "leans": "New York Jets",
+          "leanPct": 60.3,
+          "against": false,
+          "unit": "ATS",
+          "backfill": true,
+          "result": "push"
         }
       ]
     },
@@ -808,7 +825,26 @@
       "altBlowoutCorrect": null,
       "altBlowoutReturn": null,
       "altBlowoutCover": null,
-      "altBlowoutSpreadReturn": null
+      "altBlowoutSpreadReturn": null,
+      "storylines": [
+        {
+          "weight": 0.5,
+          "live": "0-0",
+          "key": "every_quarter",
+          "name": "Won every quarter",
+          "team": "Pittsburgh Steelers",
+          "says": "fade",
+          "fact": "Pittsburgh Steelers won all four quarters against Indianapolis Colts last game (34-22).",
+          "record": "73-48",
+          "pct": 60.3,
+          "leans": "Tampa Bay Buccaneers",
+          "leanPct": 60.3,
+          "against": false,
+          "unit": "ATS",
+          "backfill": true,
+          "result": "miss"
+        }
+      ]
     },
     {
       "altBlowoutCheck": "Neither team's last game was a 17+ point win (Titans lost by 23, Colts lost by 12) \u2014 not applicable to either side.",

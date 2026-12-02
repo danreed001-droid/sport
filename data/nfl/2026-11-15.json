@@ -240,6 +240,23 @@
           "unit": "ATS",
           "backfill": true,
           "result": "hit"
+        },
+        {
+          "weight": 0.5,
+          "live": "0-0",
+          "key": "every_quarter",
+          "name": "Won every quarter",
+          "team": "Buffalo Bills",
+          "says": "fade",
+          "fact": "Buffalo Bills won all four quarters against Minnesota Vikings last game (23-6).",
+          "record": "73-48",
+          "pct": 60.3,
+          "leans": "New York Jets",
+          "leanPct": 60.3,
+          "against": false,
+          "unit": "ATS",
+          "backfill": true,
+          "result": "miss"
         }
       ]
     },
@@ -433,7 +450,26 @@
       "nflStatsCorrect": null,
       "nflStatsReturn": null,
       "nflStatsCover": false,
-      "nflStatsSpreadReturn": -100.0
+      "nflStatsSpreadReturn": -100.0,
+      "storylines": [
+        {
+          "weight": 0.5,
+          "live": "0-0",
+          "key": "every_quarter",
+          "name": "Won every quarter",
+          "team": "Jacksonville Jaguars",
+          "says": "fade",
+          "fact": "Jacksonville Jaguars won all four quarters against Baltimore Ravens last game (33-10).",
+          "record": "73-48",
+          "pct": 60.3,
+          "leans": "Tennessee Titans",
+          "leanPct": 60.3,
+          "against": false,
+          "unit": "ATS",
+          "backfill": true,
+          "result": "miss"
+        }
+      ]
     },
     {
       "altBlowoutCheck": "Chiefs won last game 35-12 (+23) but only 2 of 5 sub-conditions hit (close at half before pulling away; favored by 3.5 today) \u2014 takeaway margin modest, rush attempts (32) just under 33, and Atlanta doesn't clear any elite-defense threshold \u2014 does not fire. This is the weakest regression case of the week's blowout-win teams.",
