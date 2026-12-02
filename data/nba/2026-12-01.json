@@ -2,7 +2,7 @@
   "date": "2026-12-01",
   "weekday": "Tuesday",
   "sport": "nba",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-01T16:23:22Z",
   "auditChanges": [
     "NBA Indiana Pacers @ Cleveland Cavaliers: fixed NetRtg percentile/gap (13.8 -> 17.2) and injury facts; pick unchanged (skip).",
@@ -40,7 +40,7 @@
       "awayMoneyline": 129,
       "awayNetRtg": -4.26,
       "awayPDpg": -4.3,
-      "awayScore": null,
+      "awayScore": 124.0,
       "awaySpread": 3.5,
       "awaySpreadOdds": -110,
       "confidence": "skip",
@@ -52,7 +52,7 @@
       "homeMoneyline": -155,
       "homeNetRtg": -0.11,
       "homePDpg": 0.1,
-      "homeScore": null,
+      "homeScore": 107.0,
       "homeSpread": -3.5,
       "homeSpreadOdds": -110,
       "injuries": {
@@ -367,11 +367,11 @@
       "awayMoneyline": 160,
       "awayNetRtg": 8.41,
       "awayPDpg": 8.3,
-      "awayScore": null,
+      "awayScore": 97.0,
       "awaySpread": 4.5,
       "awaySpreadOdds": -110,
       "confidence": "solid",
-      "correct": null,
+      "correct": false,
       "gameTotal": 225.5,
       "gameTotalOverOdds": -105,
       "gameTotalUnderOdds": -115,
@@ -379,7 +379,7 @@
       "homeMoneyline": -190,
       "homeNetRtg": 1.05,
       "homePDpg": 1.2,
-      "homeScore": null,
+      "homeScore": 103.0,
       "homeSpread": -4.5,
       "homeSpreadOdds": -110,
       "injuries": {
@@ -425,9 +425,9 @@
       },
       "netRtgGap": 31.03,
       "pick": "Memphis Grizzlies",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": false,
+      "pickReturn": -100.0,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -702,7 +702,8 @@
           "record": "111-90",
           "says": "back",
           "team": "Memphis Grizzlies",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         }
       ],
       "time": "7:00 PM ET",
@@ -716,7 +717,9 @@
           "name": "Over when a team lost by 30+ on the road last game and now faces a weaker team (on trial)",
           "backtest": "67.2% overs, 41-20 (2018-19 and 2021-22 to now; 2019-20 and 2020-21 left out); unseen when found, 2018-19 + 2021-22: 11-8"
         }
-      ]
+      ],
+      "totalsCorrect": false,
+      "totalsReturn": -100.0
     },
     {
       "altCategoryTally": "2-0",
@@ -742,7 +745,7 @@
       "awayMoneyline": 100,
       "awayNetRtg": 4.29,
       "awayPDpg": 4.1,
-      "awayScore": null,
+      "awayScore": 100.0,
       "awaySpread": 1.5,
       "awaySpreadOdds": -110,
       "confidence": "skip",
@@ -754,7 +757,7 @@
       "homeMoneyline": -120,
       "homeNetRtg": 1.24,
       "homePDpg": 1.1,
-      "homeScore": null,
+      "homeScore": 105.0,
       "homeSpread": -1.5,
       "homeSpreadOdds": -110,
       "injuries": {
@@ -915,7 +918,8 @@
           "pct": 56.5,
           "leans": "Miami Heat",
           "leanPct": 56.5,
-          "against": false
+          "against": false,
+          "result": "hit"
         }
       ],
       "time": "7:30 PM ET",
@@ -935,7 +939,9 @@
           "name": "Revenge: under when the team that lost the last meeting at home by 10-19 is the underdog with the better record (on trial)",
           "backtest": "64.1% unders, 59-33 (2018-19 and 2021-22 to now); unseen 17-8; 2024-now 19-13"
         }
-      ]
+      ],
+      "totalsCorrect": true,
+      "totalsReturn": 90.91
     },
     {
       "altCategoryTally": "1-1",
@@ -961,11 +967,11 @@
       "awayMoneyline": -324,
       "awayNetRtg": 4.91,
       "awayPDpg": 4.5,
-      "awayScore": null,
+      "awayScore": 117.0,
       "awaySpread": -8.5,
       "awaySpreadOdds": -110,
       "confidence": "solid",
-      "correct": null,
+      "correct": false,
       "gameTotal": 220.5,
       "gameTotalOverOdds": -112,
       "gameTotalUnderOdds": -107,
@@ -973,7 +979,7 @@
       "homeMoneyline": 260,
       "homeNetRtg": -5.45,
       "homePDpg": -5.8,
-      "homeScore": null,
+      "homeScore": 123.0,
       "homeSpread": 8.5,
       "homeSpreadOdds": -110,
       "injuries": {
@@ -1016,9 +1022,9 @@
       },
       "netRtgGap": 44.83,
       "pick": "New York Knicks",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": false,
+      "pickReturn": -100.0,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -1303,7 +1309,8 @@
           "pct": 47.0,
           "leans": "New York Knicks",
           "leanPct": 53.0,
-          "against": true
+          "against": true,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -1317,7 +1324,8 @@
           "pct": 54.7,
           "leans": "New York Knicks",
           "leanPct": 54.7,
-          "against": false
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -1331,11 +1339,16 @@
           "pct": 52.6,
           "leans": "New York Knicks",
           "leanPct": 52.6,
-          "against": false
+          "against": false,
+          "result": "miss"
         }
       ],
       "time": "8:00 PM ET",
-      "totalsLine": 220.5
+      "totalsLine": 220.5,
+      "statsCorrect": true,
+      "statsReturn": 261.0,
+      "statsCover": true,
+      "statsSpreadReturn": 89.29
     },
     {
       "altCategoryTally": "1-4",
@@ -1361,11 +1374,11 @@
       "awayMoneyline": 180,
       "awayNetRtg": 1.49,
       "awayPDpg": 1.8,
-      "awayScore": null,
+      "awayScore": 114.0,
       "awaySpread": 5.5,
       "awaySpreadOdds": -110,
       "confidence": "solid",
-      "correct": null,
+      "correct": true,
       "gameTotal": 214.5,
       "gameTotalOverOdds": -112,
       "gameTotalUnderOdds": -108,
@@ -1373,7 +1386,7 @@
       "homeMoneyline": -222,
       "homeNetRtg": 9.79,
       "homePDpg": 9.4,
-      "homeScore": null,
+      "homeScore": 119.0,
       "homeSpread": -5.5,
       "homeSpreadOdds": -110,
       "injuries": {
@@ -1415,9 +1428,9 @@
       },
       "netRtgGap": 31.03,
       "pick": "Houston Rockets",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": false,
+      "pickReturn": 45.05,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -1624,7 +1637,8 @@
           "pct": 54.5,
           "leans": "Toronto Raptors",
           "leanPct": 54.5,
-          "against": false
+          "against": false,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -1638,7 +1652,8 @@
           "pct": 53.6,
           "leans": "Houston Rockets",
           "leanPct": 53.6,
-          "against": false
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -1652,17 +1667,22 @@
           "pct": 57.8,
           "leans": "Toronto Raptors",
           "leanPct": 57.8,
-          "against": false
+          "against": false,
+          "result": "hit"
         }
       ],
       "time": "8:30 PM ET",
-      "totalsLine": 214.5
+      "totalsLine": 214.5,
+      "statsCorrect": false,
+      "statsReturn": -100.0,
+      "statsCover": true,
+      "statsSpreadReturn": 95.24
     },
     {
       "altCategoryTally": "0-4",
       "altConfidence": "lean",
-      "altCorrect": null,
-      "altCover": null,
+      "altCorrect": false,
+      "altCover": false,
       "altPick": "Phoenix Suns",
       "altReasons": [
         "Scoring margin: LA Clippers -6.8 PD/g vs Phoenix -1.7 - favors Phoenix (Booker is not on the injury report)",
@@ -1675,14 +1695,14 @@
         "Market: 65% of bets and 61% of money on Phoenix -6.5, line moved from -5.5 to -6.5 (further toward the favorite) - not reverse line movement, neutral",
         "Matchup splits: no specific unit mismatch verified - neutral"
       ],
-      "altReturn": null,
-      "altSpreadReturn": null,
+      "altReturn": -100.0,
+      "altSpreadReturn": -100.0,
       "auditNote": "Corrected the Clippers' NetRtg percentile and the gap (17.2 -> 20.7) and trimmed the injury lists to the players actually listed; the x2 cluster still runs to Phoenix, so the Second Opinion lean on Phoenix and the Ledger skip are unchanged.",
       "away": "LA Clippers",
       "awayMoneyline": 202,
       "awayNetRtg": -7,
       "awayPDpg": -6.8,
-      "awayScore": null,
+      "awayScore": 104.0,
       "awaySpread": 6.5,
       "awaySpreadOdds": -110,
       "confidence": "skip",
@@ -1694,7 +1714,7 @@
       "homeMoneyline": -250,
       "homeNetRtg": -1.92,
       "homePDpg": -1.7,
-      "homeScore": null,
+      "homeScore": 94.0,
       "homeSpread": -6.5,
       "homeSpreadOdds": -110,
       "injuries": {
@@ -1767,7 +1787,8 @@
           "record": "184-158",
           "says": "fade",
           "team": "Phoenix Suns",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         }
       ],
       "time": "9:00 PM ET",
@@ -1797,7 +1818,7 @@
       "awayMoneyline": 155,
       "awayNetRtg": -7.08,
       "awayPDpg": -7.1,
-      "awayScore": null,
+      "awayScore": 114.0,
       "awaySpread": 4.5,
       "awaySpreadOdds": -110,
       "confidence": "skip",
@@ -1809,7 +1830,7 @@
       "homeMoneyline": -188,
       "homeNetRtg": -0.71,
       "homePDpg": -0.8,
-      "homeScore": null,
+      "homeScore": 110.0,
       "homeSpread": -4.5,
       "homeSpreadOdds": -110,
       "injuries": {
@@ -2266,7 +2287,8 @@
           "record": "662-548",
           "says": "fade",
           "team": "Golden State Warriors",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         }
       ],
       "time": "10:00 PM ET",
@@ -2296,7 +2318,7 @@
       "awayMoneyline": 120,
       "awayNetRtg": 10.01,
       "awayPDpg": 10,
-      "awayScore": null,
+      "awayScore": 113.0,
       "awaySpread": 3,
       "awaySpreadOdds": -110,
       "confidence": "skip",
@@ -2308,7 +2330,7 @@
       "homeMoneyline": -142,
       "homeNetRtg": 7.2,
       "homePDpg": 7,
-      "homeScore": null,
+      "homeScore": 104.0,
       "homeSpread": -3,
       "homeSpreadOdds": -110,
       "injuries": {
@@ -2709,7 +2731,8 @@
           "pct": 54.7,
           "leans": "Minnesota Timberwolves",
           "leanPct": 54.7,
-          "against": false
+          "against": false,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -2723,11 +2746,13 @@
           "pct": 53.6,
           "leans": "Portland Trail Blazers",
           "leanPct": 53.6,
-          "against": false
+          "against": false,
+          "result": "miss"
         }
       ],
       "time": "11:00 PM ET",
       "totalsLine": 216.5
     }
-  ]
+  ],
+  "scoredAt": "2026-12-02T12:23:48.407966+00:00"
 }

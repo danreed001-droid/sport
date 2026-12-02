@@ -2,7 +2,7 @@
   "date": "2026-12-01",
   "weekday": "Tuesday",
   "sport": "ncaab",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-01T16:23:22Z",
   "auditChanges": [
     "NCAAB Columbia Lions @ St. John's Red Storm: corrected adj. offensive efficiency ranks (gap 29.2 -> 47.5); now passes both screens - PICK CHANGED from skip to St. John's Red Storm (lean).",
@@ -43,7 +43,7 @@
       "awayMoneyline": 1900,
       "awayPDpg": 10.4,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 57.0,
       "awaySpread": 27.5,
       "awaySpreadOdds": -105,
       "confidence": "lean",
@@ -52,14 +52,14 @@
       "homeMoneyline": -10000,
       "homePDpg": 20.3,
       "homeRank": 15,
-      "homeScore": null,
+      "homeScore": 92.0,
       "homeSpread": -27.5,
       "homeSpreadOdds": -115,
       "offGap": 47.53,
       "pick": "St. John's Red Storm",
-      "pickCover": null,
+      "pickCover": true,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": 86.96,
       "skipReason": null,
       "skipped": false,
       "statLines": [
@@ -86,7 +86,8 @@
           "leans": "Columbia Lions",
           "leanPct": 53.8,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         }
       ],
       "lineMove": {
@@ -135,7 +136,7 @@
       "awayMoneyline": 193,
       "awayPDpg": 22.1,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 75.0,
       "awaySpread": 5.5,
       "awaySpreadOdds": -110,
       "confidence": "skip",
@@ -144,7 +145,7 @@
       "homeMoneyline": -235,
       "homePDpg": 12.5,
       "homeRank": 11,
-      "homeScore": null,
+      "homeScore": 87.0,
       "homeSpread": -5.5,
       "homeSpreadOdds": -110,
       "offGap": 5.22,
@@ -177,7 +178,8 @@
           "leans": "Florida State Seminoles",
           "leanPct": 53.8,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -192,7 +194,8 @@
           "leans": "Tennessee Volunteers",
           "leanPct": 53.0,
           "against": true,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -207,7 +210,8 @@
           "leans": "Florida State Seminoles",
           "leanPct": 55.0,
           "against": true,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "hit"
         }
       ],
       "lineMove": {
@@ -256,7 +260,7 @@
       "awayMoneyline": 255,
       "awayPDpg": 16.9,
       "awayRank": 25,
-      "awayScore": null,
+      "awayScore": 74.0,
       "awaySpread": 7.5,
       "awaySpreadOdds": -110,
       "confidence": "skip",
@@ -265,7 +269,7 @@
       "homeMoneyline": -319,
       "homePDpg": 29.1,
       "homeRank": null,
-      "homeScore": null,
+      "homeScore": 61.0,
       "homeSpread": -7.5,
       "homeSpreadOdds": -110,
       "offGap": 12.37,
@@ -298,7 +302,8 @@
           "leans": "Missouri Tigers",
           "leanPct": 54.0,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -313,7 +318,8 @@
           "leans": "Missouri Tigers",
           "leanPct": 53.6,
           "against": true,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -328,7 +334,8 @@
           "leans": "Missouri Tigers",
           "leanPct": 54.9,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -343,7 +350,8 @@
           "leans": "Missouri Tigers",
           "leanPct": 53.0,
           "against": true,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -358,7 +366,8 @@
           "leans": "Missouri Tigers",
           "leanPct": 53.8,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         }
       ],
       "lineMove": {
@@ -407,7 +416,7 @@
       "awayMoneyline": 527,
       "awayPDpg": 16.4,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 61.0,
       "awaySpread": 11.5,
       "awaySpreadOdds": -115,
       "confidence": "skip",
@@ -416,7 +425,7 @@
       "homeMoneyline": -758,
       "homePDpg": 19.6,
       "homeRank": 19,
-      "homeScore": null,
+      "homeScore": 77.0,
       "homeSpread": -11.5,
       "homeSpreadOdds": -105,
       "offGap": 5.5,
@@ -449,7 +458,8 @@
           "leans": "Rutgers Scarlet Knights",
           "leanPct": 52.6,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -464,7 +474,8 @@
           "leans": "Indiana Hoosiers",
           "leanPct": 54.1,
           "against": true,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         }
       ],
       "lineMove": {
@@ -513,7 +524,7 @@
       "awayMoneyline": 3500,
       "awayPDpg": -8.3,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 57.0,
       "awaySpread": 30.5,
       "awaySpreadOdds": -110,
       "confidence": "solid",
@@ -522,14 +533,14 @@
       "homeMoneyline": -50000,
       "homePDpg": 18.3,
       "homeRank": 10,
-      "homeScore": null,
+      "homeScore": 80.0,
       "homeSpread": -30.5,
       "homeSpreadOdds": -110,
       "offGap": 35.71,
       "pick": "Kansas Jayhawks",
-      "pickCover": null,
+      "pickCover": false,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "statLines": [
@@ -579,7 +590,7 @@
       "awayMoneyline": 181,
       "awayPDpg": 25.5,
       "awayRank": 5,
-      "awayScore": null,
+      "awayScore": 77.0,
       "awaySpread": 4.5,
       "awaySpreadOdds": -102,
       "confidence": "skip",
@@ -588,7 +599,7 @@
       "homeMoneyline": -220,
       "homePDpg": 14.5,
       "homeRank": 7,
-      "homeScore": null,
+      "homeScore": 64.0,
       "homeSpread": -4.5,
       "homeSpreadOdds": -118,
       "offGap": 4.67,
@@ -621,7 +632,8 @@
           "leans": "Louisville Cardinals",
           "leanPct": 53.2,
           "against": true,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -636,7 +648,8 @@
           "leans": "Louisville Cardinals",
           "leanPct": 54.0,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -651,7 +664,8 @@
           "leans": "Louisville Cardinals",
           "leanPct": 53.6,
           "against": true,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -666,7 +680,8 @@
           "leans": "Louisville Cardinals",
           "leanPct": 54.9,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -681,7 +696,8 @@
           "leans": "Louisville Cardinals",
           "leanPct": 54.4,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -696,7 +712,8 @@
           "leans": "Louisville Cardinals",
           "leanPct": 53.0,
           "against": true,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -711,7 +728,8 @@
           "leans": "Louisville Cardinals",
           "leanPct": 53.6,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         }
       ],
       "lineMove": {
@@ -760,7 +778,7 @@
       "awayMoneyline": 105,
       "awayPDpg": 23.9,
       "awayRank": 23,
-      "awayScore": null,
+      "awayScore": 72.0,
       "awaySpread": 1.5,
       "awaySpreadOdds": -110,
       "confidence": "skip",
@@ -769,7 +787,7 @@
       "homeMoneyline": -125,
       "homePDpg": 13.1,
       "homeRank": null,
-      "homeScore": null,
+      "homeScore": 66.0,
       "homeSpread": -1.5,
       "homeSpreadOdds": -110,
       "offGap": 12.91,
@@ -802,7 +820,8 @@
           "leans": "Virginia Tech Hokies",
           "leanPct": 54.0,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -817,7 +836,8 @@
           "leans": "Virginia Tech Hokies",
           "leanPct": 53.6,
           "against": true,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -832,7 +852,8 @@
           "leans": "Virginia Tech Hokies",
           "leanPct": 54.9,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -847,7 +868,8 @@
           "leans": "Virginia Tech Hokies",
           "leanPct": 54.4,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -862,7 +884,8 @@
           "leans": "Virginia Tech Hokies",
           "leanPct": 53.8,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         }
       ],
       "lineMove": {
@@ -911,7 +934,7 @@
       "awayMoneyline": 425,
       "awayPDpg": 11.3,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 80.0,
       "awaySpread": 10.5,
       "awaySpreadOdds": -115,
       "confidence": "skip",
@@ -920,7 +943,7 @@
       "homeMoneyline": -599,
       "homePDpg": 22.4,
       "homeRank": 17,
-      "homeScore": null,
+      "homeScore": 84.0,
       "homeSpread": -10.5,
       "homeSpreadOdds": -105,
       "offGap": 16.48,
@@ -953,7 +976,8 @@
           "leans": "Wake Forest Demon Deacons",
           "leanPct": 53.6,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "hit"
         }
       ],
       "lineMove": {
@@ -1002,7 +1026,7 @@
       "awayMoneyline": 20000,
       "awayPDpg": -18.6,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 63.0,
       "awaySpread": 36.5,
       "awaySpreadOdds": -110,
       "confidence": "solid",
@@ -1011,14 +1035,14 @@
       "homeMoneyline": -100000,
       "homePDpg": 12.6,
       "homeRank": 6,
-      "homeScore": null,
+      "homeScore": 97.0,
       "homeSpread": -36.5,
       "homeSpreadOdds": -110,
       "offGap": 67.03,
       "pick": "Arizona Wildcats",
-      "pickCover": null,
+      "pickCover": false,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "statLines": [
@@ -1045,7 +1069,8 @@
           "leans": "New Orleans Privateers",
           "leanPct": 53.8,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "hit"
         }
       ],
       "lineMove": {
@@ -1085,7 +1110,7 @@
       "awayMoneyline": 142,
       "awayPDpg": 18.4,
       "awayRank": 13,
-      "awayScore": null,
+      "awayScore": 74.0,
       "awaySpread": 3.5,
       "awaySpreadOdds": -105,
       "confidence": "skip",
@@ -1094,7 +1119,7 @@
       "homeMoneyline": -170,
       "homePDpg": 12.4,
       "homeRank": 3,
-      "homeScore": null,
+      "homeScore": 63.0,
       "homeSpread": -3.5,
       "homeSpreadOdds": -115,
       "offGap": 4.13,
@@ -1128,7 +1153,8 @@
           "leans": "Florida Gators",
           "leanPct": 52.6,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -1143,7 +1169,8 @@
           "leans": "Florida Gators",
           "leanPct": 54.0,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -1158,7 +1185,8 @@
           "leans": "Florida Gators",
           "leanPct": 53.6,
           "against": true,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -1173,7 +1201,8 @@
           "leans": "Florida Gators",
           "leanPct": 54.9,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -1188,7 +1217,8 @@
           "leans": "Florida Gators",
           "leanPct": 54.4,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -1203,7 +1233,8 @@
           "leans": "Florida Gators",
           "leanPct": 53.8,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         }
       ],
       "lineMove": {
@@ -1252,7 +1283,7 @@
       "awayMoneyline": 568,
       "awayPDpg": 9.9,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 73.0,
       "awaySpread": 11.5,
       "awaySpreadOdds": -110,
       "confidence": "skip",
@@ -1261,7 +1292,7 @@
       "homeMoneyline": -840,
       "homePDpg": 25.8,
       "homeRank": 14,
-      "homeScore": null,
+      "homeScore": 88.0,
       "homeSpread": -11.5,
       "homeSpreadOdds": -110,
       "offGap": 0.28,
@@ -1294,7 +1325,8 @@
           "leans": "Oregon Ducks",
           "leanPct": 53.8,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -1309,7 +1341,8 @@
           "leans": "Oregon Ducks",
           "leanPct": 52.6,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         }
       ],
       "lineMove": {
@@ -1334,5 +1367,6 @@
         "checked": "2026-12-01T23:12:32+00:00"
       }
     }
-  ]
+  ],
+  "scoredAt": "2026-12-02T12:23:50.899036+00:00"
 }
