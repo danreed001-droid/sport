@@ -486,6 +486,20 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   records are W-D-L (`recShade(rec, soc)`). A season of 40+ games (MLB) draws
   compact: small dots, no quarter dots or rings, labels every 25 games; chips show
   the last 15. A 1M/2M/3M range scales to its own games (`o.cut`).
+  Football success rate (2026-12-02, the user's ask): the second chart's toggle
+  adds Off. success | Def. success on NFL/CFB cards (`srBuild`/`srChips` in
+  fbLines; `fbMode`, html.fbso/fbsd, `.m-fso`/`.m-fsd`; a card with no data keeps
+  Net yards showing, `.nosr`): each game's success rate (40% of the yards needed
+  on 1st down, 60% on 2nd, all on 3rd/4th; kneels, spikes, two-point tries,
+  penalties out) as a dot, the league average as a dashed line (`o.ref` in
+  lnChart), per-game chips, tap for both offenses and the season rate. Data:
+  archive_team_box.py's football rows carry a 5th item [plays, successful]
+  (older games re-fetched once; NFL 2026 backfilled 179, CFB fills in 300 a run),
+  pd_candles row[10] = [plays, successful, opponent's plays, its successful]
+  (`_succ_counts`), and `succ` in slate payloads (`success_rates`: league %, each
+  team's season offense/defense % and ranks, last game; in SLATE_KEYS). NFL
+  2023-25: a game at 50%+ won 63%, 55%+ 75%; season-to-date success rate picked
+  winners (best fifth of the matchup 69%) but went 50.2% ATS.
   Team colors too close to the page background (`needsOutline`: contrast under
   2.6:1, e.g. the Nets' black on the dark theme) get a light outline on the line
   and dots (`.lnhalo`, `circle.lnol`), and their labels use the ink color
