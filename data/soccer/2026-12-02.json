@@ -35,7 +35,7 @@
       "awayGK": "James Trafford",
       "awayKeeperSavePct": 82.4,
       "awayMoneyline": 407,
-      "awayScore": null,
+      "awayScore": 0.0,
       "awayStriker": "Dominic Calvert-Lewin",
       "awayXGpg": 0.05,
       "competition": "Premier League",
@@ -51,7 +51,7 @@
       "homeGK": "Gianluigi Donnarumma",
       "homeKeeperSavePct": 66.7,
       "homeMoneyline": -143,
-      "homeScore": null,
+      "homeScore": 2.0,
       "homeStriker": "Erling Haaland",
       "homeXGpg": 0.63,
       "lineMove": {
@@ -90,12 +90,17 @@
         "Keeper save% 66.7 vs 82.4 (Donnarumma vs Trafford)",
         "Draw rate 16.7% vs 41.7%"
       ],
-      "time": "7:30 PM GMT"
+      "time": "7:30 PM GMT",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "Home 5 - Draw 0 - Away 1",
       "altConfidence": "lean",
-      "altCorrect": null,
+      "altCorrect": true,
       "altPick": "Liverpool",
       "altReasons": [
         "Scoring margin: Home (Liverpool GD/g +0.46 vs Sunderland -0.54; Sunderland's own figure was partly built without tonight's expected striker Brobbey, who is in for his first PL start, but Liverpool's own GD/g is clearly strong on its own merits so still carries the category for Liverpool)",
@@ -108,7 +113,7 @@
         "Market: Home (Liverpool heavily favored at -333 implied ~77%, with no contrary movement signal)",
         "Matchup splits: neutral - no verified head-to-head data found"
       ],
-      "altReturn": null,
+      "altReturn": 30.03,
       "attackGap": 0.67,
       "away": "Sunderland",
       "awayDrawRate": 25,
@@ -116,12 +121,12 @@
       "awayGK": "Robin Roefs",
       "awayKeeperSavePct": 61.2,
       "awayMoneyline": 900,
-      "awayScore": null,
+      "awayScore": 1.0,
       "awayStriker": "Brian Brobbey",
       "awayXGpg": -0.07,
       "competition": "Premier League",
       "confidence": "solid",
-      "correct": null,
+      "correct": true,
       "drawMoneyline": 450,
       "gameTotal": 2.5,
       "gameTotalOverOdds": -165,
@@ -132,7 +137,7 @@
       "homeGK": "Alisson",
       "homeKeeperSavePct": 74.4,
       "homeMoneyline": -333,
-      "homeScore": null,
+      "homeScore": 2.0,
       "homeStriker": "Alexander Isak",
       "homeXGpg": 0.6,
       "lineMove": {
@@ -161,7 +166,7 @@
         "checked": "2026-12-02T18:57:46+00:00"
       },
       "pick": "Liverpool",
-      "pickReturn": null,
+      "pickReturn": 30.03,
       "result": null,
       "statLines": [
         "GD/g (blended) +0.46 vs -0.54",
@@ -169,7 +174,16 @@
         "Keeper save% 74.4 vs 61.2 (Alisson vs Roefs)",
         "Draw rate 33.3% vs 25.0%"
       ],
-      "time": "7:30 PM GMT"
+      "time": "7:30 PM GMT",
+      "final": true,
+      "gradedFields": [
+        "altCorrect",
+        "altReturn",
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickReturn"
+      ]
     },
     {
       "altCategoryTally": "Home 3 - Draw 0 - Away 2",
@@ -195,7 +209,7 @@
       "awayGK": "Dean Henderson",
       "awayKeeperSavePct": 64.35,
       "awayMoneyline": 429,
-      "awayScore": null,
+      "awayScore": 1.0,
       "awayStriker": "Jorgen Strand Larsen",
       "awayXGpg": 0.04,
       "competition": "Premier League",
@@ -211,7 +225,7 @@
       "homeGK": "Emiliano Martinez",
       "homeKeeperSavePct": 65.3,
       "homeMoneyline": -159,
-      "homeScore": null,
+      "homeScore": 2.0,
       "homeStriker": "Emanuel Emegha",
       "homeXGpg": 0.47,
       "lineMove": {
@@ -250,7 +264,12 @@
         "Keeper save% ~65.3 vs 64.35 (Martinez, small 7-app sample, vs Henderson blended)",
         "Draw rate 8.3% vs 8.3%"
       ],
-      "time": "7:30 PM GMT"
+      "time": "7:30 PM GMT",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "Home 1 - Draw 0 - Away 2",
@@ -277,12 +296,12 @@
       "awayGK": "Matz Sels",
       "awayKeeperSavePct": 59.5,
       "awayMoneyline": -99,
-      "awayScore": null,
+      "awayScore": 1.0,
       "awayStriker": "Liam Delap",
       "awayXGpg": -0.21,
       "competition": "Premier League",
       "confidence": "draw-lean",
-      "correct": null,
+      "correct": true,
       "drawMoneyline": 268,
       "gameTotal": 2.5,
       "gameTotalOverOdds": 105,
@@ -293,7 +312,7 @@
       "homeGK": "Konstantinos Tzolakis",
       "homeKeeperSavePct": 79.4,
       "homeMoneyline": 304,
-      "homeScore": null,
+      "homeScore": 1.0,
       "homeStriker": "Oli McBurnie",
       "homeXGpg": -0.39,
       "lineMove": {
@@ -322,7 +341,7 @@
         ]
       },
       "pick": "Draw",
-      "pickReturn": null,
+      "pickReturn": 268.0,
       "result": null,
       "statLines": [
         "GD/g: Hull +0.25 is 2026-27 PL-only (not blended - last season was a different division, the Championship, so not a comparable sample); Forest blended -0.08(2025-26, GD -3 over 38)/-0.42(2026-27) = -0.25",
@@ -330,7 +349,14 @@
         "Draw rate 41.7% vs 25.0%",
         "Keeper save% 79.4 vs 59.5 (Tzolakis vs Sels - Sels app count disputed across sources, see research notes)"
       ],
-      "time": "7:30 PM GMT"
+      "time": "7:30 PM GMT",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickReturn"
+      ]
     },
     {
       "altCategoryTally": "Home 1 - Draw 0 - Away 2",
