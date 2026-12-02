@@ -763,6 +763,27 @@ def success_rates(slate_date, slate_sports):
     return out
 
 
+def game_news(slate_date, slate_sports):
+    """{game id: {"away": [item...], "home": [item...]}}: each team's ESPN headlines
+    going into the game (scripts/archive_news.py, data/raw/news/<sport>/<date>.json;
+    keyed "<away>|<home>|<n>", n counting repeats of a pairing on the date)."""
+    out = {}
+    for sport, sp in (slate_sports or {}).items():
+        try:
+            with open(os.path.join(store.REPO_ROOT, "data", "raw", "news", sport, f"{slate_date}.json"), encoding="utf-8") as f:
+                saved = (json.load(f).get("games") or {})
+        except (OSError, ValueError):
+            continue
+        seen = {}
+        for g in sp.get("games") or []:
+            pair = f"{g.get('away')}|{g.get('home')}"
+            seen[pair] = seen.get(pair, 0) + 1
+            e = saved.get(f"{pair}|{seen[pair]}")
+            if e and (e.get("away") or e.get("home")):
+                out[g["id"]] = {"away": e.get("away") or [], "home": e.get("home") or []}
+    return out
+
+
 def head_to_head(all_docs, slate_date, slate_sports):
     """{game id: [[date, away, home, away score, home score, home spread, total], ...]}:
     this season's earlier meetings between each slate game's two teams, from
@@ -1081,6 +1102,7 @@ def slate_payload(all_docs, mypicks, slate_date, with_rosters=True):
         "atsNext": next_games(slate.get("date"), slate.get("sports") or {}),
         "pdCandles": pd_candles(slate.get("date"), slate.get("sports") or {}),
         "h2h": head_to_head(all_docs, slate.get("date"), slate.get("sports") or {}),
+        "news": game_news(slate.get("date"), slate.get("sports") or {}),
         "dvp": nba_dvp.for_slate(slate_date, [(g["id"], g.get("away"), g.get("home"))
                                               for g in (slate.get("sports") or {}).get("nba", {}).get("games", [])], "nba",
                                  {g["id"]: g.get("injuries") for g in (slate.get("sports") or {}).get("nba", {}).get("games", [])}),
@@ -1320,6 +1342,7 @@ def build():
         "atsNext": cur["atsNext"],
         "pdCandles": cur["pdCandles"],
         "h2h": cur["h2h"],
+        "news": cur["news"],
         "dvp": cur["dvp"],
         "dvpNfl": cur["dvpNfl"],
         "dvpNcaab": cur["dvpNcaab"],
