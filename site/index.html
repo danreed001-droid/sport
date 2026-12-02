@@ -2326,8 +2326,8 @@ footer b{color:var(--ink);}
     // team's season success rate after every game vs the league average (DATA.succ), offense
     // (higher = better) or defense (the opponents' rate against it; drawn as average minus it,
     // so up = better too)
-    var SRL = kindOf === 'football' && ((DATA.succ || {})[g.id] || {}).lg, srAny = false;
-    var pc = function(v){ return (Math.round(v*10)/10).toFixed(1)+'%'; };
+    var BB = kindOf === 'bball', SRL = (kindOf === 'football' || BB) && ((DATA.succ || {})[g.id] || {}).lg, srAny = false;
+    var pc = BB ? function(v){ return (Math.round(v*10)/10).toFixed(1); } : function(v){ return (Math.round(v*10)/10).toFixed(1)+'%'; };
     var srBuild = function(def){
       return [[g.away, gc[0]], [g.home, gc[1]]].map(function(tc){
         var T = C[tc[0]] || {r: []}, p = 0, ok = 0, rows = [], last = 0, gp = 0;
@@ -2340,8 +2340,8 @@ footer b{color:var(--ink);}
           if(r[0] >= cutD){
             gp++;
             var det = '<span class="muted">'+esc(fmtDay(r[0]))+'</span> '+(r[2]===2?'vs ':r[2]?'vs ':'@ ')+'<b>'+esc(r[1])+'</b>'+(r[9] ? ' <b style="color:'+recShade(r[9], false)+'">('+esc(r[9])+')</b>' : '')+' · '+res(r)+' '+r[3]+'-'+r[4]
-              + '<br><span class="muted">'+(def ? 'opponent\u2019s success rate' : 'success rate')+' this game</span> <b>'+pc(gm)+'</b> ('+gs_+' of '+gp_+' plays)'
-              + ' · <span class="muted">'+(def ? 'its offense' : 'its defense allowed')+' '+pc(100 * (def ? x[1] / x[0] : x[3] / x[2]))+'</span>'
+              + '<br><span class="muted">'+(BB ? (def ? 'points allowed per 100 possessions' : 'points per 100 possessions') : def ? 'opponent\u2019s success rate' : 'success rate')+' this game</span> <b>'+pc(gm)+'</b> ('+(BB ? gs_+' points in '+Math.round(gp_)+' possessions' : gs_+' of '+gp_+' plays')+')'
+              + ' · <span class="muted">'+(BB ? (def ? 'its offense' : 'its defense allowed')+' '+pc(100 * (def ? x[1] / x[0] : x[3] / x[2])) : (def ? 'its offense' : 'its defense allowed')+' '+pc(100 * (def ? x[1] / x[0] : x[3] / x[2])))+'</span>'
               + '<br><span class="muted">season '+(def ? 'allowed ' : '')+'after it:</span> '+pc(run)+' <span class="muted">(average '+pc(SRL)+(def ? '; lower is better' : '')+')</span>';
             rows.push({has: true, pts: [v], v: v, det: det, rec: r[9] || '', tip: tc[0]+' — '+fmtDay(r[0])+' '+(r[2]?'vs ':'@ ')+r[1]+': '+pc(gm)+(def ? ' allowed' : '')+' this game · season '+pc(run)});
           }
@@ -2358,7 +2358,7 @@ footer b{color:var(--ink);}
         if(!rs.length) return '';
         return '<div class="tochips"><b style="color:'+(needsOutline(tc[1]) ? 'var(--ink)' : tc[1])+'">'+esc(teamAbbr(tc[0]))+'</b>'+rs.map(function(r){
           var x = r[10], v = 100 * (def ? x[3] / x[2] : x[1] / x[0]), good = def ? v < SRL : v > SRL;
-          return '<span class="'+(Math.abs(v - SRL) < 1 ? 'z' : good ? 'p' : 'n')+'" title="'+esc(fmtDay(r[0])+' '+(r[2]?'vs ':'@ ')+r[1]+': '+pc(v)+(def ? ' allowed' : ''))+'">'+esc(oppShort(sport, r[1]))+' <b>'+Math.round(v)+'%</b></span>'; }).join('')+'</div>';
+          return '<span class="'+(Math.abs(v - SRL) < 1 ? 'z' : good ? 'p' : 'n')+'" title="'+esc(fmtDay(r[0])+' '+(r[2]?'vs ':'@ ')+r[1]+': '+pc(v)+(def ? ' allowed' : ''))+'">'+esc(oppShort(sport, r[1]))+' <b>'+Math.round(v)+(BB ? '' : '%')+'</b></span>'; }).join('')+'</div>';
       }).join('');
     };
     // chips for the second stat, and how each team did when it won / lost that count
@@ -2385,11 +2385,11 @@ footer b{color:var(--ink);}
     fbMode(fm);
     var on = function(k){ return fm === k || (!SO_ && k === 'yds' && (fm === 'so' || fm === 'sd')); };
     var tog = '<div class="fbctl"><div class="segctl fbtog" role="group" aria-label="Second trend shows"><button type="button" data-fb="yds"'+(SO_ ? '' : ' data-alt="1"')+' aria-pressed="'+on('yds')+'">'+(soc ? 'Shots on target' : K.a)+'</button><button type="button" data-fb="to" aria-pressed="'+on('to')+'">'+K.bb+'</button>'
-      + (SO_ ? '<button type="button" data-fb="so" aria-pressed="'+on('so')+'">Off. success</button><button type="button" data-fb="sd" aria-pressed="'+on('sd')+'">Def. success</button>' : '')+'</div></div>';
-    var srNote = '<p class="dvnote">Success rate: the share of plays that gain 40% of the yards needed on 1st down, 60% on 2nd and all of them on 3rd or 4th (kneels, spikes and penalties left out). Each dot is one game\u2019s rate; the number by each team\u2019s name is its latest game and its season rate. About 47% is average'+(sport === 'cfb' ? ' (this season\u2019s saved games: '+pc(SRL || 0)+')' : ' this season ('+pc(SRL || 0)+')')+'; 50%+ is a good day for an offense, 55%+ a great one. In NFL games 2023-25, a team at 50%+ in a game won 63% of the time and at 55%+ 75%; season-to-date success rate picked winners but didn\u2019t beat the spread (the line already has it). Chips: each game\u2019s rate.</p>';
-    var pct0 = function(v){ return Math.round(v)+'%'; }, REF = SRL ? {v: SRL, label: (sport === 'cfb' ? 'the average ' : 'the NFL average ')+pc(SRL)} : null;
-    var srOut = SO_ ? '<div class="m-fso">' + lnChart({title: 'Offense success rate', sub: 'each dot = the share of its plays that were successful that game · higher is better · dashed line = '+REF.label+cut, cut: true, ref: REF, fmt: pct0, minSpan: 15, teams: SO_, table: null, tfmt: f1, soc: false, after: srChips(false) + srNote})
-      + '</div><div class="m-fsd">' + lnChart({title: 'Defense success rate allowed', sub: 'each dot = the share of the opponent\u2019s plays that were successful that game · lower is better · dashed line = '+REF.label+cut, cut: true, ref: REF, fmt: pct0, minSpan: 15, teams: SD_, table: null, tfmt: f1, soc: false, after: srChips(true) + srNote}) + '</div>' : '';
+      + (SO_ ? '<button type="button" data-fb="so" aria-pressed="'+on('so')+'">'+(BB ? 'Off. rating' : 'Off. success')+'</button><button type="button" data-fb="sd" aria-pressed="'+on('sd')+'">'+(BB ? 'Def. rating' : 'Def. success')+'</button>' : '')+'</div></div>';
+    var srNote = BB ? '<p class="dvnote">Offensive rating: points scored per 100 possessions; defensive rating: points allowed per 100 (lower is better). Possessions = field-goal attempts \u2212 offensive rebounds + turnovers + 0.44 \u00d7 free-throw attempts, averaged over the two teams, so pace doesn\u2019t count: a fast team doesn\u2019t look better just for scoring more. Each dot is one game; the number by each team\u2019s name is its latest game and its season rating. The dashed line is this season\u2019s average'+(sport === 'ncaab' ? ' over the saved games (teams that have been on our slates and their opponents)' : '')+'. Context, not a pick: the line already prices how good each team is.</p>' : '<p class="dvnote">Success rate: the share of plays that gain 40% of the yards needed on 1st down, 60% on 2nd and all of them on 3rd or 4th (kneels, spikes and penalties left out). Each dot is one game\u2019s rate; the number by each team\u2019s name is its latest game and its season rate. About 47% is average'+(sport === 'cfb' ? ' (this season\u2019s saved games: '+pc(SRL || 0)+')' : ' this season ('+pc(SRL || 0)+')')+'; 50%+ is a good day for an offense, 55%+ a great one. In NFL games 2023-25, a team at 50%+ in a game won 63% of the time and at 55%+ 75%; season-to-date success rate picked winners but didn\u2019t beat the spread (the line already has it). Chips: each game\u2019s rate.</p>';
+    var pct0 = function(v){ return Math.round(v)+(BB ? '' : '%'); }, REF = SRL ? {v: SRL, label: (sport === 'cfb' || sport === 'ncaab' ? 'the average ' : sport === 'nba' ? 'the NBA average ' : 'the NFL average ')+pc(SRL)+(BB ? ' points per 100' : '')} : null;
+    var srOut = SO_ ? '<div class="m-fso">' + lnChart({title: BB ? 'Offensive rating' : 'Offense success rate', sub: (BB ? 'each dot = points scored per 100 possessions that game' : 'each dot = the share of its plays that were successful that game')+' · higher is better · dashed line = '+REF.label+cut, cut: true, ref: REF, fmt: pct0, minSpan: 15, teams: SO_, table: null, tfmt: f1, soc: false, after: srChips(false) + srNote})
+      + '</div><div class="m-fsd">' + lnChart({title: BB ? 'Defensive rating' : 'Defense success rate allowed', sub: (BB ? 'each dot = points allowed per 100 possessions that game' : 'each dot = the share of the opponent\u2019s plays that were successful that game')+' · lower is better · dashed line = '+REF.label+cut, cut: true, ref: REF, fmt: pct0, minSpan: 15, teams: SD_, table: null, tfmt: f1, soc: false, after: srChips(true) + srNote}) + '</div>' : '';
     return '<div class="fbw'+(SO_ ? '' : ' nosr')+'">' + tog + '<div class="m-fyds">' + lnChart({title: K.a, sub: 'running '+K.asub+' · '+dots+cut, cut: !!cutD, fmt: f0, minSpan: K.minA, teams: A_.teams, table: A_.table, tfmt: f1, soc: soc})
       + '</div><div class="m-fto">' + lnChart({title: K.b, sub: 'running '+K.bsub+' · '+dots+cut, cut: !!cutD, fmt: f0, minSpan: K.minB, teams: B_.teams, table: B_.table, tfmt: f1, soc: soc,
           after: chips + (notes ? '<ul class="tonotes">'+notes+'</ul>' : '')}) + '</div>' + srOut + '</div>';

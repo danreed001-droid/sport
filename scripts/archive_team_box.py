@@ -52,18 +52,32 @@ def _n(v):
         return None
 
 
+def _att(v):
+    """Attempts from a "made-attempted" box-score value ("35-60" -> 60.0)."""
+    try:
+        return float(str(v).split("-")[1])
+    except (TypeError, ValueError, IndexError):
+        return None
+
+
 def parse_bball(d, sport):
-    """{team: [rebounds, turnovers, [q rebounds], [q turnovers]]} from a basketball summary."""
+    """{team: [rebounds, turnovers, [q rebounds], [q turnovers], [FGA, FTA, offensive
+    rebounds, turnovers, points]]} from a basketball summary (the 5th item for
+    offensive/defensive efficiency, the user's ask 2026-12-02: possessions = FGA -
+    offensive rebounds + turnovers + 0.44 x FTA)."""
     comp = ((d.get("header") or {}).get("competitions") or [{}])[0]
     if not ((comp.get("status") or {}).get("type") or {}).get("completed"):
         return None
     n = NPER[sport]
     out, ids = {}, {}
+    pts = {(c.get("team") or {}).get("displayName"): _n(c.get("score")) for c in comp.get("competitors") or []}
     for t in (d.get("boxscore") or {}).get("teams") or []:
         name = (t.get("team") or {}).get("displayName")
         ids[str((t.get("team") or {}).get("id"))] = name
         st = {x.get("name"): x.get("displayValue") for x in t.get("statistics") or []}
-        out[name] = [_n(st.get("totalRebounds")), _n(st.get("totalTurnovers") or st.get("turnovers")), [0.0] * n, [0] * n]
+        out[name] = [_n(st.get("totalRebounds")), _n(st.get("totalTurnovers") or st.get("turnovers")), [0.0] * n, [0] * n,
+                     [_att(st.get("fieldGoalsMade-fieldGoalsAttempted")), _att(st.get("freeThrowsMade-freeThrowsAttempted")),
+                      _n(st.get("offensiveRebounds")), _n(st.get("totalTurnovers") or st.get("turnovers")), pts.get(name)]]
     for p in d.get("plays") or []:
         name = ids.get(str((p.get("team") or {}).get("id")))
         if name not in out:
@@ -203,7 +217,10 @@ def parse(d, sport="nfl"):
 def main():
     os.makedirs(OUT, exist_ok=True)
     session = espn.make_session()
+    only = [a for a in sys.argv[1:] if a in SPORTS]   # optional: just these sports (a backfill)
     for sport, start in SPORTS.items():
+        if only and sport not in only:
+            continue
         path = os.path.join(OUT, f"{sport}.json")
         try:
             with open(path, encoding="utf-8") as f:
@@ -216,9 +233,9 @@ def main():
         except (OSError, ValueError):
             continue
         keep = {_norm(n) for n in slate_teams(sport)} if sport in ("ncaab", "soccer") else None
-        def missing(eid):  # not saved, or a football game saved before success rate (2026-12-02)
+        def missing(eid):  # not saved, or a football/basketball game saved before its 5th item (2026-12-02)
             e = have.get(eid)
-            return e is None or (sport in ("nfl", "cfb") and isinstance(e, dict) and "skip" not in e
+            return e is None or (sport in ("nfl", "cfb", "nba", "ncaab") and isinstance(e, dict) and "skip" not in e
                                  and any(isinstance(v, list) and len(v) < 5 for v in e.values()))
         todo = [str(r[4]) for d in sorted(dates) if d >= start for r in dates[d]
                 if len(r) > 6 and r[5] is not None and missing(str(r[4]))

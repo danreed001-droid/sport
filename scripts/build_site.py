@@ -563,13 +563,25 @@ def _succ_counts(sport, eid, me, opp):
     """Football row[10] of pd_candles (the user's ask, 2026-12-02): [plays, successful
     plays, opponent's plays, its successful plays] in one game, from the 5th item of
     data/raw/team_box/<sport>.json, else None."""
-    if sport not in ("nfl", "cfb"):
+    if sport not in ("nfl", "cfb", "nba", "ncaab"):
         return None
     _yards_turnovers(sport, eid, me, opp)   # loads _TEAM_BOX[sport]
     e = _TEAM_BOX.get(sport, {}).get(eid) or {}
     a, b = e.get(me), e.get(opp)
-    if not (isinstance(a, list) and isinstance(b, list) and len(a) > 4 and len(b) > 4 and a[4][0] and b[4][0]):
+    if not (isinstance(a, list) and isinstance(b, list) and len(a) > 4 and len(b) > 4 and a[4] and b[4] and a[4][0] and b[4][0]):
         return None
+    if sport in ("nba", "ncaab"):
+        # basketball (offensive / defensive rating, 2026-12-02): [possessions, points, possessions,
+        # points allowed]; a team's possessions = FGA - offensive rebounds + turnovers + 0.44 x FTA,
+        # the game's = the two teams' average
+        def poss(x):
+            fga, fta, orb, tov, _ = x[4]
+            return None if None in (fga, fta, orb, tov) else fga - orb + tov + 0.44 * fta
+        pa, pb = poss(a), poss(b)
+        if not pa or not pb or a[4][4] is None or b[4][4] is None:
+            return None
+        gp = round((pa + pb) / 2, 1)
+        return [gp, a[4][4], gp, b[4][4]]
     return [a[4][0], a[4][1], b[4][0], b[4][1]]
 
 
@@ -653,7 +665,8 @@ def _closing(sport, eid):
 
 
 def success_rates(slate_date, slate_sports):
-    """Football success rate (the user's ask, 2026-12-02): {game id: {"lg": league %,
+    """Football success rate and basketball offensive/defensive rating (the user's asks,
+    2026-12-02; basketball: points per 100 possessions, `_succ_counts`): {game id: {"lg": league %,
     "n": teams ranked, "away"/"home": {"name", "g", "off", "offRk", "def", "defRk",
     "last": [date, opponent, home flag, off %, def %]}}} for NFL and CFB slate games
     -- this season's games before the slate's date (from H2H_START) in
@@ -663,14 +676,9 @@ def success_rates(slate_date, slate_sports):
     against the team (lower is better). Ranks among teams with 3+ games (1 = best:
     highest offense, lowest allowed)."""
     out = {}
-    for sport in ("nfl", "cfb"):
+    for sport in ("nfl", "cfb", "nba", "ncaab"):
         today = (slate_sports.get(sport) or {}).get("games") or []
         if not today or not slate_date:
-            continue
-        try:
-            with open(os.path.join(store.REPO_ROOT, "data", "raw", "team_box", f"{sport}.json"), encoding="utf-8") as f:
-                box = json.load(f)
-        except (OSError, ValueError):
             continue
         start = H2H_START.get(sport, "")
         T = {}
@@ -679,18 +687,20 @@ def success_rates(slate_date, slate_sports):
             if not (start <= d < slate_date):
                 continue
             for r in rows:
-                e = box.get(str(r[4])) or {}
-                a, h = e.get(r[0]), e.get(r[1])
-                if not (isinstance(a, list) and isinstance(h, list) and len(a) > 4 and len(h) > 4
-                        and a[4][0] >= 10 and h[4][0] >= 10):
+                if len(r) < 7 or r[5] is None:
                     continue
-                for me, op, flag in ((a, h, 0), (h, a, 1)):
+                c = _succ_counts(sport, str(r[4]), r[0], r[1])   # away: [its n, its count, home n, home count]
+                if not c or c[0] < 10 or c[2] < 10:
+                    continue
+                for flag in (0, 1):
+                    me, op = (c[2], c[3]), (c[0], c[1])
+                    if not flag:
+                        me, op = op, me
                     name = r[1] if flag else r[0]
                     t = T.setdefault(name, {"op": 0, "os": 0, "dp": 0, "ds": 0, "g": 0, "last": None})
-                    t["op"] += me[4][0]; t["os"] += me[4][1]; t["dp"] += op[4][0]; t["ds"] += op[4][1]; t["g"] += 1
-                    t["last"] = [d, r[0] if flag else r[1], flag,
-                                 round(100 * me[4][1] / me[4][0], 1), round(100 * op[4][1] / op[4][0], 1)]
-                lg[0] += a[4][0] + h[4][0]; lg[1] += a[4][1] + h[4][1]
+                    t["op"] += me[0]; t["os"] += me[1]; t["dp"] += op[0]; t["ds"] += op[1]; t["g"] += 1
+                    t["last"] = [d, r[0] if flag else r[1], flag, round(100 * me[1] / me[0], 1), round(100 * op[1] / op[0], 1)]
+                lg[0] += c[0] + c[2]; lg[1] += c[1] + c[3]
         if not lg[0]:
             continue
         for t in T.values():
