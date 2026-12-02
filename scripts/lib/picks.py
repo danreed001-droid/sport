@@ -121,6 +121,43 @@ def grade_total(g, side, line, odds=None):
     return {"result": "W" if won else "L", "profit": round(payout(odds if _num(odds) else -110, won), 2)}
 
 
+# Your stake on a pick (the user's ask, 2026-12-02: "bet twice the normal amount
+# ... that would count to my record"): `units` on a pick, over/under or prop in
+# data/mypicks/ (1 unit = $100; missing = 1). W-L stays a count of picks; every
+# profit figure of yours is the $100 figure times the stake.
+UNITS = (0.5, 1, 1.5, 2, 2.5, 3, 4, 5)
+
+
+def stake(entry):
+    """The units on one of your picks (1 when not set)."""
+    u = (entry or {}).get("units") if isinstance(entry, dict) else None
+    return float(u) if isinstance(u, (int, float)) and not isinstance(u, bool) and u > 0 else 1.0
+
+
+def clean_units(v):
+    """A submitted stake: one of UNITS, else None."""
+    try:
+        f = float(v)
+    except (TypeError, ValueError):
+        return None
+    return (int(f) if f.is_integer() else f) if f in UNITS else None
+
+
+def staked(r, units):
+    """A grade() or grade_total() result with every profit times `units`."""
+    if units == 1 or not r:
+        return r
+    out = dict(r)
+    for k in ("ml", "ats"):
+        if isinstance(out.get(k), dict):
+            out[k] = dict(out[k])
+            if _num(out[k].get("profit")):
+                out[k]["profit"] = round(out[k]["profit"] * units, 2)
+    if _num(out.get("profit")):
+        out["profit"] = round(out["profit"] * units, 2)
+    return out
+
+
 def payout(odds, won):
     if not won:
         return -100.0

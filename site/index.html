@@ -121,7 +121,9 @@ section.hero{border-top:0;}
 @media (max-width:600px){.dayres td.mono{white-space:normal;} .dayres td.mono span{display:block;font-size:12px;} .dayres td,.dayres th{padding:5px 4px;}} .dayres tr:last-child td{border-bottom:0;}
 .dvt tr.dvout td{opacity:.55;} .dvt tr.dvout .pn{text-decoration:line-through;text-decoration-color:var(--loss);}
 .injt{display:inline-block;font-size:10px;font-weight:800;border-radius:4px;padding:0 4px;vertical-align:1px;background:color-mix(in oklab, var(--warn) 35%, transparent);color:var(--ink);text-decoration:none;}
-.injt.o{background:var(--loss);color:#fff;} .ha.neu{color:var(--accent, #c9a227);} .nutag{font-size:10.5px;color:var(--muted);border:1px dashed var(--rule-2);border-radius:999px;padding:0 6px;margin-left:4px;white-space:nowrap;} .neusite{font-size:11.5px;color:var(--muted);border:1px dashed var(--rule-2);border-radius:999px;padding:1px 8px;} .mmadj{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;}
+.injt.o{background:var(--loss);color:#fff;} .ha.neu{color:var(--accent, #c9a227);} .utag{font-size:10.5px;font-weight:700;color:var(--ink);border:1px solid var(--ink);border-radius:999px;padding:0 6px;margin-left:4px;white-space:nowrap;}
+.stakerow{display:flex;flex-wrap:wrap;align-items:center;gap:3px;margin:8px 0 2px;} .stakerow .lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-right:4px;} .stakebtn{min-width:30px;padding:3px 6px;font:inherit;font-size:12.5px;border:1px solid var(--rule-2);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;} .stakebtn[aria-pressed="true"]{background:var(--ink);color:var(--paper, #fff);border-color:var(--ink);font-weight:700;} .stakeamt{font-size:12px;color:var(--muted);margin-left:6px;} .stakeshow{font-size:12.5px;color:var(--muted);margin:4px 0;}
+.nutag{font-size:10.5px;color:var(--muted);border:1px dashed var(--rule-2);border-radius:999px;padding:0 6px;margin-left:4px;white-space:nowrap;} .neusite{font-size:11.5px;color:var(--muted);border:1px dashed var(--rule-2);border-radius:999px;padding:1px 8px;} .mmadj{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;}
 .mms{margin:8px 0 10px;} .mms-row{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--rule-2);}
 .mms-row:last-of-type{border-bottom:0;} .mms-team{display:flex;align-items:center;gap:8px;font-size:13px;}
 .mmg{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;font-weight:800;font-size:18px;color:#fff;flex:none;}
@@ -616,10 +618,12 @@ footer b{color:var(--ink);}
 
   // ---- your unsubmitted picks live in this browser until you submit them ----
   function pendingKey(){ return 'picksheet.pending.' + DATA.slate.date; }
-  function loadPending(){ try{ var o = JSON.parse(localStorage.getItem(pendingKey())||'{}')||{}; return {sides:o.sides||{}, scores:o.scores||{}, totals:o.totals||{}, alts:o.alts||{}, totAlts:o.totAlts||{}, props:o.props||{}, why:o.why||{}, totWhy:o.totWhy||{}}; }catch(e){ return {sides:{}, scores:{}, totals:{}, alts:{}, totAlts:{}, props:{}, why:{}, totWhy:{}}; } }
-  function savePending(){ try{ localStorage.setItem(pendingKey(), JSON.stringify({sides:pending, scores:pendingScores, totals:pendingTotals, alts:pendingAlt, totAlts:pendingTotAlt, props:pendingProps, why:pendingWhy, totWhy:pendingTotWhy})); }catch(e){} }
+  function loadPending(){ try{ var o = JSON.parse(localStorage.getItem(pendingKey())||'{}')||{}; return {sides:o.sides||{}, scores:o.scores||{}, totals:o.totals||{}, alts:o.alts||{}, totAlts:o.totAlts||{}, props:o.props||{}, why:o.why||{}, totWhy:o.totWhy||{}, units:o.units||{}, totUnits:o.totUnits||{}}; }catch(e){ return {sides:{}, scores:{}, totals:{}, alts:{}, totAlts:{}, props:{}, why:{}, totWhy:{}, units:{}, totUnits:{}}; } }
+  function savePending(){ try{ localStorage.setItem(pendingKey(), JSON.stringify({sides:pending, scores:pendingScores, totals:pendingTotals, alts:pendingAlt, totAlts:pendingTotAlt, props:pendingProps, why:pendingWhy, totWhy:pendingTotWhy, units:pendingUnits, totUnits:pendingTotUnits})); }catch(e){} }
   // your note on why (side pick / over-under), the user's ask 2026-11-23: game id -> text ("" clears it)
   var pending = {}, pendingScores = {}, pendingTotals = {}, pendingAlt = {}, pendingTotAlt = {}, pendingProps = {}, pendingWhy = {}, pendingTotWhy = {};
+  // your stake in units (1 unit = $100), the user's ask 2026-12-02: game id -> units; missing = the pick's own (else 1)
+  var pendingUnits = {}, pendingTotUnits = {};
 
   // ---- alternate lines: estimated prices (same math as scripts/lib/altlines.py) ----
   var ALT = {SD:{nfl:13.5, cfb:16, nba:12, ncaab:11, mlb:4.2}, TSD:{nfl:10, cfb:14, nba:17, ncaab:15, mlb:4.4},
@@ -709,7 +713,7 @@ footer b{color:var(--ink);}
       + '<button type="button" class="altbtn" data-id="'+esc(id)+'" data-kind="'+kind+'" data-dir="-1" aria-label="Lower line">−</button>'
       + '<b class="mono">'+(kind==='total' ? esc(String(line)) : sgn(line))+'</b>'
       + '<button type="button" class="altbtn" data-id="'+esc(id)+'" data-kind="'+kind+'" data-dir="1" aria-label="Raise line">+</button>'
-      + '<span class="altinfo">'+(isAlt ? 'alternate · est. ' : 'posted · ')+(num(price) ? sgn(price)+' · $100 wins $'+Math.round(winsOn100(price)) : 'no price')+'</span>'
+      + '<span class="altinfo">'+(isAlt ? 'alternate · est. ' : 'posted · ')+(num(price) ? sgn(price)+' · $'+Math.round(100*effUnits(kind, id))+' wins $'+Math.round(winsOn100(price)*effUnits(kind, id)) : 'no price')+'</span>'
       + (isAlt && num(price) && price <= -150 ? '<span class="altwarn">\u26a0 At '+sgn(price)+' you need to win '+Math.round(100*(-price)/(-price+100))+'% just to break even (52.4% at \u2212110). Bought points rarely change who covers, but they cut what each win pays.</span>' : '')
       + '</div>';
   }
@@ -722,6 +726,7 @@ footer b{color:var(--ink);}
     delete pendingTotAlt[id];
     var next = effectiveTotal(id)===ou ? null : ou, c = committedTotal(id);
     if((next||null) === (c||null)) delete pendingTotals[id]; else pendingTotals[id] = next || 'none';
+    if(!next) delete pendingTotUnits[id];
     savePending(); renderPickRow(id); renderSubmitBar();
   }
 
@@ -731,7 +736,7 @@ footer b{color:var(--ink);}
   function reconcile(){
     Object.keys(pendingProps).forEach(function(k){
       var p = pendingProps[k], parts = k.split('|'), c = committedProp(parts[0], parts[1], parts[2]);
-      if(p === 'none' ? !c : (c && c.side === p.side && c.line === p.line && (c.odds||null) === (p.odds||null) && (c.reason||'') === (p.reason||''))) delete pendingProps[k];
+      if(p === 'none' ? !c : (c && c.side === p.side && c.line === p.line && (c.odds||null) === (p.odds||null) && (c.reason||'') === (p.reason||'') && (num(c.units) ? c.units : 1) === (num(p.units) ? p.units : 1))) delete pendingProps[k];
     });
     Object.keys(pending).forEach(function(id){
       var c = committedSide(id), p = pending[id], cp = committedPick(id);
@@ -750,6 +755,8 @@ footer b{color:var(--ink);}
     });
     Object.keys(pendingWhy).forEach(function(id){ if(pendingWhy[id] === ((committedPick(id)||{}).reason||'')) delete pendingWhy[id]; });
     Object.keys(pendingTotWhy).forEach(function(id){ if(pendingTotWhy[id] === (((DATA.myTotals||{})[id]||{}).reason||'')) delete pendingTotWhy[id]; });
+    Object.keys(pendingUnits).forEach(function(id){ if(!effectiveSide(id) || pendingUnits[id] === pickUnits(committedPick(id))) delete pendingUnits[id]; });
+    Object.keys(pendingTotUnits).forEach(function(id){ if(!effectiveTotal(id) || pendingTotUnits[id] === pickUnits((DATA.myTotals||{})[id])) delete pendingTotUnits[id]; });
     savePending();
   }
 
@@ -761,6 +768,7 @@ footer b{color:var(--ink);}
   function choose(id, side){
     delete pendingAlt[id];
     setSide(id, effectiveSide(id)===side ? null : side);
+    if(!effectiveSide(id)) delete pendingUnits[id];
     savePending();
     renderPickRow(id);
     renderSubmitBar();
@@ -936,7 +944,7 @@ footer b{color:var(--ink);}
     return DASH.market==='ats' ? {r:p.a, v:p.ap} : {r:p.m, v:p.mp};
   }
   function summarize(list, who){
-    var a = {w:0,l:0,p:0,profit:0,priced:0,dogs:0,late:0,tot:{n:0,w:0,l:0,p:0,v:0},prop:{n:0,w:0,l:0,p:0,v:0}};
+    var a = {w:0,l:0,p:0,profit:0,priced:0,staked:0,dogs:0,late:0,tot:{n:0,w:0,l:0,p:0,v:0},prop:{n:0,w:0,l:0,p:0,v:0}};
     list.forEach(function(p){
       if(!belongs(p, who)) return;
       var isProp = p.w === 'myprop', isTot = p.w !== who && !isProp;
@@ -944,7 +952,7 @@ footer b{color:var(--ink);}
       if(!isTot && DASH.market==='ml' && DASH.mlCutoff && p.x){ a.dogs++; return; }
       var o = outcome(p);
       if(o.r==='W') a.w++; else if(o.r==='L') a.l++; else if(o.r==='P') a.p++;
-      if(num(o.v)){ a.profit += o.v; a.priced++; }
+      if(num(o.v)){ a.profit += o.v; a.priced++; a.staked += num(p.u) ? p.u : 1; }
       if(isTot && o.r){ a.tot.n++; if(o.r==='W') a.tot.w++; else if(o.r==='L') a.tot.l++; else a.tot.p++; a.tot.v += num(o.v) ? o.v : 0; }
       if(p.lt && o.r) a.late++;
     });
@@ -1106,7 +1114,7 @@ footer b{color:var(--ink);}
   }
 
   function recText(a){ return (a.w+a.l+a.p) ? a.w+'-'+a.l+(a.p?'-'+a.p:'') : '—'; }
-  function roi(a){ return a.priced ? Math.round(a.profit/(a.priced*100)*1000)/10 : null; }
+  function roi(a){ var st = a.staked || a.priced; return st ? Math.round(a.profit/(st*100)*1000)/10 : null; }   // per $ staked: your 2-unit picks risk $200
   function sparkSvg(vals, color){
     var pts = vals.map(function(v,i){ return {i:i, v:v}; }).filter(function(p){ return num(p.v); });
     if(pts.length < 2) return '';
@@ -1180,7 +1188,7 @@ footer b{color:var(--ink);}
       + '<td class="c-date">'+fmtDay(p.d)+'</td><td>'+esc(DATA.sportLabels[p.s]||p.s)+'</td>'
       + '<td><span class="who"><i style="background:'+w.c+'"></i>'+esc(w.short)+'</span></td>'
       + '<td class="gm">'+esc(p.g)+nuTag(p)+(p.sc ? '<span class="muted sc">Final '+esc(p.sc)+'</span>' : '')+'</td>'
-      + '<td><b>'+esc(p.k)+'</b>'+(famCount((p.rr||[]).map(function(r){ return r.n; }), totFam)>1 ? ' <span class="stacked">stacked · '+p.rr.length+' rules</span>' : '')
+      + '<td><b>'+esc(p.k)+'</b>'+uTag(p)+(famCount((p.rr||[]).map(function(r){ return r.n; }), totFam)>1 ? ' <span class="stacked">stacked · '+p.rr.length+' rules</span>' : '')
       + (p.rr||[]).map(function(r){ var sr = (DATA.nbaTotalsRules||[]).filter(function(x){ return x.rule===r.n; })[0], sn = sr ? sr.w+sr.l+sr.p : 0; return '<span class="rblurb tot"><b>Rule '+esc(r.n)+'</b> · '+esc(r.name)+' · past: '+esc(r.bt)+(sn ? ' · this season '+sr.w+'-'+sr.l+(sr.p?'-'+sr.p:'') : '')+'</span>'; }).join('')+'</td>'
       + '<td class="mono" title="Total (over/under)">O/U '+esc(String(p.tl))+'</td>'
       + '<td>'+res+'</td>'
@@ -1188,13 +1196,15 @@ footer b{color:var(--ink);}
       + '<td class="mono">—</td><td><span class="muted">—</span></td><td class="mono flat">—</td></tr>';
   }
   // A player prop of yours in the pick log: the stat line, its odds and how it went.
+  // Your stake on a pick (1 unit = $100): its $ is already times the stake.
+  function uTag(p){ return num(p.u) && p.u !== 1 ? ' <span class="utag" title="Stake: '+p.u+' units ($'+Math.round(p.u*100)+'); win or loss scaled to it">'+p.u+'u</span>' : ''; }
   function propLogRow(p){
     var res = p.pd ? '<span class="res pend">Pending</span>' : p.r==='void' ? '<span class="muted">Void (didn\'t play)</span>' : resCell(p.r);
     return '<tr>'
       + '<td class="c-date">'+fmtDay(p.d)+'</td><td>'+esc((DATA.sportLabels[p.s]||p.s).replace('College Football (FBS)','CFB').replace('NCAA Basketball','NCAAB'))+'</td>'
       + '<td><span class="who"><i style="background:var(--mine)"></i>'+(p.team ? 'Your team prop' : 'Your prop')+'</span></td>'
       + '<td class="gm">'+esc(p.g)+nuTag(p)+'</td>'
-      + '<td><b>'+esc(p.k)+'</b>'+(num(p.act) ? '<span class="muted tier">he had '+esc(String(p.act))+'</span>' : '')+(p.why ? '<span class="muted tier">why: '+esc(p.why)+'</span>' : '')+'</td>'
+      + '<td><b>'+esc(p.k)+'</b>'+uTag(p)+(num(p.act) ? '<span class="muted tier">he had '+esc(String(p.act))+'</span>' : '')+(p.why ? '<span class="muted tier">why: '+esc(p.why)+'</span>' : '')+'</td>'
       + '<td class="mono" title="Odds">'+(num(p.o) ? sgn(p.o) : '-110')+'</td>'
       + '<td>'+res+'</td>'
       + '<td class="mono '+(num(p.tp)?cls(p.tp):'flat')+'">'+(num(p.tp) ? money(p.tp) : '—')+'</td>'
@@ -1245,7 +1255,7 @@ footer b{color:var(--ink);}
         + '<td>'+esc((DATA.sportLabels[p.s]||p.s).replace('College Football (FBS)','CFB').replace('NCAA Basketball','NCAAB'))+'</td>'
         + '<td><span class="who"><i style="background:'+w.c+'"></i>'+esc(w.short)+'</span></td>'
         + '<td class="gm">'+esc(p.g)+nuTag(p)+(p.sc ? '<span class="muted sc">Final '+esc(p.sc)+'</span>' : '')+'</td>'
-        + '<td><b>'+esc(p.k)+'</b>'+((p.w==='stats' || p.w==='nflstats') ? ' '+betTag(p.sp, p.mo) : '')+(p.rr && famCount(p.rr.map(function(r){ return r.n; }), p.w==='stats' ? nbaFam : null)>1 ? ' <span class="stacked">stacked · '+p.rr.length+' rules</span>' : '')+(p.rr ? p.rr.map(function(r){ var sr = ((p.w==='nflstats' ? DATA.nflStatsRules : p.w==='ncaabstats' ? DATA.ncaabStatsRules : DATA.statsRules)||[]).filter(function(x){ return x.rule===r.n; })[0], sn = sr ? sr.w+sr.l+sr.p : 0; return '<span class="rblurb'+(p.w==='nflstats'?' nfl':p.w==='ncaabstats'?' ncaab':'')+'"><b>Rule '+esc(r.n)+'</b> · '+esc(r.name)+' · past: '+esc(String(r.bt).replace(/, n=(\d+)/, ' over $1 games'))+(sn ? ' · this season '+sr.w+'-'+sr.l+(sr.p?'-'+sr.p:'') : '')+'</span>'; }).join('') : (p.t ? '<span class="muted tier">'+esc(TIER[p.t]||p.t).replace(' · stacked', ' <span class="stacked">stacked</span>')+'</span>' : ''))+(p.why ? '<span class="muted tier">why: '+esc(p.why)+'</span>' : '')+'</td>'
+        + '<td><b>'+esc(p.k)+'</b>'+uTag(p)+((p.w==='stats' || p.w==='nflstats') ? ' '+betTag(p.sp, p.mo) : '')+(p.rr && famCount(p.rr.map(function(r){ return r.n; }), p.w==='stats' ? nbaFam : null)>1 ? ' <span class="stacked">stacked · '+p.rr.length+' rules</span>' : '')+(p.rr ? p.rr.map(function(r){ var sr = ((p.w==='nflstats' ? DATA.nflStatsRules : p.w==='ncaabstats' ? DATA.ncaabStatsRules : DATA.statsRules)||[]).filter(function(x){ return x.rule===r.n; })[0], sn = sr ? sr.w+sr.l+sr.p : 0; return '<span class="rblurb'+(p.w==='nflstats'?' nfl':p.w==='ncaabstats'?' ncaab':'')+'"><b>Rule '+esc(r.n)+'</b> · '+esc(r.name)+' · past: '+esc(String(r.bt).replace(/, n=(\d+)/, ' over $1 games'))+(sn ? ' · this season '+sr.w+'-'+sr.l+(sr.p?'-'+sr.p:'') : '')+'</span>'; }).join('') : (p.t ? '<span class="muted tier">'+esc(TIER[p.t]||p.t).replace(' · stacked', ' <span class="stacked">stacked</span>')+'</span>' : ''))+(p.why ? '<span class="muted tier">why: '+esc(p.why)+'</span>' : '')+'</td>'
         + '<td class="mono">'+(num(p.sp) ? sgn(p.sp) : '—')+'</td>'
         + '<td>'+ats+'</td>'
         + '<td class="mono '+(num(p.ap)?cls(p.ap):'flat')+'">'+(num(p.ap) ? money(p.ap) : '—')+'</td>'
@@ -2983,7 +2993,24 @@ footer b{color:var(--ink);}
       + '<button type="button" class="pickbtn" data-id="'+esc(id)+'" data-side="away" aria-pressed="'+(side==='away')+'"'+dis+'>'+btnLabel(g.away,g.awaySpread,g.awayMoneyline)+'</button>'
       + (num(g.drawMoneyline) ? '<button type="button" class="pickbtn draw" data-id="'+esc(id)+'" data-side="draw" aria-pressed="'+(side==='draw')+'"'+dis+'>'+btnLabel('Draw',null,g.drawMoneyline)+'</button>' : '')
       + '<button type="button" class="pickbtn" data-id="'+esc(id)+'" data-side="home" aria-pressed="'+(side==='home')+'"'+dis+'>'+btnLabel(g.home,g.homeSpread,g.homeMoneyline)+'</button>'
-      + '</div>' + sideAltInner(id) + (side && side !== 'none' ? whyBox('side', id) : '') + notes + totalRowInner(id) + propsInner(id);
+      + '</div>' + sideAltInner(id) + (side && side !== 'none' ? stakeRow('side', id) + whyBox('side', id) : '') + notes + totalRowInner(id) + propsInner(id);
+  }
+  // Your stake (the user's ask, 2026-12-02: "bet twice the normal amount ... count to my record"):
+  // ½ to 5 units, 1 unit = $100. W-L stays a count of picks; profit is times the stake.
+  var UNITS = [0.5, 1, 1.5, 2, 2.5, 3, 4, 5];
+  function pickUnits(c){ return c && num(c.units) && c.units > 0 ? c.units : 1; }
+  function uName(u){ return u === 0.5 ? '½' : (u % 1 ? Math.floor(u)+'½' : String(u)); }
+  function effUnits(kind, id){
+    var map = kind === 'side' ? pendingUnits : pendingTotUnits;
+    return map.hasOwnProperty(id) ? map[id] : pickUnits(kind === 'side' ? committedPick(id) : (DATA.myTotals||{})[id]);
+  }
+  function stakeRow(kind, id){
+    var g = GAMES[id].game, u = effUnits(kind, id);
+    if(g.final || VIEW_PAST) return u !== 1 ? '<div class="stakeshow">Stake <b>'+uName(u)+' units</b> ($'+Math.round(u*100)+')</div>' : '';
+    var changed = (kind === 'side' ? pendingUnits : pendingTotUnits).hasOwnProperty(id) && !(kind === 'side' ? pending : pendingTotals).hasOwnProperty(id);
+    return '<div class="stakerow" role="group" aria-label="Stake in units"><span class="lbl">Stake</span>'
+      + UNITS.map(function(x){ return '<button type="button" class="stakebtn" data-kind="'+kind+'" data-id="'+esc(id)+'" data-u="'+x+'" aria-pressed="'+(x === u)+'" title="'+x+' unit'+(x===1?'':'s')+' ($'+Math.round(x*100)+')">'+uName(x)+'</button>'; }).join('')
+      + (changed ? '<span class="stakeamt"><i>not submitted</i></span>' : '')+'</div>';
   }
   // Your note on why, under your side pick and your over/under: saved with the
   // pick (intake_picks.py), shown on the results page and in the pick log.
@@ -3024,7 +3051,7 @@ footer b{color:var(--ink);}
       + '<div class="pickbtns">'
       + '<button type="button" class="pickbtn ttlbtn" data-id="'+esc(id)+'" data-ou="over" aria-pressed="'+(ou==='over')+'"'+dis+'>Over '+esc(String(L.t))+odds(L.o)+'</button>'
       + '<button type="button" class="pickbtn ttlbtn" data-id="'+esc(id)+'" data-ou="under" aria-pressed="'+(ou==='under')+'"'+dis+'>Under '+esc(String(L.t))+odds(L.u)+'</button>'
-      + '</div>' + totAltInner(id, ou, L) + (ou && ou !== 'none' ? whyBox('total', id) : '') + note;
+      + '</div>' + totAltInner(id, ou, L) + (ou && ou !== 'none' ? stakeRow('total', id) + whyBox('total', id) : '') + note;
   }
   function totAltInner(id, ou, L){
     var e = GAMES[id], g = e.game, c = (DATA.myTotals||{})[id];
@@ -3045,14 +3072,14 @@ footer b{color:var(--ink);}
       .filter(function(p){ return p.gameId ? p.gameId === id : (p.away === g.away && p.home === g.home); });
   }
   function committedProp(id, pid, stat){ return propsOf(id).filter(function(p){ return (String(p.playerId)===String(pid) || ('n:'+String(p.player||'').toLowerCase().replace(/[^a-z]/g,''))===String(pid)) && p.stat===stat; })[0]; }
-  function propLine(p){ return esc(p.player)+' <b>'+(p.side==='over'?'Over':'Under')+' '+esc(String(p.line))+' '+esc(propStat(p.stat, p.sport))+'</b>'+(num(p.odds)?' <span class="pr">'+sgn(p.odds)+'</span>':''); }
+  function propLine(p){ return esc(p.player)+' <b>'+(p.side==='over'?'Over':'Under')+' '+esc(String(p.line))+' '+esc(propStat(p.stat, p.sport))+'</b>'+(num(p.odds)?' <span class="pr">'+sgn(p.odds)+'</span>':'')+(num(p.units) && p.units !== 1 ? ' <span class="utag">'+uName(p.units)+'u</span>' : ''); }
   function propsInner(id){
     var e = GAMES[id], g = e.game;
     if(!propStats(e.sport).length) return '';
     var rows = '';
     propsOf(id).forEach(function(p){
       var k = id+'|'+p.playerId+'|'+p.stat, gone = pendingProps[k] === 'none';
-      var chip = p.result ? '<span class="chip '+(p.result==='W'?'w':p.result==='L'?'l':'p')+'">'+(p.result==='void'?'void':p.result==='P'?'push':(p.result==='W'?'✓ ':'✕ ')+money(p.profit))+(num(p.actual)?' · '+p.actual:'')+'</span>' : '';
+      var chip = p.result ? '<span class="chip '+(p.result==='W'?'w':p.result==='L'?'l':'p')+'">'+(p.result==='void'?'void':p.result==='P'?'push':(p.result==='W'?'✓ ':'✕ ')+money(num(p.profit) ? p.profit*pickUnits(p) : p.profit))+(num(p.actual)?' · '+p.actual:'')+'</span>' : '';
       rows += '<div class="proprow'+(gone?' gone':'')+'"><span>'+propLine(p)+'</span>'+(gone?'<span class="state local">removing — not submitted</span>':'<span class="state repo">in repo</span>')+chip
         + (!g.final && !p.result ? '<button type="button" class="propx" data-k="'+esc(k)+'" data-c="1" title="'+(gone?'Keep it':'Remove it')+'">'+(gone?'↺':'✕')+'</button>' : '')
         + (p.reason ? '<div class="propwhy">'+esc(p.reason)+'</div>' : '') + '</div>';
@@ -3080,6 +3107,7 @@ footer b{color:var(--ink);}
       + '<span class="pf-side" role="group" aria-label="Over or under"><button type="button" class="pf-ou" data-ou="over" aria-pressed="false">Over</button><button type="button" class="pf-ou" data-ou="under" aria-pressed="false">Under</button></span>'
       + '<label>Line<input class="pf-line" type="number" step="0.5" min="0.5" inputmode="decimal" placeholder="16.5"></label>'
       + '<label>Odds<input class="pf-odds" type="text" inputmode="text" autocomplete="off" maxlength="6" placeholder="-110 or +120"></label>'
+      + '<label>Stake<select class="pf-units">'+UNITS.map(function(x){ return '<option value="'+x+'"'+(x===1?' selected':'')+'>'+uName(x)+' unit'+(x===1?'':'s')+' ($'+Math.round(x*100)+')</option>'; }).join('')+'</select></label>'
       + '<label class="pf-wide">Your reason<textarea class="pf-reason" rows="2" maxlength="600" placeholder="Why you like it (optional)"></textarea></label>'
       + '<button type="button" class="pf-add" data-id="'+esc(id)+'">Add prop</button><span class="pf-msg" role="status"></span></div></details>';
     // Team props: one team's number (points, a half, a quarter, yards, corners...) over or under a line.
@@ -3089,6 +3117,7 @@ footer b{color:var(--ink);}
       + '<span class="pf-side" role="group" aria-label="Over or under"><button type="button" class="pf-ou" data-ou="over" aria-pressed="false">Over</button><button type="button" class="pf-ou" data-ou="under" aria-pressed="false">Under</button></span>'
       + '<label>Line<input class="pf-line" type="number" step="0.5" min="0" inputmode="decimal" placeholder="112.5"></label>'
       + '<label>Odds<input class="pf-odds" type="text" inputmode="text" autocomplete="off" maxlength="6" placeholder="-110 or +120"></label>'
+      + '<label>Stake<select class="pf-units">'+UNITS.map(function(x){ return '<option value="'+x+'"'+(x===1?' selected':'')+'>'+uName(x)+' unit'+(x===1?'':'s')+' ($'+Math.round(x*100)+')</option>'; }).join('')+'</select></label>'
       + '<label class="pf-wide">Your reason<textarea class="pf-reason" rows="2" maxlength="600" placeholder="Why you like it (optional)"></textarea></label>'
       + '<button type="button" class="pf-add tf-add" data-id="'+esc(id)+'">Add team prop</button><span class="pf-msg" role="status"></span></div></details>';
     if(!rows && g.final) return '';
@@ -3102,7 +3131,7 @@ footer b{color:var(--ink);}
     if(!(line >= 0) || isNaN(line) || Math.round(line*2) !== line*2){ msg.textContent = 'Enter the line in half points (e.g. 112.5).'; return; }
     if(f.querySelector('.pf-odds').value && !(odds <= -100 || odds >= 100)){ msg.textContent = 'Odds look off: use American odds like -115 or +100.'; return; }
     pendingProps[id+'|t:'+side+'|'+stat] = {gameId:id, sport:GAMES[id].sport, playerId:'t:'+side, player:g[side], team:g[side], stat:stat,
-      side:ou.getAttribute('data-ou'), line:line, odds:(num(odds) && (odds<=-100||odds>=100)) ? odds : null, reason:f.querySelector('.pf-reason').value.trim()};
+      side:ou.getAttribute('data-ou'), line:line, odds:(num(odds) && (odds<=-100||odds>=100)) ? odds : null, reason:f.querySelector('.pf-reason').value.trim(), units:parseFloat(f.querySelector('.pf-units').value) || 1};
     savePending(); renderPickRow(id); renderSubmitBar();
   }
   function addProp(id){
@@ -3117,7 +3146,7 @@ footer b{color:var(--ink);}
     var stat = f.querySelector('.pf-stat').value, pid = sel ? sel.value : '', pname = sel ? o.getAttribute('data-name') : nm.value.trim();
     var k = id+'|'+(pid || 'n:'+pname.toLowerCase().replace(/[^a-z]/g,''))+'|'+stat;
     pendingProps[k] = {gameId:id, sport:GAMES[id].sport, playerId:pid, player:pname, team:sel ? o.getAttribute('data-team') : f.querySelector('.pf-team').value, stat:stat,
-      side:ou.getAttribute('data-ou'), line:line, odds:(num(odds) && (odds<=-100||odds>=100)) ? odds : null, reason:f.querySelector('.pf-reason').value.trim()};
+      side:ou.getAttribute('data-ou'), line:line, odds:(num(odds) && (odds<=-100||odds>=100)) ? odds : null, reason:f.querySelector('.pf-reason').value.trim(), units:parseFloat(f.querySelector('.pf-units').value) || 1};
     savePending(); renderPickRow(id); renderSubmitBar();
   }
   function renderPickRow(id){
@@ -3172,10 +3201,10 @@ footer b{color:var(--ink);}
       if(bits) picks.push('<span class="rp"><b>'+esc(w.short)+'</b> '+bits+'</span>');
     });
     var mp = (DATA.myPicks||{})[g.id];
-    if(mp && mp.result){ var mb = (mp.result.ats && mp.result.ats.result ? chip(mp.result.ats.result, 'ATS '+(num(mp.result.ats.profit)?money(mp.result.ats.profit):'')) : '') + (mp.result.ml && mp.result.ml.result && mp.result.ml.counted !== false ? chip(mp.result.ml.result, 'ML') : ''); if(mb) picks.push('<span class="rp"><b>You</b> '+ab(mp.team || (mp.side==='home'?g.home:g.away))+' '+mb+'</span>'); }
+    if(mp && mp.result){ var mb = (mp.result.ats && mp.result.ats.result ? chip(mp.result.ats.result, 'ATS '+(num(mp.result.ats.profit)?money(mp.result.ats.profit):'')) : '') + (mp.result.ml && mp.result.ml.result && mp.result.ml.counted !== false ? chip(mp.result.ml.result, 'ML') : ''); if(mb) picks.push('<span class="rp"><b>You</b> '+ab(mp.team || (mp.side==='home'?g.home:g.away))+' '+mb+uTag({u:pickUnits(mp)})+'</span>'); }
     var mt = (DATA.myTotals||{})[g.id];
-    if(mt && mt.result && mt.result.result) picks.push('<span class="rp"><b>Your O/U</b> '+chip(mt.result.result, (mt.side==='over'?'Over ':'Under ')+mt.line+' '+(num(mt.result.profit)?money(mt.result.profit):''))+'</span>');
-    propsOf(g.id).forEach(function(p){ if(p.result && p.result !== 'void') picks.push('<span class="rp"><b>Your prop</b> '+chip(p.result, esc(p.player)+' '+(p.side==='over'?'O':'U')+' '+p.line+' '+esc(propStat(p.stat, p.sport))+(num(p.actual)?' (had '+p.actual+')':''))+'</span>'); });
+    if(mt && mt.result && mt.result.result) picks.push('<span class="rp"><b>Your O/U</b> '+chip(mt.result.result, (mt.side==='over'?'Over ':'Under ')+mt.line+' '+(num(mt.result.profit)?money(mt.result.profit):''))+uTag({u:pickUnits(mt)})+'</span>');
+    propsOf(g.id).forEach(function(p){ if(p.result && p.result !== 'void') picks.push('<span class="rp"><b>Your prop</b> '+chip(p.result, esc(p.player)+' '+(p.side==='over'?'O':'U')+' '+p.line+' '+esc(propStat(p.stat, p.sport))+(num(p.actual)?' (had '+p.actual+')':''))+uTag({u:pickUnits(p)})+'</span>'); });
     return '<div class="rstrip"><div class="rs-tag">Final \u00b7 result</div><div class="rtiles">'+tiles.join('')+'</div>'
       + (picks.length ? '<div class="rs-p">'+picks.join('')+'</div>' : '<div class="rs-p muted">No picks on this game.</div>') + '</div>';
   }
@@ -3236,12 +3265,14 @@ footer b{color:var(--ink);}
   // ---- submit bar ----
   function issueUrl(){
     var body = 'Picks submitted from the pick sheet. Leave the block below as-is — the Pick intake workflow reads it, commits the picks to data/mypicks/, and closes this issue.\n\n```json\n'
-      + JSON.stringify({date:DATA.slate.date, picks:pending, scores:pendingScores, totals:pendingTotals, alts:pendingAlt, totalAlts:pendingTotAlt, props:pendingProps, reasons:pendingWhy, totalReasons:pendingTotWhy}) + '\n```\n';
+      + JSON.stringify({date:DATA.slate.date, picks:pending, scores:pendingScores, totals:pendingTotals, alts:pendingAlt, totalAlts:pendingTotAlt, props:pendingProps, reasons:pendingWhy, totalReasons:pendingTotWhy, units:pendingUnits, totalUnits:pendingTotUnits}) + '\n```\n';
     return 'https://github.com/'+DATA.repo+'/issues/new?title='+encodeURIComponent('picks '+DATA.slate.date)+'&body='+encodeURIComponent(body);
   }
   function renderSubmitBar(){
     var n = Object.keys(pending).length + Object.keys(pendingScores).length + Object.keys(pendingTotals).length + Object.keys(pendingProps).length
-      + Object.keys(pendingWhy).filter(function(id){ return !pending.hasOwnProperty(id); }).length + Object.keys(pendingTotWhy).filter(function(id){ return !pendingTotals.hasOwnProperty(id); }).length;
+      + Object.keys(pendingWhy).filter(function(id){ return !pending.hasOwnProperty(id); }).length + Object.keys(pendingTotWhy).filter(function(id){ return !pendingTotals.hasOwnProperty(id); }).length
+      + Object.keys(pendingUnits).filter(function(id){ return !pending.hasOwnProperty(id) && !pendingWhy.hasOwnProperty(id); }).length
+      + Object.keys(pendingTotUnits).filter(function(id){ return !pendingTotals.hasOwnProperty(id) && !pendingTotWhy.hasOwnProperty(id); }).length;
     var bar = document.getElementById('submitbar');
     bar.hidden = n===0 || VIEW_PAST;
     if(!n || VIEW_PAST) return;
@@ -3440,6 +3471,13 @@ footer b{color:var(--ink);}
     }
     var ab = e.target.closest('.altbtn');
     if(ab){ var dir = +ab.getAttribute('data-dir'); if(ab.getAttribute('data-kind')==='total') stepTotAlt(ab.getAttribute('data-id'), dir); else stepAlt(ab.getAttribute('data-id'), dir); }
+    var sk = e.target.closest('.stakebtn');
+    if(sk){
+      var skid = sk.getAttribute('data-id'), side = sk.getAttribute('data-kind') === 'side', u = parseFloat(sk.getAttribute('data-u'));
+      var map = side ? pendingUnits : pendingTotUnits;
+      if(u === pickUnits(side ? committedPick(skid) : (DATA.myTotals||{})[skid])) delete map[skid]; else map[skid] = u;
+      savePending(); renderPickRow(skid); renderSubmitBar();
+    }
     var po = e.target.closest('.pf-ou');
     if(po){ po.parentNode.querySelectorAll('.pf-ou').forEach(function(x){ x.setAttribute('aria-pressed', String(x===po)); }); }
     if(e.target.closest('#sdtoday')){ showSlate(LATEST.slate.date); return; }
@@ -3555,7 +3593,7 @@ footer b{color:var(--ink);}
     paintThemeBtn();
   });
   document.getElementById('discard').addEventListener('click', function(){
-    pending = {}; pendingScores = {}; pendingTotals = {}; pendingAlt = {}; pendingTotAlt = {}; pendingProps = {}; pendingWhy = {}; pendingTotWhy = {}; savePending();
+    pending = {}; pendingScores = {}; pendingTotals = {}; pendingAlt = {}; pendingTotAlt = {}; pendingProps = {}; pendingWhy = {}; pendingTotWhy = {}; pendingUnits = {}; pendingTotUnits = {}; savePending();
     Object.keys(GAMES).forEach(function(id){ renderScore(id); renderPickRow(id); }); renderSubmitBar();
   });
   document.addEventListener('input', function(e){
@@ -3606,7 +3644,7 @@ footer b{color:var(--ink);}
         return;
       }
     }
-    DATA = d; var lp = loadPending(); pending = lp.sides; pendingScores = lp.scores; pendingTotals = lp.totals; pendingAlt = lp.alts; pendingTotAlt = lp.totAlts; pendingProps = lp.props; pendingWhy = lp.why; pendingTotWhy = lp.totWhy; render(); reconcile(); Object.keys(GAMES).forEach(renderPickRow); renderSubmitBar();
+    DATA = d; var lp = loadPending(); pending = lp.sides; pendingScores = lp.scores; pendingTotals = lp.totals; pendingAlt = lp.alts; pendingTotAlt = lp.totAlts; pendingProps = lp.props; pendingWhy = lp.why; pendingTotWhy = lp.totWhy; pendingUnits = lp.units; pendingTotUnits = lp.totUnits; render(); reconcile(); Object.keys(GAMES).forEach(renderPickRow); renderSubmitBar();
   }).catch(function(){
     document.getElementById('app').innerHTML = '<p class="loading">Couldn\'t load data.json. If you opened this file directly, run <span class="mono">python scripts/build_site.py</span> and open <span class="mono">_site/index.html</span> through a local server instead.</p>';
   });

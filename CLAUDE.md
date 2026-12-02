@@ -1077,6 +1077,18 @@ but asked for only after kickoff goes in `uncounted` (listed "not counted*",
 never graded). First use: 2026-11-21 CFB, Miami, Arizona, Louisville and Boise
 State voided (two lost, one won, one at halftime), Utah -7.5 uncounted.
 
+Stakes in units (2026-12-02, the user's ask: "bet twice the normal amount ... that would count to my record"):
+each of your side picks, over/unders and props can be ½, 1, 1½, 2, 2½, 3, 4 or 5 units (`UNITS` in
+`lib/picks.py`; 1 unit = $100, the default). The pick sheet's "Stake" chips under the pick / total
+(`stakeRow`, pending `pendingUnits`/`pendingTotUnits`, sent as `units`/`totalUnits`) and a Stake select in
+the prop forms (`units` on the prop). `intake_picks.py` saves `units` on the entry when it isn't 1 (a
+re-pick keeps the old stake unless a new one is sent; a stake-only change is taken until the game starts,
+then locked; an invalid stake is rejected). W-L stays a count of picks; every profit is times the stake
+(`staked()` in lib/picks.py: build_site.py's plays and slate payloads, `lib/results.py`, prop profit x
+stake), plays carry `u`, ROI is profit over units staked (`roi`/`summarize.staked`), and the pick log,
+cards and results page tag a non-1 stake ("2u"; results CSV `stake` column). The Ledger and the other
+models stay $100 flat.
+
 Your notes on a pick (2026-11-23, the user's ask): a "Why this pick?" box under
 your side pick and a "Why this over/under?" box under your total (`whyBox` in
 site/index.html; pending in localStorage as `why`/`totWhy`, sent as `reasons` /

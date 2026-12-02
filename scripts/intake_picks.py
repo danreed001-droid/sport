@@ -15,7 +15,8 @@ from datetime import datetime, timezone
 sys.path.insert(0, os.path.dirname(__file__))
 from lib import sports, store  # noqa: E402
 from lib.altlines import MAX_STEP, alt_price  # noqa: E402
-from lib.picks import game_id, game_total_line, is_final, line_for, team_for  # noqa: E402
+from lib.picks import UNITS, clean_units, game_id, game_total_line, is_final, line_for, stake, team_for  # noqa: E402
+from lib.results import start_et  # noqa: E402
 
 BLOCK = re.compile(r"```json\s*(\{.*?\})\s*```", re.S)
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -95,6 +96,28 @@ def games_for(date_str):
     return found
 
 
+def _units_for(units_in, gid, old, label, rejected):
+    """The stake for a pick being saved: the one sent, else the old pick's, else 1."""
+    if gid in units_in:
+        u = clean_units(units_in[gid])
+        if u is not None:
+            return u
+        rejected.append(f"{label} — stake {units_in[gid]} isn't one of {', '.join(f'{x:g}' for x in UNITS)} units (saved at {stake(old):g}u)")
+    return stake(old)
+
+
+def _utext(u):
+    return f" · {u:g}u" if u != 1 else ""
+
+
+def _started(date_str, g):
+    t = str(g.get("time") or "")
+    if "GMT" in t or "UTC" in t:
+        return False          # soccer times aren't Eastern: locked once final instead
+    start = start_et(date_str, t)
+    return start is not None and datetime.now(timezone.utc) >= start
+
+
 def process(issue):
     m = BLOCK.search(issue.get("body") or "")
     if not m:
@@ -113,6 +136,10 @@ def process(issue):
     reasons = payload.get("reasons") if isinstance(payload.get("reasons"), dict) else {}
     total_reasons = payload.get("totalReasons") if isinstance(payload.get("totalReasons"), dict) else {}
     total_alts = payload.get("totalAlts") or {}  # game id -> your alternate total
+    # game id -> your stake in units (1 unit = $100); a pick not listed keeps the
+    # stake it had (a new pick: 1). Props carry their own "units".
+    units_in = payload.get("units") if isinstance(payload.get("units"), dict) else {}
+    total_units_in = payload.get("totalUnits") if isinstance(payload.get("totalUnits"), dict) else {}
     if not isinstance(alts, dict): alts = {}
     if not isinstance(total_alts, dict): total_alts = {}
     if (not isinstance(date_str, str) or not DATE.match(date_str) or not isinstance(picks, dict) or not isinstance(scores, dict)
@@ -187,10 +214,13 @@ def process(issue):
         why = clean_reason(reasons[gid]) if gid in reasons else (current["picks"].get(gid) or {}).get("reason")
         if why:
             entry["reason"] = why
+        u = _units_for(units_in, gid, current["picks"].get(gid), label, rejected)
+        if u != 1:
+            entry["units"] = u
         current["picks"][gid] = entry
         spread = entry["spread"]
         alt_note = f" (alternate line, est. {entry['spreadOdds']:+g})" if entry.get("alt") else ""
-        saved.append(f"{team_for(g, side)} {'' if spread is None else ('+' if spread > 0 else '') + f'{spread:g}'}{alt_note} ({label})".replace("  ", " "))
+        saved.append(f"{team_for(g, side)} {'' if spread is None else ('+' if spread > 0 else '') + f'{spread:g}'}{alt_note}{_utext(u)} ({label})".replace("  ", " "))
 
     # Over/under picks: locked at the slate's line (and its odds) when submitted.
     for gid, ou in totals.items():
@@ -227,9 +257,12 @@ def process(issue):
         why = clean_reason(total_reasons[gid]) if gid in total_reasons else (current["totals"].get(gid) or {}).get("reason")
         if why:
             tentry["reason"] = why
+        u = _units_for(total_units_in, gid, current["totals"].get(gid), label, rejected)
+        if u != 1:
+            tentry["units"] = u
         current["totals"][gid] = tentry
         line, odds = tentry["line"], tentry["odds"]
-        saved.append(f"{ou.title()} {line:g}{'' if odds is None else f' ({odds:+g})'} ({label})")
+        saved.append(f"{ou.title()} {line:g}{'' if odds is None else f' ({odds:+g})'}{_utext(u)} ({label})")
 
     # A note added or changed on a pick that's already in the repo (side or
     # over/under unchanged): just the reason is updated, until the game is final.
@@ -248,6 +281,30 @@ def process(issue):
             else:
                 current[key][gid].pop("reason", None)
             saved.append(f"note on your {'pick' if key == 'picks' else 'over/under'} ({label})")
+
+    # A stake changed on a pick already in the repo (side or over/under
+    # unchanged): only until the game starts, so a stake can't be raised on a
+    # game in progress.
+    for key, units_map, picks_in in (("picks", units_in, picks), ("totals", total_units_in, totals)):
+        for gid, v in units_map.items():
+            if gid in picks_in or gid not in games or gid not in current.get(key, {}):
+                continue
+            sport, doc, g = games[gid]
+            label = f"{g['away']} @ {g['home']}"
+            u = clean_units(v)
+            if u is None:
+                rejected.append(f"{label} — stake {v} isn't one of {', '.join(f'{x:g}' for x in UNITS)} units")
+                continue
+            if u == stake(current[key][gid]):
+                continue
+            if is_final(doc, g) or _started(date_str, g):
+                rejected.append(f"{label} — the game has started, the stake is locked at {stake(current[key][gid]):g}u")
+                continue
+            if u == 1:
+                current[key][gid].pop("units", None)
+            else:
+                current[key][gid]["units"] = u
+            saved.append(f"stake on your {'pick' if key == 'picks' else 'over/under'} now {u:g}u ({label})")
 
     # Player props (NBA): {pending key: {gameId, playerId, player, team, stat, side, line, odds, reason} or "none"}
     current.setdefault("props", {})
@@ -297,7 +354,10 @@ def process(issue):
                                      "team": team, "stat": stat, "line": line, "side": side,
                                      "odds": odds, "reason": str(pe.get("reason") or "").strip()[:600] or None,
                                      "submittedAt": now, "issue": issue.get("number")}
-            saved.append(f"{team} {side.title()} {line:g} {TEAM_PROP_STATS[sport][stat]}{'' if odds is None else f' ({odds:+g})'} ({label})")
+            pu = clean_units(pe.get("units")) or 1.0
+            if pu != 1:
+                current["props"][key]["units"] = pu
+            saved.append(f"{team} {side.title()} {line:g} {TEAM_PROP_STATS[sport][stat]}{'' if odds is None else f' ({odds:+g})'}{_utext(pu)} ({label})")
             continue
         pid, player = str(pe.get("playerId") or ""), str(pe.get("player") or "").strip()[:60]
         if stat not in PROP_STATS[sport] or side not in ("over", "under") or not isinstance(line, (int, float)) \
@@ -317,7 +377,10 @@ def process(issue):
                                  "team": team, "stat": stat, "line": line, "side": side,
                                  "odds": odds, "reason": str(pe.get("reason") or "").strip()[:600] or None,
                                  "submittedAt": now, "issue": issue.get("number")}
-        saved.append(f"{player} {side.title()} {line:g} {PROP_STATS[sport][stat]}{'' if pid else ' (matched by name at grading)'}{'' if odds is None else f' ({odds:+g})'} ({label})")
+        pu = clean_units(pe.get("units")) or 1.0
+        if pu != 1:
+            current["props"][key]["units"] = pu
+        saved.append(f"{player} {side.title()} {line:g} {PROP_STATS[sport][stat]}{'' if pid else ' (matched by name at grading)'}{'' if odds is None else f' ({odds:+g})'}{_utext(pu)} ({label})")
 
     changed = bool(saved or cleared or scored)
     if changed:

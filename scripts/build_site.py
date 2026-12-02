@@ -28,7 +28,7 @@ from lib import props as props_lib
 from lib import nba_dvp  # noqa: E402
 from lib import nfl_dvp  # noqa: E402
 from lib import team_strength  # noqa: E402
-from lib.picks import game_id, grade, grade_total, is_final, line_for, mine_view, ml_skip, side_of, stats_view, team_for  # noqa: E402
+from lib.picks import game_id, grade, grade_total, is_final, line_for, mine_view, ml_skip, side_of, stake, staked, stats_view, team_for  # noqa: E402
 
 REPO = os.environ.get("GITHUB_REPOSITORY", "danreed001-droid/sport")
 SLATE_FIELDS = [
@@ -939,8 +939,11 @@ def prop_log(mypicks):
                     "k": f"{p.get('player')} {str(p.get('side')).title()} {p.get('line'):g} {sd[2] if sd else p.get('stat')}",
                     "tl": p.get("line"), "o": p.get("odds"), "r": res, "act": p.get("actual"), "why": p.get("reason"),
                     "team": 1 if p.get("kind") == "team" else 0}
+            if stake(p) != 1:
+                play["u"] = stake(p)
             if res in ("W", "L", "P"):
-                play.update({"tr": res, "tp": p.get("profit")})
+                pr = p.get("profit")
+                play.update({"tr": res, "tp": round(pr * stake(p), 2) if isinstance(pr, (int, float)) else pr})
             elif not res:
                 play["pd"] = 1
             out.append(play)
@@ -1079,7 +1082,7 @@ def slate_payload(all_docs, mypicks, slate_date, with_rosters=True):
             entry["bigDog"] = skip == "dog"
             entry["heavyFav"] = skip == "fav"
             if game["final"]:
-                entry["result"] = grade(sport, game, p["side"])
+                entry["result"] = staked(grade(sport, game, p["side"]), stake(p))
         committed[gid] = entry
 
     my_totals = {}
@@ -1087,7 +1090,7 @@ def slate_payload(all_docs, mypicks, slate_date, with_rosters=True):
         entry = dict(t)
         game = next((g for g in slate["sports"].get(t.get("sport"), {}).get("games", []) if g["id"] == gid), None)
         if game and game["final"] and isinstance(t.get("line"), (int, float)):
-            entry["result"] = grade_total(game, t["side"], t["line"], t.get("odds"))
+            entry["result"] = staked(grade_total(game, t["side"], t["line"], t.get("odds")), stake(t))
         my_totals[gid] = entry
 
     return {
@@ -1183,6 +1186,8 @@ def build():
                             play["lt"] = 1   # submitted after the game started (the public Results page leaves it out)
                         if pk.get("reason"):
                             play["why"] = pk["reason"]
+                        if stake(pk) != 1:
+                            play["u"] = stake(pk)
                         # Which models were on your side ("ag") or the other
                         # side ("op") of this game, for the agreement table.
                         live_sides = [(k, s) for k, s in model_sides if s and not story_vetoed(date_str, g, s)]  # sat-out picks don't count
@@ -1209,6 +1214,8 @@ def build():
                         plays.append(play)
                         continue
                     r = grade(sport, gv, side)
+                    if who == "mine":   # your stake: profit x units (W-L unchanged)
+                        r = staked(r, stake(picks_today.get(game_id(sport, date_str, g))))
                     if vetoed:
                         # Not counted anywhere; "sxa"/"sxm" keep what it would have done.
                         play.update({"a": None, "ap": None, "m": None, "mp": None, "x": 0,
@@ -1236,11 +1243,13 @@ def build():
                             "k": f"{mt['side'].title()} {mt['line']:g}", "tl": mt["line"]}
                     if mt.get("reason"):
                         play["why"] = mt["reason"]
+                    if stake(mt) != 1:
+                        play["u"] = stake(mt)
                     lead = lead_minutes(date_str, mt.get("time"), mt.get("submittedAt"))
                     if lead is not None and lead < 0:
                         play["lt"] = 1
                     if final:
-                        r = grade_total(g, mt["side"], mt["line"], mt.get("odds"))
+                        r = staked(grade_total(g, mt["side"], mt["line"], mt.get("odds")), stake(mt))
                         play.update({"tr": r["result"], "tp": r["profit"], "sc": f"{g['awayScore']:g}–{g['homeScore']:g}"})
                     else:
                         play["pd"] = 1

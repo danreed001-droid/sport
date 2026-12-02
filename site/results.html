@@ -65,6 +65,7 @@ td.num,th.num{text-align:right;font-family:'IBM Plex Mono',ui-monospace,monospac
 .chip{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;border:1px solid var(--rule-2);}
 .chip.w{color:var(--ok);border-color:var(--ok);} .chip.l{color:var(--warn);border-color:var(--warn);} .chip.p,.chip.n{color:var(--muted);}
 .tag{display:inline-block;font-size:11px;font-weight:600;padding:0 6px;border-radius:6px;border:1px solid var(--rule-2);color:var(--muted);margin-left:4px;}
+.tag.stk{color:var(--ink);border-color:var(--ink);font-weight:700;}
 .tag.late{color:var(--warn);border-color:var(--warn);}
 .note{font-size:12.5px;color:var(--muted);margin:6px 0 0;}
 .warnbox{border:1px solid var(--warn);border-radius:12px;padding:12px 14px;margin:0 0 12px;background:var(--surface);}
@@ -100,10 +101,10 @@ a{color:var(--accent-ink);}
     return [Math.max(0, c-h), Math.min(1, c+h)];
   }
   function tally(rows){
-    var t = {w:0, l:0, p:0, u:0, n:0};
+    var t = {w:0, l:0, p:0, u:0, n:0, st:0};
     rows.forEach(function(r){
       if(r.result==='W') t.w++; else if(r.result==='L') t.l++; else if(r.result==='P') t.p++; else return;
-      t.n++; t.u += r.units||0;
+      t.n++; t.u += r.units||0; t.st += isNum(r.stake) ? r.stake : 1;
     });
     return t;
   }
@@ -134,11 +135,11 @@ a{color:var(--accent-ink);}
     var mw = mlRows.filter(function(r){ return r.mlResult==='W'; }).length, ml = mlRows.length - mw;
     var mu = mlRows.reduce(function(a,r){ return a + (r.mlUnits||0); }, 0);
     var ci = wilson(ts.w, ts.w+ts.l), n = ts.w+ts.l;
-    var roi = tc.n ? tc.u/tc.n : null;
+    var roi = tc.st ? tc.u/tc.st : null;   // per unit staked (a 2-unit pick risks 2)
     var h = '';
     h += '<div class="tiles">'
       + '<div class="tile"><div class="k">Spread picks</div><div class="v">'+rec(ts)+'</div><div class="s">'+pct(ts.w, n)+' &middot; '+n+' graded</div></div>'
-      + '<div class="tile"><div class="k">Units (spread + over/under)</div><div class="v '+cls(tc.u)+'">'+units(tc.u)+'</div><div class="s">'+(roi===null?'':'ROI '+(roi>=0?'+':'−')+Math.abs(roi*100).toFixed(1)+'% on '+tc.n+' bets')+'</div></div>'
+      + '<div class="tile"><div class="k">Units (spread + over/under)</div><div class="v '+cls(tc.u)+'">'+units(tc.u)+'</div><div class="s">'+(roi===null?'':'ROI '+(roi>=0?'+':'−')+Math.abs(roi*100).toFixed(1)+'% on '+tc.n+' bets'+(Math.abs(tc.st - tc.n) > 0.01 ? ' ('+(Math.round(tc.st*10)/10)+' units staked)' : ''))+'</div></div>'
       + '<div class="tile"><div class="k">Over/under picks</div><div class="v">'+rec(tt)+'</div><div class="s">'+units(tt.u)+'</div></div>'
       + (prp.length ? (function(){ var tp = tally(prp); return '<div class="tile"><div class="k">Props (player &amp; team)</div><div class="v">'+rec(tp)+'</div><div class="s">'+(tp.n ? units(tp.u) : prp.length+' pending')+' &middot; not in the units above</div></div>'; })() : '')
       + (function(){
@@ -156,7 +157,7 @@ a{color:var(--accent-ink);}
     } else h += '<p style="margin:0">No graded spread picks yet.</p>';
     h += '</div>';
     var sports = Object.keys(all.reduce(function(a,r){ a[r.sport]=1; return a; }, {})).sort();
-    h += '<div class="card"><h2>Every pick</h2><p class="sub">Line shown is the line I took (an alternate line is marked, with the posted line it was moved from). <b>vs close</b>: points better (+) or worse (−) than the closing line (an alternate is measured from its posted line). Beating the close over many picks is the best early sign of a real edge.</p>'
+    h += '<div class="card"><h2>Every pick</h2><p class="sub">Units: 1 unit = $100; a pick marked <b>2u</b> was a 2-unit bet, so its units won or lost are doubled (the W-L record counts each pick once). Line shown is the line I took (an alternate line is marked, with the posted line it was moved from). <b>vs close</b>: points better (+) or worse (−) than the closing line (an alternate is measured from its posted line). Beating the close over many picks is the best early sign of a real edge.</p>'
       + '<div class="filters"><label>Sport<select id="fs"><option value="all">All</option>'+sports.map(function(s){ return '<option value="'+s+'"'+(F.sport===s?' selected':'')+'>'+esc(SPORT[s]||s)+'</option>'; }).join('')+'</select></label>'
       + '<label>Type<select id="fk"><option value="all">All</option><option value="side"'+(F.kind==='side'?' selected':'')+'>Spread</option><option value="total"'+(F.kind==='total'?' selected':'')+'>Over/under</option><option value="prop"'+(F.kind==='prop'?' selected':'')+'>Props (player &amp; team)</option></select></label>'
       + '<label>Result<select id="fr"><option value="all">All</option><option value="W"'+(F.result==='W'?' selected':'')+'>Won</option><option value="L"'+(F.result==='L'?' selected':'')+'>Lost</option><option value="pending"'+(F.result==='pending'?' selected':'')+'>Pending</option></select></label></div>';
@@ -168,7 +169,8 @@ a{color:var(--accent-ink);}
       + (shown.map(function(r){
           var chip = r.result==='W' ? '<span class="chip w">Won</span>' : r.result==='L' ? '<span class="chip l">Lost</span>' : r.result==='P' ? '<span class="chip p">Push</span>'
             : r.result==='NS' ? '<span class="chip n" title="No spread was saved with this pick">ML only</span>' : r.result==='void' ? '<span class="chip n">Void</span>' : '<span class="chip n">Pending</span>';
-          var alt = r.alt ? '<span class="tag" title="Alternate line, price estimated">alt line</span>' : '';
+          var alt = (isNum(r.stake) && r.stake !== 1 ? '<span class="tag stk" title="Stake: '+r.stake+' units ($'+Math.round(r.stake*100)+')">'+r.stake+'u</span>' : '')
+            + (r.alt ? '<span class="tag" title="Alternate line, price estimated">alt line</span>' : '');
           var fix = r.note ? '<span class="tag" title="'+esc(r.note)+'">'+(r.voided ? 'voided*' : r.uncounted ? 'not counted*' : r.kind==='prop' ? 'entered by hand*' : 'corrected*')+'</span>' : '';
           var why = r.reason ? '<div class="sub" style="font-size:12px;font-style:italic;white-space:normal">'+esc(r.reason)+'</div>' : '';
           var posted = r.posted ? ' <span class="sub" style="font-size:11.5px">(posted '+esc(r.kind==='total' ? (isNum(r.posted.line)?r.posted.line:'') : sgn(r.posted.spread))+')</span>' : '';
