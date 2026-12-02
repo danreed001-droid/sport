@@ -13,7 +13,8 @@ no halves), matches of clubs that have been on our slates.
 
 Writes data/raw/team_box/<sport>.json:
   {event id: {team: [total yards, turnovers, [yards Q1..], [turnovers Q1..]]}}
-Football rows add a 5th item, [scrimmage plays, successful plays] (success rate,
+Football rows add a 5th item, [scrimmage plays, successful plays, [plays by
+quarter], [successful by quarter]] (success rate,
 the user's ask 2026-12-02: 40% of the yards needed on 1st down, 60% on 2nd, all
 on 3rd/4th; kneels, spikes, two-point tries and penalties left out); games saved
 before it are fetched again once.
@@ -64,7 +65,8 @@ def parse_bball(d, sport):
     """{team: [rebounds, turnovers, [q rebounds], [q turnovers], [FGA, FTA, offensive
     rebounds, turnovers, points]]} from a basketball summary (the 5th item for
     offensive/defensive efficiency, the user's ask 2026-12-02: possessions = FGA -
-    offensive rebounds + turnovers + 0.44 x FTA)."""
+    offensive rebounds + turnovers + 0.44 x FTA), [possessions by period from the
+    play-by-play, raw]]."""
     comp = ((d.get("header") or {}).get("competitions") or [{}])[0]
     if not ((comp.get("status") or {}).get("type") or {}).get("completed"):
         return None
@@ -77,7 +79,8 @@ def parse_bball(d, sport):
         st = {x.get("name"): x.get("displayValue") for x in t.get("statistics") or []}
         out[name] = [_n(st.get("totalRebounds")), _n(st.get("totalTurnovers") or st.get("turnovers")), [0.0] * n, [0] * n,
                      [_att(st.get("fieldGoalsMade-fieldGoalsAttempted")), _att(st.get("freeThrowsMade-freeThrowsAttempted")),
-                      _n(st.get("offensiveRebounds")), _n(st.get("totalTurnovers") or st.get("turnovers")), pts.get(name)]]
+                      _n(st.get("offensiveRebounds")), _n(st.get("totalTurnovers") or st.get("turnovers")), pts.get(name)],
+                     [0.0] * n]
     for p in d.get("plays") or []:
         name = ids.get(str((p.get("team") or {}).get("id")))
         if name not in out:
@@ -88,6 +91,16 @@ def parse_bball(d, sport):
             out[name][2][q] += 1
         if "Turnover" in typ:
             out[name][3][q] += 1
+        # possessions by period (raw play-by-play: FGA - offensive rebounds + turnovers + 0.44 FTA;
+        # build_site.py scales them to the box score's total)
+        if p.get("shootingPlay") and "Free Throw" not in typ:
+            out[name][5][q] += 1
+        elif "Free Throw" in typ:
+            out[name][5][q] += 0.44
+        if "Offensive" in typ and "Rebound" in typ:
+            out[name][5][q] -= 1
+        if "Turnover" in typ:
+            out[name][5][q] += 1
     return out or {"skip": True}
 
 
@@ -195,7 +208,7 @@ def parse(d, sport="nfl"):
     for t in (d.get("boxscore") or {}).get("teams") or []:
         name = (t.get("team") or {}).get("displayName")
         st = {x.get("name"): x.get("displayValue") for x in t.get("statistics") or []}
-        out[name] = [_n(st.get("totalYards")), _n(st.get("turnovers")), [0.0] * 4, [0] * 4, [0, 0]]
+        out[name] = [_n(st.get("totalYards")), _n(st.get("turnovers")), [0.0] * 4, [0] * 4, [0, 0, [0] * 4, [0] * 4]]
     for dr in (d.get("drives") or {}).get("previous") or []:
         off = (dr.get("team") or {}).get("displayName")
         if off not in out:
@@ -209,6 +222,8 @@ def parse(d, sport="nfl"):
                 if ok is not None:
                     out[off][4][0] += 1
                     out[off][4][1] += ok
+                    out[off][4][2][q] += 1
+                    out[off][4][3][q] += ok
             if p.get("isTurnover"):
                 out[off][3][q] += 1
     return out or {"skip": True}
@@ -235,8 +250,16 @@ def main():
         keep = {_norm(n) for n in slate_teams(sport)} if sport in ("ncaab", "soccer") else None
         def missing(eid):  # not saved, or a football/basketball game saved before its 5th item (2026-12-02)
             e = have.get(eid)
-            return e is None or (sport in ("nfl", "cfb", "nba", "ncaab") and isinstance(e, dict) and "skip" not in e
-                                 and any(isinstance(v, list) and len(v) < 5 for v in e.values()))
+            if e is None:
+                return True
+            if not isinstance(e, dict) or "skip" in e:
+                return False
+            rows_ = [v for v in e.values() if isinstance(v, list)]
+            if sport in ("nfl", "cfb"):   # needs [plays, successful, [by quarter], [by quarter]] (2026-12-02)
+                return any(len(v) < 5 or not isinstance(v[4], list) or len(v[4]) < 4 for v in rows_)
+            if sport in ("nba", "ncaab"):  # needs the possession inputs and possessions by period (2026-12-02)
+                return any(len(v) < 6 for v in rows_)
+            return False
         todo = [str(r[4]) for d in sorted(dates) if d >= start for r in dates[d]
                 if len(r) > 6 and r[5] is not None and missing(str(r[4]))
                 and (keep is None or _norm(r[0]) in keep or _norm(r[1]) in keep)]

@@ -519,6 +519,22 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   html.fbsc; `cum` on each SN_ team), draws the running sum of those per-game
   numbers (the user's ask). On phones the toggle wraps to rows of three
   (`.fbtog` flex-wrap).
+  By quarter (2026-12-02, the user's ask): pd_candles row[11] (`_succ_quarters`):
+  football [plays, successful, opponent's plays, its successful] per quarter
+  (archive_team_box.py's 5th item now [plays, successful, [by quarter], [by
+  quarter]]); basketball [possessions, points, points allowed] per period
+  (6th item: the play-by-play's raw possessions per period, scaled to the
+  box-score total; points from the schedule's period scores, OT folded into the
+  last). Every efficiency chart gets a by-quarter (NCAAB by-half) table
+  (`qTable`: summed counts, colored vs the average / 0, defense lower = better),
+  the tap panel lists the game's quarters (`qLine`), and the running-total chart
+  steps through each quarter (contributions sum to the game's net). Backfilled
+  2026: NFL 179, CFB 891, NBA 311, NCAAB 1,035.
+  Totals test (2026-12-02): NBA 2025-26 + this season (1,121 games, overs 47.7%):
+  ratings added, defenses added, expected points (ratings x pace) vs the total --
+  no edge (the "ratings say over" fifth went under 58%, both seasons, p=0.02 of 5
+  tests); a big net-rating mismatch went over 56.4% (p=0.06; 2025-26 58%, this
+  season 52%). NFL 2016-25 success rates vs the total: 46-54% by fifth, nothing.
   Team colors too close to the page background (`needsOutline`: contrast under
   2.6:1, e.g. the Nets' black on the dark theme) get a light outline on the line
   and dots (`.lnhalo`, `circle.lnol`), and their labels use the ink color

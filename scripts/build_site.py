@@ -454,7 +454,10 @@ def pd_candles(slate_date, slate_sports):
                     rows.append([d, r[0] if me else r[1], 2 if str(r[4]) in (_neutral_map().get(sport) or {}) else me, pf, pa, q, sp,
                                  ml, _yards_turnovers(sport, str(r[4]), r[1] if me else r[0], r[0] if me else r[1]),
                                  r[2] if me else r[3],
-                                 _succ_counts(sport, str(r[4]), r[1] if me else r[0], r[0] if me else r[1])])
+                                 _succ_counts(sport, str(r[4]), r[1] if me else r[0], r[0] if me else r[1]),
+                                 _succ_quarters(sport, str(r[4]), r[1] if me else r[0], r[0] if me else r[1],
+                                                (r[8] if me else r[7]) if len(r) > 8 else None,
+                                                (r[7] if me else r[8]) if len(r) > 8 else None)])
             if rows or c0:
                 res[t] = {"c0": round(c0, 1), "a0": round(a0, 1), "r": rows}
         if res:
@@ -583,6 +586,44 @@ def _succ_counts(sport, eid, me, opp):
         gp = round((pa + pb) / 2, 1)
         return [gp, a[4][4], gp, b[4][4]]
     return [a[4][0], a[4][1], b[4][0], b[4][1]]
+
+
+def _fold(periods, n):
+    """Points per period folded to n periods (overtime into the last), else None."""
+    if not periods or len(periods) < n or any(x is None for x in periods):
+        return None
+    out = list(periods[:n])
+    out[-1] += sum(periods[n:])
+    return out
+
+
+def _succ_quarters(sport, eid, me, opp, pf_q, pa_q):
+    """row[11] of pd_candles (the user's ask, 2026-12-02: efficiency by quarter):
+    football [[plays by quarter], [successful], [opponent's plays], [its successful]];
+    basketball [[possessions by period], [points], [points allowed]] -- the
+    play-by-play's possessions per period (both teams averaged) scaled to the game's
+    box-score possessions, points from the schedule's period scores (NBA quarters,
+    NCAAB halves, overtime folded into the last). None when not saved."""
+    if sport not in ("nfl", "cfb", "nba", "ncaab"):
+        return None
+    c = _succ_counts(sport, eid, me, opp)
+    if not c:
+        return None
+    e = _TEAM_BOX.get(sport, {}).get(eid) or {}
+    a, b = e.get(me), e.get(opp)
+    if sport in ("nfl", "cfb"):
+        if len(a[4]) < 4 or len(b[4]) < 4:
+            return None
+        return [a[4][2], a[4][3], b[4][2], b[4][3]]
+    n = 2 if sport == "ncaab" else 4
+    if len(a) < 6 or len(b) < 6:
+        return None
+    pf, pa = _fold(pf_q, n), _fold(pa_q, n)
+    raw = [(x + y) / 2 for x, y in zip(a[5][:n], b[5][:n])]
+    if not pf or not pa or sum(raw) <= 0 or any(v <= 0 for v in raw):
+        return None
+    k = c[0] / sum(raw)
+    return [[round(v * k, 1) for v in raw], pf, pa]
 
 
 def _yards_turnovers(sport, eid, me, opp):
