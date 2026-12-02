@@ -514,6 +514,11 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   below average both count plus): a 5th basketball button (`SN_`/`snChips`,
   `.m-fsn`, html.fbsn; cards without it keep Net rebounds, `.nosn`): each game's
   offensive minus defensive rating, 0 line, season figure by the team's name.
+  Football has it too as Net success (offense success rate minus the rate its
+  defense allowed). A 6th button, Net total / Net success total (`.m-fsc`,
+  html.fbsc; `cum` on each SN_ team), draws the running sum of those per-game
+  numbers (the user's ask). On phones the toggle wraps to rows of three
+  (`.fbtog` flex-wrap).
   Team colors too close to the page background (`needsOutline`: contrast under
   2.6:1, e.g. the Nets' black on the dark theme) get a light outline on the line
   and dots (`.lnhalo`, `circle.lnol`), and their labels use the ink color
