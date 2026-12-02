@@ -542,6 +542,18 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   Home games' bars have a white border (`.hm`, every sport, both views and
   tonight's bar; the user's call), with a thin dark ring on the light theme so
   it shows on a light background; a key in the chart's note.
+  Shared dates (2026-12-02, the user's ask: "align the dates... for each
+  team", then "same for net rating, turnovers and all charts"): the two teams'
+  ATS / win-margin panels use one calendar (`abBuild`: `D0`/`D1` over both
+  teams' games, tonight and next games, so a date is at the same x in both
+  panels; Monday marks `.wkline`/`.wklab`, every other week past 75 days; two
+  games on one day sit half a slot apart). The running-line charts (`lnChart`,
+  every chart it draws) give both teams the same slots: one per date either
+  team played, football one per Tue-Mon week (`o.week`, labelled with the
+  earliest game date in it), each row carrying its date (`d`) and slot (`s`);
+  running charts (`o.cum`) hold flat across a slot the team didn't play, x
+  labels are dates instead of G1, G2, and the tap panel is per slot (only the
+  teams that played). Rows without dates fall back to game order.
 - Slate date picker (2026-11-19, the user's call): the slate bar's "Date" select
   and ‹ › show any past slate as it stood -- games, results, model and your
   picks, props, storylines, trend charts going into that day -- view only
