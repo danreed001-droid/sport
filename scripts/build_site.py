@@ -637,6 +637,66 @@ def _closing(sport, eid):
         return None, None
 
 
+def success_rates(slate_date, slate_sports):
+    """Football success rate (the user's ask, 2026-12-02): {game id: {"lg": league %,
+    "n": teams ranked, "away"/"home": {"name", "g", "off", "offRk", "def", "defRk",
+    "last": [date, opponent, home flag, off %, def %]}}} for NFL and CFB slate games
+    -- this season's games before the slate's date (from H2H_START) in
+    data/raw/team_box/<sport>.json (5th item [plays, successful plays], saved by
+    archive_team_box.py). A successful play gains 40% of the yards needed on 1st
+    down, 60% on 2nd, all of them on 3rd/4th. "def" is the opponents' success rate
+    against the team (lower is better). Ranks among teams with 3+ games (1 = best:
+    highest offense, lowest allowed)."""
+    out = {}
+    for sport in ("nfl", "cfb"):
+        today = (slate_sports.get(sport) or {}).get("games") or []
+        if not today or not slate_date:
+            continue
+        try:
+            with open(os.path.join(store.REPO_ROOT, "data", "raw", "team_box", f"{sport}.json"), encoding="utf-8") as f:
+                box = json.load(f)
+        except (OSError, ValueError):
+            continue
+        start = H2H_START.get(sport, "")
+        T = {}
+        lg = [0, 0]
+        for d, rows in _sched_rows(sport):
+            if not (start <= d < slate_date):
+                continue
+            for r in rows:
+                e = box.get(str(r[4])) or {}
+                a, h = e.get(r[0]), e.get(r[1])
+                if not (isinstance(a, list) and isinstance(h, list) and len(a) > 4 and len(h) > 4
+                        and a[4][0] >= 10 and h[4][0] >= 10):
+                    continue
+                for me, op, flag in ((a, h, 0), (h, a, 1)):
+                    name = r[1] if flag else r[0]
+                    t = T.setdefault(name, {"op": 0, "os": 0, "dp": 0, "ds": 0, "g": 0, "last": None})
+                    t["op"] += me[4][0]; t["os"] += me[4][1]; t["dp"] += op[4][0]; t["ds"] += op[4][1]; t["g"] += 1
+                    t["last"] = [d, r[0] if flag else r[1], flag,
+                                 round(100 * me[4][1] / me[4][0], 1), round(100 * op[4][1] / op[4][0], 1)]
+                lg[0] += a[4][0] + h[4][0]; lg[1] += a[4][1] + h[4][1]
+        if not lg[0]:
+            continue
+        for t in T.values():
+            t["off"], t["def"] = round(100 * t["os"] / t["op"], 1), round(100 * t["ds"] / t["dp"], 1)
+        ranked = [n for n, t in T.items() if t["g"] >= 3]
+        for key, rev in (("off", True), ("def", False)):
+            for i, n in enumerate(sorted(ranked, key=lambda n: T[n][key], reverse=rev)):
+                T[n][key + "Rk"] = i + 1
+        for g in today:
+            names = resolve_teams(sport, slate_date, g.get("away"), g.get("home"))
+            entry = {"lg": round(100 * lg[1] / lg[0], 1), "n": len(ranked)}
+            for side, name in zip(("away", "home"), names):
+                t = T.get(name)
+                if t:
+                    entry[side] = {"name": name, "g": t["g"], "off": t["off"], "def": t["def"],
+                                   "offRk": t.get("offRk"), "defRk": t.get("defRk"), "last": t["last"]}
+            if "away" in entry or "home" in entry:
+                out[g["id"]] = entry
+    return out
+
+
 def head_to_head(all_docs, slate_date, slate_sports):
     """{game id: [[date, away, home, away score, home score, home spread, total], ...]}:
     this season's earlier meetings between each slate game's two teams, from
@@ -965,6 +1025,7 @@ def slate_payload(all_docs, mypicks, slate_date, with_rosters=True):
                                                    for g in (slate.get("sports") or {}).get("ncaab", {}).get("games", [])], "ncaab"),
         "dvpCfb": nfl_dvp.for_slate(slate_date, [(g["id"], g.get("away"), g.get("home"))
                                                  for g in (slate.get("sports") or {}).get("cfb", {}).get("games", [])], "cfb"),
+        "succ": success_rates(slate.get("date"), slate.get("sports") or {}),
         "teamStr": {sp: team_strength.for_slate(slate_date, [(g["id"], g.get("away"), g.get("home"))
                                                              for g in (slate.get("sports") or {}).get(sp, {}).get("games", [])], sp,
                                                 {g["id"]: g.get("injuries") for g in (slate.get("sports") or {}).get(sp, {}).get("games", [])},
@@ -1198,6 +1259,7 @@ def build():
         "dvpNcaab": cur["dvpNcaab"],
         "dvpCfb": cur["dvpCfb"],
         "teamStr": cur["teamStr"],
+        "succ": cur["succ"],
         "slateDates": past_slate_dates(all_docs, slate_date),
         "storyVetoFrom": STORY_VETO_FROM,
         "storyVetoRemoved": STORY_VETO_REMOVED,
