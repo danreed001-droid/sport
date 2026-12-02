@@ -7,7 +7,8 @@ A row:
   moneyline taken, sides only), submitted (UTC ISO), lead (minutes before the
   game's start when submitted; negative = after it started; None if unknown),
   result ("W"|"L"|"P"|None for pending|"NS" no spread saved|"void" game left the slate),
-  units (profit / 100), mlResult / mlUnits / mlCounted (sides only),
+  stake (units bet, 1 = $100; set on the pick sheet), units (profit / 100, so
+  already times the stake), mlResult / mlUnits / mlCounted (sides only),
   alt (an alternate line, price estimated), posted (the posted line it was
   moved from), note (a hand correction, kept visible), voided / uncounted (a pick
   voided at the user's request, or one meant but added after kickoff: listed, never counted),
@@ -25,7 +26,7 @@ import re
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
-from .picks import game_id, grade, grade_total, is_final, mine_view
+from .picks import game_id, grade, grade_total, is_final, mine_view, stake, staked
 
 ET = ZoneInfo("America/New_York")
 TIME = re.compile(r"(\d{1,2}):(\d{2})\s*([AP]M)", re.I)
@@ -114,7 +115,7 @@ def build_results(mypicks, all_docs):
                    "lead": lead_minutes(date_str, p.get("time"), p.get("submittedAt")),
                    "result": None, "units": None, "mlResult": None, "mlUnits": None, "mlCounted": None,
                    "alt": bool(p.get("alt")), "posted": p.get("posted"), "note": p.get("correction"),
-                   "reason": p.get("reason")}
+                   "reason": p.get("reason"), "stake": stake(p)}
             # vs the close: the line taken (the posted one for an alternate) against the closing spread.
             if g is not None and p.get("side") in ("home", "away"):
                 c_sp, _ = _close_row(sport, date_str, g.get("away"), g.get("home"))
@@ -127,7 +128,7 @@ def build_results(mypicks, all_docs):
             if g is None:
                 row["result"] = "void"
             elif is_final(doc, g):
-                r = grade(sport, mine_view(g, p), p["side"])
+                r = staked(grade(sport, mine_view(g, p), p["side"]), stake(p))
                 ats = (r.get("ats") or {}).get("result")
                 # "NS": no spread was saved with the pick, so only its moneyline can be graded.
                 row["result"] = RESULT.get(ats) or ("NS" if (r.get("ml") or {}).get("result") else "void")
@@ -149,7 +150,7 @@ def build_results(mypicks, all_docs):
                    "lead": lead_minutes(date_str, t.get("time"), t.get("submittedAt")),
                    "result": None, "units": None, "mlResult": None, "mlUnits": None, "mlCounted": None,
                    "alt": bool(t.get("alt")), "posted": t.get("posted"), "note": t.get("correction"),
-                   "reason": t.get("reason")}
+                   "reason": t.get("reason"), "stake": stake(t)}
             if g is not None and t.get("side") in ("over", "under"):
                 _, c_tot = _close_row(sport, date_str, g.get("away"), g.get("home"))
                 if c_tot is None and sport == "nba" and _num(g.get("totalsLine")):
@@ -160,7 +161,7 @@ def build_results(mypicks, all_docs):
             if g is None:
                 row["result"] = "void"
             elif is_final(doc, g) and _num(line):
-                r = grade_total(g, t["side"], line, t.get("odds"))
+                r = staked(grade_total(g, t["side"], line, t.get("odds")), stake(t))
                 row["result"], row["units"] = r["result"], round(r["profit"] / 100, 2)
             rows.append(row)
         # Picks voided at the user's request (entered by mistake) stay listed,
@@ -173,7 +174,7 @@ def build_results(mypicks, all_docs):
                              "odds": p.get("spreadOdds"), "ml": p.get("moneyline"), "submitted": p.get("submittedAt") or p.get("addedAt"),
                              "lead": lead_minutes(date_str, p.get("time"), p.get("submittedAt") or p.get("addedAt")),
                              "result": "void", "units": None, "mlResult": None, "mlUnits": None, "mlCounted": None,
-                             "alt": False, "posted": None, "note": p.get("voidNote") or p.get("note"), flag: True})
+                             "alt": False, "posted": None, "note": p.get("voidNote") or p.get("note"), flag: True, "stake": stake(p)})
         # Player props (graded by scripts/grade_props.py from the box score).
         for key, p in sorted((mp.get("props") or {}).items()):
             from lib.props import any_stat_def as stat_def
@@ -185,7 +186,8 @@ def build_results(mypicks, all_docs):
                          "line": p.get("line"), "odds": p.get("odds"), "ml": None, "submitted": p.get("submittedAt"),
                          "lead": lead_minutes(date_str, p.get("time"), p.get("submittedAt")),
                          "result": None if not res else ("void" if res == "void" else res),
-                         "units": round(p["profit"] / 100, 2) if res in ("W", "L", "P") and _num(p.get("profit")) else None,
+                         "units": round(p["profit"] * stake(p) / 100, 2) if res in ("W", "L", "P") and _num(p.get("profit")) else None,
+                         "stake": stake(p),
                          "actual": p.get("actual"), "mlResult": None, "mlUnits": None, "mlCounted": None,
                          "alt": False, "posted": None, "note": p.get("note"), "reason": p.get("reason")})
     rows.sort(key=lambda r: (r["d"], r["submitted"] or "", r["kind"]))
@@ -194,7 +196,7 @@ def build_results(mypicks, all_docs):
 
 def results_csv(rows):
     buf = io.StringIO()
-    cols = ["date", "sport", "game", "type", "pick", "line", "odds",
+    cols = ["date", "sport", "game", "type", "pick", "line", "odds", "stake",
             "result", "units", "moneyline", "moneyline_result", "moneyline_units", "alternate_line", "posted_line", "note",
             "closing_line", "vs_close"]
     w = csv.writer(buf)
@@ -202,7 +204,7 @@ def results_csv(rows):
     for r in rows:
         posted = r.get("posted") or {}
         w.writerow([r["d"], r["sport"], r["game"], {"total": "over/under", "prop": "player prop"}.get(r["kind"], "spread"), r["pick"],
-                    r["line"], r["odds"], r["result"] or "pending", r["units"], r["ml"],
+                    r["line"], r["odds"], f"{r.get('stake') or 1:g}", r["result"] or "pending", r["units"], r["ml"],
                     r["mlResult"], r["mlUnits"], "yes" if r["alt"] else "",
                     posted.get("spread", posted.get("line", "")), r["note"] or "", r.get("close", ""), r.get("clv", "")])
     return buf.getvalue()
