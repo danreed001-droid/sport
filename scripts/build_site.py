@@ -453,7 +453,8 @@ def pd_candles(slate_date, slate_sports):
                     # ESPN's record with the result taken back off for a finished game)
                     rows.append([d, r[0] if me else r[1], 2 if str(r[4]) in (_neutral_map().get(sport) or {}) else me, pf, pa, q, sp,
                                  ml, _yards_turnovers(sport, str(r[4]), r[1] if me else r[0], r[0] if me else r[1]),
-                                 r[2] if me else r[3]])
+                                 r[2] if me else r[3],
+                                 _succ_counts(sport, str(r[4]), r[1] if me else r[0], r[0] if me else r[1])])
             if rows or c0:
                 res[t] = {"c0": round(c0, 1), "a0": round(a0, 1), "r": rows}
         if res:
@@ -556,6 +557,20 @@ def tagged_plays(plays):
 
 
 _TEAM_BOX = {}
+
+
+def _succ_counts(sport, eid, me, opp):
+    """Football row[10] of pd_candles (the user's ask, 2026-12-02): [plays, successful
+    plays, opponent's plays, its successful plays] in one game, from the 5th item of
+    data/raw/team_box/<sport>.json, else None."""
+    if sport not in ("nfl", "cfb"):
+        return None
+    _yards_turnovers(sport, eid, me, opp)   # loads _TEAM_BOX[sport]
+    e = _TEAM_BOX.get(sport, {}).get(eid) or {}
+    a, b = e.get(me), e.get(opp)
+    if not (isinstance(a, list) and isinstance(b, list) and len(a) > 4 and len(b) > 4 and a[4][0] and b[4][0]):
+        return None
+    return [a[4][0], a[4][1], b[4][0], b[4][1]]
 
 
 def _yards_turnovers(sport, eid, me, opp):

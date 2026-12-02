@@ -479,7 +479,7 @@ details.rules-tbl th{color:var(--muted);font-weight:600;}
 .lndet{margin:4px 0 6px;padding:8px 10px;border:1px solid var(--rule-2);border-radius:10px;font-size:12.5px;line-height:1.5;background:var(--surface);} .lndh{font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:3px;}
 .lndr{margin:4px 0;} .lndr i{display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:5px;vertical-align:3px;} .lndr:first-of-type i{background-image:none;} .lndet .pos{color:var(--win);} .lndet .neg{color:var(--loss);} .lnhint{font-size:11px;color:var(--muted);margin:2px 0 4px;}
 .lndet:not([hidden]) + .lnhint{display:none;}
-.m-fto{display:none;} html.fbto .m-fto{display:block;} html.fbto .m-fyds{display:none;} .fbctl{display:flex;justify-content:flex-end;margin:16px 0 -4px;}
+.m-fto,.m-fso,.m-fsd{display:none;} html.fbto .m-fto,html.fbso .m-fso,html.fbsd .m-fsd{display:block;} html.fbto .m-fyds,html.fbso .m-fyds,html.fbsd .m-fyds{display:none;} html.fbso .nosr .m-fyds,html.fbsd .nosr .m-fyds{display:block;} .fbctl{display:flex;justify-content:flex-end;margin:16px 0 -4px;}
 .cdwrap .m-cats{display:none;} html.cdats .cdwrap .m-cats{display:block;} html.cdats .cdwrap .m-cpd{display:none;}
 .cdwrap .at-head{padding-right:330px;}
 @media (max-width:600px){.cdctl{position:static;margin:4px 0 6px;justify-content:flex-start;} .cdwrap .at-head{padding-right:0;}}
@@ -2321,6 +2321,46 @@ footer b{color:var(--ink);}
     };
     var A_ = build('a'), B_ = build('b');
     if(!any) return '';
+    // football success rate (row[10]: [plays, successful, opponent's plays, its successful]): each
+    // team's season success rate after every game vs the league average (DATA.succ), offense
+    // (higher = better) or defense (the opponents' rate against it; drawn as average minus it,
+    // so up = better too)
+    var SRL = kindOf === 'football' && ((DATA.succ || {})[g.id] || {}).lg, srAny = false;
+    var pc = function(v){ return (Math.round(v*10)/10).toFixed(1)+'%'; };
+    var srBuild = function(def){
+      return [[g.away, gc[0]], [g.home, gc[1]]].map(function(tc){
+        var T = C[tc[0]] || {r: []}, p = 0, ok = 0, rows = [], start = null, last = 0, gp = 0;
+        (T.r || []).forEach(function(r){
+          var x = r[10]; if(!x) return;
+          srAny = true;
+          var gp_ = def ? x[2] : x[0], gs_ = def ? x[3] : x[1];
+          if(r[0] >= cutD && start == null) start = last;
+          p += gp_; ok += gs_;
+          var run = 100 * ok / p, v = def ? SRL - run : run - SRL, gm = 100 * gs_ / gp_;
+          if(r[0] >= cutD){
+            gp++;
+            var det = '<span class="muted">'+esc(fmtDay(r[0]))+'</span> '+(r[2]===2?'vs ':r[2]?'vs ':'@ ')+'<b>'+esc(r[1])+'</b>'+(r[9] ? ' <b style="color:'+recShade(r[9], false)+'">('+esc(r[9])+')</b>' : '')+' · '+res(r)+' '+r[3]+'-'+r[4]
+              + '<br><span class="muted">'+(def ? 'opponent\u2019s success rate' : 'success rate')+' this game</span> <b>'+pc(gm)+'</b> ('+gs_+' of '+gp_+' plays)'
+              + ' · <span class="muted">'+(def ? 'its offense' : 'its defense allowed')+' '+pc(100 * (def ? x[1] / x[0] : x[3] / x[2]))+'</span>'
+              + '<br><span class="muted">season after it:</span> '+pc(run)+' ('+f1(v)+' vs the '+pc(SRL)+' average)';
+            rows.push({has: true, pts: [v], v: v, det: det, rec: r[9] || '', tip: tc[0]+' — '+fmtDay(r[0])+' '+(r[2]?'vs ':'@ ')+r[1]+': '+pc(gm)+(def ? ' allowed' : '')+' this game · season '+pc(run)});
+          }
+          last = v;
+        });
+        return {name: tc[0], color: tc[1], start: start == null ? last : start, end: last, rows: rows, note: p ? 'season '+pc(100 * ok / p)+(def ? ' allowed' : '') : ''};
+      });
+    };
+    var SO_ = SRL ? srBuild(false) : null, SD_ = SRL ? srBuild(true) : null;
+    if(!srAny){ SO_ = SD_ = null; }
+    var srChips = function(def){
+      return [[g.away, gc[0]], [g.home, gc[1]]].map(function(tc){
+        var rs = ((C[tc[0]] || {}).r || []).filter(function(r){ return r[10] && r[0] >= cutD; }).slice(-15);
+        if(!rs.length) return '';
+        return '<div class="tochips"><b style="color:'+(needsOutline(tc[1]) ? 'var(--ink)' : tc[1])+'">'+esc(teamAbbr(tc[0]))+'</b>'+rs.map(function(r){
+          var x = r[10], v = 100 * (def ? x[3] / x[2] : x[1] / x[0]), good = def ? v < SRL : v > SRL;
+          return '<span class="'+(Math.abs(v - SRL) < 1 ? 'z' : good ? 'p' : 'n')+'" title="'+esc(fmtDay(r[0])+' '+(r[2]?'vs ':'@ ')+r[1]+': '+pc(v)+(def ? ' allowed' : ''))+'">'+esc(oppShort(sport, r[1]))+' <b>'+Math.round(v)+'%</b></span>'; }).join('')+'</div>';
+      }).join('');
+    };
     // chips for the second stat, and how each team did when it won / lost that count
     var chips = '', notes = '';
     [[g.away, gc[0]], [g.home, gc[1]]].forEach(function(tc){
@@ -2341,12 +2381,21 @@ footer b{color:var(--ink);}
     });
     var cut = cutD ? ' · counted from the season’s start' : '';
     var dots = soc ? 'big dot = each match' : 'big dot = each game, small dots = after each '+QN+(kindOf === 'football' || kindOf === 'bball' ? ' (play-by-play split, scaled to the box score)' : kindOf === 'mlb' ? ' of the game (play-by-play)' : '');
-    var fto = false; try { fto = localStorage.getItem('dl-fbmode') === 'to'; } catch(e){}
-    document.documentElement.classList.toggle('fbto', fto);
-    var tog = '<div class="fbctl"><div class="segctl fbtog" role="group" aria-label="Second trend shows"><button type="button" data-fb="yds" aria-pressed="'+(!fto)+'">'+(soc ? 'Shots on target' : K.a)+'</button><button type="button" data-fb="to" aria-pressed="'+fto+'">'+K.bb+'</button></div></div>';
-    return tog + '<div class="m-fyds">' + lnChart({title: K.a, sub: 'running '+K.asub+' · '+dots+cut, cut: !!cutD, fmt: f0, minSpan: K.minA, teams: A_.teams, table: A_.table, tfmt: f1, soc: soc})
+    var fm = 'yds'; try { fm = localStorage.getItem('dl-fbmode') || 'yds'; } catch(e){}
+    fbMode(fm);
+    var on = function(k){ return fm === k || (!SO_ && k === 'yds' && (fm === 'so' || fm === 'sd')); };
+    var tog = '<div class="fbctl"><div class="segctl fbtog" role="group" aria-label="Second trend shows"><button type="button" data-fb="yds"'+(SO_ ? '' : ' data-alt="1"')+' aria-pressed="'+on('yds')+'">'+(soc ? 'Shots on target' : K.a)+'</button><button type="button" data-fb="to" aria-pressed="'+on('to')+'">'+K.bb+'</button>'
+      + (SO_ ? '<button type="button" data-fb="so" aria-pressed="'+on('so')+'">Off. success</button><button type="button" data-fb="sd" aria-pressed="'+on('sd')+'">Def. success</button>' : '')+'</div></div>';
+    var srNote = '<p class="dvnote">Success rate: the share of plays that gain 40% of the yards needed on 1st down, 60% on 2nd and all of them on 3rd or 4th (kneels, spikes and penalties left out). The line is each team\u2019s season rate after every game against this season\u2019s '+(sport === 'cfb' ? 'saved-game' : 'league')+' average ('+pc(SRL || 0)+'), up = better: on defense that\u2019s the average minus what opponents hit against it. In NFL games 2023-25, a team at 50%+ in a game won 63% of the time and at 55%+ 75%; season-to-date success rate picked winners but didn\u2019t beat the spread (the line already has it). Chips: each game\u2019s rate.</p>';
+    var srOut = SO_ ? '<div class="m-fso">' + lnChart({title: 'Offense success rate', sub: 'season success rate vs the '+pc(SRL)+' average after each game, in points · big dot = each game'+cut, cut: !!cutD, fmt: f1, minSpan: 6, teams: SO_, table: null, tfmt: f1, soc: false, after: srChips(false) + srNote})
+      + '</div><div class="m-fsd">' + lnChart({title: 'Defense success rate', sub: 'average minus the opponents\u2019 season success rate against it after each game, in points (up = better defense) · big dot = each game'+cut, cut: !!cutD, fmt: f1, minSpan: 6, teams: SD_, table: null, tfmt: f1, soc: false, after: srChips(true) + srNote}) + '</div>' : '';
+    return '<div class="fbw'+(SO_ ? '' : ' nosr')+'">' + tog + '<div class="m-fyds">' + lnChart({title: K.a, sub: 'running '+K.asub+' · '+dots+cut, cut: !!cutD, fmt: f0, minSpan: K.minA, teams: A_.teams, table: A_.table, tfmt: f1, soc: soc})
       + '</div><div class="m-fto">' + lnChart({title: K.b, sub: 'running '+K.bsub+' · '+dots+cut, cut: !!cutD, fmt: f0, minSpan: K.minB, teams: B_.teams, table: B_.table, tfmt: f1, soc: soc,
-          after: chips + (notes ? '<ul class="tonotes">'+notes+'</ul>' : '')}) + '</div>';
+          after: chips + (notes ? '<ul class="tonotes">'+notes+'</ul>' : '')}) + '</div>' + srOut + '</div>';
+  }
+  function fbMode(fm){
+    var R = document.documentElement.classList;
+    R.toggle('fbto', fm === 'to'); R.toggle('fbso', fm === 'so'); R.toggle('fbsd', fm === 'sd');
   }
   function cdBuild(sport, g, A, H, ATS){
     var soc = sport==='soccer' || sport==='epl', fb = sport==='nfl' || sport==='cfb';
@@ -3052,7 +3101,7 @@ footer b{color:var(--ink);}
   }
   // ---- slate date picker: past slates (slates/<date>.json) shown view-only ----
   var LATEST = null, VIEW_PAST = false;
-  var SLATE_KEYS = ['slate','myPicks','myTotals','myProps','myScores','atsTrend','ouTrend','atsNext','pdCandles','h2h','rosters','dvp','dvpNfl','dvpNcaab','dvpCfb','teamStr'];
+  var SLATE_KEYS = ['slate','myPicks','myTotals','myProps','myScores','atsTrend','ouTrend','atsNext','pdCandles','h2h','rosters','dvp','dvpNfl','dvpNcaab','dvpCfb','teamStr','succ'];
   function slateDateLabel(d){ return new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric',timeZone:'UTC'}); }
   function slatePicker(){
     var cur = DATA.slate.date, latest = LATEST ? LATEST.slate.date : cur, short = function(d){ return new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'}); };
@@ -3250,8 +3299,9 @@ footer b{color:var(--ink);}
         if(sel){ sel.style.display = same ? 'none' : ''; sel.setAttribute('x1', lh.getAttribute('data-x')); sel.setAttribute('x2', lh.getAttribute('data-x')); } } }
     var fbt = e.target.closest('.fbtog button');
     if(fbt){ var fm = fbt.getAttribute('data-fb'); try { localStorage.setItem('dl-fbmode', fm); } catch(err){}
-      document.documentElement.classList.toggle('fbto', fm === 'to');
-      document.querySelectorAll('.fbtog button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-fb') === fm)); }); }
+      fbMode(fm);
+      document.querySelectorAll('.fbtog button').forEach(function(b){ var k = b.getAttribute('data-fb');
+        b.setAttribute('aria-pressed', String(k === fm || (k === 'yds' && b.hasAttribute('data-alt') && (fm === 'so' || fm === 'sd')))); }); }
     var cdt = e.target.closest('.cdtog button');
     if(cdt){ var cm = cdt.getAttribute('data-cd'); try { localStorage.setItem('dl-cdmode', cm); } catch(err){}
       document.documentElement.classList.toggle('cdats', cm === 'ats');
