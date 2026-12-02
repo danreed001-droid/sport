@@ -13,6 +13,10 @@ no halves), matches of clubs that have been on our slates.
 
 Writes data/raw/team_box/<sport>.json:
   {event id: {team: [total yards, turnovers, [yards Q1..], [turnovers Q1..]]}}
+Football rows add a 5th item, [scrimmage plays, successful plays] (success rate,
+the user's ask 2026-12-02: 40% of the yards needed on 1st down, 60% on 2nd, all
+on 3rd/4th; kneels, spikes, two-point tries and penalties left out); games saved
+before it are fetched again once.
 Totals are ESPN's box score (`totalYards`, `turnovers`). The quarter split
 comes from the play-by-play: each offensive play's yards (rushes, passes,
 sacks; not kicks, returns or penalties) and each turnover, credited to the
@@ -145,6 +149,23 @@ def slate_teams(sport):
     return names
 
 
+def _success(p):
+    """1 when a scrimmage play gained 40% of the yards needed on 1st down, 60% on
+    2nd, all of them on 3rd/4th (a touchdown always), 0 when not, None for plays
+    that don't count (kneels, spikes, two-point tries, no down)."""
+    txt = (p.get("text") or "").lower()
+    if "kneel" in txt or "spike" in txt or "two-point" in txt or "two point" in txt:
+        return None
+    st = p.get("start") or {}
+    down, dist = st.get("down"), st.get("distance")
+    if not down or down < 1 or dist is None:
+        return None
+    if p.get("scoringPlay") and "touchdown" in txt and "return" not in (((p.get("type") or {}).get("text")) or "").lower():
+        return 1
+    need = {1: 0.4, 2: 0.6}.get(down, 1.0) * float(dist)
+    return 1 if float(p.get("statYardage") or 0) >= need else 0
+
+
 def parse(d, sport="nfl"):
     if sport in ("nba", "ncaab"):
         return parse_bball(d, sport)
@@ -160,7 +181,7 @@ def parse(d, sport="nfl"):
     for t in (d.get("boxscore") or {}).get("teams") or []:
         name = (t.get("team") or {}).get("displayName")
         st = {x.get("name"): x.get("displayValue") for x in t.get("statistics") or []}
-        out[name] = [_n(st.get("totalYards")), _n(st.get("turnovers")), [0.0] * 4, [0] * 4]
+        out[name] = [_n(st.get("totalYards")), _n(st.get("turnovers")), [0.0] * 4, [0] * 4, [0, 0]]
     for dr in (d.get("drives") or {}).get("previous") or []:
         off = (dr.get("team") or {}).get("displayName")
         if off not in out:
@@ -170,6 +191,10 @@ def parse(d, sport="nfl"):
             typ = (p.get("type") or {}).get("text") or ""
             if typ in OFFENSE and not p.get("isPenalty"):
                 out[off][2][q] += float(p.get("statYardage") or 0)
+                ok = _success(p)
+                if ok is not None:
+                    out[off][4][0] += 1
+                    out[off][4][1] += ok
             if p.get("isTurnover"):
                 out[off][3][q] += 1
     return out or {"skip": True}
@@ -191,8 +216,12 @@ def main():
         except (OSError, ValueError):
             continue
         keep = {_norm(n) for n in slate_teams(sport)} if sport in ("ncaab", "soccer") else None
+        def missing(eid):  # not saved, or a football game saved before success rate (2026-12-02)
+            e = have.get(eid)
+            return e is None or (sport in ("nfl", "cfb") and isinstance(e, dict) and "skip" not in e
+                                 and any(isinstance(v, list) and len(v) < 5 for v in e.values()))
         todo = [str(r[4]) for d in sorted(dates) if d >= start for r in dates[d]
-                if len(r) > 6 and r[5] is not None and str(r[4]) not in have
+                if len(r) > 6 and r[5] is not None and missing(str(r[4]))
                 and (keep is None or _norm(r[0]) in keep or _norm(r[1]) in keep)]
         got = 0
         for eid in todo[:MAX_FETCH]:
