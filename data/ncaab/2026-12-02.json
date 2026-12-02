@@ -4,15 +4,819 @@
   "sport": "ncaab",
   "scored": false,
   "generatedAt": "2026-12-02T16:26:13Z",
-  "auditChanges": ["ncaab: Minnesota @ Michigan State — scoring margin corrected to favor Michigan State (PD/g +13.52 vs +8.88); tally 1-0 -> 0-1, Second Opinion still a pass", "ncaab: Ohio State @ Nebraska — Second Opinion lean on Nebraska withdrawn; a 0-3 tally is a lead of 3, which the model's rules score as a pass"],
+  "auditChanges": [
+    "ncaab: Minnesota @ Michigan State \u2014 scoring margin corrected to favor Michigan State (PD/g +13.52 vs +8.88); tally 1-0 -> 0-1, Second Opinion still a pass",
+    "ncaab: Ohio State @ Nebraska \u2014 Second Opinion lean on Nebraska withdrawn; a 0-3 tally is a lead of 3, which the model's rules score as a pass"
+  ],
   "auditedAt": "2026-12-02T17:00:00Z",
   "games": [
-    {"altCategoryTally":"0-1","altConfidence":"pass","altCorrect":null,"altCover":null,"altPick":null,"altReasons":["Scoring margin: Michigan State PD/g +13.52 vs Minnesota +8.88 — favors Michigan State Spartans","Form: Minnesota (7-1, first year under new coach Niko Medved) already beat then-ranked Indiana in its Big Ten debut; Michigan State also a solid 6-1 — both clearly playing well, no clear separation — neutral","Rest: no back-to-back found for either team — neutral","Travel: no unusual travel noted for either team — neutral","Injuries/Lineup: no injuries reported for either team — neutral","Motivation/Spot: early-season Big Ten measuring-stick game, no rivalry/revenge angle found — neutral","Venue/Crowd: Michigan State home (Breslin Center), no extraordinary crowd factor found — neutral","Market: no public bet-split or notable line-movement data found for this game — neutral","Matchup splits: no specific verified stylistic mismatch found — neutral"],"altReturn":null,"altSpreadReturn":null,"auditNote":"stat lines corrected to the archived Sports Reference ledger inputs; scoring margin actually favors Michigan State; tally 1-0 -> 0-1, still a pass.","away":"Minnesota Golden Gophers","awayMoneyline":310,"awayPDpg":8.88,"awayRank":null,"awayScore":null,"awaySpread":8.5,"awaySpreadOdds":-112,"confidence":"skip","correct":null,"gameTotal":138.5,"gameTotalOverOdds":-109,"gameTotalUnderOdds":-111,"home":"Michigan State Spartans","homeMoneyline":-395,"homePDpg":13.52,"homeRank":8,"homeScore":null,"homeSpread":-8.5,"homeSpreadOdds":-108,"lineMove":{"checked":"2026-12-02T17:07:28+00:00","ml":{"away":[425.0,295.0],"home":[-575.0,-375.0]},"spread":[-10.5,-7.5],"total":[139.5,138.5]},"offGap":10.16,"pick":null,"pickCover":null,"pickReturn":null,"pickSpreadReturn":null,"skipReason":"off-gap","skipped":true,"statLines":["PD/g +8.88 vs +13.52 (2026-27, 50/50 early-season blend)","AdjOE 116.3 vs 121.2 (82.4 vs 92.6 pct of 365 — gap 10.16); AdjDE 97.2 (rank 37) vs 93.9 (rank 23)","No injuries reported for either team"],"storylines":[{"against":false,"fact":"Michigan State lost to Minnesota 73-76 last season (2026-02-04).","key":"last_season_grudge","leanPct":52.5,"leans":"Michigan State Spartans","live":"20-14","name":"Last year's grudge","pct":52.5,"record":"1425-1288","says":"back","team":"Michigan State Spartans","unit":"ATS","weight":1},{"against":false,"fact":"Michigan State beat Arkansas 70-67 last time out.","key":"close_call","leanPct":53.6,"leans":"Minnesota Golden Gophers","live":"11-6","name":"Close call","pct":53.6,"record":"655-568","says":"fade","team":"Michigan State Spartans","unit":"ATS","weight":1},{"against":true,"fact":"Minnesota's first conference game; it's a +8.5 underdog.","key":"conf_opener_dog","leanPct":54.3,"leans":"Michigan State Spartans","live":"1-1","name":"Conference-opener underdog","pct":45.7,"record":"101-120","says":"back","team":"Minnesota Golden Gophers","unit":"ATS","weight":1},{"against":false,"fact":"Minnesota's first game back from neutral-site games.","key":"mte_hangover","leanPct":52.7,"leans":"Michigan State Spartans","live":"4-6","name":"Tournament-trip hangover","pct":52.7,"record":"128-115","says":"fade","team":"Minnesota Golden Gophers","unit":"ATS","weight":1}],"time":"6:30 PM ET"},
-    {"altCategoryTally":"0-3","altConfidence":"pass","altCorrect":null,"altCover":null,"altPick":null,"altReasons":["Scoring margin: Kentucky PD/g +4.4 vs Virginia +21.2 — favors Virginia Cavaliers","Form: Kentucky reported to be in disarray under Mark Pope (blown out by Gonzaga, reports of benchings/dysfunction) despite a loaded transfer-portal roster; Virginia is undefeated at 9-0 and already beat a ranked Arkansas team — favors Virginia Cavaliers","Matchup splits: Virginia's reported balanced attack (5 players in double figures vs Arkansas) against a Kentucky team struggling to generate offense within its own sets — favors Virginia Cavaliers","Rest: no back-to-back found for either team — neutral","Travel: no unusual travel noted for either team — neutral","Injuries/Lineup: no injuries reported for either team — neutral","Motivation/Spot: this is an SEC/ACC Challenge national-TV showcase game for both programs — notable stage, but no directional edge — neutral","Venue/Crowd: Virginia home (John Paul Jones Arena), no extraordinary crowd factor beyond standard home court found — neutral","Market: no public bet-split or notable line-movement data found for this game — neutral"],"altReturn":null,"altSpreadReturn":null,"auditNote":"stat lines corrected to the archived Sports Reference ledger inputs.","away":"Kentucky Wildcats","awayMoneyline":675,"awayPDpg":5.3,"awayRank":null,"awayScore":null,"awaySpread":13.5,"awaySpreadOdds":-111,"confidence":"skip","correct":null,"gameTotal":154.5,"gameTotalOverOdds":-105,"gameTotalUnderOdds":-115,"home":"Virginia Cavaliers","homeMoneyline":-1050,"homePDpg":16.41,"homeRank":2,"homeScore":null,"homeSpread":-13.5,"homeSpreadOdds":-108,"lineMove":{"checked":"2026-12-02T15:11:46+00:00","ml":{"away":[600.0,650.0],"home":[-900.0,-1000.0]},"spread":[-13.5,-13.5],"total":[153.5,154.5]},"offGap":6.32,"pick":null,"pickCover":null,"pickReturn":null,"pickSpreadReturn":null,"skipReason":"off-gap","skipped":true,"statLines":["PD/g +5.30 vs +16.41 (2026-27, 50/50 early-season blend)","AdjOE 119.5 vs 125.1 (90.7 vs 97.0 pct of 365 — gap 6.32); AdjDE 100.0 (rank 62) vs 94.9 (rank 26)","No injuries reported for either team; Kentucky dealing with reported roster/rotation turmoil under Mark Pope"],"storylines":[{"against":false,"fact":"Virginia's first game back from neutral-site games (Battle 4 Atlantis - Signature Series).","key":"mte_hangover","leanPct":52.7,"leans":"Kentucky Wildcats","live":"4-6","name":"Tournament-trip hangover","pct":52.7,"record":"128-115","says":"fade","team":"Virginia Cavaliers","unit":"ATS","weight":1},{"against":false,"fact":"Kentucky lost to Wichita State 71-73 in overtime last time out.","key":"ot_loser","leanPct":54.6,"leans":"Kentucky Wildcats","live":"2-1","name":"Overtime heartbreak","pct":54.6,"record":"153-127","says":"back","team":"Kentucky Wildcats","unit":"ATS","weight":1}],"time":"7:15 PM ET"},
-    {"altCategoryTally":"2-0","altConfidence":"pass","altCorrect":null,"altCover":null,"altPick":null,"altReasons":["Scoring margin: Vanderbilt PD/g +29.4 (nation's 2nd-best mark) vs Notre Dame +15.2 — favors Vanderbilt Commodores","Form: Vanderbilt is undefeated at 8-0 and described nationally as 'no fluke' (#12 AP); Notre Dame is a solid but unranked 8-1 — favors Vanderbilt Commodores","Rest: no back-to-back found for either team — neutral","Travel: no unusual travel noted for either team — neutral","Injuries/Lineup: no injuries reported for either team — neutral","Motivation/Spot: SEC/ACC Challenge national showcase game, no directional edge found — neutral","Venue/Crowd: Notre Dame home, no extraordinary crowd factor found — neutral","Market: no public bet-split or notable line-movement data found for this game — neutral","Matchup splits: no specific verified stylistic mismatch found beyond the efficiency gap already captured — neutral"],"altReturn":null,"altSpreadReturn":null,"auditNote":"stat lines corrected to the archived Sports Reference ledger inputs.","away":"Vanderbilt Commodores","awayMoneyline":-270,"awayPDpg":20.06,"awayRank":12,"awayScore":null,"awaySpread":-6.5,"awaySpreadOdds":-102,"confidence":"skip","correct":null,"gameTotal":152.5,"gameTotalOverOdds":-105,"gameTotalUnderOdds":-115,"home":"Notre Dame Fighting Irish","homeMoneyline":220,"homePDpg":7.18,"homeRank":null,"homeScore":null,"homeSpread":6.5,"homeSpreadOdds":-118,"lineMove":{"checked":"2026-12-02T16:06:42+00:00","ml":{"away":[-375.0,-245.0],"home":[295.0,200.0]},"spread":[7.5,5.5],"total":[152.5,152.5]},"offGap":10.16,"pick":null,"pickCover":null,"pickReturn":null,"pickSpreadReturn":null,"skipReason":"off-gap","skipped":true,"statLines":["PD/g +20.06 vs +7.18 (2026-27, 50/50 early-season blend)","AdjOE 126.2 vs 118.8 (98.6 vs 88.5 pct of 365 — gap 10.16); AdjDE 90.7 (rank 9) vs 103.1 (rank 98)","No injuries reported for either team"],"storylines":[{"against":false,"fact":"#12 Vanderbilt plays at Notre Dame on a Wednesday.","key":"midweek_road","leanPct":53.8,"leans":"Notre Dame Fighting Irish","live":"4-7","name":"School night on the road","pct":53.8,"record":"635-546","says":"fade","team":"Vanderbilt Commodores","unit":"ATS","weight":1},{"against":false,"fact":"#12 Vanderbilt plays a non-conference game at Notre Dame.","key":"nonconf_road","leanPct":54.3,"leans":"Notre Dame Fighting Irish","live":"7-8","name":"Non-conference road trip","pct":54.3,"record":"207-174","says":"fade","team":"Vanderbilt Commodores","unit":"ATS","weight":1}],"time":"7:15 PM ET"},
-    {"altCategoryTally":"0-3","altConfidence":"pass","altCorrect":null,"altCover":null,"altPick":null,"altReasons":["Scoring margin: Central Arkansas PD/g -3.2 vs Houston +25.0 — favors Houston Cougars","Form: Houston is 8-0 and a preseason national-title contender, with coach Kelvin Sampson recently reaching his 800th career win; Central Arkansas is 5-3 and far outclassed on efficiency — favors Houston Cougars","Venue/Crowd: Houston's home environment is reported as a notable strength for the program — favors Houston Cougars","Rest: no back-to-back found for either team — neutral","Travel: standard non-conference buy-game travel for Central Arkansas, nothing extreme noted — neutral","Injuries/Lineup: no injuries reported for either team — neutral","Motivation/Spot: a standard non-conference buy game for Houston, no lookahead or letdown signal found — neutral","Market: no public bet-split or notable line-movement data found for this game — neutral","Matchup splits: an across-the-board scale and efficiency mismatch, but no granular stylistic report found beyond what scoring margin and efficiency already capture — neutral"],"altReturn":null,"altSpreadReturn":null,"auditNote":"stat lines corrected to the archived Sports Reference ledger inputs.","away":"Central Arkansas Bears","awayMoneyline":28500,"awayPDpg":9.69,"awayRank":null,"awayScore":null,"awaySpread":32.5,"awaySpreadOdds":-108,"confidence":"solid","correct":null,"gameTotal":142.5,"gameTotalOverOdds":-113,"gameTotalUnderOdds":-107,"home":"Houston Cougars","homeMoneyline":-28571,"homePDpg":19.77,"homeRank":1,"homeScore":null,"homeSpread":-32.5,"homeSpreadOdds":-112,"lineMove":{"checked":"2026-12-02T15:11:46+00:00","ml":{},"spread":[-33.5,-32.5],"total":[142.5,142.5]},"offGap":46.43,"pick":"Houston Cougars","pickCover":null,"pickReturn":null,"pickSpreadReturn":null,"skipReason":null,"skipped":false,"statLines":["PD/g +9.69 vs +19.77 (2026-27, 50/50 early-season blend)","AdjOE 105.8 vs 126.4 (52.5 vs 98.9 pct of 365 — gap 46.43); AdjDE 105.9 (rank 128) vs 85.9 (rank 2) — screen 2 not triggered, Houston's defense is far better, not worse","No injuries reported for either team"],"storylines":[{"against":true,"fact":"#1 Houston is a -32.5 favorite.","key":"top5_huge","leanPct":53.5,"leans":"Houston Cougars","live":"12-6","name":"Top-5 laying 25","pct":46.5,"record":"107-123","says":"fade","team":"Houston Cougars","unit":"ATS","weight":1}],"time":"8:00 PM ET"},
-    {"altCategoryTally":"0-3","altConfidence":"pass","altCorrect":null,"altCover":null,"altPick":null,"altReasons":["Scoring margin: Ohio State PD/g +8.94 vs Nebraska +17.48 — favors Nebraska Cornhuskers","Form: Nebraska is off to the best start in program history (7-0), climbing toward the top 10 nationally after being picked just 14th in the preseason Big Ten poll — the Fred Hoiberg era validated; Ohio State is a modest 5-3 — favors Nebraska Cornhuskers","Venue/Crowd: Pinnacle Bank Arena is reported as an exceptionally loud, charged environment this season given the program's historic rise — favors Nebraska Cornhuskers","Rest: no back-to-back found for either team — neutral","Travel: no unusual travel noted for either team — neutral","Injuries/Lineup: no injuries reported for either team — neutral","Motivation/Spot: no specific letdown/lookahead trap reported for Nebraska despite the hype; no rivalry/revenge angle found — neutral","Market: no public bet-split or notable line-movement data found for this game — neutral","Matchup splits: no specific verified stylistic mismatch found beyond the efficiency gap already captured — neutral"],"altReturn":null,"altSpreadReturn":null,"auditNote":"stat lines corrected to the archived Sports Reference ledger inputs; tally 0-3 is a lead of 3, which the rules make a pass, not a lean.","away":"Ohio State Buckeyes","awayMoneyline":285,"awayPDpg":8.94,"awayRank":null,"awayScore":null,"awaySpread":7.5,"awaySpreadOdds":-108,"confidence":"skip","correct":null,"gameTotal":151.5,"gameTotalOverOdds":-110,"gameTotalUnderOdds":-110,"home":"Nebraska Cornhuskers","homeMoneyline":-360,"homePDpg":17.48,"homeRank":18,"homeScore":null,"homeSpread":-7.5,"homeSpreadOdds":-112,"lineMove":{"checked":"2026-12-02T15:11:46+00:00","ml":{"away":[310.0,275.0],"home":[-395.0,-345.0]},"spread":[-8.5,-7.5],"total":[151.5,151.5]},"offGap":0.27,"pick":null,"pickCover":null,"pickReturn":null,"pickSpreadReturn":null,"skipReason":"off-gap","skipped":true,"statLines":["PD/g +8.94 vs +17.48 (2026-27, 50/50 early-season blend)","AdjOE 122.7 vs 122.7 (94.0 vs 94.2 pct of 365 — gap 0.27); AdjDE 100.2 (rank 64) vs 92.3 (rank 14)","No injuries reported for either team"],"storylines":[{"against":false,"fact":"Ohio State lost to Nebraska 69-72 last season (2026-01-05).","key":"last_season_grudge","leanPct":52.5,"leans":"Ohio State Buckeyes","live":"20-14","name":"Last year's grudge","pct":52.5,"record":"1425-1288","says":"back","team":"Ohio State Buckeyes","unit":"ATS","weight":1},{"against":true,"fact":"Ohio State's first conference game; it's a +7.5 underdog.","key":"conf_opener_dog","leanPct":54.3,"leans":"Nebraska Cornhuskers","live":"1-1","name":"Conference-opener underdog","pct":45.7,"record":"101-120","says":"back","team":"Ohio State Buckeyes","unit":"ATS","weight":1}],"time":"8:30 PM ET"},
-    {"altCategoryTally":"0-1","altConfidence":"pass","altCorrect":null,"altCover":null,"altPick":null,"altReasons":["Scoring margin: Alabama PD/g +13.0 vs Miami +23.9 — favors Miami Hurricanes","Form: Miami is 7-2 in Jai Lucas's first year, including a notable loss to then-#10 Florida; Alabama is a similarly solid 6-2 under Nate Oats — no clear separation beyond the scoring-margin gap already captured — neutral","Rest: no back-to-back found for either team — neutral","Travel: no unusual travel noted for either team — neutral","Injuries/Lineup: no injuries reported for either team — neutral","Motivation/Spot: SEC/ACC Challenge national showcase game, no directional edge found — neutral","Venue/Crowd: Miami home, no extraordinary crowd factor found — neutral","Market: no public bet-split or notable line-movement data found for this game — neutral","Matchup splits: no specific verified stylistic mismatch found — neutral"],"altReturn":null,"altSpreadReturn":null,"auditNote":"stat lines corrected to the archived Sports Reference ledger inputs.","away":"Alabama Crimson Tide","awayMoneyline":220,"awayPDpg":10.73,"awayRank":24,"awayScore":null,"awaySpread":5.5,"awaySpreadOdds":-103,"confidence":"skip","correct":null,"gameTotal":169.5,"gameTotalOverOdds":-105,"gameTotalUnderOdds":-115,"home":"Miami Hurricanes","homeMoneyline":-270,"homePDpg":17.07,"homeRank":20,"homeScore":null,"homeSpread":-5.5,"homeSpreadOdds":-117,"lineMove":{"checked":"2026-12-02T17:07:29+00:00","ml":{"away":[245.0,210.0],"home":[-305.0,-258.0]},"spread":[-6.5,-5.5],"total":[171.5,169.5]},"offGap":11.26,"pick":null,"pickCover":null,"pickReturn":null,"pickSpreadReturn":null,"skipReason":"off-gap","skipped":true,"statLines":["PD/g +10.73 vs +17.07 (2026-27, 50/50 early-season blend)","AdjOE 126.0 vs 118.3 (98.1 vs 86.8 pct of 365 — gap 11.26); AdjDE 99.0 (rank 54) vs 91.6 (rank 13)","No injuries reported for either team"],"storylines":[{"against":false,"fact":"#24 Alabama plays at Miami on a Wednesday.","key":"midweek_road","leanPct":53.8,"leans":"Miami Hurricanes","live":"4-7","name":"School night on the road","pct":53.8,"record":"635-546","says":"fade","team":"Alabama Crimson Tide","unit":"ATS","weight":1},{"against":true,"fact":"#24 Alabama is a +5.5 underdog at Miami.","key":"ranked_road_dog","leanPct":53.4,"leans":"Miami Hurricanes","live":"5-1","name":"Disrespected on the road","pct":46.6,"record":"451-516","says":"back","team":"Alabama Crimson Tide","unit":"ATS","weight":1},{"against":false,"fact":"#24 Alabama plays a non-conference game at Miami.","key":"nonconf_road","leanPct":54.3,"leans":"Miami Hurricanes","live":"7-8","name":"Non-conference road trip","pct":54.3,"record":"207-174","says":"fade","team":"Alabama Crimson Tide","unit":"ATS","weight":1},{"against":false,"fact":"#24 Alabama's first true road game of the season.","key":"first_road","leanPct":53.7,"leans":"Miami Hurricanes","live":"7-6","name":"Leaving home","pct":53.7,"record":"137-118","says":"fade","team":"Alabama Crimson Tide","unit":"ATS","weight":1},{"against":false,"fact":"Alabama lost to Miami 81-87 on 2026-11-27.","key":"revenge","leanPct":53.0,"leans":"Alabama Crimson Tide","live":"0-0","name":"The rematch","pct":53.0,"record":"723-642","says":"back","team":"Alabama Crimson Tide","unit":"ATS","weight":1}],"time":"9:15 PM ET"},
-    {"altCategoryTally":"0-2","altConfidence":"pass","altCorrect":null,"altCover":null,"altPick":null,"altReasons":["Scoring margin: Washington PD/g +6.0 vs USC +24.5 — favors USC Trojans","Form: USC is 7-1 in Eric Musselman's first Big Ten season, including a program-record 122-46 blowout win this year; Washington is a solid 6-2 — favors USC Trojans","Rest: no back-to-back found for either team — neutral","Travel: Washington's trip to Los Angeles stays in the same time zone, nothing extreme — neutral","Injuries/Lineup: no injuries reported for either team — neutral","Motivation/Spot: both are former Pac-12 programs now reunited in the Big Ten, a mild legacy undertone, but no explicit revenge/rivalry framing was found in current coverage — neutral","Venue/Crowd: USC home (Galen Center), no extraordinary crowd factor found — neutral","Market: no public bet-split or notable line-movement data found for this game — neutral","Matchup splits: no specific verified stylistic mismatch found beyond the efficiency gap already captured — neutral"],"altReturn":null,"altSpreadReturn":null,"auditNote":"stat lines corrected to the archived Sports Reference ledger inputs.","away":"Washington Huskies","awayMoneyline":800,"awayPDpg":6.68,"awayRank":null,"awayScore":null,"awaySpread":14.5,"awaySpreadOdds":-110,"confidence":"skip","correct":null,"gameTotal":151.5,"gameTotalOverOdds":-108,"gameTotalUnderOdds":-112,"home":"USC Trojans","homeMoneyline":-1350,"homePDpg":12.58,"homeRank":22,"homeScore":null,"homeSpread":-14.5,"homeSpreadOdds":-110,"lineMove":{"checked":"2026-12-02T14:16:13+00:00","ml":{"away":[550.0,800.0],"home":[-800.0,-1350.0]},"spread":[-12.5,-14.5],"total":[152.5,151.5]},"offGap":13.19,"pick":null,"pickCover":null,"pickReturn":null,"pickSpreadReturn":null,"skipReason":"off-gap","skipped":true,"statLines":["PD/g +6.68 vs +12.58 (2026-27, 50/50 early-season blend)","AdjOE 113.1 vs 118.8 (74.2 vs 87.4 pct of 365 — gap 13.19); AdjDE 101.6 (rank 82) vs 95.2 (rank 27)","No injuries reported for either team"],"storylines":[{"against":false,"fact":"USC lost to Washington 79-83 last season (2026-03-11).","key":"last_season_grudge","leanPct":52.5,"leans":"USC Trojans","live":"20-14","name":"Last year's grudge","pct":52.5,"record":"1425-1288","says":"back","team":"USC Trojans","unit":"ATS","weight":1},{"against":false,"fact":"USC's first game back from neutral-site games (Acrisure Series).","key":"mte_hangover","leanPct":52.7,"leans":"Washington Huskies","live":"4-6","name":"Tournament-trip hangover","pct":52.7,"record":"128-115","says":"fade","team":"USC Trojans","unit":"ATS","weight":1},{"against":true,"fact":"Washington's first conference game; it's a +14.5 underdog.","key":"conf_opener_dog","leanPct":54.3,"leans":"USC Trojans","live":"1-1","name":"Conference-opener underdog","pct":45.7,"record":"101-120","says":"back","team":"Washington Huskies","unit":"ATS","weight":1}],"time":"10:30 PM ET"}
+    {
+      "altCategoryTally": "0-1",
+      "altConfidence": "pass",
+      "altCorrect": null,
+      "altCover": null,
+      "altPick": null,
+      "altReasons": [
+        "Scoring margin: Michigan State PD/g +13.52 vs Minnesota +8.88 \u2014 favors Michigan State Spartans",
+        "Form: Minnesota (7-1, first year under new coach Niko Medved) already beat then-ranked Indiana in its Big Ten debut; Michigan State also a solid 6-1 \u2014 both clearly playing well, no clear separation \u2014 neutral",
+        "Rest: no back-to-back found for either team \u2014 neutral",
+        "Travel: no unusual travel noted for either team \u2014 neutral",
+        "Injuries/Lineup: no injuries reported for either team \u2014 neutral",
+        "Motivation/Spot: early-season Big Ten measuring-stick game, no rivalry/revenge angle found \u2014 neutral",
+        "Venue/Crowd: Michigan State home (Breslin Center), no extraordinary crowd factor found \u2014 neutral",
+        "Market: no public bet-split or notable line-movement data found for this game \u2014 neutral",
+        "Matchup splits: no specific verified stylistic mismatch found \u2014 neutral"
+      ],
+      "altReturn": null,
+      "altSpreadReturn": null,
+      "auditNote": "stat lines corrected to the archived Sports Reference ledger inputs; scoring margin actually favors Michigan State; tally 1-0 -> 0-1, still a pass.",
+      "away": "Minnesota Golden Gophers",
+      "awayMoneyline": 310,
+      "awayPDpg": 8.88,
+      "awayRank": null,
+      "awayScore": null,
+      "awaySpread": 8.5,
+      "awaySpreadOdds": -112,
+      "confidence": "skip",
+      "correct": null,
+      "gameTotal": 138.5,
+      "gameTotalOverOdds": -109,
+      "gameTotalUnderOdds": -111,
+      "home": "Michigan State Spartans",
+      "homeMoneyline": -395,
+      "homePDpg": 13.52,
+      "homeRank": 8,
+      "homeScore": null,
+      "homeSpread": -8.5,
+      "homeSpreadOdds": -108,
+      "lineMove": {
+        "checked": "2026-12-02T17:07:28+00:00",
+        "ml": {
+          "away": [
+            425.0,
+            295.0
+          ],
+          "home": [
+            -575.0,
+            -375.0
+          ]
+        },
+        "spread": [
+          -10.5,
+          -7.5
+        ],
+        "total": [
+          139.5,
+          138.5
+        ]
+      },
+      "offGap": 10.16,
+      "pick": null,
+      "pickCover": null,
+      "pickReturn": null,
+      "pickSpreadReturn": null,
+      "skipReason": "off-gap",
+      "skipped": true,
+      "statLines": [
+        "PD/g +8.88 vs +13.52 (2026-27, 50/50 early-season blend)",
+        "AdjOE 116.3 vs 121.2 (82.4 vs 92.6 pct of 365 \u2014 gap 10.16); AdjDE 97.2 (rank 37) vs 93.9 (rank 23)",
+        "No injuries reported for either team"
+      ],
+      "storylines": [
+        {
+          "against": false,
+          "fact": "Michigan State lost to Minnesota 73-76 last season (2026-02-04).",
+          "key": "last_season_grudge",
+          "leanPct": 52.5,
+          "leans": "Michigan State Spartans",
+          "live": "20-14",
+          "name": "Last year's grudge",
+          "pct": 52.5,
+          "record": "1425-1288",
+          "says": "back",
+          "team": "Michigan State Spartans",
+          "unit": "ATS",
+          "weight": 1
+        },
+        {
+          "against": false,
+          "fact": "Michigan State beat Arkansas 70-67 last time out.",
+          "key": "close_call",
+          "leanPct": 53.6,
+          "leans": "Minnesota Golden Gophers",
+          "live": "11-6",
+          "name": "Close call",
+          "pct": 53.6,
+          "record": "655-568",
+          "says": "fade",
+          "team": "Michigan State Spartans",
+          "unit": "ATS",
+          "weight": 1
+        },
+        {
+          "against": true,
+          "fact": "Minnesota's first conference game; it's a +8.5 underdog.",
+          "key": "conf_opener_dog",
+          "leanPct": 54.3,
+          "leans": "Michigan State Spartans",
+          "live": "1-1",
+          "name": "Conference-opener underdog",
+          "pct": 45.7,
+          "record": "101-120",
+          "says": "back",
+          "team": "Minnesota Golden Gophers",
+          "unit": "ATS",
+          "weight": 1
+        },
+        {
+          "against": false,
+          "fact": "Minnesota's first game back from neutral-site games.",
+          "key": "mte_hangover",
+          "leanPct": 52.7,
+          "leans": "Michigan State Spartans",
+          "live": "4-6",
+          "name": "Tournament-trip hangover",
+          "pct": 52.7,
+          "record": "128-115",
+          "says": "fade",
+          "team": "Minnesota Golden Gophers",
+          "unit": "ATS",
+          "weight": 1
+        }
+      ],
+      "time": "6:30 PM ET"
+    },
+    {
+      "altCategoryTally": "0-3",
+      "altConfidence": "pass",
+      "altCorrect": null,
+      "altCover": null,
+      "altPick": null,
+      "altReasons": [
+        "Scoring margin: Kentucky PD/g +4.4 vs Virginia +21.2 \u2014 favors Virginia Cavaliers",
+        "Form: Kentucky reported to be in disarray under Mark Pope (blown out by Gonzaga, reports of benchings/dysfunction) despite a loaded transfer-portal roster; Virginia is undefeated at 9-0 and already beat a ranked Arkansas team \u2014 favors Virginia Cavaliers",
+        "Matchup splits: Virginia's reported balanced attack (5 players in double figures vs Arkansas) against a Kentucky team struggling to generate offense within its own sets \u2014 favors Virginia Cavaliers",
+        "Rest: no back-to-back found for either team \u2014 neutral",
+        "Travel: no unusual travel noted for either team \u2014 neutral",
+        "Injuries/Lineup: no injuries reported for either team \u2014 neutral",
+        "Motivation/Spot: this is an SEC/ACC Challenge national-TV showcase game for both programs \u2014 notable stage, but no directional edge \u2014 neutral",
+        "Venue/Crowd: Virginia home (John Paul Jones Arena), no extraordinary crowd factor beyond standard home court found \u2014 neutral",
+        "Market: no public bet-split or notable line-movement data found for this game \u2014 neutral"
+      ],
+      "altReturn": null,
+      "altSpreadReturn": null,
+      "auditNote": "stat lines corrected to the archived Sports Reference ledger inputs.",
+      "away": "Kentucky Wildcats",
+      "awayMoneyline": 675,
+      "awayPDpg": 5.3,
+      "awayRank": null,
+      "awayScore": null,
+      "awaySpread": 13.5,
+      "awaySpreadOdds": -111,
+      "confidence": "skip",
+      "correct": null,
+      "gameTotal": 154.5,
+      "gameTotalOverOdds": -105,
+      "gameTotalUnderOdds": -115,
+      "home": "Virginia Cavaliers",
+      "homeMoneyline": -1050,
+      "homePDpg": 16.41,
+      "homeRank": 2,
+      "homeScore": null,
+      "homeSpread": -13.5,
+      "homeSpreadOdds": -108,
+      "lineMove": {
+        "checked": "2026-12-02T15:11:46+00:00",
+        "ml": {
+          "away": [
+            600.0,
+            650.0
+          ],
+          "home": [
+            -900.0,
+            -1000.0
+          ]
+        },
+        "spread": [
+          -13.5,
+          -13.5
+        ],
+        "total": [
+          153.5,
+          154.5
+        ]
+      },
+      "offGap": 6.32,
+      "pick": null,
+      "pickCover": null,
+      "pickReturn": null,
+      "pickSpreadReturn": null,
+      "skipReason": "off-gap",
+      "skipped": true,
+      "statLines": [
+        "PD/g +5.30 vs +16.41 (2026-27, 50/50 early-season blend)",
+        "AdjOE 119.5 vs 125.1 (90.7 vs 97.0 pct of 365 \u2014 gap 6.32); AdjDE 100.0 (rank 62) vs 94.9 (rank 26)",
+        "No injuries reported for either team; Kentucky dealing with reported roster/rotation turmoil under Mark Pope"
+      ],
+      "storylines": [
+        {
+          "against": false,
+          "fact": "Virginia's first game back from neutral-site games (Battle 4 Atlantis - Signature Series).",
+          "key": "mte_hangover",
+          "leanPct": 52.7,
+          "leans": "Kentucky Wildcats",
+          "live": "4-6",
+          "name": "Tournament-trip hangover",
+          "pct": 52.7,
+          "record": "128-115",
+          "says": "fade",
+          "team": "Virginia Cavaliers",
+          "unit": "ATS",
+          "weight": 1
+        },
+        {
+          "against": false,
+          "fact": "Kentucky lost to Wichita State 71-73 in overtime last time out.",
+          "key": "ot_loser",
+          "leanPct": 54.6,
+          "leans": "Kentucky Wildcats",
+          "live": "2-1",
+          "name": "Overtime heartbreak",
+          "pct": 54.6,
+          "record": "153-127",
+          "says": "back",
+          "team": "Kentucky Wildcats",
+          "unit": "ATS",
+          "weight": 1
+        }
+      ],
+      "time": "7:15 PM ET"
+    },
+    {
+      "altCategoryTally": "2-0",
+      "altConfidence": "pass",
+      "altCorrect": null,
+      "altCover": null,
+      "altPick": null,
+      "altReasons": [
+        "Scoring margin: Vanderbilt PD/g +29.4 (nation's 2nd-best mark) vs Notre Dame +15.2 \u2014 favors Vanderbilt Commodores",
+        "Form: Vanderbilt is undefeated at 8-0 and described nationally as 'no fluke' (#12 AP); Notre Dame is a solid but unranked 8-1 \u2014 favors Vanderbilt Commodores",
+        "Rest: no back-to-back found for either team \u2014 neutral",
+        "Travel: no unusual travel noted for either team \u2014 neutral",
+        "Injuries/Lineup: no injuries reported for either team \u2014 neutral",
+        "Motivation/Spot: SEC/ACC Challenge national showcase game, no directional edge found \u2014 neutral",
+        "Venue/Crowd: Notre Dame home, no extraordinary crowd factor found \u2014 neutral",
+        "Market: no public bet-split or notable line-movement data found for this game \u2014 neutral",
+        "Matchup splits: no specific verified stylistic mismatch found beyond the efficiency gap already captured \u2014 neutral"
+      ],
+      "altReturn": null,
+      "altSpreadReturn": null,
+      "auditNote": "stat lines corrected to the archived Sports Reference ledger inputs.",
+      "away": "Vanderbilt Commodores",
+      "awayMoneyline": -270,
+      "awayPDpg": 20.06,
+      "awayRank": 12,
+      "awayScore": null,
+      "awaySpread": -6.5,
+      "awaySpreadOdds": -102,
+      "confidence": "skip",
+      "correct": null,
+      "gameTotal": 152.5,
+      "gameTotalOverOdds": -105,
+      "gameTotalUnderOdds": -115,
+      "home": "Notre Dame Fighting Irish",
+      "homeMoneyline": 220,
+      "homePDpg": 7.18,
+      "homeRank": null,
+      "homeScore": null,
+      "homeSpread": 6.5,
+      "homeSpreadOdds": -118,
+      "lineMove": {
+        "checked": "2026-12-02T16:06:42+00:00",
+        "ml": {
+          "away": [
+            -375.0,
+            -245.0
+          ],
+          "home": [
+            295.0,
+            200.0
+          ]
+        },
+        "spread": [
+          7.5,
+          5.5
+        ],
+        "total": [
+          152.5,
+          152.5
+        ]
+      },
+      "offGap": 10.16,
+      "pick": null,
+      "pickCover": null,
+      "pickReturn": null,
+      "pickSpreadReturn": null,
+      "skipReason": "off-gap",
+      "skipped": true,
+      "statLines": [
+        "PD/g +20.06 vs +7.18 (2026-27, 50/50 early-season blend)",
+        "AdjOE 126.2 vs 118.8 (98.6 vs 88.5 pct of 365 \u2014 gap 10.16); AdjDE 90.7 (rank 9) vs 103.1 (rank 98)",
+        "No injuries reported for either team"
+      ],
+      "storylines": [
+        {
+          "against": false,
+          "fact": "#12 Vanderbilt plays at Notre Dame on a Wednesday.",
+          "key": "midweek_road",
+          "leanPct": 53.8,
+          "leans": "Notre Dame Fighting Irish",
+          "live": "4-7",
+          "name": "School night on the road",
+          "pct": 53.8,
+          "record": "635-546",
+          "says": "fade",
+          "team": "Vanderbilt Commodores",
+          "unit": "ATS",
+          "weight": 1
+        },
+        {
+          "against": false,
+          "fact": "#12 Vanderbilt plays a non-conference game at Notre Dame.",
+          "key": "nonconf_road",
+          "leanPct": 54.3,
+          "leans": "Notre Dame Fighting Irish",
+          "live": "7-8",
+          "name": "Non-conference road trip",
+          "pct": 54.3,
+          "record": "207-174",
+          "says": "fade",
+          "team": "Vanderbilt Commodores",
+          "unit": "ATS",
+          "weight": 1
+        }
+      ],
+      "time": "7:15 PM ET"
+    },
+    {
+      "altCategoryTally": "0-3",
+      "altConfidence": "pass",
+      "altCorrect": null,
+      "altCover": null,
+      "altPick": null,
+      "altReasons": [
+        "Scoring margin: Central Arkansas PD/g -3.2 vs Houston +25.0 \u2014 favors Houston Cougars",
+        "Form: Houston is 8-0 and a preseason national-title contender, with coach Kelvin Sampson recently reaching his 800th career win; Central Arkansas is 5-3 and far outclassed on efficiency \u2014 favors Houston Cougars",
+        "Venue/Crowd: Houston's home environment is reported as a notable strength for the program \u2014 favors Houston Cougars",
+        "Rest: no back-to-back found for either team \u2014 neutral",
+        "Travel: standard non-conference buy-game travel for Central Arkansas, nothing extreme noted \u2014 neutral",
+        "Injuries/Lineup: no injuries reported for either team \u2014 neutral",
+        "Motivation/Spot: a standard non-conference buy game for Houston, no lookahead or letdown signal found \u2014 neutral",
+        "Market: no public bet-split or notable line-movement data found for this game \u2014 neutral",
+        "Matchup splits: an across-the-board scale and efficiency mismatch, but no granular stylistic report found beyond what scoring margin and efficiency already capture \u2014 neutral"
+      ],
+      "altReturn": null,
+      "altSpreadReturn": null,
+      "auditNote": "stat lines corrected to the archived Sports Reference ledger inputs.",
+      "away": "Central Arkansas Bears",
+      "awayMoneyline": 28500,
+      "awayPDpg": 9.69,
+      "awayRank": null,
+      "awayScore": null,
+      "awaySpread": 32.5,
+      "awaySpreadOdds": -108,
+      "confidence": "solid",
+      "correct": null,
+      "gameTotal": 142.5,
+      "gameTotalOverOdds": -113,
+      "gameTotalUnderOdds": -107,
+      "home": "Houston Cougars",
+      "homeMoneyline": -28571,
+      "homePDpg": 19.77,
+      "homeRank": 1,
+      "homeScore": null,
+      "homeSpread": -32.5,
+      "homeSpreadOdds": -112,
+      "lineMove": {
+        "checked": "2026-12-02T15:11:46+00:00",
+        "ml": {},
+        "spread": [
+          -33.5,
+          -32.5
+        ],
+        "total": [
+          142.5,
+          142.5
+        ]
+      },
+      "offGap": 46.43,
+      "pick": "Houston Cougars",
+      "pickCover": null,
+      "pickReturn": null,
+      "pickSpreadReturn": null,
+      "skipReason": null,
+      "skipped": false,
+      "statLines": [
+        "PD/g +9.69 vs +19.77 (2026-27, 50/50 early-season blend)",
+        "AdjOE 105.8 vs 126.4 (52.5 vs 98.9 pct of 365 \u2014 gap 46.43); AdjDE 105.9 (rank 128) vs 85.9 (rank 2) \u2014 screen 2 not triggered, Houston's defense is far better, not worse",
+        "No injuries reported for either team"
+      ],
+      "storylines": [
+        {
+          "against": true,
+          "fact": "#1 Houston is a -32.5 favorite.",
+          "key": "top5_huge",
+          "leanPct": 53.5,
+          "leans": "Houston Cougars",
+          "live": "12-6",
+          "name": "Top-5 laying 25",
+          "pct": 46.5,
+          "record": "107-123",
+          "says": "fade",
+          "team": "Houston Cougars",
+          "unit": "ATS",
+          "weight": 1
+        }
+      ],
+      "time": "8:00 PM ET"
+    },
+    {
+      "altCategoryTally": "0-3",
+      "altConfidence": "pass",
+      "altCorrect": null,
+      "altCover": null,
+      "altPick": null,
+      "altReasons": [
+        "Scoring margin: Ohio State PD/g +8.94 vs Nebraska +17.48 \u2014 favors Nebraska Cornhuskers",
+        "Form: Nebraska is off to the best start in program history (7-0), climbing toward the top 10 nationally after being picked just 14th in the preseason Big Ten poll \u2014 the Fred Hoiberg era validated; Ohio State is a modest 5-3 \u2014 favors Nebraska Cornhuskers",
+        "Venue/Crowd: Pinnacle Bank Arena is reported as an exceptionally loud, charged environment this season given the program's historic rise \u2014 favors Nebraska Cornhuskers",
+        "Rest: no back-to-back found for either team \u2014 neutral",
+        "Travel: no unusual travel noted for either team \u2014 neutral",
+        "Injuries/Lineup: no injuries reported for either team \u2014 neutral",
+        "Motivation/Spot: no specific letdown/lookahead trap reported for Nebraska despite the hype; no rivalry/revenge angle found \u2014 neutral",
+        "Market: no public bet-split or notable line-movement data found for this game \u2014 neutral",
+        "Matchup splits: no specific verified stylistic mismatch found beyond the efficiency gap already captured \u2014 neutral"
+      ],
+      "altReturn": null,
+      "altSpreadReturn": null,
+      "auditNote": "stat lines corrected to the archived Sports Reference ledger inputs; tally 0-3 is a lead of 3, which the rules make a pass, not a lean.",
+      "away": "Ohio State Buckeyes",
+      "awayMoneyline": 285,
+      "awayPDpg": 8.94,
+      "awayRank": null,
+      "awayScore": null,
+      "awaySpread": 7.5,
+      "awaySpreadOdds": -108,
+      "confidence": "skip",
+      "correct": null,
+      "gameTotal": 151.5,
+      "gameTotalOverOdds": -110,
+      "gameTotalUnderOdds": -110,
+      "home": "Nebraska Cornhuskers",
+      "homeMoneyline": -360,
+      "homePDpg": 17.48,
+      "homeRank": 18,
+      "homeScore": null,
+      "homeSpread": -7.5,
+      "homeSpreadOdds": -112,
+      "lineMove": {
+        "checked": "2026-12-02T15:11:46+00:00",
+        "ml": {
+          "away": [
+            310.0,
+            275.0
+          ],
+          "home": [
+            -395.0,
+            -345.0
+          ]
+        },
+        "spread": [
+          -8.5,
+          -7.5
+        ],
+        "total": [
+          151.5,
+          151.5
+        ]
+      },
+      "offGap": 0.27,
+      "pick": null,
+      "pickCover": null,
+      "pickReturn": null,
+      "pickSpreadReturn": null,
+      "skipReason": "off-gap",
+      "skipped": true,
+      "statLines": [
+        "PD/g +8.94 vs +17.48 (2026-27, 50/50 early-season blend)",
+        "AdjOE 122.7 vs 122.7 (94.0 vs 94.2 pct of 365 \u2014 gap 0.27); AdjDE 100.2 (rank 64) vs 92.3 (rank 14)",
+        "No injuries reported for either team"
+      ],
+      "storylines": [
+        {
+          "against": false,
+          "fact": "Ohio State lost to Nebraska 69-72 last season (2026-01-05).",
+          "key": "last_season_grudge",
+          "leanPct": 52.5,
+          "leans": "Ohio State Buckeyes",
+          "live": "20-14",
+          "name": "Last year's grudge",
+          "pct": 52.5,
+          "record": "1425-1288",
+          "says": "back",
+          "team": "Ohio State Buckeyes",
+          "unit": "ATS",
+          "weight": 1
+        },
+        {
+          "against": true,
+          "fact": "Ohio State's first conference game; it's a +7.5 underdog.",
+          "key": "conf_opener_dog",
+          "leanPct": 54.3,
+          "leans": "Nebraska Cornhuskers",
+          "live": "1-1",
+          "name": "Conference-opener underdog",
+          "pct": 45.7,
+          "record": "101-120",
+          "says": "back",
+          "team": "Ohio State Buckeyes",
+          "unit": "ATS",
+          "weight": 1
+        }
+      ],
+      "time": "8:30 PM ET"
+    },
+    {
+      "altCategoryTally": "0-1",
+      "altConfidence": "pass",
+      "altCorrect": null,
+      "altCover": null,
+      "altPick": null,
+      "altReasons": [
+        "Scoring margin: Alabama PD/g +13.0 vs Miami +23.9 \u2014 favors Miami Hurricanes",
+        "Form: Miami is 7-2 in Jai Lucas's first year, including a notable loss to then-#10 Florida; Alabama is a similarly solid 6-2 under Nate Oats \u2014 no clear separation beyond the scoring-margin gap already captured \u2014 neutral",
+        "Rest: no back-to-back found for either team \u2014 neutral",
+        "Travel: no unusual travel noted for either team \u2014 neutral",
+        "Injuries/Lineup: no injuries reported for either team \u2014 neutral",
+        "Motivation/Spot: SEC/ACC Challenge national showcase game, no directional edge found \u2014 neutral",
+        "Venue/Crowd: Miami home, no extraordinary crowd factor found \u2014 neutral",
+        "Market: no public bet-split or notable line-movement data found for this game \u2014 neutral",
+        "Matchup splits: no specific verified stylistic mismatch found \u2014 neutral"
+      ],
+      "altReturn": null,
+      "altSpreadReturn": null,
+      "auditNote": "stat lines corrected to the archived Sports Reference ledger inputs.",
+      "away": "Alabama Crimson Tide",
+      "awayMoneyline": 220,
+      "awayPDpg": 10.73,
+      "awayRank": 24,
+      "awayScore": null,
+      "awaySpread": 5.5,
+      "awaySpreadOdds": -103,
+      "confidence": "skip",
+      "correct": null,
+      "gameTotal": 168.5,
+      "gameTotalOverOdds": -116,
+      "gameTotalUnderOdds": -105,
+      "home": "Miami Hurricanes",
+      "homeMoneyline": -270,
+      "homePDpg": 17.07,
+      "homeRank": 20,
+      "homeScore": null,
+      "homeSpread": -5.5,
+      "homeSpreadOdds": -117,
+      "lineMove": {
+        "spread": [
+          -6.5,
+          -5.5
+        ],
+        "total": [
+          171.5,
+          168.5
+        ],
+        "ml": {
+          "home": [
+            -305.0,
+            -258.0
+          ],
+          "away": [
+            245.0,
+            210.0
+          ]
+        },
+        "checked": "2026-12-02T18:02:25+00:00"
+      },
+      "offGap": 11.26,
+      "pick": null,
+      "pickCover": null,
+      "pickReturn": null,
+      "pickSpreadReturn": null,
+      "skipReason": "off-gap",
+      "skipped": true,
+      "statLines": [
+        "PD/g +10.73 vs +17.07 (2026-27, 50/50 early-season blend)",
+        "AdjOE 126.0 vs 118.3 (98.1 vs 86.8 pct of 365 \u2014 gap 11.26); AdjDE 99.0 (rank 54) vs 91.6 (rank 13)",
+        "No injuries reported for either team"
+      ],
+      "storylines": [
+        {
+          "against": false,
+          "fact": "#24 Alabama plays at Miami on a Wednesday.",
+          "key": "midweek_road",
+          "leanPct": 53.8,
+          "leans": "Miami Hurricanes",
+          "live": "4-7",
+          "name": "School night on the road",
+          "pct": 53.8,
+          "record": "635-546",
+          "says": "fade",
+          "team": "Alabama Crimson Tide",
+          "unit": "ATS",
+          "weight": 1
+        },
+        {
+          "against": true,
+          "fact": "#24 Alabama is a +5.5 underdog at Miami.",
+          "key": "ranked_road_dog",
+          "leanPct": 53.4,
+          "leans": "Miami Hurricanes",
+          "live": "5-1",
+          "name": "Disrespected on the road",
+          "pct": 46.6,
+          "record": "451-516",
+          "says": "back",
+          "team": "Alabama Crimson Tide",
+          "unit": "ATS",
+          "weight": 1
+        },
+        {
+          "against": false,
+          "fact": "#24 Alabama plays a non-conference game at Miami.",
+          "key": "nonconf_road",
+          "leanPct": 54.3,
+          "leans": "Miami Hurricanes",
+          "live": "7-8",
+          "name": "Non-conference road trip",
+          "pct": 54.3,
+          "record": "207-174",
+          "says": "fade",
+          "team": "Alabama Crimson Tide",
+          "unit": "ATS",
+          "weight": 1
+        },
+        {
+          "against": false,
+          "fact": "#24 Alabama's first true road game of the season.",
+          "key": "first_road",
+          "leanPct": 53.7,
+          "leans": "Miami Hurricanes",
+          "live": "7-6",
+          "name": "Leaving home",
+          "pct": 53.7,
+          "record": "137-118",
+          "says": "fade",
+          "team": "Alabama Crimson Tide",
+          "unit": "ATS",
+          "weight": 1
+        },
+        {
+          "against": false,
+          "fact": "Alabama lost to Miami 81-87 on 2026-11-27.",
+          "key": "revenge",
+          "leanPct": 53.0,
+          "leans": "Alabama Crimson Tide",
+          "live": "0-0",
+          "name": "The rematch",
+          "pct": 53.0,
+          "record": "723-642",
+          "says": "back",
+          "team": "Alabama Crimson Tide",
+          "unit": "ATS",
+          "weight": 1
+        }
+      ],
+      "time": "9:15 PM ET"
+    },
+    {
+      "altCategoryTally": "0-2",
+      "altConfidence": "pass",
+      "altCorrect": null,
+      "altCover": null,
+      "altPick": null,
+      "altReasons": [
+        "Scoring margin: Washington PD/g +6.0 vs USC +24.5 \u2014 favors USC Trojans",
+        "Form: USC is 7-1 in Eric Musselman's first Big Ten season, including a program-record 122-46 blowout win this year; Washington is a solid 6-2 \u2014 favors USC Trojans",
+        "Rest: no back-to-back found for either team \u2014 neutral",
+        "Travel: Washington's trip to Los Angeles stays in the same time zone, nothing extreme \u2014 neutral",
+        "Injuries/Lineup: no injuries reported for either team \u2014 neutral",
+        "Motivation/Spot: both are former Pac-12 programs now reunited in the Big Ten, a mild legacy undertone, but no explicit revenge/rivalry framing was found in current coverage \u2014 neutral",
+        "Venue/Crowd: USC home (Galen Center), no extraordinary crowd factor found \u2014 neutral",
+        "Market: no public bet-split or notable line-movement data found for this game \u2014 neutral",
+        "Matchup splits: no specific verified stylistic mismatch found beyond the efficiency gap already captured \u2014 neutral"
+      ],
+      "altReturn": null,
+      "altSpreadReturn": null,
+      "auditNote": "stat lines corrected to the archived Sports Reference ledger inputs.",
+      "away": "Washington Huskies",
+      "awayMoneyline": 800,
+      "awayPDpg": 6.68,
+      "awayRank": null,
+      "awayScore": null,
+      "awaySpread": 14.5,
+      "awaySpreadOdds": -110,
+      "confidence": "skip",
+      "correct": null,
+      "gameTotal": 151.5,
+      "gameTotalOverOdds": -108,
+      "gameTotalUnderOdds": -112,
+      "home": "USC Trojans",
+      "homeMoneyline": -1350,
+      "homePDpg": 12.58,
+      "homeRank": 22,
+      "homeScore": null,
+      "homeSpread": -14.5,
+      "homeSpreadOdds": -110,
+      "lineMove": {
+        "checked": "2026-12-02T14:16:13+00:00",
+        "ml": {
+          "away": [
+            550.0,
+            800.0
+          ],
+          "home": [
+            -800.0,
+            -1350.0
+          ]
+        },
+        "spread": [
+          -12.5,
+          -14.5
+        ],
+        "total": [
+          152.5,
+          151.5
+        ]
+      },
+      "offGap": 13.19,
+      "pick": null,
+      "pickCover": null,
+      "pickReturn": null,
+      "pickSpreadReturn": null,
+      "skipReason": "off-gap",
+      "skipped": true,
+      "statLines": [
+        "PD/g +6.68 vs +12.58 (2026-27, 50/50 early-season blend)",
+        "AdjOE 113.1 vs 118.8 (74.2 vs 87.4 pct of 365 \u2014 gap 13.19); AdjDE 101.6 (rank 82) vs 95.2 (rank 27)",
+        "No injuries reported for either team"
+      ],
+      "storylines": [
+        {
+          "against": false,
+          "fact": "USC lost to Washington 79-83 last season (2026-03-11).",
+          "key": "last_season_grudge",
+          "leanPct": 52.5,
+          "leans": "USC Trojans",
+          "live": "20-14",
+          "name": "Last year's grudge",
+          "pct": 52.5,
+          "record": "1425-1288",
+          "says": "back",
+          "team": "USC Trojans",
+          "unit": "ATS",
+          "weight": 1
+        },
+        {
+          "against": false,
+          "fact": "USC's first game back from neutral-site games (Acrisure Series).",
+          "key": "mte_hangover",
+          "leanPct": 52.7,
+          "leans": "Washington Huskies",
+          "live": "4-6",
+          "name": "Tournament-trip hangover",
+          "pct": 52.7,
+          "record": "128-115",
+          "says": "fade",
+          "team": "USC Trojans",
+          "unit": "ATS",
+          "weight": 1
+        },
+        {
+          "against": true,
+          "fact": "Washington's first conference game; it's a +14.5 underdog.",
+          "key": "conf_opener_dog",
+          "leanPct": 54.3,
+          "leans": "USC Trojans",
+          "live": "1-1",
+          "name": "Conference-opener underdog",
+          "pct": 45.7,
+          "record": "101-120",
+          "says": "back",
+          "team": "Washington Huskies",
+          "unit": "ATS",
+          "weight": 1
+        }
+      ],
+      "time": "10:30 PM ET"
+    }
   ]
 }
