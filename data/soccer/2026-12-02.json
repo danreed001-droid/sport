@@ -2,7 +2,7 @@
   "date": "2026-12-02",
   "weekday": "Wednesday",
   "sport": "soccer",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-02T13:06:24Z",
   "auditChanges": [
     "soccer: Hull City v Nottingham Forest \u2014 corrected Forest's 2025-26 GD/g sign (-0.08, not +0.08); blended figure and the Draw pick are unchanged",
@@ -90,12 +90,7 @@
         "Keeper save% 66.7 vs 82.4 (Donnarumma vs Trafford)",
         "Draw rate 16.7% vs 41.7%"
       ],
-      "time": "7:30 PM GMT",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "time": "7:30 PM GMT"
     },
     {
       "altCategoryTally": "Home 5 - Draw 0 - Away 1",
@@ -174,16 +169,7 @@
         "Keeper save% 74.4 vs 61.2 (Alisson vs Roefs)",
         "Draw rate 33.3% vs 25.0%"
       ],
-      "time": "7:30 PM GMT",
-      "final": true,
-      "gradedFields": [
-        "altCorrect",
-        "altReturn",
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ]
+      "time": "7:30 PM GMT"
     },
     {
       "altCategoryTally": "Home 3 - Draw 0 - Away 2",
@@ -264,12 +250,7 @@
         "Keeper save% ~65.3 vs 64.35 (Martinez, small 7-app sample, vs Henderson blended)",
         "Draw rate 8.3% vs 8.3%"
       ],
-      "time": "7:30 PM GMT",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "time": "7:30 PM GMT"
     },
     {
       "altCategoryTally": "Home 1 - Draw 0 - Away 2",
@@ -349,14 +330,7 @@
         "Draw rate 41.7% vs 25.0%",
         "Keeper save% 79.4 vs 59.5 (Tzolakis vs Sels - Sels app count disputed across sources, see research notes)"
       ],
-      "time": "7:30 PM GMT",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ]
+      "time": "7:30 PM GMT"
     },
     {
       "altCategoryTally": "Home 1 - Draw 0 - Away 2",
@@ -382,7 +356,7 @@
       "awayGK": "Bart Verbruggen",
       "awayKeeperSavePct": 78.8,
       "awayMoneyline": 240,
-      "awayScore": null,
+      "awayScore": 0.0,
       "awayStriker": "Danny Welbeck",
       "awayXGpg": 0.53,
       "competition": "Premier League",
@@ -398,7 +372,7 @@
       "homeGK": "Djordje Petrovic",
       "homeKeeperSavePct": 61.1,
       "homeMoneyline": 123,
-      "homeScore": null,
+      "homeScore": 0.0,
       "homeStriker": "Evanilson",
       "homeXGpg": 0.51,
       "lineMove": {
@@ -463,12 +437,12 @@
       "awayGK": "Jordan Pickford",
       "awayKeeperSavePct": 68.8,
       "awayMoneyline": 284,
-      "awayScore": null,
+      "awayScore": 1.0,
       "awayStriker": "Beto",
       "awayXGpg": -0.42,
       "competition": "Premier League",
       "confidence": "draw-lean",
-      "correct": null,
+      "correct": false,
       "drawMoneyline": 286,
       "gameTotal": 2.5,
       "gameTotalOverOdds": -120,
@@ -479,7 +453,7 @@
       "homeGK": "Zion Suzuki",
       "homeKeeperSavePct": 71.7,
       "homeMoneyline": 102,
-      "homeScore": null,
+      "homeScore": 2.0,
       "homeStriker": "Ollie Watkins",
       "homeXGpg": -0.36,
       "lineMove": {
@@ -508,7 +482,7 @@
         "checked": "2026-12-02T19:52:52+00:00"
       },
       "pick": "Draw",
-      "pickReturn": null,
+      "pickReturn": -100.0,
       "result": null,
       "statLines": [
         "GD/g (blended) -0.03 vs -0.12",
@@ -543,12 +517,12 @@
       "awayGK": "Kepa Arrizabalaga",
       "awayKeeperSavePct": null,
       "awayMoneyline": -105,
-      "awayScore": null,
+      "awayScore": 1.0,
       "awayStriker": "Viktor Gyokeres",
       "awayXGpg": 0.78,
       "competition": "Premier League",
       "confidence": "lean",
-      "correct": null,
+      "correct": false,
       "drawMoneyline": 280,
       "gameTotal": 2.5,
       "gameTotalOverOdds": -135,
@@ -559,7 +533,7 @@
       "homeGK": "Caoimhin Kelleher",
       "homeKeeperSavePct": 75,
       "homeMoneyline": 316,
-      "homeScore": null,
+      "homeScore": 1.0,
       "homeStriker": "Dango Ouattara",
       "homeXGpg": 0.16,
       "lineMove": {
@@ -588,7 +562,7 @@
         "checked": "2026-12-02T19:52:53+00:00"
       },
       "pick": "Arsenal",
-      "pickReturn": null,
+      "pickReturn": -100.0,
       "result": null,
       "skipped": false,
       "statLines": [
@@ -624,12 +598,12 @@
       "awayGK": "Senne Lammens",
       "awayKeeperSavePct": 59.7,
       "awayMoneyline": 191,
-      "awayScore": null,
+      "awayScore": 1.0,
       "awayStriker": "Matheus Cunha",
       "awayXGpg": -0.33,
       "competition": "Premier League",
       "confidence": "draw-lean",
-      "correct": null,
+      "correct": false,
       "drawMoneyline": 296,
       "gameTotal": 3.5,
       "gameTotalOverOdds": 135,
@@ -640,7 +614,7 @@
       "homeGK": "Lukas Hornicek",
       "homeKeeperSavePct": 71.9,
       "homeMoneyline": 139,
-      "homeScore": null,
+      "homeScore": 2.0,
       "homeStriker": "Yoane Wissa",
       "homeXGpg": -0.47,
       "lineMove": {
@@ -669,7 +643,7 @@
         "checked": "2026-12-02T19:52:53+00:00"
       },
       "pick": "Draw",
-      "pickReturn": null,
+      "pickReturn": -100.0,
       "result": null,
       "statLines": [
         "GD/g (blended) -0.11 vs -0.29",
@@ -679,5 +653,6 @@
       ],
       "time": "8:15 PM GMT"
     }
-  ]
+  ],
+  "scoredAt": "2026-12-02T22:39:14.567924+00:00"
 }
