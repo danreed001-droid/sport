@@ -500,6 +500,16 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   team's season offense/defense % and ranks, last game; in SLATE_KEYS). NFL
   2023-25: a game at 50%+ won 63%, 55%+ 75%; season-to-date success rate picked
   winners (best fifth of the matchup 69%) but went 50.2% ATS.
+  Basketball offensive / defensive rating (2026-12-02, the user's ask: "same for
+  NBA and college"): the same toggle on NBA/NCAAB cards reads Off. rating | Def.
+  rating (`BB` in fbLines): points scored / allowed per 100 possessions each game,
+  the season average dashed. Possessions = FGA - offensive rebounds + turnovers +
+  0.44 x FTA, the game's = the two teams' average (`_succ_counts`: [poss, points,
+  poss, points allowed]); archive_team_box.py's basketball rows carry a 5th item
+  [FGA, FTA, OREB, TOV, points] (NBA 311 / NCAAB 1,035 backfilled; NCAAB only
+  games of slate teams, so its average is over those games). `success_rates` /
+  `succ` cover nba/ncaab too. `archive_team_box.py nba ncaab` limits a run to
+  those sports (backfills). CFB success rate backfilled 891 games.
   Team colors too close to the page background (`needsOutline`: contrast under
   2.6:1, e.g. the Nets' black on the dark theme) get a light outline on the line
   and dots (`.lnhalo`, `circle.lnol`), and their labels use the ink color
