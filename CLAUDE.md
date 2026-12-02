@@ -730,6 +730,23 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   build_site.py runs in pages.yml without `curl_cffi` installed: it must not
   import a script that imports `lib.espn` (the first h2h push failed the Pages
   build on `from archive_schedule import CFG`; the live site stayed up).
+- **Headlines** (2026-12-02, the user's ask after the Embiid-ducking-Jokic
+  story: "more of these headlines for each game ... all sports"):
+  `scripts/archive_news.py` (scoring run, every sport; NBA also in the game-time
+  run) saves each slate game's teams' ESPN news (`<sport path>/news?team=<id>`) to
+  `data/raw/news/<sport>/<date>.json` ({"games": {"<away>|<home>|<n>": {eid,
+  checked, away: [item], home: [item]}}}; item h/d/t/u, k news|recap, `both` when
+  tagged with both teams), refreshed each run until the game starts, then kept
+  (past slates show what was known going in). Kept: HeadlineNews/Story tagged with
+  the team, published in the 5 days (football 8) before kickoff; left out:
+  Preview/Media, stories tagged with 6+ teams or matching `GENERIC` (rankings,
+  polls, mock drafts, free agency, fantasy...), and a 3+ team story that doesn't
+  name the team (`team_words`, `ALIAS`); each team's latest AP recap is kept as
+  "Last game". `game_news` in build_site.py -> `news` in slate payloads
+  (SLATE_KEYS); the card's collapsed "📰 Headlines" box (`newsBlock`, under the
+  head-to-head) lists both-team stories first, then each team's. Not in the slate
+  files, so sync_ledger.py is untouched. Context, not a pick. ESPN's game summary
+  `news` is the league-wide feed (same on every game), so it isn't used.
 - **Neutral sites** (2026-11-26, the user's ask after UCLA-Saint Mary's at San
   Diego showed UCLA at home; ESPN had Saint Mary's as the nominal home team):
   archive_schedule.py saves every game ESPN flags `neutralSite` to

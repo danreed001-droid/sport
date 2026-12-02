@@ -177,6 +177,10 @@ jobs:
         continue-on-error: true
         run: python scripts/line_moves.py
 
+      - name: Pregame headlines (each team's ESPN news, every sport)
+        continue-on-error: true
+        run: python scripts/archive_news.py
+
       - name: Grade your player props
         continue-on-error: true
         run: python scripts/grade_props.py

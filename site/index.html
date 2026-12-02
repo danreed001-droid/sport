@@ -355,6 +355,17 @@ details.tv table{min-width:0;}
 .tier .stacked,.why summary .stacked,.logtbl .stacked{display:inline-block;margin-left:4px;padding:0 5px;border-radius:4px;font-weight:700;color:var(--mine-ink);background:var(--mine-soft);}
 .stackrow td{font-weight:600;}
 details.why{font-size:12px;color:var(--muted);}
+.nwbox{margin:8px 0 2px;padding:6px 12px;border:1px solid var(--rule-2);border-radius:10px;background:var(--surface-2);font-size:12.5px;}
+.nwbox > summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;padding:2px 0;list-style:none;} .nwbox > summary::-webkit-details-marker{display:none;}
+.nwbox > summary::before{content:"▸";color:var(--muted);margin-right:-4px;} .nwbox[open] > summary::before{content:"▾";}
+.nwbox .nwn{color:var(--muted);font-size:12px;} .nwbox .nwtop{flex:1 1 100%;color:var(--ink);opacity:.85;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.nwbox[open] .nwtop{display:none;}
+.nwcols{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;} @media (max-width:640px){.nwcols{grid-template-columns:1fr;}}
+.nwcol ul{list-style:none;margin:0;padding:0;} .nwteam{display:flex;align-items:center;gap:6px;margin:8px 0 2px;font-size:12px;}
+.nw{display:flex;flex-direction:column;gap:1px;padding:6px 0;border-top:1px solid var(--rule-2);} .nwt{font-size:11px;color:var(--muted);}
+.nwh a{color:inherit;text-decoration:none;font-weight:650;} .nwh a:hover{text-decoration:underline;} .nwh{font-weight:650;line-height:1.3;}
+.nwd{color:var(--muted);font-size:12px;line-height:1.35;} .nwr .nwh{font-weight:500;} .nwboth .nwteam{margin-top:6px;}
+.nwnote{color:var(--muted);font-size:11px;margin:8px 0 2px;}
 .h2hbox{margin:8px 0 2px;padding:8px 12px;border:1px solid var(--rule-2);border-radius:10px;background:var(--surface-2);font-size:12.5px;}
 .h2hbox .h2hh{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;margin-bottom:4px;} .h2hbox .h2hh b:first-child{font-weight:800;}
 .h2hbox details > summary{cursor:pointer;color:var(--muted);font-size:12px;padding:4px 0;} .h2hg{display:grid;grid-template-columns:52px 1fr;gap:2px 10px;padding:5px 0;border-top:1px solid var(--rule-2);align-items:baseline;}
@@ -1623,6 +1634,41 @@ footer b{color:var(--ink);}
     var rec = SOC ? esc(A)+' '+wA+'-'+dr+'-'+wH+' (W-D-L)' : (wA === wH ? 'split '+wA+'-'+wH : esc(wA > wH ? A : H)+' leads '+Math.max(wA, wH)+'-'+Math.min(wA, wH));
     var ats = (cA + cH + cp) ? 'ATS: '+(cA === cH ? 'split '+cA+'-'+cH : esc(cA > cH ? A : H)+' '+Math.max(cA, cH)+'-'+Math.min(cA, cH))+(cp ? ', '+cp+' push' : '') : '';
     return '<div class="h2hbox"><div class="h2hh"><b>⇄ Earlier this season</b><span>'+R.length+' meeting'+(R.length > 1 ? 's' : '')+' · '+rec+(ats ? ' · '+ats : '')+'</span></div>'+rows+'</div>';
+  }
+  // Headlines going into the game (scripts/archive_news.py: each team's ESPN news
+  // feed, frozen at the last look before the game): stories tagged with both teams
+  // first, then each team's, its latest game recap last. Context, not a pick.
+  function newsBlock(sport, g){
+    var N = (DATA.news || {})[g.id]; if(!N) return '';
+    var A = N.away || [], H = N.home || [];
+    var both = [], seen = {};
+    A.concat(H).forEach(function(x){ if(x.both && x.k === 'news' && !seen[x.h]){ seen[x.h] = 1; both.push(x); } });
+    var only = function(L){ return L.filter(function(x){ return !(x.both && x.k === 'news'); }); };
+    var a = only(A), h = only(H), nNews = both.length + a.concat(h).filter(function(x){ return x.k === 'news'; }).length;
+    if(!both.length && !a.length && !h.length) return '';
+    var when = function(t){
+      var d = new Date(t); if(isNaN(d)) return '';
+      var mo = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()];
+      var hr = d.getHours(), mi = d.getMinutes();
+      return mo+' '+d.getDate()+' · '+((hr % 12) || 12)+(mi ? ':'+(mi < 10 ? '0' : '')+mi : '')+(hr < 12 ? 'a' : 'p');
+    };
+    var item = function(x){
+      var hd = x.u ? '<a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.h)+'</a>' : esc(x.h);
+      return '<li class="nw'+(x.k === 'recap' ? ' nwr' : '')+'"><span class="nwt">'+(x.k === 'recap' ? '<b>Last game</b> · ' : '')+esc(when(x.t))+'</span>'
+        + '<span class="nwh">'+hd+'</span>'+(x.d ? '<span class="nwd">'+esc(x.d)+'</span>' : '')+'</li>';
+    };
+    var col = function(team, L){
+      if(!L.length) return '';
+      return '<div class="nwcol"><div class="nwteam">'+teamBadge(team, true)+' <b>'+esc(team)+'</b></div><ul>'+L.map(item).join('')+'</ul></div>';
+    };
+    var top = (both[0] || a.concat(h).filter(function(x){ return x.k === 'news'; }).sort(function(x, y){ return x.t < y.t ? 1 : -1; })[0]);
+    return '<details class="nwbox"><summary><b>📰 Headlines</b><span class="nwn">'
+      + (nNews ? nNews+' stor'+(nNews === 1 ? 'y' : 'ies') : 'last-game recaps')+'</span>'
+      + (top ? '<span class="nwtop">'+esc(top.h)+'</span>' : '')+'</summary>'
+      + (both.length ? '<div class="nwcol nwboth"><div class="nwteam"><b>Both teams</b></div><ul>'+both.map(item).join('')+'</ul></div>' : '')
+      + '<div class="nwcols">'+col(g.away, a)+col(g.home, h)+'</div>'
+      + '<p class="nwnote">From each team\'s ESPN news feed in the days before the game, as it stood at the last look before tip-off (league-wide pieces, previews and video left out). Context, not a pick.</p>'
+      + '</details>';
   }
   // Line-move check (scripts/line_moves.py): the spread, total and moneyline as
   // they opened and now (DraftKings via ESPN), kept at the last pre-game look once
@@ -3179,6 +3225,7 @@ footer b{color:var(--ink);}
       + leanMeter(sport, g)
       + lineMoveRow(sport, g)
       + h2hBlock(sport, g)
+      + newsBlock(sport, g)
       + starterAlert(sport, g)
       + '<div class="models">'+models+'</div>'+pieRow(sport, g)+dvpBlock(sport, g)+dvpNflBlock(sport, g)+tsBlock(sport, g)+atsTrend(sport, g)+injuryWatch(g)+vetoLine(g)+storyBlock(g, sport)
       + stat + checks + reasons
@@ -3218,7 +3265,7 @@ footer b{color:var(--ink);}
   }
   // ---- slate date picker: past slates (slates/<date>.json) shown view-only ----
   var LATEST = null, VIEW_PAST = false;
-  var SLATE_KEYS = ['slate','myPicks','myTotals','myProps','myScores','atsTrend','ouTrend','atsNext','pdCandles','h2h','rosters','dvp','dvpNfl','dvpNcaab','dvpCfb','teamStr','succ'];
+  var SLATE_KEYS = ['slate','myPicks','myTotals','myProps','myScores','atsTrend','ouTrend','atsNext','pdCandles','h2h','news','rosters','dvp','dvpNfl','dvpNcaab','dvpCfb','teamStr','succ'];
   function slateDateLabel(d){ return new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric',timeZone:'UTC'}); }
   function slatePicker(){
     var cur = DATA.slate.date, latest = LATEST ? LATEST.slate.date : cur, short = function(d){ return new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'}); };
