@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""How long the game-time chaser should wait before starting the next NBA
-game-time run (.github/workflows/gametime-chaser.yml).
+"""Whether it's game-time-check time (`--window`, used by keeper.yml), and how long the game-time chaser should wait before starting the next NBA
+game-time run (the removed gametime-chaser.yml; keeper.yml now uses --window).
 
 GitHub's scheduler often skips the every-15-minutes evening runs (none ran on
 the evening of 2026-11-30, so Wembanyama's late scratch never reached the
@@ -81,14 +81,18 @@ def decide(now):
 
 def main():
     now = datetime.now(ET)
-    if len(sys.argv) > 1:  # for testing: an ET time, e.g. 2026-11-30T18:05
-        now = datetime.fromisoformat(sys.argv[1]).replace(tzinfo=ET)
+    when = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if when:  # for testing: an ET time, e.g. 2026-11-30T18:05
+        now = datetime.fromisoformat(when[0]).replace(tzinfo=ET)
     wait, why = decide(now)
     print(f"{now:%Y-%m-%d %H:%M} ET: {why} wait={wait if wait is not None else 'none'}")
     out = os.environ.get("GITHUB_OUTPUT")
+    window = wait == EVERY  # inside the 15-minute evening window
     if out:
         with open(out, "a") as f:
-            f.write(f"wait={wait if wait is not None else 'none'}\n")
+            f.write(f"wait={wait if wait is not None else 'none'}\nwindow={'true' if window else 'false'}\n")
+    if "--window" in sys.argv:
+        print("WINDOW" if window else "OUTSIDE")
 
 
 if __name__ == "__main__":

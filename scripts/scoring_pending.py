@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Is there a game the scoring run should have graded by now but hasn't?
 
-Used by .github/workflows/score-chaser.yml, the backup for GitHub's hourly
+Was used by .github/workflows/score-chaser.yml (removed 2026-12-02, replaced by keeper.yml), the backup for GitHub's hourly
 schedule (which runs late and sometimes skips for hours: no run between
 10:31 PM ET on 2026-11-18 and the next morning left that night's games
 ungraded). A game counts as pending when it started 2 to 14 hours ago and its

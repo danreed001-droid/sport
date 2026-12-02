@@ -1,0 +1,75 @@
+name: Keeper
+
+# Keeps the scoring and NBA game-time runs going when GitHub's scheduler
+# doesn't (2026-12-01: one scheduled scoring run in 17 hours; none of the
+# every-15-minutes evening game-time runs on 2026-11-30). One long job loops
+# for 5.5 hours: every 5 minutes it starts a scoring run if none has started
+# in the last 55 minutes, and, from 3:30 PM ET until the day's last NBA tip-off
+# (scripts/gametime_next.py --window), a game-time run if none has started in
+# the last 14 minutes -- never while one of that kind is queued or running.
+# Then it starts the next Keeper and ends.
+#
+# Why a loop and not "run when a run finishes": GitHub doesn't fire
+# workflow_run for runs our own bot started (the old game-time chaser stopped
+# after one hop), but a workflow_dispatch from the bot does start a run, so the
+# Keeper restarts itself that way. Its own schedule and the end of any
+# scheduled scoring run start it again if the chain ever breaks; one Keeper
+# runs at a time and at most one waits behind it.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 */3 * * *"
+  workflow_run:
+    workflows: ["Diamond Ledger (scoring)"]
+    types: [completed]
+
+permissions:
+  contents: read
+  actions: write   # start scoring, game-time and the next Keeper
+
+concurrency:
+  group: keeper
+  cancel-in-progress: false
+
+jobs:
+  keep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Loop for 5.5 hours, then hand over
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e   # a failed lookup or start must not end the loop
+          end=$(( $(date +%s) + 330 * 60 ))
+          minutes_since() {  # minutes since the workflow's newest run was created (9999 if none)
+            t=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow "$1" --limit 1 --json createdAt --jq '.[0].createdAt // empty')
+            [ -z "$t" ] && { echo 9999; return; }
+            echo $(( ( $(date +%s) - $(date -d "$t" +%s) ) / 60 ))
+          }
+          busy() {  # queued or running runs of the workflow
+            gh run list --repo "$GITHUB_REPOSITORY" --workflow "$1" --limit 5 --json status \
+              --jq '[.[] | select(.status == "queued" or .status == "in_progress" or .status == "waiting")] | length'
+          }
+          start() {
+            if [ "$(busy "$1")" != "0" ]; then echo "$(date -u +%H:%M) $1 already queued or running"; return; fi
+            gh workflow run "$1" --repo "$GITHUB_REPOSITORY" --ref main && echo "$(date -u +%H:%M) started $1"
+          }
+          while [ "$(date +%s)" -lt "$end" ]; do
+            git fetch -q origin main && git checkout -q FETCH_HEAD || true
+            [ "$(minutes_since diamond-ledger.yml)" -ge 55 ] && start diamond-ledger.yml
+            if python scripts/gametime_next.py --window | grep -q '^WINDOW$'; then
+              [ "$(minutes_since nba-gametime.yml)" -ge 14 ] && start nba-gametime.yml
+            fi
+            sleep 300
+          done
+          gh workflow run keeper.yml --repo "$GITHUB_REPOSITORY" --ref main && echo "Started the next Keeper."

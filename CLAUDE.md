@@ -54,26 +54,22 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   `final` game's `gradedFields` while the database copy is ungraded, so the
   hourly sync can't undo them. The Refresh button's "run the workflows" link
   (a `refresh` issue) starts a scoring run that grades whatever is final.
-- **Scoring chaser** (`.github/workflows/score-chaser.yml`, 2026-11-19, the
-  user's call): GitHub's hourly schedule skipped every run from 10:31 PM ET on
-  2026-11-18 to the next morning (and the 4-hourly health check ran twice a
-  day), so that night's games stayed ungraded. After every scoring run the
-  chaser runs `scripts/scoring_pending.py` (a game that started 2-14 hours ago
-  whose slate doesn't have it graded, `is_final`; start from the slate's
-  `time` and its zone); if any, it waits 40 minutes, looks again on the latest
-  main, and starts a scoring run unless one is queued or running. Each run
-  finishing starts the chaser again (a newer one cancels a waiting one), so it
-  stops once everything is graded; the 14-hour cap stops it on postponed games.
-- **Game-time chaser** (`.github/workflows/gametime-chaser.yml`, 2026-12-01, the
-  user's call): GitHub ran none of the every-15-minutes NBA game-time runs on the
-  evening of 2026-11-30 (and the scoring run went 6:40 AM-9:11 PM ET without one),
-  so Wembanyama's late scratch (line -13.5 to -8.5) never reached the card. After
-  every game-time or scoring run, `scripts/gametime_next.py` gives a wait (15
-  minutes from 3:30 PM ET until the day's last NBA tip-off, else until 3:30 PM on
-  the next NBA day, at most 5.5 hours at a time), then the chaser starts
-  `nba-gametime.yml` unless one is queued or running; that run finishing starts it
-  again. It stops when no NBA games are in the next two days (a scoring run
-  restarts it); a newer run finishing cancels a waiting one.
+- **Keeper** (`.github/workflows/keeper.yml`, 2026-12-02, the user's call; it
+  replaced the scoring chaser of 2026-11-19 and the game-time chaser of
+  2026-12-01): GitHub's scheduler is unreliable here (one scheduled scoring run
+  in 17 hours on 2026-12-01; no 15-minute game-time runs on the evening of
+  2026-11-30, so Wembanyama's late scratch, line -13.5 to -8.5, never reached
+  the card). Both chasers relied on `workflow_run`, which GitHub doesn't fire
+  for runs our own bot started, so each only fired once after a scheduled run.
+  The Keeper is one job that loops for 5.5 hours: every 5 minutes it starts
+  `diamond-ledger.yml` if no scoring run started in the last 55 minutes, and,
+  from 3:30 PM ET until the day's last NBA tip-off (`scripts/gametime_next.py
+  --window`), `nba-gametime.yml` if none started in the last 14 minutes, never
+  while one of that kind is queued or running; then it starts the next Keeper
+  with `workflow_dispatch` (which the bot can do) and ends. Its own 3-hourly
+  schedule and the end of any scheduled scoring run restart it if the chain
+  breaks; `concurrency: keeper` keeps one running and at most one waiting.
+  `scripts/scoring_pending.py` (graded-games check) is kept but unused.
 - `data/health.json` holds each step's last status (dates only, so it changes
   about once a day: that daily bot commit keeps GitHub from switching off the
   scheduled workflows after 60 days without repo activity in the off-season).
