@@ -30,16 +30,44 @@
       "storylines": [
         {
           "weight": 1,
-          "live": "18-29",
+          "live": "18-31",
           "key": "lockdown",
           "name": "Lockdown at home",
           "team": "Detroit Pistons",
           "says": "back",
-          "fact": "Detroit Pistons held Denver Nuggets to 99 and Orlando Magic to 108, 9.3 under the league's 112.8 a game, and is at home.",
-          "record": "809-700",
-          "pct": 53.6,
+          "fact": "Detroit Pistons held Denver Nuggets to 99 and Orlando Magic to 108, 9.2 under the league's 112.7 a game, and is at home.",
+          "record": "809-702",
+          "pct": 53.5,
           "leans": "Detroit Pistons",
-          "leanPct": 53.6,
+          "leanPct": 53.5,
+          "against": false
+        },
+        {
+          "weight": 1,
+          "live": "16-19",
+          "key": "schedule_loss",
+          "name": "The schedule loss",
+          "team": "Memphis Grizzlies",
+          "says": "fade",
+          "fact": "Memphis Grizzlies' 4th game in 6 nights, on the road; Detroit Pistons has had 1 day off.",
+          "record": "878-779",
+          "pct": 53.0,
+          "leans": "Detroit Pistons",
+          "leanPct": 53.0,
+          "against": false
+        },
+        {
+          "weight": 1,
+          "live": "3-3",
+          "key": "champions",
+          "name": "Champions don't lose three",
+          "team": "Memphis Grizzlies",
+          "says": "back",
+          "fact": "Memphis Grizzlies (15-7) lost its last two.",
+          "record": "66-53",
+          "pct": 55.5,
+          "leans": "Memphis Grizzlies",
+          "leanPct": 55.5,
           "against": false
         }
       ],
@@ -402,12 +430,15 @@
           ]
         },
         "public": {
-          "betsHome": 29,
-          "moneyHome": 26,
+          "betsHome": 30,
+          "moneyHome": 30,
           "rlm": null
         },
-        "checked": "2026-12-02T12:24:18+00:00"
-      }
+        "checked": "2026-12-02T13:20:59+00:00"
+      },
+      "gameTotal": 216.5,
+      "gameTotalOverOdds": -114,
+      "gameTotalUnderOdds": -106
     },
     {
       "espnId": "401910077",
@@ -426,46 +457,20 @@
         "awaySpread": -6.5,
         "homeSpreadOdds": -112,
         "awaySpreadOdds": -108,
-        "homeMoneyline": 186,
-        "awayMoneyline": -224
+        "homeMoneyline": 196,
+        "awayMoneyline": -237
       },
-      "statsFavors": "Philadelphia 76ers",
+      "statsFavors": "Denver Nuggets",
       "statsRules": [
         {
-          "rule": 68,
-          "name": "Back a team with 4+ days since its last game vs an opponent on 2, at home or as an underdog (on trial)",
-          "backtest": "61.2% ATS, 112-71 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 41-32; 2024-now 31-16; every counted season positive",
-          "detail": "Backing Philadelphia 76ers: 4 days since its last game (2026-11-28) vs Denver Nuggets on 2, at home, as a +6.5 underdog -- 61.2% ATS, 112-71 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 41-32; 2024-now 31-16; every counted season positive."
+          "rule": 9,
+          "name": "Fade a late comeback on the back-to-back",
+          "backtest": "68.9% ATS, 62-28 (2018-19 and 2021-22 to now; 2019-20 and 2020-21 left out)",
+          "detail": "Fading Philadelphia 76ers: came back to win last night after trailing by 5 through 3 quarters (5+), now on the second night of a back-to-back -- teams in this spot were faded 68.1% of the time ATS (n=91)."
         }
       ],
-      "statsCheck": "Rule 68: Backing Philadelphia 76ers: 4 days since its last game (2026-11-28) vs Denver Nuggets on 2, at home, as a +6.5 underdog -- 61.2% ATS, 112-71 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 41-32; 2024-now 31-16; every counted season positive.",
-      "totalsLine": 226.5,
-      "totalsFavors": "Over",
-      "totalsRules": [
-        {
-          "rule": 16,
-          "detail": "Philadelphia 76ers lost by 38 on the road at Houston Rockets on 2026-11-28; now home vs. worse-record Denver Nuggets.",
-          "name": "Over when a team lost by 30+ on the road last game and now faces a weaker team (on trial)",
-          "backtest": "67.2% overs, 41-20 (2018-19 and 2021-22 to now; 2019-20 and 2020-21 left out); unseen when found, 2018-19 + 2021-22: 11-8"
-        }
-      ],
-      "totalsCheck": "Rule 16: Philadelphia 76ers lost by 38 on the road at Houston Rockets on 2026-11-28; now home vs. worse-record Denver Nuggets.",
-      "storylines": [
-        {
-          "weight": 1,
-          "live": "16-19",
-          "key": "schedule_loss",
-          "name": "The schedule loss",
-          "team": "Denver Nuggets",
-          "says": "fade",
-          "fact": "Denver Nuggets' 4th game in 6 nights, on the road; Philadelphia 76ers has had 3 days off.",
-          "record": "878-779",
-          "pct": 53.0,
-          "leans": "Philadelphia 76ers",
-          "leanPct": 53.0,
-          "against": false
-        }
-      ],
+      "statsCheck": "Rule 9: Fading Philadelphia 76ers: came back to win last night after trailing by 5 through 3 quarters (5+), now on the second night of a back-to-back -- teams in this spot were faded 68.1% of the time ATS (n=91).",
+      "totalsLine": 227.5,
       "injuries": {
         "away": {
           "4431767": "day-to-day",
@@ -651,16 +656,16 @@
         ],
         "total": [
           224.5,
-          226.5
+          227.5
         ],
         "ml": {
           "home": [
             186.0,
-            186.0
+            196.0
           ],
           "away": [
             -224.0,
-            -224.0
+            -237.0
           ]
         },
         "public": {
@@ -668,8 +673,11 @@
           "moneyHome": 72,
           "rlm": null
         },
-        "checked": "2026-12-02T12:24:18+00:00"
-      }
+        "checked": "2026-12-02T13:20:59+00:00"
+      },
+      "gameTotal": 227.5,
+      "gameTotalOverOdds": -110,
+      "gameTotalUnderOdds": -110
     },
     {
       "espnId": "401910078",
@@ -682,16 +690,16 @@
       "awaySpreadOdds": -105.0,
       "homeMoneyline": -610.0,
       "awayMoneyline": 448.0,
-      "statsSpread": -11.5,
+      "statsSpread": -12.5,
       "statsLine": {
-        "homeSpread": -11.5,
-        "awaySpread": 11.5,
-        "homeSpreadOdds": -115,
-        "awaySpreadOdds": -105,
+        "homeSpread": -12.5,
+        "awaySpread": 12.5,
+        "homeSpreadOdds": -105,
+        "awaySpreadOdds": -115,
         "homeMoneyline": -610,
         "awayMoneyline": 448
       },
-      "totalsLine": 205.5,
+      "totalsLine": 206.5,
       "totalsFavors": "Under",
       "totalsRules": [
         {
@@ -717,30 +725,30 @@
       "storylines": [
         {
           "weight": 1,
-          "live": "11-6",
+          "live": "12-6",
           "key": "letdown",
           "name": "Letdown spot",
           "team": "Boston Celtics",
           "says": "fade",
-          "fact": "Boston Celtics is a -11.5 favorite vs Charlotte Hornets (5-14): it just beat Dallas Mavericks (0.632) by 24; it's playing its 3rd game in 4 nights and Charlotte Hornets is rested.",
-          "record": "366-305",
-          "pct": 54.5,
+          "fact": "Boston Celtics is a -12.5 favorite vs Charlotte Hornets (5-14): it just beat Dallas Mavericks (0.632) by 24; it's playing its 3rd game in 4 nights and Charlotte Hornets is rested.",
+          "record": "367-305",
+          "pct": 54.6,
           "leans": "Charlotte Hornets",
-          "leanPct": 54.5,
+          "leanPct": 54.6,
           "against": false
         },
         {
           "weight": 1,
-          "live": "2-2",
+          "live": "3-2",
           "key": "payback",
           "name": "Payback with interest",
           "team": "Charlotte Hornets",
           "says": "back",
           "fact": "Charlotte Hornets lost the last meeting 80-119 (2026-11-06).",
-          "record": "235-265",
-          "pct": 47.0,
+          "record": "236-265",
+          "pct": 47.1,
           "leans": "Boston Celtics",
-          "leanPct": 53.0,
+          "leanPct": 52.9,
           "against": true
         }
       ],
@@ -752,10 +760,10 @@
         "home": {}
       },
       "starterOut": {
-        "checked": "2026-12-02T12:24:18+00:00",
+        "checked": "2026-12-02T13:20:58+00:00",
         "line": {
           "open": -13.5,
-          "now": -11.5
+          "now": -12.5
         },
         "away": [
           {
@@ -842,11 +850,11 @@
       "lineMove": {
         "spread": [
           -13.5,
-          -11.5
+          -12.5
         ],
         "total": [
           204.5,
-          205.5
+          206.5
         ],
         "ml": {
           "home": [
@@ -860,11 +868,14 @@
         },
         "public": {
           "betsHome": 55,
-          "moneyHome": 74,
+          "moneyHome": 73,
           "rlm": null
         },
-        "checked": "2026-12-02T12:24:18+00:00"
-      }
+        "checked": "2026-12-02T13:20:59+00:00"
+      },
+      "gameTotal": 206.5,
+      "gameTotalOverOdds": -106,
+      "gameTotalUnderOdds": -114
     },
     {
       "espnId": "401910079",
@@ -886,7 +897,7 @@
         "homeMoneyline": -117,
         "awayMoneyline": -101
       },
-      "totalsLine": 219.5,
+      "totalsLine": 218.5,
       "injuries": {
         "away": {
           "4432573": "out",
@@ -997,7 +1008,7 @@
         ],
         "total": [
           220.5,
-          219.5
+          218.5
         ],
         "ml": {
           "home": [
@@ -1010,12 +1021,15 @@
           ]
         },
         "public": {
-          "betsHome": 64,
-          "moneyHome": 78,
+          "betsHome": 65,
+          "moneyHome": 84,
           "rlm": null
         },
-        "checked": "2026-12-02T12:24:18+00:00"
-      }
+        "checked": "2026-12-02T13:20:59+00:00"
+      },
+      "gameTotal": 218.5,
+      "gameTotalOverOdds": -115,
+      "gameTotalUnderOdds": -105
     },
     {
       "espnId": "401910080",
@@ -1048,29 +1062,19 @@
       ],
       "statsCheck": "Rule 52: Backing Milwaukee Bucks: beat the spread by 21.5 and 15.5 in its last two games (119-111 vs Oklahoma City Thunder and 132-125 vs San Antonio Spurs), now at home -- 65.9% ATS, 58-30 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 21-5; 2024-now 26-12.",
       "totalsLine": 220.5,
-      "totalsFavors": "Over",
-      "totalsRules": [
-        {
-          "rule": 23,
-          "detail": "Milwaukee Bucks's last game (132-125 on 2026-11-30) went over its total of 230.5 by 26.5, and New York Knicks allowed 132 in its last game.",
-          "name": "Over when the home team's last game went over its total by 10+ and the road team allowed 130+ in its last game (on trial)",
-          "backtest": "62.4% overs, 141-85 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 27-17; 2024-now 60-38"
-        }
-      ],
-      "totalsCheck": "Rule 23: Milwaukee Bucks's last game (132-125 on 2026-11-30) went over its total of 230.5 by 26.5, and New York Knicks allowed 132 in its last game.",
       "storylines": [
         {
           "weight": 1,
-          "live": "2-2",
+          "live": "3-2",
           "key": "payback",
           "name": "Payback with interest",
           "team": "Milwaukee Bucks",
           "says": "back",
           "fact": "Milwaukee Bucks lost the last meeting 85-117 (2026-11-10).",
-          "record": "235-265",
-          "pct": 47.0,
+          "record": "236-265",
+          "pct": 47.1,
           "leans": "New York Knicks",
-          "leanPct": 53.0,
+          "leanPct": 52.9,
           "against": true
         },
         {
@@ -1089,17 +1093,31 @@
         },
         {
           "weight": 1,
-          "live": "1-3",
-          "key": "leaky",
-          "name": "Leaky defense meets leaky defense",
-          "team": "Milwaukee Bucks",
-          "says": "back",
-          "fact": "Milwaukee Bucks allowed 125 last game and New York Knicks allowed 132.",
-          "record": "118-139",
-          "pct": 45.9,
-          "leans": "New York Knicks",
-          "leanPct": 54.1,
-          "against": true
+          "live": "16-19",
+          "key": "schedule_loss",
+          "name": "The schedule loss",
+          "team": "New York Knicks",
+          "says": "fade",
+          "fact": "New York Knicks' 4th game in 6 nights, on the road; Milwaukee Bucks has had 1 day off.",
+          "record": "878-779",
+          "pct": 53.0,
+          "leans": "Milwaukee Bucks",
+          "leanPct": 53.0,
+          "against": false
+        },
+        {
+          "weight": 1,
+          "live": "12-6",
+          "key": "letdown",
+          "name": "Letdown spot",
+          "team": "New York Knicks",
+          "says": "fade",
+          "fact": "New York Knicks is a -7.5 favorite vs Milwaukee Bucks (4-18): it's playing its 3rd game in 4 nights and Milwaukee Bucks is rested.",
+          "record": "367-305",
+          "pct": 54.6,
+          "leans": "Milwaukee Bucks",
+          "leanPct": 54.6,
+          "against": false
         }
       ],
       "injuries": {
@@ -1380,11 +1398,14 @@
         },
         "public": {
           "betsHome": 60,
-          "moneyHome": 64,
+          "moneyHome": 66,
           "rlm": null
         },
-        "checked": "2026-12-02T12:24:18+00:00"
-      }
+        "checked": "2026-12-02T13:20:59+00:00"
+      },
+      "gameTotal": 220.5,
+      "gameTotalOverOdds": -113,
+      "gameTotalUnderOdds": -107
     },
     {
       "espnId": "401910081",
@@ -1462,16 +1483,16 @@
         },
         {
           "weight": 1,
-          "live": "11-6",
+          "live": "12-6",
           "key": "letdown",
           "name": "Letdown spot",
           "team": "Los Angeles Lakers",
           "says": "fade",
           "fact": "Los Angeles Lakers is a -9.5 favorite vs New Orleans Pelicans (7-15): it's playing its 3rd game in 4 nights and New Orleans Pelicans is rested.",
-          "record": "366-305",
-          "pct": 54.5,
+          "record": "367-305",
+          "pct": 54.6,
           "leans": "New Orleans Pelicans",
-          "leanPct": 54.5,
+          "leanPct": 54.6,
           "against": false
         }
       ],
@@ -1809,12 +1830,15 @@
           ]
         },
         "public": {
-          "betsHome": 43,
+          "betsHome": 42,
           "moneyHome": 41,
           "rlm": null
         },
-        "checked": "2026-12-02T12:24:18+00:00"
-      }
+        "checked": "2026-12-02T13:20:59+00:00"
+      },
+      "gameTotal": 229.5,
+      "gameTotalOverOdds": -105,
+      "gameTotalUnderOdds": -115
     },
     {
       "espnId": "401910082",
@@ -1836,20 +1860,20 @@
         "homeMoneyline": -620,
         "awayMoneyline": 455
       },
-      "totalsLine": 221.5,
+      "totalsLine": 222.5,
       "storylines": [
         {
           "weight": 1,
-          "live": "8-6",
+          "live": "9-6",
           "key": "emperor",
           "name": "The emperor's new clothes",
           "team": "Oklahoma City Thunder",
           "says": "fade",
           "fact": "Oklahoma City Thunder is a -11.5 favorite but has covered 8 of 21 this season.",
-          "record": "184-158",
-          "pct": 53.8,
+          "record": "185-158",
+          "pct": 53.9,
           "leans": "Brooklyn Nets",
-          "leanPct": 53.8,
+          "leanPct": 53.9,
           "against": false
         },
         {
@@ -2112,7 +2136,7 @@
         ],
         "total": [
           222.5,
-          221.5
+          222.5
         ],
         "ml": {
           "home": [
@@ -2126,11 +2150,14 @@
         },
         "public": {
           "betsHome": 39,
-          "moneyHome": 30,
+          "moneyHome": 34,
           "rlm": null
         },
-        "checked": "2026-12-02T12:24:18+00:00"
-      }
+        "checked": "2026-12-02T13:20:59+00:00"
+      },
+      "gameTotal": 222.5,
+      "gameTotalOverOdds": -110,
+      "gameTotalUnderOdds": -110
     },
     {
       "espnId": "401910085",
@@ -2155,80 +2182,14 @@
       "statsFavors": "Atlanta Hawks",
       "statsRules": [
         {
-          "rule": 54,
-          "name": "Back a home team that covered its last two games, in its first 20 games of the season, with at least a day off (on trial)",
-          "backtest": "62.1% ATS, 172-105 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 61-29; 2024-now 52-38",
-          "detail": "Backing Atlanta Hawks: covered its last two games (by 29.5 at New York Knicks and by 10.5 at Boston Celtics), now at home in game 20 of its season -- 62.1% ATS, 172-105 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 61-29; 2024-now 52-38."
+          "rule": 43,
+          "name": "Both teams on a back-to-back: back a home team favored by 5+ that played on the road last night (on trial)",
+          "backtest": "64.9% ATS, 37-20 (2018-19 and 2021-22 to now; 2019-20 and 2020-21 left out); unseen when found, 2018-19 + 2021-22: 13-8",
+          "detail": "Backing Atlanta Hawks: both teams played last night (Atlanta Hawks on the road, Indiana Pacers won); Atlanta Hawks favored by 6.5 -- 64.9% ATS, 37-20 (2018-19 and 2021-22 to now; 2019-20 and 2020-21 left out); unseen when found, 2018-19 + 2021-22: 13-8."
         }
       ],
-      "statsCheck": "Rule 54: Backing Atlanta Hawks: covered its last two games (by 29.5 at New York Knicks and by 10.5 at Boston Celtics), now at home in game 20 of its season -- 62.1% ATS, 172-105 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 61-29; 2024-now 52-38.",
-      "totalsLine": 229.5,
-      "totalsFavors": "Under",
-      "totalsRules": [
-        {
-          "rule": 9,
-          "detail": "Atlanta Hawks won by 24 on the road at New York Knicks on 2026-11-29 as a +5.5; now home vs. a worse-record Indiana Pacers, rested.",
-          "name": "Under when the home team is back from a 20+ road win, now vs. a weaker team and rested, and wasn't a 7+ pt favorite in that win (on trial)",
-          "backtest": "62.7% unders, 47-28 (2018-19 and 2021-22 to now; 2019-20 and 2020-21 left out); unseen when found, 2018-19 + 2021-22: 18-13"
-        },
-        {
-          "rule": 10,
-          "detail": "Atlanta Hawks won by 24 on the road at New York Knicks on 2026-11-29 as a +5.5; now home vs. a worse-record Indiana Pacers, rested.",
-          "name": "Under when the home team is back from a 20+ road win, now vs. a weaker team, and wasn't a 7+ pt favorite in that win (on trial)",
-          "backtest": "62.8% unders, 59-35 (2018-19 and 2021-22 to now; 2019-20 and 2020-21 left out); unseen when found, 2018-19 + 2021-22: 24-17"
-        },
-        {
-          "rule": 14,
-          "detail": "Atlanta Hawks won by 24 on the road at New York Knicks on 2026-11-29 as a +5.5; now home vs. a worse-record Indiana Pacers, rested.",
-          "name": "Under when the home team is back from a 20+ road win, now vs. a weaker team (on trial)",
-          "backtest": "61.2% unders, 90-57 (2018-19 and 2021-22 to now; 2019-20 and 2020-21 left out); unseen when found, 2018-19 + 2021-22: 33-24"
-        }
-      ],
-      "totalsCheck": "Rule 9: Atlanta Hawks won by 24 on the road at New York Knicks on 2026-11-29 as a +5.5; now home vs. a worse-record Indiana Pacers, rested. Rule 10: Atlanta Hawks won by 24 on the road at New York Knicks on 2026-11-29 as a +5.5; now home vs. a worse-record Indiana Pacers, rested. Rule 14: Atlanta Hawks won by 24 on the road at New York Knicks on 2026-11-29 as a +5.5; now home vs. a worse-record Indiana Pacers, rested.",
-      "storylines": [
-        {
-          "weight": 1,
-          "live": "3-2",
-          "key": "running_fumes",
-          "name": "Running on fumes",
-          "team": "Atlanta Hawks",
-          "says": "fade",
-          "fact": "Atlanta Hawks has won 6 straight, 3 of its last 10 by 5 or fewer.",
-          "record": "100-77",
-          "pct": 56.5,
-          "leans": "Indiana Pacers",
-          "leanPct": 56.5,
-          "against": false
-        },
-        {
-          "weight": 1,
-          "live": "11-6",
-          "key": "letdown",
-          "name": "Letdown spot",
-          "team": "Atlanta Hawks",
-          "says": "fade",
-          "fact": "Atlanta Hawks is a -6.5 favorite vs Indiana Pacers (6-14): it just beat New York Knicks (0.632) by 24.",
-          "record": "366-305",
-          "pct": 54.5,
-          "leans": "Indiana Pacers",
-          "leanPct": 54.5,
-          "against": false
-        },
-        {
-          "weight": 1,
-          "live": "18-29",
-          "key": "lockdown",
-          "name": "Lockdown at home",
-          "team": "Atlanta Hawks",
-          "says": "back",
-          "fact": "Atlanta Hawks held New York Knicks to 108 and Boston Celtics to 86, 15.8 under the league's 112.8 a game, and is at home.",
-          "record": "809-700",
-          "pct": 53.6,
-          "leans": "Atlanta Hawks",
-          "leanPct": 53.6,
-          "against": false
-        }
-      ],
+      "statsCheck": "Rule 43: Backing Atlanta Hawks: both teams played last night (Atlanta Hawks on the road, Indiana Pacers won); Atlanta Hawks favored by 6.5 -- 64.9% ATS, 37-20 (2018-19 and 2021-22 to now; 2019-20 and 2020-21 left out); unseen when found, 2018-19 + 2021-22: 13-8.",
+      "totalsLine": 228.5,
       "injuries": {
         "away": {
           "4396993": "out",
@@ -2417,7 +2378,7 @@
         ],
         "total": [
           230.5,
-          229.5
+          228.5
         ],
         "ml": {
           "home": [
@@ -2429,8 +2390,11 @@
             196.0
           ]
         },
-        "checked": "2026-12-02T12:24:19+00:00"
-      }
+        "checked": "2026-12-02T13:20:59+00:00"
+      },
+      "gameTotal": 228.5,
+      "gameTotalOverOdds": -108,
+      "gameTotalUnderOdds": -112
     },
     {
       "espnId": "401910088",
@@ -2452,36 +2416,20 @@
         "homeMoneyline": -650,
         "awayMoneyline": 471
       },
-      "statsFavors": "Toronto Raptors",
-      "statsRules": [
-        {
-          "rule": 51,
-          "name": "Back a losing-record team that won its last two games by 10+ each, with at least a day off (on trial)",
-          "backtest": "69.2% ATS, 101-45 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 35-13; 2024-now 43-18",
-          "detail": "Backing Toronto Raptors: 8-11 on the season but won its last two games by 24 and 13 (124-100 vs Brooklyn Nets and 118-105 vs Denver Nuggets) -- 69.2% ATS, 101-45 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 35-13; 2024-now 43-18."
-        },
-        {
-          "rule": 60,
-          "name": "Back a team that won its last two by 10+ vs. an opponent whose last game went over its total by 20+ (on trial)",
-          "backtest": "64.5% ATS, 111-61 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 45-15; 2024-now 43-27",
-          "detail": "Backing Toronto Raptors: won its last two by 10+, and San Antonio Spurs's last game (125-132 at Milwaukee Bucks) went over its total of 230.5 by 26.5 -- 64.5% ATS, 111-61 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 45-15; 2024-now 43-27."
-        }
-      ],
-      "statsCheck": "Rule 51: Backing Toronto Raptors: 8-11 on the season but won its last two games by 24 and 13 (124-100 vs Brooklyn Nets and 118-105 vs Denver Nuggets) -- 69.2% ATS, 101-45 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 35-13; 2024-now 43-18. Rule 60: Backing Toronto Raptors: won its last two by 10+, and San Antonio Spurs's last game (125-132 at Milwaukee Bucks) went over its total of 230.5 by 26.5 -- 64.5% ATS, 111-61 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 45-15; 2024-now 43-27.",
       "totalsLine": 215.5,
       "storylines": [
         {
           "weight": 1,
-          "live": "11-6",
-          "key": "letdown",
-          "name": "Letdown spot",
-          "team": "San Antonio Spurs",
+          "live": "16-19",
+          "key": "schedule_loss",
+          "name": "The schedule loss",
+          "team": "Toronto Raptors",
           "says": "fade",
-          "fact": "San Antonio Spurs is a -13.5 favorite vs Toronto Raptors (8-11): it's playing its 3rd game in 4 nights and Toronto Raptors is rested.",
-          "record": "366-305",
-          "pct": 54.5,
-          "leans": "Toronto Raptors",
-          "leanPct": 54.5,
+          "fact": "Toronto Raptors' 4th game in 6 nights, on the road; San Antonio Spurs has had 1 day off.",
+          "record": "878-779",
+          "pct": 53.0,
+          "leans": "San Antonio Spurs",
+          "leanPct": 53.0,
           "against": false
         }
       ],
@@ -2720,7 +2668,10 @@
           ]
         },
         "checked": "2026-12-02T12:24:19+00:00"
-      }
+      },
+      "gameTotal": 215.5,
+      "gameTotalOverOdds": -110,
+      "gameTotalUnderOdds": -110
     },
     {
       "espnId": "401910083",
@@ -2733,12 +2684,12 @@
       "awaySpreadOdds": -117.0,
       "homeMoneyline": -408.0,
       "awayMoneyline": 320.0,
-      "statsSpread": -10.5,
+      "statsSpread": -9.5,
       "statsLine": {
-        "homeSpread": -10.5,
-        "awaySpread": 10.5,
-        "homeSpreadOdds": -103,
-        "awaySpreadOdds": -117,
+        "homeSpread": -9.5,
+        "awaySpread": 9.5,
+        "homeSpreadOdds": -116,
+        "awaySpreadOdds": -104,
         "homeMoneyline": -408,
         "awayMoneyline": 320
       },
@@ -2746,16 +2697,44 @@
       "storylines": [
         {
           "weight": 1,
-          "live": "8-6",
+          "live": "9-6",
           "key": "emperor",
           "name": "The emperor's new clothes",
           "team": "Phoenix Suns",
           "says": "fade",
-          "fact": "Phoenix Suns is a -10.5 favorite but has covered 7 of 19 this season.",
-          "record": "184-158",
-          "pct": 53.8,
+          "fact": "Phoenix Suns is a -9.5 favorite but has covered 7 of 20 this season.",
+          "record": "185-158",
+          "pct": 53.9,
           "leans": "Sacramento Kings",
-          "leanPct": 53.8,
+          "leanPct": 53.9,
+          "against": false
+        },
+        {
+          "weight": 1,
+          "live": "12-6",
+          "key": "letdown",
+          "name": "Letdown spot",
+          "team": "Phoenix Suns",
+          "says": "fade",
+          "fact": "Phoenix Suns is a -9.5 favorite vs Sacramento Kings (2-18): it's playing its 3rd game in 4 nights and Sacramento Kings is rested.",
+          "record": "367-305",
+          "pct": 54.6,
+          "leans": "Sacramento Kings",
+          "leanPct": 54.6,
+          "against": false
+        },
+        {
+          "weight": 1,
+          "live": "5-2",
+          "key": "road_fresh_dog",
+          "name": "Fresh underdog on the road",
+          "team": "Sacramento Kings",
+          "says": "back",
+          "fact": "Sacramento Kings is a +9.5 road underdog on 2 days' rest; Phoenix Suns played last night (2026-12-01).",
+          "record": "167-121",
+          "pct": 58.0,
+          "leans": "Sacramento Kings",
+          "leanPct": 58.0,
           "against": false
         }
       ],
@@ -2769,10 +2748,10 @@
         }
       },
       "starterOut": {
-        "checked": "2026-12-02T12:24:18+00:00",
+        "checked": "2026-12-02T13:20:58+00:00",
         "line": {
           "open": -10.5,
-          "now": -10.5
+          "now": -9.5
         },
         "away": [
           {
@@ -2859,7 +2838,7 @@
       "lineMove": {
         "spread": [
           -10.5,
-          -10.5
+          -9.5
         ],
         "total": [
           225.5,
@@ -2876,12 +2855,25 @@
           ]
         },
         "public": {
-          "betsHome": 37,
+          "betsHome": 38,
           "moneyHome": 37,
           "rlm": null
         },
-        "checked": "2026-12-02T12:24:19+00:00"
-      }
+        "checked": "2026-12-02T13:20:59+00:00"
+      },
+      "gameTotal": 223.5,
+      "gameTotalOverOdds": -110,
+      "gameTotalUnderOdds": -110,
+      "statsFavors": "Phoenix Suns",
+      "statsRules": [
+        {
+          "rule": 16,
+          "name": "Back a home team on a back-to-back after losing to a team that shot 50%+ from three",
+          "backtest": "69.0% ATS, 29-13 (2018-19 and 2021-22 to now; 2019-20 and 2020-21 left out)",
+          "detail": "Backing Phoenix Suns: lost last game while its opponent shot 16-of-32 (50%) from three, now home on a back-to-back -- teams in this spot covered 68.5% ATS (n=54)."
+        }
+      ],
+      "statsCheck": "Rule 16: Backing Phoenix Suns: lost last game while its opponent shot 16-of-32 (50%) from three, now home on a back-to-back -- teams in this spot covered 68.5% ATS (n=54)."
     },
     {
       "espnId": "401910084",
@@ -2907,30 +2899,44 @@
       "storylines": [
         {
           "weight": 1,
-          "live": "2-2",
+          "live": "3-2",
           "key": "payback",
           "name": "Payback with interest",
           "team": "LA Clippers",
           "says": "back",
           "fact": "LA Clippers lost the last meeting 101-127 (2026-10-30).",
-          "record": "235-265",
-          "pct": 47.0,
+          "record": "236-265",
+          "pct": 47.1,
           "leans": "Minnesota Timberwolves",
-          "leanPct": 53.0,
+          "leanPct": 52.9,
           "against": true
         },
         {
           "weight": 1,
-          "live": "18-29",
+          "live": "18-31",
           "key": "lockdown",
           "name": "Lockdown at home",
           "team": "LA Clippers",
           "says": "back",
-          "fact": "LA Clippers held Golden State Warriors to 105 and New Orleans Pelicans to 105, 7.8 under the league's 112.8 a game, and is at home.",
-          "record": "809-700",
-          "pct": 53.6,
+          "fact": "LA Clippers held Phoenix Suns to 94 and Golden State Warriors to 105, 13.2 under the league's 112.7 a game, and is at home.",
+          "record": "809-702",
+          "pct": 53.5,
           "leans": "LA Clippers",
-          "leanPct": 53.6,
+          "leanPct": 53.5,
+          "against": false
+        },
+        {
+          "weight": 1,
+          "live": "5-0",
+          "key": "spotlight",
+          "name": "Spotlight letdown",
+          "team": "Minnesota Timberwolves",
+          "says": "fade",
+          "fact": "Minnesota Timberwolves beat Portland Trail Blazers 113-104 on national TV and is a -5.5 favorite tonight off national TV.",
+          "record": "152-114",
+          "pct": 57.1,
+          "leans": "LA Clippers",
+          "leanPct": 57.1,
           "against": false
         }
       ],
@@ -3133,12 +3139,15 @@
           ]
         },
         "public": {
-          "betsHome": 34,
-          "moneyHome": 28,
+          "betsHome": 35,
+          "moneyHome": 25,
           "rlm": null
         },
-        "checked": "2026-12-02T12:24:19+00:00"
-      }
+        "checked": "2026-12-02T13:20:59+00:00"
+      },
+      "gameTotal": 216.5,
+      "gameTotalOverOdds": -110,
+      "gameTotalUnderOdds": -110
     }
   ]
 }
