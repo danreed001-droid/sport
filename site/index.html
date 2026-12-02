@@ -2165,10 +2165,26 @@ footer b{color:var(--ink);}
   function lnChart(o){
     // o: {title, sub, fmt, teams: [{name, color, start, end, rows: [{has, pts: [values after each period], v, tip}]}], table, after}
     var PH = window.innerWidth < 600, W = 600, L = PH ? 54 : 44, R = PH ? 64 : 52, Tp = 16, CH = PH ? 230 : 180, XB = PH ? 24 : 16;
-    var N = Math.max.apply(null, o.teams.map(function(t){ return t.rows.length; }).concat([1])) + 1;
+    // One slot per date either team played (football: per Tue-Mon week), so the two lines share
+    // dates (the user's ask, 2026-12-03); a team that didn't play that date runs flat through the
+    // slot. Rows without a date (k.d) fall back to one slot per game.
+    var hasD = o.teams.some(function(t){ return t.rows.length; }) && o.teams.every(function(t){ return t.rows.every(function(k){ return k.d; }); });
+    var dnum = function(d){ return Math.floor(Date.parse(d+'T12:00:00Z')/864e5); }, slotDate = [];
+    if(hasD){
+      var keys = {};
+      o.teams.forEach(function(t){ var seen = {}; t.rows.forEach(function(k){
+        var b = o.week ? Math.floor((dnum(k.d) - 5) / 7) : dnum(k.d); seen[b] = (seen[b] || 0) + 1;   // a second game in the slot (a doubleheader) gets its own
+        k._k = b * 10 + Math.min(9, seen[b] - 1); if(keys[k._k] == null || k.d < keys[k._k]) keys[k._k] = k.d; }); });
+      var order = Object.keys(keys).map(Number).sort(function(a, b){ return a - b; }), sidx = {};
+      order.forEach(function(kk, i){ sidx[kk] = i; slotDate.push(keys[kk]); });
+      o.teams.forEach(function(t){ t.rows.forEach(function(k){ k.s = sidx[k._k]; }); });
+    } else o.teams.forEach(function(t){ t.rows.forEach(function(k, i){ k.s = i; }); });
+    var N = (hasD ? slotDate.length : Math.max.apply(null, o.teams.map(function(t){ return t.rows.length; }).concat([1]))) + 1;
+    var rowAt = function(T, si){ for(var q = 0; q < T.rows.length; q++) if(T.rows[q].s === si) return T.rows[q]; return null; };
+    var md = function(d){ var p_ = d.split('-'); return (+p_[1])+'/'+(+p_[2]); };
     var xOf = function(i, f){ return L + (i + f) / N * (W - L - R); };
     // the opponents' records as text over each game dot when there's room (else the colored ring only; tap for it)
-    var dense = N > 40;   // a long season (MLB): small dots, no quarter dots or record rings (tap still works), sparse labels
+    var dense = N > (hasD ? 64 : 40);   // a long season (MLB): small dots, no quarter dots or record rings (tap still works), sparse labels
     var recFs = PH ? 15 : 11, showRec = !dense && (W - L - R) / N >= recFs * 2.3;
     var anyRec = o.teams.some(function(T){ return T.rows.some(function(k){ return k.rec; }); });
     var vals = o.cut || o.ref ? [] : [0]; if(o.ref) vals.push(o.ref.v); o.teams.forEach(function(t){ vals.push(t.start, t.end); t.rows.forEach(function(k){ vals.push.apply(vals, k.pts.concat([k.v])); }); });
@@ -2182,27 +2198,30 @@ footer b{color:var(--ink);}
       out += '<line class="'+(Math.abs(t) < 1e-9 ? 'zero0' : 'grid0')+'" x1="'+L+'" x2="'+(W-R)+'" y1="'+y.toFixed(1)+'" y2="'+y.toFixed(1)+'"></line><text class="yl" x="'+(L-5)+'" y="'+(y+4).toFixed(1)+'" text-anchor="end">'+o.fmt(t)+'</text>';
     }
     if(o.ref){ var yr = ys(o.ref.v); out += '<line class="zero0" x1="'+L+'" x2="'+(W-R)+'" y1="'+yr.toFixed(1)+'" y2="'+yr.toFixed(1)+'"></line>'; }
-    var every = N > 120 ? 25 : N > 60 ? 10 : N > 24 ? 5 : N > 12 ? 2 : 1;
-    // game labels under each game's dot (the end of its slot)
-    for(var i = 0; i < N - 1; i++) if((i + 1) % every === 0 || every === 1) out += '<text class="xl" x="'+xOf(i, 1).toFixed(1)+'" y="'+(Tp+CH+XB-4)+'" text-anchor="middle">G'+(i+1)+'</text>';
+    var every = N > 120 ? 25 : N > 60 ? 10 : N > 24 ? 5 : N > (hasD && PH ? 8 : 12) ? 2 : 1;
+    // the date (or game number) under each slot's dot (the end of its slot)
+    for(var i = 0; i < N - 1; i++) if((i + 1) % every === 0 || every === 1) out += '<text class="xl" x="'+xOf(i, 1).toFixed(1)+'" y="'+(Tp+CH+XB-4)+'" text-anchor="middle">'+(hasD ? md(slotDate[i]) : 'G'+(i+1))+'</text>';
     var tx = xOf(N - 1, 0.6);
     out += '<line class="lntn" x1="'+tx.toFixed(1)+'" x2="'+tx.toFixed(1)+'" y1="'+Tp+'" y2="'+(Tp+CH)+'"></line><text class="xl" x="'+tx.toFixed(1)+'" y="'+(Tp-5)+'" text-anchor="middle">tonight</text>';
     // tap / click a game: both teams' game N in a panel under the chart (phones don't show hover titles)
     for(var si = 0; si < N - 1; si++){
-      var det = o.teams.map(function(T, ti){ var k = T.rows[si]; return k && k.det ? '<div class="lndr"><i style="'+(ti === 0 && o.teams.length > 1 ? 'background:repeating-linear-gradient(90deg,'+T.color+' 0 5px,transparent 5px 8px)' : 'background:'+T.color)+'"></i><b>'+esc(teamAbbr(T.name))+'</b> '+k.det+'</div>' : ''; }).join('');
-      if(det) out += '<rect class="lnhit" x="'+xOf(si, 0).toFixed(1)+'" y="'+Tp+'" width="'+((W - L - R) / N).toFixed(1)+'" height="'+CH+'" data-x="'+xOf(si, 1).toFixed(1)+'" data-d="'+esc('<div class="lndh">Game '+(si+1)+'</div>'+det)+'"></rect>';
+      var det = o.teams.map(function(T, ti){ var k = rowAt(T, si); return k && k.det ? '<div class="lndr"><i style="'+(ti === 0 && o.teams.length > 1 ? 'background:repeating-linear-gradient(90deg,'+T.color+' 0 5px,transparent 5px 8px)' : 'background:'+T.color)+'"></i><b>'+esc(teamAbbr(T.name))+'</b> '+k.det+'</div>' : ''; }).join('');
+      if(det) out += '<rect class="lnhit" x="'+xOf(si, 0).toFixed(1)+'" y="'+Tp+'" width="'+((W - L - R) / N).toFixed(1)+'" height="'+CH+'" data-x="'+xOf(si, 1).toFixed(1)+'" data-d="'+esc('<div class="lndh">'+(hasD ? (o.week ? 'Week of ' : '')+fmtDay(slotDate[si]) : 'Game '+(si+1))+'</div>'+det)+'"></rect>';
     }
     out += '<line class="lnsel" x1="0" x2="0" y1="'+Tp+'" y2="'+(Tp+CH)+'" style="display:none"></line>';
     var ends = [];
     o.teams.forEach(function(T){
       var d = 'M'+xOf(0, 0).toFixed(1)+','+ys(T.start).toFixed(1), dots = '';
-      T.rows.forEach(function(k, i){
-        var np = k.has ? k.pts.length : 0;
+      var prevV = T.start;
+      T.rows.forEach(function(k){
+        var i = k.s, np = k.has ? k.pts.length : 0;
+        if(o.cum) d += ' L'+xOf(i, 0).toFixed(1)+','+ys(prevV).toFixed(1);   // a running total stays flat until the game starts
+        prevV = k.v;
         if(np) k.pts.forEach(function(v, j){ d += ' L'+xOf(i, (j+1)/np).toFixed(1)+','+ys(v).toFixed(1); });
         else d += ' L'+xOf(i, 1).toFixed(1)+','+ys(k.v).toFixed(1);
         if(np > 1 && !dense) k.pts.slice(0, -1).forEach(function(v, j){ dots += '<circle class="lnq" cx="'+xOf(i, (j+1)/np).toFixed(1)+'" cy="'+ys(v).toFixed(1)+'" r="'+(PH?2.6:2)+'" fill="'+T.color+'"></circle>'; });
         if(k.rec && !dense){
-          var rc = recShade(k.rec, o.soc), other = o.teams.filter(function(T2){ return T2 !== T; })[0], ok = other && other.rows[i], up = !ok || k.v >= ok.v;
+          var rc = recShade(k.rec, o.soc), other = o.teams.filter(function(T2){ return T2 !== T; })[0], ok = other && rowAt(other, i), up = !ok || k.v >= ok.v;
           dots += '<circle cx="'+xOf(i, 1).toFixed(1)+'" cy="'+ys(k.v).toFixed(1)+'" r="'+(PH?7.5:5.8)+'" fill="none" stroke="'+rc+'" stroke-width="'+(PH?2.6:2)+'"></circle>';
           if(showRec) dots += '<text class="lnrec" x="'+xOf(i, 1).toFixed(1)+'" y="'+(ys(k.v) + (up ? -(PH?13:10) : (PH?25:17))).toFixed(1)+'" text-anchor="middle" style="fill:'+rc+';font-size:'+recFs+'px">'+esc(k.rec)+'</text>';
         }
@@ -2267,7 +2286,7 @@ footer b{color:var(--ink);}
             + (r[5] && r[5].length && !ML ? '<br><span class="muted">by '+pName+':</span> '+r[5].map(function(x, j){ return pLab(j)+' '+fmt0(x); }).join(' \u00b7 ') : '')
             + (x8 ? '<br><span class="muted">net yards</span> '+fmt0(x8[0])+' \u00b7 <span class="muted">turnovers</span> '+fmt0(x8[2]) : '')
             + '<br><span class="muted">running '+(ATS ? 'cover' : unit+' diff')+' after it:</span> '+fmt(cum + dl);
-          rows.push({has: has, pts: has ? pts : [], v: cum + dl, tip: tip + (r[9] ? ' \u00b7 '+r[1]+' was '+r[9]+' going in' : ''), det: det, rec: r[9] || ''});
+          rows.push({d: r[0], has: has, pts: has ? pts : [], v: cum + dl, tip: tip + (r[9] ? ' \u00b7 '+r[1]+' was '+r[9]+' going in' : ''), det: det, rec: r[9] || ''});
         }
         cum += dl;
       });
@@ -2278,7 +2297,7 @@ footer b{color:var(--ink);}
     var title = ML ? 'Moneyline trend' : ATS ? (mlb ? 'Run line trend' : 'ATS trend') : (mlb ? 'Run' : soc ? 'Goal' : 'Point')+' differential';
     var sub = (ML ? 'running profit from $100 on the team to win each match at its closing moneyline' : ATS ? 'running cover margin (margin + closing '+RL+'); hollow dot = no '+RL+' saved, flat' : 'running '+unit+'s scored − allowed')
       + ' · big dot = each game'+(soc ? '' : ', small dots = after each '+(mlb ? 'third of the game' : pName))+(cutD ? ' · counted from the season’s start' : '');
-    return lnChart({title: title, sub: sub, fmt: fmt, soc: soc, cut: !!cutD, minSpan: ML ? 300 : soc ? 2 : 10, teams: [TA, TH],
+    return lnChart({title: title, sub: sub, fmt: fmt, soc: soc, cum: true, week: sport === 'nfl' || sport === 'cfb', cut: !!cutD, minSpan: ML ? 300 : soc ? 2 : 10, teams: [TA, TH],
       table: soc ? null : {label: ATS ? 'avg cover a '+(mlb ? 'third' : pName) : 'avg margin a '+(mlb ? 'third' : pName), cols: cols, rows: [[g.away, gc[0], avg(qsum[0])], [g.home, gc[1], avg(qsum[1])]]}, tfmt: fmt0});
   }
   // football: net yards and turnover margin, the same running lines (row[8] from build_site.py)
@@ -2331,7 +2350,7 @@ footer b{color:var(--ink);}
               + (has ? '<br><span class="muted">'+(kind === 'a' ? 'net '+K.aw : K.bw)+'</span> <b>'+f0(tot)+'</b>'+(q ? ' · <span class="muted">by '+QN+':</span> '+q.map(function(v, j){ return QL(j)+' '+f0(v); }).join(' · ') : '')
                  + ' · <span class="muted">'+oth+'</span>' : '<br><span class="muted">no box score saved</span>')
               + '<br><span class="muted">running after it:</span> '+f0(cum + tot);
-            rows.push({has: has, pts: pts, v: cum + tot, det: det2, rec: r[9] || '', tip: tc[0]+' — '+fmtDay(r[0])+' '+(r[2]===2?'neutral vs ':r[2]?'vs ':'@ ')+r[1]+': '+(has ? (kind === 'a' ? 'net '+K.aw : K.bw)+' '+f0(tot) : 'no box score saved')+' · running '+f0(cum + tot)});
+            rows.push({d: r[0], has: has, pts: pts, v: cum + tot, det: det2, rec: r[9] || '', tip: tc[0]+' — '+fmtDay(r[0])+' '+(r[2]===2?'neutral vs ':r[2]?'vs ':'@ ')+r[1]+': '+(has ? (kind === 'a' ? 'net '+K.aw : K.bw)+' '+f0(tot) : 'no box score saved')+' · running '+f0(cum + tot)});
           }
           cum += tot;
         });
@@ -2395,7 +2414,7 @@ footer b{color:var(--ink);}
               + ' · <span class="muted">'+(BB ? (def ? 'its offense' : 'its defense allowed')+' '+pc(100 * (def ? x[1] / x[0] : x[3] / x[2])) : (def ? 'its offense' : 'its defense allowed')+' '+pc(100 * (def ? x[1] / x[0] : x[3] / x[2])))+'</span>'
               + qLine(r[11], def ? 'd' : 'o')
               + '<br><span class="muted">season '+(def ? 'allowed ' : '')+'after it:</span> '+pc(run)+' <span class="muted">(average '+pc(SRL)+(def ? '; lower is better' : '')+')</span>';
-            rows.push({has: true, pts: [v], v: v, det: det, rec: r[9] || '', tip: tc[0]+' — '+fmtDay(r[0])+' '+(r[2]?'vs ':'@ ')+r[1]+': '+pc(gm)+(def ? ' allowed' : '')+' this game · season '+pc(run)});
+            rows.push({d: r[0], has: true, pts: [v], v: v, det: det, rec: r[9] || '', tip: tc[0]+' — '+fmtDay(r[0])+' '+(r[2]?'vs ':'@ ')+r[1]+': '+pc(gm)+(def ? ' allowed' : '')+' this game · season '+pc(run)});
           }
           last = v;
         });
@@ -2419,13 +2438,13 @@ footer b{color:var(--ink);}
             + '<br><span class="muted">'+(BB ? 'net rating' : 'net success rate')+' this game</span> <b>'+f1(v)+'</b> <span class="muted">(offense '+pc(o)+' = '+f1(o - SRL)+' vs average, defense '+pc(d)+' = '+f1(SRL - d)+')</span>'
             + qLine(r[11], 'n')
             + '<br><span class="muted">season after it:</span> '+f1(SEA());
-          rows.push({has: true, pts: [v], v: v, det: det, rec: r[9] || '', tip: tc[0]+' — '+fmtDay(r[0])+' '+(r[2]?'vs ':'@ ')+r[1]+': net '+f1(v)+' this game · season '+f1(SEA())});
+          rows.push({d: r[0], has: true, pts: [v], v: v, det: det, rec: r[9] || '', tip: tc[0]+' — '+fmtDay(r[0])+' '+(r[2]?'vs ':'@ ')+r[1]+': net '+f1(v)+' this game · season '+f1(SEA())});
           if(cstart == null) cstart = cum;
           var cq = [cum + v], xq = r[11];
           if(xq && QC){ cq = []; var run_ = cum;
             QC.forEach(function(c, j){ run_ += BB ? 100 * (xq[1][j] - xq[2][j]) / x[0] : 100 * (xq[1][j] / x[0] - xq[3][j] / x[2]); cq.push(run_); });
             cq[cq.length - 1] = cum + v; }
-          crows.push({has: true, pts: cq, v: cum + v, rec: r[9] || '', det: det + '<br><span class="muted">running total after it:</span> <b>'+f1(cum + v)+'</b>', tip: tc[0]+' — '+fmtDay(r[0])+' '+(r[2]?'vs ':'@ ')+r[1]+': net '+f1(v)+' · running total '+f1(cum + v)});
+          crows.push({d: r[0], has: true, pts: cq, v: cum + v, rec: r[9] || '', det: det + '<br><span class="muted">running total after it:</span> <b>'+f1(cum + v)+'</b>', tip: tc[0]+' — '+fmtDay(r[0])+' '+(r[2]?'vs ':'@ ')+r[1]+': net '+f1(v)+' · running total '+f1(cum + v)});
         }
         cum += v;
         last = v;
@@ -2479,16 +2498,16 @@ footer b{color:var(--ink);}
       + (SN_ ? '<button type="button" data-fb="sn" aria-pressed="'+on('sn')+'">'+(BB ? 'Net rating' : 'Net success')+'</button><button type="button" data-fb="sc" aria-pressed="'+on('sc')+'">'+(BB ? 'Net total' : 'Net success total')+'</button>' : '')+'</div></div>';
     var srNote = BB ? '<p class="dvnote">Offensive rating: points scored per 100 possessions; defensive rating: points allowed per 100 (lower is better). Possessions = field-goal attempts \u2212 offensive rebounds + turnovers + 0.44 \u00d7 free-throw attempts, averaged over the two teams, so pace doesn\u2019t count: a fast team doesn\u2019t look better just for scoring more. Each dot is one game; the number by each team\u2019s name is its latest game and its season rating. The dashed line is this season\u2019s average'+(sport === 'ncaab' ? ' over the saved games (teams that have been on our slates and their opponents)' : '')+'. Context, not a pick: the line already prices how good each team is.</p>' : '<p class="dvnote">Success rate: the share of plays that gain 40% of the yards needed on 1st down, 60% on 2nd and all of them on 3rd or 4th (kneels, spikes and penalties left out). Each dot is one game\u2019s rate; the number by each team\u2019s name is its latest game and its season rate. About 47% is average'+(sport === 'cfb' ? ' (this season\u2019s saved games: '+pc(SRL || 0)+')' : ' this season ('+pc(SRL || 0)+')')+'; 50%+ is a good day for an offense, 55%+ a great one. In NFL games 2023-25, a team at 50%+ in a game won 63% of the time and at 55%+ 75%; season-to-date success rate picked winners but didn\u2019t beat the spread (the line already has it). Chips: each game\u2019s rate.</p>';
     var pct0 = function(v){ return Math.round(v)+(BB ? '' : '%'); }, REF = SRL ? {v: SRL, label: (sport === 'cfb' || sport === 'ncaab' ? 'the average ' : sport === 'nba' ? 'the NBA average ' : 'the NFL average ')+pc(SRL)+(BB ? ' points per 100' : '')} : null;
-    var srOut = SO_ ? '<div class="m-fso">' + lnChart({title: BB ? 'Offensive rating' : 'Offense success rate', sub: (BB ? 'each dot = points scored per 100 possessions that game' : 'each dot = the share of its plays that were successful that game')+' · higher is better · dashed line = '+REF.label+cut, cut: true, ref: REF, fmt: pct0, minSpan: 15, teams: SO_, table: qTable('o'), tfmt: pct0, soc: false, after: srChips(false) + srNote})
-      + '</div><div class="m-fsd">' + lnChart({title: BB ? 'Defensive rating' : 'Defense success rate allowed', sub: (BB ? 'each dot = points allowed per 100 possessions that game' : 'each dot = the share of the opponent\u2019s plays that were successful that game')+' · lower is better · dashed line = '+REF.label+cut, cut: true, ref: REF, fmt: pct0, minSpan: 15, teams: SD_, table: qTable('d'), tfmt: pct0, soc: false, after: srChips(true) + srNote}) + '</div>' : '';
+    var srOut = SO_ ? '<div class="m-fso">' + lnChart({week: !BB, title: BB ? 'Offensive rating' : 'Offense success rate', sub: (BB ? 'each dot = points scored per 100 possessions that game' : 'each dot = the share of its plays that were successful that game')+' · higher is better · dashed line = '+REF.label+cut, cut: true, ref: REF, fmt: pct0, minSpan: 15, teams: SO_, table: qTable('o'), tfmt: pct0, soc: false, after: srChips(false) + srNote})
+      + '</div><div class="m-fsd">' + lnChart({week: !BB, title: BB ? 'Defensive rating' : 'Defense success rate allowed', sub: (BB ? 'each dot = points allowed per 100 possessions that game' : 'each dot = the share of the opponent\u2019s plays that were successful that game')+' · lower is better · dashed line = '+REF.label+cut, cut: true, ref: REF, fmt: pct0, minSpan: 15, teams: SD_, table: qTable('d'), tfmt: pct0, soc: false, after: srChips(true) + srNote}) + '</div>' : '';
     if(SN_) srOut += '<div class="m-fsn">' + lnChart(BB ? {title: 'Net rating', sub: 'each dot = points scored minus points allowed per 100 possessions that game (offense above average and defense below average both count plus) · above 0 = outplayed the opponent'+cut, cut: false, fmt: f0, minSpan: 20, teams: SN_, table: qTable('n'), tfmt: f1, soc: false,
       after: snChips() + '<p class="dvnote">Net rating = offensive rating \u2212 defensive rating, the same as (offense \u2212 average) + (average \u2212 defense): a team that scored 120 and allowed 110 per 100 possessions is +10. It strips out pace, so it\u2019s a cleaner read of how much better a team was than its opponent than the final margin. The number by each team\u2019s name is its latest game and its season figure. Context, not a pick.</p>'}
-      : {title: 'Net success rate', sub: 'each dot = its offense\u2019s success rate minus the opponent\u2019s that game, in points (offense above average and defense below average both count plus) · above 0 = more efficient than the opponent'+cut, cut: false, fmt: f0, minSpan: 20, teams: SN_, table: qTable('n'), tfmt: f1, soc: false,
+      : {week: true, title: 'Net success rate', sub: 'each dot = its offense\u2019s success rate minus the opponent\u2019s that game, in points (offense above average and defense below average both count plus) · above 0 = more efficient than the opponent'+cut, cut: false, fmt: f0, minSpan: 20, teams: SN_, table: qTable('n'), tfmt: f1, soc: false,
       after: snChips() + '<p class="dvnote">Net success = offense success rate \u2212 the success rate its defense allowed, the same as (offense \u2212 average) + (average \u2212 defense): a team that succeeded on 52% of its plays and held the opponent to 42% is +10. The number by each team\u2019s name is its latest game and its season figure. Context, not a pick.</p>'}) + '</div>';
-    if(SN_) srOut += '<div class="m-fsc">' + lnChart({title: BB ? 'Net rating, running total' : 'Net success, running total', sub: 'each game\u2019s '+(BB ? 'net rating' : 'net success rate')+' added up over the season, '+(QC ? 'small dots after each '+QN+' · ' : '')+'rising = outplaying opponents game after game, falling = being outplayed'+cut, cut: !!cutD, fmt: f0, minSpan: 30, teams: SN_.map(function(t){ return t.cum; }), table: qTable('n'), tfmt: f1, soc: false,
+    if(SN_) srOut += '<div class="m-fsc">' + lnChart({cum: true, week: !BB, title: BB ? 'Net rating, running total' : 'Net success, running total', sub: 'each game\u2019s '+(BB ? 'net rating' : 'net success rate')+' added up over the season, '+(QC ? 'small dots after each '+QN+' · ' : '')+'rising = outplaying opponents game after game, falling = being outplayed'+cut, cut: !!cutD, fmt: f0, minSpan: 30, teams: SN_.map(function(t){ return t.cum; }), table: qTable('n'), tfmt: f1, soc: false,
       after: '<p class="dvnote">The running total of the '+(BB ? 'Net rating' : 'Net success')+' button\u2019s per-game numbers, so the slope shows the trend: a steady climb is a team that keeps outplaying opponents, a flat stretch is break-even, and a drop is a slump. The number by each team\u2019s name is its total and its average a game. Context, not a pick.</p>'}) + '</div>';
-    return '<div class="fbw'+(SO_ ? '' : ' nosr')+(SN_ ? '' : ' nosn')+'">' + tog + '<div class="m-fyds">' + lnChart({title: K.a, sub: 'running '+K.asub+' · '+dots+cut, cut: !!cutD, fmt: f0, minSpan: K.minA, teams: A_.teams, table: A_.table, tfmt: f1, soc: soc})
-      + '</div><div class="m-fto">' + lnChart({title: K.b, sub: 'running '+K.bsub+' · '+dots+cut, cut: !!cutD, fmt: f0, minSpan: K.minB, teams: B_.teams, table: B_.table, tfmt: f1, soc: soc,
+    return '<div class="fbw'+(SO_ ? '' : ' nosr')+(SN_ ? '' : ' nosn')+'">' + tog + '<div class="m-fyds">' + lnChart({cum: true, week: kindOf === 'football', title: K.a, sub: 'running '+K.asub+' · '+dots+cut, cut: !!cutD, fmt: f0, minSpan: K.minA, teams: A_.teams, table: A_.table, tfmt: f1, soc: soc})
+      + '</div><div class="m-fto">' + lnChart({cum: true, week: kindOf === 'football', title: K.b, sub: 'running '+K.bsub+' · '+dots+cut, cut: !!cutD, fmt: f0, minSpan: K.minB, teams: B_.teams, table: B_.table, tfmt: f1, soc: soc,
           after: chips + (notes ? '<ul class="tonotes">'+notes+'</ul>' : '')}) + '</div>' + srOut + '</div>';
   }
   function fbMode(fm){
