@@ -39,7 +39,7 @@
       "awaySpreadOdds": -114,
       "confidence": "skip",
       "correct": null,
-      "gameTotal": 215.5,
+      "gameTotal": 214.5,
       "gameTotalOverOdds": -113,
       "gameTotalUnderOdds": -107,
       "home": "Detroit Pistons",
@@ -51,45 +51,45 @@
       "homeSpreadOdds": -106,
       "injuries": {
         "away": {
-          "2991070": "out",
           "4431785": "out",
-          "4600663": "day-to-day",
           "5041935": "out",
-          "5105550": "out"
+          "2991070": "out",
+          "5105550": "out",
+          "5105462": "out"
         },
         "home": {
-          "4066372": "day-to-day",
-          "4278562": "day-to-day",
           "4432166": "out",
           "4433621": "out",
+          "4278562": "day-to-day",
+          "4066372": "day-to-day",
           "5258459": "out"
         }
       },
       "lineMove": {
-        "checked": "2026-12-02T17:07:28+00:00",
+        "spread": [
+          -7.5,
+          -3.5
+        ],
+        "total": [
+          217.5,
+          214.5
+        ],
         "ml": {
-          "away": [
-            212.0,
-            200.0
-          ],
           "home": [
             -258.0,
-            -242.0
+            -168.0
+          ],
+          "away": [
+            212.0,
+            141.0
           ]
         },
         "public": {
           "betsHome": 31,
-          "moneyHome": 26,
+          "moneyHome": 23,
           "rlm": null
         },
-        "spread": [
-          -7.5,
-          -6.5
-        ],
-        "total": [
-          217.5,
-          215.5
-        ]
+        "checked": "2026-12-02T18:57:45+00:00"
       },
       "netRtgGap": 6.9,
       "pick": null,
@@ -99,8 +99,19 @@
       "skipReason": "netrtg-gap",
       "skipped": true,
       "starterOut": {
+        "checked": "2026-12-02T18:57:44+00:00",
+        "line": {
+          "open": -7.5,
+          "now": -3.5
+        },
         "away": [
           {
+            "player": "Cameron Boozer",
+            "pos": "SF",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 6,
             "avg": [
               16,
               30.8,
@@ -170,96 +181,17 @@
                   0.3
                 ]
               }
-            ],
-            "lastGame": false,
-            "missed": 6,
-            "out": true,
-            "player": "Cameron Boozer",
-            "pos": "SF",
-            "status": "Out"
-          },
-          {
-            "avg": [
-              16,
-              19.8,
-              8.6,
-              7.0,
-              0.9,
-              0.1
-            ],
-            "gainers": [
-              {
-                "player": "Taylor Hendricks",
-                "pos": "PF",
-                "with": [
-                  11,
-                  15.8,
-                  6.6,
-                  2.9,
-                  0.6,
-                  0.8
-                ],
-                "without": [
-                  6,
-                  20.2,
-                  11.7,
-                  4.7,
-                  1.5,
-                  1.3
-                ]
-              },
-              {
-                "player": "Quinten Post",
-                "pos": "C",
-                "with": [
-                  12,
-                  11.0,
-                  3.8,
-                  2.2,
-                  0.3,
-                  0.6
-                ],
-                "without": [
-                  2,
-                  13.5,
-                  6.0,
-                  3.0,
-                  0.5,
-                  0.0
-                ]
-              },
-              {
-                "player": "Isaiah Stewart",
-                "pos": "C",
-                "with": [
-                  10,
-                  18.0,
-                  10.4,
-                  2.9,
-                  0.6,
-                  1.0
-                ],
-                "without": [
-                  6,
-                  19.5,
-                  11.2,
-                  5.2,
-                  1.0,
-                  0.8
-                ]
-              }
-            ],
-            "lastGame": false,
-            "missed": 2,
-            "out": false,
-            "player": "Zach Edey",
-            "pos": "C",
-            "status": "Day-To-Day"
+            ]
           }
         ],
-        "checked": "2026-12-02T16:06:40+00:00",
         "home": [
           {
+            "player": "Cade Cunningham",
+            "pos": "PG",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 4,
             "avg": [
               15,
               34.9,
@@ -329,15 +261,15 @@
                   1.8
                 ]
               }
-            ],
-            "lastGame": false,
-            "missed": 4,
-            "out": true,
-            "player": "Cade Cunningham",
-            "pos": "PG",
-            "status": "Out"
+            ]
           },
           {
+            "player": "Kevin Huerter",
+            "pos": "SG",
+            "status": "Day-To-Day",
+            "out": false,
+            "lastGame": false,
+            "missed": 1,
             "avg": [
               19,
               27.1,
@@ -407,19 +339,9 @@
                   0.0
                 ]
               }
-            ],
-            "lastGame": false,
-            "missed": 1,
-            "out": false,
-            "player": "Kevin Huerter",
-            "pos": "SG",
-            "status": "Day-To-Day"
+            ]
           }
-        ],
-        "line": {
-          "now": -6.5,
-          "open": -7.5
-        }
+        ]
       },
       "statLines": [
         "PD/g +7.7 vs +5.8 (2026-27 season)",
@@ -427,14 +349,14 @@
         "Memphis: Jerami Grant, Zach Edey, Scotty Pippen Jr., GG Jackson OUT; Detroit: Cade Cunningham, Jalen Duren OUT"
       ],
       "statsLine": {
-        "homeSpread": -6.5,
-        "awaySpread": 6.5,
-        "homeSpreadOdds": -112,
-        "awaySpreadOdds": -108,
-        "homeMoneyline": -242,
-        "awayMoneyline": 200
+        "homeSpread": -3.5,
+        "awaySpread": 3.5,
+        "homeSpreadOdds": -117,
+        "awaySpreadOdds": -103,
+        "homeMoneyline": -168,
+        "awayMoneyline": 141
       },
-      "statsSpread": -6.5,
+      "statsSpread": -3.5,
       "storylines": [
         {
           "against": false,
@@ -480,7 +402,7 @@
         }
       ],
       "time": "7:00 PM ET",
-      "totalsLine": 215.5
+      "totalsLine": 214.5
     },
     {
       "altCategoryTally": "1-4",
@@ -511,9 +433,9 @@
       "awaySpreadOdds": -108,
       "confidence": "skip",
       "correct": null,
-      "gameTotal": 228.5,
-      "gameTotalOverOdds": -105,
-      "gameTotalUnderOdds": -115,
+      "gameTotal": 227.5,
+      "gameTotalOverOdds": -108,
+      "gameTotalUnderOdds": -112,
       "home": "Philadelphia 76ers",
       "homeMoneyline": 186,
       "homeNetRtg": 1.05,
@@ -527,36 +449,38 @@
           "4592427": "out"
         },
         "home": {
+          "4870562": "out",
           "3912848": "out",
           "3917376": "out",
-          "4871141": "out"
+          "3059318": "out",
+          "1966": "day-to-day"
         }
       },
       "lineMove": {
         "spread": [
           5.5,
-          7.5
+          8.5
         ],
         "total": [
           224.5,
-          228.5
+          227.5
         ],
         "ml": {
           "home": [
             186.0,
-            196.0
+            228.0
           ],
           "away": [
             -224.0,
-            -237.0
+            -279.0
           ]
         },
         "public": {
-          "betsHome": 78,
-          "moneyHome": 70,
-          "rlm": null
+          "betsHome": 77,
+          "moneyHome": 40,
+          "rlm": "Denver Nuggets"
         },
-        "checked": "2026-12-02T18:02:24+00:00"
+        "checked": "2026-12-02T18:57:45+00:00"
       },
       "netRtgGap": 10.34,
       "pick": null,
@@ -566,8 +490,19 @@
       "skipReason": "netrtg-gap",
       "skipped": true,
       "starterOut": {
+        "checked": "2026-12-02T18:57:44+00:00",
+        "line": {
+          "open": 5.5,
+          "now": 8.5
+        },
         "away": [
           {
+            "player": "Christian Braun",
+            "pos": "SG",
+            "status": "Day-To-Day",
+            "out": false,
+            "lastGame": false,
+            "missed": 1,
             "avg": [
               18,
               33.3,
@@ -637,18 +572,95 @@
                   1.0
                 ]
               }
-            ],
-            "lastGame": false,
-            "missed": 1,
-            "out": false,
-            "player": "Christian Braun",
-            "pos": "SG",
-            "status": "Day-To-Day"
+            ]
           }
         ],
-        "checked": "2026-12-02T17:07:27+00:00",
         "home": [
           {
+            "player": "Joel Embiid",
+            "pos": "C",
+            "status": "Out",
+            "out": true,
+            "lastGame": true,
+            "missed": 0,
+            "avg": [
+              16,
+              31.9,
+              19.6,
+              9.2,
+              4.4,
+              0.4
+            ],
+            "gainers": [
+              {
+                "player": "Adem Bona",
+                "pos": "C",
+                "with": [
+                  9,
+                  11.7,
+                  1.2,
+                  2.7,
+                  0.3,
+                  0.0
+                ],
+                "without": [
+                  5,
+                  18.4,
+                  4.0,
+                  6.6,
+                  1.2,
+                  0.0
+                ]
+              },
+              {
+                "player": "Tacko Fall",
+                "pos": "C",
+                "with": [
+                  4,
+                  4.5,
+                  1.5,
+                  1.2,
+                  0.0,
+                  0.0
+                ],
+                "without": [
+                  2,
+                  9.5,
+                  1.0,
+                  2.5,
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "player": "LeBron James",
+                "pos": "PF",
+                "with": [
+                  13,
+                  32.5,
+                  16.7,
+                  7.2,
+                  6.5,
+                  1.2
+                ],
+                "without": [
+                  4,
+                  32.8,
+                  20.2,
+                  6.2,
+                  7.8,
+                  2.0
+                ]
+              }
+            ]
+          },
+          {
+            "player": "Jaylen Brown",
+            "pos": "SG",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 3,
             "avg": [
               16,
               33.2,
@@ -718,34 +730,102 @@
                   0.3
                 ]
               }
+            ]
+          },
+          {
+            "player": "LeBron James",
+            "pos": "PF",
+            "status": "Day-To-Day",
+            "out": false,
+            "lastGame": true,
+            "missed": 0,
+            "avg": [
+              17,
+              32.6,
+              17.5,
+              6.9,
+              6.8,
+              1.4
             ],
-            "lastGame": false,
-            "missed": 3,
-            "out": true,
-            "player": "Jaylen Brown",
-            "pos": "SG",
-            "status": "Out"
+            "gainers": [
+              {
+                "player": "Adem Bona",
+                "pos": "C",
+                "with": [
+                  11,
+                  12.5,
+                  1.9,
+                  4.0,
+                  0.3,
+                  0.0
+                ],
+                "without": [
+                  3,
+                  19.7,
+                  3.3,
+                  4.3,
+                  2.0,
+                  0.0
+                ]
+              },
+              {
+                "player": "Jabari Walker",
+                "pos": "SF",
+                "with": [
+                  13,
+                  14.5,
+                  5.6,
+                  4.2,
+                  1.1,
+                  0.5
+                ],
+                "without": [
+                  5,
+                  17.2,
+                  9.0,
+                  5.4,
+                  0.6,
+                  0.6
+                ]
+              },
+              {
+                "player": "Tacko Fall",
+                "pos": "C",
+                "with": [
+                  4,
+                  5.5,
+                  1.5,
+                  2.0,
+                  0.0,
+                  0.0
+                ],
+                "without": [
+                  2,
+                  7.5,
+                  1.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            ]
           }
-        ],
-        "line": {
-          "now": 7.5,
-          "open": 5.5
-        }
+        ]
       },
       "statLines": [
         "PD/g -0.3 vs +1.5 (2026-27 season)",
         "NetRtg -0.47 vs +1.05 (44.8 vs 55.2 pct of 30 teams \u2014 gap 10.34)",
         "Denver: Jamal Murray, Aaron Gordon, DeMar DeRozan, Christian Braun all day-to-day; Philadelphia: Jaylen Brown OUT (hamstring)"
       ],
-      "statsCheck": "Rule 9: Fading Philadelphia 76ers: came back to win last night after trailing by 5 through 3 quarters (5+), now on the second night of a back-to-back -- teams in this spot were faded 68.1% of the time ATS (n=91).",
+      "statsCheck": "Rule 9: Fading Philadelphia 76ers: came back to win last night after trailing by 5 through 3 quarters (5+), now on the second night of a back-to-back -- teams in this spot were faded 68.1% of the time ATS (n=91). Rule 50: Fading Philadelphia 76ers: 77% of spread bets are on Philadelphia 76ers at +8.5, but the line has moved from +4.5 toward Denver Nuggets since it opened (Action Network consensus) -- 61.8% ATS, 89-55 (Action Network consensus lines, openers and bet splits; 2024-25: 43-30, 2025-26: 46-24).",
       "statsFavors": "Denver Nuggets",
       "statsLine": {
-        "homeSpread": 7.5,
-        "awaySpread": -7.5,
-        "homeSpreadOdds": -117,
-        "awaySpreadOdds": -103,
-        "homeMoneyline": 196,
-        "awayMoneyline": -237
+        "homeSpread": 8.5,
+        "awaySpread": -8.5,
+        "homeSpreadOdds": -116,
+        "awaySpreadOdds": -105,
+        "homeMoneyline": 228,
+        "awayMoneyline": -279
       },
       "statsRules": [
         {
@@ -753,11 +833,17 @@
           "name": "Fade a late comeback on the back-to-back",
           "backtest": "68.9% ATS, 62-28 (2018-19 and 2021-22 to now; 2019-20 and 2020-21 left out)",
           "detail": "Fading Philadelphia 76ers: came back to win last night after trailing by 5 through 3 quarters (5+), now on the second night of a back-to-back -- teams in this spot were faded 68.1% of the time ATS (n=91)."
+        },
+        {
+          "rule": 50,
+          "name": "Back the favorite when 60%+ of spread bets are on a 7+ point underdog but the line moved 1-4.5 pts toward the favorite (on trial)",
+          "backtest": "61.8% ATS, 89-55 (Action Network consensus lines, openers and bet splits; 2024-25: 43-30, 2025-26: 46-24)",
+          "detail": "Fading Philadelphia 76ers: 77% of spread bets are on Philadelphia 76ers at +8.5, but the line has moved from +4.5 toward Denver Nuggets since it opened (Action Network consensus) -- 61.8% ATS, 89-55 (Action Network consensus lines, openers and bet splits; 2024-25: 43-30, 2025-26: 46-24)."
         }
       ],
-      "statsSpread": 7.5,
+      "statsSpread": 8.5,
       "time": "7:00 PM ET",
-      "totalsLine": 228.5
+      "totalsLine": 227.5
     },
     {
       "altCategoryTally": "0-4",
@@ -824,11 +910,11 @@
           ]
         },
         "public": {
-          "betsHome": 60,
+          "betsHome": 62,
           "moneyHome": 72,
           "rlm": null
         },
-        "checked": "2026-12-02T17:54:55+00:00"
+        "checked": "2026-12-02T18:57:45+00:00"
       },
       "netRtgGap": 82.76,
       "pick": "Boston Celtics",
@@ -1048,22 +1134,6 @@
         }
       },
       "lineMove": {
-        "checked": "2026-12-02T17:07:28+00:00",
-        "ml": {
-          "away": [
-            -109.0,
-            101.0
-          ],
-          "home": [
-            -109.0,
-            -120.0
-          ]
-        },
-        "public": {
-          "betsHome": 67,
-          "moneyHome": 80,
-          "rlm": null
-        },
         "spread": [
           1.5,
           -1.5
@@ -1071,7 +1141,23 @@
         "total": [
           220.5,
           219.5
-        ]
+        ],
+        "ml": {
+          "home": [
+            -109.0,
+            -120.0
+          ],
+          "away": [
+            -109.0,
+            101.0
+          ]
+        },
+        "public": {
+          "betsHome": 67,
+          "moneyHome": 79,
+          "rlm": null
+        },
+        "checked": "2026-12-02T18:57:45+00:00"
       },
       "netRtgGap": 17.24,
       "pick": null,
@@ -1256,11 +1342,11 @@
           ]
         },
         "public": {
-          "betsHome": 53,
-          "moneyHome": 48,
+          "betsHome": 52,
+          "moneyHome": 49,
           "rlm": null
         },
-        "checked": "2026-12-02T17:54:55+00:00"
+        "checked": "2026-12-02T18:57:45+00:00"
       },
       "netRtgGap": 68.97,
       "pick": "New York Knicks",
@@ -1662,19 +1748,19 @@
         "ml": {
           "home": [
             300.0,
-            286.0
+            276.0
           ],
           "away": [
             -378.0,
-            -359.0
+            -344.0
           ]
         },
         "public": {
-          "betsHome": 35,
-          "moneyHome": 32,
+          "betsHome": 33,
+          "moneyHome": 34,
           "rlm": null
         },
-        "checked": "2026-12-02T17:54:55+00:00"
+        "checked": "2026-12-02T18:57:45+00:00"
       },
       "netRtgGap": 51.72,
       "pick": "Los Angeles Lakers",
@@ -1995,10 +2081,10 @@
       "statsLine": {
         "homeSpread": 8.5,
         "awaySpread": -8.5,
-        "homeSpreadOdds": -106,
-        "awaySpreadOdds": -115,
-        "homeMoneyline": 286,
-        "awayMoneyline": -359
+        "homeSpreadOdds": -113,
+        "awaySpreadOdds": -107,
+        "homeMoneyline": 276,
+        "awayMoneyline": -344
       },
       "statsRules": [
         {
@@ -2142,11 +2228,11 @@
           ]
         },
         "public": {
-          "betsHome": 46,
-          "moneyHome": 48,
+          "betsHome": 48,
+          "moneyHome": 49,
           "rlm": null
         },
-        "checked": "2026-12-02T17:54:55+00:00"
+        "checked": "2026-12-02T18:57:45+00:00"
       },
       "netRtgGap": 55.17,
       "pick": "Oklahoma City Thunder",
@@ -2456,9 +2542,9 @@
       "awaySpreadOdds": -110,
       "confidence": "lean",
       "correct": null,
-      "gameTotal": 226.5,
-      "gameTotalOverOdds": -115,
-      "gameTotalUnderOdds": -105,
+      "gameTotal": 225.5,
+      "gameTotalOverOdds": -107,
+      "gameTotalUnderOdds": -113,
       "home": "Atlanta Hawks",
       "homeMoneyline": -230,
       "homeNetRtg": 4.29,
@@ -2469,14 +2555,15 @@
       "injuries": {
         "away": {
           "4396993": "out",
-          "4433076": "out",
-          "5157066": "out"
+          "2530530": "out",
+          "5157066": "out",
+          "4433076": "out"
         },
         "home": {
-          "2490149": "out",
           "3146557": "out",
-          "4712863": "out",
           "4873201": "out",
+          "2490149": "out",
+          "4712863": "out",
           "5105571": "out"
         }
       },
@@ -2487,24 +2574,24 @@
         ],
         "total": [
           230.5,
-          226.5
+          225.5
         ],
         "ml": {
           "home": [
             -230.0,
-            -217.0
+            -237.0
           ],
           "away": [
             191.0,
-            180.0
+            196.0
           ]
         },
         "public": {
-          "betsHome": 37,
-          "moneyHome": 13,
+          "betsHome": 38,
+          "moneyHome": 19,
           "rlm": null
         },
-        "checked": "2026-12-02T17:54:55+00:00"
+        "checked": "2026-12-02T18:57:45+00:00"
       },
       "netRtgGap": 37.93,
       "pick": "Atlanta Hawks",
@@ -2690,10 +2777,10 @@
       "statsLine": {
         "homeSpread": -5.5,
         "awaySpread": 5.5,
-        "homeSpreadOdds": -106,
-        "awaySpreadOdds": -115,
-        "homeMoneyline": -217,
-        "awayMoneyline": 180
+        "homeSpreadOdds": -116,
+        "awaySpreadOdds": -104,
+        "homeMoneyline": -237,
+        "awayMoneyline": 196
       },
       "statsRules": [
         {
@@ -2705,7 +2792,7 @@
       ],
       "statsSpread": -5.5,
       "time": "8:00 PM ET",
-      "totalsLine": 226.5
+      "totalsLine": 225.5
     },
     {
       "altCategoryTally": "0-4",
@@ -2736,9 +2823,9 @@
       "awaySpreadOdds": -112,
       "confidence": "solid",
       "correct": null,
-      "gameTotal": 215.5,
-      "gameTotalOverOdds": -106,
-      "gameTotalUnderOdds": -114,
+      "gameTotal": 213.5,
+      "gameTotalOverOdds": -113,
+      "gameTotalUnderOdds": -107,
       "home": "San Antonio Spurs",
       "homeMoneyline": -620,
       "homeNetRtg": 10.66,
@@ -2748,14 +2835,17 @@
       "homeSpreadOdds": -108,
       "injuries": {
         "away": {
-          "4395625": "out",
-          "6450": "out"
+          "5093267": "out",
+          "4395724": "out",
+          "4433134": "day-to-day",
+          "6450": "out",
+          "4395625": "out"
         },
         "home": {
-          "4592479": "day-to-day",
           "4845367": "out",
-          "5101845": "out",
-          "6440": "out"
+          "4592479": "day-to-day",
+          "6440": "out",
+          "5101845": "out"
         }
       },
       "lineMove": {
@@ -2765,24 +2855,24 @@
         ],
         "total": [
           217.5,
-          215.5
+          213.5
         ],
         "ml": {
           "home": [
             -569.0,
-            -700.0
+            -840.0
           ],
           "away": [
             426.0,
-            505.0
+            580.0
           ]
         },
         "public": {
-          "betsHome": 38,
-          "moneyHome": 64,
-          "rlm": "San Antonio Spurs"
+          "betsHome": 42,
+          "moneyHome": 79,
+          "rlm": null
         },
-        "checked": "2026-12-02T17:54:55+00:00"
+        "checked": "2026-12-02T18:57:45+00:00"
       },
       "netRtgGap": 37.93,
       "pick": "San Antonio Spurs",
@@ -2792,12 +2882,168 @@
       "skipReason": null,
       "skipped": false,
       "starterOut": {
-        "checked": "2026-12-02T17:54:55+00:00",
+        "checked": "2026-12-02T18:57:44+00:00",
         "line": {
           "open": -12.5,
           "now": -14.5
         },
         "away": [
+          {
+            "player": "Immanuel Quickley",
+            "pos": "PG",
+            "status": "Out",
+            "out": true,
+            "lastGame": true,
+            "missed": 0,
+            "avg": [
+              18,
+              32.5,
+              17.7,
+              3.7,
+              7.1,
+              2.7
+            ],
+            "gainers": [
+              {
+                "player": "Alijah Martin",
+                "pos": "SG",
+                "with": [
+                  16,
+                  9.8,
+                  3.2,
+                  1.5,
+                  0.5,
+                  0.5
+                ],
+                "without": [
+                  2,
+                  26.0,
+                  14.5,
+                  3.5,
+                  2.0,
+                  3.0
+                ]
+              },
+              {
+                "player": "Jamal Shead",
+                "pos": "PG",
+                "with": [
+                  18,
+                  21.4,
+                  6.8,
+                  1.7,
+                  5.3,
+                  0.8
+                ],
+                "without": [
+                  2,
+                  35.0,
+                  15.0,
+                  3.0,
+                  13.5,
+                  2.5
+                ]
+              },
+              {
+                "player": "Jaden Bradley",
+                "pos": "PG",
+                "with": [
+                  7,
+                  3.7,
+                  1.7,
+                  0.6,
+                  0.6,
+                  0.0
+                ],
+                "without": [
+                  2,
+                  8.5,
+                  1.5,
+                  0.5,
+                  2.0,
+                  0.0
+                ]
+              }
+            ]
+          },
+          {
+            "player": "Collin Murray-Boyles",
+            "pos": "SF",
+            "status": "Out",
+            "out": true,
+            "lastGame": true,
+            "missed": 0,
+            "avg": [
+              18,
+              23.9,
+              9.9,
+              5.1,
+              1.6,
+              0.4
+            ],
+            "gainers": [
+              {
+                "player": "Kyle Anderson",
+                "pos": "SF",
+                "with": [
+                  9,
+                  6.3,
+                  0.9,
+                  1.0,
+                  1.3,
+                  0.0
+                ],
+                "without": [
+                  1,
+                  16.0,
+                  6.0,
+                  2.0,
+                  2.0,
+                  0.0
+                ]
+              },
+              {
+                "player": "Alijah Martin",
+                "pos": "SG",
+                "with": [
+                  16,
+                  10.7,
+                  4.9,
+                  1.6,
+                  0.5,
+                  0.9
+                ],
+                "without": [
+                  2,
+                  18.5,
+                  1.0,
+                  2.5,
+                  2.0,
+                  0.0
+                ]
+              },
+              {
+                "player": "Trayce Jackson-Davis",
+                "pos": "PF",
+                "with": [
+                  12,
+                  8.0,
+                  3.1,
+                  2.8,
+                  0.5,
+                  0.0
+                ],
+                "without": [
+                  2,
+                  15.0,
+                  6.0,
+                  4.0,
+                  1.0,
+                  0.0
+                ]
+              }
+            ]
+          },
           {
             "player": "RJ Barrett",
             "pos": "SF",
@@ -2871,6 +3117,84 @@
                   4.2,
                   3.4,
                   0.8,
+                  0.0
+                ]
+              }
+            ]
+          },
+          {
+            "player": "Scottie Barnes",
+            "pos": "SF",
+            "status": "Day-To-Day",
+            "out": false,
+            "lastGame": true,
+            "missed": 0,
+            "avg": [
+              15,
+              34.9,
+              27.5,
+              6.6,
+              5.2,
+              1.1
+            ],
+            "gainers": [
+              {
+                "player": "Alijah Martin",
+                "pos": "SG",
+                "with": [
+                  13,
+                  8.1,
+                  2.3,
+                  1.3,
+                  0.5,
+                  0.2
+                ],
+                "without": [
+                  5,
+                  20.6,
+                  10.0,
+                  2.8,
+                  1.0,
+                  2.2
+                ]
+              },
+              {
+                "player": "Jamison Battle",
+                "pos": "SF",
+                "with": [
+                  15,
+                  16.5,
+                  7.1,
+                  2.3,
+                  0.3,
+                  1.5
+                ],
+                "without": [
+                  5,
+                  26.6,
+                  13.6,
+                  2.2,
+                  0.6,
+                  3.2
+                ]
+              },
+              {
+                "player": "Trayce Jackson-Davis",
+                "pos": "PF",
+                "with": [
+                  12,
+                  7.9,
+                  3.5,
+                  2.3,
+                  0.5,
+                  0.0
+                ],
+                "without": [
+                  2,
+                  15.5,
+                  3.5,
+                  6.5,
+                  1.0,
                   0.0
                 ]
               }
@@ -2999,24 +3323,14 @@
         "NetRtg +1.49 vs +10.66 (62.1 vs 100.0 pct of 30 teams \u2014 gap 37.93)",
         "Toronto: Kawhi Leonard (knee), RJ Barrett (hamstring) OUT; San Antonio: Wembanyama CLEARED (off the report), Jayden Quaintance/Tobias Harris/Stephon Castle OUT"
       ],
-      "statsCheck": "Rule 50: Fading Toronto Raptors: 62% of spread bets are on Toronto Raptors at +14, but the line has moved from +12.5 toward San Antonio Spurs since it opened (Action Network consensus) -- 61.8% ATS, 89-55 (Action Network consensus lines, openers and bet splits; 2024-25: 43-30, 2025-26: 46-24).",
-      "statsFavors": "San Antonio Spurs",
       "statsLine": {
         "homeSpread": -14.5,
         "awaySpread": 14.5,
-        "homeSpreadOdds": -103,
-        "awaySpreadOdds": -117,
-        "homeMoneyline": -700,
-        "awayMoneyline": 505
+        "homeSpreadOdds": -117,
+        "awaySpreadOdds": -103,
+        "homeMoneyline": -840,
+        "awayMoneyline": 580
       },
-      "statsRules": [
-        {
-          "rule": 50,
-          "name": "Back the favorite when 60%+ of spread bets are on a 7+ point underdog but the line moved 1-4.5 pts toward the favorite (on trial)",
-          "backtest": "61.8% ATS, 89-55 (Action Network consensus lines, openers and bet splits; 2024-25: 43-30, 2025-26: 46-24)",
-          "detail": "Fading Toronto Raptors: 62% of spread bets are on Toronto Raptors at +14, but the line has moved from +12.5 toward San Antonio Spurs since it opened (Action Network consensus) -- 61.8% ATS, 89-55 (Action Network consensus lines, openers and bet splits; 2024-25: 43-30, 2025-26: 46-24)."
-        }
-      ],
       "statsSpread": -14.5,
       "storylines": [
         {
@@ -3035,7 +3349,7 @@
         }
       ],
       "time": "8:00 PM ET",
-      "totalsLine": 215.5
+      "totalsLine": 213.5
     },
     {
       "altCategoryTally": "1-4",
@@ -3104,11 +3418,11 @@
           ]
         },
         "public": {
-          "betsHome": 52,
-          "moneyHome": 44,
+          "betsHome": 54,
+          "moneyHome": 41,
           "rlm": null
         },
-        "checked": "2026-12-02T17:54:55+00:00"
+        "checked": "2026-12-02T18:57:45+00:00"
       },
       "netRtgGap": 37.93,
       "pick": "Phoenix Suns",
