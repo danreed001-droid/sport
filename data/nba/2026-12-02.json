@@ -1416,16 +1416,16 @@
       "storylines": [
         {
           "weight": 1,
-          "live": "3-2",
+          "live": "4-2",
           "key": "payback",
           "name": "Payback with interest",
           "team": "Milwaukee Bucks",
           "says": "back",
           "fact": "Milwaukee Bucks lost the last meeting 85-117 (2026-11-10).",
-          "record": "236-265",
-          "pct": 47.1,
+          "record": "237-265",
+          "pct": 47.2,
           "leans": "New York Knicks",
-          "leanPct": 52.9,
+          "leanPct": 52.8,
           "against": true
         },
         {
@@ -1444,13 +1444,13 @@
         },
         {
           "weight": 1,
-          "live": "16-19",
+          "live": "17-19",
           "key": "schedule_loss",
           "name": "The schedule loss",
           "team": "New York Knicks",
           "says": "fade",
           "fact": "New York Knicks' 4th game in 6 nights, on the road; Milwaukee Bucks has had 1 day off.",
-          "record": "878-779",
+          "record": "879-779",
           "pct": 53.0,
           "leans": "Milwaukee Bucks",
           "leanPct": 53.0,
@@ -1734,60 +1734,60 @@
       "statsSpread": 8.5,
       "storylines": [
         {
-          "against": false,
-          "fact": "New Orleans Pelicans' first home game after a 3-game road trip that ended at Sacramento Kings, 2 time zones west.",
-          "key": "jet_lag",
-          "leanPct": 60.1,
-          "leans": "Los Angeles Lakers",
+          "weight": 2,
           "live": "2-1",
+          "key": "jet_lag",
           "name": "Jet lag homecoming",
-          "pct": 60.1,
+          "team": "New Orleans Pelicans",
+          "says": "fade",
+          "fact": "New Orleans Pelicans' first home game after a 3-game road trip that ended at Sacramento Kings, 2 time zones west.",
           "record": "104-69",
-          "says": "fade",
-          "team": "New Orleans Pelicans",
-          "weight": 2
-        },
-        {
-          "against": true,
-          "fact": "New Orleans Pelicans' top scorer Zion Williamson (22.7 a game) returned last game after missing the one before; New Orleans Pelicans is a +8.5 underdog.",
-          "key": "prodigal",
-          "leanPct": 54.1,
+          "pct": 60.1,
           "leans": "Los Angeles Lakers",
+          "leanPct": 60.1,
+          "against": false
+        },
+        {
+          "weight": 1,
           "live": "7-3",
+          "key": "prodigal",
           "name": "The prodigal star",
-          "pct": 45.9,
-          "record": "178-210",
-          "says": "back",
           "team": "New Orleans Pelicans",
-          "weight": 1
+          "says": "back",
+          "fact": "New Orleans Pelicans' top scorer Zion Williamson (22.7 a game) returned last game after missing the one before; New Orleans Pelicans is a +8.5 underdog.",
+          "record": "178-210",
+          "pct": 45.9,
+          "leans": "Los Angeles Lakers",
+          "leanPct": 54.1,
+          "against": true
         },
         {
-          "against": false,
-          "fact": "Los Angeles Lakers' 4th game in 6 nights, on the road; New Orleans Pelicans has had 1 day off.",
+          "weight": 1,
+          "live": "17-19",
           "key": "schedule_loss",
-          "leanPct": 53.0,
-          "leans": "New Orleans Pelicans",
-          "live": "16-19",
           "name": "The schedule loss",
-          "pct": 53.0,
-          "record": "878-779",
-          "says": "fade",
           "team": "Los Angeles Lakers",
-          "weight": 1
+          "says": "fade",
+          "fact": "Los Angeles Lakers' 4th game in 6 nights, on the road; New Orleans Pelicans has had 1 day off.",
+          "record": "879-779",
+          "pct": 53.0,
+          "leans": "New Orleans Pelicans",
+          "leanPct": 53.0,
+          "against": false
         },
         {
-          "against": false,
-          "fact": "Los Angeles Lakers is a -8.5 favorite vs New Orleans Pelicans (7-15): it's playing its 3rd game in 4 nights and New Orleans Pelicans is rested.",
+          "weight": 1,
+          "live": "13-6",
           "key": "letdown",
-          "leanPct": 54.6,
-          "leans": "New Orleans Pelicans",
-          "live": "12-6",
           "name": "Letdown spot",
-          "pct": 54.6,
-          "record": "367-305",
-          "says": "fade",
           "team": "Los Angeles Lakers",
-          "weight": 1
+          "says": "fade",
+          "fact": "Los Angeles Lakers is a -8.5 favorite vs New Orleans Pelicans (7-15): it's playing its 3rd game in 4 nights and New Orleans Pelicans is rested.",
+          "record": "368-305",
+          "pct": 54.7,
+          "leans": "New Orleans Pelicans",
+          "leanPct": 54.7,
+          "against": false
         }
       ],
       "time": "8:00 PM ET",
@@ -2119,32 +2119,32 @@
       "statsSpread": -12.5,
       "storylines": [
         {
-          "against": false,
-          "fact": "Oklahoma City Thunder is a -12.5 favorite but has covered 8 of 21 this season.",
-          "key": "emperor",
-          "leanPct": 53.9,
-          "leans": "Brooklyn Nets",
+          "weight": 1,
           "live": "9-6",
+          "key": "emperor",
           "name": "The emperor's new clothes",
-          "pct": 53.9,
-          "record": "185-158",
-          "says": "fade",
           "team": "Oklahoma City Thunder",
-          "weight": 1
+          "says": "fade",
+          "fact": "Oklahoma City Thunder is a -12.5 favorite but has covered 8 of 21 this season.",
+          "record": "185-158",
+          "pct": 53.9,
+          "leans": "Brooklyn Nets",
+          "leanPct": 53.9,
+          "against": false
         },
         {
-          "against": false,
-          "fact": "Brooklyn Nets' 4th game in 6 nights, on the road; Oklahoma City Thunder has had 1 day off.",
+          "weight": 1,
+          "live": "17-19",
           "key": "schedule_loss",
-          "leanPct": 53.0,
-          "leans": "Oklahoma City Thunder",
-          "live": "16-19",
           "name": "The schedule loss",
-          "pct": 53.0,
-          "record": "878-779",
-          "says": "fade",
           "team": "Brooklyn Nets",
-          "weight": 1
+          "says": "fade",
+          "fact": "Brooklyn Nets' 4th game in 6 nights, on the road; Oklahoma City Thunder has had 1 day off.",
+          "record": "879-779",
+          "pct": 53.0,
+          "leans": "Oklahoma City Thunder",
+          "leanPct": 53.0,
+          "against": false
         }
       ],
       "time": "8:00 PM ET",
@@ -2912,18 +2912,18 @@
       "statsSpread": -16.5,
       "storylines": [
         {
-          "against": false,
-          "fact": "Toronto Raptors' 4th game in 6 nights, on the road; San Antonio Spurs has had 1 day off.",
+          "weight": 1,
+          "live": "17-19",
           "key": "schedule_loss",
-          "leanPct": 53.0,
-          "leans": "San Antonio Spurs",
-          "live": "16-19",
           "name": "The schedule loss",
-          "pct": 53.0,
-          "record": "878-779",
-          "says": "fade",
           "team": "Toronto Raptors",
-          "weight": 1
+          "says": "fade",
+          "fact": "Toronto Raptors' 4th game in 6 nights, on the road; San Antonio Spurs has had 1 day off.",
+          "record": "879-779",
+          "pct": 53.0,
+          "leans": "San Antonio Spurs",
+          "leanPct": 53.0,
+          "against": false
         }
       ],
       "time": "8:00 PM ET",
@@ -3197,16 +3197,16 @@
         },
         {
           "weight": 1,
-          "live": "12-6",
+          "live": "13-6",
           "key": "letdown",
           "name": "Letdown spot",
           "team": "Phoenix Suns",
           "says": "fade",
           "fact": "Phoenix Suns is a -8.5 favorite vs Sacramento Kings (2-18): it's playing its 3rd game in 4 nights and Sacramento Kings is rested.",
-          "record": "367-305",
-          "pct": 54.6,
+          "record": "368-305",
+          "pct": 54.7,
           "leans": "Sacramento Kings",
-          "leanPct": 54.6,
+          "leanPct": 54.7,
           "against": false
         },
         {
@@ -3255,7 +3255,7 @@
       "awaySpreadOdds": -114,
       "confidence": "solid",
       "correct": null,
-      "gameTotal": 221.5,
+      "gameTotal": 222.5,
       "gameTotalOverOdds": -107,
       "gameTotalUnderOdds": -113,
       "home": "LA Clippers",
@@ -3288,7 +3288,7 @@
         ],
         "total": [
           216.5,
-          221.5
+          222.5
         ],
         "ml": {
           "home": [
@@ -3305,7 +3305,7 @@
           "moneyHome": 37,
           "rlm": null
         },
-        "checked": "2026-12-03T02:56:28+00:00"
+        "checked": "2026-12-03T03:14:34+00:00"
       },
       "netRtgGap": 79.31,
       "pick": "Minnesota Timberwolves",
@@ -3732,35 +3732,35 @@
       "storylines": [
         {
           "weight": 1,
-          "live": "3-2",
+          "live": "4-2",
           "key": "payback",
           "name": "Payback with interest",
           "team": "LA Clippers",
           "says": "back",
           "fact": "LA Clippers lost the last meeting 101-127 (2026-10-30).",
-          "record": "236-265",
-          "pct": 47.1,
+          "record": "237-265",
+          "pct": 47.2,
           "leans": "Minnesota Timberwolves",
-          "leanPct": 52.9,
+          "leanPct": 52.8,
           "against": true
         },
         {
           "weight": 1,
-          "live": "18-31",
+          "live": "19-31",
           "key": "lockdown",
           "name": "Lockdown at home",
           "team": "LA Clippers",
           "says": "back",
           "fact": "LA Clippers held Phoenix Suns to 94 and Golden State Warriors to 105, 13.2 under the league's 112.7 a game, and is at home.",
-          "record": "809-702",
-          "pct": 53.5,
+          "record": "810-702",
+          "pct": 53.6,
           "leans": "LA Clippers",
-          "leanPct": 53.5,
+          "leanPct": 53.6,
           "against": false
         }
       ],
       "time": "10:30 PM ET",
-      "totalsLine": 221.5
+      "totalsLine": 222.5
     }
   ]
 }
