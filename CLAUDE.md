@@ -62,8 +62,9 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   the card). Both chasers relied on `workflow_run`, which GitHub doesn't fire
   for runs our own bot started, so each only fired once after a scheduled run.
   The Keeper is one job that loops for 5.5 hours: every 5 minutes it starts
-  `diamond-ledger.yml` if no scoring run started in the last 14 minutes
-  (grading every ~15 minutes, the user's ask on 2026-12-02; it was 55), and,
+  `diamond-ledger.yml` if no scoring run started in the last 55 minutes
+  (tried 14 on 2026-12-02 for 15-minute grading; the user chose hourly to go
+  easy on ESPN's feeds), and,
   from 3:30 PM ET until the day's last NBA tip-off (`scripts/gametime_next.py
   --window`), `nba-gametime.yml` if none started in the last 14 minutes, never
   while one of that kind is queued or running; then it starts the next Keeper
