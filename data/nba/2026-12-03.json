@@ -60,22 +60,6 @@
         "home": {}
       },
       "lineMove": {
-        "checked": "2026-12-03T15:54:07+00:00",
-        "ml": {
-          "away": [
-            368.0,
-            360.0
-          ],
-          "home": [
-            -478.0,
-            -467.0
-          ]
-        },
-        "public": {
-          "betsHome": 58,
-          "moneyHome": 66,
-          "rlm": null
-        },
         "spread": [
           -10.5,
           -10.5
@@ -83,7 +67,23 @@
         "total": [
           232.5,
           231.5
-        ]
+        ],
+        "ml": {
+          "home": [
+            -478.0,
+            -449.0
+          ],
+          "away": [
+            368.0,
+            348.0
+          ]
+        },
+        "public": {
+          "betsHome": 58,
+          "moneyHome": 66,
+          "rlm": null
+        },
+        "checked": "2026-12-03T19:10:23+00:00"
       },
       "netRtgGap": 44.83,
       "pick": "Miami Heat",
@@ -102,8 +102,8 @@
         "awaySpread": 10.5,
         "homeSpreadOdds": -110,
         "awaySpreadOdds": -110,
-        "homeMoneyline": -467,
-        "awayMoneyline": 360
+        "homeMoneyline": -449,
+        "awayMoneyline": 348
       },
       "statsSpread": -10.5,
       "storylines": [
@@ -155,8 +155,8 @@
       "confidence": "skip",
       "correct": null,
       "gameTotal": 237.5,
-      "gameTotalOverOdds": -105,
-      "gameTotalUnderOdds": -115,
+      "gameTotalOverOdds": -107,
+      "gameTotalUnderOdds": -113,
       "home": "Chicago Bulls",
       "homeMoneyline": 136,
       "homeNetRtg": -5.1,
@@ -167,20 +167,19 @@
       "injuries": {
         "away": {
           "3992": "day-to-day",
-          "4432158": "out",
           "4702134": "out",
-          "5106268": "out"
+          "5106268": "out",
+          "4432158": "out"
         },
         "home": {
           "2595516": "out",
-          "5044385": "day-to-day",
           "5095151": "out"
         }
       },
       "lineMove": {
         "spread": [
           4.5,
-          3.5
+          4.5
         ],
         "total": [
           240.5,
@@ -189,11 +188,11 @@
         "ml": {
           "home": [
             137.0,
-            136.0
+            146.0
           ],
           "away": [
             -163.0,
-            -162.0
+            -173.0
           ]
         },
         "public": {
@@ -201,7 +200,7 @@
           "moneyHome": 62,
           "rlm": null
         },
-        "checked": "2026-12-03T18:14:54+00:00"
+        "checked": "2026-12-03T19:10:23+00:00"
       },
       "netRtgGap": 20.69,
       "pick": null,
@@ -211,8 +210,19 @@
       "skipReason": "netrtg-gap",
       "skipped": true,
       "starterOut": {
+        "checked": "2026-12-03T19:10:22+00:00",
+        "line": {
+          "open": 4.5,
+          "now": 4.5
+        },
         "away": [
           {
+            "player": "Evan Mobley",
+            "pos": "C",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 9,
             "avg": [
               12,
               32.1,
@@ -262,15 +272,15 @@
                   0.7
                 ]
               }
-            ],
-            "lastGame": false,
-            "missed": 9,
-            "out": true,
-            "player": "Evan Mobley",
-            "pos": "C",
-            "status": "Out"
+            ]
           },
           {
+            "player": "James Harden",
+            "pos": "PG",
+            "status": "Day-To-Day",
+            "out": false,
+            "lastGame": false,
+            "missed": 1,
             "avg": [
               19,
               33.8,
@@ -340,18 +350,17 @@
                   0.0
                 ]
               }
-            ],
-            "lastGame": false,
-            "missed": 1,
-            "out": false,
-            "player": "James Harden",
-            "pos": "PG",
-            "status": "Day-To-Day"
+            ]
           }
         ],
-        "checked": "2026-12-03T06:51:55+00:00",
         "home": [
           {
+            "player": "Caleb Wilson",
+            "pos": "PF",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 10,
             "avg": [
               10,
               30.7,
@@ -421,15 +430,15 @@
                   0.0
                 ]
               }
-            ],
-            "lastGame": false,
-            "missed": 10,
-            "out": true,
-            "player": "Caleb Wilson",
-            "pos": "PF",
-            "status": "Out"
+            ]
           },
           {
+            "player": "Norman Powell",
+            "pos": "SG",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 5,
             "avg": [
               13,
               29.5,
@@ -499,19 +508,9 @@
                   3.7
                 ]
               }
-            ],
-            "lastGame": false,
-            "missed": 5,
-            "out": true,
-            "player": "Norman Powell",
-            "pos": "SG",
-            "status": "Out"
+            ]
           }
-        ],
-        "line": {
-          "now": 3.5,
-          "open": 4.5
-        }
+        ]
       },
       "statLines": [
         "PD/g -0.7 vs -5.2 (2026-27 season, 21 and 20 games played)",
@@ -521,12 +520,12 @@
       "statsCheck": "Rule 64: Backing Chicago Bulls: 13-7 against the spread this season, vs. Cleveland Cavaliers, 2-7 on the road -- 63.5% ATS, 106-61 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 30-24; 2024-now 44-15.",
       "statsFavors": "Chicago Bulls",
       "statsLine": {
-        "homeSpread": 3.5,
-        "awaySpread": -3.5,
-        "homeSpreadOdds": -108,
-        "awaySpreadOdds": -112,
-        "homeMoneyline": 136,
-        "awayMoneyline": -162
+        "homeSpread": 4.5,
+        "awaySpread": -4.5,
+        "homeSpreadOdds": -115,
+        "awaySpreadOdds": -105,
+        "homeMoneyline": 146,
+        "awayMoneyline": -173
       },
       "statsRules": [
         {
@@ -536,21 +535,21 @@
           "detail": "Backing Chicago Bulls: 13-7 against the spread this season, vs. Cleveland Cavaliers, 2-7 on the road -- 63.5% ATS, 106-61 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 30-24; 2024-now 44-15."
         }
       ],
-      "statsSpread": 3.5,
+      "statsSpread": 4.5,
       "storylines": [
         {
-          "against": false,
-          "fact": "Chicago Bulls' top scorer Norman Powell (20.8 a game) missed its last two games; Chicago Bulls is a +3.5 underdog.",
-          "key": "ghost_town",
-          "leanPct": 52.6,
-          "leans": "Cleveland Cavaliers",
+          "weight": 1,
           "live": "8-7",
+          "key": "ghost_town",
           "name": "Ghost town",
-          "pct": 52.6,
-          "record": "828-747",
-          "says": "fade",
           "team": "Chicago Bulls",
-          "weight": 1
+          "says": "fade",
+          "fact": "Chicago Bulls' top scorer Norman Powell (20.8 a game) missed its last two games; Chicago Bulls is a +4.5 underdog.",
+          "record": "828-747",
+          "pct": 52.6,
+          "leans": "Cleveland Cavaliers",
+          "leanPct": 52.6,
+          "against": false
         }
       ],
       "time": "8:00 PM ET",
@@ -631,10 +630,10 @@
         },
         "public": {
           "betsHome": 39,
-          "moneyHome": 58,
+          "moneyHome": 59,
           "rlm": null
         },
-        "checked": "2026-12-03T18:14:54+00:00"
+        "checked": "2026-12-03T19:10:23+00:00"
       },
       "netRtgGap": 65.52,
       "pick": "Portland Trail Blazers",
