@@ -3042,7 +3042,7 @@
       "awayMoneyline": 315,
       "awayNetRtg": -12.91,
       "awayPDpg": -12.9,
-      "awayScore": null,
+      "awayScore": 101.0,
       "awaySpread": 10.5,
       "awaySpreadOdds": -110,
       "confidence": "solid",
@@ -3054,7 +3054,7 @@
       "homeMoneyline": -400,
       "homeNetRtg": -1.92,
       "homePDpg": -2.1,
-      "homeScore": null,
+      "homeScore": 116.0,
       "homeSpread": -10.5,
       "homeSpreadOdds": -110,
       "injuries": {
@@ -3095,9 +3095,9 @@
       },
       "netRtgGap": 37.93,
       "pick": "Phoenix Suns",
-      "pickCover": null,
+      "pickCover": true,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": 90.91,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -3283,7 +3283,8 @@
           "pct": 53.9,
           "leans": "Sacramento Kings",
           "leanPct": 53.9,
-          "against": false
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -3297,7 +3298,8 @@
           "pct": 54.7,
           "leans": "Sacramento Kings",
           "leanPct": 54.7,
-          "against": false
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -3311,11 +3313,27 @@
           "pct": 58.0,
           "leans": "Sacramento Kings",
           "leanPct": 58.0,
-          "against": false
+          "against": false,
+          "result": "miss"
         }
       ],
       "time": "9:00 PM ET",
-      "totalsLine": 221.5
+      "totalsLine": 221.5,
+      "statsCorrect": true,
+      "statsReturn": 28.82,
+      "statsCover": true,
+      "statsSpreadReturn": 85.47,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn",
+        "statsCorrect",
+        "statsCover",
+        "statsReturn",
+        "statsSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "0-3",

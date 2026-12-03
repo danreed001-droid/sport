@@ -608,7 +608,7 @@
       "awayMoneyline": 220,
       "awayPDpg": 10.73,
       "awayRank": 24,
-      "awayScore": null,
+      "awayScore": 68.0,
       "awaySpread": 5.5,
       "awaySpreadOdds": -103,
       "confidence": "skip",
@@ -620,7 +620,7 @@
       "homeMoneyline": -270,
       "homePDpg": 17.07,
       "homeRank": 20,
-      "homeScore": null,
+      "homeScore": 101.0,
       "homeSpread": -5.5,
       "homeSpreadOdds": -117,
       "lineMove": {
@@ -670,7 +670,8 @@
           "leans": "Miami Hurricanes",
           "leanPct": 53.7,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -685,7 +686,8 @@
           "leans": "Miami Hurricanes",
           "leanPct": 53.4,
           "against": true,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -700,7 +702,8 @@
           "leans": "Miami Hurricanes",
           "leanPct": 54.2,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -715,7 +718,8 @@
           "leans": "Miami Hurricanes",
           "leanPct": 53.7,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -730,10 +734,16 @@
           "leans": "Alabama Crimson Tide",
           "leanPct": 53.0,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         }
       ],
-      "time": "9:15 PM ET"
+      "time": "9:15 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "0-2",
