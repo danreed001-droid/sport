@@ -2,7 +2,7 @@
   "date": "2026-12-02",
   "weekday": "Wednesday",
   "sport": "ncaab",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-02T16:26:13Z",
   "auditChanges": [
     "ncaab: Minnesota @ Michigan State \u2014 scoring margin corrected to favor Michigan State (PD/g +13.52 vs +8.88); tally 1-0 -> 0-1, Second Opinion still a pass",
@@ -148,12 +148,7 @@
           "result": "hit"
         }
       ],
-      "time": "6:30 PM ET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "time": "6:30 PM ET"
     },
     {
       "altCategoryTally": "0-3",
@@ -261,12 +256,7 @@
           "result": "hit"
         }
       ],
-      "time": "7:15 PM ET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "time": "7:15 PM ET"
     },
     {
       "altCategoryTally": "2-0",
@@ -374,12 +364,7 @@
           "result": "miss"
         }
       ],
-      "time": "7:15 PM ET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "time": "7:15 PM ET"
     },
     {
       "altCategoryTally": "0-3",
@@ -462,14 +447,7 @@
           "result": "miss"
         }
       ],
-      "time": "8:00 PM ET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "pickCover",
-        "pickSpreadReturn"
-      ]
+      "time": "8:00 PM ET"
     },
     {
       "altCategoryTally": "0-3",
@@ -577,12 +555,7 @@
           "result": "hit"
         }
       ],
-      "time": "8:30 PM ET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "time": "8:30 PM ET"
     },
     {
       "altCategoryTally": "0-1",
@@ -738,12 +711,7 @@
           "result": "miss"
         }
       ],
-      "time": "9:15 PM ET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "time": "9:15 PM ET"
     },
     {
       "altCategoryTally": "0-2",
@@ -769,7 +737,7 @@
       "awayMoneyline": 800,
       "awayPDpg": 6.68,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 72.0,
       "awaySpread": 14.5,
       "awaySpreadOdds": -110,
       "confidence": "skip",
@@ -781,7 +749,7 @@
       "homeMoneyline": -1350,
       "homePDpg": 12.58,
       "homeRank": 22,
-      "homeScore": null,
+      "homeScore": 77.0,
       "homeSpread": -14.5,
       "homeSpreadOdds": -110,
       "lineMove": {
@@ -831,7 +799,8 @@
           "leans": "USC Trojans",
           "leanPct": 52.5,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -846,7 +815,8 @@
           "leans": "Washington Huskies",
           "leanPct": 53.1,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -861,10 +831,12 @@
           "leans": "USC Trojans",
           "leanPct": 54.5,
           "against": true,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "hit"
         }
       ],
       "time": "10:30 PM ET"
     }
-  ]
+  ],
+  "scoredAt": "2026-12-03T05:56:37.473107+00:00"
 }
