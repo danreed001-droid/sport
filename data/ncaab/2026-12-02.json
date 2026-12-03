@@ -179,7 +179,7 @@
       "awayMoneyline": 675,
       "awayPDpg": 5.3,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 76.0,
       "awaySpread": 13.5,
       "awaySpreadOdds": -111,
       "confidence": "skip",
@@ -191,7 +191,7 @@
       "homeMoneyline": -1050,
       "homePDpg": 16.41,
       "homeRank": 2,
-      "homeScore": null,
+      "homeScore": 73.0,
       "homeSpread": -13.5,
       "homeSpreadOdds": -108,
       "lineMove": {
@@ -229,37 +229,44 @@
       ],
       "storylines": [
         {
-          "against": false,
-          "fact": "Virginia's first game back from neutral-site games (Battle 4 Atlantis - Signature Series).",
+          "weight": 1,
+          "live": "5-6",
           "key": "mte_hangover",
-          "leanPct": 52.7,
-          "leans": "Kentucky Wildcats",
-          "live": "4-6",
           "name": "Tournament-trip hangover",
-          "pct": 52.7,
-          "record": "128-115",
-          "says": "fade",
           "team": "Virginia Cavaliers",
+          "says": "fade",
+          "fact": "Virginia's first game back from neutral-site games (Battle 4 Atlantis - Signature Series).",
+          "record": "129-115",
+          "pct": 52.9,
+          "leans": "Kentucky Wildcats",
+          "leanPct": 52.9,
+          "against": false,
           "unit": "ATS",
-          "weight": 1
+          "result": "hit"
         },
         {
-          "against": false,
-          "fact": "Kentucky lost to Wichita State 71-73 in overtime last time out.",
-          "key": "ot_loser",
-          "leanPct": 54.6,
-          "leans": "Kentucky Wildcats",
+          "weight": 1,
           "live": "2-1",
+          "key": "ot_loser",
           "name": "Overtime heartbreak",
-          "pct": 54.6,
-          "record": "153-127",
-          "says": "back",
           "team": "Kentucky Wildcats",
+          "says": "back",
+          "fact": "Kentucky lost to Wichita State 71-73 in overtime last time out.",
+          "record": "153-127",
+          "pct": 54.6,
+          "leans": "Kentucky Wildcats",
+          "leanPct": 54.6,
+          "against": false,
           "unit": "ATS",
-          "weight": 1
+          "result": "hit"
         }
       ],
-      "time": "7:15 PM ET"
+      "time": "7:15 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "2-0",
@@ -398,7 +405,7 @@
       "awayMoneyline": 28500,
       "awayPDpg": 9.69,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 38.0,
       "awaySpread": 32.5,
       "awaySpreadOdds": -108,
       "confidence": "solid",
@@ -410,7 +417,7 @@
       "homeMoneyline": -28571,
       "homePDpg": 19.77,
       "homeRank": 1,
-      "homeScore": null,
+      "homeScore": 77.0,
       "homeSpread": -32.5,
       "homeSpreadOdds": -112,
       "lineMove": {
@@ -427,9 +434,9 @@
       },
       "offGap": 46.43,
       "pick": "Houston Cougars",
-      "pickCover": null,
+      "pickCover": true,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": 89.29,
       "skipReason": null,
       "skipped": false,
       "statLines": [
@@ -451,10 +458,18 @@
           "says": "fade",
           "team": "Houston Cougars",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         }
       ],
-      "time": "8:00 PM ET"
+      "time": "8:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "0-3",
@@ -530,34 +545,34 @@
       ],
       "storylines": [
         {
-          "against": false,
-          "fact": "Ohio State lost to Nebraska 69-72 last season (2026-01-05).",
+          "weight": 1,
+          "live": "21-14",
           "key": "last_season_grudge",
-          "leanPct": 52.5,
-          "leans": "Ohio State Buckeyes",
-          "live": "20-14",
           "name": "Last year's grudge",
-          "pct": 52.5,
-          "record": "1425-1288",
-          "says": "back",
           "team": "Ohio State Buckeyes",
-          "unit": "ATS",
-          "weight": 1
+          "says": "back",
+          "fact": "Ohio State lost to Nebraska 69-72 last season (2026-01-05).",
+          "record": "1426-1288",
+          "pct": 52.5,
+          "leans": "Ohio State Buckeyes",
+          "leanPct": 52.5,
+          "against": false,
+          "unit": "ATS"
         },
         {
-          "against": true,
-          "fact": "Ohio State's first conference game; it's a +7.5 underdog.",
+          "weight": 1,
+          "live": "1-2",
           "key": "conf_opener_dog",
-          "leanPct": 54.3,
-          "leans": "Nebraska Cornhuskers",
-          "live": "1-1",
           "name": "Conference-opener underdog",
-          "pct": 45.7,
-          "record": "101-120",
-          "says": "back",
           "team": "Ohio State Buckeyes",
-          "unit": "ATS",
-          "weight": 1
+          "says": "back",
+          "fact": "Ohio State's first conference game; it's a +7.5 underdog.",
+          "record": "101-121",
+          "pct": 45.5,
+          "leans": "Nebraska Cornhuskers",
+          "leanPct": 54.5,
+          "against": true,
+          "unit": "ATS"
         }
       ],
       "time": "8:30 PM ET"
@@ -636,79 +651,79 @@
       ],
       "storylines": [
         {
-          "against": false,
-          "fact": "#24 Alabama plays at Miami on a Wednesday.",
+          "weight": 1,
+          "live": "4-8",
           "key": "midweek_road",
-          "leanPct": 53.8,
-          "leans": "Miami Hurricanes",
-          "live": "4-7",
           "name": "School night on the road",
-          "pct": 53.8,
-          "record": "635-546",
+          "team": "Alabama Crimson Tide",
           "says": "fade",
-          "team": "Alabama Crimson Tide",
-          "unit": "ATS",
-          "weight": 1
-        },
-        {
-          "against": true,
-          "fact": "#24 Alabama is a +5.5 underdog at Miami.",
-          "key": "ranked_road_dog",
-          "leanPct": 53.4,
-          "leans": "Miami Hurricanes",
-          "live": "5-1",
-          "name": "Disrespected on the road",
-          "pct": 46.6,
-          "record": "451-516",
-          "says": "back",
-          "team": "Alabama Crimson Tide",
-          "unit": "ATS",
-          "weight": 1
-        },
-        {
-          "against": false,
-          "fact": "#24 Alabama plays a non-conference game at Miami.",
-          "key": "nonconf_road",
-          "leanPct": 54.3,
-          "leans": "Miami Hurricanes",
-          "live": "7-8",
-          "name": "Non-conference road trip",
-          "pct": 54.3,
-          "record": "207-174",
-          "says": "fade",
-          "team": "Alabama Crimson Tide",
-          "unit": "ATS",
-          "weight": 1
-        },
-        {
-          "against": false,
-          "fact": "#24 Alabama's first true road game of the season.",
-          "key": "first_road",
-          "leanPct": 53.7,
-          "leans": "Miami Hurricanes",
-          "live": "7-6",
-          "name": "Leaving home",
+          "fact": "#24 Alabama plays at Miami on a Wednesday.",
+          "record": "635-547",
           "pct": 53.7,
-          "record": "137-118",
-          "says": "fade",
-          "team": "Alabama Crimson Tide",
-          "unit": "ATS",
-          "weight": 1
+          "leans": "Miami Hurricanes",
+          "leanPct": 53.7,
+          "against": false,
+          "unit": "ATS"
         },
         {
-          "against": false,
-          "fact": "Alabama lost to Miami 81-87 on 2026-11-27.",
-          "key": "revenge",
-          "leanPct": 53.0,
-          "leans": "Alabama Crimson Tide",
-          "live": "0-0",
-          "name": "The rematch",
-          "pct": 53.0,
-          "record": "723-642",
-          "says": "back",
+          "weight": 1,
+          "live": "5-1",
+          "key": "ranked_road_dog",
+          "name": "Disrespected on the road",
           "team": "Alabama Crimson Tide",
-          "unit": "ATS",
-          "weight": 1
+          "says": "back",
+          "fact": "#24 Alabama is a +5.5 underdog at Miami.",
+          "record": "451-516",
+          "pct": 46.6,
+          "leans": "Miami Hurricanes",
+          "leanPct": 53.4,
+          "against": true,
+          "unit": "ATS"
+        },
+        {
+          "weight": 1,
+          "live": "7-9",
+          "key": "nonconf_road",
+          "name": "Non-conference road trip",
+          "team": "Alabama Crimson Tide",
+          "says": "fade",
+          "fact": "#24 Alabama plays a non-conference game at Miami.",
+          "record": "207-175",
+          "pct": 54.2,
+          "leans": "Miami Hurricanes",
+          "leanPct": 54.2,
+          "against": false,
+          "unit": "ATS"
+        },
+        {
+          "weight": 1,
+          "live": "7-6",
+          "key": "first_road",
+          "name": "Leaving home",
+          "team": "Alabama Crimson Tide",
+          "says": "fade",
+          "fact": "#24 Alabama's first true road game of the season.",
+          "record": "137-118",
+          "pct": 53.7,
+          "leans": "Miami Hurricanes",
+          "leanPct": 53.7,
+          "against": false,
+          "unit": "ATS"
+        },
+        {
+          "weight": 1,
+          "live": "0-0",
+          "key": "revenge",
+          "name": "The rematch",
+          "team": "Alabama Crimson Tide",
+          "says": "back",
+          "fact": "Alabama lost to Miami 81-87 on 2026-11-27.",
+          "record": "723-642",
+          "pct": 53.0,
+          "leans": "Alabama Crimson Tide",
+          "leanPct": 53.0,
+          "against": false,
+          "unit": "ATS"
         }
       ],
       "time": "9:15 PM ET"
@@ -742,9 +757,9 @@
       "awaySpreadOdds": -110,
       "confidence": "skip",
       "correct": null,
-      "gameTotal": 150.5,
-      "gameTotalOverOdds": -105,
-      "gameTotalUnderOdds": -115,
+      "gameTotal": 149.5,
+      "gameTotalOverOdds": -114,
+      "gameTotalUnderOdds": -106,
       "home": "USC Trojans",
       "homeMoneyline": -1350,
       "homePDpg": 12.58,
@@ -755,11 +770,11 @@
       "lineMove": {
         "spread": [
           -12.5,
-          -13.5
+          -14.5
         ],
         "total": [
           152.5,
-          150.5
+          149.5
         ],
         "ml": {
           "home": [
@@ -771,7 +786,7 @@
             750.0
           ]
         },
-        "checked": "2026-12-02T23:34:45+00:00"
+        "checked": "2026-12-03T03:10:02+00:00"
       },
       "offGap": 13.19,
       "pick": null,
@@ -787,49 +802,49 @@
       ],
       "storylines": [
         {
-          "against": false,
-          "fact": "USC lost to Washington 79-83 last season (2026-03-11).",
+          "weight": 1,
+          "live": "21-14",
           "key": "last_season_grudge",
-          "leanPct": 52.5,
-          "leans": "USC Trojans",
-          "live": "20-14",
           "name": "Last year's grudge",
+          "team": "USC Trojans",
+          "says": "back",
+          "fact": "USC lost to Washington 79-83 last season (2026-03-11).",
+          "record": "1426-1288",
           "pct": 52.5,
-          "record": "1425-1288",
-          "says": "back",
-          "team": "USC Trojans",
-          "unit": "ATS",
-          "weight": 1
-        },
-        {
-          "against": false,
-          "fact": "USC's first game back from neutral-site games (Acrisure Series).",
-          "key": "mte_hangover",
-          "leanPct": 52.7,
-          "leans": "Washington Huskies",
-          "live": "4-6",
-          "name": "Tournament-trip hangover",
-          "pct": 52.7,
-          "record": "128-115",
-          "says": "fade",
-          "team": "USC Trojans",
-          "unit": "ATS",
-          "weight": 1
-        },
-        {
-          "against": true,
-          "fact": "Washington's first conference game; it's a +14.5 underdog.",
-          "key": "conf_opener_dog",
-          "leanPct": 54.3,
           "leans": "USC Trojans",
-          "live": "1-1",
+          "leanPct": 52.5,
+          "against": false,
+          "unit": "ATS"
+        },
+        {
+          "weight": 1,
+          "live": "5-6",
+          "key": "mte_hangover",
+          "name": "Tournament-trip hangover",
+          "team": "USC Trojans",
+          "says": "fade",
+          "fact": "USC's first game back from neutral-site games (Acrisure Series).",
+          "record": "129-115",
+          "pct": 52.9,
+          "leans": "Washington Huskies",
+          "leanPct": 52.9,
+          "against": false,
+          "unit": "ATS"
+        },
+        {
+          "weight": 1,
+          "live": "1-2",
+          "key": "conf_opener_dog",
           "name": "Conference-opener underdog",
-          "pct": 45.7,
-          "record": "101-120",
-          "says": "back",
           "team": "Washington Huskies",
-          "unit": "ATS",
-          "weight": 1
+          "says": "back",
+          "fact": "Washington's first conference game; it's a +14.5 underdog.",
+          "record": "101-121",
+          "pct": 45.5,
+          "leans": "USC Trojans",
+          "leanPct": 54.5,
+          "against": true,
+          "unit": "ATS"
         }
       ],
       "time": "10:30 PM ET"

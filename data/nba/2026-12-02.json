@@ -34,7 +34,7 @@
       "awayMoneyline": 216,
       "awayNetRtg": 8.41,
       "awayPDpg": 7.7,
-      "awayScore": null,
+      "awayScore": 89.0,
       "awaySpread": 7.5,
       "awaySpreadOdds": -114,
       "confidence": "skip",
@@ -46,7 +46,7 @@
       "homeMoneyline": -263,
       "homeNetRtg": 5.86,
       "homePDpg": 5.8,
-      "homeScore": null,
+      "homeScore": 97.0,
       "homeSpread": -7.5,
       "homeSpreadOdds": -106,
       "injuries": {
@@ -291,7 +291,8 @@
           "record": "809-702",
           "says": "back",
           "team": "Detroit Pistons",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         },
         {
           "against": false,
@@ -305,7 +306,8 @@
           "record": "878-779",
           "says": "fade",
           "team": "Memphis Grizzlies",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         },
         {
           "against": false,
@@ -319,11 +321,17 @@
           "record": "66-53",
           "says": "back",
           "team": "Memphis Grizzlies",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         }
       ],
       "time": "7:00 PM ET",
-      "totalsLine": 215.5
+      "totalsLine": 215.5,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "1-4",
@@ -700,7 +708,7 @@
       "altCategoryTally": "0-4",
       "altConfidence": "lean",
       "altCorrect": null,
-      "altCover": null,
+      "altCover": false,
       "altPick": "Boston Celtics",
       "altReasons": [
         "Scoring margin: Charlotte PD/g -8.2 vs Boston +8.2 \u2014 favors Boston Celtics",
@@ -714,12 +722,12 @@
         "Market: 59% of spread bets and 73% of money on Boston (favorite), line unchanged from open (-12.5) \u2014 no line movement, so no reverse line movement possible, neutral"
       ],
       "altReturn": null,
-      "altSpreadReturn": null,
+      "altSpreadReturn": -100.0,
       "away": "Charlotte Hornets",
       "awayMoneyline": 448,
       "awayNetRtg": -8.57,
       "awayPDpg": -8.2,
-      "awayScore": null,
+      "awayScore": 99.0,
       "awaySpread": 12.5,
       "awaySpreadOdds": -106,
       "confidence": "solid",
@@ -731,7 +739,7 @@
       "homeMoneyline": -610,
       "homeNetRtg": 8.44,
       "homePDpg": 8.2,
-      "homeScore": null,
+      "homeScore": 105.0,
       "homeSpread": -12.5,
       "homeSpreadOdds": -114,
       "injuries": {
@@ -769,9 +777,9 @@
       },
       "netRtgGap": 82.76,
       "pick": "Boston Celtics",
-      "pickCover": null,
+      "pickCover": false,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -889,7 +897,8 @@
           "pct": 54.6,
           "leans": "Charlotte Hornets",
           "leanPct": 54.6,
-          "against": false
+          "against": false,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -903,7 +912,8 @@
           "pct": 47.1,
           "leans": "Boston Celtics",
           "leanPct": 52.9,
-          "against": true
+          "against": true,
+          "result": "hit"
         }
       ],
       "time": "7:30 PM ET",
@@ -929,6 +939,19 @@
           "name": "Under when the home team is back from a 20+ road win, now vs. a weaker team (on trial)",
           "backtest": "61.2% unders, 90-57 (2018-19 and 2021-22 to now; 2019-20 and 2020-21 left out); unseen when found, 2018-19 + 2021-22: 33-24"
         }
+      ],
+      "totalsCorrect": true,
+      "totalsReturn": 90.91,
+      "final": true,
+      "gradedFields": [
+        "altCover",
+        "altSpreadReturn",
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn",
+        "totalsCorrect",
+        "totalsReturn"
       ]
     },
     {
