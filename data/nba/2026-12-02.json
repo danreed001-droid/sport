@@ -349,7 +349,7 @@
       "awayMoneyline": -224,
       "awayNetRtg": -0.47,
       "awayPDpg": -0.3,
-      "awayScore": null,
+      "awayScore": 103.0,
       "awaySpread": -6.5,
       "awaySpreadOdds": -108,
       "confidence": "skip",
@@ -361,7 +361,7 @@
       "homeMoneyline": 186,
       "homeNetRtg": 1.05,
       "homePDpg": 1.5,
-      "homeScore": null,
+      "homeScore": 119.0,
       "homeSpread": 6.5,
       "homeSpreadOdds": -112,
       "injuries": {
@@ -678,8 +678,22 @@
           "pct": 40.2,
           "leans": "Denver Nuggets",
           "leanPct": 59.8,
-          "against": true
+          "against": true,
+          "result": "hit"
         }
+      ],
+      "statsCorrect": false,
+      "statsReturn": -100.0,
+      "statsCover": false,
+      "statsSpreadReturn": -100.0,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "statsCorrect",
+        "statsCover",
+        "statsReturn",
+        "statsSpreadReturn"
       ]
     },
     {

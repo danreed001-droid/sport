@@ -34,7 +34,7 @@
       "awayMoneyline": 310,
       "awayPDpg": 8.88,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 67.0,
       "awaySpread": 8.5,
       "awaySpreadOdds": -112,
       "confidence": "skip",
@@ -46,7 +46,7 @@
       "homeMoneyline": -395,
       "homePDpg": 13.52,
       "homeRank": 8,
-      "homeScore": null,
+      "homeScore": 81.0,
       "homeSpread": -8.5,
       "homeSpreadOdds": -108,
       "lineMove": {
@@ -96,7 +96,8 @@
           "says": "back",
           "team": "Michigan State Spartans",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         },
         {
           "against": false,
@@ -111,7 +112,8 @@
           "says": "fade",
           "team": "Michigan State Spartans",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         },
         {
           "against": true,
@@ -126,7 +128,8 @@
           "says": "back",
           "team": "Minnesota Golden Gophers",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         },
         {
           "against": false,
@@ -141,10 +144,16 @@
           "says": "fade",
           "team": "Minnesota Golden Gophers",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         }
       ],
-      "time": "6:30 PM ET"
+      "time": "6:30 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "0-3",
@@ -276,7 +285,7 @@
       "awayMoneyline": -270,
       "awayPDpg": 20.06,
       "awayRank": 12,
-      "awayScore": null,
+      "awayScore": 82.0,
       "awaySpread": -6.5,
       "awaySpreadOdds": -102,
       "confidence": "skip",
@@ -288,7 +297,7 @@
       "homeMoneyline": 220,
       "homePDpg": 7.18,
       "homeRank": null,
-      "homeScore": null,
+      "homeScore": 67.0,
       "homeSpread": 6.5,
       "homeSpreadOdds": -118,
       "lineMove": {
@@ -338,7 +347,8 @@
           "says": "fade",
           "team": "Vanderbilt Commodores",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         },
         {
           "against": false,
@@ -353,10 +363,16 @@
           "says": "fade",
           "team": "Vanderbilt Commodores",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         }
       ],
-      "time": "7:15 PM ET"
+      "time": "7:15 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "0-3",
@@ -576,8 +592,8 @@
       "confidence": "skip",
       "correct": null,
       "gameTotal": 168.5,
-      "gameTotalOverOdds": -107,
-      "gameTotalUnderOdds": -113,
+      "gameTotalOverOdds": -111,
+      "gameTotalUnderOdds": -109,
       "home": "Miami Hurricanes",
       "homeMoneyline": -270,
       "homePDpg": 17.07,
@@ -597,14 +613,14 @@
         "ml": {
           "home": [
             -305.0,
-            -230.0
+            -218.0
           ],
           "away": [
             245.0,
-            190.0
+            180.0
           ]
         },
-        "checked": "2026-12-03T01:25:55+00:00"
+        "checked": "2026-12-03T02:22:17+00:00"
       },
       "offGap": 11.26,
       "pick": null,
