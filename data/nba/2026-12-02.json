@@ -977,7 +977,7 @@
       "awayMoneyline": -103,
       "awayNetRtg": -2.64,
       "awayPDpg": -2.7,
-      "awayScore": null,
+      "awayScore": 104.0,
       "awaySpread": 1.5,
       "awaySpreadOdds": -114,
       "confidence": "skip",
@@ -989,7 +989,7 @@
       "homeMoneyline": -114,
       "homeNetRtg": -0.03,
       "homePDpg": -0.1,
-      "homeScore": null,
+      "homeScore": 96.0,
       "homeSpread": -1.5,
       "homeSpreadOdds": -106,
       "injuries": {
@@ -1143,7 +1143,12 @@
       },
       "statsSpread": -1.5,
       "time": "8:00 PM ET",
-      "totalsLine": 218.5
+      "totalsLine": 218.5,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "2-1",
@@ -1169,11 +1174,11 @@
       "awayMoneyline": -324,
       "awayNetRtg": 4.91,
       "awayPDpg": 4,
-      "awayScore": null,
+      "awayScore": 103.0,
       "awaySpread": -8.5,
       "awaySpreadOdds": -110,
       "confidence": "solid",
-      "correct": null,
+      "correct": false,
       "gameTotal": 221.5,
       "gameTotalOverOdds": -105,
       "gameTotalUnderOdds": -115,
@@ -1181,7 +1186,7 @@
       "homeMoneyline": 242,
       "homeNetRtg": -9.87,
       "homePDpg": -9.6,
-      "homeScore": null,
+      "homeScore": 114.0,
       "homeSpread": 8.5,
       "homeSpreadOdds": -110,
       "injuries": {
@@ -1224,9 +1229,9 @@
       },
       "netRtgGap": 68.97,
       "pick": "New York Knicks",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": false,
+      "pickReturn": -100.0,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -1426,7 +1431,8 @@
           "pct": 47.2,
           "leans": "New York Knicks",
           "leanPct": 52.8,
-          "against": true
+          "against": true,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -1440,7 +1446,8 @@
           "pct": 45.9,
           "leans": "New York Knicks",
           "leanPct": 54.1,
-          "against": true
+          "against": true,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -1454,17 +1461,35 @@
           "pct": 53.0,
           "leans": "Milwaukee Bucks",
           "leanPct": 53.0,
-          "against": false
+          "against": false,
+          "result": "hit"
         }
       ],
       "time": "8:00 PM ET",
-      "totalsLine": 221.5
+      "totalsLine": 221.5,
+      "statsCorrect": true,
+      "statsReturn": 164.0,
+      "statsCover": true,
+      "statsSpreadReturn": 92.59,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickCover",
+        "pickReturn",
+        "pickSpreadReturn",
+        "statsCorrect",
+        "statsCover",
+        "statsReturn",
+        "statsSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "4-0",
       "altConfidence": "lean",
-      "altCorrect": null,
-      "altCover": null,
+      "altCorrect": true,
+      "altCover": false,
       "altPick": "Los Angeles Lakers",
       "altReasons": [
         "Scoring margin: Lakers PD/g +5.7 vs New Orleans -6.6 \u2014 favors Los Angeles Lakers",
@@ -1477,18 +1502,18 @@
         "Market: 63% of spread bets on the Lakers (favorite), line moved from NOP+8.5 to +9.5 toward the Lakers \u2014 line moved with the public, not against it, so no reverse line movement, neutral",
         "Travel: neutral \u2014 the Lakers come from Houston on a short same-timezone leg (4th game of a road trip), while New Orleans flew home from Sacramento; neither side has the clear edge and the Pelicans did not stay home"
       ],
-      "altReturn": null,
-      "altSpreadReturn": null,
+      "altReturn": 26.46,
+      "altSpreadReturn": -100.0,
       "auditNote": "Travel was credited to New Orleans on the false claim the Lakers were flying in from the Pacific zone and the Pelicans stayed home; in fact the Lakers came from Houston and the Pelicans flew back from Sacramento, so the category is neutral and the tally rises to a lead of 4 (lean Lakers).",
       "away": "Los Angeles Lakers",
       "awayMoneyline": -378,
       "awayNetRtg": 5.77,
       "awayPDpg": 5.7,
-      "awayScore": null,
+      "awayScore": 129.0,
       "awaySpread": -9.5,
       "awaySpreadOdds": -110,
       "confidence": "solid",
-      "correct": null,
+      "correct": true,
       "gameTotal": 230.5,
       "gameTotalOverOdds": -111,
       "gameTotalUnderOdds": -109,
@@ -1496,7 +1521,7 @@
       "homeMoneyline": 299,
       "homeNetRtg": -6.83,
       "homePDpg": -6.6,
-      "homeScore": null,
+      "homeScore": 123.0,
       "homeSpread": 9.5,
       "homeSpreadOdds": -110,
       "injuries": {
@@ -1537,9 +1562,9 @@
       },
       "netRtgGap": 51.72,
       "pick": "Los Angeles Lakers",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": false,
+      "pickReturn": 26.46,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -1745,7 +1770,8 @@
           "pct": 60.1,
           "leans": "Los Angeles Lakers",
           "leanPct": 60.1,
-          "against": false
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -1759,7 +1785,8 @@
           "pct": 45.9,
           "leans": "Los Angeles Lakers",
           "leanPct": 54.1,
-          "against": true
+          "against": true,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -1773,7 +1800,8 @@
           "pct": 53.0,
           "leans": "New Orleans Pelicans",
           "leanPct": 53.0,
-          "against": false
+          "against": false,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -1787,11 +1815,33 @@
           "pct": 54.7,
           "leans": "New Orleans Pelicans",
           "leanPct": 54.7,
-          "against": false
+          "against": false,
+          "result": "hit"
         }
       ],
       "time": "8:00 PM ET",
-      "totalsLine": 230.5
+      "totalsLine": 230.5,
+      "statsCorrect": true,
+      "statsReturn": 29.67,
+      "statsCover": false,
+      "statsSpreadReturn": -100.0,
+      "final": true,
+      "gradedFields": [
+        "altCorrect",
+        "altCover",
+        "altReturn",
+        "altSpreadReturn",
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickCover",
+        "pickReturn",
+        "pickSpreadReturn",
+        "statsCorrect",
+        "statsCover",
+        "statsReturn",
+        "statsSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "2-1",
@@ -1817,7 +1867,7 @@
       "awayMoneyline": 470,
       "awayNetRtg": -8.56,
       "awayPDpg": -8.4,
-      "awayScore": null,
+      "awayScore": 119.0,
       "awaySpread": 11.5,
       "awaySpreadOdds": -105,
       "confidence": "solid",
@@ -1829,7 +1879,7 @@
       "homeMoneyline": -650,
       "homeNetRtg": 2.22,
       "homePDpg": 2.4,
-      "homeScore": null,
+      "homeScore": 111.0,
       "homeSpread": -11.5,
       "homeSpreadOdds": -115,
       "injuries": {
@@ -1873,9 +1923,9 @@
       },
       "netRtgGap": 55.17,
       "pick": "Oklahoma City Thunder",
-      "pickCover": null,
+      "pickCover": false,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -2130,7 +2180,8 @@
           "pct": 53.9,
           "leans": "Brooklyn Nets",
           "leanPct": 53.9,
-          "against": false
+          "against": false,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -2144,17 +2195,25 @@
           "pct": 53.0,
           "leans": "Oklahoma City Thunder",
           "leanPct": 53.0,
-          "against": false
+          "against": false,
+          "result": "miss"
         }
       ],
       "time": "8:00 PM ET",
-      "totalsLine": 223.5
+      "totalsLine": 223.5,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "0-5",
       "altConfidence": "strong",
-      "altCorrect": null,
-      "altCover": null,
+      "altCorrect": false,
+      "altCover": false,
       "altPick": "Atlanta Hawks",
       "altReasons": [
         "Scoring margin: Indiana PD/g -3.2 vs Atlanta +3.7 \u2014 favors Atlanta Hawks",
@@ -2167,18 +2226,18 @@
         "Matchup splits: no specific verified stylistic mismatch \u2014 neutral",
         "Market: 88% of the money is on Indiana (dog), line moved from ATL-6.5 to -5.5 toward Indiana \u2014 striking money split, but Indiana is only a 6.5-point (now 5.5) underdog, short of the 7+ point threshold needed to qualify as reverse line movement, neutral"
       ],
-      "altReturn": null,
-      "altSpreadReturn": null,
+      "altReturn": -100.0,
+      "altSpreadReturn": -100.0,
       "auditNote": "Haliburton has since been ruled out rather than uncertain, which firms up the same categories; pick unchanged.",
       "away": "Indiana Pacers",
       "awayMoneyline": 191,
       "awayNetRtg": -4.26,
       "awayPDpg": -3.2,
-      "awayScore": null,
+      "awayScore": 127.0,
       "awaySpread": 6.5,
       "awaySpreadOdds": -110,
       "confidence": "lean",
-      "correct": null,
+      "correct": false,
       "gameTotal": 228.5,
       "gameTotalOverOdds": -105,
       "gameTotalUnderOdds": -115,
@@ -2186,7 +2245,7 @@
       "homeMoneyline": -230,
       "homeNetRtg": 4.29,
       "homePDpg": 3.7,
-      "homeScore": null,
+      "homeScore": 119.0,
       "homeSpread": -6.5,
       "homeSpreadOdds": -110,
       "injuries": {
@@ -2231,9 +2290,9 @@
       },
       "netRtgGap": 37.93,
       "pick": "Atlanta Hawks",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": false,
+      "pickReturn": -100.0,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -2428,13 +2487,34 @@
       ],
       "statsSpread": -6.5,
       "time": "8:00 PM ET",
-      "totalsLine": 228.5
+      "totalsLine": 228.5,
+      "statsCorrect": false,
+      "statsReturn": -100.0,
+      "statsCover": false,
+      "statsSpreadReturn": -100.0,
+      "final": true,
+      "gradedFields": [
+        "altCorrect",
+        "altCover",
+        "altReturn",
+        "altSpreadReturn",
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickCover",
+        "pickReturn",
+        "pickSpreadReturn",
+        "statsCorrect",
+        "statsCover",
+        "statsReturn",
+        "statsSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "0-4",
       "altConfidence": "lean",
       "altCorrect": null,
-      "altCover": null,
+      "altCover": false,
       "altPick": "San Antonio Spurs",
       "altReasons": [
         "Rest: Toronto on 2nd night of a back-to-back (played at Houston last night); San Antonio rested \u2014 favors San Antonio Spurs",
@@ -2448,13 +2528,13 @@
         "Matchup splits: no specific verified stylistic mismatch \u2014 neutral"
       ],
       "altReturn": null,
-      "altSpreadReturn": null,
+      "altSpreadReturn": -100.0,
       "auditNote": "Wembanyama was listed day-to-day but was cleared and taken off the injury report on Dec 1, so the star-out rule no longer blocks San Antonio's scoring margin and form; both now favor San Antonio and the tally rises to a lead of 4 (lean Spurs).",
       "away": "Toronto Raptors",
       "awayMoneyline": 455,
       "awayNetRtg": 1.49,
       "awayPDpg": 1.5,
-      "awayScore": null,
+      "awayScore": 109.0,
       "awaySpread": 13.5,
       "awaySpreadOdds": -112,
       "confidence": "solid",
@@ -2466,7 +2546,7 @@
       "homeMoneyline": -620,
       "homeNetRtg": 10.66,
       "homePDpg": 10.5,
-      "homeScore": null,
+      "homeScore": 120.0,
       "homeSpread": -13.5,
       "homeSpreadOdds": -108,
       "injuries": {
@@ -2511,9 +2591,9 @@
       },
       "netRtgGap": 37.93,
       "pick": "San Antonio Spurs",
-      "pickCover": null,
+      "pickCover": false,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -2923,11 +3003,21 @@
           "pct": 53.0,
           "leans": "San Antonio Spurs",
           "leanPct": 53.0,
-          "against": false
+          "against": false,
+          "result": "miss"
         }
       ],
       "time": "8:00 PM ET",
-      "totalsLine": 213.5
+      "totalsLine": 213.5,
+      "final": true,
+      "gradedFields": [
+        "altCover",
+        "altSpreadReturn",
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "1-4",

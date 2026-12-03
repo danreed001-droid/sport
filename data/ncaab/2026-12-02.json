@@ -495,7 +495,7 @@
       "awayMoneyline": 285,
       "awayPDpg": 8.94,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 85.0,
       "awaySpread": 7.5,
       "awaySpreadOdds": -108,
       "confidence": "skip",
@@ -507,7 +507,7 @@
       "homeMoneyline": -360,
       "homePDpg": 17.48,
       "homeRank": 18,
-      "homeScore": null,
+      "homeScore": 75.0,
       "homeSpread": -7.5,
       "homeSpreadOdds": -112,
       "lineMove": {
@@ -557,7 +557,8 @@
           "leans": "Ohio State Buckeyes",
           "leanPct": 52.5,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -572,10 +573,16 @@
           "leans": "Nebraska Cornhuskers",
           "leanPct": 54.5,
           "against": true,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "hit"
         }
       ],
-      "time": "8:30 PM ET"
+      "time": "8:30 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "0-1",
@@ -818,16 +825,16 @@
         },
         {
           "weight": 1,
-          "live": "5-6",
+          "live": "6-6",
           "key": "mte_hangover",
           "name": "Tournament-trip hangover",
           "team": "USC Trojans",
           "says": "fade",
           "fact": "USC's first game back from neutral-site games (Acrisure Series).",
-          "record": "129-115",
-          "pct": 52.9,
+          "record": "130-115",
+          "pct": 53.1,
           "leans": "Washington Huskies",
-          "leanPct": 52.9,
+          "leanPct": 53.1,
           "against": false,
           "unit": "ATS"
         },
