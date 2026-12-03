@@ -125,7 +125,8 @@ def grade_total(g, side, line, odds=None):
 # ... that would count to my record"): `units` on a pick, over/under or prop in
 # data/mypicks/ (1 unit = $100; missing = 1). W-L stays a count of picks; every
 # profit figure of yours is the $100 figure times the stake.
-UNITS = (0.5, 1, 1.5, 2, 2.5, 3, 4, 5)
+UNITS = (0.5, 1, 1.5, 2, 2.5, 3, 4, 5)   # the pick sheet's quick buttons
+UNIT_MIN, UNIT_MAX = 0.1, 25              # any stake typed in this range (2026-12-02, the user's ask)
 
 
 def stake(entry):
@@ -135,12 +136,15 @@ def stake(entry):
 
 
 def clean_units(v):
-    """A submitted stake: one of UNITS, else None."""
+    """A submitted stake: UNIT_MIN to UNIT_MAX units, to 2 decimals; else None."""
     try:
         f = float(v)
     except (TypeError, ValueError):
         return None
-    return (int(f) if f.is_integer() else f) if f in UNITS else None
+    if f != f or not UNIT_MIN <= f <= UNIT_MAX:
+        return None
+    f = round(f, 2)
+    return int(f) if f.is_integer() else f
 
 
 def staked(r, units):

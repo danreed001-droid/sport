@@ -122,7 +122,7 @@ section.hero{border-top:0;}
 .dvt tr.dvout td{opacity:.55;} .dvt tr.dvout .pn{text-decoration:line-through;text-decoration-color:var(--loss);}
 .injt{display:inline-block;font-size:10px;font-weight:800;border-radius:4px;padding:0 4px;vertical-align:1px;background:color-mix(in oklab, var(--warn) 35%, transparent);color:var(--ink);text-decoration:none;}
 .injt.o{background:var(--loss);color:#fff;} .ha.neu{color:var(--accent, #c9a227);} .utag{font-size:10.5px;font-weight:700;color:var(--ink);border:1px solid var(--ink);border-radius:999px;padding:0 6px;margin-left:4px;white-space:nowrap;}
-.stakerow{display:flex;flex-wrap:wrap;align-items:center;gap:3px;margin:8px 0 2px;} .stakerow .lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-right:4px;} .stakebtn{min-width:30px;padding:3px 6px;font:inherit;font-size:12.5px;border:1px solid var(--rule-2);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;} .stakebtn[aria-pressed="true"]{background:var(--ink);color:var(--paper, #fff);border-color:var(--ink);font-weight:700;} .stakeamt{font-size:12px;color:var(--muted);margin-left:6px;} .stakeshow{font-size:12.5px;color:var(--muted);margin:4px 0;}
+.stakerow{display:flex;flex-wrap:wrap;align-items:center;gap:3px;margin:8px 0 2px;} .stakerow .lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-right:4px;} .stakebtn{min-width:30px;padding:3px 6px;font:inherit;font-size:12.5px;border:1px solid var(--rule-2);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;} .stakebtn[aria-pressed="true"]{background:var(--ink);color:var(--paper, #fff);border-color:var(--ink);font-weight:700;} .stakein{display:inline-flex;align-items:center;gap:3px;font-size:12.5px;color:var(--muted);margin-left:6px;} .stakenum{width:64px;padding:3px 6px;font:inherit;font-size:16px;border:1px solid var(--rule-2);border-radius:8px;background:transparent;color:var(--ink);} .stakedol{white-space:nowrap;} .stakeamt{font-size:12px;color:var(--muted);margin-left:6px;} .stakeshow{font-size:12.5px;color:var(--muted);margin:4px 0;}
 .nutag{font-size:10.5px;color:var(--muted);border:1px dashed var(--rule-2);border-radius:999px;padding:0 6px;margin-left:4px;white-space:nowrap;} .neusite{font-size:11.5px;color:var(--muted);border:1px dashed var(--rule-2);border-radius:999px;padding:1px 8px;} .mmadj{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;}
 .mms{margin:8px 0 10px;} .mms-row{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--rule-2);}
 .mms-row:last-of-type{border-bottom:0;} .mms-team{display:flex;align-items:center;gap:8px;font-size:13px;}
@@ -2997,19 +2997,22 @@ footer b{color:var(--ink);}
   }
   // Your stake (the user's ask, 2026-12-02: "bet twice the normal amount ... count to my record"):
   // ½ to 5 units, 1 unit = $100. W-L stays a count of picks; profit is times the stake.
-  var UNITS = [0.5, 1, 1.5, 2, 2.5, 3, 4, 5];
+  var UNITS = [0.5, 1, 1.5, 2, 2.5, 3, 4, 5], UNIT_MIN = 0.1, UNIT_MAX = 25;   // buttons; or type any stake in the range
   function pickUnits(c){ return c && num(c.units) && c.units > 0 ? c.units : 1; }
-  function uName(u){ return u === 0.5 ? '½' : (u % 1 ? Math.floor(u)+'½' : String(u)); }
+  function uName(u){ return u === 0.5 ? '½' : (u % 1 === 0.5 ? Math.floor(u)+'½' : String(+u.toFixed(2))); }
+  function cleanUnits(v){ var f = parseFloat(v); return isFinite(f) && f >= UNIT_MIN && f <= UNIT_MAX ? Math.round(f*100)/100 : null; }
+  function dollars(u){ return '$'+(Math.round(u*100)).toLocaleString(); }
   function effUnits(kind, id){
     var map = kind === 'side' ? pendingUnits : pendingTotUnits;
     return map.hasOwnProperty(id) ? map[id] : pickUnits(kind === 'side' ? committedPick(id) : (DATA.myTotals||{})[id]);
   }
   function stakeRow(kind, id){
     var g = GAMES[id].game, u = effUnits(kind, id);
-    if(g.final || VIEW_PAST) return u !== 1 ? '<div class="stakeshow">Stake <b>'+uName(u)+' units</b> ($'+Math.round(u*100)+')</div>' : '';
+    if(g.final || VIEW_PAST) return u !== 1 ? '<div class="stakeshow">Stake <b>'+uName(u)+' units</b> ('+dollars(u)+')</div>' : '';
     var changed = (kind === 'side' ? pendingUnits : pendingTotUnits).hasOwnProperty(id) && !(kind === 'side' ? pending : pendingTotals).hasOwnProperty(id);
     return '<div class="stakerow" role="group" aria-label="Stake in units"><span class="lbl">Stake</span>'
-      + UNITS.map(function(x){ return '<button type="button" class="stakebtn" data-kind="'+kind+'" data-id="'+esc(id)+'" data-u="'+x+'" aria-pressed="'+(x === u)+'" title="'+x+' unit'+(x===1?'':'s')+' ($'+Math.round(x*100)+')">'+uName(x)+'</button>'; }).join('')
+      + UNITS.map(function(x){ return '<button type="button" class="stakebtn" data-kind="'+kind+'" data-id="'+esc(id)+'" data-u="'+x+'" aria-pressed="'+(x === u)+'" title="'+x+' unit'+(x===1?'':'s')+' ('+dollars(x)+')">'+uName(x)+'</button>'; }).join('')
+      + '<label class="stakein" title="Type any stake from '+UNIT_MIN+' to '+UNIT_MAX+' units (1 unit = $100)"><input type="number" class="stakenum" data-kind="'+kind+'" data-id="'+esc(id)+'" min="'+UNIT_MIN+'" max="'+UNIT_MAX+'" step="0.1" inputmode="decimal" value="'+u+'" aria-label="Stake in units">u <span class="stakedol">= '+dollars(u)+'</span></label>'
       + (changed ? '<span class="stakeamt"><i>not submitted</i></span>' : '')+'</div>';
   }
   // Your note on why, under your side pick and your over/under: saved with the
@@ -3107,7 +3110,7 @@ footer b{color:var(--ink);}
       + '<span class="pf-side" role="group" aria-label="Over or under"><button type="button" class="pf-ou" data-ou="over" aria-pressed="false">Over</button><button type="button" class="pf-ou" data-ou="under" aria-pressed="false">Under</button></span>'
       + '<label>Line<input class="pf-line" type="number" step="0.5" min="0.5" inputmode="decimal" placeholder="16.5"></label>'
       + '<label>Odds<input class="pf-odds" type="text" inputmode="text" autocomplete="off" maxlength="6" placeholder="-110 or +120"></label>'
-      + '<label>Stake<select class="pf-units">'+UNITS.map(function(x){ return '<option value="'+x+'"'+(x===1?' selected':'')+'>'+uName(x)+' unit'+(x===1?'':'s')+' ($'+Math.round(x*100)+')</option>'; }).join('')+'</select></label>'
+      + '<label>Stake (units)<input class="pf-units" type="number" min="'+UNIT_MIN+'" max="'+UNIT_MAX+'" step="0.1" inputmode="decimal" value="1" placeholder="1 = $100"></label>'
       + '<label class="pf-wide">Your reason<textarea class="pf-reason" rows="2" maxlength="600" placeholder="Why you like it (optional)"></textarea></label>'
       + '<button type="button" class="pf-add" data-id="'+esc(id)+'">Add prop</button><span class="pf-msg" role="status"></span></div></details>';
     // Team props: one team's number (points, a half, a quarter, yards, corners...) over or under a line.
@@ -3117,7 +3120,7 @@ footer b{color:var(--ink);}
       + '<span class="pf-side" role="group" aria-label="Over or under"><button type="button" class="pf-ou" data-ou="over" aria-pressed="false">Over</button><button type="button" class="pf-ou" data-ou="under" aria-pressed="false">Under</button></span>'
       + '<label>Line<input class="pf-line" type="number" step="0.5" min="0" inputmode="decimal" placeholder="112.5"></label>'
       + '<label>Odds<input class="pf-odds" type="text" inputmode="text" autocomplete="off" maxlength="6" placeholder="-110 or +120"></label>'
-      + '<label>Stake<select class="pf-units">'+UNITS.map(function(x){ return '<option value="'+x+'"'+(x===1?' selected':'')+'>'+uName(x)+' unit'+(x===1?'':'s')+' ($'+Math.round(x*100)+')</option>'; }).join('')+'</select></label>'
+      + '<label>Stake (units)<input class="pf-units" type="number" min="'+UNIT_MIN+'" max="'+UNIT_MAX+'" step="0.1" inputmode="decimal" value="1" placeholder="1 = $100"></label>'
       + '<label class="pf-wide">Your reason<textarea class="pf-reason" rows="2" maxlength="600" placeholder="Why you like it (optional)"></textarea></label>'
       + '<button type="button" class="pf-add tf-add" data-id="'+esc(id)+'">Add team prop</button><span class="pf-msg" role="status"></span></div></details>';
     if(!rows && g.final) return '';
@@ -3130,8 +3133,9 @@ footer b{color:var(--ink);}
     if(!ou){ msg.textContent = 'Choose Over or Under.'; return; }
     if(!(line >= 0) || isNaN(line) || Math.round(line*2) !== line*2){ msg.textContent = 'Enter the line in half points (e.g. 112.5).'; return; }
     if(f.querySelector('.pf-odds').value && !(odds <= -100 || odds >= 100)){ msg.textContent = 'Odds look off: use American odds like -115 or +100.'; return; }
+    if(f.querySelector('.pf-units').value && cleanUnits(f.querySelector('.pf-units').value) == null){ msg.textContent = 'Stake: '+UNIT_MIN+' to '+UNIT_MAX+' units (1 unit = $100).'; return; }
     pendingProps[id+'|t:'+side+'|'+stat] = {gameId:id, sport:GAMES[id].sport, playerId:'t:'+side, player:g[side], team:g[side], stat:stat,
-      side:ou.getAttribute('data-ou'), line:line, odds:(num(odds) && (odds<=-100||odds>=100)) ? odds : null, reason:f.querySelector('.pf-reason').value.trim(), units:parseFloat(f.querySelector('.pf-units').value) || 1};
+      side:ou.getAttribute('data-ou'), line:line, odds:(num(odds) && (odds<=-100||odds>=100)) ? odds : null, reason:f.querySelector('.pf-reason').value.trim(), units:cleanUnits(f.querySelector('.pf-units').value) || 1};
     savePending(); renderPickRow(id); renderSubmitBar();
   }
   function addProp(id){
@@ -3143,10 +3147,11 @@ footer b{color:var(--ink);}
     if(!ou){ msg.textContent = 'Choose Over or Under.'; return; }
     if(!(line > 0) || Math.round(line*2) !== line*2){ msg.textContent = 'Enter the line in half points (e.g. 16.5 or 17).'; return; }
     if(f.querySelector('.pf-odds').value && !(odds <= -100 || odds >= 100)){ msg.textContent = 'Odds look off: use American odds like -115 or +100.'; return; }
+    if(f.querySelector('.pf-units').value && cleanUnits(f.querySelector('.pf-units').value) == null){ msg.textContent = 'Stake: '+UNIT_MIN+' to '+UNIT_MAX+' units (1 unit = $100).'; return; }
     var stat = f.querySelector('.pf-stat').value, pid = sel ? sel.value : '', pname = sel ? o.getAttribute('data-name') : nm.value.trim();
     var k = id+'|'+(pid || 'n:'+pname.toLowerCase().replace(/[^a-z]/g,''))+'|'+stat;
     pendingProps[k] = {gameId:id, sport:GAMES[id].sport, playerId:pid, player:pname, team:sel ? o.getAttribute('data-team') : f.querySelector('.pf-team').value, stat:stat,
-      side:ou.getAttribute('data-ou'), line:line, odds:(num(odds) && (odds<=-100||odds>=100)) ? odds : null, reason:f.querySelector('.pf-reason').value.trim(), units:parseFloat(f.querySelector('.pf-units').value) || 1};
+      side:ou.getAttribute('data-ou'), line:line, odds:(num(odds) && (odds<=-100||odds>=100)) ? odds : null, reason:f.querySelector('.pf-reason').value.trim(), units:cleanUnits(f.querySelector('.pf-units').value) || 1};
     savePending(); renderPickRow(id); renderSubmitBar();
   }
   function renderPickRow(id){
@@ -3596,6 +3601,19 @@ footer b{color:var(--ink);}
     pending = {}; pendingScores = {}; pendingTotals = {}; pendingAlt = {}; pendingTotAlt = {}; pendingProps = {}; pendingWhy = {}; pendingTotWhy = {}; pendingUnits = {}; pendingTotUnits = {}; savePending();
     Object.keys(GAMES).forEach(function(id){ renderScore(id); renderPickRow(id); }); renderSubmitBar();
   });
+  // A typed stake: as you type, it's saved and the $ beside it follows; on leaving the box the row redraws (buttons light up).
+  function stakeTyped(el, redraw){
+    var id = el.getAttribute('data-id'), side = el.getAttribute('data-kind') === 'side', u = cleanUnits(el.value);
+    var map = side ? pendingUnits : pendingTotUnits;
+    if(u != null){
+      if(u === pickUnits(side ? committedPick(id) : (DATA.myTotals||{})[id])) delete map[id]; else map[id] = u;
+      savePending(); renderSubmitBar();
+      var d = el.parentNode.querySelector('.stakedol'); if(d) d.textContent = '= '+dollars(u);
+    }
+    if(redraw) renderPickRow(id);
+  }
+  document.addEventListener('input', function(e){ var el = e.target && e.target.closest && e.target.closest('input.stakenum'); if(el) stakeTyped(el, false); });
+  document.addEventListener('change', function(e){ var el = e.target && e.target.closest && e.target.closest('input.stakenum'); if(el) stakeTyped(el, true); });
   document.addEventListener('input', function(e){
     var ta = e.target && e.target.closest && e.target.closest('textarea.pkwhy');
     if(!ta) return;

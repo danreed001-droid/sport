@@ -1080,9 +1080,11 @@ never graded). First use: 2026-11-21 CFB, Miami, Arizona, Louisville and Boise
 State voided (two lost, one won, one at halftime), Utah -7.5 uncounted.
 
 Stakes in units (2026-12-02, the user's ask: "bet twice the normal amount ... that would count to my record"):
-each of your side picks, over/unders and props can be ½, 1, 1½, 2, 2½, 3, 4 or 5 units (`UNITS` in
-`lib/picks.py`; 1 unit = $100, the default). The pick sheet's "Stake" chips under the pick / total
-(`stakeRow`, pending `pendingUnits`/`pendingTotUnits`, sent as `units`/`totalUnits`) and a Stake select in
+each of your side picks, over/unders and props can be any stake from 0.1 to 25 units, to 2 decimals
+(`UNIT_MIN`/`UNIT_MAX`, `clean_units` in `lib/picks.py`; 1 unit = $100, the default): quick buttons for
+½-5 (`UNITS`) plus a box to type any stake (`.stakenum`, the user's ask the same night; the prop forms
+have the box too). The pick sheet's "Stake" chips under the pick / total
+(`stakeRow`, pending `pendingUnits`/`pendingTotUnits`, sent as `units`/`totalUnits`) and a Stake box in
 the prop forms (`units` on the prop). `intake_picks.py` saves `units` on the entry when it isn't 1 (a
 re-pick keeps the old stake unless a new one is sent; a stake-only change is taken until the game starts,
 then locked; an invalid stake is rejected). W-L stays a count of picks; every profit is times the stake

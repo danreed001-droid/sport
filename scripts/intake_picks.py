@@ -15,7 +15,7 @@ from datetime import datetime, timezone
 sys.path.insert(0, os.path.dirname(__file__))
 from lib import sports, store  # noqa: E402
 from lib.altlines import MAX_STEP, alt_price  # noqa: E402
-from lib.picks import UNITS, clean_units, game_id, game_total_line, is_final, line_for, stake, team_for  # noqa: E402
+from lib.picks import UNIT_MAX, UNIT_MIN, clean_units, game_id, game_total_line, is_final, line_for, stake, team_for  # noqa: E402
 from lib.results import start_et  # noqa: E402
 
 BLOCK = re.compile(r"```json\s*(\{.*?\})\s*```", re.S)
@@ -102,7 +102,7 @@ def _units_for(units_in, gid, old, label, rejected):
         u = clean_units(units_in[gid])
         if u is not None:
             return u
-        rejected.append(f"{label} — stake {units_in[gid]} isn't one of {', '.join(f'{x:g}' for x in UNITS)} units (saved at {stake(old):g}u)")
+        rejected.append(f"{label} — stake {units_in[gid]} isn't between {UNIT_MIN:g} and {UNIT_MAX:g} units (saved at {stake(old):g}u)")
     return stake(old)
 
 
@@ -293,7 +293,7 @@ def process(issue):
             label = f"{g['away']} @ {g['home']}"
             u = clean_units(v)
             if u is None:
-                rejected.append(f"{label} — stake {v} isn't one of {', '.join(f'{x:g}' for x in UNITS)} units")
+                rejected.append(f"{label} — stake {v} isn't between {UNIT_MIN:g} and {UNIT_MAX:g} units")
                 continue
             if u == stake(current[key][gid]):
                 continue
