@@ -15,7 +15,7 @@
       "altCategoryTally": "0-5",
       "altConfidence": "strong",
       "altCorrect": null,
-      "altCover": null,
+      "altCover": false,
       "altPick": "Miami Heat",
       "altReasons": [
         "Scoring margin: favors Miami Heat (season PD/g +1.3 vs Washington's -6.8).",
@@ -29,13 +29,13 @@
         "Matchup splits: favors Miami Heat (Miami's offense ranks 7th in the NBA at 116.8 ORtg vs Washington's 25th-ranked defense at 118.2 DRtg)."
       ],
       "altReturn": null,
-      "altSpreadReturn": null,
+      "altSpreadReturn": -100.0,
       "auditNote": "Injury list corrected: Reece Beekman isn't on Washington's injury report and Felix Okpara (suspended) was missing; pick and tally unchanged.",
       "away": "Washington Wizards",
       "awayMoneyline": 360,
       "awayNetRtg": -6.9,
       "awayPDpg": -6.8,
-      "awayScore": null,
+      "awayScore": 121.0,
       "awaySpread": 10.5,
       "awaySpreadOdds": -110,
       "confidence": "solid",
@@ -47,7 +47,7 @@
       "homeMoneyline": -467,
       "homeNetRtg": 1.3,
       "homePDpg": 1.3,
-      "homeScore": null,
+      "homeScore": 125.0,
       "homeSpread": -10.5,
       "homeSpreadOdds": -110,
       "injuries": {
@@ -87,9 +87,9 @@
       },
       "netRtgGap": 44.83,
       "pick": "Miami Heat",
-      "pickCover": null,
+      "pickCover": false,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "statLines": [
@@ -119,11 +119,21 @@
           "record": "180-210",
           "says": "back",
           "team": "Washington Wizards",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         }
       ],
       "time": "7:30 PM ET",
-      "totalsLine": 231.5
+      "totalsLine": 231.5,
+      "final": true,
+      "gradedFields": [
+        "altCover",
+        "altSpreadReturn",
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "1-2",
