@@ -2,7 +2,7 @@
   "date": "2026-12-03",
   "weekday": "Thursday",
   "sport": "nfl",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-03T13:10:00-05:00",
   "auditChanges": [
     "KC@LAR: thirdResearch corrected (Garrett knee/no designation, Higbee no designation, Walker returning); no pick change."
@@ -38,7 +38,7 @@
       "awayPDpg": 5.75,
       "awayQB": "Patrick Mahomes",
       "awayQBRating": 105.5,
-      "awayScore": null,
+      "awayScore": 17.0,
       "awaySpread": -1.5,
       "awaySpreadOdds": -108,
       "awayYPP": 6.2,
@@ -52,7 +52,7 @@
       "homePDpg": 8.4,
       "homeQB": "Matthew Stafford",
       "homeQBRating": 91.4,
-      "homeScore": null,
+      "homeScore": 10.0,
       "homeSpread": 1.5,
       "homeSpreadOdds": -108,
       "homeYPP": 5.6,
@@ -129,7 +129,8 @@
           "says": "fade",
           "team": "Los Angeles Rams",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         },
         {
           "against": false,
@@ -144,7 +145,8 @@
           "says": "fade",
           "team": "Kansas City Chiefs",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         }
       ],
       "thirdConfidence": "pass",
@@ -170,7 +172,20 @@
       ],
       "thirdReturn": null,
       "thirdSpreadReturn": null,
-      "time": "8:15 PM ET"
+      "time": "8:15 PM ET",
+      "altTrendCorrect": null,
+      "altTrendReturn": null,
+      "altTrendCover": null,
+      "altTrendSpreadReturn": null,
+      "altBlowoutCorrect": null,
+      "altBlowoutReturn": null,
+      "altBlowoutCover": null,
+      "altBlowoutSpreadReturn": null,
+      "nflStatsCorrect": false,
+      "nflStatsReturn": -100.0,
+      "nflStatsCover": false,
+      "nflStatsSpreadReturn": -100.0
     }
-  ]
+  ],
+  "scoredAt": "2026-12-04T04:23:46.824271+00:00"
 }

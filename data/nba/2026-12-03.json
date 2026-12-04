@@ -159,7 +159,7 @@
       "awayMoneyline": -162,
       "awayNetRtg": -0.7,
       "awayPDpg": -0.7,
-      "awayScore": null,
+      "awayScore": 116.0,
       "awaySpread": -3.5,
       "awaySpreadOdds": -112,
       "confidence": "skip",
@@ -171,7 +171,7 @@
       "homeMoneyline": 136,
       "homeNetRtg": -5.1,
       "homePDpg": -5.2,
-      "homeScore": null,
+      "homeScore": 104.0,
       "homeSpread": 3.5,
       "homeSpreadOdds": -108,
       "injuries": {
@@ -480,11 +480,25 @@
           "pct": 52.6,
           "leans": "Cleveland Cavaliers",
           "leanPct": 52.6,
-          "against": false
+          "against": false,
+          "result": "hit"
         }
       ],
       "time": "8:00 PM ET",
-      "totalsLine": 236.5
+      "totalsLine": 236.5,
+      "statsCorrect": false,
+      "statsReturn": -100.0,
+      "statsCover": false,
+      "statsSpreadReturn": -100.0,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "statsCorrect",
+        "statsCover",
+        "statsReturn",
+        "statsSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "0-5",
