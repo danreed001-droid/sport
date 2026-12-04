@@ -2,7 +2,7 @@
   "date": "2026-12-04",
   "weekday": "Friday",
   "sport": "soccer",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-04T13:01:50Z",
   "auditChanges": [
     "Bayern Munich vs SC Paderborn 07: Ledger skip (keeper-close) -> Bayern Munich solid; Ulreich starts for injured Urbig (save% 85.7 vs 72.4); kickoff 8:30 PM CET."
@@ -86,12 +86,7 @@
         "xG/g (for) 3.51 vs 1.48 -- attack gap 2.03",
         "Keeper save% 85.7 vs 72.4 (Ulreich, 2025-26 only: 1 app, no 2026-27 apps; vs Noll) -- Urbig (head) and Neuer (foot) out"
       ],
-      "time": "8:30 PM CET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "time": "8:30 PM CET"
     },
     {
       "altCategoryTally": "Home 2 - Draw 2 - Away 1",
@@ -113,12 +108,12 @@
       "awayGK": "\u00c1ngel Fortu\u00f1o",
       "awayKeeperSavePct": null,
       "awayMoneyline": 310,
-      "awayScore": null,
+      "awayScore": 2.0,
       "awayStriker": "Roberto Fern\u00e1ndez",
       "awayXGpg": 1.01,
       "competition": "La Liga",
       "confidence": "draw-lean",
-      "correct": null,
+      "correct": true,
       "drawMoneyline": 250,
       "gameTotal": 2.5,
       "gameTotalOverOdds": 115,
@@ -129,7 +124,7 @@
       "homeGK": "Antonio Sivera",
       "homeKeeperSavePct": null,
       "homeMoneyline": -110,
-      "homeScore": null,
+      "homeScore": 2.0,
       "homeStriker": "Toni Mart\u00ednez",
       "homeXGpg": 1.38,
       "lineMove": {
@@ -158,7 +153,7 @@
         "checked": "2026-12-04T19:08:11+00:00"
       },
       "pick": "Draw",
-      "pickReturn": null,
+      "pickReturn": 250.0,
       "result": null,
       "skipped": false,
       "statLines": [
@@ -242,14 +237,7 @@
         "xG/g (net) +0.19 vs +1.22",
         "Keeper save% 67.5 vs 81.8 (Skorupski vs Svilar)"
       ],
-      "time": "8:45 PM CET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ]
+      "time": "8:45 PM CET"
     },
     {
       "altCategoryTally": "Home 0 - Draw 0 - Away 5",
@@ -325,16 +313,8 @@
         "xG/g (net) +0.37 vs +1.31",
         "PSG unbeaten in 9 straight league games; Toulouse goalkeeper save% not available (screen 2 skipped)"
       ],
-      "time": "8:45 PM CET",
-      "final": true,
-      "gradedFields": [
-        "altCorrect",
-        "altReturn",
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ]
+      "time": "8:45 PM CET"
     }
-  ]
+  ],
+  "scoredAt": "2026-12-04T22:55:57.087722+00:00"
 }
