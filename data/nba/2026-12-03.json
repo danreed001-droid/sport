@@ -2,7 +2,7 @@
   "date": "2026-12-03",
   "weekday": "Thursday",
   "sport": "nba",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-03T16:19:15Z",
   "auditChanges": [
     "WAS@MIA: Beekman removed from Washington's out list, Okpara (suspended) added; no pick change.",
@@ -124,16 +124,7 @@
         }
       ],
       "time": "7:30 PM ET",
-      "totalsLine": 231.5,
-      "final": true,
-      "gradedFields": [
-        "altCover",
-        "altSpreadReturn",
-        "awayScore",
-        "homeScore",
-        "pickCover",
-        "pickSpreadReturn"
-      ]
+      "totalsLine": 231.5
     },
     {
       "altCategoryTally": "1-2",
@@ -489,22 +480,13 @@
       "statsCorrect": false,
       "statsReturn": -100.0,
       "statsCover": false,
-      "statsSpreadReturn": -100.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "statsCorrect",
-        "statsCover",
-        "statsReturn",
-        "statsSpreadReturn"
-      ]
+      "statsSpreadReturn": -100.0
     },
     {
       "altCategoryTally": "0-5",
       "altConfidence": "strong",
       "altCorrect": null,
-      "altCover": null,
+      "altCover": false,
       "altPick": "Portland Trail Blazers",
       "altReasons": [
         "Scoring margin: favors Portland Trail Blazers \u2014 Utah's best player Lauri Markkanen is out, so Utah's season PD/g can't count, but Portland's own PD/g (+6.2) is a clear standalone positive.",
@@ -518,13 +500,13 @@
         "Matchup splits: favors Portland Trail Blazers \u2014 Portland's offense ranks 6th in the NBA (117.0 ORtg) against Utah's 18th-ranked defense (115.4 DRtg), while Portland's 7th-ranked defense (110.7 DRtg) faces Utah's 28th-ranked offense (108.8 ORtg) \u2014 a mismatch on both ends."
       ],
       "altReturn": null,
-      "altSpreadReturn": null,
+      "altSpreadReturn": -100.0,
       "auditNote": "Injury list corrected (Youngblood out, not GTD; Krejci out) and Utah's offense is 28th, not last; Lillard isn't Portland's leading scorer (Avdija is), so no rule changes \u2014 pick and tally unchanged.",
       "away": "Utah Jazz",
       "awayMoneyline": 335,
       "awayNetRtg": -6.6,
       "awayPDpg": -6.6,
-      "awayScore": null,
+      "awayScore": 109.0,
       "awaySpread": 10.5,
       "awaySpreadOdds": -110,
       "confidence": "solid",
@@ -536,7 +518,7 @@
       "homeMoneyline": -420,
       "homeNetRtg": 6.3,
       "homePDpg": 6.2,
-      "homeScore": null,
+      "homeScore": 118.0,
       "homeSpread": -10.5,
       "homeSpreadOdds": -110,
       "injuries": {
@@ -582,9 +564,9 @@
       },
       "netRtgGap": 65.52,
       "pick": "Portland Trail Blazers",
-      "pickCover": null,
+      "pickCover": false,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -935,7 +917,12 @@
       ],
       "statsSpread": -10.5,
       "time": "10:00 PM ET",
-      "totalsLine": 226.5
+      "totalsLine": 226.5,
+      "statsCorrect": null,
+      "statsReturn": null,
+      "statsCover": false,
+      "statsSpreadReturn": -100.0
     }
-  ]
+  ],
+  "scoredAt": "2026-12-04T06:14:13.938923+00:00"
 }
