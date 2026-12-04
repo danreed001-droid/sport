@@ -38,9 +38,9 @@
       "awaySpreadOdds": -114,
       "confidence": "skip",
       "correct": null,
-      "gameTotal": 227.5,
-      "gameTotalOverOdds": -105,
-      "gameTotalUnderOdds": -115,
+      "gameTotal": 226.5,
+      "gameTotalOverOdds": -113,
+      "gameTotalUnderOdds": -107,
       "home": "Atlanta Hawks",
       "homeMoneyline": -101,
       "homeNetRtg": 3,
@@ -64,11 +64,11 @@
       "lineMove": {
         "spread": [
           3.5,
-          1.5
+          -1.5
         ],
         "total": [
           227.5,
-          227.5
+          226.5
         ],
         "ml": {
           "home": [
@@ -82,10 +82,10 @@
         },
         "public": {
           "betsHome": 23,
-          "moneyHome": 31,
+          "moneyHome": 30,
           "rlm": null
         },
-        "checked": "2026-12-04T20:32:43+00:00"
+        "checked": "2026-12-04T20:48:02+00:00"
       },
       "netRtgGap": 3.4,
       "pick": null,
@@ -95,8 +95,19 @@
       "skipReason": "netrtg-gap",
       "skipped": true,
       "starterOut": {
+        "checked": "2026-12-04T20:48:02+00:00",
+        "line": {
+          "open": 3.5,
+          "now": -1.5
+        },
         "away": [
           {
+            "player": "Jaylen Brown",
+            "pos": "SG",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 4,
             "avg": [
               16,
               33.2,
@@ -166,18 +177,17 @@
                   0.3
                 ]
               }
-            ],
-            "lastGame": false,
-            "missed": 4,
-            "out": true,
-            "player": "Jaylen Brown",
-            "pos": "SG",
-            "status": "Out"
+            ]
           }
         ],
-        "checked": "2026-12-04T05:19:26+00:00",
         "home": [
           {
+            "player": "CJ McCollum",
+            "pos": "PG",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 7,
             "avg": [
               14,
               26.4,
@@ -247,19 +257,9 @@
                   0.2
                 ]
               }
-            ],
-            "lastGame": false,
-            "missed": 7,
-            "out": true,
-            "player": "CJ McCollum",
-            "pos": "PG",
-            "status": "Out"
+            ]
           }
-        ],
-        "line": {
-          "now": 1.5,
-          "open": 3.5
-        }
+        ]
       },
       "statLines": [
         "PD/g +2.1 vs +3.1 (2026-27, 23 vs 21 games)",
@@ -268,32 +268,16 @@
         "Atlanta: CJ McCollum (calf), Mouhamed Gueye (foot), Asa Newell (toe) out; Henri Veesaar out for season"
       ],
       "statsLine": {
-        "homeSpread": 1.5,
-        "awaySpread": -1.5,
-        "homeSpreadOdds": -119,
-        "awaySpreadOdds": -102,
+        "homeSpread": -1.5,
+        "awaySpread": 1.5,
+        "homeSpreadOdds": 100,
+        "awaySpreadOdds": -120,
         "homeMoneyline": -108,
         "awayMoneyline": -110
       },
-      "statsSpread": 1.5,
-      "storylines": [
-        {
-          "against": true,
-          "fact": "Philadelphia 76ers is a -1.5 road favorite on a Friday.",
-          "key": "friday",
-          "leanPct": 54.6,
-          "leans": "Philadelphia 76ers",
-          "live": "7-9",
-          "name": "Friday night lights",
-          "pct": 45.4,
-          "record": "200-241",
-          "says": "fade",
-          "team": "Philadelphia 76ers",
-          "weight": 1
-        }
-      ],
+      "statsSpread": -1.5,
       "time": "7:00 PM ET",
-      "totalsLine": 227.5
+      "totalsLine": 226.5
     },
     {
       "altCategoryTally": "5-0",
@@ -366,11 +350,11 @@
           ]
         },
         "public": {
-          "betsHome": 46,
+          "betsHome": 45,
           "moneyHome": 54,
           "rlm": null
         },
-        "checked": "2026-12-04T20:08:17+00:00"
+        "checked": "2026-12-04T20:48:02+00:00"
       },
       "netRtgGap": 51.7,
       "pick": "San Antonio Spurs",
