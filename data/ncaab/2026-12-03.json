@@ -2,7 +2,7 @@
   "date": "2026-12-03",
   "weekday": "Thursday",
   "sport": "ncaab",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-03T16:19:15Z",
   "auditChanges": [
     "WIU@IND: Indiana's last game was Dec 1 vs Rutgers (not Nov 27 vs Bowling Green) and it is 9-0; Rest stays neutral, no pick change."
@@ -13,7 +13,7 @@
       "altCategoryTally": "0-5",
       "altConfidence": "strong",
       "altCorrect": null,
-      "altCover": null,
+      "altCover": false,
       "altPick": "Indiana Hoosiers",
       "altReasons": [
         "Scoring margin: favors Indiana Hoosiers (season PD/g +19.2 vs Western Illinois' -8.8).",
@@ -27,13 +27,13 @@
         "Matchup splits: favors Indiana Hoosiers \u2014 Indiana's offense ranks 11th nationally (1.221) against Western Illinois' 193rd-ranked defense (1.058), while Indiana's 61st-ranked defense (0.950) faces Western Illinois' 309th-ranked offense (0.932) \u2014 a mismatch on both ends."
       ],
       "altReturn": null,
-      "altSpreadReturn": null,
+      "altSpreadReturn": -100.0,
       "auditNote": "Rest reason corrected: Indiana last played Dec 1 vs Rutgers, not Nov 27; category stays neutral, pick and tally unchanged.",
       "away": "Western Illinois Leathernecks",
       "awayMoneyline": 30000,
       "awayPDpg": -8.8,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 57.0,
       "awaySpread": 37.5,
       "awaySpreadOdds": -106,
       "confidence": "solid",
@@ -45,7 +45,7 @@
       "homeMoneyline": -30303,
       "homePDpg": 19.2,
       "homeRank": 19,
-      "homeScore": null,
+      "homeScore": 88.0,
       "homeSpread": -37.5,
       "homeSpreadOdds": 106,
       "lineMove": {
@@ -62,9 +62,9 @@
       },
       "offGap": 81.86,
       "pick": "Indiana Hoosiers",
-      "pickCover": null,
+      "pickCover": false,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "statLines": [
@@ -74,5 +74,6 @@
       ],
       "time": "6:00 PM ET"
     }
-  ]
+  ],
+  "scoredAt": "2026-12-04T01:38:32.748762+00:00"
 }
