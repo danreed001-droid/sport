@@ -71,6 +71,10 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   with `workflow_dispatch` (which the bot can do) and ends. Its own 3-hourly
   schedule and the end of any scheduled scoring run restart it if the chain
   breaks; `concurrency: keeper` keeps one running and at most one waiting.
+  It also starts `pages.yml` whenever a scoring or game-time run finished after
+  the last site build (2026-12-04: pages.yml's `workflow_run` doesn't fire for
+  runs the Keeper started either, so from 12-02 the site only rebuilt after
+  scheduled runs and pushes and fell 3+ hours behind).
   `scripts/scoring_pending.py` (graded-games check) is kept but unused.
 - `data/health.json` holds each step's last status (dates only, so it changes
   about once a day: that daily bot commit keeps GitHub from switching off the

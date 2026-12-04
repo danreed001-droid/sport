@@ -6,7 +6,8 @@ name: Keeper
 # for 5.5 hours: every 5 minutes it starts a scoring run if none has started
 # in the last 55 minutes, and, from 3:30 PM ET until the day's last NBA tip-off
 # (scripts/gametime_next.py --window), a game-time run if none has started in
-# the last 14 minutes -- never while one of that kind is queued or running.
+# the last 14 minutes -- never while one of that kind is queued or running --
+# and a site rebuild (pages.yml) when either finished after the last build.
 # Then it starts the next Keeper and ends.
 #
 # Why a loop and not "run when a run finishes": GitHub doesn't fire
@@ -64,8 +65,17 @@ jobs:
             if [ "$(busy "$1")" != "0" ]; then echo "$(date -u +%H:%M) $1 already queued or running"; return; fi
             gh workflow run "$1" --repo "$GITHUB_REPOSITORY" --ref main && echo "$(date -u +%H:%M) started $1"
           }
+          last_done() {  # when the workflow's newest finished run ended ("" if none)
+            gh run list --repo "$GITHUB_REPOSITORY" --workflow "$1" --limit 5 --json status,updatedAt \
+              --jq '[.[] | select(.status == "completed") | .updatedAt][0] // empty'
+          }
           while [ "$(date +%s)" -lt "$end" ]; do
             git fetch -q origin main && git checkout -q FETCH_HEAD || true
+            # Rebuild the site after any scoring or game-time run that finished since the last
+            # build: GitHub doesn't fire pages.yml's workflow_run for runs this Keeper started.
+            done_at=$(printf '%s\n%s\n' "$(last_done diamond-ledger.yml)" "$(last_done nba-gametime.yml)" | sort | tail -1)
+            built_at=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow pages.yml --limit 1 --json createdAt --jq '.[0].createdAt // empty')
+            if [ -n "$done_at" ] && [[ "$done_at" > "$built_at" ]]; then start pages.yml; fi
             [ "$(minutes_since diamond-ledger.yml)" -ge 55 ] && start diamond-ledger.yml
             if python scripts/gametime_next.py --window | grep -q '^WINDOW$'; then
               [ "$(minutes_since nba-gametime.yml)" -ge 14 ] && start nba-gametime.yml
