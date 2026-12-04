@@ -32,7 +32,7 @@
       "awayGK": "Nahuel Noll",
       "awayKeeperSavePct": 72.4,
       "awayMoneyline": 1400,
-      "awayScore": null,
+      "awayScore": 0.0,
       "awayStriker": "Gerrit Vidovi\u0107",
       "awayXGpg": 1.48,
       "competition": "Bundesliga",
@@ -48,7 +48,7 @@
       "homeGK": "Sven Ulreich",
       "homeKeeperSavePct": 85.7,
       "homeMoneyline": -700,
-      "homeScore": null,
+      "homeScore": 1.0,
       "homeStriker": "Michael Olise (false 9, with Harry Kane out injured)",
       "homeXGpg": 3.51,
       "lineMove": {
@@ -86,7 +86,12 @@
         "xG/g (for) 3.51 vs 1.48 -- attack gap 2.03",
         "Keeper save% 85.7 vs 72.4 (Ulreich, 2025-26 only: 1 app, no 2026-27 apps; vs Noll) -- Urbig (head) and Neuer (foot) out"
       ],
-      "time": "8:30 PM CET"
+      "time": "8:30 PM CET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "Home 2 - Draw 2 - Away 1",
@@ -184,12 +189,12 @@
       "awayGK": "Mile Svilar",
       "awayKeeperSavePct": 81.8,
       "awayMoneyline": -150,
-      "awayScore": null,
+      "awayScore": 0.0,
       "awayStriker": "Artem Dovbyk",
       "awayXGpg": 2.56,
       "competition": "Serie A",
       "confidence": "solid",
-      "correct": null,
+      "correct": false,
       "drawMoneyline": 310,
       "gameTotal": 2.5,
       "gameTotalOverOdds": -120,
@@ -200,7 +205,7 @@
       "homeGK": "\u0141ukasz Skorupski",
       "homeKeeperSavePct": 67.5,
       "homeMoneyline": 275,
-      "homeScore": null,
+      "homeScore": 1.0,
       "homeStriker": "Jens Odgaard",
       "homeXGpg": 1.6,
       "lineMove": {
@@ -229,7 +234,7 @@
         "checked": "2026-12-04T18:58:09+00:00"
       },
       "pick": "AS Roma",
-      "pickReturn": null,
+      "pickReturn": -100.0,
       "result": null,
       "skipped": false,
       "statLines": [
@@ -237,12 +242,19 @@
         "xG/g (net) +0.19 vs +1.22",
         "Keeper save% 67.5 vs 81.8 (Skorupski vs Svilar)"
       ],
-      "time": "8:45 PM CET"
+      "time": "8:45 PM CET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickReturn"
+      ]
     },
     {
       "altCategoryTally": "Home 0 - Draw 0 - Away 5",
       "altConfidence": "strong",
-      "altCorrect": null,
+      "altCorrect": true,
       "altPick": "Paris Saint-Germain",
       "altReasons": [
         "Scoring margin: Away (PSG's blended GD/g of +1.29 is far clear of Toulouse's +0.10, and PSG's current top scorer Ferran Torres is fit and available)",
@@ -252,7 +264,7 @@
         "Market: Away (bet365 has PSG at -222, well clear of the draw at +375 and Toulouse at +550)",
         "Matchup splits: Away (PSG have won 26 of the 32 meetings on record, including the most recent 3-1 win)"
       ],
-      "altReturn": null,
+      "altReturn": 45.05,
       "attackGap": 0.74,
       "away": "Paris Saint-Germain",
       "awayDrawRate": 0.167,
@@ -260,12 +272,12 @@
       "awayGK": "Lucas Chevalier",
       "awayKeeperSavePct": 71.7,
       "awayMoneyline": -222,
-      "awayScore": null,
+      "awayScore": 2.0,
       "awayStriker": "Ferr\u00e1n Torres",
       "awayXGpg": 2.5,
       "competition": "Ligue 1",
       "confidence": "solid",
-      "correct": null,
+      "correct": true,
       "drawMoneyline": 375,
       "gameTotal": 3.5,
       "gameTotalOverOdds": -110,
@@ -276,7 +288,7 @@
       "homeGK": "Guillaume Restes",
       "homeKeeperSavePct": null,
       "homeMoneyline": 550,
-      "homeScore": null,
+      "homeScore": 0.0,
       "homeStriker": "Casper Tengstedt",
       "homeXGpg": 1.76,
       "lineMove": {
@@ -305,7 +317,7 @@
         "checked": "2026-12-04T19:08:11+00:00"
       },
       "pick": "Paris Saint-Germain",
-      "pickReturn": null,
+      "pickReturn": 45.05,
       "result": null,
       "skipped": false,
       "statLines": [
@@ -313,7 +325,16 @@
         "xG/g (net) +0.37 vs +1.31",
         "PSG unbeaten in 9 straight league games; Toulouse goalkeeper save% not available (screen 2 skipped)"
       ],
-      "time": "8:45 PM CET"
+      "time": "8:45 PM CET",
+      "final": true,
+      "gradedFields": [
+        "altCorrect",
+        "altReturn",
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickReturn"
+      ]
     }
   ]
 }
