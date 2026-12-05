@@ -388,7 +388,7 @@
       "awayGK": "Bart Verbruggen",
       "awayKeeperSavePct": null,
       "awayMoneyline": 138,
-      "awayScore": null,
+      "awayScore": 0.0,
       "awayStriker": "Charalampos Kostoulas",
       "awayXGpg": 0.508,
       "competition": "English Premier League",
@@ -401,7 +401,7 @@
       "homeGK": "Matz Sels",
       "homeKeeperSavePct": null,
       "homeMoneyline": 200,
-      "homeScore": null,
+      "homeScore": 0.0,
       "homeStriker": null,
       "homeXGpg": 0.215,
       "pick": null,
@@ -443,7 +443,12 @@
           ]
         },
         "checked": "2026-12-05T17:19:11+00:00"
-      }
+      },
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "Home 0 - Draw 0 - Away 1",
@@ -686,12 +691,12 @@
       "awayGK": "Alex Remiro",
       "awayKeeperSavePct": null,
       "awayMoneyline": 290,
-      "awayScore": null,
+      "awayScore": 1.0,
       "awayStriker": "Goncalo Guedes",
       "awayXGpg": 0.42,
       "competition": "Spain's La Liga",
       "confidence": "toss-up",
-      "correct": null,
+      "correct": true,
       "drawMoneyline": 333,
       "home": "Villarreal",
       "homeDrawRate": 0.214,
@@ -699,11 +704,11 @@
       "homeGK": "Peter Gulacsi",
       "homeKeeperSavePct": null,
       "homeMoneyline": -133,
-      "homeScore": null,
+      "homeScore": 3.0,
       "homeStriker": "Georges Mikautadze",
       "homeXGpg": -0.01,
       "pick": "Villarreal",
-      "pickReturn": null,
+      "pickReturn": 75.19,
       "result": null,
       "skipped": false,
       "statLines": [
@@ -739,7 +744,14 @@
           ]
         },
         "checked": "2026-12-05T17:19:11+00:00"
-      }
+      },
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickReturn"
+      ]
     },
     {
       "altCategoryTally": "Home 2 - Draw 0 - Away 2",
@@ -1143,12 +1155,12 @@
       "awayGK": "Michael Zetterer",
       "awayKeeperSavePct": null,
       "awayMoneyline": 230,
-      "awayScore": null,
+      "awayScore": 1.0,
       "awayStriker": "Marvin Ducksch",
       "awayXGpg": 0.08,
       "competition": "Germany's Bundesliga",
       "confidence": "toss-up",
-      "correct": null,
+      "correct": false,
       "drawMoneyline": 280,
       "home": "Eintracht Frankfurt",
       "homeDrawRate": 0.364,
@@ -1156,11 +1168,11 @@
       "homeGK": "Kaua Santos",
       "homeKeeperSavePct": null,
       "homeMoneyline": 100,
-      "homeScore": null,
+      "homeScore": 2.0,
       "homeStriker": "Jonathan Burkardt",
       "homeXGpg": -0.4,
       "pick": "Werder Bremen",
-      "pickReturn": null,
+      "pickReturn": -100.0,
       "result": null,
       "skipped": false,
       "statLines": [
@@ -1196,7 +1208,14 @@
           ]
         },
         "checked": "2026-12-05T17:19:11+00:00"
-      }
+      },
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickReturn"
+      ]
     },
     {
       "altCategoryTally": "Home 0 - Draw 0 - Away 5",

@@ -33,7 +33,7 @@
       "awayMoneyline": 136,
       "awayPDpg": 15,
       "awayRank": 6,
-      "awayScore": null,
+      "awayScore": 62.0,
       "awaySpread": 3.5,
       "awaySpreadOdds": -113,
       "confidence": "skip",
@@ -45,7 +45,7 @@
       "homeMoneyline": -162,
       "homePDpg": 21.9,
       "homeRank": 15,
-      "homeScore": null,
+      "homeScore": 64.0,
       "homeSpread": -3.5,
       "homeSpreadOdds": -107,
       "lineMove": {
@@ -95,7 +95,8 @@
           "says": "back",
           "team": "Arizona Wildcats",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         },
         {
           "against": false,
@@ -110,7 +111,8 @@
           "says": "fade",
           "team": "Arizona Wildcats",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         },
         {
           "against": true,
@@ -125,10 +127,16 @@
           "says": "back",
           "team": "Arizona Wildcats",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         }
       ],
-      "time": "12:00 PM ET"
+      "time": "12:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "2-1",
@@ -153,7 +161,7 @@
       "awayMoneyline": -169,
       "awayPDpg": 11.4,
       "awayRank": 7,
-      "awayScore": null,
+      "awayScore": 74.0,
       "awaySpread": -4,
       "awaySpreadOdds": 102,
       "confidence": "skip",
@@ -165,7 +173,7 @@
       "homeMoneyline": 169,
       "homePDpg": 6.6,
       "homeRank": null,
-      "homeScore": null,
+      "homeScore": 91.0,
       "homeSpread": 4,
       "homeSpreadOdds": -102,
       "lineMove": {
@@ -215,7 +223,8 @@
           "says": "fade",
           "team": "Louisville Cardinals",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         },
         {
           "against": true,
@@ -230,10 +239,16 @@
           "says": "fade",
           "team": "Louisville Cardinals",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         }
       ],
-      "time": "12:00 PM ET"
+      "time": "12:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "3-2",
@@ -258,7 +273,7 @@
       "awayMoneyline": 102,
       "awayPDpg": 19.9,
       "awayRank": 18,
-      "awayScore": null,
+      "awayScore": 78.0,
       "awaySpread": 1.5,
       "awaySpreadOdds": -107,
       "confidence": "skip",
@@ -270,7 +285,7 @@
       "homeMoneyline": -122,
       "homePDpg": 8.3,
       "homeRank": null,
-      "homeScore": null,
+      "homeScore": 73.0,
       "homeSpread": -1.5,
       "homeSpreadOdds": -113,
       "lineMove": {
@@ -320,7 +335,8 @@
           "says": "back",
           "team": "Creighton Bluejays",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         },
         {
           "against": false,
@@ -335,7 +351,8 @@
           "says": "fade",
           "team": "Creighton Bluejays",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         },
         {
           "against": true,
@@ -350,7 +367,8 @@
           "says": "back",
           "team": "Nebraska Cornhuskers",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         },
         {
           "against": false,
@@ -365,7 +383,8 @@
           "says": "fade",
           "team": "Nebraska Cornhuskers",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         },
         {
           "against": false,
@@ -380,10 +399,16 @@
           "says": "fade",
           "team": "Nebraska Cornhuskers",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         }
       ],
-      "time": "1:00 PM ET"
+      "time": "1:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "0-5",
@@ -651,8 +676,8 @@
       "confidence": "solid",
       "correct": null,
       "gameTotal": 149.5,
-      "gameTotalOverOdds": -112,
-      "gameTotalUnderOdds": -108,
+      "gameTotalOverOdds": -109,
+      "gameTotalUnderOdds": -111,
       "home": "BYU Cougars",
       "homeMoneyline": -1350,
       "homePDpg": 15.8,
