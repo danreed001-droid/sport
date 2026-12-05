@@ -329,7 +329,7 @@
         "ml": {
           "home": [
             -210.0,
-            -160.0
+            -155.0
           ],
           "away": [
             475.0,
@@ -337,10 +337,10 @@
           ],
           "draw": [
             390.0,
-            320.0
+            310.0
           ]
         },
-        "checked": "2026-12-05T14:32:50+00:00"
+        "checked": "2026-12-05T16:23:55+00:00"
       }
     },
     {
@@ -975,12 +975,12 @@
       "awayGK": "Marvin Schwabe",
       "awayKeeperSavePct": null,
       "awayMoneyline": 230,
-      "awayScore": null,
+      "awayScore": 0.0,
       "awayStriker": "Luca Waldschmidt",
       "awayXGpg": 0.03,
       "competition": "Germany's Bundesliga",
       "confidence": "draw-lean",
-      "correct": null,
+      "correct": false,
       "drawMoneyline": 300,
       "home": "FC Augsburg",
       "homeDrawRate": 0.273,
@@ -988,11 +988,11 @@
       "homeGK": "Finn Dahmen",
       "homeKeeperSavePct": null,
       "homeMoneyline": 100,
-      "homeScore": null,
+      "homeScore": 2.0,
       "homeStriker": "Phillip Tietz",
       "homeXGpg": -0.18,
       "pick": "Draw",
-      "pickReturn": null,
+      "pickReturn": -100.0,
       "result": null,
       "skipped": false,
       "statLines": [
@@ -1000,7 +1000,14 @@
         "xG/g (net) -0.18 vs +0.03",
         "Both sides carry high season draw rates (27%/36%)"
       ],
-      "time": "3:30 PM CET"
+      "time": "3:30 PM CET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickReturn"
+      ]
     },
     {
       "altCategoryTally": "Home 1 - Draw 0 - Away 4",
@@ -1126,7 +1133,7 @@
     {
       "altCategoryTally": "Home 0 - Draw 0 - Away 5",
       "altConfidence": "strong",
-      "altCorrect": null,
+      "altCorrect": false,
       "altPick": "Como 1907",
       "altReasons": [
         "Scoring margin: Como (GD/g +0.97 vs -0.69; no GK/striker-change discount triggered for either side)",
@@ -1135,7 +1142,7 @@
         "Motivation/Spot: Como (5th and chasing a European spot vs Monza mid-table with little at stake)",
         "Matchup splits: Como (won the most recent meeting 3-1; recent head-to-head trend favors Como despite a historically even 14-game series)"
       ],
-      "altReturn": null,
+      "altReturn": -100.0,
       "attackGap": null,
       "away": "Como 1907",
       "awayDrawRate": 0.154,
@@ -1143,12 +1150,12 @@
       "awayGK": "Pepe Reina",
       "awayKeeperSavePct": null,
       "awayMoneyline": -238,
-      "awayScore": null,
+      "awayScore": 0.0,
       "awayStriker": "Tasos Douvikas",
       "awayXGpg": null,
       "competition": "Italy's Serie A",
       "confidence": "solid",
-      "correct": null,
+      "correct": false,
       "drawMoneyline": 375,
       "home": "AC Monza",
       "homeDrawRate": 0.077,
@@ -1156,11 +1163,11 @@
       "homeGK": "Daouda Thiam",
       "homeKeeperSavePct": null,
       "homeMoneyline": 650,
-      "homeScore": null,
+      "homeScore": 2.0,
       "homeStriker": "Gustavo Varela",
       "homeXGpg": null,
       "pick": "Como 1907",
-      "pickReturn": null,
+      "pickReturn": -100.0,
       "result": null,
       "skipped": false,
       "statLines": [
@@ -1168,7 +1175,16 @@
         "xG/g (net) not findable for either club - attack-gap/draw-check screens skipped",
         "Last 5: LLLWL vs WWLWW; Como have scored in 5 straight league games"
       ],
-      "time": "3:00 PM CET"
+      "time": "3:00 PM CET",
+      "final": true,
+      "gradedFields": [
+        "altCorrect",
+        "altReturn",
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickReturn"
+      ]
     },
     {
       "altCategoryTally": "Home 2 - Draw 0 - Away 3",
@@ -1218,7 +1234,7 @@
       "time": "6:00 PM CET",
       "gameTotal": 3.5,
       "gameTotalOverOdds": -150,
-      "gameTotalUnderOdds": 120,
+      "gameTotalUnderOdds": 115,
       "lineMove": {
         "spread": [
           1.5,
@@ -1231,18 +1247,18 @@
         "ml": {
           "home": [
             425.0,
-            400.0
+            450.0
           ],
           "away": [
             -255.0,
-            -205.0
+            -230.0
           ],
           "draw": [
             400.0,
-            380.0
+            390.0
           ]
         },
-        "checked": "2026-12-05T14:32:51+00:00"
+        "checked": "2026-12-05T16:23:56+00:00"
       }
     },
     {
@@ -1584,8 +1600,8 @@
       ],
       "time": "8:45 PM CET",
       "gameTotal": 2.5,
-      "gameTotalOverOdds": -165,
-      "gameTotalUnderOdds": 130,
+      "gameTotalOverOdds": -155,
+      "gameTotalUnderOdds": 125,
       "lineMove": {
         "spread": [
           -1.5,
@@ -1598,7 +1614,7 @@
         "ml": {
           "home": [
             -230.0,
-            -210.0
+            -215.0
           ],
           "away": [
             550.0,
@@ -1609,7 +1625,7 @@
             370.0
           ]
         },
-        "checked": "2026-12-05T14:32:51+00:00"
+        "checked": "2026-12-05T16:23:56+00:00"
       }
     },
     {
