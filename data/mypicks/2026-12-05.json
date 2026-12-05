@@ -1,24 +1,6 @@
 {
   "date": "2026-12-05",
   "picks": {
-    "cfb-2026-12-05-texas-georgia-4-00-pm-et": {
-      "sport": "cfb",
-      "away": "Texas",
-      "home": "Georgia",
-      "time": "4:00 PM ET",
-      "side": "away",
-      "team": "Texas",
-      "spread": 14,
-      "spreadOdds": -178,
-      "moneyline": 290,
-      "submittedAt": "2026-12-05T19:48:36+00:00",
-      "issue": 54,
-      "alt": true,
-      "posted": {
-        "spread": 9.5,
-        "spreadOdds": -108
-      }
-    },
     "nba-2026-12-05-boston-celtics-detroit-pistons-7-30-pm-et": {
       "sport": "nba",
       "away": "Boston Celtics",
@@ -52,5 +34,27 @@
     }
   },
   "scores": {},
-  "totals": {}
+  "totals": {},
+  "voided": {
+    "cfb-2026-12-05-texas-georgia-4-00-pm-et": {
+      "sport": "cfb",
+      "away": "Texas",
+      "home": "Georgia",
+      "time": "4:00 PM ET",
+      "side": "away",
+      "team": "Texas",
+      "spread": 14,
+      "spreadOdds": -178,
+      "moneyline": 290,
+      "submittedAt": "2026-12-05T19:48:36+00:00",
+      "issue": 54,
+      "alt": true,
+      "posted": {
+        "spread": 9.5,
+        "spreadOdds": -108
+      },
+      "voidedAt": "2026-12-05T22:34:15+00:00",
+      "voidNote": "Entered by mistake; voided at my request after kickoff (2026-12-05, 5:34 PM ET), so it doesn't count. Originally submitted before the game."
+    }
+  }
 }
