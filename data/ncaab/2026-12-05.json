@@ -698,7 +698,7 @@
       "awayMoneyline": 800,
       "awayPDpg": 1.8,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 57.0,
       "awaySpread": 14.5,
       "awaySpreadOdds": -112,
       "confidence": "solid",
@@ -710,7 +710,7 @@
       "homeMoneyline": -1350,
       "homePDpg": 15.8,
       "homeRank": 21,
-      "homeScore": null,
+      "homeScore": 91.0,
       "homeSpread": -14.5,
       "homeSpreadOdds": -108,
       "lineMove": {
@@ -736,9 +736,9 @@
       },
       "offGap": 31.05,
       "pick": "BYU Cougars",
-      "pickCover": null,
+      "pickCover": true,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": 92.59,
       "skipReason": null,
       "skipped": false,
       "statLines": [
@@ -760,7 +760,8 @@
           "says": "fade",
           "team": "BYU Cougars",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         },
         {
           "against": true,
@@ -775,10 +776,18 @@
           "says": "fade",
           "team": "BYU Cougars",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         }
       ],
-      "time": "4:00 PM ET"
+      "time": "4:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "4-1",
