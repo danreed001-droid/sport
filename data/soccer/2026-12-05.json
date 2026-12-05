@@ -781,7 +781,7 @@
       ],
       "time": "9:00 PM CET",
       "gameTotal": 3.5,
-      "gameTotalOverOdds": -105,
+      "gameTotalOverOdds": -110,
       "gameTotalUnderOdds": -115,
       "lineMove": {
         "spread": [
@@ -1417,12 +1417,12 @@
       "awayGK": "Donovan Leon",
       "awayKeeperSavePct": null,
       "awayMoneyline": 680,
-      "awayScore": null,
+      "awayScore": 1.0,
       "awayStriker": "Lassine Sinayoko",
       "awayXGpg": -0.808,
       "competition": "France's Ligue 1",
       "confidence": "solid",
-      "correct": null,
+      "correct": false,
       "drawMoneyline": 380,
       "home": "Lille",
       "homeDrawRate": 0.25,
@@ -1430,11 +1430,11 @@
       "homeGK": "Berke Ozer",
       "homeKeeperSavePct": null,
       "homeMoneyline": -222,
-      "homeScore": null,
+      "homeScore": 1.0,
       "homeStriker": "Ethan Fernandez-Pardo (filling in; regular striker Hamza Igamane is out)",
       "homeXGpg": -0.167,
       "pick": "Lille",
-      "pickReturn": null,
+      "pickReturn": -100.0,
       "result": null,
       "skipped": false,
       "statLines": [
@@ -1470,7 +1470,14 @@
           ]
         },
         "checked": "2026-12-05T15:28:45+00:00"
-      }
+      },
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickReturn"
+      ]
     },
     {
       "altCategoryTally": "Home 3 - Draw 0 - Away 0",
@@ -1589,9 +1596,9 @@
         "Monaco without regular GK Hradecky, plus Camara, Pogba and Zakaria out; Angers missing only Allevinah"
       ],
       "time": "9:00 PM CET",
-      "gameTotal": 2.5,
-      "gameTotalOverOdds": -180,
-      "gameTotalUnderOdds": 140,
+      "gameTotal": 3.5,
+      "gameTotalOverOdds": 135,
+      "gameTotalUnderOdds": -175,
       "lineMove": {
         "spread": [
           -1.5,
@@ -1599,12 +1606,12 @@
         ],
         "total": [
           3.5,
-          2.5
+          3.5
         ],
         "ml": {
           "home": [
             -340.0,
-            -390.0
+            -380.0
           ],
           "away": [
             750.0,
@@ -1615,7 +1622,7 @@
             500.0
           ]
         },
-        "checked": "2026-12-05T17:19:12+00:00"
+        "checked": "2026-12-05T18:14:48+00:00"
       }
     },
     {
@@ -1751,18 +1758,18 @@
         "ml": {
           "home": [
             105.0,
-            120.0
+            130.0
           ],
           "away": [
             260.0,
-            235.0
+            220.0
           ],
           "draw": [
             230.0,
-            240.0
+            235.0
           ]
         },
-        "checked": "2026-12-05T17:19:12+00:00"
+        "checked": "2026-12-05T18:14:48+00:00"
       }
     }
   ]
