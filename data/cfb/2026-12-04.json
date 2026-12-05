@@ -196,10 +196,10 @@
     {
       "altBlowoutCheck": "Boise State's last game was a 49-28 (+21) win over Colorado State, so the check runs with San Diego State as today's opponent. (1) Takeaway margin only +1, but Boise led just 28-21 at halftime (after trailing 21-7) before pulling away -- MET. (2) Boise State is favored by 15.5 today -- MET. (3) San Diego State's defense (30+ points allowed per game) is not top-tier -- not met. (4) Boise State ran 37 times in the win (>=33) -- MET. (5) Madsen has 4 INT on 316 attempts, not turnover-prone -- not met. 3 of 5 met: regression flag ON, +6 to San Diego State. San Diego State's last game was a 20-14 loss, so the check doesn't apply to it.",
       "altBlowoutCorrect": null,
-      "altBlowoutCover": null,
+      "altBlowoutCover": true,
       "altBlowoutFavors": "San Diego State",
       "altBlowoutReturn": null,
-      "altBlowoutSpreadReturn": null,
+      "altBlowoutSpreadReturn": 94.34,
       "altCategoryTally": "7-4",
       "altConfidence": "pass",
       "altCorrect": null,
@@ -227,7 +227,7 @@
       "awayQB": "Stone Saunders",
       "awayQBEff": 106.82,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 17.0,
       "awaySpread": 15.5,
       "awaySpreadOdds": -106,
       "awayYPP": 5.1,
@@ -242,7 +242,7 @@
       "homeQB": "Maddux Madsen",
       "homeQBEff": 157.93,
       "homeRank": 23,
-      "homeScore": null,
+      "homeScore": 28.0,
       "homeSpread": -15.5,
       "homeSpreadOdds": -112,
       "homeYPP": 6.9,
@@ -269,16 +269,25 @@
       },
       "offGap": 66.4,
       "pick": "Boise State",
-      "pickCover": null,
+      "pickCover": false,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": -100.0,
       "statLines": [
         "Unranked vs #23",
         "PD/g -4.9 vs +12.3",
         "Yds/play 5.1 vs 6.9 \u00b7 66.4-pt off-gap",
         "Rematch: Boise State lost 22-20 at home to San Diego State on Nov 21"
       ],
-      "time": "8:00 PM ET"
+      "time": "8:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "altBlowoutCover",
+        "altBlowoutSpreadReturn",
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     }
   ]
 }
