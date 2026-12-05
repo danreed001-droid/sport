@@ -258,8 +258,8 @@
       "confidence": "skip",
       "correct": null,
       "gameTotal": 223.5,
-      "gameTotalOverOdds": -115,
-      "gameTotalUnderOdds": -105,
+      "gameTotalOverOdds": -108,
+      "gameTotalUnderOdds": -112,
       "home": "Portland Trail Blazers",
       "homeMoneyline": -181,
       "homeNetRtg": 6.4,
@@ -269,18 +269,18 @@
       "homeSpreadOdds": -112,
       "injuries": {
         "away": {
-          "2991070": "out",
           "4431785": "out",
           "5041935": "out",
-          "5105462": "out",
-          "5105550": "out"
+          "2991070": "out",
+          "5105550": "out",
+          "5105462": "out"
         },
         "home": {
-          "3995": "day-to-day",
-          "4066211": "out",
-          "4578893": "out",
+          "3995": "out",
           "5217746": "out",
-          "6606": "out"
+          "6606": "out",
+          "4578893": "out",
+          "4914336": "out"
         }
       },
       "lineMove": {
@@ -317,8 +317,19 @@
       "skipReason": "netrtg-gap",
       "skipped": true,
       "starterOut": {
+        "checked": "2026-12-05T21:05:49+00:00",
+        "line": {
+          "open": -2.5,
+          "now": -4.5
+        },
         "away": [
           {
+            "player": "Cameron Boozer",
+            "pos": "SF",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 7,
             "avg": [
               16,
               30.8,
@@ -388,18 +399,17 @@
                   0.2
                 ]
               }
-            ],
-            "lastGame": false,
-            "missed": 7,
-            "out": true,
-            "player": "Cameron Boozer",
-            "pos": "SF",
-            "status": "Out"
+            ]
           }
         ],
-        "checked": "2026-12-05T13:36:49+00:00",
         "home": [
           {
+            "player": "Damian Lillard",
+            "pos": "PG",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 4,
             "avg": [
               18,
               30.0,
@@ -450,38 +460,28 @@
                 ]
               },
               {
-                "player": "Jrue Holiday",
+                "player": "Ja Morant",
                 "pos": "PG",
                 "with": [
-                  18,
-                  27.4,
-                  13.9,
-                  3.8,
-                  4.6,
-                  2.5
+                  4,
+                  26.0,
+                  15.8,
+                  2.5,
+                  5.5,
+                  1.5
                 ],
                 "without": [
-                  4,
-                  31.2,
-                  13.5,
-                  3.8,
-                  4.2,
-                  1.8
+                  3,
+                  27.7,
+                  16.7,
+                  2.7,
+                  5.7,
+                  1.7
                 ]
               }
-            ],
-            "lastGame": false,
-            "missed": 4,
-            "out": true,
-            "player": "Damian Lillard",
-            "pos": "PG",
-            "status": "Out"
+            ]
           }
-        ],
-        "line": {
-          "now": -4.5,
-          "open": -2.5
-        }
+        ]
       },
       "statLines": [
         "PD/g +7.0 vs +6.4 (2026-27 season)",
