@@ -496,7 +496,7 @@
       "altCategoryTally": "0-4",
       "altConfidence": "lean",
       "altCorrect": null,
-      "altCover": null,
+      "altCover": false,
       "altPick": "Michigan State Spartans",
       "altReasons": [
         "Scoring margin: Michigan State's PD/g (+16.3) tops Drake's (+0.8) -- favors Michigan State.",
@@ -510,12 +510,12 @@
         "Matchup splits: a wide gap on both ends (AdjOE 25th vs 178th, AdjDE 10th vs 193rd nationally) -- favors Michigan State."
       ],
       "altReturn": null,
-      "altSpreadReturn": null,
+      "altSpreadReturn": -100.0,
       "away": "Drake Bulldogs",
       "awayMoneyline": 2000,
       "awayPDpg": 0.8,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 67.0,
       "awaySpread": 23.5,
       "awaySpreadOdds": -108,
       "confidence": "solid",
@@ -527,7 +527,7 @@
       "homeMoneyline": -6500,
       "homePDpg": 16.3,
       "homeRank": 8,
-      "homeScore": null,
+      "homeScore": 77.0,
       "homeSpread": -23.5,
       "homeSpreadOdds": -111,
       "lineMove": {
@@ -553,9 +553,9 @@
       },
       "offGap": 42.04,
       "pick": "Michigan State Spartans",
-      "pickCover": null,
+      "pickCover": false,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "statLines": [
@@ -577,16 +577,26 @@
           "leans": "Michigan State Spartans",
           "leanPct": 53.4,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         }
       ],
-      "time": "2:30 PM ET"
+      "time": "2:30 PM ET",
+      "final": true,
+      "gradedFields": [
+        "altCover",
+        "altSpreadReturn",
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "0-5",
       "altConfidence": "strong",
       "altCorrect": null,
-      "altCover": null,
+      "altCover": false,
       "altPick": "Pittsburgh Panthers",
       "altReasons": [
         "Scoring margin: Pittsburgh's PD/g (+16.4) crushes Tarleton State's (-4.0) -- favors Pittsburgh.",
@@ -600,12 +610,12 @@
         "Matchup splits: a wide gap on both ends (AdjOE 61st vs 233rd, AdjDE 34th vs 164th nationally) -- favors Pittsburgh."
       ],
       "altReturn": null,
-      "altSpreadReturn": null,
+      "altSpreadReturn": -100.0,
       "away": "Tarleton State Texans",
       "awayMoneyline": 2000,
       "awayPDpg": -4,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 50.0,
       "awaySpread": 22.5,
       "awaySpreadOdds": -105,
       "confidence": "solid",
@@ -617,7 +627,7 @@
       "homeMoneyline": -6500,
       "homePDpg": 16.4,
       "homeRank": 25,
-      "homeScore": null,
+      "homeScore": 70.0,
       "homeSpread": -22.5,
       "homeSpreadOdds": -115,
       "lineMove": {
@@ -643,9 +653,9 @@
       },
       "offGap": 47.25,
       "pick": "Pittsburgh Panthers",
-      "pickCover": null,
+      "pickCover": false,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "statLines": [
@@ -653,7 +663,16 @@
         "AdjOE 104.4 (233rd) vs 115.5 (61st) of 365 -- off-gap 47.3; AdjDE 107.7 (164th) vs 98.4 (34th)",
         "Tarleton State 6-3; Pittsburgh 9-0"
       ],
-      "time": "3:00 PM ET"
+      "time": "3:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "altCover",
+        "altSpreadReturn",
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "1-4",

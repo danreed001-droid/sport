@@ -2,7 +2,7 @@
   "date": "2026-12-05",
   "weekday": "Saturday",
   "sport": "soccer",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-05T12:48:00-05:00",
   "games": [
     {
@@ -46,14 +46,7 @@
         "xG/g (net) -0.22 vs +0.71",
         "Season PPG 1.46 vs 1.92 through 13 MP"
       ],
-      "time": "12:30 PM GMT",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ]
+      "time": "12:30 PM GMT"
     },
     {
       "altCategoryTally": "Home 4 - Draw 0 - Away 0",
@@ -127,16 +120,7 @@
           ]
         },
         "checked": "2026-12-05T14:32:50+00:00"
-      },
-      "final": true,
-      "gradedFields": [
-        "altCorrect",
-        "altReturn",
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ]
+      }
     },
     {
       "altCategoryTally": "Home 1 - Draw 0 - Away 0",
@@ -206,14 +190,7 @@
           ]
         },
         "checked": "2026-12-05T14:32:50+00:00"
-      },
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ]
+      }
     },
     {
       "altCategoryTally": "Home 1 - Draw 0 - Away 0",
@@ -283,14 +260,7 @@
           ]
         },
         "checked": "2026-12-05T14:32:50+00:00"
-      },
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ]
+      }
     },
     {
       "altCategoryTally": "Home 1 - Draw 0 - Away 1",
@@ -364,12 +334,7 @@
           ]
         },
         "checked": "2026-12-05T16:23:55+00:00"
-      },
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      }
     },
     {
       "altCategoryTally": "Home 2 - Draw 0 - Away 1",
@@ -443,12 +408,7 @@
           ]
         },
         "checked": "2026-12-05T17:19:11+00:00"
-      },
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      }
     },
     {
       "altCategoryTally": "Home 0 - Draw 0 - Away 1",
@@ -466,12 +426,12 @@
       "awayGK": "Gianluigi Donnarumma",
       "awayKeeperSavePct": null,
       "awayMoneyline": 100,
-      "awayScore": null,
+      "awayScore": 1.0,
       "awayStriker": "Erling Haaland",
       "awayXGpg": 0.638,
       "competition": "English Premier League",
       "confidence": "lean",
-      "correct": null,
+      "correct": false,
       "drawMoneyline": 290,
       "home": "Brentford",
       "homeDrawRate": 0.462,
@@ -479,11 +439,11 @@
       "homeGK": "Caoimhin Kelleher",
       "homeKeeperSavePct": null,
       "homeMoneyline": 230,
-      "homeScore": null,
+      "homeScore": 1.0,
       "homeStriker": "Callum Wilson",
       "homeXGpg": 0,
       "pick": "Manchester City",
-      "pickReturn": null,
+      "pickReturn": -100.0,
       "result": null,
       "skipped": false,
       "statLines": [
@@ -565,12 +525,7 @@
         "xG/g (net) +0.17 vs +0.13 (last 10, all comps)",
         "Draw rate 14% vs 43%; H2H 4 draws in last 14 meetings (28%)"
       ],
-      "time": "2:00 PM CET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "time": "2:00 PM CET"
     },
     {
       "altCategoryTally": "Home 1 - Draw 0 - Away 0",
@@ -664,12 +619,7 @@
           ]
         },
         "checked": "2026-12-05T14:32:50+00:00"
-      },
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      }
     },
     {
       "altCategoryTally": "Home 4 - Draw 0 - Away 2",
@@ -744,14 +694,7 @@
           ]
         },
         "checked": "2026-12-05T17:19:11+00:00"
-      },
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ]
+      }
     },
     {
       "altCategoryTally": "Home 2 - Draw 0 - Away 2",
@@ -771,7 +714,7 @@
       "awayGK": "Ionut Radu",
       "awayKeeperSavePct": null,
       "awayMoneyline": 1400,
-      "awayScore": null,
+      "awayScore": 1.0,
       "awayStriker": "Fran Jutgla",
       "awayXGpg": 0.57,
       "competition": "Spain's La Liga",
@@ -784,7 +727,7 @@
       "homeGK": "Joan Garcia",
       "homeKeeperSavePct": null,
       "homeMoneyline": -800,
-      "homeScore": null,
+      "homeScore": 4.0,
       "homeStriker": "Raphinha",
       "homeXGpg": 1.08,
       "pick": "Barcelona",
@@ -889,15 +832,6 @@
           "unit": "to win",
           "result": "hit"
         }
-      ],
-      "final": true,
-      "gradedFields": [
-        "altCorrect",
-        "altReturn",
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
       ]
     },
     {
@@ -964,15 +898,6 @@
           "unit": "to win",
           "result": "miss"
         }
-      ],
-      "final": true,
-      "gradedFields": [
-        "altCorrect",
-        "altReturn",
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
       ]
     },
     {
@@ -1020,14 +945,7 @@
         "Hoffenheim missing 7 incl. 2 suspensions"
       ],
       "time": "3:30 PM CET",
-      "gameTotal": 3.5,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ]
+      "gameTotal": 3.5
     },
     {
       "altCategoryTally": "Home 1 - Draw 3 - Away 0",
@@ -1073,14 +991,7 @@
         "xG/g (net) -0.18 vs +0.03",
         "Both sides carry high season draw rates (27%/36%)"
       ],
-      "time": "3:30 PM CET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ]
+      "time": "3:30 PM CET"
     },
     {
       "altCategoryTally": "Home 1 - Draw 0 - Away 4",
@@ -1126,14 +1037,7 @@
         "xG/g (net) -1.17 vs -0.66",
         "Union missing 7, winless in last 5"
       ],
-      "time": "3:30 PM CET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ]
+      "time": "3:30 PM CET"
     },
     {
       "altCategoryTally": "Home 2 - Draw 0 - Away 4",
@@ -1208,14 +1112,7 @@
           ]
         },
         "checked": "2026-12-05T17:19:11+00:00"
-      },
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ]
+      }
     },
     {
       "altCategoryTally": "Home 0 - Draw 0 - Away 5",
@@ -1262,16 +1159,7 @@
         "xG/g (net) not findable for either club - attack-gap/draw-check screens skipped",
         "Last 5: LLLWL vs WWLWW; Como have scored in 5 straight league games"
       ],
-      "time": "3:00 PM CET",
-      "final": true,
-      "gradedFields": [
-        "altCorrect",
-        "altReturn",
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ]
+      "time": "3:00 PM CET"
     },
     {
       "altCategoryTally": "Home 2 - Draw 0 - Away 3",
@@ -1346,14 +1234,7 @@
           ]
         },
         "checked": "2026-12-05T16:23:56+00:00"
-      },
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ]
+      }
     },
     {
       "altCategoryTally": "Home 3 - Draw 0 - Away 2",
@@ -1375,12 +1256,12 @@
       "awayGK": "Wladimiro Falcone",
       "awayKeeperSavePct": null,
       "awayMoneyline": 750,
-      "awayScore": null,
+      "awayScore": 1.0,
       "awayStriker": "Joel Monteiro",
       "awayXGpg": null,
       "competition": "Italy's Serie A",
       "confidence": "solid",
-      "correct": null,
+      "correct": false,
       "drawMoneyline": 425,
       "home": "Napoli",
       "homeDrawRate": null,
@@ -1388,11 +1269,11 @@
       "homeGK": "Vanja Milinkovic-Savic",
       "homeKeeperSavePct": null,
       "homeMoneyline": -300,
-      "homeScore": null,
+      "homeScore": 0.0,
       "homeStriker": "Rasmus Hojlund",
       "homeXGpg": null,
       "pick": "Napoli",
-      "pickReturn": null,
+      "pickReturn": -100.0,
       "result": null,
       "skipped": false,
       "statLines": [
@@ -1501,14 +1382,7 @@
           ]
         },
         "checked": "2026-12-05T15:28:45+00:00"
-      },
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ]
+      }
     },
     {
       "altCategoryTally": "Home 3 - Draw 0 - Away 0",
@@ -1528,12 +1402,12 @@
       "awayGK": "Arthur Desmas",
       "awayKeeperSavePct": null,
       "awayMoneyline": 640,
-      "awayScore": null,
+      "awayScore": 1.0,
       "awayStriker": null,
       "awayXGpg": -0.233,
       "competition": "France's Ligue 1",
       "confidence": "solid",
-      "correct": null,
+      "correct": false,
       "drawMoneyline": 416,
       "home": "Lens",
       "homeDrawRate": 0.167,
@@ -1541,11 +1415,11 @@
       "homeGK": "Herve Koffi",
       "homeKeeperSavePct": null,
       "homeMoneyline": -303,
-      "homeScore": null,
+      "homeScore": 0.0,
       "homeStriker": null,
       "homeXGpg": 0.2,
       "pick": "Lens",
-      "pickReturn": null,
+      "pickReturn": -100.0,
       "result": null,
       "skipped": false,
       "statLines": [
@@ -1601,12 +1475,12 @@
       "awayGK": "Yahia Fofana",
       "awayKeeperSavePct": null,
       "awayMoneyline": 975,
-      "awayScore": null,
+      "awayScore": 1.0,
       "awayStriker": "Esteban Salles-Peter",
       "awayXGpg": -0.742,
       "competition": "France's Ligue 1",
       "confidence": "solid",
-      "correct": null,
+      "correct": true,
       "drawMoneyline": 530,
       "home": "Monaco",
       "homeDrawRate": 0.417,
@@ -1614,11 +1488,11 @@
       "homeGK": "Philipp Kohn (regular starter Lukas Hradecky is out)",
       "homeKeeperSavePct": null,
       "homeMoneyline": -345,
-      "homeScore": null,
+      "homeScore": 2.0,
       "homeStriker": "Ansu Fati",
       "homeXGpg": 0.017,
       "pick": "Monaco",
-      "pickReturn": null,
+      "pickReturn": 28.99,
       "result": null,
       "skipped": false,
       "statLines": [
@@ -1659,14 +1533,14 @@
     {
       "altCategoryTally": "Home 4 - Draw 0 - Away 0",
       "altConfidence": "lean",
-      "altCorrect": null,
+      "altCorrect": false,
       "altPick": "Paris FC",
       "altReasons": [
         "Scoring margin: Home (Paris FC's +0.37 GD/g is built with its regular squad, well clear of Le Mans' -0.42)",
         "Injuries/Lineup (weighted x2 - multi-player cluster): Home (Le Mans is missing five players including both listed forwards (Diallo, Brahimi), while Paris FC is missing only one backup defender)",
         "Market: Home (Paris FC a -200 favorite at home)"
       ],
-      "altReturn": null,
+      "altReturn": -100.0,
       "attackGap": 0.742,
       "away": "Le Mans",
       "awayDrawRate": 0.417,
@@ -1674,12 +1548,12 @@
       "awayGK": "Augustin Delbecque",
       "awayKeeperSavePct": null,
       "awayMoneyline": 560,
-      "awayScore": null,
+      "awayScore": 0.0,
       "awayStriker": null,
       "awayXGpg": -0.092,
       "competition": "France's Ligue 1",
       "confidence": "lean",
-      "correct": null,
+      "correct": false,
       "drawMoneyline": 385,
       "home": "Paris FC",
       "homeDrawRate": 0.167,
@@ -1687,11 +1561,11 @@
       "homeGK": "Remy Riou",
       "homeKeeperSavePct": null,
       "homeMoneyline": -200,
-      "homeScore": null,
+      "homeScore": 0.0,
       "homeStriker": null,
       "homeXGpg": 0.65,
       "pick": "Paris FC",
-      "pickReturn": null,
+      "pickReturn": -100.0,
       "result": null,
       "skipped": false,
       "statLines": [
@@ -1747,7 +1621,7 @@
       "awayGK": null,
       "awayKeeperSavePct": null,
       "awayMoneyline": 255,
-      "awayScore": null,
+      "awayScore": 2.0,
       "awayStriker": null,
       "awayXGpg": -0.033,
       "competition": "France's Ligue 1",
@@ -1760,7 +1634,7 @@
       "homeGK": null,
       "homeKeeperSavePct": null,
       "homeMoneyline": 112,
-      "homeScore": null,
+      "homeScore": 0.0,
       "homeStriker": "Out: Felix Panichelli (regular starter unavailable, replacement unconfirmed)",
       "homeXGpg": -0.042,
       "pick": null,
@@ -1803,5 +1677,6 @@
         "checked": "2026-12-05T19:10:22+00:00"
       }
     }
-  ]
+  ],
+  "scoredAt": "2026-12-05T22:07:09.307914+00:00"
 }
