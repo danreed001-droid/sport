@@ -2,7 +2,7 @@
   "date": "2026-12-04",
   "weekday": "Friday",
   "sport": "nba",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-04T16:30:00Z",
   "auditChanges": [
     "Philadelphia 76ers @ Atlanta Hawks: Second Opinion Atlanta lean -> pass (tally 1-4); Maxey, not the injured Jaylen Brown, is Philadelphia's best player, so Form counts for Philadelphia."
@@ -294,18 +294,13 @@
           "against": true,
           "result": "hit"
         }
-      ],
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
       ]
     },
     {
       "altCategoryTally": "5-0",
       "altConfidence": "strong",
-      "altCorrect": null,
-      "altCover": null,
+      "altCorrect": true,
+      "altCover": false,
       "altPick": "San Antonio Spurs",
       "altReasons": [
         "Scoring margin: San Antonio averages +10.5 PD/g vs Dallas' -0.5 \u2014 favors San Antonio.",
@@ -318,17 +313,17 @@
         "Market: consensus has 48% of spread bets and 57% of the money on Dallas (home) at +8.5, with the line unchanged from the +8.5 open \u2014 no reverse line movement \u2014 neutral.",
         "Matchup splits: with Lively out, Dallas lacks a true rim protector against Wembanyama's interior scoring \u2014 favors San Antonio."
       ],
-      "altReturn": null,
-      "altSpreadReturn": null,
+      "altReturn": 28.99,
+      "altSpreadReturn": -100.0,
       "away": "San Antonio Spurs",
       "awayMoneyline": -345,
       "awayNetRtg": 10.7,
       "awayPDpg": 10.5,
-      "awayScore": null,
+      "awayScore": 129.0,
       "awaySpread": -8.5,
       "awaySpreadOdds": -110,
       "confidence": "solid",
-      "correct": null,
+      "correct": true,
       "gameTotal": 224.5,
       "gameTotalOverOdds": -113,
       "gameTotalUnderOdds": -107,
@@ -336,7 +331,7 @@
       "homeMoneyline": 276,
       "homeNetRtg": -0.5,
       "homePDpg": -0.5,
-      "homeScore": null,
+      "homeScore": 122.0,
       "homeSpread": 8.5,
       "homeSpreadOdds": -110,
       "injuries": {
@@ -380,9 +375,9 @@
       },
       "netRtgGap": 51.7,
       "pick": "San Antonio Spurs",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": false,
+      "pickReturn": 28.99,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -501,7 +496,8 @@
           "pct": 53.0,
           "leans": "Dallas Mavericks",
           "leanPct": 53.0,
-          "against": false
+          "against": false,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -515,7 +511,8 @@
           "pct": 45.5,
           "leans": "San Antonio Spurs",
           "leanPct": 54.5,
-          "against": true
+          "against": true,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -529,11 +526,13 @@
           "pct": 53.9,
           "leans": "Dallas Mavericks",
           "leanPct": 53.9,
-          "against": false
+          "against": false,
+          "result": "hit"
         }
       ],
       "time": "9:30 PM ET",
       "totalsLine": 224.5
     }
-  ]
+  ],
+  "scoredAt": "2026-12-05T05:36:29.117266+00:00"
 }

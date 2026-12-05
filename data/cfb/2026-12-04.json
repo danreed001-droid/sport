@@ -2,7 +2,7 @@
   "date": "2026-12-04",
   "weekday": "Friday",
   "sport": "cfb",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-04T13:10:00-05:00",
   "auditChanges": [
     "Jacksonville State @ Liberty: Second Opinion Liberty strong -> pass (6-5); Liberty ran 42 times vs Missouri State, so the blowout check fires (+6 Jacksonville State).",
@@ -97,14 +97,7 @@
         "Yds/play 6.0 vs 6.9 \u00b7 off-gap 21.2 pts (skip)",
         "QB eff 150.7 (Creel) vs 170.7 (Purdie)"
       ],
-      "time": "6:00 PM ET",
-      "final": true,
-      "gradedFields": [
-        "altBlowoutCover",
-        "altBlowoutSpreadReturn",
-        "awayScore",
-        "homeScore"
-      ]
+      "time": "6:00 PM ET"
     },
     {
       "altBlowoutCheck": "Both teams' last games were wins by 17+ (Texas Tech +21 over TCU, Utah +24 over West Virginia), so the check runs in both directions. For Texas Tech (today's opponent = Utah): (1) takeaway margin only +1, halftime score unavailable \u2014 not met; (2) Texas Tech is an underdog today, not favored \u2014 not met; (3) Utah's defensive national rankings not confirmed as top-tier \u2014 not met; (4) Texas Tech's rush attempts in the TCU win unavailable \u2014 not met; (5) Castellanos has thrown only 3 INT on 120 attempts, not turnover-prone \u2014 not met. 0 of 5 confirmed; does not fire. For Utah (today's opponent = Texas Tech): (1) Utah already led 38-7 at halftime (not a close-game pull-away) and had a -1 takeaway margin \u2014 not met; (2) Utah is favored by only 2.5 points today, under the 3-point floor \u2014 not met; (3) Texas Tech's defensive national rankings not confirmed as top-tier \u2014 not met; (4) Utah ran 38 times in the win (\u226533) \u2014 MET; (5) Dampier's 8 INT on 327 attempts is middling, not clearly turnover-prone \u2014 not met. 1 of 5 confirmed; does not fire.",
@@ -138,7 +131,7 @@
       "awayQB": "Thomas Castellanos",
       "awayQBEff": 198.55,
       "awayRank": 8,
-      "awayScore": null,
+      "awayScore": 33.0,
       "awaySpread": 2.5,
       "awaySpreadOdds": -105,
       "awayYPP": 6.4,
@@ -153,7 +146,7 @@
       "homeQB": "Devon Dampier",
       "homeQBEff": 166.87,
       "homeRank": 2,
-      "homeScore": null,
+      "homeScore": 34.0,
       "homeSpread": -2.5,
       "homeSpreadOdds": -115,
       "homeYPP": 6.5,
@@ -278,16 +271,8 @@
         "Yds/play 5.1 vs 6.9 \u00b7 66.4-pt off-gap",
         "Rematch: Boise State lost 22-20 at home to San Diego State on Nov 21"
       ],
-      "time": "8:00 PM ET",
-      "final": true,
-      "gradedFields": [
-        "altBlowoutCover",
-        "altBlowoutSpreadReturn",
-        "awayScore",
-        "homeScore",
-        "pickCover",
-        "pickSpreadReturn"
-      ]
+      "time": "8:00 PM ET"
     }
-  ]
+  ],
+  "scoredAt": "2026-12-05T05:36:27.112101+00:00"
 }
