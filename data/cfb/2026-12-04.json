@@ -13,10 +13,10 @@
     {
       "altBlowoutCheck": "Liberty's last game was a 52-29 (+23) win over Missouri State, so the check runs with Jacksonville State as today's opponent. (1) Halftime was 28-21, within one score before pulling away -- MET. (2) Liberty is favored by 13.5 today (>=3) -- MET. (3) Jacksonville State's takeaway/points-allowed/pass-defense national rankings not confirmed as top-tier (it allows about 20 points a game) -- not met. (4) Liberty ran 42 times in the win (ESPN box score; >=33) -- MET. (5) Purdie has 1 interception in 12 games, not turnover-prone -- not met. 3 of 5 met: regression flag ON, +6 to Jacksonville State. (Missouri State trailed by only 7 at halftime, so the game was not a clear mismatch.)",
       "altBlowoutCorrect": null,
-      "altBlowoutCover": null,
+      "altBlowoutCover": true,
       "altBlowoutFavors": "Jacksonville State",
       "altBlowoutReturn": null,
-      "altBlowoutSpreadReturn": null,
+      "altBlowoutSpreadReturn": 90.91,
       "altCategoryTally": "6-5",
       "altConfidence": "pass",
       "altCorrect": null,
@@ -44,7 +44,7 @@
       "awayQB": "Caden Creel",
       "awayQBEff": 150.66,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 20.0,
       "awaySpread": 13.5,
       "awaySpreadOdds": -110,
       "awayYPP": 6,
@@ -59,7 +59,7 @@
       "homeQB": "Deshawn Purdie",
       "homeQBEff": 170.69,
       "homeRank": 22,
-      "homeScore": null,
+      "homeScore": 17.0,
       "homeSpread": -13.5,
       "homeSpreadOdds": -110,
       "homeYPP": 6.9,
@@ -97,7 +97,14 @@
         "Yds/play 6.0 vs 6.9 \u00b7 off-gap 21.2 pts (skip)",
         "QB eff 150.7 (Creel) vs 170.7 (Purdie)"
       ],
-      "time": "6:00 PM ET"
+      "time": "6:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "altBlowoutCover",
+        "altBlowoutSpreadReturn",
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altBlowoutCheck": "Both teams' last games were wins by 17+ (Texas Tech +21 over TCU, Utah +24 over West Virginia), so the check runs in both directions. For Texas Tech (today's opponent = Utah): (1) takeaway margin only +1, halftime score unavailable \u2014 not met; (2) Texas Tech is an underdog today, not favored \u2014 not met; (3) Utah's defensive national rankings not confirmed as top-tier \u2014 not met; (4) Texas Tech's rush attempts in the TCU win unavailable \u2014 not met; (5) Castellanos has thrown only 3 INT on 120 attempts, not turnover-prone \u2014 not met. 0 of 5 confirmed; does not fire. For Utah (today's opponent = Texas Tech): (1) Utah already led 38-7 at halftime (not a close-game pull-away) and had a -1 takeaway margin \u2014 not met; (2) Utah is favored by only 2.5 points today, under the 3-point floor \u2014 not met; (3) Texas Tech's defensive national rankings not confirmed as top-tier \u2014 not met; (4) Utah ran 38 times in the win (\u226533) \u2014 MET; (5) Dampier's 8 INT on 327 attempts is middling, not clearly turnover-prone \u2014 not met. 1 of 5 confirmed; does not fire.",

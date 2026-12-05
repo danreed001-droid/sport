@@ -33,7 +33,7 @@
       "awayMoneyline": -117,
       "awayNetRtg": 2.1,
       "awayPDpg": 2.1,
-      "awayScore": null,
+      "awayScore": 98.0,
       "awaySpread": -1.5,
       "awaySpreadOdds": -114,
       "confidence": "skip",
@@ -45,7 +45,7 @@
       "homeMoneyline": -101,
       "homeNetRtg": 3,
       "homePDpg": 3.1,
-      "homeScore": null,
+      "homeScore": 107.0,
       "homeSpread": 1.5,
       "homeSpreadOdds": -106,
       "injuries": {
@@ -291,8 +291,14 @@
           "pct": 45.4,
           "leans": "Philadelphia 76ers",
           "leanPct": 54.6,
-          "against": true
+          "against": true,
+          "result": "hit"
         }
+      ],
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
       ]
     },
     {

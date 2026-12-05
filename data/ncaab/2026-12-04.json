@@ -2,14 +2,14 @@
   "date": "2026-12-04",
   "weekday": "Friday",
   "sport": "ncaab",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-04T16:30:00Z",
   "games": [
     {
       "altCategoryTally": "0-5",
       "altConfidence": "strong",
-      "altCorrect": null,
-      "altCover": null,
+      "altCorrect": true,
+      "altCover": true,
       "altPick": "Illinois Fighting Illini",
       "altReasons": [
         "Scoring margin: Illinois averages +38.3 PD/g vs UConn's +20.0 \u2014 favors Illinois.",
@@ -22,13 +22,13 @@
         "Market: the line moved from Illinois -1.5 (open) to Illinois -4.5 (now), a move toward the favorite rather than a 7+ point dog \u2014 no reverse line movement; public bet split not available \u2014 neutral.",
         "Matchup splits: Illinois' nation-leading offense (137.2, No. 1) against a solid but unspectacular UConn defense (90.9, No. 28) \u2014 favors Illinois."
       ],
-      "altReturn": null,
-      "altSpreadReturn": null,
+      "altReturn": 50.76,
+      "altSpreadReturn": 91.74,
       "away": "UConn Huskies",
       "awayMoneyline": 163,
       "awayPDpg": 20,
       "awayRank": 16,
-      "awayScore": null,
+      "awayScore": 68.0,
       "awaySpread": 4.5,
       "awaySpreadOdds": -111,
       "confidence": "skip",
@@ -40,7 +40,7 @@
       "homeMoneyline": -197,
       "homePDpg": 38.3,
       "homeRank": 4,
-      "homeScore": null,
+      "homeScore": 90.0,
       "homeSpread": -4.5,
       "homeSpreadOdds": -109,
       "lineMove": {
@@ -91,7 +91,8 @@
           "says": "back",
           "team": "Illinois Fighting Illini",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         },
         {
           "against": true,
@@ -106,7 +107,8 @@
           "says": "fade",
           "team": "Illinois Fighting Illini",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         }
       ],
       "time": "7:00 PM ET"
@@ -115,7 +117,7 @@
       "altCategoryTally": "0-5",
       "altConfidence": "strong",
       "altCorrect": null,
-      "altCover": null,
+      "altCover": false,
       "altPick": "Duke Blue Devils",
       "altReasons": [
         "Scoring margin: Duke averages +17.5 PD/g vs Harvard's -6.3 \u2014 favors Duke.",
@@ -129,12 +131,12 @@
         "Matchup splits: Duke's offense (78.9th percentile nationally) against Harvard's defense (180th of 365, bottom half) \u2014 favors Duke."
       ],
       "altReturn": null,
-      "altSpreadReturn": null,
+      "altSpreadReturn": -100.0,
       "away": "Harvard Crimson",
       "awayMoneyline": 3500,
       "awayPDpg": -6.3,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 46.0,
       "awaySpread": 32.5,
       "awaySpreadOdds": -115,
       "confidence": "solid",
@@ -146,7 +148,7 @@
       "homeMoneyline": -100000,
       "homePDpg": 17.5,
       "homeRank": 13,
-      "homeScore": null,
+      "homeScore": 78.0,
       "homeSpread": -32.5,
       "homeSpreadOdds": -105,
       "lineMove": {
@@ -163,9 +165,9 @@
       },
       "offGap": 55.2,
       "pick": "Duke Blue Devils",
-      "pickCover": null,
+      "pickCover": false,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "statLines": [
@@ -188,10 +190,12 @@
           "says": "fade",
           "team": "Duke Blue Devils",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         }
       ],
       "time": "7:00 PM ET"
     }
-  ]
+  ],
+  "scoredAt": "2026-12-05T02:49:34.264182+00:00"
 }
