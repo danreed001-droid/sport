@@ -309,7 +309,7 @@
       "awayGK": "Carl Rushworth",
       "awayKeeperSavePct": null,
       "awayMoneyline": 400,
-      "awayScore": null,
+      "awayScore": 1.0,
       "awayStriker": "Brandon Thomas-Asante",
       "awayXGpg": -0.662,
       "competition": "English Premier League",
@@ -322,7 +322,7 @@
       "homeGK": "Senne Lammens",
       "homeKeeperSavePct": null,
       "homeMoneyline": -175,
-      "homeScore": null,
+      "homeScore": 3.0,
       "homeStriker": "Joshua Zirkzee",
       "homeXGpg": -0.346,
       "pick": null,
@@ -364,7 +364,12 @@
           ]
         },
         "checked": "2026-12-05T16:23:55+00:00"
-      }
+      },
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "Home 2 - Draw 0 - Away 1",
@@ -482,8 +487,8 @@
       ],
       "time": "8:00 PM GMT",
       "gameTotal": 3.5,
-      "gameTotalOverOdds": 130,
-      "gameTotalUnderOdds": -165,
+      "gameTotalOverOdds": 125,
+      "gameTotalUnderOdds": -155,
       "lineMove": {
         "spread": [
           0.5,
@@ -496,7 +501,7 @@
         "ml": {
           "home": [
             245.0,
-            225.0
+            220.0
           ],
           "away": [
             -105.0,
@@ -504,10 +509,10 @@
           ],
           "draw": [
             295.0,
-            280.0
+            285.0
           ]
         },
-        "checked": "2026-12-05T14:32:50+00:00"
+        "checked": "2026-12-05T19:10:21+00:00"
       }
     },
     {
@@ -781,8 +786,8 @@
       ],
       "time": "9:00 PM CET",
       "gameTotal": 3.5,
-      "gameTotalOverOdds": -110,
-      "gameTotalUnderOdds": -115,
+      "gameTotalOverOdds": -115,
+      "gameTotalUnderOdds": -110,
       "lineMove": {
         "spread": [
           -2.5,
@@ -1269,12 +1274,12 @@
       "awayGK": "Ivan Provedel",
       "awayKeeperSavePct": null,
       "awayMoneyline": -208,
-      "awayScore": null,
+      "awayScore": 4.0,
       "awayStriker": "Marcus Thuram",
       "awayXGpg": null,
       "competition": "Italy's Serie A",
       "confidence": "solid",
-      "correct": null,
+      "correct": false,
       "drawMoneyline": 400,
       "home": "Frosinone",
       "homeDrawRate": 0.167,
@@ -1282,11 +1287,11 @@
       "homeGK": "Lorenzo Palmisani",
       "homeKeeperSavePct": null,
       "homeMoneyline": 450,
-      "homeScore": null,
+      "homeScore": 4.0,
       "homeStriker": "Tomas Bobcek",
       "homeXGpg": null,
       "pick": "Inter Milan",
-      "pickReturn": null,
+      "pickReturn": -100.0,
       "result": null,
       "skipped": false,
       "statLines": [
@@ -1322,7 +1327,14 @@
           ]
         },
         "checked": "2026-12-05T16:23:56+00:00"
-      }
+      },
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickReturn"
+      ]
     },
     {
       "altCategoryTally": "Home 3 - Draw 0 - Away 2",
@@ -1371,8 +1383,8 @@
       ],
       "time": "8:45 PM CET",
       "gameTotal": 3.5,
-      "gameTotalOverOdds": 110,
-      "gameTotalUnderOdds": -140,
+      "gameTotalOverOdds": 130,
+      "gameTotalUnderOdds": -165,
       "lineMove": {
         "spread": [
           -1.5,
@@ -1385,18 +1397,18 @@
         "ml": {
           "home": [
             -310.0,
-            -310.0
+            -340.0
           ],
           "away": [
             600.0,
-            650.0
+            700.0
           ],
           "draw": [
             380.0,
             425.0
           ]
         },
-        "checked": "2026-12-05T14:32:51+00:00"
+        "checked": "2026-12-05T19:10:21+00:00"
       }
     },
     {
@@ -1538,18 +1550,18 @@
         "ml": {
           "home": [
             -225.0,
-            -295.0
+            -260.0
           ],
           "away": [
             500.0,
-            750.0
+            650.0
           ],
           "draw": [
             370.0,
-            450.0
+            425.0
           ]
         },
-        "checked": "2026-12-05T14:32:51+00:00"
+        "checked": "2026-12-05T19:10:21+00:00"
       }
     },
     {
@@ -1611,7 +1623,7 @@
         "ml": {
           "home": [
             -340.0,
-            -380.0
+            -390.0
           ],
           "away": [
             750.0,
@@ -1622,7 +1634,7 @@
             500.0
           ]
         },
-        "checked": "2026-12-05T18:14:48+00:00"
+        "checked": "2026-12-05T19:10:22+00:00"
       }
     },
     {
@@ -1670,7 +1682,7 @@
       ],
       "time": "8:45 PM CET",
       "gameTotal": 2.5,
-      "gameTotalOverOdds": -155,
+      "gameTotalOverOdds": -160,
       "gameTotalUnderOdds": 125,
       "lineMove": {
         "spread": [
@@ -1745,7 +1757,7 @@
       "time": "8:45 PM CET",
       "gameTotal": 2.5,
       "gameTotalOverOdds": 100,
-      "gameTotalUnderOdds": -130,
+      "gameTotalUnderOdds": -125,
       "lineMove": {
         "spread": [
           -0.5,
@@ -1758,18 +1770,18 @@
         "ml": {
           "home": [
             105.0,
-            130.0
+            105.0
           ],
           "away": [
             260.0,
-            220.0
+            275.0
           ],
           "draw": [
             230.0,
-            235.0
+            240.0
           ]
         },
-        "checked": "2026-12-05T18:14:48+00:00"
+        "checked": "2026-12-05T19:10:22+00:00"
       }
     }
   ]
