@@ -335,15 +335,15 @@
       "homeSpreadOdds": -110,
       "injuries": {
         "away": {
-          "5101845": "out",
-          "6440": "out"
+          "6440": "out",
+          "5101845": "out"
         },
         "home": {
-          "3138160": "day-to-day",
+          "3138160": "out",
           "4432107": "day-to-day",
-          "4683688": "out",
           "5106040": "out",
-          "5148538": "out"
+          "5148538": "out",
+          "4683688": "out"
         }
       },
       "lineMove": {
@@ -380,10 +380,20 @@
       "skipReason": null,
       "skipped": false,
       "starterOut": {
+        "checked": "2026-12-05T01:43:38+00:00",
+        "line": {
+          "open": 9.5,
+          "now": 8.5
+        },
         "away": [],
-        "checked": "2026-12-04T05:19:26+00:00",
         "home": [
           {
+            "player": "Caleb Martin",
+            "pos": "SF",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 2,
             "avg": [
               15,
               22.0,
@@ -453,19 +463,9 @@
                   2.2
                 ]
               }
-            ],
-            "lastGame": false,
-            "missed": 2,
-            "out": false,
-            "player": "Caleb Martin",
-            "pos": "SF",
-            "status": "Day-To-Day"
+            ]
           }
-        ],
-        "line": {
-          "now": 8.5,
-          "open": 9.5
-        }
+        ]
       },
       "statLines": [
         "PD/g +10.5 vs -0.5 (2026-27, 23 vs 21 games)",
