@@ -812,7 +812,7 @@
       "awayMoneyline": -205,
       "awayPDpg": 22.3,
       "awayRank": 22,
-      "awayScore": null,
+      "awayScore": 81.0,
       "awaySpread": -4.5,
       "awaySpreadOdds": -111,
       "confidence": "skip",
@@ -824,7 +824,7 @@
       "homeMoneyline": 170,
       "homePDpg": 6.8,
       "homeRank": null,
-      "homeScore": null,
+      "homeScore": 75.0,
       "homeSpread": 4.5,
       "homeSpreadOdds": -108,
       "lineMove": {
@@ -874,7 +874,8 @@
           "leans": "Oregon Ducks",
           "leanPct": 53.8,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -889,7 +890,8 @@
           "leans": "USC Trojans",
           "leanPct": 52.5,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "hit"
         },
         {
           "weight": 0.5,
@@ -904,16 +906,22 @@
           "leans": "USC Trojans",
           "leanPct": 53.2,
           "against": true,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         }
       ],
-      "time": "4:00 PM ET"
+      "time": "4:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "0-4",
       "altConfidence": "lean",
-      "altCorrect": null,
-      "altCover": null,
+      "altCorrect": true,
+      "altCover": true,
       "altPick": "Miami Hurricanes",
       "altReasons": [
         "Scoring margin: Miami's PD/g (+24.8) dwarfs Stetson's (-0.4) -- favors Miami.",
@@ -927,16 +935,16 @@
         "Matchup splits: an extreme gap on both ends (AdjOE 17th vs 235th, AdjDE 8th vs 328th nationally) -- favors Miami."
       ],
       "altReturn": null,
-      "altSpreadReturn": null,
+      "altSpreadReturn": 90.91,
       "away": "Stetson Hatters",
       "awayMoneyline": null,
       "awayPDpg": -0.44,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 61.0,
       "awaySpread": 36.5,
       "awaySpreadOdds": -110,
       "confidence": "solid",
-      "correct": null,
+      "correct": true,
       "gameTotal": 152.5,
       "gameTotalOverOdds": -116,
       "gameTotalUnderOdds": -105,
@@ -944,7 +952,7 @@
       "homeMoneyline": null,
       "homePDpg": 24.8,
       "homeRank": 20,
-      "homeScore": null,
+      "homeScore": 102.0,
       "homeSpread": -36.5,
       "homeSpreadOdds": -110,
       "lineMove": {
@@ -961,9 +969,9 @@
       },
       "offGap": 59.89,
       "pick": "Miami Hurricanes",
-      "pickCover": null,
+      "pickCover": true,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": 90.91,
       "skipReason": null,
       "skipped": false,
       "statLines": [
@@ -985,10 +993,22 @@
           "leans": "Stetson Hatters",
           "leanPct": 52.5,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         }
       ],
-      "time": "5:00 PM ET"
+      "time": "5:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "altCorrect",
+        "altCover",
+        "altSpreadReturn",
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "0-4",
