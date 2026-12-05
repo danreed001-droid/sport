@@ -414,7 +414,7 @@
       "altCategoryTally": "0-5",
       "altConfidence": "strong",
       "altCorrect": null,
-      "altCover": null,
+      "altCover": false,
       "altPick": "LSU Tigers",
       "altReasons": [
         "Scoring margin: LSU's PD/g (+20.3) crushes Hofstra's (-2.2) -- favors LSU.",
@@ -428,12 +428,12 @@
         "Matchup splits: a wide talent gap on both ends (AdjOE 37th vs 251st, AdjDE 39th vs 166th nationally) -- favors LSU."
       ],
       "altReturn": null,
-      "altSpreadReturn": null,
+      "altSpreadReturn": -100.0,
       "away": "Hofstra Pride",
       "awayMoneyline": 2200,
       "awayPDpg": -2.2,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 63.0,
       "awaySpread": 25.5,
       "awaySpreadOdds": -114,
       "confidence": "solid",
@@ -445,7 +445,7 @@
       "homeMoneyline": -8000,
       "homePDpg": 20.3,
       "homeRank": 17,
-      "homeScore": null,
+      "homeScore": 86.0,
       "homeSpread": -25.5,
       "homeSpreadOdds": -106,
       "lineMove": {
@@ -471,9 +471,9 @@
       },
       "offGap": 58.79,
       "pick": "LSU Tigers",
-      "pickCover": null,
+      "pickCover": false,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "statLines": [
@@ -481,7 +481,16 @@
         "AdjOE 103.4 (251st) vs 118.4 (37th) of 365 -- off-gap 58.8; AdjDE 107.7 (166th) vs 98.8 (39th)",
         "Hofstra 3-6; LSU 9-0"
       ],
-      "time": "2:00 PM ET"
+      "time": "2:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "altCover",
+        "altSpreadReturn",
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "0-4",
@@ -556,19 +565,19 @@
       ],
       "storylines": [
         {
-          "against": false,
-          "fact": "Drake's first game back from neutral-site games (Snake River Invitational).",
+          "weight": 1,
+          "live": "8-6",
           "key": "mte_hangover",
-          "leanPct": 53.3,
-          "leans": "Michigan State Spartans",
-          "live": "7-6",
           "name": "Tournament-trip hangover",
-          "pct": 53.3,
-          "record": "131-115",
-          "says": "fade",
           "team": "Drake Bulldogs",
-          "unit": "ATS",
-          "weight": 1
+          "says": "fade",
+          "fact": "Drake's first game back from neutral-site games (Snake River Invitational).",
+          "record": "132-115",
+          "pct": 53.4,
+          "leans": "Michigan State Spartans",
+          "leanPct": 53.4,
+          "against": false,
+          "unit": "ATS"
         }
       ],
       "time": "2:30 PM ET"
@@ -825,49 +834,49 @@
       ],
       "storylines": [
         {
-          "against": false,
-          "fact": "#22 USC plays at Oregon in a Big Ten game.",
+          "weight": 1,
+          "live": "0-0",
           "key": "hostile_gym",
-          "leanPct": 53.8,
-          "leans": "Oregon Ducks",
-          "live": "0-0",
           "name": "Big Ten / Big 12 snake pit",
-          "pct": 53.8,
+          "team": "USC Trojans",
+          "says": "fade",
+          "fact": "#22 USC plays at Oregon in a Big Ten game.",
           "record": "449-385",
-          "says": "fade",
-          "team": "USC Trojans",
-          "unit": "ATS",
-          "weight": 1
-        },
-        {
+          "pct": 53.8,
+          "leans": "Oregon Ducks",
+          "leanPct": 53.8,
           "against": false,
-          "fact": "USC lost to Oregon 70-71 last season (2026-02-21).",
-          "key": "last_season_grudge",
-          "leanPct": 52.6,
-          "leans": "USC Trojans",
-          "live": "23-15",
-          "name": "Last year's grudge",
-          "pct": 52.6,
-          "record": "1428-1289",
-          "says": "back",
-          "team": "USC Trojans",
-          "unit": "ATS",
-          "weight": 1
+          "unit": "ATS"
         },
         {
-          "against": true,
-          "fact": "USC's last three were decided by 5, 4, 2.",
-          "key": "nail_biters",
-          "leanPct": 53.2,
-          "leans": "USC Trojans",
-          "live": "0-0",
-          "name": "Nail-biters",
-          "pct": 46.8,
-          "record": "95-108",
-          "says": "fade",
+          "weight": 1,
+          "live": "23-16",
+          "key": "last_season_grudge",
+          "name": "Last year's grudge",
           "team": "USC Trojans",
-          "unit": "ATS",
-          "weight": 0.5
+          "says": "back",
+          "fact": "USC lost to Oregon 70-71 last season (2026-02-21).",
+          "record": "1428-1290",
+          "pct": 52.5,
+          "leans": "USC Trojans",
+          "leanPct": 52.5,
+          "against": false,
+          "unit": "ATS"
+        },
+        {
+          "weight": 0.5,
+          "live": "0-0",
+          "key": "nail_biters",
+          "name": "Nail-biters",
+          "team": "USC Trojans",
+          "says": "fade",
+          "fact": "USC's last three were decided by 5, 4, 2.",
+          "record": "95-108",
+          "pct": 46.8,
+          "leans": "USC Trojans",
+          "leanPct": 53.2,
+          "against": true,
+          "unit": "ATS"
         }
       ],
       "time": "4:00 PM ET"
@@ -900,9 +909,9 @@
       "awaySpreadOdds": -110,
       "confidence": "solid",
       "correct": null,
-      "gameTotal": 153.5,
-      "gameTotalOverOdds": -106,
-      "gameTotalUnderOdds": -114,
+      "gameTotal": 152.5,
+      "gameTotalOverOdds": -116,
+      "gameTotalUnderOdds": -105,
       "home": "Miami Hurricanes",
       "homeMoneyline": null,
       "homePDpg": 24.8,
@@ -911,16 +920,16 @@
       "homeSpread": -36.5,
       "homeSpreadOdds": -110,
       "lineMove": {
-        "checked": "2026-12-05T14:32:49+00:00",
-        "ml": {},
         "spread": [
           -35.5,
           -35.5
         ],
         "total": [
           151.5,
-          153.5
-        ]
+          152.5
+        ],
+        "ml": {},
+        "checked": "2026-12-05T21:11:28+00:00"
       },
       "offGap": 59.89,
       "pick": "Miami Hurricanes",
@@ -936,19 +945,19 @@
       ],
       "storylines": [
         {
-          "against": false,
-          "fact": "Stetson lost to Miami 61-102 last season (2025-11-10).",
+          "weight": 1,
+          "live": "23-16",
           "key": "last_season_grudge",
-          "leanPct": 52.6,
-          "leans": "Stetson Hatters",
-          "live": "23-15",
           "name": "Last year's grudge",
-          "pct": 52.6,
-          "record": "1428-1289",
-          "says": "back",
           "team": "Stetson Hatters",
-          "unit": "ATS",
-          "weight": 1
+          "says": "back",
+          "fact": "Stetson lost to Miami 61-102 last season (2025-11-10).",
+          "record": "1428-1290",
+          "pct": 52.5,
+          "leans": "Stetson Hatters",
+          "leanPct": 52.5,
+          "against": false,
+          "unit": "ATS"
         }
       ],
       "time": "5:00 PM ET"
@@ -1027,34 +1036,34 @@
       ],
       "storylines": [
         {
-          "against": true,
-          "fact": "Houston won its last three by 39, 35, 31.",
-          "key": "steamroller",
-          "leanPct": 54.9,
-          "leans": "Houston Cougars",
+          "weight": 1,
           "live": "8-12",
+          "key": "steamroller",
           "name": "Steamroller",
-          "pct": 45.1,
-          "record": "123-150",
-          "says": "fade",
           "team": "Houston Cougars",
-          "unit": "ATS",
-          "weight": 1
+          "says": "fade",
+          "fact": "Houston won its last three by 39, 35, 31.",
+          "record": "123-150",
+          "pct": 45.1,
+          "leans": "Houston Cougars",
+          "leanPct": 54.9,
+          "against": true,
+          "unit": "ATS"
         },
         {
-          "against": true,
-          "fact": "Texas State has won 11 straight and is a +21.5 underdog.",
+          "weight": 1,
+          "live": "10-5",
           "key": "rolling_dog",
-          "leanPct": 52.9,
-          "leans": "Houston Cougars",
-          "live": "9-5",
           "name": "Rolling underdog",
-          "pct": 47.1,
-          "record": "273-307",
-          "says": "back",
           "team": "Texas State Bobcats",
-          "unit": "ATS",
-          "weight": 1
+          "says": "back",
+          "fact": "Texas State has won 11 straight and is a +21.5 underdog.",
+          "record": "274-307",
+          "pct": 47.2,
+          "leans": "Houston Cougars",
+          "leanPct": 52.8,
+          "against": true,
+          "unit": "ATS"
         }
       ],
       "time": "5:30 PM ET"
@@ -1132,19 +1141,19 @@
       ],
       "storylines": [
         {
-          "against": false,
-          "fact": "UCLA lost to Gonzaga 72-82 last season (2025-12-13).",
+          "weight": 1,
+          "live": "23-16",
           "key": "last_season_grudge",
-          "leanPct": 52.6,
-          "leans": "UCLA Bruins",
-          "live": "23-15",
           "name": "Last year's grudge",
-          "pct": 52.6,
-          "record": "1428-1289",
-          "says": "back",
           "team": "UCLA Bruins",
-          "unit": "ATS",
-          "weight": 1
+          "says": "back",
+          "fact": "UCLA lost to Gonzaga 72-82 last season (2025-12-13).",
+          "record": "1428-1290",
+          "pct": 52.5,
+          "leans": "UCLA Bruins",
+          "leanPct": 52.5,
+          "against": false,
+          "unit": "ATS"
         }
       ],
       "time": "11:30 PM ET"
