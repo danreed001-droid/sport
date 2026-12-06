@@ -48,6 +48,7 @@ RULE_NAMES = {
     69: "Fade a team that beat the spread by 20+ in a close-spread game (within 3), now vs a better-record team (on trial)",
     70: "Back a home team that missed the spread by 20+ in a close-spread game (within 3), now vs a worse-record team (on trial)",
     68: "Back a team with 4+ days since its last game vs an opponent on 2, at home or as an underdog (on trial)",
+    71: "Fade a home team in its first game back from a 3+ game road trip that ended 2+ time zones west, with 0-2 days off (on trial)",
     67: "Fade an Eastern home team in its first game back from a road game on the Pacific coast (3 time zones west) (on trial)",
     65: "Near pick'em (spread within 3.5): back the team facing an opponent that plays 60+ more minutes a game of players 6'4\" and under (on trial)",
 }
@@ -88,6 +89,7 @@ RULE_BACKTEST = {
     66: "65.1% ATS, 84-45 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 31-18; 2024-now 23-12",
     69: "65.3% ATS, 47-25 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 12-8; 2024-now 16-10; climbs 15+ 56.9% / 25+ 68.8%",
     70: "64.6% ATS, 31-17 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 14-9; 2024-now 7-4; 2018-19 7-8, 2025-26 3-4",
+    71: "62.0% ATS, 80-49 (2021-22 to 2025-26; 2018-19 not replayed); every season positive (2021-22 12-10); 2024-now 36-16; 3+ days off 9-10 left out",
     68: "61.2% ATS, 112-71 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 41-32; 2024-now 31-16; every counted season positive",
     67: "67.9% ATS, 38-18 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 12-3; 2024-now 16-7; 2022-23 4-7",
     65: "63.3% ATS, 114-66 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 54-32; 2024-now 36-16",

@@ -91,7 +91,7 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   2019-20 bubble and 2020-21 empty-arena seasons left out; 2018-19 and
   2021-22 were never seen by the rules found on 2022-26), and 55%+ on those two
   unseen seasons alone. Active: NBA Stats 2, 9, 16, 17, 20, 21, 24, 28, 36,
-  37, 39, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 68, 69, 70; NBA Totals 3, 6, 9, 10, 14, 16, 20, 21, 22, 23, 24. Retired rules are listed in `RETIRED` in each rules file;
+  37, 39, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 68, 69, 70, 71; NBA Totals 3, 6, 9, 10, 14, 16, 20, 21, 22, 23, 24. Retired rules are listed in `RETIRED` in each rules file;
   their code stays but the scripts drop them, and numbers aren't reused.
   `data/raw/nba_lines.csv` dates for 2025-26 are the UTC date (a day late for
   evening games; 2026-27 rows are Eastern): backtests date games by ESPN's
@@ -1011,6 +1011,12 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   off 55-39, 2 days 25-10, 3+ days 9-10); its backtest record is now that
   span's 0-2-day games, 80-49 (the old 102-68 had 2018-19 games that couldn't
   be split by rest). Past entries stay as frozen, so its live record keeps them.
+  The same day, at the user's request, it was promoted to NBA Stats rule 71 (on
+  trial; both teams 8+ games, any trip of 3+ road games ending 2+ zones west,
+  0-2 days off; 80-49, every season 2021-22 to 2025-26 positive, 2024-now
+  36-16; 2018-19 not replayed) and the storyline no longer fires. `--backfill
+  71`: 4 games (11-13 Bucks, Cavaliers; 11-18 Hawks new picks; 12-02 Lakers
+  added to rule 62).
   The NBA/NFL/NCAAB Stats and NBA Totals rules tables add an "All in" column:
   backtest W-L (`backtest_wl` in build_site.py) plus this season.
   Each sport's section has "Storylines — does a bigger lean do better?"

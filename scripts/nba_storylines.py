@@ -348,7 +348,7 @@ def team_side(session, points, q_cache, date_str, team, opp, is_home, prior, opp
                 break
             trip += 1
         zh, zl = time_zone(team), time_zone(last["opp"])
-        if trip >= 3 and zh is not None and zl is not None and zh - zl >= 2 and rest <= 3:
+        if False and trip >= 3 and zh is not None and zl is not None and zh - zl >= 2 and rest <= 3:  # NBA Stats rule 71 since 2026-12-06
             out.append(entry("jet_lag", team, opp, f"{pos(team)} first home game after a {trip}-game road trip that ended at "
                                                    f"{last['opp']}, {zh - zl} time zones west, "
                                                    f"{'on a back-to-back' if rest == 1 else str(rest - 1) + (' day' if rest == 2 else ' days') + ' off'}."))

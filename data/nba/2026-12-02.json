@@ -1699,7 +1699,7 @@
         "NetRtg +5.77 vs -6.83 (75.9 vs 24.1 pct of 30 teams \u2014 gap 51.72)",
         "Lakers: Matisse Thybulle questionable (back), otherwise healthy; New Orleans: Dejounte Murray OUT (ankle), Herbert Jones/Yves Missi/Bennedict Mathurin questionable, Trey Murphy III probable"
       ],
-      "statsCheck": "Rule 62: Backing Los Angeles Lakers: covered its last 4 games, and New Orleans Pelicans's top scorer Zion Williamson scored 34 last game (22.7 a game this season) -- 68.3% ATS, 71-33 (2018-19 and 2021-22 to now); all rest 83-42, unseen 2018-19 + 2021-22: 38-11; 2024-now 23-16.",
+      "statsCheck": "Rule 62: Backing Los Angeles Lakers: covered its last 4 games, and New Orleans Pelicans's top scorer Zion Williamson scored 34 last game (22.7 a game this season) -- 68.3% ATS, 71-33 (2018-19 and 2021-22 to now); all rest 83-42, unseen 2018-19 + 2021-22: 38-11; 2024-now 23-16. Rule 71: Fading New Orleans Pelicans: first home game after a 3-game road trip that ended at Sacramento Kings, 2 time zones west, 1 day off -- 62.0% ATS, 80-49 (2021-22 to 2025-26; 2018-19 not replayed); every season positive (2021-22 12-10); 2024-now 36-16; 3+ days off 9-10 left out.",
       "statsFavors": "Los Angeles Lakers",
       "statsLine": {
         "homeSpread": 8.5,
@@ -1715,6 +1715,13 @@
           "name": "Back a team that covered its last 3+ games vs. an opponent whose top scorer scored 10+ over his average last game, with at least a day off (on trial)",
           "backtest": "68.3% ATS, 71-33 (2018-19 and 2021-22 to now); all rest 83-42, unseen 2018-19 + 2021-22: 38-11; 2024-now 23-16",
           "detail": "Backing Los Angeles Lakers: covered its last 4 games, and New Orleans Pelicans's top scorer Zion Williamson scored 34 last game (22.7 a game this season) -- 68.3% ATS, 71-33 (2018-19 and 2021-22 to now); all rest 83-42, unseen 2018-19 + 2021-22: 38-11; 2024-now 23-16."
+        },
+        {
+          "rule": 71,
+          "name": "Fade a home team in its first game back from a 3+ game road trip that ended 2+ time zones west, with 0-2 days off (on trial)",
+          "backtest": "62.0% ATS, 80-49 (2021-22 to 2025-26; 2018-19 not replayed); every season positive (2021-22 12-10); 2024-now 36-16; 3+ days off 9-10 left out",
+          "detail": "Fading New Orleans Pelicans: first home game after a 3-game road trip that ended at Sacramento Kings, 2 time zones west, 1 day off -- 62.0% ATS, 80-49 (2021-22 to 2025-26; 2018-19 not replayed); every season positive (2021-22 12-10); 2024-now 36-16; 3+ days off 9-10 left out.",
+          "backfill": true
         }
       ],
       "statsSpread": 8.5,
@@ -1782,10 +1789,6 @@
       ],
       "time": "8:00 PM ET",
       "totalsLine": 230.5,
-      "statsCorrect": true,
-      "statsReturn": 29.67,
-      "statsCover": false,
-      "statsSpreadReturn": -100.0,
       "totalsBackfill": 12
     },
     {

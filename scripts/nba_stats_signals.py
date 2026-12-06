@@ -65,6 +65,9 @@ scripts/lib/nba_stats_rules.py and ALLOWED_REST below.
   line was within 3, now vs a better-record team ("fool's gold").
   70 (on trial): back a home team that missed the spread by 20+ last game when
   that line was within 3, now vs a worse-record team ("home bounce-back").
+  71 (on trial, 2026-12-06, the user's call): fade a home team in its first game
+  back from a 3+ game road trip that ended 2+ time zones west, with 0-2 days
+  off ("jet lag homecoming", promoted from the NBA storyline; 3+ days off 9-10).
   Retired: rule 4 (never cleared 62%); rules 1, 3, 6, 7, 8, 10, 11, 12 and
   15, which went under 60% ATS when replayed on 2023-24 and 2024-25 --
   seasons none of the rules were found on (ESPN's core odds feed has their
@@ -245,6 +248,7 @@ ALLOWED_REST = {
     68: {"b2b", "1", "2+"},
     69: {"b2b", "1", "2+"},
     70: {"b2b", "1", "2+"},
+    71: {"b2b", "1", "2+"},  # 0-2 days off is checked in the rule itself
 }
 STATS_LINE_KEYS = ("homeSpread", "awaySpread", "homeSpreadOdds", "awaySpreadOdds", "homeMoneyline", "awayMoneyline")
 LATE_COMEBACK = 5
@@ -851,6 +855,23 @@ def evaluate_game(session, points, by_team, q_cache, date_str, home, away, tonig
                                         f"{', at home' if is_home else ''}"
                                         f"{', as a ' + format(my_spread, '+g') + ' underdog' if my_spread is not None and my_spread > 0 else ''}"
                                         f" -- {RULE_BACKTEST.get(68, '')}."))
+
+        # Rule 71: fade a home team in its first game back from a 3+ game road
+        # trip that ended 2+ time zones west (lib/nba_arenas.time_zone), with
+        # 0-2 days off (3+ days off went 9-10). Both teams 8+ games played, as
+        # backtested. Promoted from the "jet lag homecoming" storyline.
+        if is_home and not last["is_home"] and len(prior) >= 8 and len(opp_prior) >= 8:
+            trip = 0
+            for g in reversed(prior):
+                if g["is_home"]:
+                    break
+                trip += 1
+            zh, zl = time_zone(team), time_zone(last["opp"])
+            days = (date.fromisoformat(date_str) - date.fromisoformat(last["date"])).days
+            if trip >= 3 and zh is not None and zl is not None and zh - zl >= 2 and days <= 3:
+                off = "on a back-to-back" if days == 1 else f"{days - 1} day{'s' if days > 2 else ''} off"
+                picks.append((opp, 71, f"Fading {team}: first home game after a {trip}-game road trip that ended at "
+                                       f"{last['opp']}, {zh - zl} time zones west, {off} -- {RULE_BACKTEST.get(71, '')}."))
 
         # Rules 69-70: the team's last game had a spread within 3 and it covered
         # or missed by 20+ (closing line, data/raw/nba_lines.csv). Records within
