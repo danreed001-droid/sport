@@ -201,12 +201,12 @@
       "awayGK": "David Raya",
       "awayKeeperSavePct": null,
       "awayMoneyline": 100,
-      "awayScore": null,
+      "awayScore": 1.0,
       "awayStriker": "Kai Havertz",
       "awayXGpg": 0.88,
       "competition": "Premier League",
       "confidence": "solid",
-      "correct": null,
+      "correct": false,
       "drawMoneyline": 260,
       "home": "Tottenham Hotspur",
       "homeDrawRate": 30.8,
@@ -214,11 +214,11 @@
       "homeGK": "Antonin Kinsky",
       "homeKeeperSavePct": null,
       "homeMoneyline": 220,
-      "homeScore": null,
+      "homeScore": 1.0,
       "homeStriker": "Dominic Solanke",
       "homeXGpg": 0.25,
       "pick": "Arsenal",
-      "pickReturn": null,
+      "pickReturn": -100.0,
       "result": null,
       "skipped": false,
       "statLines": [
@@ -255,7 +255,14 @@
           ]
         },
         "checked": "2026-12-06T15:48:39+00:00"
-      }
+      },
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickReturn"
+      ]
     },
     {
       "altCategoryTally": "Home 3 \u2013 Draw 0 \u2013 Away 3",
@@ -368,12 +375,12 @@
       "awayGK": "Dennis Seimen",
       "awayKeeperSavePct": null,
       "awayMoneyline": -120,
-      "awayScore": null,
+      "awayScore": 2.0,
       "awayStriker": "Deniz Undav",
       "awayXGpg": 0.05,
       "competition": "Bundesliga",
       "confidence": "toss-up",
-      "correct": null,
+      "correct": false,
       "drawMoneyline": 313,
       "home": "SV Elversberg",
       "homeDrawRate": 9.1,
@@ -381,11 +388,11 @@
       "homeGK": "Nicolas Kristof",
       "homeKeeperSavePct": null,
       "homeMoneyline": 257,
-      "homeScore": null,
+      "homeScore": 5.0,
       "homeStriker": "David Mokwa",
       "homeXGpg": -0.52,
       "pick": "VfB Stuttgart",
-      "pickReturn": null,
+      "pickReturn": -100.0,
       "result": null,
       "skipped": false,
       "statLines": [
@@ -422,7 +429,14 @@
           ]
         },
         "checked": "2026-12-06T15:48:39+00:00"
-      }
+      },
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickReturn"
+      ]
     },
     {
       "altCategoryTally": "Home 1 \u2013 Draw 2 \u2013 Away 0",
@@ -1022,18 +1036,18 @@
         "ml": {
           "home": [
             -500.0,
-            -380.0
+            -400.0
           ],
           "away": [
             950.0,
-            850.0
+            900.0
           ],
           "draw": [
             475.0,
             450.0
           ]
         },
-        "checked": "2026-12-06T13:55:41+00:00"
+        "checked": "2026-12-06T18:35:34+00:00"
       }
     },
     {
@@ -1147,12 +1161,12 @@
       "awayGK": "Egil Selvik",
       "awayKeeperSavePct": null,
       "awayMoneyline": 240,
-      "awayScore": null,
+      "awayScore": 3.0,
       "awayStriker": "Romain Ajorque",
       "awayXGpg": 0.52,
       "competition": "Ligue 1",
       "confidence": "lean",
-      "correct": null,
+      "correct": false,
       "drawMoneyline": 265,
       "home": "Stade Rennais",
       "homeDrawRate": 17,
@@ -1160,11 +1174,11 @@
       "homeGK": "Nicolas Lemaitre",
       "homeKeeperSavePct": 59.5,
       "homeMoneyline": -100,
-      "homeScore": null,
+      "homeScore": 4.0,
       "homeStriker": "Esteban Lepaul",
       "homeXGpg": -0.16,
       "pick": "Stade Brestois 29",
-      "pickReturn": null,
+      "pickReturn": -100.0,
       "result": null,
       "skipped": false,
       "statLines": [
@@ -1173,7 +1187,14 @@
         "Season draw rate 17% vs 25%",
         "Keeper: Lemaitre (Rennes, emergency starter for injured Samba) blended ~59.5% (low-confidence cross-division blend) vs Selvik (Brest) save% not found"
       ],
-      "time": "4:15 PM CET"
+      "time": "4:15 PM CET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickReturn"
+      ]
     },
     {
       "altCategoryTally": "Home 4 \u2013 Draw 0 \u2013 Away 0",
