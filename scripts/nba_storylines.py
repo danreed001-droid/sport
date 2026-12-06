@@ -52,8 +52,12 @@ STORIES = {
     "holiday": ("Holiday hangover", "fade", (80, 64), "favored in the days right after Christmas (Dec 26-28)"),
     "dog_days": ("Dog days of February", "back", (41, 50), "home team, February, both teams .450-.550"),
     "escape": ("Escape artists", "fade", (74, 60), "trailed by 10+ after three quarters and won its last game, rested"),
-    "jet_lag": ("Jet lag homecoming", "fade", (102, 68),
-                "first home game after a 3+ game road trip that ended 2+ time zones west"),
+    # Limited to 0-2 days off on 2026-12-06 (the user's call, after it fired on
+    # the Wolves with 3 days off): 2021-22 to 2025-26 1 day off 55-39, 2 days
+    # 25-10, 3+ days 9-10. The record is that span's 0-2-day games; the
+    # 2018-19 games in the old 102-68 couldn't be split by rest.
+    "jet_lag": ("Jet lag homecoming", "fade", (80, 49),
+                "first home game after a 3+ game road trip that ended 2+ time zones west, 0-2 days off"),
     "schedule_loss": ("The schedule loss", "fade", (862, 760), "on the road, its 4th game in 6 nights, vs a rested team"),
     "friday": ("Friday night lights", "fade", (193, 232), "a road favorite on a Friday"),
     "payback": ("Payback with interest", "back", (233, 263), "lost the last meeting this season by 25+"),
@@ -344,9 +348,10 @@ def team_side(session, points, q_cache, date_str, team, opp, is_home, prior, opp
                 break
             trip += 1
         zh, zl = time_zone(team), time_zone(last["opp"])
-        if trip >= 3 and zh is not None and zl is not None and zh - zl >= 2:
+        if trip >= 3 and zh is not None and zl is not None and zh - zl >= 2 and rest <= 3:
             out.append(entry("jet_lag", team, opp, f"{pos(team)} first home game after a {trip}-game road trip that ended at "
-                                                   f"{last['opp']}, {zh - zl} time zones west."))
+                                                   f"{last['opp']}, {zh - zl} time zones west, "
+                                                   f"{'on a back-to-back' if rest == 1 else str(rest - 1) + (' day' if rest == 2 else ' days') + ' off'}."))
     in6 = 1 + sum(1 for g in prior if (D - date.fromisoformat(g["date"])).days <= 5)
     if not is_home and in6 >= 4 and orest >= 2:
         out.append(entry("schedule_loss", team, opp, f"{pos(team)} {in6}th game in 6 nights, on the road; {opp} has had "

@@ -1006,6 +1006,11 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   user's choice, `weight`): 2 for `STRONG` (the comeback-win fade -- NBA/NFL
   escape artists, CFB held on -- NBA jet lag, MLB rust), 0.5 for `WEAK` (NBA
   body clock; NFL short week after OT, night owls, 1 PM body clock), else 1.
+  NBA jet lag homecoming fires only with 0-2 days off (2026-12-06, the user's
+  call after it fired on the Wolves with 3 days off; 2021-22 to 2025-26: 1 day
+  off 55-39, 2 days 25-10, 3+ days 9-10); its backtest record is now that
+  span's 0-2-day games, 80-49 (the old 102-68 had 2018-19 games that couldn't
+  be split by rest). Past entries stay as frozen, so its live record keeps them.
   The NBA/NFL/NCAAB Stats and NBA Totals rules tables add an "All in" column:
   backtest W-L (`backtest_wl` in build_site.py) plus this season.
   Each sport's section has "Storylines — does a bigger lean do better?"
