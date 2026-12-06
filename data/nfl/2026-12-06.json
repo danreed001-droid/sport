@@ -37,8 +37,8 @@
       "confidence": "lean",
       "correct": null,
       "gameTotal": 39.5,
-      "gameTotalOverOdds": -112,
-      "gameTotalUnderOdds": -107,
+      "gameTotalOverOdds": -103,
+      "gameTotalUnderOdds": -116,
       "home": "Cleveland Browns",
       "homeMoneyline": 300,
       "homePDpg": -4.53,
@@ -50,18 +50,18 @@
       "homeYPP": 5.1,
       "injuries": {
         "away": {
-          "3051746": "injured reserve",
           "3915511": "questionable",
-          "4239993": "questionable",
+          "4239993": "out",
           "4427729": "out",
+          "3051746": "injured reserve",
           "4710752": "injured reserve"
         },
         "home": {
-          "2515270": "injured reserve",
-          "3115336": "out",
-          "3122840": "injured reserve",
           "4613104": "out",
-          "4832800": "questionable"
+          "4431325": "out",
+          "4708486": "out",
+          "4242516": "out",
+          "5150249": "out"
         }
       },
       "lineMove": {
@@ -76,14 +76,14 @@
         "ml": {
           "home": [
             180.0,
-            295.0
+            281.0
           ],
           "away": [
             -218.0,
-            -370.0
+            -351.0
           ]
         },
-        "checked": "2026-12-06T15:48:40+00:00"
+        "checked": "2026-12-06T16:44:09+00:00"
       },
       "nflStatsCheck": "Rule 1: Backing Cleveland Browns: a 7.5-point home underdog (7+) -- home dogs this big covered 64.7% ATS from 2020-2025 (n=116), 70.3% on the held-out 2024-25 seasons.",
       "nflStatsFavors": "Cleveland Browns",
@@ -103,24 +103,19 @@
       "skipReason": null,
       "skipped": false,
       "starterOut": {
+        "checked": "2026-12-06T16:44:07+00:00",
+        "line": {
+          "open": 4.5,
+          "now": 7.0
+        },
         "away": [
           {
-            "avg": [
-              11,
-              36.3,
-              294.2,
-              2.7,
-              10.8
-            ],
-            "gainers": [],
-            "lastGame": true,
-            "missed": 0,
-            "out": false,
-            "player": "Joe Burrow",
-            "pos": "QB",
-            "status": "Questionable"
-          },
-          {
+            "player": "Tee Higgins",
+            "pos": "WR",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 1,
             "avg": [
               10,
               7.6,
@@ -183,128 +178,26 @@
                   0.0
                 ]
               }
-            ],
-            "lastGame": false,
-            "missed": 1,
-            "out": false,
-            "player": "Tee Higgins",
-            "pos": "WR",
-            "status": "Questionable"
-          }
-        ],
-        "checked": "2026-12-06T05:28:02+00:00",
-        "home": [
-          {
-            "avg": [
-              10,
-              32.6,
-              238.8,
-              0.8,
-              29.2
-            ],
-            "gainers": [
-              {
-                "player": "Shedeur Sanders",
-                "pos": "QB",
-                "with": [
-                  3,
-                  1.3,
-                  0.7,
-                  0.0,
-                  0.0
-                ],
-                "without": [
-                  1,
-                  31.0,
-                  297.0,
-                  2.0,
-                  28.0
-                ]
-              }
-            ],
-            "lastGame": true,
-            "missed": 0,
-            "out": true,
-            "player": "Deshaun Watson",
-            "pos": "QB",
-            "status": "Injured Reserve"
+            ]
           },
           {
-            "avg": [
-              10,
-              6.3,
-              3.3,
-              52.3,
-              0.3
-            ],
-            "gainers": [
-              {
-                "player": "Tylan Wallace",
-                "pos": "WR",
-                "with": [
-                  4,
-                  1.2,
-                  1.2,
-                  7.5,
-                  0.0
-                ],
-                "without": [
-                  1,
-                  6.0,
-                  3.0,
-                  42.0,
-                  0.0
-                ]
-              },
-              {
-                "player": "Jerry Jeudy",
-                "pos": "WR",
-                "with": [
-                  9,
-                  3.6,
-                  2.2,
-                  31.3,
-                  0.0
-                ],
-                "without": [
-                  1,
-                  8.0,
-                  5.0,
-                  70.0,
-                  1.0
-                ]
-              },
-              {
-                "player": "KC Concepcion",
-                "pos": "WR",
-                "with": [
-                  10,
-                  6.3,
-                  4.0,
-                  45.8,
-                  0.1
-                ],
-                "without": [
-                  1,
-                  8.0,
-                  5.0,
-                  62.0,
-                  0.0
-                ]
-              }
-            ],
-            "lastGame": false,
-            "missed": 1,
+            "player": "Joe Burrow",
+            "pos": "QB",
+            "status": "Questionable",
             "out": false,
-            "player": "Denzel Boston",
-            "pos": "WR",
-            "status": "Questionable"
+            "lastGame": true,
+            "missed": 0,
+            "avg": [
+              11,
+              36.3,
+              294.2,
+              2.7,
+              10.8
+            ],
+            "gainers": []
           }
         ],
-        "line": {
-          "now": 7.0,
-          "open": 4.5
-        }
+        "home": []
       },
       "statLines": [
         "Burrow: 115.9 rating, 30 TD/6 INT through 11 games (2nd in NFL, MVP-caliber)",
@@ -385,7 +278,7 @@
       "confidence": "solid",
       "correct": null,
       "gameTotal": 54.5,
-      "gameTotalOverOdds": -112,
+      "gameTotalOverOdds": -111,
       "gameTotalUnderOdds": -108,
       "home": "Atlanta Falcons",
       "homeMoneyline": 270,
@@ -406,10 +299,10 @@
         },
         "home": {
           "4037626": "injured reserve",
-          "4360423": "questionable",
-          "4431194": "out",
+          "4568510": "questionable",
           "4567111": "questionable",
-          "4568510": "questionable"
+          "4431194": "out",
+          "4870612": "questionable"
         }
       },
       "lineMove": {
@@ -424,14 +317,14 @@
         "ml": {
           "home": [
             154.0,
-            257.0
+            262.0
           ],
           "away": [
             -185.0,
-            -317.0
+            -324.0
           ]
         },
-        "checked": "2026-12-06T15:48:40+00:00"
+        "checked": "2026-12-06T16:44:09+00:00"
       },
       "nflStatsCheck": "Rule 3: Backing Atlanta Falcons: Bijan Robinson ran for 151 yards last game (150+), and Atlanta Falcons is a 6.5-point underdog now -- teams in this spot covered 66.7% ATS, 2017-2025 (n=39, small sample). Rule 6: Fading Detroit Lions: gained 549 yards last game, 303 of them passing (500+ with 300+ through the air) -- teams in this spot were faded 60.0% of the time ATS next game, 2017-2025 (n=115).",
       "nflStatsFavors": "Atlanta Falcons",
@@ -456,45 +349,6 @@
       "pickSpreadReturn": null,
       "skipReason": null,
       "skipped": false,
-      "starterOut": {
-        "away": [],
-        "checked": "2026-12-06T13:16:49+00:00",
-        "home": [
-          {
-            "avg": [
-              9,
-              29.2,
-              211.7,
-              1.1,
-              12.3
-            ],
-            "gainers": [
-              {
-                "player": "Cooper Rush",
-                "pos": "QB",
-                "with": null,
-                "without": [
-                  2,
-                  19.5,
-                  114.5,
-                  0.5,
-                  10.0
-                ]
-              }
-            ],
-            "lastGame": true,
-            "missed": 0,
-            "out": false,
-            "player": "Michael Penix Jr.",
-            "pos": "QB",
-            "status": "Questionable"
-          }
-        ],
-        "line": {
-          "now": 6.5,
-          "open": 3.5
-        }
-      },
       "statLines": [
         "Lions 8-3, one game back of NFC North-leading Bears (9-2); Falcons 3-8, losers of 4 straight by double digits",
         "Penix Jr. questionable (back, MRI pending as of Friday); Andy Dalton (89.1 rating, 2025 w/ Carolina) would start if he's out \u2014 no further update found through Saturday",
@@ -558,7 +412,7 @@
       "confidence": "lean",
       "correct": null,
       "gameTotal": 44.5,
-      "gameTotalOverOdds": -116,
+      "gameTotalOverOdds": -115,
       "gameTotalUnderOdds": -104,
       "home": "New Orleans Saints",
       "homeMoneyline": 257,
@@ -588,7 +442,7 @@
       "lineMove": {
         "spread": [
           4.5,
-          6.0
+          6.5
         ],
         "total": [
           45.5,
@@ -604,7 +458,7 @@
             -308.0
           ]
         },
-        "checked": "2026-12-06T15:48:40+00:00"
+        "checked": "2026-12-06T16:44:10+00:00"
       },
       "offGap": 38.7,
       "pick": "Green Bay Packers",
@@ -614,8 +468,19 @@
       "skipReason": null,
       "skipped": false,
       "starterOut": {
+        "checked": "2026-12-06T16:44:07+00:00",
+        "line": {
+          "open": 4.5,
+          "now": 6.5
+        },
         "away": [
           {
+            "player": "Matthew Golden",
+            "pos": "WR",
+            "status": "Questionable",
+            "out": false,
+            "lastGame": true,
+            "missed": 0,
             "avg": [
               11,
               9.6,
@@ -660,15 +525,15 @@
                 ],
                 "without": null
               }
-            ],
-            "lastGame": true,
-            "missed": 0,
-            "out": false,
-            "player": "Matthew Golden",
-            "pos": "WR",
-            "status": "Questionable"
+            ]
           },
           {
+            "player": "Christian Watson",
+            "pos": "WR",
+            "status": "Questionable",
+            "out": false,
+            "lastGame": true,
+            "missed": 0,
             "avg": [
               11,
               7.5,
@@ -713,15 +578,15 @@
                 ],
                 "without": null
               }
-            ],
-            "lastGame": true,
-            "missed": 0,
-            "out": false,
-            "player": "Christian Watson",
-            "pos": "WR",
-            "status": "Questionable"
+            ]
           },
           {
+            "player": "Josh Jacobs",
+            "pos": "RB",
+            "status": "Questionable",
+            "out": false,
+            "lastGame": false,
+            "missed": 2,
             "avg": [
               3,
               12.0,
@@ -778,18 +643,17 @@
                   10.9
                 ]
               }
-            ],
-            "lastGame": false,
-            "missed": 2,
-            "out": false,
-            "player": "Josh Jacobs",
-            "pos": "RB",
-            "status": "Questionable"
+            ]
           }
         ],
-        "checked": "2026-12-06T12:21:12+00:00",
         "home": [
           {
+            "player": "Tyler Shough",
+            "pos": "QB",
+            "status": "Out",
+            "out": true,
+            "lastGame": true,
+            "missed": 0,
             "avg": [
               11,
               38.5,
@@ -797,19 +661,9 @@
               1.5,
               21.6
             ],
-            "gainers": [],
-            "lastGame": true,
-            "missed": 0,
-            "out": true,
-            "player": "Tyler Shough",
-            "pos": "QB",
-            "status": "Out"
+            "gainers": []
           }
-        ],
-        "line": {
-          "now": 6.0,
-          "open": 4.5
-        }
+        ]
       },
       "statLines": [
         "Saints QB Tyler Shough (shoulder, AC joint) out indefinitely; Spencer Rattler starts for the first time in over 13 months",
@@ -890,8 +744,8 @@
       "confidence": "skip",
       "correct": null,
       "gameTotal": 42.5,
-      "gameTotalOverOdds": -111,
-      "gameTotalUnderOdds": -108,
+      "gameTotalOverOdds": -117,
+      "gameTotalUnderOdds": -102,
       "home": "Chicago Bears",
       "homeMoneyline": -161,
       "homePDpg": 3.9,
@@ -929,14 +783,14 @@
         "ml": {
           "home": [
             -142.0,
-            -169.0
+            -174.0
           ],
           "away": [
             120.0,
-            142.0
+            146.0
           ]
         },
-        "checked": "2026-12-06T15:48:40+00:00"
+        "checked": "2026-12-06T16:44:10+00:00"
       },
       "nflStatsCheck": "Rule 4: Fading Chicago Bears: Caleb Williams threw for 345 yards in last game's win (300+), and Chicago Bears is home vs. a worse-record opponent -- teams in this spot were faded 60.3% of the time ATS, 2017-2025 (n=121), every season 55%+.",
       "nflStatsFavors": "Jacksonville Jaguars",
@@ -1126,18 +980,18 @@
       "homeYPP": 5,
       "injuries": {
         "away": {
-          "4038941": "questionable",
+          "4685553": "injured reserve",
+          "4682789": "out",
           "4241597": "out",
           "4362477": "out",
-          "4682789": "out",
-          "4685553": "injured reserve"
+          "4432571": "questionable"
         },
         "home": {
           "4034790": "out",
-          "4248533": "injured reserve",
-          "4371733": "injured reserve",
-          "4430834": "questionable",
-          "4816107": "injured reserve"
+          "3120590": "out",
+          "4690795": "out",
+          "4566165": "out",
+          "4685549": "out"
         }
       },
       "lineMove": {
@@ -1152,14 +1006,14 @@
         "ml": {
           "home": [
             105.0,
-            -281.0
+            -284.0
           ],
           "away": [
             -125.0,
-            230.0
+            232.0
           ]
         },
-        "checked": "2026-12-06T15:48:40+00:00"
+        "checked": "2026-12-06T16:44:10+00:00"
       },
       "nflStatsCheck": "Rule 5: Backing Los Angeles Chargers: lost last game by 25 with 3 turnovers while gaining 312 yards to 326 -- a turnover-driven loss, not a beating -- and is on the road now; teams in this spot covered 65.3% ATS, 2017-2025 (n=75), no losing season.",
       "nflStatsFavors": "Los Angeles Chargers",
@@ -1178,51 +1032,6 @@
       "pickSpreadReturn": null,
       "skipReason": "off-gap",
       "skipped": true,
-      "starterOut": {
-        "away": [
-          {
-            "avg": [
-              10,
-              27.4,
-              185.1,
-              0.8,
-              27.3
-            ],
-            "gainers": [
-              {
-                "player": "DJ Uiagalelei",
-                "pos": "QB",
-                "with": [
-                  1,
-                  7.0,
-                  24.0,
-                  1.0,
-                  0.0
-                ],
-                "without": [
-                  1,
-                  34.0,
-                  180.0,
-                  0.0,
-                  25.0
-                ]
-              }
-            ],
-            "lastGame": false,
-            "missed": 1,
-            "out": false,
-            "player": "Justin Herbert",
-            "pos": "QB",
-            "status": "Questionable"
-          }
-        ],
-        "checked": "2026-12-06T05:28:02+00:00",
-        "home": [],
-        "line": {
-          "now": -6.0,
-          "open": 1.5
-        }
-      },
       "statLines": [
         "LA Chargers 1-10 (-4.77 blended PD/g) at Tampa Bay 3-8 (-1.09 blended PD/g); Bucs favored -7, O/U 40.5",
         "Chargers QB Justin Herbert (concussion) questionable but expected to start after DJ Uiagalelei's Week 12 start (35-10 loss to NE)",
@@ -1330,8 +1139,8 @@
       "confidence": "skip",
       "correct": null,
       "gameTotal": 47.5,
-      "gameTotalOverOdds": -107,
-      "gameTotalUnderOdds": -112,
+      "gameTotalOverOdds": -112,
+      "gameTotalUnderOdds": -107,
       "home": "New York Giants",
       "homeMoneyline": 231,
       "homePDpg": -0.98,
@@ -1360,7 +1169,7 @@
       "lineMove": {
         "spread": [
           3.0,
-          7.0
+          7.5
         ],
         "total": [
           47.5,
@@ -1369,14 +1178,14 @@
         "ml": {
           "home": [
             136.0,
-            287.0
+            293.0
           ],
           "away": [
             -162.0,
-            -358.0
+            -367.0
           ]
         },
-        "checked": "2026-12-06T15:48:40+00:00"
+        "checked": "2026-12-06T16:44:10+00:00"
       },
       "offGap": 58.1,
       "pick": null,
@@ -1386,10 +1195,10 @@
       "skipReason": "qb-veto",
       "skipped": true,
       "starterOut": {
-        "checked": "2026-12-06T15:48:37+00:00",
+        "checked": "2026-12-06T16:44:07+00:00",
         "line": {
           "open": 3.0,
-          "now": 7.0
+          "now": 7.5
         },
         "away": [
           {
@@ -1628,8 +1437,8 @@
       "confidence": "skip",
       "correct": null,
       "gameTotal": 41.5,
-      "gameTotalOverOdds": -110,
-      "gameTotalUnderOdds": -109,
+      "gameTotalOverOdds": -113,
+      "gameTotalUnderOdds": -106,
       "home": "Tennessee Titans",
       "homeMoneyline": 186,
       "homePDpg": -10.7,
@@ -1641,18 +1450,18 @@
       "homeYPP": 5,
       "injuries": {
         "away": {
-          "2576736": "questionable",
+          "5081432": "out",
           "4239694": "out",
-          "4361090": "injured reserve",
-          "4426948": "out",
-          "5081432": "out"
+          "4605488": "out",
+          "4432722": "out",
+          "4426948": "out"
         },
         "home": {
-          "4240920": "out",
-          "4369835": "questionable",
-          "4431268": "injured reserve",
           "4710661": "out",
-          "4876319": "injured reserve"
+          "4369835": "out",
+          "4240920": "out",
+          "3120464": "out",
+          "4685145": "out"
         }
       },
       "lineMove": {
@@ -1667,14 +1476,14 @@
         "ml": {
           "home": [
             -102.0,
-            171.0
+            173.0
           ],
           "away": [
             -118.0,
-            -204.0
+            -207.0
           ]
         },
-        "checked": "2026-12-06T15:48:40+00:00"
+        "checked": "2026-12-06T16:44:10+00:00"
       },
       "nflStatsCheck": "Rule 10: Fading Washington Commanders: 5-6 straight up but 7-4 against the spread (64%) -- a losing team that keeps covering was faded 61.9% of the time ATS in its next game, 2017-2025 (n=147), no losing season.",
       "nflStatsFavors": "Tennessee Titans",
@@ -1772,9 +1581,9 @@
       "awayYPP": 4.8,
       "confidence": "skip",
       "correct": null,
-      "gameTotal": 37.5,
-      "gameTotalOverOdds": -102,
-      "gameTotalUnderOdds": -118,
+      "gameTotal": 36.5,
+      "gameTotalOverOdds": -120,
+      "gameTotalUnderOdds": 100,
       "home": "Denver Broncos",
       "homeMoneyline": -1150,
       "homePDpg": 2.8,
@@ -1803,11 +1612,11 @@
       "lineMove": {
         "spread": [
           -9.5,
-          -17.5
+          -16.5
         ],
         "total": [
           42.5,
-          37.5
+          36.5
         ],
         "ml": {
           "home": [
@@ -1819,7 +1628,7 @@
             1040.0
           ]
         },
-        "checked": "2026-12-06T14:53:21+00:00"
+        "checked": "2026-12-06T16:44:10+00:00"
       },
       "offGap": 12.9,
       "pick": null,
@@ -2237,10 +2046,10 @@
           ],
           "away": [
             -105.0,
-            -455.0
+            -456.0
           ]
         },
-        "checked": "2026-12-06T15:48:41+00:00"
+        "checked": "2026-12-06T16:44:10+00:00"
       },
       "nflStatsCheck": "Rule 1: Backing New England Patriots: a 9.5-point home underdog (7+) -- home dogs this big covered 64.7% ATS from 2020-2025 (n=116), 70.3% on the held-out 2024-25 seasons.",
       "nflStatsFavors": "New England Patriots",
@@ -2375,14 +2184,14 @@
         "ml": {
           "home": [
             -198.0,
-            -325.0
+            -326.0
           ],
           "away": [
             164.0,
             263.0
           ]
         },
-        "checked": "2026-12-06T15:48:41+00:00"
+        "checked": "2026-12-06T16:44:10+00:00"
       },
       "nflStatsCheck": "Rule 3: Backing Carolina Panthers: Chuba Hubbard ran for 198 yards last game (150+), and Carolina Panthers is a 7-point underdog now -- teams in this spot covered 66.7% ATS, 2017-2025 (n=39, small sample).",
       "nflStatsFavors": "Carolina Panthers",
@@ -2610,14 +2419,14 @@
         "ml": {
           "home": [
             -102.0,
-            110.0
+            109.0
           ],
           "away": [
             -118.0,
-            -130.0
+            -129.0
           ]
         },
-        "checked": "2026-12-06T15:48:41+00:00"
+        "checked": "2026-12-06T16:44:10+00:00"
       },
       "offGap": 38.7,
       "pick": "Houston Texans",
