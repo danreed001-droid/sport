@@ -106,7 +106,7 @@ from lib.nba_revenge import revenge_facts  # noqa: E402
 from lib.nba_arenas import miles_between, time_zone  # noqa: E402
 from lib import nba_heights  # noqa: E402
 from score_slate import _same_team  # noqa: E402
-from lib.nba_stats_rules import RULE_BACKTEST, RULE_NAMES  # noqa: E402
+from lib.nba_stats_rules import RETIRED, RULE_BACKTEST, RULE_NAMES  # noqa: E402
 from lib.dates import et_date_of_iso, today_et_str, weekday_et  # noqa: E402
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -1089,7 +1089,9 @@ def evaluate_game(session, points, by_team, q_cache, date_str, home, away, tonig
                                        f"moved from {op:+g} toward {fav} since it opened (Action Network consensus) -- "
                                        f"{RULE_BACKTEST.get(50, '')}."))
 
-    picks = [p for p in picks if p[1] in RULE_NAMES]  # retired rules (lib/nba_stats_rules.RETIRED) never pick
+    # Retired rules (lib/nba_stats_rules.RETIRED) never pick. 67 stayed in
+    # RULE_NAMES for its old records, so it kept firing until 2026-12-06.
+    picks = [p for p in picks if p[1] in RULE_NAMES and p[1] not in RETIRED]
     if only_rules is not None:  # backfill: just these rules, as if no other rule existed
         picks = [p for p in picks if p[1] in only_rules]
     sides = {p for p, _, _ in picks}
