@@ -336,6 +336,26 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   50's test backs). The Basketball Routine can't reach Action Network (the
   scheduled-task network blocks it, and its robots.txt bars WebFetch) but can
   read raw.githubusercontent.com, so its Market category reads this file.
+  **Market timeline** (2026-12-06, the user's ask): that file keeps only the
+  latest look (git kept about one version a day), so the path a line took was
+  lost. `scripts/archive_market_timeline.py` (scoring run: NBA, NFL, CFB,
+  NCAAB; game-time run: NBA every 15 minutes) adds a snapshot to
+  `data/raw/market/timeline/<sport>/<ET game date>.json` for each game not yet
+  started whenever its market changed: every book in Action Network's feed
+  (`BOOKS` in lib/action_network.py: 15 consensus, 30 opener, DraftKings,
+  FanDuel, BetMGM, BetRivers, Caesars; `market_state`: "sp.<book>" [home spread,
+  odds, odds], "to.<book>" [total, over, under], "ml.<book>" [home, away],
+  "pub.sp/to/ml" [% bets, % money] on home / the over), each snapshot only the
+  fields that changed (fold in time order; values are absolute, so two runs
+  writing at once merge cleanly). The last snapshot before the start is the
+  close. Football feeds return the whole week for any date (games de-duplicated
+  by id). Some books' lines in the feed are junk (BetMGM's NBA lines on
+  2026-12-06 were alternate lines, -18.5 at +310, total 11.5): saved as given,
+  screen anything far from the consensus when analyzing. Purpose: test early vs
+  late moves, steam, money vs bets and the best book's number once a couple of
+  months are saved (the 2026-12-06 tests: ESPN's 2023-24 multi-book lines
+  showed the best book's number 1+ point off the median winning 54-57% vs ~50%
+  at the median; per-model closing-line value this season was about 0).
   NBA Stats rules that read tonight's spread use `statsSpread`: ESPN
   pickcenter's (DraftKings) line, refreshed until tip-off and then kept,
   because a slate's line can be stale (2026-11-05 Heat @ Warriors: slate
