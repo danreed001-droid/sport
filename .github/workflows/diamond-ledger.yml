@@ -74,6 +74,11 @@ jobs:
         continue-on-error: true
         run: python scripts/archive_market.py
 
+      - name: Save how each game's betting market moves before it starts (every book, NBA/NFL/CFB/NCAAB)
+        id: marketTimeline
+        continue-on-error: true
+        run: python scripts/archive_market_timeline.py
+
       - name: Save Sports Reference's NCAAB ratings (PD/g, adjusted efficiency) for the Basketball Routine
         id: ncaabratings
         continue-on-error: true

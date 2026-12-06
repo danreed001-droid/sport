@@ -107,6 +107,69 @@ def board(date_str, tries=3):
     return out
 
 
+# --- Market timeline (archive_market_timeline.py) ---------------------------
+# Action Network's scoreboard feed for each sport, with every book it lists.
+SPORT_PATH = {"nba": "nba", "nfl": "nfl", "cfb": "ncaaf", "ncaab": "ncaab"}
+BOOKS = {"15": "Consensus", "30": "Open", "49": "Caesars NV", "68": "DraftKings", "69": "FanDuel",
+         "71": "BetRivers", "75": "BetMGM", "79": "bet365", "123": "Caesars NJ"}
+SCOREBOARD = "https://api.actionnetwork.com/web/v2/scoreboard/{}?period=game&date={}"
+
+
+def scoreboard(sport, date_str, tries=3):
+    """The raw scoreboard feed for one sport and date, or None on failure."""
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(SCOREBOARD.format(SPORT_PATH[sport], date_str.replace("-", "")),
+                                         headers={"User-Agent": "Mozilla/5.0 (Diamond Ledger)"})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                return json.load(r)
+        except Exception:
+            time.sleep(2 ** i)
+    return None
+
+
+def _imp(odds):
+    try:
+        o = float(odds)
+    except (TypeError, ValueError):
+        return 2.0
+    return 100 / (o + 100) if o > 0 else -o / (-o + 100) if o < 0 else 2.0
+
+
+def market_state(game):
+    """One game's market right now, flattened for the timeline: {"sp.<book>": [home spread, home odds, away
+    odds], "to.<book>": [total, over odds, under odds], "ml.<book>": [home odds, away odds], "pub.sp":
+    [% of spread bets on home, % of spread money on home], "pub.to": [% of bets on the over, % of money],
+    "pub.ml": [% of moneyline bets on home, % of money]} -- every book in the feed (BOOKS names them;
+    15 = consensus, 30 = opener); public splits come from the consensus book. Live lines are left out."""
+    out = {}
+    for book, mk in (game.get("markets") or {}).items():
+        ev = (mk or {}).get("event") or {}
+        def pick(kind, side, value=None):
+            # Some books list alternate lines too: the main line is the one priced closest to even.
+            xs = [x for x in ev.get(kind) or [] if not x.get("is_live") and x.get("side") == side
+                  and (value is None or x.get("value") == value)]
+            return min(xs, key=lambda x: abs(_imp(x.get("odds")) - 0.5)) if xs else {}
+        h = pick("spread", "home")
+        a = pick("spread", "away", -h["value"] if h.get("value") is not None else None)
+        if h.get("value") is not None:
+            out[f"sp.{book}"] = [h.get("value"), h.get("odds"), a.get("odds")]
+        ov = pick("total", "over")
+        un = pick("total", "under", ov.get("value"))
+        if ov.get("value") is not None:
+            out[f"to.{book}"] = [ov.get("value"), ov.get("odds"), un.get("odds")]
+        mh, ma = pick("moneyline", "home"), pick("moneyline", "away")
+        if mh.get("odds") is not None:
+            out[f"ml.{book}"] = [mh.get("odds"), ma.get("odds")]
+        if book == CONSENSUS:
+            for key, o in (("pub.sp", h), ("pub.to", ov), ("pub.ml", mh)):
+                bi = o.get("bet_info") or {}
+                t, m = (bi.get("tickets") or {}).get("percent"), (bi.get("money") or {}).get("percent")
+                if t or m:
+                    out[key] = [t or None, m or None]
+    return out
+
+
 def rlm_favorite(game):
     """The team NBA Stats rule 50 (and the Second Opinion's Market category)
     backs in a board() game, or None: 60%+ of spread bets on a 7+ point
