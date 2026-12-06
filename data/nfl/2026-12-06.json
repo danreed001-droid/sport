@@ -954,8 +954,8 @@
       "altBlowoutFavors": null,
       "altCategoryTally": "1-7",
       "altConfidence": "strong",
-      "altCorrect": null,
-      "altCover": null,
+      "altCorrect": true,
+      "altCover": true,
       "altPick": "Tampa Bay Buccaneers",
       "altReasons": [
         "Scoring margin: Tampa Bay Buccaneers \u2014 blended PD/g -1.09 vs Chargers' -4.77; no QB-change issue for either side.",
@@ -964,8 +964,8 @@
         "Motivation/Spot: Tampa Bay Buccaneers \u2014 Bucs are three games off the NFC South pace with a softer schedule ahead and need wins to stay alive, while 1-10 Los Angeles is playing out the season.",
         "Matchup splits: Los Angeles Chargers \u2014 RB Omarion Hampton (294 rush yards over his last 3 games) projects well against a Buccaneers run defense that just allowed Carolina's Chuba Hubbard 198 yards and 3 TDs."
       ],
-      "altReturn": null,
-      "altSpreadReturn": null,
+      "altReturn": 26.11,
+      "altSpreadReturn": 89.29,
       "altTrendCheck": "Los Angeles (L 10-35 at NE): no patterns fired (YPP ~4.66, passing YPA ~5.03; rush/pass ratio 33/34=0.97 just misses the \u226534 rush-attempt floor for Pattern C, and pass attempts 34 fall short of 41 for Pattern D). Tampa Bay (L 20-38 vs CAR): Pattern A 'bad beat' fires \u2014 lost by 18 (11+) with 439 total net yards (\u2265426) \u2014 favoring Tampa Bay; Patterns B/C/D do not fire (passing YPA ~7.0, only 17 rush attempts).",
       "altTrendFavors": "Tampa Bay Buccaneers",
       "away": "Los Angeles Chargers",
@@ -973,7 +973,7 @@
       "awayPDpg": -4.77,
       "awayQB": "Justin Herbert",
       "awayQBRating": null,
-      "awayScore": null,
+      "awayScore": 12.0,
       "awaySpread": 7,
       "awaySpreadOdds": -107,
       "awayYPP": 4.7,
@@ -987,7 +987,7 @@
       "homePDpg": -1.09,
       "homeQB": "Baker Mayfield",
       "homeQBRating": null,
-      "homeScore": null,
+      "homeScore": 20.0,
       "homeSpread": -7,
       "homeSpreadOdds": -112,
       "homeYPP": 5,
@@ -1065,7 +1065,8 @@
           "says": "back",
           "team": "Tampa Bay Buccaneers",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         },
         {
           "against": true,
@@ -1080,7 +1081,8 @@
           "says": "fade",
           "team": "Los Angeles Chargers",
           "unit": "ATS",
-          "weight": 0.5
+          "weight": 0.5,
+          "result": "hit"
         },
         {
           "against": true,
@@ -1095,7 +1097,8 @@
           "says": "fade",
           "team": "Los Angeles Chargers",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         }
       ],
       "thirdConfidence": "lean",
@@ -1119,15 +1122,44 @@
       ],
       "thirdReturn": null,
       "thirdSpreadReturn": null,
-      "time": "1:00 PM ET"
+      "time": "1:00 PM ET",
+      "altTrendCorrect": true,
+      "altTrendReturn": 26.11,
+      "altTrendCover": true,
+      "altTrendSpreadReturn": 89.29,
+      "altBlowoutCorrect": null,
+      "altBlowoutReturn": null,
+      "altBlowoutCover": null,
+      "altBlowoutSpreadReturn": null,
+      "nflStatsCorrect": false,
+      "nflStatsReturn": -100.0,
+      "nflStatsCover": false,
+      "nflStatsSpreadReturn": -100.0,
+      "final": true,
+      "gradedFields": [
+        "altCorrect",
+        "altCover",
+        "altReturn",
+        "altSpreadReturn",
+        "altTrendCorrect",
+        "altTrendCover",
+        "altTrendReturn",
+        "altTrendSpreadReturn",
+        "awayScore",
+        "homeScore",
+        "nflStatsCorrect",
+        "nflStatsCover",
+        "nflStatsReturn",
+        "nflStatsSpreadReturn"
+      ]
     },
     {
       "altBlowoutCheck": "Neither team won its most recent game by 17+ points (49ers won by 3, Giants won by 4), so the blowout-win regression check does not apply to this game.",
       "altBlowoutFavors": null,
       "altCategoryTally": "5-1",
       "altConfidence": "lean",
-      "altCorrect": null,
-      "altCover": null,
+      "altCorrect": true,
+      "altCover": true,
       "altPick": "San Francisco 49ers",
       "altReasons": [
         "Scoring margin: San Francisco 49ers \u2014 blended PD/g +7.08 vs Giants' -0.98; McCarthy has started 5 of New York's 11 games, so the Giants' number is discounted, and SF's own number is independently strong.",
@@ -1136,8 +1168,8 @@
         "Form: San Francisco 49ers \u2014 San Francisco's 4-game win streak came with Purdy starting most of those games; the Giants' recent run came under McCarthy, today's starter, but trails SF's form.",
         "Matchup splits: San Francisco 49ers \u2014 49ers rank 1st in the league in offensive EPA/play against a Giants defense that grades out mid-pack, with Christian McCaffrey (11 rush TD, 4 rec TD) stressing a Giants front already missing Carter."
       ],
-      "altReturn": null,
-      "altSpreadReturn": null,
+      "altReturn": 35.34,
+      "altSpreadReturn": 93.46,
       "altTrendCheck": "San Francisco (W 20-17 vs SEA, Mac Jones starting): no patterns fired (YPP ~5.13, just under Pattern B's 5.15 ceiling, but passing YPA only ~6.2, short of its 7.5 floor; rush attempts 27, too few for C/D). New York (W 34-30 at IND, J. McCarthy starting): no patterns fired (passing YPA ~11.1 clears Pattern B's floor, but overall YPP ~7.62 is well above its 5.15 ceiling so Pattern B doesn't fire; rush/pass ratio and attempts don't meet C/D).",
       "altTrendFavors": null,
       "auditNote": "Giants start J.J. McCarthy, not Jaxson Dart (on IR since Week 2); the qb-veto rested on Dart's 125.9 rating, so the Ledger now picks San Francisco (solid, PD/g gap 8.06).",
@@ -1146,12 +1178,12 @@
       "awayPDpg": 7.08,
       "awayQB": "Brock Purdy",
       "awayQBRating": 118.2,
-      "awayScore": null,
+      "awayScore": 33.0,
       "awaySpread": -6,
       "awaySpreadOdds": -107,
       "awayYPP": 6.5,
       "confidence": "solid",
-      "correct": null,
+      "correct": true,
       "gameTotal": 47.5,
       "gameTotalOverOdds": -112,
       "gameTotalUnderOdds": -107,
@@ -1160,7 +1192,7 @@
       "homePDpg": -0.98,
       "homeQB": "J.J. McCarthy",
       "homeQBRating": 84.3,
-      "homeScore": null,
+      "homeScore": 23.0,
       "homeSpread": 6,
       "homeSpreadOdds": -112,
       "homeYPP": 5.2,
@@ -1203,9 +1235,9 @@
       },
       "offGap": 58.1,
       "pick": "San Francisco 49ers",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": true,
+      "pickReturn": 35.34,
+      "pickSpreadReturn": 93.46,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -1309,7 +1341,8 @@
           "says": "fade",
           "team": "San Francisco 49ers",
           "unit": "ATS",
-          "weight": 0.5
+          "weight": 0.5,
+          "result": "miss"
         },
         {
           "against": true,
@@ -1324,7 +1357,8 @@
           "says": "fade",
           "team": "San Francisco 49ers",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         },
         {
           "against": false,
@@ -1339,7 +1373,8 @@
           "says": "fade",
           "team": "San Francisco 49ers",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         }
       ],
       "thirdConfidence": "lean",
@@ -1363,7 +1398,28 @@
       ],
       "thirdReturn": null,
       "thirdSpreadReturn": null,
-      "time": "1:00 PM ET"
+      "time": "1:00 PM ET",
+      "altTrendCorrect": null,
+      "altTrendReturn": null,
+      "altTrendCover": null,
+      "altTrendSpreadReturn": null,
+      "altBlowoutCorrect": null,
+      "altBlowoutReturn": null,
+      "altBlowoutCover": null,
+      "altBlowoutSpreadReturn": null,
+      "final": true,
+      "gradedFields": [
+        "altCorrect",
+        "altCover",
+        "altReturn",
+        "altSpreadReturn",
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickCover",
+        "pickReturn",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altBlowoutCheck": "Does not apply to either team \u2014 Washington's last game was a 10-point win (not 17+), and Tennessee's last game was a loss, not a win.",
@@ -1391,7 +1447,7 @@
       "awayPDpg": -3.5,
       "awayQB": "Jayden Daniels",
       "awayQBRating": null,
-      "awayScore": null,
+      "awayScore": 20.0,
       "awaySpread": -3.5,
       "awaySpreadOdds": -103,
       "awayYPP": 5.2,
@@ -1405,7 +1461,7 @@
       "homePDpg": -10.7,
       "homeQB": "Cam Ward",
       "homeQBRating": null,
-      "homeScore": null,
+      "homeScore": 27.0,
       "homeSpread": 3.5,
       "homeSpreadOdds": 100,
       "homeYPP": 5,
@@ -1491,7 +1547,28 @@
       ],
       "thirdReturn": null,
       "thirdSpreadReturn": null,
-      "time": "1:00 PM ET"
+      "time": "1:00 PM ET",
+      "altTrendCorrect": null,
+      "altTrendReturn": null,
+      "altTrendCover": null,
+      "altTrendSpreadReturn": null,
+      "altBlowoutCorrect": null,
+      "altBlowoutReturn": null,
+      "altBlowoutCover": null,
+      "altBlowoutSpreadReturn": null,
+      "nflStatsCorrect": true,
+      "nflStatsReturn": 186.0,
+      "nflStatsCover": true,
+      "nflStatsSpreadReturn": 100.0,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "nflStatsCorrect",
+        "nflStatsCover",
+        "nflStatsReturn",
+        "nflStatsSpreadReturn"
+      ]
     },
     {
       "altBlowoutCheck": "Does not apply to either team \u2014 both Miami and Denver lost their most recent games (neither had a win, let alone a 17+ point win).",
@@ -2044,14 +2121,14 @@
         "ml": {
           "home": [
             -198.0,
-            -289.0
+            -293.0
           ],
           "away": [
             164.0,
-            236.0
+            239.0
           ]
         },
-        "checked": "2026-12-06T20:16:28+00:00"
+        "checked": "2026-12-06T21:12:21+00:00"
       },
       "nflStatsCheck": "Rule 3: Backing Carolina Panthers: Chuba Hubbard ran for 198 yards last game (150+), and Carolina Panthers is a 7-point underdog now -- teams in this spot covered 66.7% ATS, 2017-2025 (n=39, small sample).",
       "nflStatsFavors": "Carolina Panthers",
