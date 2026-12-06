@@ -608,12 +608,12 @@
       "awayGK": "Stole Dimitrievski",
       "awayKeeperSavePct": 71.6,
       "awayMoneyline": 190,
-      "awayScore": null,
+      "awayScore": 3.0,
       "awayStriker": "Umar Sadiq",
       "awayXGpg": -0.6,
       "competition": "La Liga",
       "confidence": "draw-lean",
-      "correct": null,
+      "correct": false,
       "drawMoneyline": 180,
       "home": "Getafe",
       "homeDrawRate": 28.6,
@@ -621,11 +621,11 @@
       "homeGK": "David Soria",
       "homeKeeperSavePct": 69.1,
       "homeMoneyline": 175,
-      "homeScore": null,
+      "homeScore": 0.0,
       "homeStriker": "Enes \u00dcnal",
       "homeXGpg": -0.7,
       "pick": "Draw",
-      "pickReturn": null,
+      "pickReturn": -100.0,
       "result": null,
       "skipped": false,
       "statLines": [
@@ -662,7 +662,14 @@
           ]
         },
         "checked": "2026-12-06T13:55:41+00:00"
-      }
+      },
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickReturn"
+      ]
     },
     {
       "altCategoryTally": "Home 3 \u2013 Draw 0 \u2013 Away 1",
