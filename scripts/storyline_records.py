@@ -42,6 +42,14 @@ def which(g, team):
 
 
 def result(sport, g, e):
+    if e.get("unit") == "total":  # a totals storyline (CFB "The numbers say under"): vs the slate's total
+        line = g.get("gameTotal") if isinstance(g.get("gameTotal"), (int, float)) else e.get("line")
+        if not isinstance(line, (int, float)):
+            return None
+        pts = float(g["homeScore"]) + float(g["awayScore"])
+        if pts == line:
+            return "push"
+        return "hit" if (pts < line) == (e.get("says") == "under") else "miss"
     side = which(g, e.get("team", ""))
     if side is None:
         return None
