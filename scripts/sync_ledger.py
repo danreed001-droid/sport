@@ -56,7 +56,7 @@ REPO_OWNED_GAME_FIELDS = ("statsFavors", "statsCheck", "statsRules", "statsCorre
                           "nflStatsFavors", "nflStatsCheck", "nflStatsRules", "nflStatsCorrect", "nflStatsReturn",
                           "nflStatsCover", "nflStatsSpreadReturn",
                           "ncaabStatsFavors", "ncaabStatsCheck", "ncaabStatsRules", "ncaabStatsCorrect", "ncaabStatsReturn",
-                          "ncaabStatsCover", "ncaabStatsSpreadReturn", "statsBackfill",
+                          "ncaabStatsCover", "ncaabStatsSpreadReturn", "statsBackfill", "nflStatsBackfill",
                           "totalsLine", "totalsFavors", "totalsRules", "totalsCheck", "totalsCorrect", "totalsReturn", "totalsBackfill", "totalsLock",
                           "totalsWatch", "statsWatch", "storylines", "starterOut", "lineMove", "injuries", "probables",
                           # Live lines kept until start (nba_stats_signals.py; slate_totals.py).

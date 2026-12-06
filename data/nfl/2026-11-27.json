@@ -113,6 +113,22 @@
           "unit": "ATS",
           "weight": 1,
           "result": "hit"
+        },
+        {
+          "weight": 1,
+          "live": "0-0",
+          "key": "lucky_fav",
+          "name": "Lucky favorite",
+          "team": "Denver Broncos",
+          "says": "fade",
+          "fact": "Denver Broncos won 3 of its last 3 but was outgained in 3 of those wins (11-01 vs Kansas City Chiefs 28-24, outgained by 105 yds; 11-08 vs Carolina Panthers 26-21, outgained by 41 yds; 11-22 vs Las Vegas Raiders 38-24, outgained by 19 yds), and is a 3.5-point road favorite; Pittsburgh Steelers has no starting QB, top RB/WR/TE or left tackle out.",
+          "record": "19-9",
+          "pct": 67.9,
+          "leans": "Pittsburgh Steelers",
+          "leanPct": 67.9,
+          "against": false,
+          "unit": "ATS",
+          "backfill": true
         }
       ],
       "thirdConfidence": "strong",
@@ -146,7 +162,22 @@
       "altBlowoutCorrect": null,
       "altBlowoutReturn": null,
       "altBlowoutCover": null,
-      "altBlowoutSpreadReturn": null
+      "altBlowoutSpreadReturn": null,
+      "nflStatsFavors": "Pittsburgh Steelers",
+      "nflStatsRules": [
+        {
+          "rule": 11,
+          "name": "Back a healthy home underdog of 3+ vs. a favorite that won 2 of its last 3 while outgained (lucky favorite)",
+          "backtest": "67.9% ATS, 19-9 (2016-2025 without 2020); 2016-19 9-6, 2021-25 10-3; found after looking (the user's call, on trial)",
+          "detail": "Backing Pittsburgh Steelers: Denver Broncos won 3 of its last 3 but was outgained in 3 of those wins (11-01 vs Kansas City Chiefs 28-24, outgained by 105 yds; 11-08 vs Carolina Panthers 26-21, outgained by 41 yds; 11-22 vs Las Vegas Raiders 38-24, outgained by 19 yds), and is a 3.5-point road favorite; Pittsburgh Steelers has no starting QB, top RB/WR/TE or left tackle out. Home dogs of 3+ in this spot covered 67.9% ATS, 2016-2025 without 2020 (19-9; on trial, found after looking)."
+        }
+      ],
+      "nflStatsBackfill": true,
+      "nflStatsCheck": "Rule 11: Backing Pittsburgh Steelers: Denver Broncos won 3 of its last 3 but was outgained in 3 of those wins (11-01 vs Kansas City Chiefs 28-24, outgained by 105 yds; 11-08 vs Carolina Panthers 26-21, outgained by 41 yds; 11-22 vs Las Vegas Raiders 38-24, outgained by 19 yds), and is a 3.5-point road favorite; Pittsburgh Steelers has no starting QB, top RB/WR/TE or left tackle out. Home dogs of 3+ in this spot covered 67.9% ATS, 2016-2025 without 2020 (19-9; on trial, found after looking).",
+      "nflStatsCorrect": true,
+      "nflStatsReturn": 188.0,
+      "nflStatsCover": true,
+      "nflStatsSpreadReturn": 90.91
     }
   ],
   "scoredAt": "2026-11-28T08:28:16.432806+00:00"

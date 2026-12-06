@@ -57,7 +57,7 @@ from zoneinfo import ZoneInfo
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from lib import storyline_live  # noqa: E402
-from lib import espn, manual, store  # noqa: E402
+from lib import espn, manual, nfl_lucky_fav, store  # noqa: E402
 from lib.dates import today_et_str  # noqa: E402
 from score_slate import _same_team  # noqa: E402
 
@@ -108,6 +108,13 @@ STORIES = {
                   "won its last game while being penalized 40+ more yards than the opponent"),
     "flag_help": ("Help from the flags", "fade", (156, 119),
                   "won its last game while the opponent was penalized 40+ more yards"),
+    # 2026-12-06, the user's ask (their Browns +10 pick vs the Bengals): a road
+    # favorite that won 2+ of its last 3 while outgained in those wins, vs a
+    # home underdog of 3+ with no important player out. nflverse 2016-2025
+    # without 2020 (a shorter span than the rest), 19-9 for the fade; also NFL
+    # Stats rule 11. Details in lib/nfl_lucky_fav.py.
+    "lucky_fav": ("Lucky favorite", "fade", (19, 9),
+                  "a road favorite that won 2+ of its last 3 while outgained, vs a healthy home underdog of 3+"),
 }
 
 CODE = {"Arizona Cardinals": "ARI", "Atlanta Falcons": "ATL", "Baltimore Ravens": "BAL", "Buffalo Bills": "BUF",
@@ -483,6 +490,9 @@ def storylines_for(session, games, date_str, g):
         line = None if hs is None else (hs if is_home else -hs)
         out += team_side(session, date_str, today["week"], team, opp, is_home, prior, oprior, nxt, line, kick,
                          g.get("homeQB" if is_home else "awayQB"))
+    lucky = nfl_lucky_fav.check(session, date_str, g)
+    if lucky:
+        out.append(entry("lucky_fav", away, home, lucky["fact"]))
     # A story that points at both teams in one game says nothing: drop it
     # (the backtest skipped those games).
     sides = {}

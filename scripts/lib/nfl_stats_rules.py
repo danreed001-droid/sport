@@ -15,6 +15,7 @@ RULE_NAMES = {
     6: "Fade a team that gained 500+ yards, 300+ of them passing, last game",
     9: "Fade a team after a game with both a 100-yard rusher and a 350-yard passer",
     10: "Bet on the ATS record catching up: back a winning team covering under 40%, fade a losing team covering 60%+",
+    11: "Back a healthy home underdog of 3+ vs. a favorite that won 2 of its last 3 while outgained (lucky favorite)",
 }
 RULE_BACKTEST = {
     1: "64.7% ATS, n=116; held-out 2024-25: 26-11",
@@ -25,6 +26,7 @@ RULE_BACKTEST = {
     6: "60.0% ATS, n=115 (2017-2025); 2017-21 59.8%, 2022-25 60.7%; only losing season 2021 (7-8)",
     9: "83.3% ATS, n=24 (2017-2025); 2017-21 14-4, 2022-25 6-0; no losing season (small sample)",
     10: "back side 66.7% ATS (n=78), fade side 61.9% (n=147), 2017-2025; no losing season either way",
+    11: "67.9% ATS, 19-9 (2016-2025 without 2020); 2016-19 9-6, 2021-25 10-3; found after looking (the user's call, on trial)",
 }
 # A pick two or more rules agree on ("stacked"), from replaying all the
 # rules together on 2017-2025 (without 2023): one-rule picks went 60.0%.

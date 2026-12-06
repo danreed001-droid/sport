@@ -1020,6 +1020,26 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   each storyline was kept for leaning. Best NBA pairs (20+ games, in-sample):
   ghost town + quiet giant 19-6, payback + prodigal 18-6, schedule loss +
   second battle 56-37.
+- **NFL Stats rule 11 / storyline "Lucky favorite"** (2026-12-06, the user's call
+  after their Browns +10 pick: "add it as a storyline ... and NFL Stats"):
+  back a home underdog of 3+ when the road favorite won 2+ of its last 3 games
+  while gaining fewer yards than the opponent in those wins, and the home team
+  has no important player Out/Doubtful (QB1, RB1, WR1, TE1 by usage over its
+  last 4 games from data/raw/nfl_player_box.json; starting LT from ESPN's depth
+  chart, remembered 16 days in data/raw/nfl_left_tackles.json). One check,
+  `lib/nfl_lucky_fav.py`, feeds both. Backtest (nflverse 2016-2025 without
+  2020: play-by-play yards, injury reports, depth charts, closing spreads):
+  19-9 (67.9%), 2016-19 9-6, 2021-25 10-3, spread 7+ 5-1. Found after trying
+  many versions, so optimistic. What the test showed: the favorite's own
+  injuries added nothing (priced); "outgained in 2 of 3" with only one of them a
+  win (the Bengals' spot that day) was 15-15; a road dog vs the same favorites
+  21-32; a home dog under 3 1-8. Injuries come from the game's `injuries`
+  (starter_out.py, which runs after NFL Stats in the scoring run, so the
+  previous hour's report); unknown = no pick. Rule 11 is added only before
+  kickoff (`started` from ESPN's scoreboard) and kept after. Backfilled 2026
+  (`nfl_stats_signals.py --backfill-lucky DATE...`, `nfl_storylines.py
+  --only=lucky_fav`): 11-27 Broncos @ Steelers (Steelers 27-5); games before
+  11-19 have no saved injuries, so none there. `nflStatsBackfill` marks it.
 - NBA and NFL Stats only pick regular-season games, and NBA Stats only reads
   the current season's games from the growing scores archive.
 - `curl_cffi` is pinned in `requirements.txt`; bump it deliberately.
