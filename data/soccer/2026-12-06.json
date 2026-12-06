@@ -507,12 +507,12 @@
       "awayGK": "Thibaut Courtois",
       "awayKeeperSavePct": 76,
       "awayMoneyline": -200,
-      "awayScore": null,
+      "awayScore": 1.0,
       "awayStriker": "Kylian Mbapp\u00e9",
       "awayXGpg": null,
       "competition": "La Liga",
       "confidence": "solid",
-      "correct": null,
+      "correct": false,
       "drawMoneyline": 370,
       "home": "Athletic Club",
       "homeDrawRate": 30.8,
@@ -520,11 +520,11 @@
       "homeGK": "Unai Sim\u00f3n",
       "homeKeeperSavePct": 71.7,
       "homeMoneyline": 475,
-      "homeScore": null,
+      "homeScore": 1.0,
       "homeStriker": "I\u00f1aki Williams",
       "homeXGpg": null,
       "pick": "Real Madrid",
-      "pickReturn": null,
+      "pickReturn": -100.0,
       "result": null,
       "skipped": false,
       "statLines": [
@@ -561,7 +561,14 @@
           ]
         },
         "checked": "2026-12-06T14:53:20+00:00"
-      }
+      },
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickReturn"
+      ]
     },
     {
       "altCategoryTally": "Home 0 \u2013 Draw 2 \u2013 Away 1",
