@@ -2,7 +2,7 @@
   "date": "2026-12-05",
   "weekday": "Saturday",
   "sport": "cfb",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-05T13:00:00-05:00",
   "games": [
     {
@@ -91,12 +91,7 @@
           ]
         },
         "checked": "2026-12-05T14:32:51+00:00"
-      },
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      }
     },
     {
       "altBlowoutCheck": "Georgia's last game was a 63-pt win over Georgia Tech (CBS box: 600 net yds, 327 pass/37 att, 42 rush att): (1) padded-win FALSE (led 35-0 at half, dominant from the opening whistle, no reported turnover margin), (2) market TRUE (Georgia favored -9.5 today), (3) opponent-defense FALSE (Texas ranks 34th takeaways, 8th scoring D, 28th pass D), (4) run-heavy TRUE (42 rush att >=33), (5) turnover-prone FALSE (Stockton has 4 INT on 269 attempts, not an alarming rate). 2/5 - does not fire. Note: Georgia Tech was a clearly overmatched opponent in this game (162 total yards allowed), so even the categories that hit reflect a lopsided mismatch more than a true 'padded/lucky' win. Texas's last win was only by 10 points (16-6 over Texas A&M), under the 17-point threshold, so the blowout check does not apply to Texas.",
@@ -182,28 +177,15 @@
           ]
         },
         "checked": "2026-12-05T21:11:28+00:00"
-      },
-      "final": true,
-      "gradedFields": [
-        "altCorrect",
-        "altCover",
-        "altReturn",
-        "altSpreadReturn",
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickCover",
-        "pickReturn",
-        "pickSpreadReturn"
-      ]
+      }
     },
     {
       "altBlowoutCheck": "Indiana's last game was a 27-pt win over Purdue (41-14, CBS box: 418 net yds, 284 pass/22 att, 31 rush att): (1) padded-win TRUE (forced 2 Purdue INTs for a +2 takeaway margin with 0 Indiana turnovers, even though the 13-0 halftime lead already exceeded one score), (2) market TRUE (Indiana favored -14 today), (3) opponent-defense TRUE (UCLA ranks #1 nationally in takeaways forced, 2.7/game), (4) run-heavy FALSE (31 rush att <33), (5) turnover-prone FALSE (Hoover has just 2 INT on 206 attempts). 3/5 - FIRES: +6 to UCLA. UCLA's last game was a loss, so its own blowout-win check doesn't apply.",
       "altBlowoutCorrect": null,
-      "altBlowoutCover": null,
+      "altBlowoutCover": true,
       "altBlowoutFavors": "UCLA",
       "altBlowoutReturn": null,
-      "altBlowoutSpreadReturn": null,
+      "altBlowoutSpreadReturn": 92.59,
       "altCategoryTally": "6-6",
       "altConfidence": "pass",
       "altCorrect": null,
@@ -231,7 +213,7 @@
       "awayQB": "Josh Hoover",
       "awayQBEff": 164.2,
       "awayRank": 10,
-      "awayScore": null,
+      "awayScore": 31.0,
       "awaySpread": -14,
       "awaySpreadOdds": -110,
       "awayYPP": 6.6,
@@ -243,7 +225,7 @@
       "homeQB": "Ty Dieffenbach",
       "homeQBEff": 149.4,
       "homeRank": 15,
-      "homeScore": null,
+      "homeScore": 21.0,
       "homeSpread": 14,
       "homeSpreadOdds": -108,
       "homeYPP": 5.9,
@@ -262,5 +244,6 @@
       ],
       "time": "8:00 PM ET"
     }
-  ]
+  ],
+  "scoredAt": "2026-12-06T05:27:29.346083+00:00"
 }
