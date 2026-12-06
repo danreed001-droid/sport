@@ -479,11 +479,15 @@ def season_record(sport, date_str, team):
     """A team's record this season going into date_str (finals in data/raw/schedule/<sport>.json from
     H2H_START, postseason included): "W-L", soccer "W-D-L" across every saved competition; None when
     it has no finished game yet."""
-    start, w, d, l, n = H2H_START.get(sport, "0000"), 0, 0, 0, 0
+    start, w, d, l, n, known = H2H_START.get(sport, "0000"), 0, 0, 0, 0, False
     for day, rows in _sched_rows(sport):
-        if day < start or day >= date_str:
+        if day < start:
+            continue
+        if day >= date_str:
+            known = known or any(team in (r[0], r[1]) for r in rows)
             continue
         for r in rows:
+            known = known or team in (r[0], r[1])
             if len(r) < 7 or r[5] is None or r[6] is None or team not in (r[0], r[1]):
                 continue
             mine, theirs = (r[5], r[6]) if r[0] == team else (r[6], r[5])
@@ -495,8 +499,44 @@ def season_record(sport, date_str, team):
             else:
                 d += 1
     if not n:
-        return None
+        return ("0-0-0" if sport == "soccer" else "0-0") if known else None   # first game of its season
     return f"{w}-{d}-{l}" if sport == "soccer" else f"{w}-{l}" + (f"-{d}" if d else "")
+
+
+def _loose_fit(full, short):
+    """_name_fit, plus 0.5 when a 5+ letter word starts the same in both names ("Hamburg SV" /
+    "Hamburger SV"): soccer clubs are spelled differently by our slates and ESPN."""
+    f = _name_fit(full, short)
+    if f:
+        return f
+    import re
+    wa = [w for w in re.findall(r"[a-z]+", full.lower()) if len(w) >= 5]
+    wb = [w for w in re.findall(r"[a-z]+", short.lower()) if len(w) >= 5]
+    return 0.5 if any(x[:5] == y[:5] for x in wa for y in wb) else 0
+
+
+def _record_names(sport, date_str, away, home):
+    """ESPN's names for a slate game's two teams, for season_record: the schedule game that date (or a
+    day either side) that fits both names best, either way round (a neutral-site title game can be
+    listed the other way: 2026-12-05 Indiana @ UCLA, ESPN UCLA @ Indiana); else the slate's names."""
+    from datetime import date as _date, timedelta as _td
+    best, fit = (away, home), 0
+    try:
+        d0 = _date.fromisoformat(date_str)
+    except (TypeError, ValueError):
+        return best
+    if not away or not home:
+        return best
+    days = {(d0 + _td(days=k)).isoformat() for k in (-1, 0, 1)}
+    for d, rows in _sched_rows(sport):
+        if d not in days:
+            continue
+        for r in rows:
+            for a_, h_ in ((r[0], r[1]), (r[1], r[0])):
+                fa, fh = _loose_fit(a_, away), _loose_fit(h_, home)
+                if fa and fh and fa + fh + (0.1 if d == date_str else 0) > fit:
+                    best, fit = (a_, h_), fa + fh + (0.1 if d == date_str else 0)
+    return best
 
 
 def _name_fit(full, short):
@@ -1080,7 +1120,7 @@ def slate_payload(all_docs, mypicks, slate_date, with_rosters=True):
                 row["id"] = game_id(sport, date_str, g)
                 row["final"] = is_final(doc, g)
                 # Each team's record going into the game (the card's team rows; the user's ask).
-                fa, fh = resolve_teams(sport, date_str, g.get("away"), g.get("home"))
+                fa, fh = _record_names(sport, date_str, g.get("away"), g.get("home"))
                 row["awayRec"], row["homeRec"] = season_record(sport, date_str, fa), season_record(sport, date_str, fh)
                 venue = neutral_of(sport, date_str, g.get("away"), g.get("home"))
                 if venue is not None or g.get("neutral"):
