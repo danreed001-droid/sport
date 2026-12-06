@@ -475,6 +475,30 @@ def _sched_rows(sport):
     return _SCHED[sport]
 
 
+def season_record(sport, date_str, team):
+    """A team's record this season going into date_str (finals in data/raw/schedule/<sport>.json from
+    H2H_START, postseason included): "W-L", soccer "W-D-L" across every saved competition; None when
+    it has no finished game yet."""
+    start, w, d, l, n = H2H_START.get(sport, "0000"), 0, 0, 0, 0
+    for day, rows in _sched_rows(sport):
+        if day < start or day >= date_str:
+            continue
+        for r in rows:
+            if len(r) < 7 or r[5] is None or r[6] is None or team not in (r[0], r[1]):
+                continue
+            mine, theirs = (r[5], r[6]) if r[0] == team else (r[6], r[5])
+            n += 1
+            if mine > theirs:
+                w += 1
+            elif mine < theirs:
+                l += 1
+            else:
+                d += 1
+    if not n:
+        return None
+    return f"{w}-{d}-{l}" if sport == "soccer" else f"{w}-{l}" + (f"-{d}" if d else "")
+
+
 def _name_fit(full, short):
     """How well ESPN's full team name fits a slate's name: 3 exact, 2 the slate
     name plus a one-word mascot (or a known two-word one), 1 a looser match, 0 none.
@@ -1055,6 +1079,9 @@ def slate_payload(all_docs, mypicks, slate_date, with_rosters=True):
                 row = {k: g.get(k) for k in SLATE_FIELDS}
                 row["id"] = game_id(sport, date_str, g)
                 row["final"] = is_final(doc, g)
+                # Each team's record going into the game (the card's team rows; the user's ask).
+                fa, fh = resolve_teams(sport, date_str, g.get("away"), g.get("home"))
+                row["awayRec"], row["homeRec"] = season_record(sport, date_str, fa), season_record(sport, date_str, fh)
                 venue = neutral_of(sport, date_str, g.get("away"), g.get("home"))
                 if venue is not None or g.get("neutral"):
                     row["neutral"] = True

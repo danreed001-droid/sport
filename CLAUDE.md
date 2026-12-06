@@ -824,6 +824,7 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   Stamford Bridge, so those aren't caught). Soccer cards say "Not at X's usual
   ground · venue" and keep Away/Home. The pick log (`nuTag`) and the results
   page tag those games too (`tag_neutral` in build_site.py: `nu` = venue).
+- **Team records and odds on cards** (2026-12-06, the user's ask): each team row in `matchupHeader` shows its record this season going into the game (`awayRec`/`homeRec` on payload games from `season_record` in build_site.py: finals in data/raw/schedule/<sport>.json from H2H_START, postseason included; soccer W-D-L over every saved competition) and its chance to win by the moneylines with the bookmaker's cut taken out (`oddsWin`; soccer splits all three and adds the draw's % to the Draw line before kickoff).
 - **Jump bar** (2026-11-22, the user's ask for a way to move between sections):
   a sticky strip under the top bar (`.jumpstrip`, `renderJump`/`jumpSync` in
   site/index.html; on a phone only the strip sticks, the top bar scrolls away)

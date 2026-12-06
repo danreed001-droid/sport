@@ -280,6 +280,9 @@ details.tv table{min-width:0;}
 .mu-name{font-family:'Big Shoulders Display',sans-serif;font-size:20px;font-weight:700;line-height:1.05;min-width:0;}
 .mu-name .ha{display:block;font-family:'IBM Plex Mono',monospace;font-size:9.5px;font-weight:500;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;}
 .mu-row.lost .mu-name,.mu-row.lost .mu-score{opacity:.55;}
+.mu-name .mu-rec{display:block;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;color:var(--muted);margin-top:2px;letter-spacing:0;}
+.mu-name .mu-rec b{color:var(--ink);font-weight:600;}
+.mu-name .mu-rec .odds{margin-left:8px;}
 .mu-score{font-family:'Big Shoulders Display',sans-serif;font-size:24px;font-weight:800;min-width:2ch;text-align:right;}
 .mu-line{font-family:'IBM Plex Mono',monospace;font-size:12px;text-align:right;white-space:nowrap;display:flex;gap:6px;justify-content:flex-end;}
 .mu-line .sp{background:var(--surface-2);border:1px solid var(--rule);border-radius:6px;padding:2px 7px;font-weight:600;color:var(--ink);}
@@ -1912,15 +1915,30 @@ footer b{color:var(--ink);}
   }
   // neutral-site tag for pick-log rows (build_site.py tag_neutral: "nu" = venue)
   function nuTag(p){ return p.nu == null ? '' : ' <span class="nutag" title="'+esc(p.s === 'soccer' ? 'Not at the home club\'s usual ground' : 'Neutral site')+(p.nu ? ': '+p.nu : '')+'">'+(p.s === 'soccer' ? 'away from home ground' : 'neutral site')+'</span>'; }
+  // Each team's chance to win by the moneylines, with the bookmaker's cut taken out (soccer: all three).
+  function oddsWin(g){
+    var f = function(o){ return num(o) ? (o>0 ? 100/(o+100) : -o/(-o+100)) : null; };
+    var a = f(g.awayMoneyline), h = f(g.homeMoneyline), d = f(g.drawMoneyline);
+    if(a==null || h==null) return null;
+    var t = a + h + (d||0);
+    return {away:a/t, home:h/t, draw:d!=null ? d/t : null};
+  }
   function matchupHeader(sport, g, who){
-    var hasScore = num(g.awayScore) && num(g.homeScore);
+    var hasScore = num(g.awayScore) && num(g.homeScore), ow = oddsWin(g);
+    var recOdds = function(side){
+      var rec = side==='away' ? g.awayRec : g.homeRec, p = ow ? ow[side] : null;
+      if(!rec && p==null) return '';
+      return '<span class="mu-rec">'+(rec ? '<span title="Record this season going into the game'+(sport==='soccer' ? ' (W-D-L, every saved competition)' : '')+'"><b>'+esc(rec)+'</b></span>' : '')
+        + (p!=null ? '<span class="odds" title="Chance to win by the moneylines, the bookmaker\'s cut taken out">'+Math.round(p*100)+'% to win</span>' : '')+'</span>';
+    };
     var row = function(side){
       var team = side==='away' ? g.away : g.home;
       var sp = side==='away' ? g.awaySpread : g.homeSpread, ml = side==='away' ? g.awayMoneyline : g.homeMoneyline;
       var sc = side==='away' ? g.awayScore : g.homeScore, other = side==='away' ? g.homeScore : g.awayScore;
       var lost = g.final && hasScore && sc < other;
       return '<div class="mu-row'+(lost?' lost':'')+'">'+teamBadge(team)
-        + '<div class="mu-name"><span class="ha'+(g.neutral && sport !== 'soccer' ? ' neu' : '')+'">'+(g.neutral && sport !== 'soccer' ? 'Neutral' : side==='away'?'Away':'Home')+'</span>'+esc(team)+'</div>'
+        + '<div class="mu-name"><span class="ha'+(g.neutral && sport !== 'soccer' ? ' neu' : '')+'">'+(g.neutral && sport !== 'soccer' ? 'Neutral' : side==='away'?'Away':'Home')+'</span>'+esc(team)
+        + recOdds(side)+'</div>'
         + (hasScore ? '<div class="mu-score">'+sc+'</div>'
           : '<div class="mu-line">'+(num(sp) ? '<span class="sp">'+sgn(sp)+'</span>' : '')+(num(ml) ? '<span class="ml">'+sgn(ml)+'</span>' : '')+'</div>')
         + '</div>';
@@ -1928,7 +1946,7 @@ footer b{color:var(--ink);}
     var lines = hasScore ? '<div class="lines">'+lineText(g)+'</div>' : '';
     var hand = g.manualFields && g.manualFields.length ? '<span class="handnote" title="Entered on the Enter data by hand page">\u270e hand-entered: '+esc(manualLabel(g.manualFields))+'</span>' : '';
     return '<div class="mu"><div class="mu-rows">'+row('away')+row('home')
-      + (num(g.drawMoneyline) && !hasScore ? '<div class="mu-draw">Draw '+sgn(g.drawMoneyline)+'</div>' : '')+'</div>'
+      + (num(g.drawMoneyline) && !hasScore ? '<div class="mu-draw">Draw '+sgn(g.drawMoneyline)+(ow && ow.draw!=null ? ' · '+Math.round(ow.draw*100)+'%' : '')+'</div>' : '')+'</div>'
       + '<div class="mu-meta"><span class="mu-status'+(g.final?' final':'')+'">'+(g.final ? 'Final' : esc(g.time||''))+'</span>'+(g.neutral ? (sport === 'soccer' ? '<span class="neusite" title="Not the home club\'s usual ground this season (the venue of most of its home matches)">Not at '+esc(teamAbbr(g.home))+'\'s usual ground'+(g.venue ? ' \u00b7 '+esc(g.venue) : '')+'</span>' : '<span class="neusite" title="ESPN lists this as a neutral-site game; the slate\'s away/home order is only nominal">Neutral site'+(g.venue ? ' \u00b7 '+esc(g.venue) : '')+'</span>') : '')+lines+hand+'</div></div>'
       + (who ? '<div style="margin-top:-6px">'+who+'</div>' : '');
   }
