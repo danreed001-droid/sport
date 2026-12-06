@@ -1109,7 +1109,7 @@ Dashboard numbers all come from one calculation: `belongs` / `outcome` / `summar
 `seriesFor` in `site/index.html` count over/unders (NBA Totals in NBA Stats, your O/U
 in You; `TOTALS_OF`) in the tiles, sparklines, running-profit and win-rate lines,
 by-sport bars and every table, so they can't disagree (2026-11-08: tiles had them,
-charts didn't). The agreement table is side picks only. Plays you made after the
+charts didn't). Each tile also has a slate row (`slateStats`, 2026-12-06, the user's ask): "Slates +/-" = game days that finished in profit vs at a loss (even days a third number), then the latest slate with graded plays in the view and its record and $ (from `seriesFor`'s per-day `dsum`, so the range, league, model and market filters apply). The agreement table is side picks only. Plays you made after the
 game started carry `lt`; nothing on the pages uses it now.
 
 Over/under picks: each game's pick row also has Over / Under buttons at the

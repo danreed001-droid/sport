@@ -200,6 +200,7 @@ section.emptyleague .sec-p{margin-bottom:0;}
 .kpi-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;border-top:1px solid var(--rule);padding-top:9px;}
 .kpi-stats div{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;font-family:'IBM Plex Mono',monospace;}
 .kpi-stats b{display:block;font-size:14px;color:var(--ink);letter-spacing:0;text-transform:none;font-family:'Work Sans',sans-serif;margin-top:1px;}
+.kpi-stats.kpi-slates{border-top:1px dashed var(--rule);margin-top:8px;}
 .kpi-note{font-size:11px;color:var(--muted);}
 .kpi-tot{margin-top:2px;}
 .agcard{margin-top:12px;}
@@ -963,19 +964,20 @@ footer b{color:var(--ink);}
     list.forEach(function(p){ if(!(DASH.market==='ml' && DASH.mlCutoff && p.x) && outcome(p).r && dates.indexOf(p.d)<0) dates.push(p.d); });
     dates.sort();
     var out = (who || WHO).map(function(w){
-      var cum = 0, wins = 0, n = 0, any = false, prof = [], rate = [], day = [];
+      var cum = 0, wins = 0, n = 0, any = false, prof = [], rate = [], day = [], dsum = [];
       dates.forEach(function(d){
-        var dw = 0, dl = 0, dp = 0;
+        var dw = 0, dl = 0, dp = 0, dv = 0, dpr = 0;
         list.forEach(function(p){
           if(!belongs(p, w.k) || p.d!==d || (DASH.market==='ml' && DASH.mlCutoff && p.x)) return;
           var o = outcome(p);
-          if(num(o.v)){ cum += o.v; any = true; }
+          if(num(o.v)){ cum += o.v; any = true; dv += o.v; dpr++; }
           if(o.r==='W'){ wins++; n++; dw++; } else if(o.r==='L'){ n++; dl++; } else if(o.r==='P') dp++;
           if(o.r) any = true;
         });
         prof.push(any ? cum : null); rate.push(n ? wins/n*100 : null); day.push(dw+'-'+dl+(dp?'-'+dp:''));
+        dsum.push(dw+dl+dp ? {w:dw, l:dl, p:dp, v:dv, priced:dpr} : null);
       });
-      return {k:w.k, label:w.label, short:w.short, c:w.c, prof:prof, rate:rate, day:day, any:any};
+      return {k:w.k, label:w.label, short:w.short, c:w.c, prof:prof, rate:rate, day:day, dsum:dsum, any:any};
     });
     return {dates:dates, series:out};
   }
@@ -1308,6 +1310,18 @@ footer b{color:var(--ink);}
         }).join('') + '</tbody>' : '';
   }
 
+  // Each tile's slate record (the user's ask): slates (game dates) that finished up, down or even on
+  // the graded plays in this view, and the most recent slate's record and profit.
+  function slateStats(dates, dsum){
+    var up = 0, down = 0, even = 0, last = -1;
+    (dsum || []).forEach(function(x, i){ if(!x) return; last = i; if(!x.priced) return; if(x.v > 0.005) up++; else if(x.v < -0.005) down++; else even++; });
+    if(last < 0) return '';
+    var L = dsum[last];
+    return '<div class="kpi-stats kpi-slates"><div title="Slates (game days) that finished in profit - at a loss - even">Slates +/−<b>'+up+'-'+down+(even?'-'+even:'')+'</b></div>'
+      + '<div title="The most recent slate with graded plays in this view">'+esc(fmtDay(dates[last]))+'<b>'+L.w+'-'+L.l+(L.p?'-'+L.p:'')+'</b></div>'
+      + '<div>'+esc(fmtDay(dates[last]))+' $<b class="'+(L.priced?cls(L.v):'flat')+'">'+(L.priced?money(L.v):'—')+'</b></div></div>';
+  }
+
   function renderDash(){
     if(!document.getElementById('dashboard')) return;
     var list = filteredPlays(), mk = DASH.market==='ats' ? 'against the spread' : 'on the moneyline';
@@ -1326,6 +1340,7 @@ footer b{color:var(--ink);}
       return '<div class="kpi"><div class="kpi-h"><i class="key" style="background:'+w.c+'"></i><b>'+w.label+'</b><span>'+w.role+'</span></div>'
         + '<div class="kpi-main"><div class="kpi-fig '+(a.priced?cls(a.profit):'flat')+'">'+(a.priced?money(a.profit):'—')+'<small>profit '+mk+'</small></div>'+sparkSvg(ser.series[i].prof, w.c)+'</div>'
         + '<div class="kpi-stats"><div>Record<b>'+recText(a)+'</b></div><div>Win %<b>'+(n?pct(a.w,n):'—')+'</b></div><div>ROI<b class="'+(r==null?'flat':cls(r))+'">'+(r==null?'—':(r>0?'+':'')+r+'%')+'</b></div></div>'
+        + slateStats(ser.dates, ser.series[i].dsum)
         + note + (t.n ? '<div class="kpi-note">Includes '+t.n+' over/under pick'+(t.n===1?'':'s')+' ('+t.w+'-'+t.l+(t.p?'-'+t.p:'')+', '+money(t.v)+'); they count in both the spread and moneyline views, in the charts and the tables too.</div>' : '')
         + (a.prop && a.prop.n ? '<div class="kpi-note">Includes '+a.prop.n+' prop'+(a.prop.n===1?'':'s')+' (player &amp; team: '+a.prop.w+'-'+a.prop.l+(a.prop.p?'-'+a.prop.p:'')+', '+money(a.prop.v)+'), counted like your over/unders.</div>' : '') + '</div>';
     }).join('');
