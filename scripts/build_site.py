@@ -1177,6 +1177,17 @@ def build():
                     play = {"d": date_str, "s": sport, "w": who, "t": tier,
                             "g": f"{g.get('away')} @ {g.get('home')}", "k": team_for(g, side),
                             "sp": ln["spread"], "mo": ln["moneyline"]}
+                    # The other outcomes' prices, so the page can turn odds into a no-vig win chance:
+                    # "mx" the other side's moneyline (soccer: the other two results), "so"/"so2" the
+                    # spread odds on this side and the other.
+                    others = [o for o in ("away", "home", "draw") if o != side and (o != "draw" or sport == "soccer")]
+                    mx = [gv.get(f"{o}Moneyline") for o in others]
+                    if all(isinstance(v, (int, float)) for v in mx):
+                        play["mx"] = mx
+                    if side != "draw":
+                        so, so2 = ln.get("spreadOdds"), gv.get(f"{'home' if side == 'away' else 'away'}SpreadOdds")
+                        if isinstance(so, (int, float)) and isinstance(so2, (int, float)):
+                            play["so"], play["so2"] = so, so2
                     if play_rules:
                         play["rr"] = play_rules
                     if who == "mine":

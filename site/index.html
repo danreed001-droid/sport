@@ -944,8 +944,31 @@ footer b{color:var(--ink);}
     if(p.w==='totals' || p.w==='mytotal' || p.w==='nfltotals' || p.w==='ncaabtotals' || p.w==='myprop') return {r:p.tr, v:p.tp};
     return DASH.market==='ats' ? {r:p.a, v:p.ap} : {r:p.m, v:p.mp};
   }
+  // A pick's chance of winning by its odds, with the bookmaker's cut taken out: the spread odds on
+  // both sides (spread view), the moneylines of every outcome (moneyline view; soccer's three), and
+  // 50% for over/unders and props (their other side isn't saved). null when the price isn't known.
+  function impl(o){ return o>0 ? 100/(o+100) : o<0 ? -o/(-o+100) : null; }
+  function oddsChance(p){
+    if(p.tr!==undefined) return 0.5;
+    if(DASH.market==='ats'){ var s1 = impl(p.so), s2 = impl(p.so2); return s1!=null && s2!=null ? s1/(s1+s2) : 0.5; }
+    var m = impl(p.mo); if(m==null) return null;
+    if(p.mx && p.mx.length){ var t = m; for(var i=0;i<p.mx.length;i++){ var x = impl(p.mx[i]); if(x==null) return null; t += x; } return m/t; }
+    return m/(p.s==='soccer' ? 1.06 : 1.045);
+  }
+  function normCdf(z){ var t = 1/(1+0.2316419*Math.abs(z)), d = 0.3989423*Math.exp(-z*z/2),
+    q = d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274)))); return z>0 ? 1-q : q; }
+  // Each tile's odds row (the user's ask): the record the odds expected, wins above or below it, and
+  // the chance of doing at least this well if every pick won only as often as its odds said.
+  function oddsStats(a){
+    var o = a.odds; if(!o || !o.n) return '';
+    var diff = o.w - o.e, luck = o.v>0 ? 1 - normCdf((o.w - 0.5 - o.e)/Math.sqrt(o.v)) : null;
+    var lt = luck==null ? '—' : luck<0.001 ? '<0.1%' : luck>0.999 ? '>99.9%' : (Math.round(luck*1000)/10)+'%';
+    return '<div class="kpi-stats kpi-slates"><div title="The win-loss record the odds expected on these '+o.n+' decided picks (the bookmaker\'s cut taken out)">Odds said<b>'+Math.round(o.e)+'-'+(o.n-Math.round(o.e))+'</b></div>'
+      + '<div title="Wins above (+) or below (−) what the odds expected">Vs odds<b class="'+cls(diff)+'">'+(diff>0?'+':diff<0?'−':'')+Math.abs(Math.round(diff*10)/10)+' W</b></div>'
+      + '<div title="Chance of winning at least this many if every pick won only as often as its odds said">Luck chance<b>'+lt+'</b></div></div>';
+  }
   function summarize(list, who){
-    var a = {w:0,l:0,p:0,profit:0,priced:0,staked:0,dogs:0,late:0,tot:{n:0,w:0,l:0,p:0,v:0},prop:{n:0,w:0,l:0,p:0,v:0}};
+    var a = {w:0,l:0,p:0,profit:0,priced:0,staked:0,dogs:0,late:0,tot:{n:0,w:0,l:0,p:0,v:0},prop:{n:0,w:0,l:0,p:0,v:0},odds:{n:0,w:0,e:0,v:0}};
     list.forEach(function(p){
       if(!belongs(p, who)) return;
       var isProp = p.w === 'myprop', isTot = p.w !== who && !isProp;
@@ -954,6 +977,7 @@ footer b{color:var(--ink);}
       var o = outcome(p);
       if(o.r==='W') a.w++; else if(o.r==='L') a.l++; else if(o.r==='P') a.p++;
       if(num(o.v)){ a.profit += o.v; a.priced++; a.staked += num(p.u) ? p.u : 1; }
+      if(o.r==='W' || o.r==='L'){ var q = oddsChance(p); if(q!=null){ a.odds.n++; a.odds.e += q; a.odds.v += q*(1-q); if(o.r==='W') a.odds.w++; } }
       if(isTot && o.r){ a.tot.n++; if(o.r==='W') a.tot.w++; else if(o.r==='L') a.tot.l++; else a.tot.p++; a.tot.v += num(o.v) ? o.v : 0; }
       if(p.lt && o.r) a.late++;
     });
@@ -1340,7 +1364,7 @@ footer b{color:var(--ink);}
       return '<div class="kpi"><div class="kpi-h"><i class="key" style="background:'+w.c+'"></i><b>'+w.label+'</b><span>'+w.role+'</span></div>'
         + '<div class="kpi-main"><div class="kpi-fig '+(a.priced?cls(a.profit):'flat')+'">'+(a.priced?money(a.profit):'—')+'<small>profit '+mk+'</small></div>'+sparkSvg(ser.series[i].prof, w.c)+'</div>'
         + '<div class="kpi-stats"><div>Record<b>'+recText(a)+'</b></div><div>Win %<b>'+(n?pct(a.w,n):'—')+'</b></div><div>ROI<b class="'+(r==null?'flat':cls(r))+'">'+(r==null?'—':(r>0?'+':'')+r+'%')+'</b></div></div>'
-        + slateStats(ser.dates, ser.series[i].dsum)
+        + slateStats(ser.dates, ser.series[i].dsum) + oddsStats(a)
         + note + (t.n ? '<div class="kpi-note">Includes '+t.n+' over/under pick'+(t.n===1?'':'s')+' ('+t.w+'-'+t.l+(t.p?'-'+t.p:'')+', '+money(t.v)+'); they count in both the spread and moneyline views, in the charts and the tables too.</div>' : '')
         + (a.prop && a.prop.n ? '<div class="kpi-note">Includes '+a.prop.n+' prop'+(a.prop.n===1?'':'s')+' (player &amp; team: '+a.prop.w+'-'+a.prop.l+(a.prop.p?'-'+a.prop.p:'')+', '+money(a.prop.v)+'), counted like your over/unders.</div>' : '') + '</div>';
     }).join('');
