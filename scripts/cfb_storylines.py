@@ -42,6 +42,18 @@ from ESPN's core odds API. Bowl games, conference championship games and
 games involving an FCS team get none (as backtested). If ESPN can't be
 reached, nothing is changed.
 
+"The numbers say under" (key model_under, 2026-12-06, the user's ask) is a
+TOTALS storyline, the one exception: a Poisson model of this season's scoring
+(poisson_total: points-based attack/defense ratings from every finished FBS
+regular-season game before the date, home edge, neutral sites even, both teams
+3+ games) puts the game 9+ points BELOW the opening total. Entry: team None,
+says "under", unit "total", leans None (so it stays out of the side tally,
+the donut and the lean buckets); graded under vs the slate's gameTotal (about
+the close). From the 2026-12-06 Poisson study (ESPN openers 2023-2026, FBS
+regular season): 51-16 at the open, 44-23 at the close; picked as unders only
+after looking, small. `--model-under DATE...` adds just this one to finished
+games (opening total from data/raw/cfb_lines.csv), leaving the rest as they were.
+
 Usage: python scripts/cfb_storylines.py [--dry-run] [--include-final] [YYYY-MM-DD ...]
   --dry-run        print what fires, write nothing
   --include-final  (with --dry-run only) also evaluate games that have a score
@@ -137,6 +149,71 @@ STRONG = {'held_on'}
 
 
 WEAK = set()
+
+
+# "The numbers say under" (totals): backtest at the close, points model 9+ below the open.
+MODEL_UNDER = ("The numbers say under", (44, 23), 9.0)
+POISSON_MIN_GAMES, POISSON_SHRINK, POISSON_MIN_LEAGUE = 3, 2, 40
+
+
+def poisson_total(rows_by_team, date_str, hid, aid, neutral):
+    """Expected total points from this season's finished games before date_str
+    (rows from season_rows): multiplicative attack/defense ratings, each shrunk
+    POISSON_SHRINK games toward the league, home edge from non-neutral games.
+    None until both teams have POISSON_MIN_GAMES games."""
+    seen, games = set(), []
+    for rows in rows_by_team.values():
+        for r in rows:
+            if r["eid"] in seen or r["ts"] is None or r["os"] is None or r["date"] >= date_str or not r["is_home_listed"]:
+                continue
+            seen.add(r["eid"])
+            games.append((r["tid"], r["oid"], r["site"] == "neutral", r["ts"], r["os"]))
+    if len(games) < POISSON_MIN_LEAGUE:
+        return None
+    n = Counter()
+    for h, a, *_ in games:
+        n[h] += 1; n[a] += 1
+    if n[hid] < POISSON_MIN_GAMES or n[aid] < POISSON_MIN_GAMES:
+        return None
+    teams = set(n)
+    L = sum(g[3] + g[4] for g in games) / (2 * len(games))
+    hn = [g for g in games if not g[2]]
+    ha = (sum(g[3] for g in hn) / max(1, sum(g[4] for g in hn))) ** 0.5 if hn else 1.0
+    att, dfn, K = dict.fromkeys(teams, 1.0), dict.fromkeys(teams, 1.0), POISSON_SHRINK
+    for _ in range(8):
+        num, den = Counter(), Counter()
+        for h, a, neu, hs, as_ in games:
+            fh, fa = (1.0, 1.0) if neu else (ha, 1 / ha)
+            num[h] += hs; den[h] += L * fh * dfn[a]; num[a] += as_; den[a] += L * fa * dfn[h]
+        att = {t: (num[t] + K * L) / (den[t] + K * L) for t in teams}
+        num, den = Counter(), Counter()
+        for h, a, neu, hs, as_ in games:
+            fh, fa = (1.0, 1.0) if neu else (ha, 1 / ha)
+            num[a] += hs; den[a] += L * fh * att[h]; num[h] += as_; den[h] += L * fa * att[a]
+        dfn = {t: (num[t] + K * L) / (den[t] + K * L) for t in teams}
+    fh, fa = (1.0, 1.0) if neutral else (ha, 1 / ha)
+    return L * fh * att[hid] * dfn[aid] + L * fa * att[aid] * dfn[hid]
+
+
+def model_under_entry(model, total_open):
+    """The totals storyline's entry, or None when the model isn't 9+ under the open."""
+    if model is None or total_open is None or total_open - model < MODEL_UNDER[2]:
+        return None
+    lw, ll = storyline_live.live("cfb", "model_under")
+    w, l = MODEL_UNDER[1][0] + lw, MODEL_UNDER[1][1] + ll
+    pct = 100 * w / (w + l)
+    return {"weight": 1, "live": f"{lw}-{ll}", "key": "model_under", "name": MODEL_UNDER[0], "team": None, "says": "under",
+            "fact": f"a Poisson model of this season's scoring puts the game at {model:.1f}, {total_open - model:.1f} under "
+                    f"the opening total of {total_open:g}",
+            "record": f"{w}-{l}", "pct": round(pct, 1), "leans": None, "leanPct": round(pct, 1), "against": False, "unit": "total"}
+
+
+def opening_total(session, g, eid):
+    """The game's opening total: the slate's lineMove (line_moves.py), else ESPN's pickcenter."""
+    mv = ((g.get("lineMove") or {}).get("total") or [None])[0]
+    if isinstance(mv, (int, float)):
+        return float(mv)
+    return espn.pickcenter_lines(session, "football", "college-football", eid, with_open=True).get("totalOpen")
 
 
 def entry(key, team, opp, fact):
@@ -543,11 +620,69 @@ def storylines_for(live, date_str, g):
         opp = g["away"] if row is hrow else g["home"]
         ent = entry(key, names[row["team"]], opp, fact)
         out.append(ent)
+    mu = model_under_entry(poisson_total(live.rows, date_str, slate_home["id"], slate_away["id"], hrow["site"] == "neutral"),
+                           opening_total(live.session, g, e["id"]))
+    if mu:
+        out.append(mu)
     return out
+
+
+def backfill_model_under(dates):
+    """Adds "The numbers say under" to finished games on past slates (opening
+    total from data/raw/cfb_lines.csv), leaving their other storylines as they were."""
+    import csv
+    lines = list(csv.DictReader(open(os.path.join(store.REPO_ROOT, "data", "raw", "cfb_lines.csv"), encoding="utf-8")))
+    session = espn.make_session()
+    seasons = {}
+    for date_str in dates:
+        doc = store.read_doc("cfb", date_str)
+        if doc is None:
+            continue
+        season = season_of(date_str)
+        if season not in seasons:
+            seasons[season] = Season(session, season)
+        live = seasons[season]
+        rows = season_rows(live.events, season, {})  # scores and sites only: no AP poll needed
+        changed = 0
+        for g in doc.get("games", []):
+            if not isinstance(g.get("awayScore"), (int, float)) or any(x.get("key") == "model_under" for x in g.get("storylines") or []):
+                continue
+            today = [e for e in live.events if (kickoff(e["date"]) or datetime.min.replace(tzinfo=ET)).strftime("%Y-%m-%d") == date_str]
+            match = [e for e in today if len(e["comps"]) == 2 and any(same_school(g["home"], c) for c in e["comps"])
+                     and any(same_school(g["away"], c) for c in e["comps"])]
+            if len(match) != 1 or any(c["conf"] not in FBS_CONF for c in match[0]["comps"]):
+                continue
+            e = match[0]
+            if any("championship" in (n or "").lower() for n in e.get("notes") or []) and e["week"] >= 13:
+                continue
+            ln = next((r for r in lines if r["game_id"] == e["id"]), None)
+            try:
+                topen = float(ln["total_open"])
+            except (TypeError, ValueError):
+                continue
+            h = next(c for c in e["comps"] if same_school(g["home"], c)); a = next(c for c in e["comps"] if c is not h)
+            hrow = next(r for r in rows[h["id"]] if r["eid"] == e["id"])
+            mu = model_under_entry(poisson_total(rows, date_str, h["id"], a["id"], hrow["site"] == "neutral"), topen)
+            if mu:
+                if not isinstance(g.get("gameTotal"), (int, float)):
+                    try:
+                        mu["line"] = float(ln["total_close"])  # older slates have no gameTotal: grade at the archived close
+                    except (TypeError, ValueError):
+                        pass
+                g["storylines"] = (g.get("storylines") or []) + [mu]
+                changed += 1
+                print(f"  {date_str} {g['away']} @ {g['home']}: {mu['fact']}")
+        if changed:
+            store.write_doc("cfb", date_str, doc)
+    print("model_under backfill done.")
 
 
 def main():
     args = sys.argv[1:]
+    if args[:1] == ["--model-under"]:
+        start = f"{season_of(today_et_str())}-08-01"
+        backfill_model_under(args[1:] or [d for d, _ in store.list_docs("cfb") if start <= d < today_et_str()])
+        return
     dry = "--dry-run" in args
     include_final = "--include-final" in args
     if include_final and not dry and "--backfill" not in args:
@@ -590,7 +725,7 @@ def main():
                     g.pop("storylines", None)
                 changed += 1
             for ent in new:
-                print(f"  {g['away']} @ {g['home']}: {ent['name']} ({ent['team']}, {ent['says']}) -> leans {ent['leans']} "
+                print(f"  {g['away']} @ {g['home']}: {ent['name']} ({ent['team']}, {ent['says']}) -> leans {ent['leans'] or ent['says']} "
                       f"{ent['leanPct']}% | {ent['fact']}")
         if changed and not dry:
             store.write_doc("cfb", date_str, doc)

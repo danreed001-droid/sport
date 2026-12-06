@@ -2846,10 +2846,13 @@ footer b{color:var(--ink);}
     var tally = {};
     rows.forEach(function(r){ if(r.leans){ var k = r.unit==='not to win' ? r.leans+' not to win' : r.leans; tally[k] = (tally[k]||0)+(r.weight||1); } });
     var lean = Object.keys(tally).sort(function(a,b){ return tally[b]-tally[a]; }).map(function(t){ return esc(t)+' '+tally[t]; }).join(', ');
-    return '<details class="stories"><summary><b>Storylines ('+rows.length+')</b>'+leanTxt+'<br><span class="st-hist">points: '+lean+'</span></summary><ul>'+rows.map(function(r){
+    return '<details class="stories"><summary><b>Storylines ('+rows.length+')</b>'+leanTxt+(lean ? '<br><span class="st-hist">points: '+lean+'</span>' : '')+'</summary><ul>'+rows.map(function(r){
       var says = (r.says==='back'?'back ':'fade ')+esc(r.team);
       var unit = r.unit||'ATS', hist;
-      if(num(r.implied)){
+      if(unit==='total'){
+        // A totals storyline (CFB "The numbers say under"): its record against the game total, no side.
+        hist = 'Story says '+esc(r.says)+': '+esc(r.record)+' ('+esc(String(r.pct))+'%) vs the total at kickoff — a totals lean, not in the side tally';
+      } else if(num(r.implied)){
         // Moneyline sports (soccer, MLB): hit rate vs what the odds implied, and the return on the side history favors.
         hist = 'Story says '+says+': '+esc(r.record)+' ('+esc(String(r.pct))+'%) vs '+esc(String(r.implied))+'% the odds implied'
           + (r.leans ? ' — history favors '+esc(r.leans)+' '+esc(unit)+' ('+esc(String(r.leanPct))+'%'

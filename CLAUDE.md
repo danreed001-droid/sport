@@ -940,6 +940,20 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   Pairing it with a road team that won on hot threes added nothing. Backfilled
   for 2026-27 (`--only=lockdown`; Nov 22 added before that slate was graded):
   8-17 on the season's graded games at backfill.
+  "The numbers say under" (CFB, key `model_under`, 2026-12-06, the user's ask
+  after the Poisson study): the first TOTALS storyline. A points-based Poisson
+  model of this season's FBS scoring (`poisson_total` in cfb_storylines.py,
+  from the season rows the script already loads; both teams 3+ games, neutral
+  sites even) 9+ points BELOW the opening total (slate `lineMove.total[0]`, else
+  pickcenter's opener) -> the story says under. Backtest 2023-2026 (ESPN
+  openers): 51-16 at the open, 44-23 at the close (the record shown); unders
+  were chosen after seeing the split. The entry has team None, says "under",
+  unit "total", leans None (kept out of the side tally, donut, lean buckets
+  and veto); storyline_records.py grades it under vs gameTotal (older slates:
+  `line`, the archived close); the card says "vs the total at kickoff".
+  `cfb_storylines.py --model-under [DATE...]` adds just this one to finished
+  games: 2026 backfill 12 games, 7-5. Regular season only (no bowls, no
+  conference title games), so it's mostly a next-season thing.
   "Close call" (2026-12-01, the user's ask after UCLA @ Michigan: Michigan won
   18-16 in 3OT while outgained, then lost 45-0 at Ohio State): fades a team that
   won its last game by 3 or fewer or in overtime. From a "lucky win" test in six
