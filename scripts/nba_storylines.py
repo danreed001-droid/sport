@@ -41,7 +41,7 @@ WEST_FAR = {"Golden State Warriors", "Los Angeles Clippers", "LA Clippers", "Los
 
 # key: (name, story's bet, wins-losses for that bet, games where it applies)
 STORIES = {
-    # Retired in the 2026-12-06 audit (no longer fires): replayed 151-137 (52.4%), 2023-24 to 2025-26 80-84.
+    # WEAK (half weight) after the 2026-12-06 audit, the user's call (40-17 together live in 2026-27): replayed 151-137 (52.4%), 2023-24 to 2025-26 80-84.
     "fat_happy": ("Fat and happy", "fade", (151, 137), "on a 5+ game win streak and favored by 7+"),
     # 2026-12-06 audit (replay of the live code, 2018-19 and 2021-22 to 2025-26, both teams 8+ games):
     # both teams 11+ games (the luck gap means little earlier: 10-13 with 10 or fewer).
@@ -80,11 +80,11 @@ STORIES = {
     # 2026-12-06 audit: only when the star has missed 2-3 straight games (fade 231-190); out 4-14
     # games it was 341-366, and 15+ (241-187) is season-ending injuries and tanking, another story.
     "ghost_town": ("Ghost town", "fade", (231, 190), "an underdog whose top scorer has missed its last 2-3 games"),
-    # Retired in the 2026-12-06 audit (no longer fires): replayed 185-202 back (fade 52.2%, p=0.4).
+    # WEAK (half weight) after the 2026-12-06 audit, the user's call (40-17 together live in 2026-27): replayed 185-202 back (fade 52.2%, p=0.4).
     "prodigal": ("The prodigal star", "back", (185, 202), "an underdog whose top scorer just returned after missing 2+"),
     # 2026-12-06 audit: replay record (claimed 176-152; covers from ESPN closing spreads).
     "emperor": ("The emperor's new clothes", "fade", (153, 134), "favored by 5+ while covering under 40% this season"),
-    # Retired in the 2026-12-06 audit (no longer fires): replayed 93-83, 2023-24 to 2025-26 37-38;
+    # WEAK (half weight) after the 2026-12-06 audit, the user's call (40-17 together live in 2026-27): replayed 93-83, 2023-24 to 2025-26 37-38;
     # 11-18 on a back-to-back and 16-24 in March-April.
     "steady": ("Steady Eddie", "back", (93, 83), "favored, after three straight wins by 5-15"),
     # 2026-12-06 audit: both teams on 0-2 days off (the "allowed 125+ last game" goes stale: with
@@ -117,7 +117,7 @@ STORIES = {
     # 2026-12-06 audit: replay record (claimed 147-114).
     "spotlight": ("Spotlight letdown", "fade", (140, 107),
                   "won its last game on national TV, now a 5+ favorite vs a weaker team and not on national TV"),
-    # Retired in the 2026-12-06 audit (no longer fires): the live code replayed 252-231 (52.2%),
+    # WEAK (half weight) after the 2026-12-06 audit, the user's call (40-17 together live in 2026-27): the live code replayed 252-231 (52.2%),
     # 2023-24 to 2025-26 139-142; its national-TV reason could never fire (spotlight took those games).
     "letdown": ("Letdown spot", "fade", (252, 231),
                 "a 5+ favorite vs a weaker team right after a big game: a national-TV win over a .550+ team "
