@@ -1347,12 +1347,21 @@ footer b{color:var(--ink);}
       fmt:function(v){ return Math.round(v*10)/10+'%'; }, fmtAxis:function(v){ return v+'%'; }});
 
     var sportsNow = sportsInPlays().filter(sportOn);
+    // Soccer has no spread, so in the spread view its moneyline stands in (labelled), as on its cards.
+    function sportSum(sl, k, who){
+      if(k!=='soccer' || DASH.market!=='ats') return summarize(sl, who);
+      DASH.market = 'ml'; try { return summarize(sl, who); } finally { DASH.market = 'ats'; }
+    }
+    function sportLab(k, short){
+      var lab = DATA.sportLabels[k]||k;
+      if(short) lab = lab.replace('College Football (FBS)','College FB');
+      return lab + (k==='soccer' && DASH.market==='ats' ? ' (moneyline)' : '');
+    }
     var groups = sportsNow.map(function(k){
       var sl = list.filter(function(p){ return p.s===k; });
-      var lab = (DATA.sportLabels[k]||k).replace('College Football (FBS)','College FB');
-      return {label:lab, bars: SH.map(function(w){ var a = summarize(sl, w.k); return a.priced ? {label:w.label, c:w.c, v:a.profit, rec:recText(a)} : null; }).filter(Boolean)};
+      return {label:sportLab(k, true), bars: SH.map(function(w){ var a = sportSum(sl, k, w.k); return a.priced ? {label:w.label, c:w.c, v:a.profit, rec:recText(a)} : null; }).filter(Boolean)};
     });
-    document.getElementById('c3sub').textContent = 'Total profit '+mk+' in each sport.';
+    document.getElementById('c3sub').textContent = 'Total profit '+mk+' in each sport.' + (DASH.market==='ats' && sportsNow.indexOf('soccer')>=0 ? ' Soccer has no spread: its moneyline is shown.' : '');
     document.getElementById('c3leg').innerHTML = SH.map(function(w){ return '<span><i class="box" style="background:'+w.c+'"></i>'+w.label+'</span>'; }).join('');
     barChart(document.getElementById('c3'), groups);
 
@@ -1363,7 +1372,7 @@ footer b{color:var(--ink);}
       + ser.dates.map(function(d, i){ return '<tr><td>'+fmtDay(d)+'</td>'+ser.series.map(function(s){ return '<td class="mono">'+(num(s.rate[i])?Math.round(s.rate[i]*10)/10+'%':'—')+'</td>'; }).join('')+'</tr>'; }).join('') + '</tbody></table>';
     document.getElementById('c3tbl').innerHTML = '<table><thead><tr><th>Sport</th>'+SH.map(function(w){ return '<th>'+w.label+' record</th><th>$</th>'; }).join('')+'</tr></thead><tbody>'
       + sportsNow.map(function(k){ var sl = list.filter(function(p){ return p.s===k; });
-          return '<tr><td>'+esc(DATA.sportLabels[k]||k)+'</td>'+SH.map(function(w){ var a = summarize(sl, w.k); return '<td class="mono">'+recText(a)+'</td><td class="mono '+(a.priced?cls(a.profit):'flat')+'">'+(a.priced?money(a.profit):'—')+'</td>'; }).join('')+'</tr>'; }).join('')
+          return '<tr><td>'+esc(sportLab(k))+'</td>'+SH.map(function(w){ var a = sportSum(sl, k, w.k); return '<td class="mono">'+recText(a)+'</td><td class="mono '+(a.priced?cls(a.profit):'flat')+'">'+(a.priced?money(a.profit):'—')+'</td>'; }).join('')+'</tr>'; }).join('')
       + '</tbody></table>';
   }
 
