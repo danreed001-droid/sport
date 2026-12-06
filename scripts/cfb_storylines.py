@@ -46,12 +46,15 @@ reached, nothing is changed.
 TOTALS storyline, the one exception: a Poisson model of this season's scoring
 (poisson_total: points-based attack/defense ratings from every finished FBS
 regular-season game before the date, home edge, neutral sites even, both teams
-3+ games) puts the game 9+ points BELOW the opening total. Entry: team None,
+3+ games) puts the game 9+ points BELOW the opening total, in weeks 1-10 (audit
+2026-12-06: weeks 11+ went 2-8). Entry: team None,
 says "under", unit "total", leans None (so it stays out of the side tally,
 the donut and the lean buckets); graded under vs the slate's gameTotal (about
 the close). From the 2026-12-06 Poisson study (ESPN openers 2023-2026, FBS
-regular season): 51-16 at the open, 44-23 at the close; picked as unders only
-after looking, small. `--model-under DATE...` adds just this one to finished
+regular season): 51-16 at the open, 44-23 at the close -- but 29 of those games
+were 2026, the season the unders were picked on. Audit 2026-12-06: the live code
+on 2023-25, weeks 1-10, is 18-9 at the close (the record shown); picked as unders
+only after looking, small. `--model-under DATE...` adds just this one to finished
 games (opening total from data/raw/cfb_lines.csv), leaving the rest as they were.
 
 Usage: python scripts/cfb_storylines.py [--dry-run] [--include-final] [YYYY-MM-DD ...]
@@ -82,17 +85,26 @@ STORIES = {
     "altitude": ("Thin air", "fade", (46, 39),
                  "an Eastern/Central-time team on the road at Air Force, Wyoming, Colorado, Colorado State, Utah State, "
                  "BYU, Utah, New Mexico or Nevada"),
-    "cold_nov": ("Cold-weather trip", "fade", (53, 41),
+    # 2026-12-06 audit: never in a dome (JMA Wireless/Carrier Dome, Kibbie Dome: 8 games, 5-3); was 53-41.
+    "cold_nov": ("Cold-weather trip", "fade", (48, 38),
                  "a team from a warm state (FL, TX, LA, AZ, CA, HI, GA, AL, MS, SC) on the road in a cold state, "
-                 "November or later"),
+                 "November or later, outdoors"),
     "upset_hangover": ("Upset hangover", "fade", (89, 69), "beat a top-10 team ranked above it in its last game"),
-    "fell_out": ("Fell out of the poll", "back", (145, 122), "ranked in last week's AP poll, unranked this week"),
+    # 2026-12-06 audit: underdogs only (as a favorite 92-92, as an underdog 52-29; the new code replayed 2015-2025 without 2020: 54-31,
+    # a few games the both-teams rule had dropped); was 145-122.
+    "fell_out": ("Fell out of the poll", "back", (54, 31), "ranked in last week's AP poll, unranked this week, and an underdog"),
     "top5_huge": ("Top-5 laying 30", "fade", (65, 56), "an AP top-5 team favored by 30+"),
     "unranked_fav": ("Vegas knows", "back", (67, 58), "unranked but favored over an AP-ranked team"),
     "perfect_pressure": ("Weight of perfection", "fade", (49, 41), "undefeated with 7+ wins, November or later, favored by 14+"),
     "unlucky_close": ("Snakebit", "back", (171, 147), "3+ losses by 8 or fewer and no wins by 8 or fewer (5+ games)"),
-    "ats_cold": ("Can't buy a cover", "back", (309, 271), "failed to cover its last four games with a closing line"),
-    "fifty_win": ("Fifty-burger", "fade", (130, 156), "won its last game by 50+"),
+    # 2026-12-06 audit: underdogs only, and not vs an opponent with 3+ more days' rest (favorites 93-102,
+    # opponent off a bye 23-38). Replay of the new code 2015-2025 without 2020: 190-129 (the replay of
+    # the old condition was 290-253 vs the 309-271 shown before; spreads of earlier games vs FCS teams missing).
+    "ats_cold": ("Can't buy a cover", "back", (190, 129),
+                 "failed to cover its last four games with a closing line; an underdog, and the opponent isn't off extra rest"),
+    # 2026-12-06 audit: only a 50+ win over an FBS team (over FCS teams 70-96 for the fade, over FBS 60-60;
+    # new code replayed 2015-2025 without 2020: 61-61); was 130-156.
+    "fifty_win": ("Fifty-burger", "fade", (61, 61), "won its last game by 50+ over an FBS team"),
     "angry_big_fav": ("Angry giant", "back", (35, 43), "favored by 28+ after losing its last game"),
     "held_on": ("Held on for dear life", "fade", (70, 57), "won its last game despite being outscored by 14+ in the 4th quarter"),
     "controls_destiny": ("Controls its destiny", "back", (106, 120),
@@ -103,6 +115,14 @@ FBS_CONF = {"1", "4", "5", "8", "9", "12", "15", "17", "18", "37", "151"}  # ESP
 NOTRE_DAME = "87"
 WARM = set("FL TX LA AZ CA HI GA AL MS SC".split())
 COLD = set("MN WI MI IA NE OH PA IN IL NY MA CT NJ ND SD WY CO UT ID MT ME NH VT RI".split())
+# Indoor FBS venues in the cold states (2026-12-06 audit: no "cold-weather trip" in a dome).
+DOME_WORDS = ("dome", "ford field", "lucas oil", "u.s. bank stadium", "us bank stadium")
+
+
+def is_dome(venue, indoor=None):
+    return bool(indoor) or any(w in (venue or "").lower() for w in DOME_WORDS)
+
+
 ALT_CITIES = {"Colorado Springs", "USAF Academy", "Air Force Academy", "Laramie", "Boulder", "Fort Collins", "Logan",
               "Provo", "Salt Lake City", "Albuquerque", "Reno"}
 
@@ -145,14 +165,19 @@ def pos(name):
 # tally (2026-11-13): the comeback-win fade (NFL/NBA escape artists, CFB held
 # on for dear life -- the same pattern in three sports), NBA jet lag (climbs
 # with time zones crossed) and MLB rust (climbs with the layoff).
-STRONG = {'held_on'}
+# 2026-12-06 audit: held_on back to weight 1 (its own record 70-57, p=0.29; 2021-25 28-24).
+STRONG = set()
 
 
 WEAK = set()
 
 
 # "The numbers say under" (totals): backtest at the close, points model 9+ below the open.
-MODEL_UNDER = ("The numbers say under", (44, 23), 9.0)
+# 2026-12-06 audit: the old 44-23 included 2026 (21-8), the season the unders were picked on; the live code
+# replayed on 2023-25 (ESPN openers) is 20-17 at the close, weeks 11+ 2-8. Now weeks 1-10 only: 18-9 at the
+# close (20-7 at the open), 2023-25, live-code replay.
+MODEL_UNDER = ("The numbers say under", (18, 9), 9.0)
+MODEL_UNDER_MAX_WEEK = 10
 POISSON_MIN_GAMES, POISSON_SHRINK, POISSON_MIN_LEAGUE = 3, 2, 40
 
 
@@ -242,7 +267,7 @@ def trim_event(e, week):
                       "rank": (t.get("curatedRank") or {}).get("current")})
     v = c.get("venue") or {}
     return {"id": e["id"], "date": c.get("date") or e.get("date"), "week": week, "neutral": c.get("neutralSite"),
-            "confgame": c.get("conferenceCompetition"), "venue": v.get("fullName"), "city": (v.get("address") or {}).get("city"),
+            "confgame": c.get("conferenceCompetition"), "venue": v.get("fullName"), "indoor": v.get("indoor"), "city": (v.get("address") or {}).get("city"),
             "state": (v.get("address") or {}).get("state"), "notes": [n.get("headline") for n in c.get("notes", [])],
             "completed": c.get("status", {}).get("type", {}).get("completed"), "comps": comps}
 
@@ -318,7 +343,7 @@ def season_rows(events, season, ap_by_week, spreads=None):
                 "rank": ap.get(me["id"]), "orank": ap.get(op["id"]),
                 "spread": None if hs is None else (hs if me is home else -hs),
                 "state": e.get("state"), "city": e.get("city"), "confgame": e.get("confgame"), "title": title,
-                "notes": e.get("notes") or [],
+                "notes": e.get("notes") or [], "venue": e.get("venue"), "indoor": e.get("indoor"),
             })
     for rows in out.values():
         rows.sort(key=lambda r: r["kick"])
@@ -362,7 +387,7 @@ def game_context(rows_by_team, prev_rows_by_team, homes, ap_by_week, row, spread
         "season": row["season"], "week": wk, "date": row["date"], "D": date.fromisoformat(row["date"]), "kick": k,
         "et_hour": (k.hour + k.minute / 60) if (k is not None and row["kick_known"]) else None, "local_hour": local_hour,
         "tid": tid, "team": row["team"], "oid": oid, "opp": row["opp"], "site": row["site"], "city": row["city"],
-        "state": row["state"], "venue_zone": vz, "sp": spread, "prior": prior, "oprior": oprior, "later": later,
+        "state": row["state"], "venue": row.get("venue"), "indoor": row.get("indoor"), "venue_zone": vz, "sp": spread, "prior": prior, "oprior": oprior, "later": later,
         "rank": now.get(tid), "orank": now.get(oid), "now_ranks": now,
         "prev_rank": None if prev is None else prev.get(tid), "has_prev": prev is not None,
         "pre_rank": pre.get(tid), "opre_rank": pre.get(oid),
@@ -406,14 +431,14 @@ def team_side(c, spread_of=lambda r: r["spread"]):
     if c["site"] == "away" and home_z and vz:
         if c["city"] in ALT_CITIES and home_city not in ALT_CITIES and home_z in ("America/New_York", "America/Chicago"):
             out.append(("altitude", f"{T} plays at altitude in {c['city']}, {c['state']}."))
-        if D.month >= 11 and home_state in WARM and c["state"] in COLD:
+        if D.month >= 11 and home_state in WARM and c["state"] in COLD and not is_dome(c.get("venue"), c.get("indoor")):
             out.append(("cold_nov", f"{T} ({home_state}) plays in {c['city']}, {c['state']} in {D.strftime('%B')}."))
     rk, ork = c["rank"], c["orank"]
     if last and _margin(last) > 0 and last["orank"] and last["orank"] <= 10 and (last["rank"] is None or last["rank"] > last["orank"]):
         who = f"#{last['rank']}" if last["rank"] else "unranked"
         out.append(("upset_hangover", f"{T} ({who} then) beat #{last['orank']} {last['opp']} {last['ts']:g}-{last['os']:g} "
                                       f"in its last game."))
-    if c["has_prev"] and c["prev_rank"] and not rk:
+    if c["has_prev"] and c["prev_rank"] and not rk and sp is not None and sp > 0:  # 2026-12-06 audit: underdogs only
         out.append(("fell_out", f"{T} was #{c['prev_rank']} in last week's AP poll and is unranked this week."))
     if rk and rk <= 5 and sp is not None and sp <= -30:
         out.append(("top5_huge", f"#{rk} {T} is a {sp:+g} favorite."))
@@ -434,10 +459,14 @@ def team_side(c, spread_of=lambda r: r["spread"]):
             lined.append((r, s))
             if len(lined) == 4:
                 break
-    if len(lined) == 4 and not any(_margin(r) + s > 0 for r, s in lined):
+    # 2026-12-06 audit: underdogs only, and not when the opponent has 3+ more days' rest (off a bye).
+    rest = (D - date.fromisoformat(last["date"])).days if last else None
+    orest = (D - date.fromisoformat(c["oprior"][-1]["date"])).days if c["oprior"] else None
+    opp_rested = rest is not None and orest is not None and orest >= rest + 3
+    if len(lined) == 4 and not any(_margin(r) + s > 0 for r, s in lined) and sp is not None and sp > 0 and not opp_rested:
         out.append(("ats_cold", f"{T} has failed to cover its last four "
                                 f"({', '.join(f'{r['opp']} {s:+g}' for r, s in lined)})."))
-    if last and _margin(last) >= 50:
+    if last and _margin(last) >= 50 and last["oconf"] in FBS_CONF:  # 2026-12-06 audit: over an FBS team only
         out.append(("fifty_win", f"{T} beat {last['opp']} {last['ts']:g}-{last['os']:g} in its last game."))
     if last and _margin(last) < 0 and sp is not None and sp <= -28:
         out.append(("angry_big_fav", f"{T} lost to {last['opp']} {last['ts']:g}-{last['os']:g} and is a {sp:+g} favorite."))
@@ -620,8 +649,10 @@ def storylines_for(live, date_str, g):
         opp = g["away"] if row is hrow else g["home"]
         ent = entry(key, names[row["team"]], opp, fact)
         out.append(ent)
-    mu = model_under_entry(poisson_total(live.rows, date_str, slate_home["id"], slate_away["id"], hrow["site"] == "neutral"),
-                           opening_total(live.session, g, e["id"]))
+    mu = None
+    if e["week"] <= MODEL_UNDER_MAX_WEEK:  # 2026-12-06 audit: weeks 11+ went 2-8
+        mu = model_under_entry(poisson_total(live.rows, date_str, slate_home["id"], slate_away["id"], hrow["site"] == "neutral"),
+                               opening_total(live.session, g, e["id"]))
     if mu:
         out.append(mu)
     return out
@@ -654,6 +685,8 @@ def backfill_model_under(dates):
                 continue
             e = match[0]
             if any("championship" in (n or "").lower() for n in e.get("notes") or []) and e["week"] >= 13:
+                continue
+            if e["week"] > MODEL_UNDER_MAX_WEEK:
                 continue
             ln = next((r for r in lines if r["game_id"] == e["id"]), None)
             try:

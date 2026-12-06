@@ -188,7 +188,7 @@
         }
       ],
       "time": "7:30 PM ET",
-      "totalsCheck": "Rule 16: Dallas Mavericks lost by 39 on the road at Minnesota Timberwolves on 2026-11-12; now on the road vs. worse-record Cleveland Cavaliers. Rule 23: Cleveland Cavaliers's last game (121-133 on 2026-11-13) went over its total of 234.5 by 19.5, and Dallas Mavericks allowed 133 in its last game.",
+      "totalsCheck": "Rule 16: Dallas Mavericks lost by 39 on the road at Minnesota Timberwolves on 2026-11-12; now on the road vs. worse-record Cleveland Cavaliers.",
       "totalsFavors": "Over",
       "totalsLine": 228.5,
       "totalsRules": [
@@ -197,12 +197,6 @@
           "detail": "Dallas Mavericks lost by 39 on the road at Minnesota Timberwolves on 2026-11-12; now on the road vs. worse-record Cleveland Cavaliers.",
           "name": "Over when a team lost by 30+ on the road last game and now faces a weaker team (on trial)",
           "backtest": "67.2% overs, 41-20 (2018-19 and 2021-22 to now; 2019-20 and 2020-21 left out); unseen when found, 2018-19 + 2021-22: 11-8"
-        },
-        {
-          "rule": 23,
-          "detail": "Cleveland Cavaliers's last game (121-133 on 2026-11-13) went over its total of 234.5 by 19.5, and Dallas Mavericks allowed 133 in its last game.",
-          "name": "Over when the home team's last game went over its total by 10+ and the road team allowed 130+ in its last game (on trial)",
-          "backtest": "62.4% overs, 141-85 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 27-17; 2024-now 60-38"
         }
       ],
       "totalsCorrect": true,
@@ -279,23 +273,11 @@
       ],
       "statsSpread": 4.5,
       "time": "8:00 PM ET",
-      "totalsCheck": "Rule 23: Miami Heat's last game (133-121 on 2026-11-13) went over its total of 234.5 by 19.5, and Detroit Pistons allowed 140 in its last game.",
-      "totalsFavors": "Over",
       "totalsLine": 228.5,
-      "totalsRules": [
-        {
-          "rule": 23,
-          "detail": "Miami Heat's last game (133-121 on 2026-11-13) went over its total of 234.5 by 19.5, and Detroit Pistons allowed 140 in its last game.",
-          "name": "Over when the home team's last game went over its total by 10+ and the road team allowed 130+ in its last game (on trial)",
-          "backtest": "62.4% overs, 141-85 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 27-17; 2024-now 60-38"
-        }
-      ],
       "statsCorrect": true,
       "statsReturn": 146.0,
       "statsCover": true,
       "statsSpreadReturn": 89.29,
-      "totalsCorrect": true,
-      "totalsReturn": 90.91,
       "storylines": [
         {
           "weight": 1,
@@ -512,7 +494,7 @@
       "statsSpread": -16.5,
       "storylines": [
         {
-          "weight": 1,
+          "weight": 0.5,
           "live": "4-3",
           "key": "fat_happy",
           "name": "Fat and happy",
@@ -542,7 +524,7 @@
           "result": "miss"
         },
         {
-          "weight": 1,
+          "weight": 0.5,
           "live": "3-2",
           "key": "letdown",
           "name": "Letdown spot",
@@ -557,7 +539,7 @@
           "result": "hit"
         },
         {
-          "weight": 1,
+          "weight": 0.5,
           "live": "2-2",
           "key": "prodigal",
           "name": "The prodigal star",

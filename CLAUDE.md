@@ -974,7 +974,7 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   from the season rows the script already loads; both teams 3+ games, neutral
   sites even) 9+ points BELOW the opening total (slate `lineMove.total[0]`, else
   pickcenter's opener) -> the story says under. Backtest 2023-2026 (ESPN
-  openers): 51-16 at the open, 44-23 at the close (the record shown); unders
+  openers): 51-16 at the open, 44-23 at the close (replaced in the 2026-12-06 audit: weeks 1-10, 18-9); unders
   were chosen after seeing the split. The entry has team None, says "under",
   unit "total", leans None (kept out of the side tally, donut, lean buckets
   and veto); storyline_records.py grades it under vs gameTotal (older slates:
@@ -1004,8 +1004,9 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   going live). This season's finished games were backfilled on 2026-11-13
   (`--include-final --backfill`, NBA `--backfill`). Tally weights (the
   user's choice, `weight`): 2 for `STRONG` (the comeback-win fade -- NBA/NFL
-  escape artists, CFB held on -- NBA jet lag, MLB rust), 0.5 for `WEAK` (NBA
-  body clock; NFL short week after OT, night owls, 1 PM body clock), else 1.
+  escape artists -- NBA jet lag, MLB rust; CFB held on dropped to 1 in the
+  2026-12-06 audit), 0.5 for `WEAK` (NBA body clock; NFL short week after OT,
+  night owls, 1 PM body clock; plus the audit's list below), else 1.
   NBA jet lag homecoming fires only with 0-2 days off (2026-12-06, the user's
   call after it fired on the Wolves with 3 days off; 2021-22 to 2025-26: 1 day
   off 55-39, 2 days 25-10, 3+ days 9-10); its backtest record is now that
@@ -1051,6 +1052,66 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   (`nfl_stats_signals.py --backfill-lucky DATE...`, `nfl_storylines.py
   --only=lucky_fav`): 11-27 Broncos @ Steelers (Steelers 27-5); games before
   11-19 have no saved injuries, so none there. `nflStatsBackfill` marks it.
+- **Looseness audit (2026-12-06, the user's ask after jet lag fired on the
+  Wolves with 3 days off; then "fix everything and update everything including
+  picks").** Every live rule and storyline was replayed from its live code on
+  past seasons at the closing line and split by what its story says should
+  matter (rest, days since the trigger, home/road, spread, season stage). A
+  slice was cut only when the story predicts the fade there, the replay was
+  ~50% or worse with enough games, and ideally both halves agreed; the new
+  records are the replay of the tightened rule (chosen after looking, so
+  optimistic). Scripts and full tables: scratchpad audit/ (not in the repo).
+  Each change is marked `# 2026-12-06 audit:` in the code. This season's
+  entries that no longer qualify were REMOVED from the slates (model picks
+  and storylines; the user's own picks untouched); nothing was added.
+  - NBA Stats: 44/45 not when the revenge team is on a back-to-back (45 was
+    6-15 there); 65 spread within 2.5 (3-3.5 went 34-32); 63 not when the faded
+    team is a 10+ favorite; 9 before game 60; 2 and 70 0-2 days off. On trial
+    with replay records ("below the bar in the 2026-12-06 audit"): 17, 20, 21,
+    24, 28, 54, 64, 68. Other records corrected to the replay. A retired rule
+    could still pick (67 was in RULE_NAMES and RETIRED): the filter now checks
+    RETIRED. Removed: 11-09 Grizzlies @ Raptors rule 65 entry (pick kept on 36/37).
+  - NBA Totals: 3 not when the home team is on a back-to-back; 14 only when the
+    road blowout was 2 or fewer days ago (3+ days 1-5); 16 spread 3.5+; 23 home
+    team 2-3 days since its last game; 25 not when both teams have 3+ days
+    since their last game (13-26, every season). 22 kept, replay 97-71.
+    Removed: 11-02 Raptors @ Clippers, 11-14 Pistons @ Heat, 11-15 Lakers @
+    Suns (won), 11-18 Hawks @ Thunder (lost), 12-06 Suns @ Rockets and Bucks @
+    Jazz (rule 25); 11-14 Mavericks @ Cavaliers kept on rule 16.
+  - NFL Stats: 2 only when the upset was 8 or fewer days ago; 5 weeks 1-12;
+    10's fade side needs 7+ games with a line (`ATS_MIN_FADE`). 1, 2, 4, 5, 6,
+    10 are on trial: each was about 50% on the seasons before it was found
+    (2010-16; R1 2010-19 79-78). Removed: 10-18 Titans, 10-25 Dolphins (both
+    covered), 11-08 Eagles, 12-06 Chargers (both lost), 12-06 Cardinals.
+  - NBA storylines: close_call rest <= 3 (4+ days 22-27); escape rest == 2;
+    running_fumes rest <= 2; holiday 0-1 days off (a letdown right after the
+    Christmas game, not the holiday); leaky both rest <= 3; quiet_giant both
+    teams 11+ games; payback only when the blowout was 30+ days ago; ghost_town
+    only when the star has been out 2-3 straight games. letdown, fat_happy,
+    prodigal and steady replay ~52% (letdown's national-TV reason never fires:
+    spotlight takes those games) but were 40-17 live this season: kept at half
+    weight (WEAK) with replay records, the user to decide whether to retire them.
+  - NFL storylines: ot_short 5 or fewer days; heartbreak home only; every_quarter
+    weeks 1-6; frozen_tundra retired (it wasn't the cold: 45F or colder 61-57);
+    WEAK: bye_rust, west_night, hidden_gem, flag_help.
+  - CFB storylines: fell_out underdogs only (favorites 92-92); ats_cold underdogs,
+    not vs a team off a bye; cold_nov never in a dome; fifty_win only after a
+    50-point win over an FBS team; held_on weight 1; model_under weeks 1-10,
+    record now the 2023-25 replay at the close 18-9 (the old 44-23 included the
+    2026 games its side was chosen on).
+  - NCAAB storylines: close_call and steamroller ranked teams only; revenge,
+    payback, ot_loser only when the team played within 6 days; midweek_road not
+    when the home team is off 7+ days; hostile_gym not Dec 15-Jan 3 (empty
+    campus); after_dark retired; WEAK: rust, holiday_fav, poll_riser,
+    mte_hangover (home_skid already was).
+  - MLB: rust 30+ day layoffs and only when the faded team played yesterday;
+    ace_vs_ace no underdog at +160 or longer; extra_hangover retired (lost after
+    the 2020 extra-innings runner rule). Soccer: cup_120_midweek needs real extra
+    time (League Cup / Coupe de France ties go straight to penalties) and 3-4.5
+    days since; beach_vs_desperate only vs a team in the drop zone;
+    intl_break_fav WEAK, no Friday kick-offs; mls_midweek_road WEAK.
+  - Not redone: `lib/storyline_buckets.py`'s "bigger lean" backtests still use
+    the old storyline set and weights (stale), and `STACKED_BACKTEST`.
 - NBA and NFL Stats only pick regular-season games, and NBA Stats only reads
   the current season's games from the growing scores archive.
 - `curl_cffi` is pinned in `requirements.txt`; bump it deliberately.

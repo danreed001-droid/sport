@@ -28,6 +28,24 @@ than priced. They're shown on the game card with their record and aren't
 graded or counted anywhere. The research write-up (every storyline, per
 season, split-half) was a scratch report, not kept in the repo.
 
+2026-12-06 audit (replayed on ESPN scoreboards and ESPN's stored 1X2, which
+has prices from 2019-20 on; records below are those replays):
+  - 120 minutes in midweek: a penalty shoot-out now counts only after extra
+    time (ESPN's status clock past 105'); the League Cup and Coupe de France
+    go straight to penalties after 90', a third of the old firings. And only
+    with more than 3 days since the tie (3 or fewer: the team won 40.2% vs
+    39.7% priced). 59-52 for the fade, 53.2% vs 60.0%, ROI -19.3%.
+  - Beach mode vs desperation: only when the opponent is in the drop zone
+    (just above it the safe side won 36.4% vs 37.9% priced, no edge).
+    17-30, 36.2% vs 49.5%, ROI -28.8%.
+  - International-break rust: Friday kick-offs left out (the favourite won
+    65.5% vs 73.2% priced: internationals just back) and half weight (WEAK):
+    every 60%+ favourite in these leagues beats its price by about as much.
+    17-51, 25.0% vs 29.9%, ROI -22.2%.
+  - Midweek road trip: half weight (WEAK); backing the road team only breaks
+    even at the price (ROI +0.4%), and in 91% of firings the home team was
+    just as short of rest.
+
 Writes `storylines` onto each match of today's soccer slate (or the dates
 given) in a covered league that hasn't started: [{key, name, team, says,
 fact, record, pct, implied, roi, leans, leanPct, against, unit}], where `team`
@@ -85,15 +103,20 @@ COMPETITIONS = {
 
 # key: (name, story's bet, (hits, misses) for that bet, implied %, ROI %, where it applies)
 STORIES = {
-    "intl_break_fav": ("International-break rust", "fade", (29, 88), 28.7, -20.6,
-                       "first league match after a 12-20 day league break in Sep-Nov or March, favoured at 60%+"),
+    # 2026-12-06 audit: Friday kick-offs left out; replay 2019-20 to 2025-26 (ESPN prices).
+    "intl_break_fav": ("International-break rust", "fade", (17, 51), 29.9, -22.2,
+                       "first league match after a 12-20 day league break in Sep-Nov or March, favoured at 60%+, "
+                       "not on a Friday"),
     "mls_midweek_road": ("Midweek road trip", "fade", (335, 142), 73.6, -10.2,
                          "MLS road team in a Tue-Thu (ET) match, 4.5 days or fewer after its last match"),
-    "beach_vs_desperate": ("Beach mode vs desperation", "fade", (65, 59), 55.9, -11.8,
+    # 2026-12-06 audit: opponent in the drop zone only; replay 2021-22 to 2025-26 (ESPN prices).
+    "beach_vs_desperate": ("Beach mode vs desperation", "fade", (17, 30), 49.5, -28.8,
                            "safe (10+ pts above the drop) and 8+ pts off 6th with 6 or fewer games left, "
-                           "vs a side within 3 pts of the drop (European leagues)"),
-    "cup_120_midweek": ("120 minutes in midweek", "fade", (166, 140), 60.6, -13.7,
-                        "played extra time / penalties in a domestic cup tie on a Tue-Thu, 4.5 days or fewer ago"),
+                           "vs a side in the drop zone (European leagues)"),
+    # 2026-12-06 audit: extra time really played, and 3-4.5 days ago; replay 2019-20 to 2025-26, MLS to 2026.
+    "cup_120_midweek": ("120 minutes in midweek", "fade", (59, 52), 60.0, -19.3,
+                        "played extra time (and maybe penalties) in a domestic cup tie on a Tue-Thu, "
+                        "more than 3 and at most 4.5 days ago"),
 }
 
 
@@ -115,7 +138,9 @@ def regular(lg, e):
 
 
 STRONG = set()
-WEAK = set()
+# 2026-12-06 audit: half weight -- the favourite after a break beats its price about as much as any
+# 60%+ favourite (+2.0 vs +0.6 points), and the MLS road team only breaks even at the price (ROI +0.4%).
+WEAK = {"intl_break_fav", "mls_midweek_road"}
 
 
 def entry(key, team, fact):
@@ -203,7 +228,9 @@ def compact(e):
                 "slug": (e.get("season") or {}).get("slug", ""), "year": (e.get("season") or {}).get("year"),
                 "status": st.get("name"), "home": side["home"]["team"]["displayName"], "hid": side["home"]["team"]["id"],
                 "away": side["away"]["team"]["displayName"], "aid": side["away"]["team"]["id"],
-                "hs": side["home"].get("score"), "as": side["away"].get("score")}
+                "hs": side["home"].get("score"), "as": side["away"].get("score"),
+                # game clock at the end (seconds): past 105' means extra time was played before a shoot-out
+                "clock": (e.get("status") or {}).get("clock")}
     except (KeyError, IndexError, TypeError, ValueError):
         return None
 
@@ -259,7 +286,9 @@ def team_stories(lg, ev, tid, team, opp_name, is_home, timeline, league_events, 
     # International-break rust: favoured at 60%+ in the first league match after a 12-20 day league break.
     before = [e["dt"].date() for e in league_events if e["status"] in DONE and e["dt"].date() < kick.date()]
     gap = (kick.date() - max(before)).days if before else None
-    if gap is not None and 12 <= gap <= 20 and kick.month in (9, 10, 11, 3) and p_win is not None and p_win >= 0.6:
+    # 2026-12-06 audit: not on a Friday (ET) -- internationals just back; the favourite won 65.5% vs 73.2% priced.
+    if (gap is not None and 12 <= gap <= 20 and kick.month in (9, 10, 11, 3) and p_win is not None and p_win >= 0.6
+            and kick.astimezone(ET).weekday() != 4):
         out.append(entry("intl_break_fav", team,
                          f"{team} is a {100 * p_win:.0f}% favourite in the {LEAGUE_NAME[lg]}'s first round after "
                          f"a {gap}-day break."))
@@ -271,8 +300,13 @@ def team_stories(lg, ev, tid, team, opp_name, is_home, timeline, league_events, 
                          f"{rest:.0f} days after its last match ({prev[1]['away'] if prev[1]['hid'] == tid else prev[1]['home']})."))
 
     # 120 minutes in midweek: extra time / penalties in a domestic cup tie, Tue-Thu, 4.5 days or fewer ago.
-    if (prev and prev[0] in DOMESTIC_CUPS and prev[1]["status"] in ("STATUS_FINAL_AET", "STATUS_FINAL_PEN")
-            and rest is not None and rest <= 4.5 and prev[1]["dt"].astimezone(ET).weekday() in (1, 2, 3)):
+    # 2026-12-06 audit: a shoot-out counts only after extra time (League Cup / Coupe de France ties go straight
+    # to penalties after 90': a third of the old firings), and only more than 3 days after the tie (3 or fewer:
+    # the team won 40.2% vs 39.7% priced, no edge).
+    went_120 = prev and (prev[1]["status"] == "STATUS_FINAL_AET" or (
+        prev[1]["status"] == "STATUS_FINAL_PEN" and (prev[1].get("clock") or 0) >= 105 * 60))
+    if (prev and prev[0] in DOMESTIC_CUPS and went_120
+            and rest is not None and 3 < rest <= 4.5 and prev[1]["dt"].astimezone(ET).weekday() in (1, 2, 3)):
         p = prev[1]
         gf, ga = score(p, tid)
         other = p["away"] if p["hid"] == tid else p["home"]
@@ -336,7 +370,8 @@ def storylines_for(feed, lg, date_str, g):
         out += team_stories(lg, ev, tid, name[tid], name[oid], is_home, timeline(tid), league_events, p)
         if season_events is not None:
             t = table_facts(lg, ev, season_events, tid, oid)
-            if t and t["left"] <= 6 and t["above"] >= 10 and t["to6"] >= 8 and t["oabove"] <= 3:
+            # 2026-12-06 audit: opponent in the drop zone (oabove < 0); just above it there was no edge (20-35).
+            if t and t["left"] <= 6 and t["above"] >= 10 and t["to6"] >= 8 and t["oabove"] < 0:
                 where = ("in the drop zone" if t["oabove"] < 0 else "level on points with it" if t["oabove"] == 0
                          else f"{t['oabove']} point{'s' if t['oabove'] != 1 else ''} above it")
                 out.append(entry("beach_vs_desperate", name[tid],

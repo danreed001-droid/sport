@@ -258,8 +258,8 @@ HOT_OPP_3PA = 25
 SHOOTOUT_ALLOWED = 130  # rule 17: points allowed in last game's win
 
 RULES = {
-    "ot_win": "won last game in OT, now facing a better-record opponent -- "
-              "faded 63.6% of the time ATS (n=77)",
+    "ot_win": "won last game in OT, now facing a better-record opponent with 0-2 days off since -- "
+              "faded 67.4% of the time ATS (91-44, 2018-19 and 2021-22 to 2025-26)",
 }
 
 
@@ -649,14 +649,19 @@ def evaluate_game(session, points, by_team, q_cache, date_str, home, away, tonig
         if m_game.get("ot"):
             q_entry = dict(q_entry or {"teams": {}}, period=max((q_entry or {}).get("period") or 0, 5))
         if q_entry:
-            if q_entry.get("period") and q_entry["period"] > 4 and last["won"] and opp_stronger:
+            # 2026-12-06 audit: rule 2 only with 0-2 days off since the OT win (3+ days
+            # off went 5-5; the tired-legs story wears off), as with rule 71.
+            ot_days = (date.fromisoformat(date_str) - date.fromisoformat(last["date"])).days
+            if q_entry.get("period") and q_entry["period"] > 4 and last["won"] and opp_stronger and ot_days <= 3:
                 picks.append((opp, 2, f"Fading {team}: {RULES['ot_win']}."))
             back_to_back = (date.fromisoformat(date_str) - date.fromisoformat(last["date"])).days == 1
             trail = trailed_after_three(q_entry, team, last["opp"]) if last["won"] and back_to_back else None
-            if trail is not None and trail >= LATE_COMEBACK:
+            # 2026-12-06 audit: rule 9 only before game 60 of the team's season (60+
+            # games played went 14-14: late-season rest and tanking).
+            if trail is not None and trail >= LATE_COMEBACK and len(prior) < 60:
                 picks.append((opp, 9, f"Fading {team}: came back to win last night after trailing by {trail:g} "
                                    f"through 3 quarters ({LATE_COMEBACK}+), now on the second night of a back-to-back "
-                                   f"-- teams in this spot were faded 68.1% of the time ATS (n=91)."))
+                                   f"-- {RULE_BACKTEST.get(9, '')}."))
 
         if last["won"] and is_home and last["opp_score"] >= SHOOTOUT_ALLOWED:
             picks.append((opp, 17, f"Fading {team}: won last game but allowed {last['opp_score']:g} points ({SHOOTOUT_ALLOWED}+), "
@@ -885,7 +890,9 @@ def evaluate_game(session, points, by_team, q_cache, date_str, home, away, tonig
                     picks.append((opp, 69, f"Fading {team}: beat the spread by {cm_last:g} last game (a {my_last:+g} line vs "
                                            f"{last['opp']}), now vs {opp} with the better record ({opp_w}-{opp_l} "
                                            f"vs {team_w}-{team_l}) -- {RULE_BACKTEST.get(69, '')}."))
-                if abs(my_last) <= 3 and cm_last <= -20 and is_home and opp_pct < team_pct - 0.05:
+                # 2026-12-06 audit: rule 70 only with 0-2 days off since that game (3+ went 0-6).
+                if (abs(my_last) <= 3 and cm_last <= -20 and is_home and opp_pct < team_pct - 0.05
+                        and (date.fromisoformat(date_str) - date.fromisoformat(last["date"])).days <= 3):
                     picks.append((team, 70, f"Backing {team}: missed the spread by {-cm_last:g} last game (a {my_last:+g} line vs "
                                             f"{last['opp']}), now home vs {opp} with the worse record ({opp_w}-{opp_l} "
                                             f"vs {team_w}-{team_l}) -- {RULE_BACKTEST.get(70, '')}."))
@@ -1004,7 +1011,9 @@ def evaluate_game(session, points, by_team, q_cache, date_str, home, away, tonig
             # last night shooting 45%+ from three on 25+ attempts.
             if last["won"] and (date.fromisoformat(date_str) - date.fromisoformat(last["date"])).days == 1:
                 three = points.threes(last["event_id"], team)
-                if three and three[1] >= 25 and three[0] / three[1] >= 0.45:
+                # 2026-12-06 audit: not when the faded team is a 10+ point favorite
+                # tonight (fading those went 10-17; without them 140-86).
+                if three and three[1] >= 25 and three[0] / three[1] >= 0.45 and not (my_spread is not None and my_spread <= -10):
                     picks.append((opp, 63, f"Fading {team}: won last night shooting {three[0]}-of-{three[1]} "
                                            f"({three[0] / three[1]:.0%}) from three, now on the second night of a "
                                            f"back-to-back -- {RULE_BACKTEST.get(63, '')}."))
@@ -1021,10 +1030,11 @@ def evaluate_game(session, points, by_team, q_cache, date_str, home, away, tonig
                                                 f"vs. {opp}, {sum(1 for g in road if g['won'])}-{len(road) - sum(1 for g in road if g['won'])} "
                                                 f"on the road -- {RULE_BACKTEST.get(64, '')}."))
 
-        # Rule 65: in a near pick'em (tonight's spread within 3.5), back the team
+        # Rule 65: in a near pick'em (tonight's spread within 2.5), back the team
         # whose opponent has been giving 60+ more minutes a game to players
         # 6'4" and under over its last five games (both teams 5+ games played).
-        if my_spread is not None and abs(my_spread) <= 3.5 and len(prior) >= 5 and len(opp_prior) >= 5:
+        # 2026-12-06 audit: was within 3.5; spreads of 3-3.5 went 34-32 (2.5 or less 85-36).
+        if my_spread is not None and abs(my_spread) <= 2.5 and len(prior) >= 5 and len(opp_prior) >= 5:
             sg_me, sg_opp = (small_guard_minutes(session, points, prior, team),
                              small_guard_minutes(session, points, opp_prior, opp))
             if sg_me is not None and sg_opp is not None and sg_opp - sg_me >= 60:
@@ -1053,8 +1063,12 @@ def evaluate_game(session, points, by_team, q_cache, date_str, home, away, tonig
         rt = home if rv["rev"] == "home" else away
         ot = away if rt == home else home
         mid = 10 <= rv["margin"] <= 19
-        fire = {44: mid and rv["was_fav"] and rv["home_now"] and rv["worse_now"],
-                45: mid and rv["was_fav"] and rv["worse_now"] and rv["streak"] >= 2,
+        # 2026-12-06 audit: 44-45 not when the revenge team played last night
+        # (45 went 6-15 on a back-to-back, 44 4-7). ALLOWED_REST doesn't reach 41-48.
+        rt_prior = [g for g in by_team.get(rt, []) if season0 <= g["date"] < date_str]
+        rt_b2b = bool(rt_prior) and (date.fromisoformat(date_str) - date.fromisoformat(rt_prior[-1]["date"])).days == 1
+        fire = {44: mid and rv["was_fav"] and rv["home_now"] and rv["worse_now"] and not rt_b2b,
+                45: mid and rv["was_fav"] and rv["worse_now"] and rv["streak"] >= 2 and not rt_b2b,
                 46: rv["was_fav"] and rv["fav_now"] and rv["worse_now"] and rv["streak"] >= 2,
                 47: mid and rv["recent"] == "last season" and rv["worse_now"] and rv["streak"] == 1,
                 48: rv["lost_at_home"] and not rv["was_fav"] and rv["home_now"] and rv["fav_now"]}

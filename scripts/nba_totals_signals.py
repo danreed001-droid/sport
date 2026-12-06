@@ -6,7 +6,8 @@ lib/nba_totals_rules.py:
   (1 and 2, the spread-3-or-less and road-team-off-OT unders, were retired:
   below the 61% the user keeps.)
   3. OVER (on trial): the home team won its last game and a player who scored
-     30-39 in it is out tonight (ESPN injury report: "Out").
+     30-39 in it is out tonight (ESPN injury report: "Out"); not when the home
+     team is on a back-to-back (2026-12-06 audit).
   4-8. UNDER: a team lost its last game AT HOME to a worse-record team (it had
      the better season win % going in, 5+ games played) and now faces a
      better-record team: 4 lost by 1-9; 5 lost by 1-9 and rested; 6 now on the
@@ -14,14 +15,15 @@ lib/nba_totals_rules.py:
   9-15. UNDER (on trial): the home team won its last game by 20+ ON THE ROAD
      (ROAD_BLOWOUT has each one's extra conditions).
   16. OVER (on trial): a team lost its last game by 30+ on the road and now
-     faces a worse-record team.
+     faces a worse-record team, with tonight's spread 3.5+ (2026-12-06 audit).
   17-19. UNDER (on trial): both teams on a back-to-back (BOTH_B2B).
   20-21. UNDER (on trial): revenge spot (lib/nba_revenge.py) -- the team that
      lost the last meeting at home is tonight's underdog with the better record.
   25. OVER or UNDER (on trial, below the 61% bar -- the user's call,
      2026-12-06): a Poisson model of this season's scoring (poisson_total) puts
-     the game 6+ points off the OPENING total; bet its side. The edge is in
-     beating the open (55.6% there, 50% at the close), so the line is locked
+     the game 6+ points off the OPENING total; bet its side, except when both
+     teams have 2+ days off (2026-12-06 audit). The edge is in beating the open
+     (57.0% there with that cut, 50% at the close), so the line is locked
      when the pick first shows (totalsLock) and graded there.
 
 If an over rule and an under rule both fire, the game gets no pick.
@@ -145,7 +147,7 @@ def home_after_road_blowout(rows, home_team, opp_now, date_str, since):
         return None
     hs = NS.home_spread_of(last["id"]) if last.get("id") else None
     my_spread = -hs if hs is not None else None  # it was the road team
-    return {"last": last, "margin": last["pf"] - last["pa"], "rested": gap > 1, "weaker": theirs < mine,
+    return {"last": last, "gap": gap, "margin": last["pf"] - last["pa"], "rested": gap > 1, "weaker": theirs < mine,
             "notbig": my_spread is None or my_spread > -7, "spread": my_spread}
 
 
@@ -164,7 +166,9 @@ ROAD_BLOWOUT = {
     11: {"weaker": True, "small": True, "notbig": True},
     12: {"small": True, "notbig": True},
     13: {"small": True},
-    14: {"weaker": True},
+    # 2026-12-06 audit: 14 only when the road blowout was <= 2 days ago (the letdown fades with rest:
+    # back-to-back 21-9, 1 day off 47-31, 2 days 17-15, 3+ days 1-5).
+    14: {"weaker": True, "fresh": True},
     15: {"weaker": True, "small": True},
 }
 
@@ -261,7 +265,9 @@ def evaluate(g, rows, date_str, since, spread, points=None, absent=None, status=
     # Rules 1 (spread 3 or less, 54.2%) and 2 (road team off OT, 55.3%) were
     # retired 2026-11-03: only rules that backtested at 61%+ are kept.
     hl = last_game(rows, g["home"], date_str, since) if points is not None and absent is not None else None
-    if hl and (date.fromisoformat(date_str) - date.fromisoformat(hl["Date"])).days <= OT_LOOKBACK_DAYS:
+    # 2026-12-06 audit: not when the home team is on a back-to-back (planned rest, priced; 9-12 there,
+    # 48-18 otherwise on 2018-19 and 2021-22 to 2025-26).
+    if hl and 2 <= (date.fromisoformat(date_str) - date.fromisoformat(hl["Date"])).days <= OT_LOOKBACK_DAYS:
         was_home = _same_team(g["home"], hl["Home_Team"])
         team = hl["Home_Team"] if was_home else hl["Away_Team"]
         mine, theirs = (float(hl["Home_Score"]), float(hl["Away_Score"])) if was_home else (float(hl["Away_Score"]), float(hl["Home_Score"]))
@@ -317,11 +323,16 @@ def evaluate(g, rows, date_str, since, spread, points=None, absent=None, status=
         mine, theirs = win_pct(log), win_pct(team_log(rows, g[opp], since, date_str))
         if mine is None or theirs is None or not theirs < mine:
             continue
+        # 2026-12-06 audit: only with a real mismatch on the line, 3.5+ points (near pick'em 10-10, else 29-11).
+        if spread is None or abs(spread) < 3.5:
+            continue
         rules.append({"rule": 16, "detail": f"{g[side]} lost by {last['pa'] - last['pf']:g} on the road at {last['opp']} on "
                                             f"{last['date']}; now {'home' if side == 'home' else 'on the road'} vs. worse-record {g[opp]}."})
     b = home_after_road_blowout(rows, g["home"], g["away"], date_str, since)
     if b:
-        facts = {"weaker": b["weaker"], "rested": b["rested"], "small": b["margin"] <= 29, "notbig": b["notbig"]}
+        # "fresh": the blowout was 2 or fewer days ago (rule 14, 2026-12-06 audit).
+        facts = {"weaker": b["weaker"], "rested": b["rested"], "small": b["margin"] <= 29, "notbig": b["notbig"],
+                 "fresh": b["gap"] <= 2}
         line = f" as a {b['spread']:+g}" if b["spread"] is not None else ""
         why = (f"{g['home']} won by {b['margin']:g} on the road at {b['last']['opp']} on {b['last']['date']}{line}; "
                f"now home vs. {'a worse' if b['weaker'] else 'a better'}-record {g['away']}"
@@ -352,7 +363,9 @@ def evaluate(g, rows, date_str, since, spread, points=None, absent=None, status=
     if len(hlog) >= 5 and len(alog) >= 5:
         hl2, al2 = hlog[-1], alog[-1]
         hclose = total_close_of(hl2.get("id"))
-        if hclose is not None and hl2["pf"] + hl2["pa"] - hclose >= 10 and al2["pa"] >= 130:
+        hrest = (date.fromisoformat(date_str) - date.fromisoformat(hl2["date"])).days
+        # 2026-12-06 audit: 23 only on 1-2 days off for the home team (back-to-back 19-18, 3+ days off 3-7).
+        if hclose is not None and hl2["pf"] + hl2["pa"] - hclose >= 10 and al2["pa"] >= 130 and 2 <= hrest <= 3:
             rules.append({"rule": 23, "detail": f"{g['home']}'s last game ({hl2['pf']:g}-{hl2['pa']:g} on {hl2['date']}) went over its total "
                                                 f"of {hclose:g} by {hl2['pf'] + hl2['pa'] - hclose:g}, and {g['away']} allowed "
                                                 f"{al2['pa']:g} in its last game."})
@@ -360,7 +373,11 @@ def evaluate(g, rows, date_str, since, spread, points=None, absent=None, status=
             rules.append({"rule": 24, "detail": f"Late season ({g['home']} has played {len(hlog)} games) and both teams lost their last "
                                                 f"game ({g['home']} {hl2['pf']:g}-{hl2['pa']:g}, {g['away']} {al2['pf']:g}-{al2['pa']:g})."})
     # Rule 25: the Poisson model 6+ points off the opening total -> its side.
-    if total_open is not None:
+    # 2026-12-06 audit: not when both teams have 2+ days off (rest >= 3): the model has no rest input
+    # and went 13-26 there, losing every season 2023-24 to 2025-26.
+    both_rested = (bool(hlog) and bool(alog) and (date.fromisoformat(date_str) - date.fromisoformat(hlog[-1]["date"])).days >= 3
+                   and (date.fromisoformat(date_str) - date.fromisoformat(alog[-1]["date"])).days >= 3)
+    if total_open is not None and not both_rested:
         m = poisson_total(rows, g["home"], g["away"], date_str, since)
         if m is not None and abs(m - total_open) >= POISSON_EDGE:
             rules.append({"rule": 25, "side": "Over" if m > total_open else "Under", "detail": f"The Poisson model of this season's scoring says {m:.1f}, "

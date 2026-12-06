@@ -172,7 +172,7 @@
           "result": "hit"
         },
         {
-          "weight": 1,
+          "weight": 0.5,
           "live": "1-5",
           "key": "poll_riser",
           "name": "Poll riser",
@@ -186,23 +186,6 @@
           "against": true,
           "unit": "ATS",
           "result": "hit"
-        },
-        {
-          "weight": 1,
-          "live": "0-0",
-          "key": "close_call",
-          "name": "Close call",
-          "team": "Arizona State Sun Devils",
-          "says": "fade",
-          "fact": "Arizona State beat Oakland 68-65 last time out.",
-          "record": "644-562",
-          "pct": 53.4,
-          "leans": "LSU Tigers",
-          "leanPct": 53.4,
-          "against": false,
-          "unit": "ATS",
-          "backfill": true,
-          "result": "miss"
         }
       ]
     },

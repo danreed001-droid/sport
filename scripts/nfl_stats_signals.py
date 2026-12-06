@@ -5,19 +5,25 @@ Blowout check. No LLM research involved. Rules and rates are in
 scripts/lib/nfl_stats_rules.py.
 
   Rule 1: back a home underdog of 7+ points (fade a road favorite of 7+).
-  Rule 2: fade a team that won its last game as an underdog of 7+ points.
+  Rule 2: fade a team that won its last game as an underdog of 7+ points,
+  8 or fewer days ago (2026-12-06 audit: after a 9+ day break it went 10-14).
   Rule 3: back an underdog whose top rusher ran for 150+ yards last game.
   Rule 4: fade a home team vs. a worse-record opponent after its QB threw
   for 300+ yards in a win.
   Rule 5: back a road team after a 10+ point loss with 3+ turnovers in which
-  it gained about as many yards as its opponent (within 75).
+  it gained about as many yards as its opponent (within 75), weeks 1-12 only
+  (2026-12-06 audit: week 13+ went 22-33).
   Rule 6: fade a team that gained 500+ yards, 300+ of them passing, last game.
   Rule 9: fade a team after a game with both a 100-yard rusher and a
   350-yard passer (only the pair works: either one alone is a coin flip).
   Rule 10: bet on a team's ATS record catching up with its record -- back a
   winning team that has covered under 40%, fade a losing team that has
-  covered 60%+ (5+ games with a line). When the two records agree, there's
-  no edge; it's their disagreement that reverts.
+  covered 60%+ (5+ games with a line; 7+ for the fade side since the
+  2026-12-06 audit: with 5-6 it went 30-36). When the two records agree,
+  there's no edge; it's their disagreement that reverts.
+  The 2026-12-06 audit replayed every rule on 2010-2025 (without 2020): rules
+  1, 2, 4, 5, 6 and 10 were about break-even on the seasons before they were
+  found, so they're on trial with those records (lib/nfl_stats_rules.py).
   Rule 11 (on trial, 2026-12-06, the user's call): back a home underdog of 3+
   when the road favorite won 2+ of its last 3 games while outgained in those
   wins and the home team has no important player out (QB1/RB1/WR1/TE1 by
@@ -58,10 +64,19 @@ BIG_PASS = 300       # rule 4: QB passing yards in last game's win
 BIG_YARDS = 500      # rule 6: team total yards last game...
 BOTH_RUSH, BOTH_PASS = 100, 350  # rule 9: top rusher and top passer, same game
 ATS_MIN_GAMES = 5             # rule 10: games with a line needed...
+# 2026-12-06 audit: the fade side with only 5-6 graded games went 30-36
+# (2010-2025 without 2020); 7+ graded games 91-66.
+ATS_MIN_FADE = 7
 ATS_LOW, ATS_HIGH = 0.4, 0.6  # ...a winning team covering under 40%, a losing team covering 60%+
 BIG_YARDS_PASS = 300  # ...with this many net passing yards or more
 BIG_RUSH = 150       # rule 3: top rusher's yards in the team's last game
 LOOKBACK_DAYS = 16   # how far back to look for a team's last regular-season game
+# 2026-12-06 audit: rule 2 after a 9+ day break (mini-bye or bye) went 10-14,
+# 8 days or less 93-78 (2010-2025 without 2020): the letdown fades with time.
+UPSET_MAX_DAYS = 8
+# 2026-12-06 audit: rule 5 in week 13+ went 22-33 (both halves under 41%),
+# weeks 1-12 64-49 (2010-2025 without 2020).
+TO_LOSS_LAST_WEEK = 12
 FIELDS = ("nflStatsFavors", "nflStatsCheck", "nflStatsRules")
 GRADE_FIELDS = ("nflStatsCorrect", "nflStatsReturn", "nflStatsCover", "nflStatsSpreadReturn")
 
@@ -342,6 +357,7 @@ def espn_games(session, date_str):
         out[(teams.get("away"), teams.get("home"))] = {"espnId": ev["id"], "neutral": bool(comp.get("neutralSite")),
                                                       "time": kick.strftime("%I:%M %p").lstrip("0") + " ET",
                                                       "regular": (ev.get("season") or {}).get("type") == 2,
+                                                      "week": (ev.get("week") or {}).get("number"),
                                                       "started": ((comp.get("status") or {}).get("type") or {}).get("state", "pre") != "pre"}
     return out
 
@@ -405,7 +421,7 @@ def _box(session, last, team):
     return out
 
 
-def evaluate(session, date_str, g, neutral, started=False):
+def evaluate(session, date_str, g, neutral, started=False, week=None):
     """(pick team, [rule dicts]) or None. Collects every rule that fires;
     skips the game if they point at opposite sides."""
     if neutral:
@@ -414,7 +430,7 @@ def evaluate(session, date_str, g, neutral, started=False):
     spread = _num(g.get("homeSpread"))
     if spread is not None and spread >= BIG_HOME_DOG:
         picks.append((g["home"], 1, f"Backing {g['home']}: a {spread:g}-point home underdog ({BIG_HOME_DOG}+) -- home dogs this big "
-                                    f"covered 64.7% ATS from 2020-2025 (n=116), 70.3% on the held-out 2024-25 seasons."))
+                                    f"covered 62.7% ATS in 2021-2025 but only 79-78 in 2010-2019 (on trial)."))
     # Rule 11 is first checked before kickoff (it went live mid-slate on
     # 2026-12-06): after the start it's only kept, never added.
     had11 = any(r.get("rule") == 11 for r in g.get("nflStatsRules") or [])
@@ -431,31 +447,31 @@ def evaluate(session, date_str, g, neutral, started=False):
             ats = f"{rec['cov']}-{rec['miss']}"
             if pct < ATS_LOW and win > 0.5:
                 picks.append((team, 10, f"Backing {team}: {su} straight up but only {ats} against the spread ({pct:.0%}) -- a winning team "
-                                        f"that hasn't been covering covered 66.7% ATS in its next game, 2017-2025 (n=78), no losing season."))
-            elif pct >= ATS_HIGH and win < 0.5:
+                                        f"that hasn't been covering covered 56.8% ATS in its next game, 2010-2025 without 2020 (63-48; on trial)."))
+            elif pct >= ATS_HIGH and win < 0.5 and graded >= ATS_MIN_FADE:
                 picks.append((opp, 10, f"Fading {team}: {su} straight up but {ats} against the spread ({pct:.0%}) -- a losing team that "
-                                       f"keeps covering was faded 61.9% of the time ATS in its next game, 2017-2025 (n=147), no losing season."))
+                                       f"keeps covering was faded 58.0% of the time ATS in its next game, 2010-2025 without 2020 (91-66, 7+ games with a line; on trial)."))
         last = last_game(session, team, date_str)
         line = None if spread is None else (spread if team == g["home"] else -spread)
         if last and line is not None and line > 0:
             rusher = _rusher(session, last, team)
             if rusher and rusher[1] >= BIG_RUSH:
                 picks.append((team, 3, f"Backing {team}: {rusher[0]} ran for {rusher[1]:g} yards last game ({BIG_RUSH}+), and {team} "
-                                       f"is a {line:g}-point underdog now -- teams in this spot covered 66.7% ATS, 2017-2025 (n=39, small sample)."))
-        if last and team == g["away"] and last["margin"] <= -TO_LOSS_MARGIN:
+                                       f"is a {line:g}-point underdog now -- teams in this spot covered 61.4% ATS, 2017-2025 (27-17, small sample)."))
+        if last and team == g["away"] and last["margin"] <= -TO_LOSS_MARGIN and (week is None or week <= TO_LOSS_LAST_WEEK):
             me, them = _box(session, last, team), _box(session, last, last["opp"])
             if None not in (me.get("to"), me.get("yds"), them.get("yds")) and me["to"] >= TO_LOSS_TURNOVERS and abs(me["yds"] - them["yds"]) <= TO_LOSS_YARDS:
                 picks.append((team, 5, f"Backing {team}: lost last game by {-last['margin']:g} with {me['to']:g} turnovers while gaining "
                                        f"{me['yds']:g} yards to {them['yds']:g} -- a turnover-driven loss, not a beating -- and is on the road now; "
-                                       f"teams in this spot covered 65.3% ATS, 2017-2025 (n=75), no losing season."))
+                                       f"teams in this spot covered 56.6% ATS in weeks 1-12, 2010-2025 without 2020 (64-49; 27-31 before 2017, on trial)."))
         if last and last["won"] and team == g["home"]:
             passer = _passer(session, last, team)
             if passer and passer[1] >= BIG_PASS:
                 mine, theirs = season_pct(session, team, date_str), season_pct(session, opp, date_str)
                 if mine is not None and theirs is not None and theirs < mine:
                     picks.append((opp, 4, f"Fading {team}: {passer[0]} threw for {passer[1]:g} yards in last game's win ({BIG_PASS}+), and "
-                                          f"{team} is home vs. a worse-record opponent -- teams in this spot were faded 60.3% of the time ATS, "
-                                          f"2017-2025 (n=121), every season 55%+."))
+                                          f"{team} is home vs. a worse-record opponent -- teams in this spot were faded 57.1% of the time ATS, "
+                                          f"2010-2025 without 2020 (125-94; 51-48 before 2017, on trial)."))
         if last:
             rusher, passer = _rusher(session, last, team), _passer(session, last, team)
             if rusher and passer and rusher[1] >= BOTH_RUSH and passer[1] >= BOTH_PASS:
@@ -466,11 +482,12 @@ def evaluate(session, date_str, g, neutral, started=False):
             if None not in (me.get("yds"), me.get("pass")) and me["yds"] >= BIG_YARDS and me["pass"] >= BIG_YARDS_PASS:
                 picks.append((opp, 6, f"Fading {team}: gained {me['yds']:g} yards last game, {me['pass']:g} of them passing "
                                       f"({BIG_YARDS}+ with {BIG_YARDS_PASS}+ through the air) -- teams in this spot were faded 60.0% of the time "
-                                      f"ATS next game, 2017-2025 (n=115)."))
-        if last and last["won"] and not last["neutral"] and last["spread"] is not None and last["spread"] >= UPSET_DOG:
+                                      f"ATS next game, 2010-2025 without 2020 (114-95, 54.5%; 51-51 before 2017, on trial)."))
+        if (last and last["won"] and not last["neutral"] and last["spread"] is not None and last["spread"] >= UPSET_DOG
+                and (date.fromisoformat(date_str) - date.fromisoformat(last["date"])).days <= UPSET_MAX_DAYS):
             picks.append((opp, 2, f"Fading {team}: won last game ({last['date']}, vs. {last['opp']}) as a {last['spread']:g}-point "
-                                  f"underdog ({UPSET_DOG}+) -- teams coming off an upset that big were faded 60.0% of the time ATS "
-                                  f"in their next game, 2017-2025 (n=100)."))
+                                  f"underdog ({UPSET_DOG}+) -- teams coming off an upset that big, {UPSET_MAX_DAYS} or fewer days earlier, were "
+                                  f"faded 54.4% of the time ATS in their next game, 2010-2025 without 2020 (93-78; on trial)."))
     if len({p for p, _, _ in picks}) != 1:
         return None
     # One entry per rule: Rule 10 can fire from both teams' records at once
@@ -507,7 +524,8 @@ def run_for_date(session, date_str):
         # The rules were only backtested on regular-season games: preseason
         # and playoff games get no pick (unknown -- ESPN down -- is evaluated).
         fails = FAILS[0]
-        result = evaluate(session, date_str, g, info.get("neutral", False), info.get("started", False)) if info.get("regular", True) else None
+        result = (evaluate(session, date_str, g, info.get("neutral", False), info.get("started", False), info.get("week"))
+                  if info.get("regular", True) else None)
         before = tuple(g.get(k) for k in FIELDS)
         if FAILS[0] > fails and before[0] and (result is None or result[0] != before[0] or result[1] != before[2]):
             print(f"  {date_str} {away} @ {home}: an ESPN lookup failed -- keeping the existing pick ({before[0]}); next run re-checks")

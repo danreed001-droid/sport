@@ -970,22 +970,6 @@
       "storylines": [
         {
           "against": false,
-          "fact": "Chicago Bears hosts the Jacksonville Jaguars outdoors in December; the Jaguars comes from a warm-weather city.",
-          "key": "frozen_tundra",
-          "leanPct": 53.7,
-          "leans": "Chicago Bears",
-          "live": "0-0",
-          "name": "December at a cold-weather stadium",
-          "pct": 53.7,
-          "record": "102-88",
-          "result": "hit",
-          "says": "back",
-          "team": "Chicago Bears",
-          "unit": "ATS",
-          "weight": 1
-        },
-        {
-          "against": false,
           "fact": "Chicago Bears beat Detroit Lions 39-35 last game while Detroit Lions was penalized 9 times for 70 yards (to 4 for 25).",
           "key": "flag_help",
           "leanPct": 57.3,
@@ -1148,20 +1132,6 @@
           41.5
         ]
       },
-      "nflStatsCheck": "Rule 5: Backing Los Angeles Chargers: lost last game by 25 with 3 turnovers while gaining 312 yards to 326 -- a turnover-driven loss, not a beating -- and is on the road now; teams in this spot covered 65.3% ATS, 2017-2025 (n=75), no losing season.",
-      "nflStatsCorrect": false,
-      "nflStatsCover": false,
-      "nflStatsFavors": "Los Angeles Chargers",
-      "nflStatsReturn": -100.0,
-      "nflStatsRules": [
-        {
-          "backtest": "65.3% ATS, n=75 (2017-2025); no losing season",
-          "detail": "Backing Los Angeles Chargers: lost last game by 25 with 3 turnovers while gaining 312 yards to 326 -- a turnover-driven loss, not a beating -- and is on the road now; teams in this spot covered 65.3% ATS, 2017-2025 (n=75), no losing season.",
-          "name": "Back a road team after a 10+ point loss with 3+ turnovers and yards within 75 of the opponent",
-          "rule": 5
-        }
-      ],
-      "nflStatsSpreadReturn": -100.0,
       "offGap": 16.1,
       "pick": null,
       "pickCover": null,
@@ -1763,23 +1733,6 @@
         "Denver is mourning D-line coach Jamar Cain, who died at 46 this week; tribute patches planned for Sunday",
         "Denver -16.5 is the largest spread of Week 13; forecast calls for snow showers and the coldest game of Miami's season"
       ],
-      "storylines": [
-        {
-          "weight": 1,
-          "live": "1-0",
-          "key": "frozen_tundra",
-          "name": "December at a cold-weather stadium",
-          "team": "Denver Broncos",
-          "says": "back",
-          "fact": "Denver Broncos hosts the Miami Dolphins outdoors in December; the Dolphins comes from a warm-weather city.",
-          "record": "103-88",
-          "pct": 53.9,
-          "leans": "Denver Broncos",
-          "leanPct": 53.9,
-          "against": false,
-          "unit": "ATS"
-        }
-      ],
       "thirdConfidence": "lean",
       "thirdCorrect": null,
       "thirdCover": null,
@@ -1885,16 +1838,6 @@
           38.5
         ]
       },
-      "nflStatsCheck": "Rule 2: Fading Philadelphia Eagles: won last game (2026-11-26, vs. Dallas Cowboys) as a 8.5-point underdog (7+) -- teams coming off an upset that big were faded 60.0% of the time ATS in their next game, 2017-2025 (n=100).",
-      "nflStatsFavors": "Arizona Cardinals",
-      "nflStatsRules": [
-        {
-          "backtest": "60.0% ATS, n=100 (2017-2025); 2017-21 59.1%, 2022-25 61.8%",
-          "detail": "Fading Philadelphia Eagles: won last game (2026-11-26, vs. Dallas Cowboys) as a 8.5-point underdog (7+) -- teams coming off an upset that big were faded 60.0% of the time ATS in their next game, 2017-2025 (n=100).",
-          "name": "Fade a team that won its last game as a 7+ point underdog",
-          "rule": 2
-        }
-      ],
       "offGap": 6.5,
       "pick": null,
       "pickCover": null,
@@ -2282,21 +2225,6 @@
           "leanPct": 57.1,
           "against": false,
           "unit": "ATS"
-        },
-        {
-          "weight": 0.5,
-          "live": "3-5",
-          "key": "every_quarter",
-          "name": "Won every quarter",
-          "team": "Carolina Panthers",
-          "says": "fade",
-          "fact": "Carolina Panthers won all four quarters against Tampa Bay Buccaneers last game (38-20).",
-          "record": "76-53",
-          "pct": 58.9,
-          "leans": "Minnesota Vikings",
-          "leanPct": 58.9,
-          "against": false,
-          "unit": "ATS"
         }
       ],
       "thirdConfidence": "lean",
@@ -2467,23 +2395,6 @@
         "Mason Rudolph makes his 2nd start replacing benched Aaron Rodgers; Steelers ran ~66% of snaps on the ground in his Week 12 debut (27-5 over Denver)",
         "Texans DE Will Anderson Jr., Danielle Hunter, and Azeez Al-Shaair are all injury concerns; Houston's run defense ranks top-10 since Week 8",
         "Weather: 30s with possible rain at outdoor Acrisure Stadium, a venue shift for dome-based Houston"
-      ],
-      "storylines": [
-        {
-          "weight": 1,
-          "live": "1-0",
-          "key": "frozen_tundra",
-          "name": "December at a cold-weather stadium",
-          "team": "Pittsburgh Steelers",
-          "says": "back",
-          "fact": "Pittsburgh Steelers hosts the Houston Texans outdoors in December; the Texans plays its home games under a roof.",
-          "record": "103-88",
-          "pct": 53.9,
-          "leans": "Pittsburgh Steelers",
-          "leanPct": 53.9,
-          "against": false,
-          "unit": "ATS"
-        }
       ],
       "thirdConfidence": "lean",
       "thirdCorrect": null,

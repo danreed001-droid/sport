@@ -385,21 +385,6 @@
         },
         {
           "weight": 1,
-          "live": "2-0",
-          "key": "payback",
-          "name": "Payback with interest",
-          "team": "Charlotte Hornets",
-          "says": "back",
-          "fact": "Charlotte Hornets lost the last meeting 81-128 (2026-10-23).",
-          "record": "235-263",
-          "pct": 47.2,
-          "leans": "Atlanta Hawks",
-          "leanPct": 52.8,
-          "against": true,
-          "result": "miss"
-        },
-        {
-          "weight": 1,
           "live": "0-1",
           "key": "shell_shocked",
           "name": "Shell-shocked",
@@ -1333,7 +1318,7 @@
       "statsSpread": -6.5,
       "storylines": [
         {
-          "weight": 1,
+          "weight": 0.5,
           "live": "7-5",
           "key": "letdown",
           "name": "Letdown spot",
@@ -2790,6 +2775,13 @@
         }
       ],
       "statsSpread": -14.5,
+      "time": "10:00 PM ET",
+      "totalsLine": 229.5,
+      "statsCorrect": null,
+      "statsReturn": null,
+      "statsCover": false,
+      "statsSpreadReturn": -100.0,
+      "totalsBackfill": 12,
       "storylines": [
         {
           "against": false,
@@ -2803,17 +2795,10 @@
           "record": "362-304",
           "says": "fade",
           "team": "Los Angeles Lakers",
-          "weight": 1,
+          "weight": 0.5,
           "result": "hit"
         }
-      ],
-      "time": "10:00 PM ET",
-      "totalsLine": 229.5,
-      "statsCorrect": null,
-      "statsReturn": null,
-      "statsCover": false,
-      "statsSpreadReturn": -100.0,
-      "totalsBackfill": 12
+      ]
     }
   ],
   "scoredAt": "2026-11-21T11:07:55.432734+00:00"

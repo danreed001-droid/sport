@@ -872,38 +872,6 @@
         "awayMoneyline": 443
       },
       "statsSpread": -11.5,
-      "storylines": [
-        {
-          "weight": 1,
-          "live": "12-6",
-          "key": "letdown",
-          "name": "Letdown spot",
-          "team": "Boston Celtics",
-          "says": "fade",
-          "fact": "Boston Celtics is a -11.5 favorite vs Charlotte Hornets (5-14): it just beat Dallas Mavericks (0.632) by 24; it's playing its 3rd game in 4 nights and Charlotte Hornets is rested.",
-          "record": "367-305",
-          "pct": 54.6,
-          "leans": "Charlotte Hornets",
-          "leanPct": 54.6,
-          "against": false,
-          "result": "hit"
-        },
-        {
-          "weight": 1,
-          "live": "3-2",
-          "key": "payback",
-          "name": "Payback with interest",
-          "team": "Charlotte Hornets",
-          "says": "back",
-          "fact": "Charlotte Hornets lost the last meeting 80-119 (2026-11-06).",
-          "record": "236-265",
-          "pct": 47.1,
-          "leans": "Boston Celtics",
-          "leanPct": 52.9,
-          "against": true,
-          "result": "hit"
-        }
-      ],
       "time": "7:30 PM ET",
       "totalsCheck": "Rule 9: Boston Celtics won by 24 on the road at Dallas Mavericks on 2026-11-30 as a -2.5; now home vs. a worse-record Charlotte Hornets, rested. Rule 10: Boston Celtics won by 24 on the road at Dallas Mavericks on 2026-11-30 as a -2.5; now home vs. a worse-record Charlotte Hornets, rested. Rule 14: Boston Celtics won by 24 on the road at Dallas Mavericks on 2026-11-30 as a -2.5; now home vs. a worse-record Charlotte Hornets, rested.",
       "totalsFavors": "Under",
@@ -929,7 +897,24 @@
         }
       ],
       "totalsCorrect": true,
-      "totalsReturn": 90.91
+      "totalsReturn": 90.91,
+      "storylines": [
+        {
+          "weight": 0.5,
+          "live": "12-6",
+          "key": "letdown",
+          "name": "Letdown spot",
+          "team": "Boston Celtics",
+          "says": "fade",
+          "fact": "Boston Celtics is a -11.5 favorite vs Charlotte Hornets (5-14): it just beat Dallas Mavericks (0.632) by 24; it's playing its 3rd game in 4 nights and Charlotte Hornets is rested.",
+          "record": "367-305",
+          "pct": 54.6,
+          "leans": "Charlotte Hornets",
+          "leanPct": 54.6,
+          "against": false,
+          "result": "hit"
+        }
+      ]
     },
     {
       "altCategoryTally": "0-3",
@@ -1393,22 +1378,7 @@
       "statsSpread": 4.5,
       "storylines": [
         {
-          "weight": 1,
-          "live": "4-2",
-          "key": "payback",
-          "name": "Payback with interest",
-          "team": "Milwaukee Bucks",
-          "says": "back",
-          "fact": "Milwaukee Bucks lost the last meeting 85-117 (2026-11-10).",
-          "record": "237-265",
-          "pct": 47.2,
-          "leans": "New York Knicks",
-          "leanPct": 52.8,
-          "against": true,
-          "result": "hit"
-        },
-        {
-          "weight": 1,
+          "weight": 0.5,
           "live": "7-3",
           "key": "prodigal",
           "name": "The prodigal star",
@@ -1742,7 +1712,7 @@
           "result": "miss"
         },
         {
-          "weight": 1,
+          "weight": 0.5,
           "live": "7-3",
           "key": "prodigal",
           "name": "The prodigal star",
@@ -1772,7 +1742,7 @@
           "result": "hit"
         },
         {
-          "weight": 1,
+          "weight": 0.5,
           "live": "13-6",
           "key": "letdown",
           "name": "Letdown spot",
@@ -3209,7 +3179,7 @@
           "result": "miss"
         },
         {
-          "weight": 1,
+          "weight": 0.5,
           "live": "13-6",
           "key": "letdown",
           "name": "Letdown spot",

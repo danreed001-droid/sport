@@ -36,16 +36,31 @@ counted anywhere.
                   +3.3%, p=0.029; even years 55.9/52.6, odd 55.7/52.3; it
                   climbs with the layoff (14+ days 53.5/51.7, 30+ 56.3/52.2,
                   60+ 58.4/52.9). The only one at p<0.05, and the steadiest.
+                  2026-12-06 audit: now 30+ days and only when the faded team
+                  played yesterday (21-29 days returned nothing at the price,
+                  ROI 0.0% in both halves; after an off day -- a rested
+                  bullpen to cover the short outing -- the fade went 47-47 vs
+                  51.9% implied). Replay 2015-2025 without 2020: 350-264,
+                  57.0% vs 52.2%, ROI +6.5% (2015-19 56.5/52.2, 2021-25
+                  57.5/52.2); 2026 (unseen, old rule) 45-39.
   dh_split        back the team that lost game 1 in game 2 of a doubleheader:
                   189-165, 53.4% vs 48.9%, ROI +5.2%, p=0.086.
   ace_vs_ace      back the underdog when both starters have a 3.00-or-better
                   ERA on 60+ innings: 111-126, 46.8% vs 42.7%, ROI +5.0%,
                   p=0.19; even years 50.5/41.9 but odd years 43.8/43.3, and
                   not steady across thresholds (2.50/30 IP: 45.7/42.7; 3.50/60
-                  IP: 43.4/42.4).
+                  IP: 43.4/42.4). 2026-12-06 audit: the replay on ESPN's
+                  closing prices was 107-130 (45.1% vs 42.5%, ROI +1.0%), and
+                  dogs of +160 or longer went 8-29 (21.6% vs 31.8%, both
+                  halves) -- a price that long says the gap isn't the
+                  pitchers -- so they're left out: 99-101, 49.5% vs 44.5%,
+                  ROI +8.4% (2015-19 41.6/44.5, 2021-25 55.9/44.6: unsteady).
   extra_hangover  fade a team that played 12+ innings yesterday (and its
                   opponent didn't): 77-69, 52.7% vs 48.9%, ROI +1.2%, p=0.35;
                   10+ innings 54.4/50.5 but 13+ 50.0/49.2, so no steady trend.
+                  RETIRED 2026-12-06 (audit): the whole edge was from before
+                  the extra-innings runner (2015-19 63-51); 2021-25 went 14-17
+                  (45.2% vs 50.8%, ROI -17.9%) and 2026 4-4.
 
 Live, from ESPN before first pitch: today's scoreboard (regular season,
 neutral site, probable starters), each team's season schedule (results and
@@ -76,7 +91,7 @@ Usage: python scripts/mlb_storylines.py [--dry-run] [--include-final] [YYYY-MM-D
 """
 import os
 import sys
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -93,15 +108,19 @@ GAMELOG = "https://site.web.api.espn.com/apis/common/v3/sports/baseball/mlb/athl
 # key: (name, story's bet, (wins, losses) for that bet, avg no-vig implied %, ROI % at closing odds, games where it
 # applies) -- 2015-2025 regular season without 2020, closing moneyline.
 STORIES = {
-    "rust": ("Rust", "fade", (559, 443), 52.4, 3.3,
-             "today's starter hasn't pitched in 21+ days (and has pitched this season)"),
+    # 2026-12-06 audit: 30+ days and the team played yesterday; replay 2015-2025 (no 2020) on ESPN closing prices.
+    "rust": ("Rust", "fade", (350, 264), 52.2, 6.5,
+             "today's starter hasn't pitched in 30+ days (and has pitched this season); his team played yesterday"),
     "dh_split": ("Split the doubleheader", "back", (189, 165), 48.9, 5.2, "lost game 1 of a doubleheader, now game 2"),
-    "ace_vs_ace": ("Ace vs ace: take the dog", "back", (111, 126), 42.7, 5.0,
-                   "the underdog when both starters have a 3.00-or-better ERA on 60+ innings"),
+    # 2026-12-06 audit: no underdog at +160 or longer (8-29); replay 2015-2025 (no 2020) on ESPN closing prices.
+    "ace_vs_ace": ("Ace vs ace: take the dog", "back", (99, 101), 44.5, 8.4,
+                   "the underdog (shorter than +160) when both starters have a 3.00-or-better ERA on 60+ innings"),
+    # Retired 2026-12-06 (audit): 2021-25, with the extra-innings runner, 14-17 (45.2% vs 50.8%); no longer fires.
     "extra_hangover": ("Extra-innings hangover", "fade", (77, 69), 48.9, 1.2, "played 12+ innings yesterday"),
 }
-RUST_DAYS = 21
+RUST_DAYS = 30  # 2026-12-06 audit: was 21; 21-29 days returned nothing at the price (164-136, ROI 0.0%)
 ACE_ERA, ACE_OUTS = 3.00, 180
+ACE_DOG_MAX = 160  # 2026-12-06 audit: dogs of +160 or longer went 8-29 (21.6% vs 31.8% implied)
 EXTRA_INNINGS = 12
 
 
@@ -279,13 +298,17 @@ def storylines_for(feed, ev, g):
             if last["date"] == ev["date"] and rf < ra:
                 out.append(entry("dh_split", team, opp, f"{team} lost game 1 of today's doubleheader to {lopp} "
                                                         f"{rf:g}-{ra:g}."))
-            if (D - date.fromisoformat(last["date"])).days == 1:
+            # Retired 2026-12-06 (audit): extra_hangover was 14-17 since the extra-innings runner (2021-25).
+            if False and (D - date.fromisoformat(last["date"])).days == 1:
                 yb = next((e for e in feed.board(last["date"]) if e["eid"] == last["eid"]), None)
                 inn = yb["innings"] if yb else last["innings"]
                 if inn >= EXTRA_INNINGS:
                     out.append(entry("extra_hangover", team, opp, f"{team} played {inn} innings against {lopp} yesterday "
                                                                   f"({'won' if rf > ra else 'lost'} {rf:g}-{ra:g})."))
-        if side in form:
+        # 2026-12-06 audit: rust only when the team played yesterday; after an off day (rested bullpen) the
+        # fade went 47-47 vs 51.9% implied.
+        yday = (D - timedelta(days=1)).isoformat()
+        if side in form and any(e["date"] == yday for e in prior):
             pname, (apps, _, _) = form[side]
             if apps:
                 gap = (D - apps[-1][0].date()).days
@@ -301,6 +324,7 @@ def storylines_for(feed, ev, g):
                 aces.append(f"{pname} ({27 * er / outs:.2f} ERA in {ip_text(outs)} innings)")
         if len(aces) == 2:
             dog, fav, ml = (g["home"], g["away"], hml) if hml > aml else (g["away"], g["home"], aml)
+        if len(aces) == 2 and ml < ACE_DOG_MAX:  # 2026-12-06 audit: no dog at +160 or longer
             out.append(entry("ace_vs_ace", dog, fav, f"{aces[0]} vs {aces[1]}; {dog} is the underdog at {ml:+g}."))
     # A story that points at both teams in one game says nothing: drop it
     # (the backtest skipped those games).

@@ -65,15 +65,19 @@ ET = ZoneInfo("America/New_York")
 
 # key: (name, story's bet, wins-losses for that bet 2010-2025 without 2020, games where it applies)
 STORIES = {
-    "ot_short": ("Short week after an overtime war", "fade", (36, 24),
-                 "its last game went to overtime and this one comes 6 or fewer days later"),
+    # 2026-12-06 audit: 6 days after the OT game went 16-19 (2017-25 6-15); 5 or
+    # fewer 20-5 (2010-2025 without 2020), so it's the Thursday short week only.
+    "ot_short": ("Short week after an overtime war", "fade", (20, 5),
+                 "its last game went to overtime and this one comes 5 or fewer days later"),
     "bye_rust": ("Bye-week rust", "fade", (64, 54), "a home favorite of 3+ coming off a bye (13+ days rest)"),
     "west_early": ("Body clock: West Coast team at 1 PM ET", "fade", (69, 89),
                    "a Pacific-time team on the road in the Eastern time zone, kicking off before 2 PM ET"),
     "west_night": ("West Coast night owls", "back", (40, 30),
                    "a Pacific-time team vs an Eastern-time team kicking off at 8 PM ET or later, either venue"),
     "cross_country": ("Cross-country trip", "fade", (173, 200), "a road team traveling 2,000+ miles"),
-    "frozen_tundra": ("December at a cold-weather stadium", "back", (102, 88),
+    # Retired in the 2026-12-06 audit (no longer fires): the cold wasn't doing it --
+    # 45F or colder 61-57, 46F+ 38-26, home dog 27-31 (2010-2025 without 2020).
+    "frozen_tundra": ("December at a cold-weather stadium", "back", (99, 84),
                       "a cold-weather outdoor home team in December or January vs a dome or warm-weather visitor"),
     "sandwich": ("Trap game", "fade", (114, 100),
                  "favored by 3+ vs a non-division opponent, between two division games"),
@@ -85,14 +89,18 @@ STORIES = {
     # covered 48-73 (39.7%, p=0.03) next time out while winning 56% of those games
     # -- the market seems to overrate a wire-to-wire win. 0-3 quarters won were all
     # 50-51%; one of ~9 cuts tested and 121 games, so it's counted half (WEAK).
-    "every_quarter": ("Won every quarter", "fade", (73, 48), "won all four quarters of its last game"),
+    # 2026-12-06 audit: weeks 7+ were about even (2016-25 45-38, 2010-15 26-31) and
+    # 2010-15 overall 37-37; weeks 1-6 only now: 24-7 (2016-2025 without 2020).
+    "every_quarter": ("Won every quarter", "fade", (24, 7), "won all four quarters of its last game, weeks 1-6"),
     "unbeaten": ("Target on their back", "fade", (57, 48), "unbeaten after 4+ games"),
     "hidden_gem": ("Better than its record", "back", (60, 48),
                    "its record is .200+ worse than its points scored and allowed suggest (Pythagorean, 6+ games)"),
     # Round 2 (2026-11-13, ten more tested, same seasons and bar).
     "shutout": ("Shut out last week", "back", (44, 29), "scored 0 points in its last game"),
-    "heartbreak": ("Heartbreak hangover", "fade", (196, 173),
-                   "lost its last game by 1-3 points after leading or being tied after three quarters"),
+    # 2026-12-06 audit: on the road it went 74-85 (road dogs 47-60, both halves);
+    # at home 123-88 (2010-2025 without 2020), so it's home games only now.
+    "heartbreak": ("Heartbreak hangover", "fade", (123, 88),
+                   "at home after losing its last game by 1-3 points after leading or being tied after three quarters"),
     "blown_14": ("Blew a 14-point lead", "fade", (39, 50), "led by 14+ at the end of a quarter (1st-3rd) last game and lost"),
     "smoke_mirrors": ("Smoke and mirrors", "fade", (69, 80),
                       "a favorite with a winning record but a negative point differential (4+ games)"),
@@ -104,9 +112,12 @@ STORIES = {
     # 9 seasons; at home 62.1%, home favorite 63.3%); one that won with the
     # opponent penalized 40+ more yards had help (fade: 156-119). After a loss
     # the gap means nothing. 13 of 48 split cells vs 6.3 by luck (p=0.01).
-    "beat_refs": ("Beat the refs too", "back", (134, 102),
+    # 2026-12-06 audit replay (nflverse play-by-play penalty yards, which match
+    # nflverse team stats in 99% of games): beat_refs 118-83, flag_help 136-114
+    # (2016-2025 without 2020); flag_help was 57-58 in 2016-20, so it's WEAK.
+    "beat_refs": ("Beat the refs too", "back", (118, 83),
                   "won its last game while being penalized 40+ more yards than the opponent"),
-    "flag_help": ("Help from the flags", "fade", (156, 119),
+    "flag_help": ("Help from the flags", "fade", (136, 114),
                   "won its last game while the opponent was penalized 40+ more yards"),
     # 2026-12-06, the user's ask (their Browns +10 pick vs the Bengals): a road
     # favorite that won 2+ of its last 3 while outgained in those wins, vs a
@@ -218,7 +229,11 @@ STRONG = {'escape'}
 # Storylines counted as half a point (2026-11-13): their record doesn't hold
 # up in both halves of the seasons, or the same idea went the other way in
 # another sport.
-WEAK = {'west_early', 'ot_short', 'west_night', 'every_quarter'}
+WEAK = {'west_early', 'ot_short', 'west_night', 'every_quarter',
+        # 2026-12-06 audit: each held in only one half of its seasons -- bye_rust
+        # 2010-16 31-31, west_night 2017-25 26-24, hidden_gem 2017-25 24-26,
+        # flag_help 2016-20 57-58.
+        'bye_rust', 'hidden_gem', 'flag_help'}
 
 
 def entry(key, team, opp, fact):
@@ -385,7 +400,7 @@ def team_side(session, date_str, week, team, opp, is_home, prior, oprior, nxt, l
     last = prior[-1] if prior else None
     rest = (D - date.fromisoformat(last["date"])).days if last else None
 
-    if last and last["ot"] and rest <= 6:
+    if last and last["ot"] and rest <= 5:  # 2026-12-06 audit: 6 days 16-19, 5 or fewer 20-5
         out.append(entry("ot_short", team, opp, f"{team} went to overtime against {last['opp']} on {last['date']} "
                                                 f"({last['pf']:g}-{last['pa']:g}) and plays again {rest} days later."))
     if last and rest >= 13 and is_home and line is not None and line <= -3:
@@ -404,7 +419,8 @@ def team_side(session, date_str, week, team, opp, is_home, prior, oprior, nxt, l
             mi = miles(COORD[tc], COORD[oc])
             if mi >= 2000:
                 out.append(entry("cross_country", team, opp, f"{team} travels about {round(mi, -1):,.0f} miles to play the {opp}."))
-        if is_home and tc in COLD_OUTDOOR and D.month in (12, 1) and (oc in DOME or oc in WARM_OUTDOOR):
+        # Retired in the 2026-12-06 audit (the edge wasn't in cold games; see STORIES).
+        if False and is_home and tc in COLD_OUTDOOR and D.month in (12, 1) and (oc in DOME or oc in WARM_OUTDOOR):
             why = "plays its home games under a roof" if oc in DOME else "comes from a warm-weather city"
             out.append(entry("frozen_tundra", team, opp, f"{team} hosts the {opp} outdoors in {D.strftime('%B')}; the {nick_of(opp)} {why}."))
         if (line is not None and line <= -3 and DIVISION[tc] != DIVISION[oc] and last and nxt
@@ -420,7 +436,8 @@ def team_side(session, date_str, week, team, opp, is_home, prior, oprior, nxt, l
     if last and last["q3"] is not None and last["q3"] <= -10 and last["m"] > 0:
         out.append(entry("escape", team, opp, f"{team} trailed {last['opp']} by {-last['q3']:g} after three quarters last "
                                               f"game and won {last['pf']:g}-{last['pa']:g}."))
-    if last and last.get("qw") == 4:
+    # 2026-12-06 audit: weeks 1-6 only (weeks 7+ were about even).
+    if last and last.get("qw") == 4 and week is not None and week <= 6:
         out.append(entry("every_quarter", team, opp, f"{team} won all four quarters against {last['opp']} last game "
                                                      f"({last['pf']:g}-{last['pa']:g})."))
     if len(prior) >= 4 and all(p["m"] > 0 for p in prior):
@@ -435,7 +452,8 @@ def team_side(session, date_str, week, team, opp, is_home, prior, oprior, nxt, l
                                                       f"{py * n:.1f} wins in {n} games."))
     if last and last["pf"] == 0:
         out.append(entry("shutout", team, opp, f"{team} was shut out {last['pf']:g}-{last['pa']:g} by {last['opp']} last game."))
-    if last and -3 <= last["m"] <= -1 and last["q3"] is not None and last["q3"] >= 0:
+    # 2026-12-06 audit: home games only (on the road 74-85).
+    if is_home and last and -3 <= last["m"] <= -1 and last["q3"] is not None and last["q3"] >= 0:
         lead = "led by " + f"{last['q3']:g}" if last["q3"] > 0 else "was tied"
         out.append(entry("heartbreak", team, opp, f"{team} {lead} after three quarters against {last['opp']} last game and "
                                                   f"lost {last['pf']:g}-{last['pa']:g}."))

@@ -41,17 +41,28 @@ WEST_FAR = {"Golden State Warriors", "Los Angeles Clippers", "LA Clippers", "Los
 
 # key: (name, story's bet, wins-losses for that bet, games where it applies)
 STORIES = {
-    "fat_happy": ("Fat and happy", "fade", (152, 133), "on a 5+ game win streak and favored by 7+"),
-    "quiet_giant": ("The quiet giant vs the hype machine", "back", (103, 80),
-                    "its record undersells its point differential while the opponent's record flatters its own"),
-    "second_battle": ("Second battle", "back", (217, 181), "lost the last meeting within 10 days, now at home"),
-    "running_fumes": ("Running on fumes", "fade", (97, 75), "on a 5+ game win streak with 3+ wins by 5 or fewer in its last 10"),
-    "sleeping_giant": ("The sleeping giant", "back", (154, 135),
+    # Retired in the 2026-12-06 audit (no longer fires): replayed 151-137 (52.4%), 2023-24 to 2025-26 80-84.
+    "fat_happy": ("Fat and happy", "fade", (151, 137), "on a 5+ game win streak and favored by 7+"),
+    # 2026-12-06 audit (replay of the live code, 2018-19 and 2021-22 to 2025-26, both teams 8+ games):
+    # both teams 11+ games (the luck gap means little earlier: 10-13 with 10 or fewer).
+    "quiet_giant": ("The quiet giant vs the hype machine", "back", (86, 62),
+                    "its record undersells its point differential while the opponent's record flatters its own (both 11+ games)"),
+    # 2026-12-06 audit: replay record (claimed 217-181).
+    "second_battle": ("Second battle", "back", (213, 187), "lost the last meeting within 10 days, now at home"),
+    # 2026-12-06 audit: 0-1 days off only (fatigue story; 2+ days off went 17-20 for the fade).
+    "running_fumes": ("Running on fumes", "fade", (85, 57),
+                      "on a 5+ game win streak with 3+ wins by 5 or fewer in its last 10, 0-1 days off"),
+    # 2026-12-06 audit: replay record (claimed 154-135).
+    "sleeping_giant": ("The sleeping giant", "back", (156, 139),
                        "a winning team that lost 3 of its last 5, vs a team that won 4 of its last 5"),
     "body_clock": ("Body clock", "fade", (35, 19), "a Western team on the road in the East, tipping before 5 PM ET"),
-    "holiday": ("Holiday hangover", "fade", (80, 64), "favored in the days right after Christmas (Dec 26-28)"),
+    # 2026-12-06 audit: 0-1 days off only. It's a letdown right after a Christmas-week game, not holiday
+    # rust: teams with 2+ days off (the holiday off) went 36-39 for the fade, the rest 46-24.
+    "holiday": ("Holiday hangover", "fade", (46, 24),
+                "favored Dec 26-28 with 0-1 days off: a letdown right after its Christmas-week game"),
     "dog_days": ("Dog days of February", "back", (41, 50), "home team, February, both teams .450-.550"),
-    "escape": ("Escape artists", "fade", (74, 60), "trailed by 10+ after three quarters and won its last game, rested"),
+    # 2026-12-06 audit: exactly 1 day off (2+ days off went 13-17 for the fade).
+    "escape": ("Escape artists", "fade", (60, 43), "trailed by 10+ after three quarters and won its last game, 1 day off"),
     # Limited to 0-2 days off on 2026-12-06 (the user's call, after it fired on
     # the Wolves with 3 days off): 2021-22 to 2025-26 1 day off 55-39, 2 days
     # 25-10, 3+ days 9-10. The record is that span's 0-2-day games; the
@@ -59,15 +70,27 @@ STORIES = {
     "jet_lag": ("Jet lag homecoming", "fade", (80, 49),
                 "first home game after a 3+ game road trip that ended 2+ time zones west, 0-2 days off"),
     "schedule_loss": ("The schedule loss", "fade", (862, 760), "on the road, its 4th game in 6 nights, vs a rested team"),
-    "friday": ("Friday night lights", "fade", (193, 232), "a road favorite on a Friday"),
-    "payback": ("Payback with interest", "back", (233, 263), "lost the last meeting this season by 25+"),
+    # 2026-12-06 audit: replay record (claimed 193-232).
+    "friday": ("Friday night lights", "fade", (199, 237), "a road favorite on a Friday"),
+    # 2026-12-06 audit: only when that loss was 31+ days ago. History's lean (fade) holds there
+    # (fade 162-121); within 30 days the revenge story won (fade 99-112).
+    "payback": ("Payback with interest", "back", (121, 162), "lost the last meeting this season by 25+, 31+ days ago"),
     "champions": ("Champions don't lose three", "back", (63, 50), "a .650+ team that lost its last two"),
     "shell_shocked": ("Shell-shocked", "back", (76, 86), "led by 10+ after three quarters last game and lost"),
-    "ghost_town": ("Ghost town", "fade", (820, 740), "an underdog whose top scorer has missed its last two games"),
-    "prodigal": ("The prodigal star", "back", (171, 207), "an underdog whose top scorer just returned after missing 2+"),
-    "emperor": ("The emperor's new clothes", "fade", (176, 152), "favored by 5+ while covering under 40% this season"),
-    "steady": ("Steady Eddie", "back", (93, 81), "favored, after three straight wins by 5-15"),
-    "leaky": ("Leaky defense meets leaky defense", "back", (117, 136), "home team, and both teams allowed 125+ last game"),
+    # 2026-12-06 audit: only when the star has missed 2-3 straight games (fade 231-190); out 4-14
+    # games it was 341-366, and 15+ (241-187) is season-ending injuries and tanking, another story.
+    "ghost_town": ("Ghost town", "fade", (231, 190), "an underdog whose top scorer has missed its last 2-3 games"),
+    # Retired in the 2026-12-06 audit (no longer fires): replayed 185-202 back (fade 52.2%, p=0.4).
+    "prodigal": ("The prodigal star", "back", (185, 202), "an underdog whose top scorer just returned after missing 2+"),
+    # 2026-12-06 audit: replay record (claimed 176-152; covers from ESPN closing spreads).
+    "emperor": ("The emperor's new clothes", "fade", (153, 134), "favored by 5+ while covering under 40% this season"),
+    # Retired in the 2026-12-06 audit (no longer fires): replayed 93-83, 2023-24 to 2025-26 37-38;
+    # 11-18 on a back-to-back and 16-24 in March-April.
+    "steady": ("Steady Eddie", "back", (93, 83), "favored, after three straight wins by 5-15"),
+    # 2026-12-06 audit: both teams on 0-2 days off (the "allowed 125+ last game" goes stale: with
+    # either team on 3+ days off the fade went 10-16).
+    "leaky": ("Leaky defense meets leaky defense", "back", (100, 127),
+              "home team, both teams allowed 125+ last game, both on 0-2 days off"),
     # Letdown storylines (2026-11-14): a 5+ favorite vs a .450-or-worse team.
     # National TV = ESPN, ABC, TNT, NBC, Prime Video, Peacock (ESPN scoreboard
     # broadcasts). After a non-national win the underdog covered 47.9%.
@@ -78,19 +101,25 @@ STORIES = {
                    "4+ days since its last game vs an opponent on 2, at home or as an underdog"),
     # Home/away rest grid (2026-11-14): a 1-day rest edge does nothing; 2+ days
     # does, mostly for the home team. (4+ days vs 2 is NBA Stats rule 68.)
-    "home_fresh": ("Fresh legs at home", "back", (117, 82),
+    # 2026-12-06 audit: replay record (claimed 117-82).
+    "home_fresh": ("Fresh legs at home", "back", (113, 89),
                    "home team on 3 days since its last game vs a visitor on the second night of a back-to-back"),
     # Retired 2026-11-14 (no longer fires): its strong parts became the two
     # below, and what's left is 180-167 (51.9%). Kept so past entries resolve.
     "tired_hosts": ("Tired hosts", "fade", (389, 318),
                     "home team on the second night of a back-to-back vs a visitor with 2+ days"),
-    "road_fresh_fav": ("Rested road favorite", "back", (47, 32),
+    # 2026-12-06 audit: replay record (claimed 47-32); 2023-24 to 2025-26 18-20.
+    "road_fresh_fav": ("Rested road favorite", "back", (43, 36),
                        "road favorite on 3 days since its last game vs a home team on the second night of a back-to-back"),
-    "road_fresh_dog": ("Fresh underdog on the road", "back", (162, 119),
+    # 2026-12-06 audit: replay record (claimed 162-119).
+    "road_fresh_dog": ("Fresh underdog on the road", "back", (157, 120),
                        "road underdog on 2 days since its last game vs a home team on the second night of a back-to-back"),
-    "spotlight": ("Spotlight letdown", "fade", (147, 114),
+    # 2026-12-06 audit: replay record (claimed 147-114).
+    "spotlight": ("Spotlight letdown", "fade", (140, 107),
                   "won its last game on national TV, now a 5+ favorite vs a weaker team and not on national TV"),
-    "letdown": ("Letdown spot", "fade", (355, 299),
+    # Retired in the 2026-12-06 audit (no longer fires): the live code replayed 252-231 (52.2%),
+    # 2023-24 to 2025-26 139-142; its national-TV reason could never fire (spotlight took those games).
+    "letdown": ("Letdown spot", "fade", (252, 231),
                 "a 5+ favorite vs a weaker team right after a big game: a national-TV win over a .550+ team "
                 "(tonight not national), a win over a classic rival, a 15+ point win over a .600+ team, or its "
                 "3rd game in 4 nights vs a rested team"),
@@ -102,7 +131,8 @@ STORIES = {
     # home underdog 39.7% (100-152, p=0.001), every counted season the fade's
     # way, unseen 2018-19 + 2021-22 24-48; on the road 50%. "Home underdog" was
     # chosen after looking and 4+ out isn't stronger (49.5%, 210 games).
-    "gutted": ("Gutted home underdog", "back", (100, 152),
+    # 2026-12-06 audit: replay record, "out" = not in the box score (claimed 100-152).
+    "gutted": ("Gutted home underdog", "back", (148, 205),
                "home underdog missing 3+ of its top 5 scorers (season points a game, 5+ games)"),
     # 2026-11-23, from Magic @ Wizards (Washington held Toronto to 99 and Chicago
     # to 94, then beat Orlando by 20 as a 4.5-point home underdog): a home team
@@ -126,7 +156,8 @@ STORIES = {
     # close finish, not the shooting. College basketball showed the same (fade
     # 53.4%); NFL, MLB and soccer didn't. Skipped when Escape artists fires (that
     # game's comeback is already counted).
-    "close_call": ("Close call", "fade", (647, 531), "won its last game by 3 or fewer or in overtime"),
+    # 2026-12-06 audit: 0-2 days off only (3+ days off went 22-27 for the fade, 4+ days 7-15).
+    "close_call": ("Close call", "fade", (577, 460), "won its last game by 3 or fewer or in overtime, 0-2 days off"),
     "lockdown": ("Lockdown at home", "back", (791, 671),
                  "home team whose last two opponents scored 7+ under the league average (points a game, season to date)"),
 }
@@ -147,7 +178,7 @@ STRONG = {'escape', 'jet_lag'}
 # Storylines counted as half a point (2026-11-13): their record doesn't hold
 # up in both halves of the seasons, or the same idea went the other way in
 # another sport.
-WEAK = {'body_clock'}
+WEAK = {'body_clock', 'letdown', 'fat_happy', 'prodigal', 'steady'}  # last four: 2026-12-06 audit
 
 
 def entry(key, team, opp, fact):
@@ -198,7 +229,12 @@ def star_facts(points, games, team):
         return None
     sid = best[1]
     l1, l2 = sid in played[-1], sid in played[-2]
-    return {"name": best[2], "ppg": best[0], "missed2": not l1 and not l2, "returned": l1 and not l2}
+    run = 0  # straight games missed, most recent first
+    for p in reversed(played):
+        if sid in p:
+            break
+        run += 1
+    return {"name": best[2], "ppg": best[0], "missed2": not l1 and not l2, "returned": l1 and not l2, "missed_run": run}
 
 
 def tip_hour(time_str):
@@ -297,9 +333,9 @@ def team_side(session, points, q_cache, date_str, team, opp, is_home, prior, opp
     sp = my_spread
     rec = f"{round(t['wp'] * t['gp'])}-{t['gp'] - round(t['wp'] * t['gp'])}"
 
-    if t["streak"] >= 5 and sp is not None and sp <= -7:
+    if t["streak"] >= 5 and sp is not None and sp <= -7:  # fat_happy: WEAK (half weight) after the 2026-12-06 audit (replay ~52%; 40-17 together live in 2026-27 when audited)
         out.append(entry("fat_happy", team, opp, f"{team} has won {t['streak']} straight and is a {sp:+g} favorite."))
-    if t["luck"] <= -0.05 and o["luck"] >= 0.10:
+    if t["luck"] <= -0.05 and o["luck"] >= 0.10 and t["gp"] >= 11 and o["gp"] >= 11:  # 11+ games: 2026-12-06 audit
         out.append(entry("quiet_giant", team, opp, f"{pos(team)} point differential ({t['pd']:+.1f} a game) is better than "
                                                    f"its {rec} record, and {pos(opp)} record is better than its {o['pd']:+.1f}."))
     meets = [g for g in prior if g["opp"] == opp or _same_team(g["opp"], opp)]
@@ -310,10 +346,10 @@ def team_side(session, points, q_cache, date_str, team, opp, is_home, prior, opp
         if days <= 10 and margin < 0 and is_home:
             out.append(entry("second_battle", team, opp, f"{team} lost to {opp} {m['team_score']:g}-{m['opp_score']:g} "
                                                          f"{days} days ago and is at home tonight."))
-        if margin <= -25:
+        if margin <= -25 and days > 30:  # 31+ days ago: 2026-12-06 audit
             out.append(entry("payback", team, opp, f"{team} lost the last meeting {m['team_score']:g}-{m['opp_score']:g} "
                                                    f"({m['date']})."))
-    if t["streak"] >= 5 and t["close_w10"] >= 3:
+    if t["streak"] >= 5 and t["close_w10"] >= 3 and rest <= 2:  # 0-1 days off: 2026-12-06 audit
         out.append(entry("running_fumes", team, opp, f"{team} has won {t['streak']} straight, {t['close_w10']} of its last 10 "
                                                      f"by 5 or fewer."))
     if t["wp"] >= 0.55 and t["w5"] <= 2 and o["w5"] >= 4:
@@ -321,21 +357,21 @@ def team_side(session, points, q_cache, date_str, team, opp, is_home, prior, opp
                                                       f"five; {opp} is {o['w5']}-{min(5, o['gp']) - o['w5']}."))
     if not is_home and team in WEST_FAR and opp in EAST and tip is not None and tip < 17:
         out.append(entry("body_clock", team, opp, f"{team} plays at {opp} with an early tip."))
-    if (D.month, D.day) in ((12, 26), (12, 27), (12, 28)) and sp is not None and sp < 0:
+    if (D.month, D.day) in ((12, 26), (12, 27), (12, 28)) and sp is not None and sp < 0 and rest <= 2:  # 2026-12-06 audit
         out.append(entry("holiday", team, opp, f"{team} is a {sp:+g} favorite right after Christmas."))
     if is_home and D.month == 2 and 0.45 <= t["wp"] <= 0.55 and 0.45 <= o["wp"] <= 0.55:
         out.append(entry("dog_days", team, opp, f"February, {team} and {opp} both near .500."))
     q = ns.quarter_data(session, q_cache, last["date"])
     qe = next((v for v in q.values() if team in v["teams"] and last["opp"] in v["teams"]), None)
     trailed = ns.trailed_after_three(qe, team, last["opp"]) if qe else None
-    escaped = trailed is not None and trailed >= 10 and last["won"] and rest >= 2
+    escaped = trailed is not None and trailed >= 10 and last["won"] and rest == 2  # as escape fires (2026-12-06 audit)
     lm = last["team_score"] - last["opp_score"]
     ot = bool(qe) and len(qe["teams"].get(team) or []) > 4
-    if lm > 0 and (lm <= 3 or ot) and not escaped:
+    if lm > 0 and (lm <= 3 or ot) and not escaped and rest <= 3:  # 0-2 days off: 2026-12-06 audit
         out.append(entry("close_call", team, opp, f"{team} beat {last['opp']} {last['team_score']:g}-{last['opp_score']:g}"
                                                   f"{' in overtime' if ot else ''} last time out."))
     if trailed is not None:
-        if trailed >= 10 and last["won"] and rest >= 2:
+        if trailed >= 10 and last["won"] and rest == 2:  # exactly 1 day off: 2026-12-06 audit
             out.append(entry("escape", team, opp, f"{team} trailed {last['opp']} by {trailed:g} after three quarters and won "
                                                   f"{last['team_score']:g}-{last['opp_score']:g}."))
         if trailed <= -10 and not last["won"]:
@@ -362,10 +398,10 @@ def team_side(session, points, q_cache, date_str, team, opp, is_home, prior, opp
         out.append(entry("champions", team, opp, f"{team} ({rec}) lost its last two."))
     if sp is not None and sp > 0:
         st = star_facts(points, prior, team)
-        if st and st["missed2"]:
+        if st and st["missed2"] and st["missed_run"] <= 3:  # out 2-3 straight: 2026-12-06 audit
             out.append(entry("ghost_town", team, opp, f"{pos(team)} top scorer {st['name']} ({st['ppg']:.1f} a game) missed its "
                                                        f"last two games; {team} is a {sp:+g} underdog."))
-        if st and st["returned"]:
+        if st and st["returned"]:  # prodigal: WEAK (half weight) after the 2026-12-06 audit (replay ~52%; 40-17 together live in 2026-27 when audited)
             out.append(entry("prodigal", team, opp, f"{pos(team)} top scorer {st['name']} ({st['ppg']:.1f} a game) returned last "
                                                      f"game after missing the one before; {team} is a {sp:+g} underdog."))
     if sp is not None and sp <= -5 and t["gp"] >= 10:
@@ -380,7 +416,7 @@ def team_side(session, points, q_cache, date_str, team, opp, is_home, prior, opp
         if len(covers) >= 8 and sum(covers) / len(covers) < 0.4:
             out.append(entry("emperor", team, opp, f"{team} is a {sp:+g} favorite but has covered {sum(covers)} of "
                                                    f"{len(covers)} this season."))
-    if sp is not None and sp < 0 and len(t["margins"]) >= 3 and all(5 <= m <= 15 for m in t["margins"][-3:]):
+    if sp is not None and sp < 0 and len(t["margins"]) >= 3 and all(5 <= m <= 15 for m in t["margins"][-3:]):  # steady: WEAK (half weight) after the 2026-12-06 audit (replay ~52%; 40-17 together live in 2026-27 when audited)
         out.append(entry("steady", team, opp, f"{team} won its last three by "
                                               f"{', '.join(f'{m:g}' for m in reversed(t['margins'][-3:]))}."))
     if False and rest >= 4 and orest == 2 and (is_home or (sp is not None and sp > 0)):  # promoted to NBA Stats rule 68
@@ -419,10 +455,10 @@ def team_side(session, points, q_cache, date_str, team, opp, is_home, prior, opp
             reasons.append(f"it just beat {last['opp']} ({pwp:.3f}) by {won_by:g}")
         if 1 + sum(1 for g in prior if (D - date.fromisoformat(g["date"])).days <= 3) >= 3 and orest >= 2:
             reasons.append(f"it's playing its 3rd game in 4 nights and {opp} is rested")
-        if reasons and not spot:  # the spotlight storyline already covers that game
+        if reasons and not spot:  # letdown: WEAK (half weight) after the 2026-12-06 audit (replay ~52%; 40-17 together live in 2026-27 when audited)
             out.append(entry("letdown", team, opp, f"{team} is a {sp:+g} favorite vs {opp} ({round(o['wp'] * o['gp'])}-"
                                                    f"{o['gp'] - round(o['wp'] * o['gp'])}): " + "; ".join(reasons) + "."))
-    if is_home and last["opp_score"] >= 125 and opp_prior[-1]["opp_score"] >= 125:
+    if is_home and last["opp_score"] >= 125 and opp_prior[-1]["opp_score"] >= 125 and rest <= 3 and orest <= 3:  # 2026-12-06 audit
         out.append(entry("leaky", team, opp, f"{team} allowed {last['opp_score']:g} last game and {opp} allowed "
                                              f"{opp_prior[-1]['opp_score']:g}."))
     if is_home and len(prior) >= 2:

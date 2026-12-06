@@ -27,7 +27,11 @@ teams 52.4%, which is most of what school night on the road, snake pit,
 disrespected on the road, non-conference road trip and leaving home show.
 Small samples: upset hangover (75 games), November hype (66), home cooking
 (80). Leaning opposite ways in even and odd seasons: nail-biters, home skid
-(counted half in the tally, WEAK). They're shown on the game card with their
+(counted half in the tally, WEAK). Audit 2026-12-06: rust, holiday hangover,
+poll riser and tournament-trip hangover are WEAK too; close call and steamroller
+only for a ranked team; the rematch, payback and overtime heartbreak only when
+the team played within 6 days; school night on the road not when the home team
+is off 7+ days; snake pit not Dec 15-Jan 3; after dark out West retired (25 shown). They're shown on the game card with their
 record and aren't graded or counted anywhere except their own live record.
 
 Not tested, because these feeds don't carry them: senior night as such (the
@@ -78,27 +82,37 @@ CORE = "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-colle
 
 # key: (name, story's bet, wins-losses for that bet 2015-16 to 2025-26 without 2020-21, games where it applies)
 STORIES = {
-    "midweek_road": ("School night on the road", "fade", (631, 539),
-                     "an AP-ranked team on the road (not a neutral floor) on a Tuesday, Wednesday or Thursday"),
-    "hostile_gym": ("Big Ten / Big 12 snake pit", "fade", (449, 385),
-                    "an AP-ranked team on the road in a Big Ten or Big 12 conference game"),
+    # 2026-12-06 audit: not when the home team is off 7+ days (then 29-44 for the fade); was 631-539.
+    "midweek_road": ("School night on the road", "fade", (602, 495),
+                     "an AP-ranked team on the road (not a neutral floor) on a Tuesday, Wednesday or Thursday, "
+                     "the home team not off 7+ days"),
+    # 2026-12-06 audit: not from Dec 15 to Jan 3 (the holiday stretch went 20-27 for the fade); was 449-385.
+    "hostile_gym": ("Big Ten / Big 12 snake pit", "fade", (429, 358),
+                    "an AP-ranked team on the road in a Big Ten or Big 12 conference game, outside Dec 15-Jan 3"),
     "ranked_road_dog": ("Disrespected on the road", "back", (446, 515), "AP-ranked, on the road, and an underdog"),
     "nonconf_road": ("Non-conference road trip", "fade", (200, 166), "an AP-ranked team in a true road non-conference game"),
     "first_road": ("Leaving home", "fade", (130, 112), "an AP-ranked team in its first true road game of the season"),
-    "last_season_grudge": ("Last year's grudge", "back", (1405, 1274),
+    # 2026-12-06 audit: record replayed with the live code on 2015-16 to 2025-26 without 2020-21 (was 1405-1274).
+    "last_season_grudge": ("Last year's grudge", "back", (1553, 1430),
                            "lost its last meeting with this opponent last season; first meeting this season"),
-    "revenge": ("The rematch", "back", (723, 642), "lost to this opponent earlier this season"),
-    "payback": ("Payback", "back", (230, 203), "lost to this opponent by 15+ earlier this season"),
+    # 2026-12-06 audit: revenge, payback, ot_loser only when the team's last game was within 6 days
+    # (after 7+ days off: revenge 26-35, payback 9-13, ot_loser 8-13). Were 723-642, 230-203, 151-126.
+    "revenge": ("The rematch", "back", (697, 607), "lost to this opponent earlier this season; played within 6 days"),
+    "payback": ("Payback", "back", (221, 190), "lost to this opponent by 15+ earlier this season; played within 6 days"),
     "big_stage": ("Down from the big stage", "fade", (272, 234), "played an AP top-5 team in its last game"),
     "rolling_dog": ("Rolling underdog", "back", (264, 302), "an underdog on a 5+ game winning streak"),
     "top5_huge": ("Top-5 laying 25", "fade", (95, 117), "an AP top-5 team favored by 25+"),
-    "ot_loser": ("Overtime heartbreak", "back", (151, 126), "lost its last game in overtime"),
-    "steamroller": ("Steamroller", "fade", (115, 138), "won each of its last three games by 20+"),
+    "ot_loser": ("Overtime heartbreak", "back", (143, 113), "lost its last game in overtime, within 6 days"),
+    # 2026-12-06 audit: ranked teams only (unranked 22-9 for the fade, the opposite way); was 115-138.
+    "steamroller": ("Steamroller", "fade", (93, 129), "AP-ranked and won each of its last three games by 20+"),
     # 2026-12-01 "lucky win" test (see nba_storylines.py close_call): a team whose
     # last game was a win by 3 or fewer or in OT, tonight in a game with an AP Top
     # 25 team and a closing spread: fade 644-562 (53.4%, p=0.02), 7 of 10 seasons;
     # wins by 4-6 were 51.8% for the team, so it stops at 3 points.
-    "close_call": ("Close call", "fade", (644, 562), "won its last game by 3 or fewer or in overtime"),
+    # 2026-12-06 audit: ranked teams only (unranked 237-235, nothing); the live-code replay of the old
+    # condition was 576-495, not 644-562. New code replayed (2015-16 to 2025-26 without 2020-21): 375-281
+    # (more than the ranked slice's 339-260: a game where both teams had a close call no longer cancels out).
+    "close_call": ("Close call", "fade", (375, 281), "AP-ranked and won its last game by 3 or fewer or in overtime"),
     "home_skid": ("Home skid", "back", (179, 154), "unranked, at home, on a 3+ game losing streak"),
     "poll_riser": ("Poll riser", "fade", (235, 265), "AP-ranked and up 5+ spots in this week's poll"),
     "conf_opener_dog": ("Conference-opener underdog", "back", (100, 119), "an underdog in its first conference game"),
@@ -112,6 +126,7 @@ STORIES = {
     "mte_hangover": ("Tournament-trip hangover", "fade", (124, 109),
                      "first game off a November/December neutral-site event (its last two games on neutral floors)"),
     "nail_biters": ("Nail-biters", "fade", (95, 108), "each of its last three games decided by 5 or fewer"),
+    # 2026-12-06 audit: retired (stops firing; this season's entries removed). Code kept below.
     "after_dark": ("After dark out West", "fade", (73, 83),
                    "an Eastern/Central-time team away from home in the Pacific time zone, tipping 9 PM ET or later"),
     "november_hype": ("November hype", "fade", (31, 35), "an AP top-10 team favored over a ranked team on a neutral floor in November"),
@@ -147,7 +162,9 @@ STRONG = set()
 # Storylines counted as half a point: their lean flips between even and odd
 # seasons (nail-biters 41-68 in even seasons, 54-40 in odd; home skid 117-82
 # even, 62-72 odd).
-WEAK = {"nail_biters", "home_skid"}
+# 2026-12-06 audit: rust, holiday_fav, poll_riser, mte_hangover made WEAK too (unsteady by season / split,
+# leaning on a few seasons; see the audit).
+WEAK = {"nail_biters", "home_skid", "rust", "holiday_fav", "poll_riser", "mte_hangover"}
 
 
 def entry(key, team, opp, fact):
@@ -375,9 +392,12 @@ def team_side(c):
     meets = [r for r in P if r["oid"] == c["oid"]]
     add = lambda k, fact: out.append((k, fact))  # noqa: E731
 
-    if rk and site == "away" and D.weekday() in (1, 2, 3):
+    # 2026-12-06 audit: not when the home team is off 7+ days.
+    home_off = (D - c["oprior"][-1]["D"]).days if c["oprior"] else None
+    if rk and site == "away" and D.weekday() in (1, 2, 3) and not (home_off is not None and home_off >= 7):
         add("midweek_road", f"{rT} plays at {O} on a {D.strftime('%A')}.")
-    if rk and site == "away" and c["confgame"] and c["oconf"] in B1G_B12:
+    holiday = (D.month == 12 and D.day >= 15) or (D.month == 1 and D.day <= 3)  # 2026-12-06 audit
+    if rk and site == "away" and c["confgame"] and c["oconf"] in B1G_B12 and not holiday:
         add("hostile_gym", f"{rT} plays at {O} in a {'Big Ten' if c['oconf'] == '7' else 'Big 12'} game.")
     if rk and site == "away" and sp is not None and sp > 0:
         add("ranked_road_dog", f"{rT} is a {sp:+g} underdog at {O}.")
@@ -388,9 +408,10 @@ def team_side(c):
     lm = c.get("last_meets") or []
     if lm and _m(lm[-1]) < 0 and not meets:
         add("last_season_grudge", f"{T} lost to {O} {_score(lm[-1])} last season ({lm[-1]['date']}).")
-    if meets and _m(meets[-1]) < 0:
+    fresh = last is not None and (D - last["D"]).days <= 6  # 2026-12-06 audit: last game within 6 days
+    if meets and _m(meets[-1]) < 0 and fresh:
         add("revenge", f"{T} lost to {O} {_score(meets[-1])} on {meets[-1]['date']}.")
-    if meets and _m(meets[-1]) <= -15:
+    if meets and _m(meets[-1]) <= -15 and fresh:
         add("payback", f"{T} lost to {O} by {-_m(meets[-1]):g} on {meets[-1]['date']}.")
     if last and last["orank"] and last["orank"] <= 5:
         add("big_stage", f"{T} played #{last['orank']} {last['opp']} last time out ({'won' if _m(last) > 0 else 'lost'} "
@@ -399,11 +420,11 @@ def team_side(c):
         add("rolling_dog", f"{T} has won {c['streak']} straight and is a {sp:+g} underdog.")
     if rk and rk <= 5 and sp is not None and sp <= -25:
         add("top5_huge", f"#{rk} {T} is a {sp:+g} favorite.")
-    if last and last["ot"] and _m(last) < 0:
+    if last and last["ot"] and _m(last) < 0 and fresh:
         add("ot_loser", f"{T} lost to {last['opp']} {_score(last)} in overtime last time out.")
-    if last and _m(last) > 0 and (_m(last) <= 3 or last["ot"]):
+    if rk and last and _m(last) > 0 and (_m(last) <= 3 or last["ot"]):  # 2026-12-06 audit: ranked only
         add("close_call", f"{T} beat {last['opp']} {_score(last)}{' in overtime' if last['ot'] else ''} last time out.")
-    if len(P) >= 3 and all(_m(r) >= 20 for r in P[-3:]):
+    if rk and len(P) >= 3 and all(_m(r) >= 20 for r in P[-3:]):  # 2026-12-06 audit: ranked only
         add("steamroller", f"{T} won its last three by {', '.join(f'{_m(r):g}' for r in reversed(P[-3:]))}.")
     if not rk and site == "home" and c["streak"] <= -3:
         add("home_skid", f"{T} has lost {-c['streak']} straight and is at home.")
@@ -438,7 +459,8 @@ def team_side(c):
                             f"{f' ({ev})' if ev else ''}.")
     if len(P) >= 3 and all(abs(_m(r)) <= 5 for r in P[-3:]):
         add("nail_biters", f"{pos(T)} last three were decided by {', '.join(f'{abs(_m(r)):g}' for r in reversed(P[-3:]))}.")
-    if site != "home" and hz is not None and hz <= 1 and vz is not None and vz >= 3 and c["et_hour"] is not None \
+    # 2026-12-06 audit: after_dark retired (73-83 on 156 games, no steady split); kept, never fires.
+    if False and site != "home" and hz is not None and hz <= 1 and vz is not None and vz >= 3 and c["et_hour"] is not None \
             and c["et_hour"] >= 21:
         h = int(c["et_hour"])
         add("after_dark", f"{T} tips at {h - 12 if h > 12 else h}:{int(round((c['et_hour'] - h) * 60)):02d} PM ET in "
