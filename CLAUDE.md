@@ -356,6 +356,13 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   months are saved (the 2026-12-06 tests: ESPN's 2023-24 multi-book lines
   showed the best book's number 1+ point off the median winning 54-57% vs ~50%
   at the median; per-model closing-line value this season was about 0).
+  Monthly report (the user's ask): `scripts/market_timeline_report.py [--month
+  YYYY-MM] [--out PATH]` grades the saved timeline (finals from
+  data/raw/schedule/<sport>.json) on early/late moves, steam, money vs bets,
+  fading 70%+ public, reverse line moves, line shopping and the same for
+  totals, all saved and the month; a monthly scheduled task ("Diamond Ledger
+  -- market timeline report", the 1st of each month) runs it, commits
+  `data/reports/market/<YYYY-MM>.md` and sends the user a plain-words summary.
   NBA Stats rules that read tonight's spread use `statsSpread`: ESPN
   pickcenter's (DraftKings) line, refreshed until tip-off and then kept,
   because a slate's line can be stale (2026-11-05 Heat @ Warriors: slate
