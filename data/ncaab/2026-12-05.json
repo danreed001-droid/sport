@@ -1014,7 +1014,7 @@
       "altCategoryTally": "0-4",
       "altConfidence": "lean",
       "altCorrect": null,
-      "altCover": null,
+      "altCover": true,
       "altPick": "Houston Cougars",
       "altReasons": [
         "Scoring margin: Houston's PD/g (+26.6) edges Texas State's own excellent (+20.2) -- favors Houston.",
@@ -1028,13 +1028,13 @@
         "Matchup splits: Houston grades out elite on both ends, especially defense (AdjOE 2nd vs 52nd, AdjDE 2nd vs 111th nationally) -- favors Houston."
       ],
       "altReturn": null,
-      "altSpreadReturn": null,
+      "altSpreadReturn": 85.47,
       "auditNote": "Second Opinion changed pass -> Houston lean: the verified 0-4 tally (efficiency ranks match BartTorvik) is a 4-category lead, which the rules make a lean.",
       "away": "Texas State Bobcats",
       "awayMoneyline": 1700,
       "awayPDpg": 20.2,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 51.0,
       "awaySpread": 21.5,
       "awaySpreadOdds": -104,
       "confidence": "skip",
@@ -1046,7 +1046,7 @@
       "homeMoneyline": -4500,
       "homePDpg": 26.6,
       "homeRank": 1,
-      "homeScore": null,
+      "homeScore": 73.0,
       "homeSpread": -21.5,
       "homeSpreadOdds": -117,
       "lineMove": {
@@ -1096,7 +1096,8 @@
           "leans": "Houston Cougars",
           "leanPct": 54.9,
           "against": true,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -1111,10 +1112,18 @@
           "leans": "Houston Cougars",
           "leanPct": 52.8,
           "against": true,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         }
       ],
-      "time": "5:30 PM ET"
+      "time": "5:30 PM ET",
+      "final": true,
+      "gradedFields": [
+        "altCover",
+        "altSpreadReturn",
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "1-4",
@@ -1190,13 +1199,13 @@
       "storylines": [
         {
           "weight": 1,
-          "live": "23-16",
+          "live": "24-17",
           "key": "last_season_grudge",
           "name": "Last year's grudge",
           "team": "UCLA Bruins",
           "says": "back",
           "fact": "UCLA lost to Gonzaga 72-82 last season (2025-12-13).",
-          "record": "1428-1290",
+          "record": "1429-1291",
           "pct": 52.5,
           "leans": "UCLA Bruins",
           "leanPct": 52.5,
