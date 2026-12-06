@@ -76,14 +76,14 @@
         "ml": {
           "home": [
             180.0,
-            295.0
+            296.0
           ],
           "away": [
             -218.0,
-            -371.0
+            -372.0
           ]
         },
-        "checked": "2026-12-06T13:55:41+00:00"
+        "checked": "2026-12-06T14:53:21+00:00"
       },
       "nflStatsCheck": "Rule 1: Backing Cleveland Browns: a 7.5-point home underdog (7+) -- home dogs this big covered 64.7% ATS from 2020-2025 (n=116), 70.3% on the held-out 2024-25 seasons.",
       "nflStatsFavors": "Cleveland Browns",
@@ -424,14 +424,14 @@
         "ml": {
           "home": [
             154.0,
-            241.0
+            238.0
           ],
           "away": [
             -185.0,
-            -295.0
+            -291.0
           ]
         },
-        "checked": "2026-12-06T13:55:41+00:00"
+        "checked": "2026-12-06T14:53:21+00:00"
       },
       "nflStatsCheck": "Rule 3: Backing Atlanta Falcons: Bijan Robinson ran for 151 yards last game (150+), and Atlanta Falcons is a 6.5-point underdog now -- teams in this spot covered 66.7% ATS, 2017-2025 (n=39, small sample). Rule 6: Fading Detroit Lions: gained 549 yards last game, 303 of them passing (500+ with 300+ through the air) -- teams in this spot were faded 60.0% of the time ATS next game, 2017-2025 (n=115).",
       "nflStatsFavors": "Atlanta Falcons",
@@ -557,9 +557,9 @@
       "awayYPP": 5.5,
       "confidence": "lean",
       "correct": null,
-      "gameTotal": 43.5,
-      "gameTotalOverOdds": -118,
-      "gameTotalUnderOdds": -102,
+      "gameTotal": 44.5,
+      "gameTotalOverOdds": -116,
+      "gameTotalUnderOdds": -104,
       "home": "New Orleans Saints",
       "homeMoneyline": 257,
       "homePDpg": -4.63,
@@ -586,25 +586,25 @@
         }
       },
       "lineMove": {
-        "checked": "2026-12-06T12:21:13+00:00",
-        "ml": {
-          "away": [
-            -230.0,
-            -296.0
-          ],
-          "home": [
-            190.0,
-            241.0
-          ]
-        },
         "spread": [
           4.5,
           6.0
         ],
         "total": [
           45.5,
-          43.5
-        ]
+          44.5
+        ],
+        "ml": {
+          "home": [
+            190.0,
+            249.0
+          ],
+          "away": [
+            -230.0,
+            -306.0
+          ]
+        },
+        "checked": "2026-12-06T14:53:21+00:00"
       },
       "offGap": 38.7,
       "pick": "Green Bay Packers",
@@ -1343,24 +1343,24 @@
       "homeYPP": 5.2,
       "injuries": {
         "away": {
-          "16737": "questionable",
           "2971282": "questionable",
-          "3126486": "out",
+          "16737": "questionable",
+          "5092959": "questionable",
           "4241464": "questionable",
-          "5092959": "questionable"
+          "3126486": "out"
         },
         "home": {
-          "4334405": "out",
-          "4360516": "injured reserve",
-          "4429281": "injured reserve",
+          "4725996": "questionable",
           "4595348": "questionable",
+          "4429281": "injured reserve",
+          "4360516": "injured reserve",
           "4870914": "questionable"
         }
       },
       "lineMove": {
         "spread": [
           3.0,
-          7.0
+          7.5
         ],
         "total": [
           47.5,
@@ -1369,14 +1369,14 @@
         "ml": {
           "home": [
             136.0,
-            286.0
+            290.0
           ],
           "away": [
             -162.0,
-            -358.0
+            -363.0
           ]
         },
-        "checked": "2026-12-06T13:55:42+00:00"
+        "checked": "2026-12-06T14:53:21+00:00"
       },
       "offGap": 58.1,
       "pick": null,
@@ -1386,8 +1386,19 @@
       "skipReason": "qb-veto",
       "skipped": true,
       "starterOut": {
+        "checked": "2026-12-06T14:53:19+00:00",
+        "line": {
+          "open": 3.0,
+          "now": 7.5
+        },
         "away": [
           {
+            "player": "Mike Evans",
+            "pos": "WR",
+            "status": "Questionable",
+            "out": false,
+            "lastGame": true,
+            "missed": 0,
             "avg": [
               8,
               6.8,
@@ -1450,18 +1461,17 @@
                   0.0
                 ]
               }
-            ],
-            "lastGame": true,
-            "missed": 0,
-            "out": false,
-            "player": "Mike Evans",
-            "pos": "WR",
-            "status": "Questionable"
+            ]
           }
         ],
-        "checked": "2026-12-06T13:16:50+00:00",
         "home": [
           {
+            "player": "Malik Nabers",
+            "pos": "WR",
+            "status": "Questionable",
+            "out": false,
+            "lastGame": true,
+            "missed": 0,
             "avg": [
               11,
               9.4,
@@ -1506,19 +1516,9 @@
                 ],
                 "without": null
               }
-            ],
-            "lastGame": true,
-            "missed": 0,
-            "out": false,
-            "player": "Malik Nabers",
-            "pos": "WR",
-            "status": "Questionable"
+            ]
           }
-        ],
-        "line": {
-          "now": 7.0,
-          "open": 3.0
-        }
+        ]
       },
       "statLines": [
         "San Francisco 10-1 (7.08 blended PD/g) at NY Giants 7-3-1 (-0.98 blended PD/g); 49ers favored -6, O/U 45.5",
@@ -1772,9 +1772,9 @@
       "awayYPP": 4.8,
       "confidence": "skip",
       "correct": null,
-      "gameTotal": 36.5,
-      "gameTotalOverOdds": -113,
-      "gameTotalUnderOdds": -107,
+      "gameTotal": 37.5,
+      "gameTotalOverOdds": -102,
+      "gameTotalUnderOdds": -118,
       "home": "Denver Broncos",
       "homeMoneyline": -1150,
       "homePDpg": 2.8,
@@ -1801,25 +1801,25 @@
         }
       },
       "lineMove": {
-        "checked": "2026-12-06T13:16:52+00:00",
-        "ml": {
-          "away": [
-            380.0,
-            1040.0
-          ],
-          "home": [
-            -500.0,
-            -2100.0
-          ]
-        },
         "spread": [
           -9.5,
           -17.5
         ],
         "total": [
           42.5,
-          36.5
-        ]
+          37.5
+        ],
+        "ml": {
+          "home": [
+            -500.0,
+            -2100.0
+          ],
+          "away": [
+            380.0,
+            1040.0
+          ]
+        },
+        "checked": "2026-12-06T14:53:21+00:00"
       },
       "offGap": 12.9,
       "pick": null,
@@ -1936,17 +1936,6 @@
         }
       },
       "lineMove": {
-        "checked": "2026-12-06T11:26:10+00:00",
-        "ml": {
-          "away": [
-            -425.0,
-            -208.0
-          ],
-          "home": [
-            330.0,
-            174.0
-          ]
-        },
         "spread": [
           8.5,
           3.5
@@ -1954,7 +1943,18 @@
         "total": [
           43.5,
           38.5
-        ]
+        ],
+        "ml": {
+          "home": [
+            330.0,
+            173.0
+          ],
+          "away": [
+            -425.0,
+            -208.0
+          ]
+        },
+        "checked": "2026-12-06T14:53:21+00:00"
       },
       "nflStatsCheck": "Rule 2: Fading Philadelphia Eagles: won last game (2026-11-26, vs. Dallas Cowboys) as a 8.5-point underdog (7+) -- teams coming off an upset that big were faded 60.0% of the time ATS in their next game, 2017-2025 (n=100).",
       "nflStatsFavors": "Arizona Cardinals",
@@ -2233,14 +2233,14 @@
         "ml": {
           "home": [
             -115.0,
-            356.0
+            355.0
           ],
           "away": [
             -105.0,
             -458.0
           ]
         },
-        "checked": "2026-12-06T13:55:42+00:00"
+        "checked": "2026-12-06T14:53:21+00:00"
       },
       "nflStatsCheck": "Rule 1: Backing New England Patriots: a 9.5-point home underdog (7+) -- home dogs this big covered 64.7% ATS from 2020-2025 (n=116), 70.3% on the held-out 2024-25 seasons.",
       "nflStatsFavors": "New England Patriots",
@@ -2375,14 +2375,14 @@
         "ml": {
           "home": [
             -198.0,
-            -330.0
+            -331.0
           ],
           "away": [
             164.0,
             267.0
           ]
         },
-        "checked": "2026-12-06T13:55:42+00:00"
+        "checked": "2026-12-06T14:53:21+00:00"
       },
       "nflStatsCheck": "Rule 3: Backing Carolina Panthers: Chuba Hubbard ran for 198 yards last game (150+), and Carolina Panthers is a 7-point underdog now -- teams in this spot covered 66.7% ATS, 2017-2025 (n=39, small sample).",
       "nflStatsFavors": "Carolina Panthers",
