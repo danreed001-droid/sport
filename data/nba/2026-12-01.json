@@ -341,7 +341,8 @@
       },
       "statsSpread": -1.5,
       "time": "7:00 PM ET",
-      "totalsLine": 235.5
+      "totalsLine": 235.5,
+      "totalsBackfill": 12
     },
     {
       "altCategoryTally": "1-0",
@@ -1348,7 +1349,8 @@
       "statsCorrect": true,
       "statsReturn": 261.0,
       "statsCover": true,
-      "statsSpreadReturn": 89.29
+      "statsSpreadReturn": 89.29,
+      "totalsBackfill": 12
     },
     {
       "altCategoryTally": "1-4",
@@ -1676,7 +1678,8 @@
       "statsCorrect": false,
       "statsReturn": -100.0,
       "statsCover": true,
-      "statsSpreadReturn": 95.24
+      "statsSpreadReturn": 95.24,
+      "totalsBackfill": 12
     },
     {
       "altCategoryTally": "0-4",
@@ -1792,7 +1795,19 @@
         }
       ],
       "time": "9:00 PM ET",
-      "totalsLine": 222.5
+      "totalsBackfill": 12,
+      "totalsLine": 221.5,
+      "totalsFavors": "Over",
+      "totalsRules": [
+        {
+          "rule": 25,
+          "side": "Over",
+          "detail": "The Poisson model of this season's scoring says 227.8, 6.3 above the opening total of 221.5: over.",
+          "name": "Poisson model 6+ points off the opening total: bet its side, locked at the line when it first shows (on trial, below the 61% bar)",
+          "backtest": "55.6% at the opening total, overs and unders, 358-286 (2023-24 to 2025-26, ESPN openers); every season 54-57%; at the close 50%"
+        }
+      ],
+      "totalsCheck": "Rule 25: The Poisson model of this season's scoring says 227.8, 6.3 above the opening total of 221.5: over. (backfilled at the DraftKings opening total)"
     },
     {
       "altCategoryTally": "0-1",
@@ -2292,7 +2307,8 @@
         }
       ],
       "time": "10:00 PM ET",
-      "totalsLine": 216.5
+      "totalsLine": 216.5,
+      "totalsBackfill": 12
     },
     {
       "altCategoryTally": "0-0",
@@ -2751,7 +2767,8 @@
         }
       ],
       "time": "11:00 PM ET",
-      "totalsLine": 216.5
+      "totalsLine": 216.5,
+      "totalsBackfill": 12
     }
   ],
   "scoredAt": "2026-12-02T12:23:48.407966+00:00"

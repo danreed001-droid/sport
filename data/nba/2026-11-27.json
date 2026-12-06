@@ -403,11 +403,23 @@
         }
       ],
       "time": "7:00 PM ET",
-      "totalsLine": 221.5,
       "statsCorrect": false,
       "statsReturn": -100.0,
       "statsCover": false,
-      "statsSpreadReturn": -100.0
+      "statsSpreadReturn": -100.0,
+      "totalsBackfill": 12,
+      "totalsLine": 232.5,
+      "totalsFavors": "Under",
+      "totalsRules": [
+        {
+          "rule": 25,
+          "side": "Under",
+          "detail": "The Poisson model of this season's scoring says 224.4, 8.1 below the opening total of 232.5: under.",
+          "name": "Poisson model 6+ points off the opening total: bet its side, locked at the line when it first shows (on trial, below the 61% bar)",
+          "backtest": "55.6% at the opening total, overs and unders, 358-286 (2023-24 to 2025-26, ESPN openers); every season 54-57%; at the close 50%"
+        }
+      ],
+      "totalsCheck": "Rule 25: The Poisson model of this season's scoring says 224.4, 8.1 below the opening total of 232.5: under. (backfilled at the DraftKings opening total)"
     },
     {
       "altCategoryTally": "2-2",
@@ -691,7 +703,8 @@
         }
       ],
       "time": "7:30 PM ET",
-      "totalsLine": 219.5
+      "totalsLine": 219.5,
+      "totalsBackfill": 12
     },
     {
       "altCategoryTally": "2-2",
@@ -1159,11 +1172,23 @@
         }
       ],
       "time": "7:30 PM ET",
-      "totalsLine": 229.5,
       "statsCorrect": false,
       "statsReturn": -100.0,
       "statsCover": false,
-      "statsSpreadReturn": -100.0
+      "statsSpreadReturn": -100.0,
+      "totalsBackfill": 12,
+      "totalsLine": 234.5,
+      "totalsFavors": "Under",
+      "totalsRules": [
+        {
+          "rule": 25,
+          "side": "Under",
+          "detail": "The Poisson model of this season's scoring says 228.4, 6.1 below the opening total of 234.5: under.",
+          "name": "Poisson model 6+ points off the opening total: bet its side, locked at the line when it first shows (on trial, below the 61% bar)",
+          "backtest": "55.6% at the opening total, overs and unders, 358-286 (2023-24 to 2025-26, ESPN openers); every season 54-57%; at the close 50%"
+        }
+      ],
+      "totalsCheck": "Rule 25: The Poisson model of this season's scoring says 228.4, 6.1 below the opening total of 234.5: under. (backfilled at the DraftKings opening total)"
     },
     {
       "altCategoryTally": "3-3",
@@ -1441,11 +1466,23 @@
       ],
       "statsSpread": -9.5,
       "time": "7:30 PM ET",
-      "totalsLine": 219.5,
       "statsCorrect": true,
       "statsReturn": 26.74,
       "statsCover": true,
-      "statsSpreadReturn": 92.59
+      "statsSpreadReturn": 92.59,
+      "totalsBackfill": 12,
+      "totalsLine": 221.5,
+      "totalsFavors": "Over",
+      "totalsRules": [
+        {
+          "rule": 25,
+          "side": "Over",
+          "detail": "The Poisson model of this season's scoring says 228.3, 6.8 above the opening total of 221.5: over.",
+          "name": "Poisson model 6+ points off the opening total: bet its side, locked at the line when it first shows (on trial, below the 61% bar)",
+          "backtest": "55.6% at the opening total, overs and unders, 358-286 (2023-24 to 2025-26, ESPN openers); every season 54-57%; at the close 50%"
+        }
+      ],
+      "totalsCheck": "Rule 25: The Poisson model of this season's scoring says 228.3, 6.8 above the opening total of 221.5: over. (backfilled at the DraftKings opening total)"
     },
     {
       "altCategoryTally": "1-4",
@@ -1701,7 +1738,8 @@
       "statsCorrect": true,
       "statsReturn": 300.0,
       "statsCover": true,
-      "statsSpreadReturn": 97.09
+      "statsSpreadReturn": 97.09,
+      "totalsBackfill": 12
     },
     {
       "altCategoryTally": "2-0",
@@ -2122,7 +2160,8 @@
       "statsCorrect": false,
       "statsReturn": -100.0,
       "statsCover": false,
-      "statsSpreadReturn": -100.0
+      "statsSpreadReturn": -100.0,
+      "totalsBackfill": 12
     },
     {
       "altCategoryTally": "2-2",
@@ -2311,7 +2350,8 @@
           }
         ],
         "home": []
-      }
+      },
+      "totalsBackfill": 12
     },
     {
       "altCategoryTally": "3-3",
@@ -2606,7 +2646,8 @@
       "statsCorrect": false,
       "statsReturn": -100.0,
       "statsCover": true,
-      "statsSpreadReturn": 95.24
+      "statsSpreadReturn": 95.24,
+      "totalsBackfill": 12
     },
     {
       "altCategoryTally": "4-1",
@@ -2981,7 +3022,8 @@
         }
       ],
       "time": "9:30 PM ET",
-      "totalsLine": 232.5
+      "totalsLine": 232.5,
+      "totalsBackfill": 12
     },
     {
       "altCategoryTally": "1-4",
@@ -3187,7 +3229,19 @@
         }
       ],
       "time": "9:30 PM ET",
-      "totalsLine": 230.5
+      "totalsBackfill": 12,
+      "totalsLine": 228.5,
+      "totalsFavors": "Over",
+      "totalsRules": [
+        {
+          "rule": 25,
+          "side": "Over",
+          "detail": "The Poisson model of this season's scoring says 235.7, 7.2 above the opening total of 228.5: over.",
+          "name": "Poisson model 6+ points off the opening total: bet its side, locked at the line when it first shows (on trial, below the 61% bar)",
+          "backtest": "55.6% at the opening total, overs and unders, 358-286 (2023-24 to 2025-26, ESPN openers); every season 54-57%; at the close 50%"
+        }
+      ],
+      "totalsCheck": "Rule 25: The Poisson model of this season's scoring says 235.7, 7.2 above the opening total of 228.5: over. (backfilled at the DraftKings opening total)"
     },
     {
       "altCategoryTally": "0-5",
@@ -3552,7 +3606,8 @@
       "statsCorrect": true,
       "statsReturn": 33.67,
       "statsCover": true,
-      "statsSpreadReturn": 92.59
+      "statsSpreadReturn": 92.59,
+      "totalsBackfill": 12
     }
   ],
   "scoredAt": "2026-11-28T08:28:19.243527+00:00"

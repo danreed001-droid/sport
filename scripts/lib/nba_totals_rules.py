@@ -7,7 +7,11 @@ usually fire together with them. Only rules that backtested at 61%+ are kept.
 Backtested on 2022-23 through 2025-26 regular-season games (lines from
 DraftKings closing totals since 2025-11-25 and a pre-game snapshot before
 that). Rules 4 and 5 were found on 2022-24 and held on 2024-26; 3, 6, 7 and
-8 are on trial."""
+8 are on trial.
+
+Rule 25 (2026-12-06) is the exception to the 61% bar, at the user's request: the
+Poisson total vs the opening line, 55.6% at the open (2023-24 to 2025-26),
+graded at the line locked when it first shows."""
 
 # Retired 2026-11-03 (only rules that backtested at 61%+ are kept): 1, under
 # when the spread is 3 points or less (54.2%, 637-539); 2, under when the road
@@ -23,6 +27,7 @@ RULE_NAMES = {
     21: "Revenge: under when the team that lost the last meeting at home by 10-19 is the underdog with the better record (on trial)",
     23: "Over when the home team's last game went over its total by 10+ and the road team allowed 130+ in its last game (on trial)",
     24: "Over late in the season (home team 66+ games played) when both teams lost their last game (on trial)",
+    25: "Poisson model 6+ points off the opening total: bet its side, locked at the line when it first shows (on trial, below the 61% bar)",
     22: "Under in a near pick'em (spread 2 or less) when the total is 3+ above the teams' season scoring averages and a team's last five went over by 6+ a game (on trial)",
 }
 RULE_BACKTEST = {
@@ -36,6 +41,7 @@ RULE_BACKTEST = {
     21: "64.1% unders, 59-33 (2018-19 and 2021-22 to now); unseen 17-8; 2024-now 19-13",
     23: "62.4% overs, 141-85 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 27-17; 2024-now 60-38",
     24: "61.2% overs, 205-130 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 64-50; 2024-now 75-45",
+    25: "55.6% at the opening total, overs and unders, 358-286 (2023-24 to 2025-26, ESPN openers); every season 54-57%; at the close 50%",
     22: "62.1% unders, 108-66 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 46-32; 2024-now 18-11",
 }
 
@@ -45,7 +51,7 @@ RULE_BACKTEST = {
 # Their code paths stay in nba_totals_signals.py but never pick; numbers aren't reused.
 RETIRED = {1, 2, 4, 5, 7, 8, 11, 12, 13, 15, 17, 18, 19}
 
-OVER_RULES = {3, 16, 23, 24}
+OVER_RULES = {3, 16, 23, 24}  # rule 25 bets either side (its "side" in totalsRules)
 OT_LOOKBACK_DAYS = 10
 
 

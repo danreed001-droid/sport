@@ -232,7 +232,8 @@
       "statsCorrect": null,
       "statsReturn": null,
       "statsCover": false,
-      "statsSpreadReturn": -100.0
+      "statsSpreadReturn": -100.0,
+      "totalsBackfill": 12
     },
     {
       "altCategoryTally": "0-3",
@@ -587,7 +588,8 @@
         }
       ],
       "time": "7:30 PM ET",
-      "totalsLine": 213.5
+      "totalsLine": 213.5,
+      "totalsBackfill": 12
     },
     {
       "altCategoryTally": "0-4",
@@ -758,7 +760,8 @@
       },
       "statsSpread": -4.5,
       "time": "8:00 PM ET",
-      "totalsLine": 230.5
+      "totalsLine": 230.5,
+      "totalsBackfill": 12
     },
     {
       "altCategoryTally": "2-1",
@@ -1056,7 +1059,8 @@
         }
       ],
       "time": "8:00 PM ET",
-      "totalsLine": 227.5
+      "totalsLine": 227.5,
+      "totalsBackfill": 12
     },
     {
       "altCategoryTally": "0-5",
@@ -1459,11 +1463,23 @@
         }
       ],
       "time": "8:00 PM ET",
-      "totalsLine": 226.5,
       "statsCorrect": null,
       "statsReturn": null,
       "statsCover": true,
-      "statsSpreadReturn": 87.72
+      "statsSpreadReturn": 87.72,
+      "totalsBackfill": 12,
+      "totalsLine": 226.5,
+      "totalsFavors": "Over",
+      "totalsRules": [
+        {
+          "rule": 25,
+          "side": "Over",
+          "detail": "The Poisson model of this season's scoring says 235.1, 8.6 above the opening total of 226.5: over.",
+          "name": "Poisson model 6+ points off the opening total: bet its side, locked at the line when it first shows (on trial, below the 61% bar)",
+          "backtest": "55.6% at the opening total, overs and unders, 358-286 (2023-24 to 2025-26, ESPN openers); every season 54-57%; at the close 50%"
+        }
+      ],
+      "totalsCheck": "Rule 25: The Poisson model of this season's scoring says 235.1, 8.6 above the opening total of 226.5: over. (backfilled at the DraftKings opening total)"
     },
     {
       "altCategoryTally": "1-2",
@@ -1821,7 +1837,8 @@
         }
       ],
       "time": "10:00 PM ET",
-      "totalsLine": 215.5
+      "totalsLine": 215.5,
+      "totalsBackfill": 12
     }
   ],
   "scoredAt": "2026-11-22T06:53:55.787141+00:00"

@@ -92,7 +92,8 @@
           "backfill": true,
           "result": "miss"
         }
-      ]
+      ],
+      "totalsBackfill": 12
     },
     {
       "altCategoryTally": "2-2",
@@ -188,7 +189,19 @@
         }
       ],
       "time": "4:00 PM ET",
-      "totalsLine": 226.5
+      "totalsBackfill": 12,
+      "totalsLine": 228.5,
+      "totalsFavors": "Over",
+      "totalsRules": [
+        {
+          "rule": 25,
+          "side": "Over",
+          "detail": "The Poisson model of this season's scoring says 234.6, 6.1 above the opening total of 228.5: over.",
+          "name": "Poisson model 6+ points off the opening total: bet its side, locked at the line when it first shows (on trial, below the 61% bar)",
+          "backtest": "55.6% at the opening total, overs and unders, 358-286 (2023-24 to 2025-26, ESPN openers); every season 54-57%; at the close 50%"
+        }
+      ],
+      "totalsCheck": "Rule 25: The Poisson model of this season's scoring says 234.6, 6.1 above the opening total of 228.5: over. (backfilled at the DraftKings opening total)"
     },
     {
       "altCategoryTally": "0-2",
@@ -299,7 +312,8 @@
         }
       ],
       "time": "4:30 PM ET",
-      "totalsLine": 213.5
+      "totalsLine": 213.5,
+      "totalsBackfill": 12
     },
     {
       "altCategoryTally": "2-1",
@@ -408,7 +422,8 @@
       "statsCorrect": null,
       "statsReturn": null,
       "statsCover": false,
-      "statsSpreadReturn": -100.0
+      "statsSpreadReturn": -100.0,
+      "totalsBackfill": 12
     },
     {
       "altCategoryTally": "1-5",
@@ -524,7 +539,8 @@
       "statsCorrect": null,
       "statsReturn": null,
       "statsCover": true,
-      "statsSpreadReturn": 96.15
+      "statsSpreadReturn": 96.15,
+      "totalsBackfill": 12
     },
     {
       "altCategoryTally": "3-1",
@@ -618,7 +634,8 @@
         }
       ],
       "time": "6:00 PM ET",
-      "totalsLine": 217.5
+      "totalsLine": 217.5,
+      "totalsBackfill": 12
     },
     {
       "altCategoryTally": "2-1",
@@ -697,7 +714,8 @@
         }
       ],
       "time": "7:00 PM ET",
-      "totalsLine": 223.5
+      "totalsLine": 223.5,
+      "totalsBackfill": 12
     },
     {
       "altCategoryTally": "1-2",
@@ -790,7 +808,8 @@
       "statsCorrect": false,
       "statsReturn": -100.0,
       "statsCover": true,
-      "statsSpreadReturn": 94.34
+      "statsSpreadReturn": 94.34,
+      "totalsBackfill": 12
     },
     {
       "altCategoryTally": "2-2",
@@ -898,7 +917,8 @@
       "statsCorrect": null,
       "statsReturn": null,
       "statsCover": true,
-      "statsSpreadReturn": 95.24
+      "statsSpreadReturn": 95.24,
+      "totalsBackfill": 12
     }
   ],
   "scoredAt": "2026-11-16T07:18:39.489616+00:00"

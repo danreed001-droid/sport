@@ -18,6 +18,11 @@ lib/nba_totals_rules.py:
   17-19. UNDER (on trial): both teams on a back-to-back (BOTH_B2B).
   20-21. UNDER (on trial): revenge spot (lib/nba_revenge.py) -- the team that
      lost the last meeting at home is tonight's underdog with the better record.
+  25. OVER or UNDER (on trial, below the 61% bar -- the user's call,
+     2026-12-06): a Poisson model of this season's scoring (poisson_total) puts
+     the game 6+ points off the OPENING total; bet its side. The edge is in
+     beating the open (55.6% there, 50% at the close), so the line is locked
+     when the pick first shows (totalsLock) and graded there.
 
 If an over rule and an under rule both fire, the game gets no pick.
 
@@ -41,7 +46,7 @@ picks are marked totalsBackfill (= BACKFILL_VERSION once checked with every rule
 import csv
 import os
 import sys
-from datetime import date
+from datetime import date, datetime, timezone
 
 sys.path.insert(0, os.path.dirname(__file__))
 from lib import espn, store  # noqa: E402
@@ -54,9 +59,9 @@ from score_slate import _same_team  # noqa: E402
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCORES_CSV = os.path.join(REPO_ROOT, "data", "raw", "master_nba_scores.csv")
 LINES_CSV = os.path.join(REPO_ROOT, "data", "raw", "nba_lines.csv")
-FIELDS = ("totalsLine", "totalsFavors", "totalsRules", "totalsCheck", "totalsWatch")
+FIELDS = ("totalsLine", "totalsFavors", "totalsRules", "totalsCheck", "totalsWatch", "totalsLock")
 # Bumped whenever rules are added, so --backfill rechecks past games with them.
-BACKFILL_VERSION = 11
+BACKFILL_VERSION = 12
 
 
 def season_start(date_str):
@@ -200,7 +205,55 @@ def inflated_total(hlog, alog, spread, total):
     return {"model": model, "gap": total - model, "hot": hot} if hot else None
 
 
-def evaluate(g, rows, date_str, since, spread, points=None, absent=None, status=None, watch=None, total=None):
+# Rule 25 (2026-12-06): Poisson model vs the opening total. Backtest 2023-24 to
+# 2025-26 (ESPN core odds openers; model fit walk-forward on each season's earlier
+# games): model 6+ off the open, its side at the open 358-286 (55.6%), 54-57%
+# every season; the line moved the model's way 69% of the time, and at the
+# close it's 50% -- so it only pays if bet early.
+POISSON_EDGE = 6.0
+POISSON_MIN_GAMES, POISSON_SHRINK, POISSON_MIN_LEAGUE = 8, 5, 40
+
+
+def poisson_total(rows, home, away, date_str, since):
+    """Expected total points for home vs away from this season's finished games
+    before date_str: multiplicative attack/defense ratings (Poisson means, each
+    shrunk toward the league by POISSON_SHRINK games, home edge from the
+    league's home/road scoring), refit for each date. None until both teams
+    have POISSON_MIN_GAMES games and the league POISSON_MIN_LEAGUE."""
+    games = []
+    for r in rows:
+        if not str(r.get("Status", "")).startswith("Final") or not (since <= r.get("Date", "") < date_str):
+            continue
+        try:
+            games.append((r["Home_Team"], r["Away_Team"], float(r["Home_Score"]), float(r["Away_Score"])))
+        except (KeyError, TypeError, ValueError):
+            continue
+    if len(games) < POISSON_MIN_LEAGUE:
+        return None
+    teams = {t for g in games for t in g[:2]}
+    h = next((t for t in teams if _same_team(home, t)), None)
+    a = next((t for t in teams if _same_team(away, t)), None)
+    n = {t: 0 for t in teams}
+    for g in games:
+        n[g[0]] += 1; n[g[1]] += 1
+    if h is None or a is None or n[h] < POISSON_MIN_GAMES or n[a] < POISSON_MIN_GAMES:
+        return None
+    L = sum(g[2] + g[3] for g in games) / (2 * len(games))
+    ha = (sum(g[2] for g in games) / sum(g[3] for g in games)) ** 0.5
+    att, dfn, K = {t: 1.0 for t in teams}, {t: 1.0 for t in teams}, POISSON_SHRINK
+    for _ in range(8):
+        num, den = dict.fromkeys(teams, 0.0), dict.fromkeys(teams, 0.0)
+        for hh, aa, hs, as_ in games:
+            num[hh] += hs; den[hh] += L * ha * dfn[aa]; num[aa] += as_; den[aa] += L / ha * dfn[hh]
+        att = {t: (num[t] + K * L) / (den[t] + K * L) for t in teams}
+        num, den = dict.fromkeys(teams, 0.0), dict.fromkeys(teams, 0.0)
+        for hh, aa, hs, as_ in games:
+            num[aa] += hs; den[aa] += L * ha * att[hh]; num[hh] += as_; den[hh] += L / ha * att[aa]
+        dfn = {t: (num[t] + K * L) / (den[t] + K * L) for t in teams}
+    return L * ha * att[h] * dfn[a] + L / ha * att[a] * dfn[h]
+
+
+def evaluate(g, rows, date_str, since, spread, points=None, absent=None, status=None, watch=None, total=None, total_open=None):
     """Rules that fire for game g. absent(team_name) -> set of player ids out
     tonight (None if unknown); points is NBA Stats' BoxCache. Without them
     rule 3 isn't checked."""
@@ -306,6 +359,13 @@ def evaluate(g, rows, date_str, since, spread, points=None, absent=None, status=
         if len(hlog) >= 66 and hl2["pf"] < hl2["pa"] and al2["pf"] < al2["pa"]:
             rules.append({"rule": 24, "detail": f"Late season ({g['home']} has played {len(hlog)} games) and both teams lost their last "
                                                 f"game ({g['home']} {hl2['pf']:g}-{hl2['pa']:g}, {g['away']} {al2['pf']:g}-{al2['pa']:g})."})
+    # Rule 25: the Poisson model 6+ points off the opening total -> its side.
+    if total_open is not None:
+        m = poisson_total(rows, g["home"], g["away"], date_str, since)
+        if m is not None and abs(m - total_open) >= POISSON_EDGE:
+            rules.append({"rule": 25, "side": "Over" if m > total_open else "Under", "detail": f"The Poisson model of this season's scoring says {m:.1f}, "
+                                                f"{abs(m - total_open):.1f} {'above' if m > total_open else 'below'} the opening total of "
+                                                f"{total_open:g}: {'over' if m > total_open else 'under'}."})
     rules = [r for r in rules if r["rule"] in RULE_NAMES]  # retired rules (lib/nba_totals_rules.RETIRED) never pick
     for r in rules:
         r["name"], r["backtest"] = RULE_NAMES[r["rule"]], RULE_BACKTEST[r["rule"]]
@@ -314,7 +374,7 @@ def evaluate(g, rows, date_str, since, spread, points=None, absent=None, status=
 
 def verdict(rules):
     """'Over', 'Under', or None when no rule fired or the rules disagree."""
-    sides = {"Over" if r["rule"] in OVER_RULES else "Under" for r in rules}
+    sides = {r.get("side") or ("Over" if r["rule"] in OVER_RULES else "Under") for r in rules}
     return sides.pop() if len(sides) == 1 else None
 
 
@@ -349,7 +409,7 @@ def run_for_date(session, points, rows, date_str):
             for k in FIELDS:
                 g.pop(k, None)
         else:
-            lines = espn.pickcenter_lines(session, "basketball", "nba", ev["id"])
+            lines = espn.pickcenter_lines(session, "basketball", "nba", ev["id"], with_open=True)
             if lines.get("total") is not None:
                 g["totalsLine"] = lines["total"]
             spread = lines.get("homeSpread", g.get("homeSpread"))
@@ -366,7 +426,20 @@ def run_for_date(session, points, rows, date_str):
                 st = status(team)
                 return None if st is None else {pid for pid, v in st.items() if v[1] == "out"}
             watch = []
-            rules = evaluate(g, rows, date_str, since, spread, points, absent, status, watch, total=g.get("totalsLine"))
+            rules = evaluate(g, rows, date_str, since, spread, points, absent, status, watch, total=g.get("totalsLine"),
+                             total_open=lines.get("totalOpen", (g.get("totalsLock") or {}).get("open")))
+            # Rule 25 is graded at the line when it first showed (near the open, where its
+            # edge is): lock it then, and keep it while the rule still fires.
+            if any(r["rule"] == 25 for r in rules) and verdict(rules) and g.get("totalsLine") is not None:
+                if not g.get("totalsLock"):
+                    g["totalsLock"] = {"line": g["totalsLine"], "open": lines.get("totalOpen"),
+                                       "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+                g["totalsLine"] = g["totalsLock"]["line"]
+                for r in rules:
+                    if r["rule"] == 25:
+                        r["detail"] += f" Locked at {g['totalsLock']['line']:g}, the total when this first showed."
+            else:
+                g.pop("totalsLock", None)
             if watch:
                 g["totalsWatch"] = watch
             else:
@@ -414,6 +487,10 @@ def backfill(points, rows, dates):
                 total, spread = float(ln["total_close"]), float(ln["spread_close"])
             except (TypeError, ValueError):
                 continue  # no archived closing line
+            try:
+                total_open = float(ln["total_open"])
+            except (TypeError, ValueError):
+                total_open = None
             def absent(team, gid=ln["game_id"]):
                 """Players out of this finished game: anyone not in its box score."""
                 points.get(gid, team)  # makes sure the game's box is cached
@@ -421,8 +498,10 @@ def backfill(points, rows, dates):
                 key = next((k for k in names if _same_team(team, k)), None)
                 box = points.get(gid, key) if key else None
                 return None if box is None else _NotIn(box)
-            rules = evaluate(g, rows, date_str, since, spread, points, absent, total=total)
+            rules = evaluate(g, rows, date_str, since, spread, points, absent, total=total, total_open=total_open)
             side = verdict(rules)
+            if [r["rule"] for r in rules] == [25] and total_open is not None:
+                total = total_open  # rule 25 alone is graded at the opening total (backfill's stand-in for the line it would have locked)
             before = (g.get("totalsFavors"), [r["rule"] for r in g.get("totalsRules") or []])
             g["totalsBackfill"] = BACKFILL_VERSION  # checked with every rule, even when none fired, so it's never re-done
             # A game with no pick keeps the line recorded before tip-off; a backfilled pick uses the closing line.
@@ -430,7 +509,9 @@ def backfill(points, rows, dates):
                 g.pop(k, None)
             if side:
                 g["totalsLine"], g["totalsFavors"], g["totalsRules"] = total, side, rules
-                g["totalsCheck"] = " ".join(f"Rule {r['rule']}: {r['detail']}" for r in rules) + " (backfilled from the DraftKings closing line)"
+                g["totalsCheck"] = " ".join(f"Rule {r['rule']}: {r['detail']}" for r in rules) + (
+                    " (backfilled at the DraftKings opening total)" if [r["rule"] for r in rules] == [25]
+                    else " (backfilled from the DraftKings closing line)")
                 total_picks += 1
                 if before != (side, [r["rule"] for r in rules]):
                     print(f"  {date_str} {g['away']} @ {g['home']}: {side} {total:g} -- rules {[r['rule'] for r in rules]}")

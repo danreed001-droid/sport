@@ -61,7 +61,7 @@
       },
       "statsSpread": -1.5,
       "time": "7:00 PM ET",
-      "totalsBackfill": 11,
+      "totalsBackfill": 12,
       "totalsLine": 236.5,
       "storylines": [
         {
@@ -153,7 +153,7 @@
       },
       "statsSpread": 8.5,
       "time": "7:00 PM ET",
-      "totalsBackfill": 11,
+      "totalsBackfill": 12,
       "totalsLine": 215.5,
       "storylines": [
         {
@@ -293,7 +293,7 @@
       },
       "statsSpread": -10.5,
       "time": "7:00 PM ET",
-      "totalsBackfill": 11,
+      "totalsBackfill": 12,
       "totalsLine": 219.5,
       "storylines": [
         {
@@ -428,7 +428,7 @@
       "statsSpread": -2.5,
       "statsSpreadReturn": 87.72,
       "time": "7:30 PM ET",
-      "totalsBackfill": 11,
+      "totalsBackfill": 12,
       "totalsLine": 228.5
     },
     {
@@ -501,7 +501,7 @@
       "statsSpread": -4.5,
       "statsSpreadReturn": 86.96,
       "time": "8:00 PM ET",
-      "totalsBackfill": 11,
+      "totalsBackfill": 12,
       "totalsLine": 226.5,
       "storylines": [
         {
@@ -594,7 +594,7 @@
       },
       "statsSpread": -4.5,
       "time": "8:30 PM ET",
-      "totalsBackfill": 11,
+      "totalsBackfill": 12,
       "totalsLine": 223.5,
       "storylines": [
         {
@@ -702,7 +702,7 @@
       "statsSpread": 8.5,
       "statsSpreadReturn": -100.0,
       "time": "9:00 PM ET",
-      "totalsBackfill": 11,
+      "totalsBackfill": 12,
       "totalsLine": 226.5,
       "storylines": [
         {
@@ -865,20 +865,7 @@
       "statsSpread": -11.5,
       "statsSpreadReturn": 98.04,
       "time": "10:00 PM ET",
-      "totalsBackfill": 11,
-      "totalsCheck": "Rule 23: Golden State Warriors's last game (126-119 on 2026-11-07) went over its total of 220.5 by 24.5, and New Orleans Pelicans allowed 139 in its last game. (backfilled from the DraftKings closing line)",
-      "totalsCorrect": false,
-      "totalsFavors": "Over",
-      "totalsLine": 228.5,
-      "totalsReturn": -100.0,
-      "totalsRules": [
-        {
-          "backtest": "62.4% overs, 141-85 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 27-17; 2024-now 60-38",
-          "detail": "Golden State Warriors's last game (126-119 on 2026-11-07) went over its total of 220.5 by 24.5, and New Orleans Pelicans allowed 139 in its last game.",
-          "name": "Over when the home team's last game went over its total by 10+ and the road team allowed 130+ in its last game (on trial)",
-          "rule": 23
-        }
-      ],
+      "totalsBackfill": 12,
       "storylines": [
         {
           "weight": 1,
@@ -928,7 +915,25 @@
           "backfill": true,
           "result": "miss"
         }
-      ]
+      ],
+      "totalsLine": 228.5,
+      "totalsFavors": "Over",
+      "totalsRules": [
+        {
+          "rule": 23,
+          "detail": "Golden State Warriors's last game (126-119 on 2026-11-07) went over its total of 220.5 by 24.5, and New Orleans Pelicans allowed 139 in its last game.",
+          "name": "Over when the home team's last game went over its total by 10+ and the road team allowed 130+ in its last game (on trial)",
+          "backtest": "62.4% overs, 141-85 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 27-17; 2024-now 60-38"
+        },
+        {
+          "rule": 25,
+          "side": "Over",
+          "detail": "The Poisson model of this season's scoring says 239.2, 7.7 above the opening total of 231.5: over.",
+          "name": "Poisson model 6+ points off the opening total: bet its side, locked at the line when it first shows (on trial, below the 61% bar)",
+          "backtest": "55.6% at the opening total, overs and unders, 358-286 (2023-24 to 2025-26, ESPN openers); every season 54-57%; at the close 50%"
+        }
+      ],
+      "totalsCheck": "Rule 23: Golden State Warriors's last game (126-119 on 2026-11-07) went over its total of 220.5 by 24.5, and New Orleans Pelicans allowed 139 in its last game. Rule 25: The Poisson model of this season's scoring says 239.2, 7.7 above the opening total of 231.5: over. (backfilled from the DraftKings closing line)"
     }
   ]
 }

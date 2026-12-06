@@ -297,6 +297,27 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   66+ games played) and both teams lost their last game (205-130, unseen
   64-50, 2024-now 75-45; climbs 50+ 55.9% / 60+ 58.7% / 74+ 63.4%, nothing
   before game 50; fires from about March). Backfilled 2026-27: 23 on 3 games.
+  NBA Totals rule 25 (on trial, 2026-12-06, the user's call: "add it" -- below
+  the 61% bar, the only such rule): a Poisson model of this season's scoring
+  (`poisson_total` in nba_totals_signals.py: multiplicative attack/defense
+  ratings from the season's finished games in master_nba_scores.csv, each team
+  shrunk 5 games toward the league, home edge from home/road scoring, both teams
+  8+ games) puts the game 6+ points off the OPENING total (pickcenter
+  `total.over.open`, `pickcenter_lines(..., with_open=True)`); bet its side
+  (the rule entry carries `side`). Backtest 2023-24 to 2025-26 (ESPN core-odds
+  openers): 358-286 at the open (55.6%), 54-57% every season, the line moved
+  the model's way 69% of the time -- but 50% at the close, so it's graded at
+  the line when it first shows: `totalsLock` {line, open, at} (repo-owned)
+  keeps totalsLine there while the rule fires. Backfilled 2026-27 (BACKFILL_VERSION
+  12): rule 25 alone at the archived DraftKings opener, 15-12; a game with
+  another rule keeps that rule's closing line (11-09 Pelicans @ Warriors, 23+25).
+  The backfill would also have added two rule-22 picks to live no-pick games
+  (11-18, 11-23); those were put back. Same study (scratchpad, 2026-12-06): a
+  Poisson model loses to the closing line in every sport (54,000 games); vs the
+  opener it also moved NFL spreads and CFB totals its way (CFB model-under 9+
+  below the open 52-16, small, side chosen after looking: not added); weather,
+  injuries and lineups priced (NFL wind 10+ unders 54.9%, MLB 91F+ overs 58%,
+  NBA star-back fade 53%).
   NBA Totals rule 22 (on trial) bets the UNDER in a near pick'em (spread 2 or
   less) when the total is 3+ above the two teams' season scoring averages
   (`inflated_total` in `nba_totals_signals.py`: (home PF + away PA)/2 + (away

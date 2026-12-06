@@ -212,10 +212,11 @@ def fetch_summary_odds(session, espn_sport, espn_league, event_id):
     return None, None
 
 
-def pickcenter_lines(session, espn_sport, espn_league, event_id):
+def pickcenter_lines(session, espn_sport, espn_league, event_id, with_open=False):
     """Current lines from a game's summary (ESPN's pickcenter): {homeSpread,
     awaySpread, homeSpreadOdds, awaySpreadOdds, homeMoneyline, awayMoneyline,
-    total}, only the ones posted; {} when there are none yet."""
+    total}, only the ones posted; {} when there are none yet. with_open adds
+    totalOpen, the total as it opened (pickcenter's total.over.open line)."""
     try:
         d = session.get(f"https://site.api.espn.com/apis/site/v2/sports/{espn_sport}/{espn_league}/summary?event={event_id}",
                         timeout=20).json()
@@ -237,5 +238,10 @@ def pickcenter_lines(session, espn_sport, espn_league, event_id):
             out[key] = v
     if fmt_num(pc.get("overUnder")) is not None:
         out["total"] = fmt_num(pc.get("overUnder"))
+    if with_open:
+        line = (((pc.get("total") or {}).get("over") or {}).get("open") or {}).get("line")
+        t = fmt_num(str(line).lstrip("ou")) if line is not None else None
+        if t is not None:
+            out["totalOpen"] = t
     return out
 
