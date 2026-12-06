@@ -36,6 +36,9 @@ RULE_BACKTEST = {
     10: "57.5% ATS, 154-114 (2010-2025 without 2020: back side 63-48, fade side 91-66 with 7+ games with a line); 2010-16 60-51 -- failed the seasons before it was found in the 2026-12-06 audit (on trial)",
     11: "67.9% ATS, 19-9 (2016-2025 without 2020); 2016-19 9-6, 2021-25 10-3; found after looking (the user's call, on trial)",
 }
-# A pick two or more rules agree on ("stacked"), from replaying all the
-# rules together on 2017-2025 (without 2023): one-rule picks went 60.0%.
-STACKED_BACKTEST = "77.6% ATS, 52-15 (2017-2025 replay of all the rules)"
+# A pick two or more rules agree on ("stacked"). 2026-12-06 audit: replayed
+# with the rules as they now fire on 2010-2025 without 2020 (rule 11 from 2016:
+# no injury data before), a game with rules on both sides left out as live.
+# 2017-2025 53-14 (the old 52-15 replay); the seasons before the rules were
+# found, 2010-16, 33-29 -- so most of the edge is in-sample.
+STACKED_BACKTEST = "66.7% ATS, 86-43 (2010-2025 without 2020, rules after the 2026-12-06 audit); 2010-16 33-29, 2017-25 53-14; one-rule picks 55.1%"

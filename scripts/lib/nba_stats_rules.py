@@ -106,9 +106,14 @@ RULE_BACKTEST = {
 # 67 retired 2026-11-13 the day it was added: 2022-23 was a losing season (4-7).
 RETIRED = {14, 18, 19, 22, 23, 25, 26, 27, 29, 33, 34, 35, 38, 40, 41, 42, 67}
 
-# A pick two or more rules agree on ("stacked"), replayed on the same six
-# unseen seasons: one-rule picks went 57.4% (269-200).
-STACKED_BACKTEST = "67.5% ATS, 27-13 (replay on 6 unseen seasons); one-rule picks 57.4%"
+# A pick two or more rule families agree on ("stacked"). 2026-12-06 audit:
+# replayed with the rules as they now fire (tightened conditions, retired ones
+# out; rule 50 has no history before 2024-25, so it isn't in it) on 2018-19 and
+# 2021-22 to 2025-26, a game with rules on both sides left out as live: every
+# season 61%+ (2022-23 the low, 38-24). Most rules were found on these seasons,
+# so it's in-sample and optimistic. The old line (27-13) was the 2026-11-03
+# rule set on its unseen seasons.
+STACKED_BACKTEST = "72.3% ATS, 313-120 (2018-19 and 2021-22 to 2025-26 replay of the rules after the 2026-12-06 audit, in-sample); one-family picks 62.7%"
 
 
 # Rules 20-29 (a road-upset win) and 35-40 (a 20+ point loss) are overlapping

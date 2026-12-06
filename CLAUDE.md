@@ -1114,7 +1114,10 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
     days since; beach_vs_desperate only vs a team in the drop zone;
     intl_break_fav WEAK, no Friday kick-offs; mls_midweek_road WEAK.
   - `lib/storyline_buckets.py`'s "bigger lean" backtests were recomputed with
-    the storylines as they now fire. Not redone: `STACKED_BACKTEST`.
+    the storylines as they now fire, and `STACKED_BACKTEST` (2+ rules agree)
+    too: NBA Stats 313-120 (72.3%, 2018-19 and 2021-22 to 2025-26, in-sample;
+    one-family picks 62.7%; rule 50 not replayed), NFL Stats 86-43 (66.7%,
+    2010-2025 without 2020; 2010-16, before the rules were found, 33-29).
 - NBA and NFL Stats only pick regular-season games, and NBA Stats only reads
   the current season's games from the growing scores archive.
 - `curl_cffi` is pinned in `requirements.txt`; bump it deliberately.
