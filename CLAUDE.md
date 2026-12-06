@@ -1090,7 +1090,7 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
     only when the star has been out 2-3 straight games. letdown, fat_happy,
     prodigal and steady replay ~52% (letdown's national-TV reason never fires:
     spotlight takes those games) but were 40-17 live this season: kept at half
-    weight (WEAK) with replay records, the user to decide whether to retire them.
+    weight (WEAK) with replay records (the user's call, my recommendation).
   - NFL storylines: ot_short 5 or fewer days; heartbreak home only; every_quarter
     weeks 1-6; frozen_tundra retired (it wasn't the cold: 45F or colder 61-57);
     WEAK: bye_rust, west_night, hidden_gem, flag_help.
