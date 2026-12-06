@@ -28,7 +28,7 @@
       "awayMoneyline": 341,
       "awayNetRtg": -1.3,
       "awayPDpg": -1.3,
-      "awayScore": null,
+      "awayScore": 110.0,
       "awaySpread": 9.5,
       "awaySpreadOdds": -108,
       "confidence": "solid",
@@ -40,7 +40,7 @@
       "homeMoneyline": -438,
       "homeNetRtg": 9.5,
       "homePDpg": 9.2,
-      "homeScore": null,
+      "homeScore": 121.0,
       "homeSpread": -9.5,
       "homeSpreadOdds": -111,
       "injuries": {
@@ -78,9 +78,9 @@
       },
       "netRtgGap": 55.17,
       "pick": "Houston Rockets",
-      "pickCover": null,
+      "pickCover": true,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": 90.09,
       "skipReason": null,
       "skipped": false,
       "statLines": [
@@ -110,7 +110,8 @@
           "record": "163-137",
           "says": "fade",
           "team": "Houston Rockets",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         }
       ],
       "time": "3:30 PM ET",
@@ -130,6 +131,17 @@
           "name": "Poisson model 6+ points off the opening total: bet its side, locked at the line when it first shows (on trial, below the 61% bar)",
           "backtest": "55.6% at the opening total, overs and unders, 358-286 (2023-24 to 2025-26, ESPN openers); every season 54-57%; at the close 50%"
         }
+      ],
+      "totalsCorrect": true,
+      "totalsReturn": 90.91,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn",
+        "totalsCorrect",
+        "totalsReturn"
       ]
     },
     {
@@ -629,16 +641,16 @@
         ],
         "total": [
           221.5,
-          220.5
+          219.5
         ],
         "ml": {
           "home": [
             -146.0,
-            -117.0
+            -121.0
           ],
           "away": [
             123.0,
-            -101.0
+            102.0
           ]
         },
         "public": {
@@ -646,7 +658,7 @@
           "moneyHome": 63,
           "rlm": null
         },
-        "checked": "2026-12-06T23:02:46+00:00"
+        "checked": "2026-12-06T23:03:56+00:00"
       },
       "netRtgGap": 17.24,
       "pick": null,
@@ -1363,7 +1375,7 @@
           "moneyHome": 30,
           "rlm": null
         },
-        "checked": "2026-12-06T23:02:46+00:00"
+        "checked": "2026-12-06T23:03:56+00:00"
       },
       "netRtgGap": 17.24,
       "pick": null,
@@ -1606,7 +1618,7 @@
           "moneyHome": 36,
           "rlm": null
         },
-        "checked": "2026-12-06T23:02:46+00:00"
+        "checked": "2026-12-06T23:03:56+00:00"
       },
       "netRtgGap": 41.38,
       "pick": "Denver Nuggets",
