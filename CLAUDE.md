@@ -1027,9 +1027,12 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   by winner), and each card's Storylines summary shows the game's net lean and
   that bucket's all-in record (`storyNet`/`storyBucketRec` in site/index.html),
   and the agreement table has rows for storylines leaning with/against your
-  pick (`sl` on your plays). NBA backtest by net lean: 54.0% / 57.5% / 60.0%
-  (2.5-3) / 71.0% (3.5+, 31 games); 3+ all one way 60.7% -- optimistic, since
-  each storyline was kept for leaning. Best NBA pairs (20+ games, in-sample):
+  pick (`sl` on your plays). NBA backtest by net lean (recomputed after the
+  2026-12-06 audit): 53.1% / 58.6% / 63.8% (2.5-3) / 73.5% (3.5+, 49 games);
+  NFL 54.4 / 59.6 / 69.6 / 4-3; CFB 54.5 / 59.2 / 14-9 / 3-2; NCAAB 51.9 /
+  52.4 / 57.1 / 59.4 (mostly home court stacked) -- optimistic, since each
+  storyline was kept for leaning and the audit's cuts were chosen on the same
+  seasons. Best NBA pairs (20+ games, in-sample):
   ghost town + quiet giant 19-6, payback + prodigal 18-6, schedule loss +
   second battle 56-37.
 - **NFL Stats rule 11 / storyline "Lucky favorite"** (2026-12-06, the user's call
@@ -1110,8 +1113,8 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
     time (League Cup / Coupe de France ties go straight to penalties) and 3-4.5
     days since; beach_vs_desperate only vs a team in the drop zone;
     intl_break_fav WEAK, no Friday kick-offs; mls_midweek_road WEAK.
-  - Not redone: `lib/storyline_buckets.py`'s "bigger lean" backtests still use
-    the old storyline set and weights (stale), and `STACKED_BACKTEST`.
+  - `lib/storyline_buckets.py`'s "bigger lean" backtests were recomputed with
+    the storylines as they now fire. Not redone: `STACKED_BACKTEST`.
 - NBA and NFL Stats only pick regular-season games, and NBA Stats only reads
   the current season's games from the growing scores archive.
 - `curl_cffi` is pinned in `requirements.txt`; bump it deliberately.
