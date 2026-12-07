@@ -846,7 +846,10 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   their header and result tiles ("Show details" / "Hide details", `.gfold`,
   the rest of the card in `.gbody`, display:contents when open; folded game
   ids in localStorage `dl-gfold`, the latest 300), with "Game cards: Open all
-  / Fold all" on the slate bar; picking a game from the Game list opens it. The sticky jump strip has a second row,
+  / Fold all" on the slate bar; picking a game from the Game list opens it. Each
+  league's rules and storyline tables sit in one closed "Rules and records"
+  box (`rulesBox`, `details.rulesbox`; open/shut in `dl-fold` as `r-<sport>`),
+  each table inside still opening on its own. The sticky jump strip has a second row,
   "Sports" (`#sportrow`, a copy of `leagueChips()`), the same filter as the
   Leagues chips below.
 - `site/index.html` builds its text inside single-quoted JavaScript strings:

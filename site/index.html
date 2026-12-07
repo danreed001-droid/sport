@@ -84,6 +84,10 @@ h1,h2,h3{font-family:'Big Shoulders Display','Arial Narrow',system-ui,sans-serif
 .about>summary::after,.foldbtn::after{content:"\25BE";margin-left:auto;color:var(--muted);transition:transform .15s;}
 .about[open]>summary::after{transform:rotate(180deg);}
 .about>p{margin:0;padding:0 14px 12px;}
+/* Each league's rules tables in one closed box (2026-12-07, the user's ask) */
+.rulesbox{max-width:none;margin:0 0 14px;}
+.rulesbox>.rbin{padding:2px 14px 4px;}
+.rulesbox>.rbin>details.rules-tbl{margin:0 0 10px;}
 .foldhead{display:flex;align-items:flex-start;gap:10px;cursor:pointer;}
 .foldhead>div{flex:1;min-width:0;}
 .foldbtn{flex:none;font:inherit;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:6px;margin-top:16px;background:var(--surface);color:var(--ink);border:1px solid var(--rule-2);border-radius:999px;padding:4px 11px;cursor:pointer;}
@@ -3415,6 +3419,13 @@ footer b{color:var(--ink);}
       .then(function(p){ apply(p, true); })
       .catch(function(){ var h = document.getElementById('slatehint'); if(h) h.textContent = 'Couldn\'t load that date (offline?).'; if(sel){ sel.disabled = false; sel.value = DATA.slate.date; } });
   }
+  // A league's rules and storyline tables in one closed "Rules and records" box;
+  // each table inside still opens on its own. Open/shut kept in dl-fold as r-<sport>.
+  function rulesBox(k, parts){
+    parts = parts.filter(function(x){ return x; });
+    if(!parts.length) return '';
+    return '<details class="about rulesbox" data-rk="'+k+'"'+(foldOpen('r-'+k, false) ? ' open' : '')+'><summary>Rules and records <span class="absub">· '+parts.length+' table'+(parts.length===1?'':'s')+': backtests and this season</span></summary><div class="rbin">'+parts.join('')+'</div></details>';
+  }
   function slateSectionsHtml(){
     var s = DATA.slate;
     return leagueList().map(function(k){
@@ -3427,7 +3438,7 @@ footer b{color:var(--ink);}
         + (k==='mlb' ? '<p class="sec-p">MLB grades against the run line stored for each game (usually ±1.5).</p>'
           : k==='soccer' ? '<p class="sec-p">Three-way moneyline: pick home, draw or away. No spread.</p>'
           : '<p class="sec-p">Tap a side to pick it against the spread.</p>')
-        + (k==='nba' ? statsRulesTable()+totalsRulesTable() : '') + (k==='nfl' ? nflStatsRulesTable() : '') + (k==='ncaab' ? ncaabStatsRulesTable() : '') + storyStrengthTable(k)
+        + rulesBox(k, [k==='nba' ? statsRulesTable() : '', k==='nba' ? totalsRulesTable() : '', k==='nfl' ? nflStatsRulesTable() : '', k==='ncaab' ? ncaabStatsRulesTable() : '', storyStrengthTable(k)])
         + '<div class="games">'+sp.games.map(function(g){ return card(k,g); }).join('')+'</div></section>';
     }).join('');
   }
@@ -3532,6 +3543,8 @@ footer b{color:var(--ink);}
     if(ga){ var sh = ga.getAttribute('data-gall') === 'shut'; document.querySelectorAll('#slate article.game').forEach(function(a){ gFold(a.id.slice(2), sh); }); gFoldSave(); jumpSync(); return; }
     var fh = e.target.closest('.foldhead[data-fold]');
     if(fh){ foldToggle(fh.getAttribute('data-fold')); return; }
+    var rb = e.target.closest('details.rulesbox > summary');
+    if(rb){ var rd = rb.parentElement; setTimeout(function(){ foldSet('r-'+rd.getAttribute('data-rk'), rd.open); jumpSync(); }, 0); }
     var ab = e.target.closest('#about > summary');
     if(ab){ setTimeout(function(){ var d = document.getElementById('about'); if(d) foldSet('about', d.open); jumpSync(); }, 0); }
     var a = e.target.closest('.jumpbar a[data-j]');
