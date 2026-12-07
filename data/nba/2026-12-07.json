@@ -44,9 +44,9 @@
       "awaySpreadOdds": -110,
       "confidence": "lean",
       "correct": null,
-      "gameTotal": 234.5,
-      "gameTotalOverOdds": -106,
-      "gameTotalUnderOdds": -114,
+      "gameTotal": 233.5,
+      "gameTotalOverOdds": -110,
+      "gameTotalUnderOdds": -110,
       "home": "Indiana Pacers",
       "homeMoneyline": -125,
       "homeNetRtg": -2.72,
@@ -56,7 +56,7 @@
       "homeSpreadOdds": -110,
       "injuries": {
         "away": {
-          "3032977": "day-to-day"
+          "3032977": "out"
         },
         "home": {
           "5157066": "out",
@@ -71,7 +71,7 @@
         ],
         "total": [
           237.5,
-          234.5
+          233.5
         ],
         "ml": {
           "home": [
@@ -88,7 +88,7 @@
           "moneyHome": 50,
           "rlm": null
         },
-        "checked": "2026-12-07T23:04:52+00:00"
+        "checked": "2026-12-07T23:19:58+00:00"
       },
       "netRtgGap": 34.48,
       "pick": "Miami Heat",
@@ -98,7 +98,7 @@
       "skipReason": null,
       "skipped": false,
       "starterOut": {
-        "checked": "2026-12-07T23:04:52+00:00",
+        "checked": "2026-12-07T23:19:57+00:00",
         "line": {
           "open": -1.5,
           "now": -4.5
@@ -107,8 +107,8 @@
           {
             "player": "Giannis Antetokounmpo",
             "pos": "PF",
-            "status": "Day-To-Day",
-            "out": false,
+            "status": "Out",
+            "out": true,
             "lastGame": true,
             "missed": 0,
             "avg": [
@@ -228,7 +228,7 @@
       ],
       "statsSpread": -4.5,
       "time": "7:00 PM ET",
-      "totalsLine": 234.5
+      "totalsLine": 233.5
     },
     {
       "altCategoryTally": "1-3",
@@ -542,6 +542,7 @@
           "5279130": "out"
         },
         "home": {
+          "4871145": "day-to-day",
           "2595516": "out",
           "5095151": "out"
         }
@@ -558,11 +559,11 @@
         "ml": {
           "home": [
             -138.0,
-            -128.0
+            null
           ],
           "away": [
             116.0,
-            108.0
+            null
           ]
         },
         "public": {
@@ -570,7 +571,7 @@
           "moneyHome": 46,
           "rlm": null
         },
-        "checked": "2026-12-07T23:04:52+00:00"
+        "checked": "2026-12-07T23:19:58+00:00"
       },
       "netRtgGap": 17.24,
       "pick": null,
@@ -580,7 +581,7 @@
       "skipReason": "netrtg-gap",
       "skipped": true,
       "starterOut": {
-        "checked": "2026-12-07T21:48:14+00:00",
+        "checked": "2026-12-07T23:19:58+00:00",
         "line": {
           "open": -2.5,
           "now": -2.5
@@ -821,6 +822,84 @@
                 ]
               }
             ]
+          },
+          {
+            "player": "Josh Giddey",
+            "pos": "PG",
+            "status": "Day-To-Day",
+            "out": false,
+            "lastGame": true,
+            "missed": 0,
+            "avg": [
+              20,
+              28.6,
+              10.3,
+              6.3,
+              9.2,
+              1.1
+            ],
+            "gainers": [
+              {
+                "player": "Tre Jones",
+                "pos": "PG",
+                "with": [
+                  20,
+                  19.4,
+                  11.4,
+                  2.4,
+                  4.2,
+                  0.3
+                ],
+                "without": [
+                  1,
+                  36.0,
+                  19.0,
+                  2.0,
+                  8.0,
+                  0.0
+                ]
+              },
+              {
+                "player": "Buddy Hield",
+                "pos": "SG",
+                "with": [
+                  18,
+                  19.5,
+                  10.4,
+                  3.1,
+                  1.8,
+                  2.4
+                ],
+                "without": [
+                  1,
+                  32.0,
+                  19.0,
+                  6.0,
+                  8.0,
+                  5.0
+                ]
+              },
+              {
+                "player": "Dailyn Swain",
+                "pos": "SG",
+                "with": [
+                  5,
+                  6.0,
+                  1.4,
+                  1.0,
+                  0.8,
+                  0.0
+                ],
+                "without": [
+                  1,
+                  12.0,
+                  7.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              }
+            ]
           }
         ]
       },
@@ -831,11 +910,7 @@
       ],
       "statsLine": {
         "homeSpread": -2.5,
-        "awaySpread": 2.5,
-        "homeSpreadOdds": -106,
-        "awaySpreadOdds": -114,
-        "homeMoneyline": -128,
-        "awayMoneyline": 108
+        "awaySpread": 2.5
       },
       "statsSpread": -2.5,
       "time": "8:00 PM ET",
