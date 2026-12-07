@@ -2,7 +2,7 @@
   "date": "2026-12-06",
   "weekday": "Sunday",
   "sport": "nba",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-06T16:21:00Z",
   "games": [
     {
@@ -117,16 +117,7 @@
       "time": "3:30 PM ET",
       "totalsLine": 221.5,
       "totalsCorrect": true,
-      "totalsReturn": 90.91,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "pickCover",
-        "pickSpreadReturn",
-        "totalsCorrect",
-        "totalsReturn"
-      ]
+      "totalsReturn": 90.91
     },
     {
       "altCategoryTally": "3-0",
@@ -548,12 +539,7 @@
       },
       "statsSpread": -2.5,
       "time": "5:00 PM ET",
-      "totalsLine": 229.5,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "totalsLine": 229.5
     },
     {
       "altCategoryTally": "0-1",
@@ -737,16 +723,7 @@
       "statsCorrect": true,
       "statsReturn": 99.01,
       "statsCover": true,
-      "statsSpreadReturn": 87.72,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "statsCorrect",
-        "statsCover",
-        "statsReturn",
-        "statsSpreadReturn"
-      ]
+      "statsSpreadReturn": 87.72
     },
     {
       "altCategoryTally": "0-1",
@@ -936,14 +913,7 @@
       },
       "statsSpread": -9.5,
       "time": "6:00 PM ET",
-      "totalsLine": 216.5,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "pickCover",
-        "pickSpreadReturn"
-      ]
+      "totalsLine": 216.5
     },
     {
       "altCategoryTally": "2-0",
@@ -1282,20 +1252,7 @@
       "statsCorrect": true,
       "statsReturn": 46.3,
       "statsCover": false,
-      "statsSpreadReturn": -100.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickCover",
-        "pickReturn",
-        "pickSpreadReturn",
-        "statsCorrect",
-        "statsCover",
-        "statsReturn",
-        "statsSpreadReturn"
-      ]
+      "statsSpreadReturn": -100.0
     },
     {
       "altCategoryTally": "3-1",
@@ -1539,18 +1496,13 @@
       },
       "statsSpread": -1.5,
       "time": "7:00 PM ET",
-      "totalsLine": 222.5,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "totalsLine": 222.5
     },
     {
       "altCategoryTally": "0-4",
       "altConfidence": "lean",
       "altCorrect": null,
-      "altCover": null,
+      "altCover": false,
       "altPick": "Denver Nuggets",
       "altReasons": [
         "Scoring margin: favors Denver Nuggets (PD/g -1.1 vs Sacramento -13.0)",
@@ -1564,12 +1516,12 @@
         "Matchup splits: neutral \u2014 no specific verified mismatch"
       ],
       "altReturn": null,
-      "altSpreadReturn": null,
+      "altSpreadReturn": -100.0,
       "away": "Sacramento Kings",
       "awayMoneyline": 650,
       "awayNetRtg": -13.2,
       "awayPDpg": -13,
-      "awayScore": null,
+      "awayScore": 102.0,
       "awaySpread": 13.5,
       "awaySpreadOdds": -103,
       "confidence": "solid",
@@ -1581,7 +1533,7 @@
       "homeMoneyline": -980,
       "homeNetRtg": -1.1,
       "homePDpg": -1.1,
-      "homeScore": null,
+      "homeScore": 115.0,
       "homeSpread": -13.5,
       "homeSpreadOdds": -118,
       "injuries": {
@@ -1621,9 +1573,9 @@
       },
       "netRtgGap": 41.38,
       "pick": "Denver Nuggets",
-      "pickCover": null,
+      "pickCover": false,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -1731,5 +1683,6 @@
       "time": "9:00 PM ET",
       "totalsLine": 230.5
     }
-  ]
+  ],
+  "scoredAt": "2026-12-07T04:42:10.556119+00:00"
 }
