@@ -1,0 +1,139 @@
+{
+  "date": "2026-12-07",
+  "weekday": "Monday",
+  "sport": "nfl",
+  "scored": false,
+  "autoSlate": true,
+  "generatedAt": "2026-12-07T05:37:21Z",
+  "games": [
+    {
+      "espnId": "401873108",
+      "away": "Dallas Cowboys",
+      "home": "Seattle Seahawks",
+      "time": "8:15 PM ET",
+      "homeSpread": -6.5,
+      "awaySpread": 6.5,
+      "homeSpreadOdds": -116.0,
+      "awaySpreadOdds": -104.0,
+      "homeMoneyline": -308.0,
+      "awayMoneyline": 250.0,
+      "storylines": [
+        {
+          "weight": 1,
+          "live": "2-4",
+          "key": "heartbreak",
+          "name": "Heartbreak hangover",
+          "team": "Seattle Seahawks",
+          "says": "fade",
+          "fact": "Seattle Seahawks led by 7 after three quarters against San Francisco 49ers last game and lost 17-20.",
+          "record": "125-92",
+          "pct": 57.6,
+          "leans": "Dallas Cowboys",
+          "leanPct": 57.6,
+          "against": false,
+          "unit": "ATS"
+        }
+      ],
+      "injuries": {
+        "away": {
+          "4685263": "questionable",
+          "4870960": "out",
+          "4710067": "injured reserve",
+          "4426485": "out",
+          "4242355": "out"
+        },
+        "home": {
+          "4429211": "out",
+          "3115312": "out",
+          "4245171": "out",
+          "4685512": "out",
+          "3924327": "injured reserve"
+        }
+      },
+      "starterOut": {
+        "checked": "2026-12-07T05:38:03+00:00",
+        "line": {
+          "open": -4.5,
+          "now": -6.5
+        },
+        "away": [
+          {
+            "player": "Jake Ferguson",
+            "pos": "TE",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 3,
+            "avg": [
+              8,
+              3.4,
+              2.4,
+              17.0,
+              0.5
+            ],
+            "gainers": [
+              {
+                "player": "Brevyn Spann-Ford",
+                "pos": "TE",
+                "with": [
+                  7,
+                  2.3,
+                  1.6,
+                  14.1,
+                  0.0
+                ],
+                "without": [
+                  4,
+                  2.8,
+                  2.0,
+                  19.2,
+                  0.2
+                ]
+              },
+              {
+                "player": "Luke Schoonmaker",
+                "pos": "TE",
+                "with": [
+                  3,
+                  1.0,
+                  1.0,
+                  10.0,
+                  0.0
+                ],
+                "without": [
+                  2,
+                  1.5,
+                  1.0,
+                  9.0,
+                  0.0
+                ]
+              }
+            ]
+          }
+        ],
+        "home": []
+      },
+      "lineMove": {
+        "spread": [
+          -4.5,
+          -6.5
+        ],
+        "total": [
+          48.5,
+          51.5
+        ],
+        "ml": {
+          "home": [
+            -225.0,
+            -308.0
+          ],
+          "away": [
+            185.0,
+            250.0
+          ]
+        },
+        "checked": "2026-12-07T05:38:03+00:00"
+      }
+    }
+  ]
+}
