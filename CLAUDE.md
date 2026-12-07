@@ -840,7 +840,9 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   (`#about`), and the Scorecard and Pick log fold with a Hide/Show button
   (`foldHead`/`foldToggle`, `section.fold.shut`; open/shut per browser in
   localStorage `dl-fold`; a jump-bar chip opens a folded section, and opening
-  the Scorecard redraws its charts). The sticky jump strip has a second row,
+  the Scorecard redraws its charts). Each league section on the slate folds the
+  same way (key = the sport; an empty league is key `e-<sport>` and starts
+  shut), and jumping to a game opens its folded league. The sticky jump strip has a second row,
   "Sports" (`#sportrow`, a copy of `leagueChips()`), the same filter as the
   Leagues chips below.
 - `site/index.html` builds its text inside single-quoted JavaScript strings:

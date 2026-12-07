@@ -1158,14 +1158,14 @@ footer b{color:var(--ink);}
   try{ FOLD = JSON.parse(localStorage.getItem('dl-fold')||'{}') || {}; }catch(e){ FOLD = {}; }
   function foldOpen(k, dflt){ return k in FOLD ? !!FOLD[k] : dflt; }
   function foldSet(k, v){ FOLD[k] = v; try{ localStorage.setItem('dl-fold', JSON.stringify(FOLD)); }catch(e){} }
-  function foldCls(k){ return ' class="fold'+(foldOpen(k, true) ? '' : ' shut')+'"'; }
-  function foldHead(k, eyebrow, title){
-    var open = foldOpen(k, true);
+  function foldCls(k, dflt, extra){ return ' class="fold'+(extra ? ' '+extra : '')+(foldOpen(k, dflt !== false) ? '' : ' shut')+'"'; }
+  function foldHead(k, eyebrow, title, dflt){
+    var open = foldOpen(k, dflt !== false);
     return '<div class="foldhead" data-fold="'+k+'"><div><div class="eyebrow">'+eyebrow+'</div><h2 class="sec-h">'+title+'</h2></div>'
       + '<button type="button" class="foldbtn" aria-expanded="'+open+'" aria-controls="'+k+'">'+(open ? 'Hide' : 'Show')+'</button></div>';
   }
   function foldToggle(k, open){
-    var sec = document.getElementById(k); if(!sec) return;
+    var fh = document.querySelector('.foldhead[data-fold="'+k+'"]'), sec = fh && fh.parentElement; if(!sec) return;
     if(open === undefined) open = sec.classList.contains('shut');
     sec.classList.toggle('shut', !open); foldSet(k, open);
     var b = sec.querySelector('.foldbtn'); if(b){ b.setAttribute('aria-expanded', String(open)); b.textContent = open ? 'Hide' : 'Show'; }
@@ -3397,10 +3397,11 @@ footer b{color:var(--ink);}
     var s = DATA.slate;
     return leagueList().map(function(k){
       var sp = s.sports[k];
-      if(!sp && VIEW_PAST) return '<section id="'+k+'" data-lg="'+k+'" class="emptyleague"><div class="eyebrow">'+esc(DATA.sportLabels[k]||k)+'</div><h2 class="sec-h">No games that day</h2></section>';
-      if(!sp) return '<section id="'+k+'" data-lg="'+k+'" class="emptyleague"><div class="eyebrow">'+esc(DATA.sportLabels[k]||k)+'</div><h2 class="sec-h">No games on today\'s slate</h2>'
+      // An empty league folds too, shut unless opened (2026-12-07)
+      if(!sp && VIEW_PAST) return '<section id="'+k+'" data-lg="'+k+'"'+foldCls('e-'+k, false, 'emptyleague')+'>'+foldHead('e-'+k, esc(DATA.sportLabels[k]||k), 'No games that day', false)+'</section>';
+      if(!sp) return '<section id="'+k+'" data-lg="'+k+'"'+foldCls('e-'+k, false, 'emptyleague')+'>'+foldHead('e-'+k, esc(DATA.sportLabels[k]||k), 'No games on today\'s slate', false)
         + '<p class="sec-p">'+(k==='ncaab' ? 'NCAA basketball is set up and waiting for its season. ' : '')+'Its slate (AP Top 25 games, with lines) builds itself from ESPN within the hour once games are scheduled, and the picks and grading appear here with no other setup.</p></section>';
-      return '<section id="'+k+'" data-lg="'+k+'"><div class="eyebrow">'+esc(sp.label)+'</div><h2 class="sec-h">'+sp.games.length+' game'+(sp.games.length===1?'':'s')+'</h2>'
+      return '<section id="'+k+'" data-lg="'+k+'"'+foldCls(k)+'>'+foldHead(k, esc(sp.label), sp.games.length+' game'+(sp.games.length===1?'':'s'))
         + (k==='mlb' ? '<p class="sec-p">MLB grades against the run line stored for each game (usually ±1.5).</p>'
           : k==='soccer' ? '<p class="sec-p">Three-way moneyline: pick home, draw or away. No spread.</p>'
           : '<p class="sec-p">Tap a side to pick it against the spread.</p>')
@@ -3470,7 +3471,7 @@ footer b{color:var(--ink);}
     var el = document.getElementById(id);
     if(!el) return;
     if(el.tagName === 'ARTICLE'){ var dt = el.closest('details'); if(dt) dt.open = true; }
-    if(el.classList.contains('shut')) foldToggle(id, true);
+    var fs = el.closest('section.fold.shut'), fk = fs && fs.querySelector(':scope > .foldhead'); if(fk) foldToggle(fk.getAttribute('data-fold'), true);
     jumpSync();
     var off = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tbh')) || 0;
     window.scrollTo({top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - off), behavior: 'auto'});
