@@ -79,6 +79,11 @@ UPSET_MAX_DAYS = 8
 TO_LOSS_LAST_WEEK = 12
 FIELDS = ("nflStatsFavors", "nflStatsCheck", "nflStatsRules")
 GRADE_FIELDS = ("nflStatsCorrect", "nflStatsReturn", "nflStatsCover", "nflStatsSpreadReturn")
+# Picks kept as they stand, never re-checked (the user's call). 2026-12-06 Eagles
+# @ Cardinals: rule 2's pick on Arizona was made before kickoff, removed mid-game
+# by the 2026-12-06 audit (the Eagles' upset was 10 days earlier, over the new
+# 8-day limit), and put back at the user's request.
+KEEP_PICKS = {("2026-12-06", "Philadelphia Eagles", "Arizona Cardinals")}
 
 
 def _num(v):
@@ -518,7 +523,7 @@ def run_for_date(session, date_str):
                     changed = True
     for g in doc.get("games", []):
         away, home = g.get("away"), g.get("home")
-        if not away or not home:
+        if not away or not home or (date_str, away, home) in KEEP_PICKS:
             continue
         info = games.get((away, home)) or {}
         # The rules were only backtested on regular-season games: preseason
