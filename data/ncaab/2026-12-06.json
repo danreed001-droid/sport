@@ -122,7 +122,7 @@
       "awayMoneyline": -258,
       "awayPDpg": 12.4,
       "awayRank": 10,
-      "awayScore": null,
+      "awayScore": 97.0,
       "awaySpread": -6.5,
       "awaySpreadOdds": -102,
       "confidence": "skip",
@@ -134,7 +134,7 @@
       "homeMoneyline": 210,
       "homePDpg": 14.1,
       "homeRank": null,
-      "homeScore": null,
+      "homeScore": 64.0,
       "homeSpread": 6.5,
       "homeSpreadOdds": -118,
       "lineMove": {
@@ -184,10 +184,16 @@
           "leans": "Missouri Tigers",
           "leanPct": 52.2,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         }
       ],
-      "time": "5:00 PM ET"
+      "time": "5:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "1-1",
