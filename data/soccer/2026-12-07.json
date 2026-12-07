@@ -191,12 +191,12 @@
       "awayGK": "Alen Sherri",
       "awayKeeperSavePct": null,
       "awayMoneyline": 400,
-      "awayScore": null,
+      "awayScore": 1.0,
       "awayStriker": "Roberto Piccoli",
       "awayXGpg": 1.04,
       "competition": "Serie A",
       "confidence": "toss-up",
-      "correct": null,
+      "correct": false,
       "drawMoneyline": 290,
       "gameTotal": 2.5,
       "gameTotalOverOdds": -125,
@@ -207,7 +207,7 @@
       "homeGK": "David de Gea",
       "homeKeeperSavePct": null,
       "homeMoneyline": -149,
-      "homeScore": null,
+      "homeScore": 3.0,
       "homeStriker": "Christian Kouam\u00e9",
       "homeXGpg": 1.68,
       "lineMove": {
@@ -236,7 +236,7 @@
         "checked": "2026-12-07T19:07:31+00:00"
       },
       "pick": "Cagliari",
-      "pickReturn": null,
+      "pickReturn": -100.0,
       "result": null,
       "skipped": false,
       "statLines": [
@@ -244,7 +244,14 @@
         "xG/g (last 10, all competitions) 1.68 vs 1.04",
         "Draw rate 23% vs 8%"
       ],
-      "time": "8:45 PM CET"
+      "time": "8:45 PM CET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickReturn"
+      ]
     }
   ]
 }
