@@ -39,8 +39,8 @@
       "correct": null,
       "drawMoneyline": 350,
       "gameTotal": 2.5,
-      "gameTotalOverOdds": -130,
-      "gameTotalUnderOdds": 105,
+      "gameTotalOverOdds": -155,
+      "gameTotalUnderOdds": 125,
       "home": "Sevilla",
       "homeDrawRate": 0.29,
       "homeGDpg": -0.18,
@@ -62,18 +62,18 @@
         "ml": {
           "home": [
             -215.0,
-            -230.0
+            -220.0
           ],
           "away": [
             550.0,
-            650.0
+            600.0
           ],
           "draw": [
             340.0,
             360.0
           ]
         },
-        "checked": "2026-12-07T19:07:30+00:00"
+        "checked": "2026-12-07T20:02:51+00:00"
       },
       "pick": null,
       "pickReturn": null,
@@ -90,7 +90,7 @@
     {
       "altCategoryTally": "Home 5 \u2013 Draw 0 \u2013 Away 0",
       "altConfidence": "strong",
-      "altCorrect": null,
+      "altCorrect": true,
       "altPick": "Venezia",
       "altReasons": [
         "Scoring margin: neutral (weighted-rule) \u2014 Sassuolo's -0.63 blended GD/g edge over Venezia's -1.31 was built mostly with regular starting goalkeeper Stefano Turati, who is out tonight (head injury); Venezia's own GD/g isn't positive enough to carry the category on its own.",
@@ -99,7 +99,7 @@
         "Weather/Venue: Home \u2014 Venezia's Stadio Pier Luigi Penzo is a notoriously awkward away trip (island-access stadium), a mild extra tax on visiting sides.",
         "Market: Home \u2014 Venezia is the market favorite at +125, with the draw at +230 and Sassuolo at +230 (Bet365)."
       ],
-      "altReturn": null,
+      "altReturn": 125.0,
       "attackGap": 0.18,
       "auditNote": "Sassuolo's GD/g corrected to the 0.5/0.5 blend (-0.63); the attack-gap skip and the Venezia strong call are unchanged.",
       "away": "Sassuolo",
@@ -108,7 +108,7 @@
       "awayGK": "Ardian Muric",
       "awayKeeperSavePct": null,
       "awayMoneyline": 230,
-      "awayScore": null,
+      "awayScore": 1.0,
       "awayStriker": "Sebastiano Esposito",
       "awayXGpg": -0.58,
       "competition": "Serie A",
@@ -124,7 +124,7 @@
       "homeGK": "Filip Stankovic",
       "homeKeeperSavePct": null,
       "homeMoneyline": 125,
-      "homeScore": null,
+      "homeScore": 2.0,
       "homeStriker": "Akor Adams",
       "homeXGpg": -0.4,
       "lineMove": {
@@ -162,7 +162,14 @@
         "xG/g (net) -0.40 vs -0.58",
         "Draw rate 8% vs 23%"
       ],
-      "time": "6:30 PM CET"
+      "time": "6:30 PM CET",
+      "final": true,
+      "gradedFields": [
+        "altCorrect",
+        "altReturn",
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "Home 3 \u2013 Draw 0 \u2013 Away 1",
