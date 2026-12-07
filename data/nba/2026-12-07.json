@@ -4,12 +4,1113 @@
   "sport": "nba",
   "scored": false,
   "generatedAt": "2026-12-07T16:20:00Z",
-  "auditChanges": ["NBA Heat @ Pacers: Ledger skip -> Miami Heat lean (Miami NetRtg ranks 11th at +1.54, not 13th; gap 34.48 clears 30).", "NBA Heat @ Pacers: Second Opinion Miami lean -> pass (Haliburton not out; Miami's best player Antetokounmpo a game-time decision, so Scoring margin/Form can't count for Miami; tally 4-0 -> 0-1).", "NBA Heat @ Pacers: prices set to Fanatics (MIA +2 -110 / IND -2 -110, ML +105/-125); stored ±111 ML and +101 favorite spread price were not a book's prices.", "NBA Hornets @ Raptors: prices set to Fanatics (TOR -6 -110 / CHA +6 -110, ML -245/+200); injury and streak facts corrected, picks unchanged.", "NBA Nets @ Bulls: NetRtg rank/gap and tally corrected (0-2 -> 1-0, Powell game-time decision); still a skip and a pass.", "NBA Warriors @ Pelicans: Ledger skip -> Golden State Warriors lean (GSW NetRtg ranks 17th at -0.86, not 18th; gap 31.03 clears 30; PD/g gap 5.71).", "NBA Warriors @ Pelicans: prices set to Fanatics (GSW -3 -110 / NOP +3 -110, ML -150/+125)."],
+  "auditChanges": [
+    "NBA Heat @ Pacers: Ledger skip -> Miami Heat lean (Miami NetRtg ranks 11th at +1.54, not 13th; gap 34.48 clears 30).",
+    "NBA Heat @ Pacers: Second Opinion Miami lean -> pass (Haliburton not out; Miami's best player Antetokounmpo a game-time decision, so Scoring margin/Form can't count for Miami; tally 4-0 -> 0-1).",
+    "NBA Heat @ Pacers: prices set to Fanatics (MIA +2 -110 / IND -2 -110, ML +105/-125); stored \u00b1111 ML and +101 favorite spread price were not a book's prices.",
+    "NBA Hornets @ Raptors: prices set to Fanatics (TOR -6 -110 / CHA +6 -110, ML -245/+200); injury and streak facts corrected, picks unchanged.",
+    "NBA Nets @ Bulls: NetRtg rank/gap and tally corrected (0-2 -> 1-0, Powell game-time decision); still a skip and a pass.",
+    "NBA Warriors @ Pelicans: Ledger skip -> Golden State Warriors lean (GSW NetRtg ranks 17th at -0.86, not 18th; gap 31.03 clears 30; PD/g gap 5.71).",
+    "NBA Warriors @ Pelicans: prices set to Fanatics (GSW -3 -110 / NOP +3 -110, ML -150/+125)."
+  ],
   "auditedAt": "2026-12-07T16:50:00Z",
   "games": [
-    {"altCategoryTally":"0-1","altConfidence":"pass","altCorrect":null,"altCover":null,"altPick":null,"altReasons":["Scoring margin: Miami's best player (Antetokounmpo) is a game-time decision, so Scoring margin can't count for Miami; Indiana's PD/g (-2.7) is worse than Miami's (+1.4) — neutral","Rest: neither team played Dec 5 or 6 — both fully rested — neutral","Travel: in-conference trip for Miami, nothing notable — neutral","Injuries/Lineup: both sides have 2+ rotation players out or questionable (Indiana: Furphy, Q. Jackson, Sheppard out; Miami: Antetokounmpo, Larsson game-time decisions) — clusters on both sides offset the double-weight; Miami's star Antetokounmpo being in doubt outweighs Indiana's reserve absences — favors Indiana","Form: Miami 9-1 in last 10 on a 4-game win streak, but Form can't count for Miami (star Antetokounmpo questionable); Indiana's own form isn't a clear affirmative — neutral","Motivation/Spot: no rivalry, revenge or notable spot found — neutral","Venue/Crowd: Gainbridge Fieldhouse, no notable edge — neutral","Market: 44% of spread bets/54% of money on Miami, line steady at Indiana -1.5 since open — no reverse line movement, neutral","Matchup splits: no specific verifiable unit-vs-unit mismatch found — neutral"],"altReturn":null,"altSpreadReturn":null,"auditNote":"Miami's NetRtg ranks 11th (+1.54), not 13th, so the netrtg gap is 34.48 and the Ledger now leans Miami; Haliburton is playing and Miami's Antetokounmpo is a game-time decision, so the Second Opinion's Miami lean becomes a pass; prices set to Fanatics.","away":"Miami Heat","awayMoneyline":105,"awayNetRtg":1.54,"awayPDpg":1.43,"awayScore":null,"awaySpread":2,"awaySpreadOdds":-110,"confidence":"lean","correct":null,"gameTotal":235.5,"gameTotalOverOdds":-112,"gameTotalUnderOdds":-108,"home":"Indiana Pacers","homeMoneyline":-125,"homeNetRtg":-2.72,"homePDpg":-2.73,"homeScore":null,"homeSpread":-2,"homeSpreadOdds":-110,"injuries":{"away":{"3032977":"day-to-day","4601025":"day-to-day"},"home":{"4433076":"out","4592829":"out","5157066":"out"}},"lineMove":{"checked":"2026-12-07T17:15:51+00:00","ml":{"away":[-104.0,105.0],"home":[-114.0,-125.0]},"public":{"betsHome":44,"moneyHome":57,"rlm":null},"spread":[-1.5,-1.5],"total":[237.5,235.5]},"netRtgGap":34.48,"pick":"Miami Heat","pickCover":null,"pickReturn":null,"pickSpreadReturn":null,"skipReason":null,"skipped":false,"starterOut":{"away":[{"avg":[20,32.5,28.4,12.8,5.0,0.6],"gainers":[{"player":"Nikola Jovic","pos":"PF","with":[11,11.6,2.2,2.1,1.5,0.2],"without":[1,19.0,15.0,8.0,3.0,3.0]},{"player":"Simone Fontecchio","pos":"SF","with":[10,8.4,2.9,1.9,0.6,0.6],"without":[1,15.0,11.0,0.0,0.0,1.0]},{"player":"Bam Adebayo","pos":"C","with":[20,33.3,18.8,8.3,3.4,0.9],"without":[1,37.0,24.0,15.0,12.0,0.0]}],"lastGame":true,"missed":0,"out":false,"player":"Giannis Antetokounmpo","pos":"PF","status":"Day-To-Day"},{"avg":[18,28.0,10.8,3.0,3.3,1.3],"gainers":[{"player":"Myron Gardner","pos":"SF","with":[12,6.8,2.7,1.1,0.2,0.3],"without":[3,23.0,6.3,5.0,2.7,1.7]},{"player":"Ryan Conwell","pos":"SG","with":[16,17.4,6.2,1.7,1.4,1.4],"without":[3,29.7,14.3,3.7,2.0,2.3]},{"player":"Tim Hardaway Jr.","pos":"SG","with":[12,13.3,4.1,1.1,0.6,0.8],"without":[1,20.0,4.0,3.0,2.0,0.0]}],"lastGame":true,"missed":0,"out":false,"player":"Pelle Larsson","pos":"SG","status":"Day-To-Day"}],"checked":"2026-12-07T05:38:03+00:00","home":[],"line":{"now":-1.5,"open":-1.5}},"statLines":["PD/g +1.4 vs -2.7 (2026-27 season to date)","NetRtg +1.54 vs -2.72 (65.5th vs 31.0th pct of 30 teams, ranks 11 and 21 — gap 34.48)","Miami: Antetokounmpo (toe) and Larsson (ankle) game-time decisions. Indiana: Furphy, Q. Jackson, Sheppard out; Haliburton not on the injury report."],"statsCheck":"Rule 20: Fading Indiana Pacers: won at better-record Atlanta Hawks 127-119 as a +5.5 underdog last game; now home vs. a better-record team, rested -- 61.9% ATS, 39-24 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 9-11; 2024-now 10-7: below the bar in the 2026-12-06 audit, on trial. Rule 21: Fading Indiana Pacers: won at better-record Atlanta Hawks 127-119 as a +5.5 underdog last game; now home vs. a better-record team, rested -- 60.3% ATS, 47-31 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 10-12; 2024-now 15-10: below the bar in the 2026-12-06 audit, on trial. Rule 24: Fading Indiana Pacers: won at better-record Atlanta Hawks 127-119 as a +5.5 underdog last game; now home vs. a better-record team, rested -- 59.7% ATS, 74-50 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 20-18; 2024-now 22-17: below the bar in the 2026-12-06 audit, on trial. Rule 28: Fading Indiana Pacers: won at better-record Atlanta Hawks 127-119 as a +5.5 underdog last game; now home vs. a better-record team, rested -- 58.6% ATS, 85-60 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 21-21; 2024-now 28-21; on a back-to-back 11-10: below the bar in the 2026-12-06 audit, on trial.","statsFavors":"Miami Heat","statsLine":{"awayMoneyline":105,"awaySpread":1.5,"awaySpreadOdds":-105,"homeMoneyline":-125,"homeSpread":-1.5,"homeSpreadOdds":-115},"statsRules":[{"backtest":"61.9% ATS, 39-24 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 9-11; 2024-now 10-7: below the bar in the 2026-12-06 audit, on trial","detail":"Fading Indiana Pacers: won at better-record Atlanta Hawks 127-119 as a +5.5 underdog last game; now home vs. a better-record team, rested -- 61.9% ATS, 39-24 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 9-11; 2024-now 10-7: below the bar in the 2026-12-06 audit, on trial.","name":"Fade a road-upset winner now home vs. a stronger team, rested, after winning by 1-9 as less than a 7-pt dog (on trial)","rule":20},{"backtest":"60.3% ATS, 47-31 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 10-12; 2024-now 15-10: below the bar in the 2026-12-06 audit, on trial","detail":"Fading Indiana Pacers: won at better-record Atlanta Hawks 127-119 as a +5.5 underdog last game; now home vs. a better-record team, rested -- 60.3% ATS, 47-31 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 10-12; 2024-now 15-10: below the bar in the 2026-12-06 audit, on trial.","name":"Fade a road-upset winner now home vs. a stronger team, after winning by 1-9 as less than a 7-pt dog (on trial)","rule":21},{"backtest":"59.7% ATS, 74-50 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 20-18; 2024-now 22-17: below the bar in the 2026-12-06 audit, on trial","detail":"Fading Indiana Pacers: won at better-record Atlanta Hawks 127-119 as a +5.5 underdog last game; now home vs. a better-record team, rested -- 59.7% ATS, 74-50 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 20-18; 2024-now 22-17: below the bar in the 2026-12-06 audit, on trial.","name":"Fade a road-upset winner now home, rested, after winning by 1-9 as less than a 7-pt dog (on trial)","rule":24},{"backtest":"58.6% ATS, 85-60 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 21-21; 2024-now 28-21; on a back-to-back 11-10: below the bar in the 2026-12-06 audit, on trial","detail":"Fading Indiana Pacers: won at better-record Atlanta Hawks 127-119 as a +5.5 underdog last game; now home vs. a better-record team, rested -- 58.6% ATS, 85-60 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 21-21; 2024-now 28-21; on a back-to-back 11-10: below the bar in the 2026-12-06 audit, on trial.","name":"Fade a road-upset winner now home after winning by 1-9 as less than a 7-pt dog (on trial)","rule":28}],"statsSpread":-1.5,"time":"7:00 PM ET","totalsLine":235.5},
-    {"altCategoryTally":"1-3","altConfidence":"pass","altCorrect":null,"altCover":null,"altPick":null,"altReasons":["Scoring margin: Charlotte PD/g -8.1 vs Toronto +0.9 — favors Toronto","Rest: neither team played Dec 5 or 6 — neutral","Travel: Charlotte enters on an 8-game road losing streak (1-8 on the road) — favors Toronto","Injuries/Lineup: both sides have 2+ rotation players out or questionable (Charlotte: Knueppel out, White game-time decision; Toronto: Leonard, Jackson-Davis out, Barrett game-time decision) — clusters on both sides offset the double-weight; Toronto's loss of Leonard outweighs Charlotte's — favors Charlotte","Form: Charlotte 2-8 in last 10 (1-game losing streak); Toronto's form steadier — favors Toronto","Motivation/Spot: no rivalry or notable spot found — neutral","Venue/Crowd: Scotiabank Arena, no notable edge — neutral","Market: 66% of spread bets/60% of money on Toronto -6.5, line moved from -5.5 to -6.5 toward Toronto (moved toward the favorite, not the dog) — no reverse line movement, neutral","Matchup splits: no specific verifiable unit-vs-unit mismatch found — neutral"],"altReturn":null,"altSpreadReturn":null,"auditNote":"Injury list, streak counts and NetRtg values corrected and prices set to Fanatics (TOR -6 -110, ML -245/+200); the Ledger's Toronto solid and the Second Opinion pass are unchanged.","away":"Charlotte Hornets","awayMoneyline":200,"awayNetRtg":-8.46,"awayPDpg":-8.1,"awayScore":null,"awaySpread":6,"awaySpreadOdds":-110,"confidence":"solid","correct":null,"gameTotal":208.5,"gameTotalOverOdds":-110,"gameTotalUnderOdds":-110,"home":"Toronto Raptors","homeMoneyline":-245,"homeNetRtg":0.58,"homePDpg":0.9,"homeScore":null,"homeSpread":-6,"homeSpreadOdds":-110,"injuries":{"away":{"4395651":"day-to-day","5061575":"out"},"home":{"4395625":"out","4431684":"out","6450":"out"}},"lineMove":{"checked":"2026-12-07T17:15:51+00:00","ml":{"away":[176.0,196.0],"home":[-212.0,-237.0]},"public":{"betsHome":66,"moneyHome":59,"rlm":null},"spread":[-6.5,-6.5],"total":[210.5,208.5]},"netRtgGap":48.27,"pick":"Toronto Raptors","pickCover":null,"pickReturn":null,"pickSpreadReturn":null,"skipReason":null,"skipped":false,"starterOut":{"away":[{"avg":[13,23.6,17.4,2.6,3.8,2.2],"gainers":[{"player":"Dennis Schroder","pos":"PG","with":[2,21.5,5.0,3.5,2.5,0.5],"without":[7,32.4,11.7,3.6,5.6,0.9]},{"player":"Grayson Allen","pos":"SG","with":[9,26.7,13.7,3.4,3.4,3.0],"without":[7,27.4,15.4,3.1,2.9,3.4]},{"player":"Sion James","pos":"SG","with":[13,26.3,6.2,4.2,2.7,1.0],"without":[7,25.1,3.7,3.0,3.0,0.7]}],"lastGame":true,"missed":0,"out":false,"player":"Coby White","pos":"PG","status":"Day-To-Day"}],"checked":"2026-12-07T05:38:03+00:00","home":[{"avg":[14,34.1,20.9,6.4,4.3,1.5],"gainers":[{"player":"Allen Graves","pos":"SF","with":[14,13.7,4.3,2.7,0.9,0.6],"without":[7,31.0,12.7,6.1,0.9,2.0]},{"player":"Malachi Smith","pos":"SG","with":[2,1.5,0.0,0.0,0.0,0.0],"without":[3,9.7,4.0,1.3,1.3,0.0]},{"player":"Jamison Battle","pos":"SF","with":[14,17.6,8.3,1.6,0.4,1.9],"without":[7,23.6,9.9,4.3,0.1,2.0]}],"lastGame":false,"missed":7,"out":true,"player":"RJ Barrett","pos":"SF","status":"Out"}],"line":{"now":-6.5,"open":-6.5}},"statLines":["PD/g -8.1 vs +0.9 (2026-27 season to date)","NetRtg -8.46 vs +0.58 (6.9th vs 55.2nd pct of 30 teams, ranks 28 and 14 — gap 48.27)","Charlotte: Knueppel out, Coby White game-time decision. Toronto: Leonard, Jackson-Davis out; Barrett game-time decision."],"statsLine":{"awayMoneyline":196,"awaySpread":6.5,"awaySpreadOdds":-116,"homeMoneyline":-237,"homeSpread":-6.5,"homeSpreadOdds":-104},"statsSpread":-6.5,"time":"7:30 PM ET","totalsLine":208.5},
-    {"altCategoryTally":"1-0","altConfidence":"pass","altCorrect":null,"altCover":null,"altPick":null,"altReasons":["Scoring margin: Chicago's best player (Powell) is a game-time decision, so Scoring margin can't count for Chicago; Brooklyn's PD/g (-7.6) is worse — neutral","Rest: neither team played Dec 5 or 6 — neutral","Travel: Brooklyn is actually better on the road (5-8) than at home (1-7) this season — no clear travel edge, neutral","Injuries/Lineup: both sides have 2+ rotation players out or questionable (Chicago: Wilson out, Powell game-time decision; Brooklyn: Wagner, Traoré out, Dëmin game-time decision) — clusters on both sides offset the double-weight; Powell's status is the bigger loss — favors Brooklyn","Form: no verified current last-5-games data found for either team — neutral","Motivation/Spot: no rivalry or notable spot found — neutral","Venue/Crowd: United Center, no notable edge — neutral","Market: 77% of spread bets/76% of money on Chicago -3.5, line steady at -3.5 since open — no reverse line movement, neutral","Matchup splits: no specific verifiable unit-vs-unit mismatch found — neutral"],"altReturn":null,"altSpreadReturn":null,"auditNote":"Chicago ranks 22nd in NetRtg (gap 17.24, still a skip); Powell is a game-time decision so Scoring margin goes neutral and the tally is 1-0 (was mis-added as 0-2), still a pass.","away":"Brooklyn Nets","awayMoneyline":148,"awayNetRtg":-7.76,"awayPDpg":-7.62,"awayScore":null,"awaySpread":3.5,"awaySpreadOdds":100,"confidence":"skip","correct":null,"gameTotal":228.5,"gameTotalOverOdds":-112,"gameTotalUnderOdds":-108,"home":"Chicago Bulls","homeMoneyline":-148,"homeNetRtg":-5.21,"homePDpg":-5.52,"homeScore":null,"homeSpread":-3.5,"homeSpreadOdds":100,"injuries":{"away":{"3150844":"out","5175643":"day-to-day","5279130":"out"},"home":{"2595516":"out","5095151":"out"}},"lineMove":{"checked":"2026-12-07T17:15:51+00:00","ml":{"away":[116.0,136.0],"home":[-138.0,-161.0]},"public":{"betsHome":76,"moneyHome":72,"rlm":null},"spread":[-2.5,-3.5],"total":[233.5,228.5]},"netRtgGap":17.24,"pick":null,"pickCover":null,"pickReturn":null,"pickSpreadReturn":null,"skipReason":"netrtg-gap","skipped":true,"starterOut":{"away":[{"avg":[14,22.3,12.9,1.6,2.7,1.5],"gainers":[{"player":"Ben Saraf","pos":"PG","with":[1,4.0,2.0,1.0,0.0,0.0],"without":[1,9.0,4.0,2.0,2.0,0.0]},{"player":"Mikel Brown Jr.","pos":"PG","with":[11,22.9,12.0,1.7,3.5,2.0],"without":[6,27.2,14.3,2.8,4.2,2.5]},{"player":"Keon Ellis","pos":"SG","with":[13,18.7,3.8,1.5,1.5,0.8],"without":[7,21.6,6.0,2.3,2.0,1.3]}],"lastGame":false,"missed":6,"out":true,"player":"Nolan Traore","pos":"SG","status":"Out"}],"checked":"2026-12-07T05:38:03+00:00","home":[{"avg":[10,30.7,18.9,6.2,1.9,2.3],"gainers":[{"player":"Isaac Okoro","pos":"SF","with":[10,19.1,5.2,1.4,1.4,0.3],"without":[11,29.7,9.3,3.7,2.2,1.5]},{"player":"Zach Collins","pos":"PF","with":[7,7.9,1.6,2.3,0.7,0.0],"without":[6,15.5,5.5,2.5,1.8,0.8]},{"player":"Matas Buzelis","pos":"SF","with":[10,26.3,13.5,4.3,2.0,1.6],"without":[11,31.0,19.1,5.5,1.6,2.5]}],"lastGame":false,"missed":11,"out":true,"player":"Caleb Wilson","pos":"PF","status":"Out"},{"avg":[13,29.5,20.8,2.8,2.4,2.3],"gainers":[{"player":"Jordan Hawkins","pos":"SG","with":[5,5.2,1.6,0.4,0.2,0.0],"without":[8,20.2,9.9,2.1,1.6,2.1]},{"player":"Buddy Hield","pos":"SG","with":[13,16.2,8.1,2.3,1.7,1.8],"without":[6,28.8,16.8,5.2,3.2,4.3]},{"player":"Jalen Smith","pos":"SF","with":[11,23.6,12.2,8.3,2.1,1.5],"without":[7,29.4,17.9,6.4,3.0,3.4]}],"lastGame":false,"missed":6,"out":true,"player":"Norman Powell","pos":"SG","status":"Out"}],"line":{"now":-3.5,"open":-2.5}},"statLines":["PD/g -7.6 vs -5.5 (2026-27 season to date)","NetRtg -7.76 vs -5.21 (10.3th vs 27.6th pct of 30 teams, ranks 27 and 22 — gap 17.24)","Brooklyn: M. Wagner, Traoré out; Dëmin game-time decision. Chicago: C. Wilson out; N. Powell game-time decision."],"statsLine":{"awayMoneyline":136,"awaySpread":3.5,"awaySpreadOdds":-112,"homeMoneyline":-161,"homeSpread":-3.5,"homeSpreadOdds":-108},"statsSpread":-3.5,"time":"8:00 PM ET","totalsLine":228.5},
-    {"altCategoryTally":"0-3","altConfidence":"pass","altCorrect":null,"altCover":null,"altPick":null,"altReasons":["Scoring margin: Golden State's best player (Curry) is out, so Scoring margin can't count for GSW; New Orleans's own PD/g (-6.6) is worse than GSW's (-0.9), so it doesn't support New Orleans either — neutral","Rest: neither team played Dec 5 or 6 — neutral","Travel: Golden State is 2-8 on the road this season vs 9-2 at home — favors New Orleans","Injuries/Lineup: Golden State is missing four-plus rotation players outright (Porzingis, Moody, Butler, Payton II, with Curry out or a game-time decision) vs New Orleans's three game-time decisions (Mathurin, Reese, Matkovic) — multi-player cluster — favors New Orleans (weighted x2 — multi-player cluster)","Form: GSW's form can't count (star Curry out); New Orleans is on a 1-game losing streak, 3-7 in last 10 — not a clean affirmative either way, neutral","Motivation/Spot: no rivalry or notable spot found — neutral","Venue/Crowd: Smoothie King Center, no notable edge — neutral","Market: 41% of spread bets/44% of money on New Orleans +3.5, line steady at +3.5 since open — no reverse line movement, neutral","Matchup splits: no specific verifiable unit-vs-unit mismatch found — neutral"],"altReturn":null,"altSpreadReturn":null,"auditNote":"Golden State's NetRtg ranks 17th (-0.86), not 18th, so the netrtg gap is 31.03 and the Ledger now leans Golden State (PD/g gap 5.71); prices set to Fanatics; Second Opinion pass unchanged.","away":"Golden State Warriors","awayMoneyline":-150,"awayNetRtg":-0.86,"awayPDpg":-0.9,"awayScore":null,"awaySpread":-3,"awaySpreadOdds":-110,"confidence":"lean","correct":null,"gameTotal":232.5,"gameTotalOverOdds":-112,"gameTotalUnderOdds":-108,"home":"New Orleans Pelicans","homeMoneyline":125,"homeNetRtg":-6.78,"homePDpg":-6.61,"homeScore":null,"homeSpread":3,"homeSpreadOdds":-110,"injuries":{"away":{"3102531":"out","3134903":"out","3975":"out","4432171":"out","6430":"out"},"home":{"4683634":"day-to-day","4683742":"day-to-day","4997538":"day-to-day"}},"lineMove":{"checked":"2026-12-07T16:19:53+00:00","ml":{"away":[-143.0,-155.0],"home":[121.0,130.0]},"public":{"betsHome":40,"moneyHome":44,"rlm":null},"spread":[3.5,2.5],"total":[228.5,232.5]},"netRtgGap":31.03,"pick":"Golden State Warriors","pickCover":null,"pickReturn":null,"pickSpreadReturn":null,"skipReason":null,"skipped":false,"starterOut":{"away":[{"avg":[10,26.5,27.8,3.7,3.9,4.3],"gainers":[{"player":"Will Richard","pos":"SG","with":[9,15.2,5.1,2.4,0.7,0.8],"without":[11,21.5,7.1,2.2,1.5,1.1]},{"player":"LJ Cryer","pos":"PG","with":[6,8.7,6.3,0.3,1.5,1.5],"without":[8,13.5,6.6,0.5,1.9,1.6]},{"player":"Brandon Williams","pos":"PG","with":[8,14.1,8.4,1.9,1.9,0.4],"without":[6,17.8,13.5,2.8,3.3,1.2]}],"lastGame":false,"missed":9,"out":true,"player":"Stephen Curry","pos":"PG","status":"Out"}],"checked":"2026-12-07T16:19:53+00:00","home":[],"line":{"now":2.5,"open":3.5}},"statLines":["PD/g -0.9 vs -6.6 (2026-27 season to date)","NetRtg -0.86 vs -6.78 (44.8th vs 13.8th pct of 30 teams, ranks 17 and 26 — gap 31.03)","Golden State: Porzingis, Moody, Butler, Payton II out; Curry (oblique) out/game-time decision. New Orleans: Mathurin, Reese, Matkovic game-time decisions."],"statsLine":{"awayMoneyline":-155,"awaySpread":-2.5,"awaySpreadOdds":-118,"homeMoneyline":130,"homeSpread":2.5,"homeSpreadOdds":-103},"statsSpread":2.5,"time":"8:00 PM ET","totalsLine":232.5}
+    {
+      "altCategoryTally": "0-1",
+      "altConfidence": "pass",
+      "altCorrect": null,
+      "altCover": null,
+      "altPick": null,
+      "altReasons": [
+        "Scoring margin: Miami's best player (Antetokounmpo) is a game-time decision, so Scoring margin can't count for Miami; Indiana's PD/g (-2.7) is worse than Miami's (+1.4) \u2014 neutral",
+        "Rest: neither team played Dec 5 or 6 \u2014 both fully rested \u2014 neutral",
+        "Travel: in-conference trip for Miami, nothing notable \u2014 neutral",
+        "Injuries/Lineup: both sides have 2+ rotation players out or questionable (Indiana: Furphy, Q. Jackson, Sheppard out; Miami: Antetokounmpo, Larsson game-time decisions) \u2014 clusters on both sides offset the double-weight; Miami's star Antetokounmpo being in doubt outweighs Indiana's reserve absences \u2014 favors Indiana",
+        "Form: Miami 9-1 in last 10 on a 4-game win streak, but Form can't count for Miami (star Antetokounmpo questionable); Indiana's own form isn't a clear affirmative \u2014 neutral",
+        "Motivation/Spot: no rivalry, revenge or notable spot found \u2014 neutral",
+        "Venue/Crowd: Gainbridge Fieldhouse, no notable edge \u2014 neutral",
+        "Market: 44% of spread bets/54% of money on Miami, line steady at Indiana -1.5 since open \u2014 no reverse line movement, neutral",
+        "Matchup splits: no specific verifiable unit-vs-unit mismatch found \u2014 neutral"
+      ],
+      "altReturn": null,
+      "altSpreadReturn": null,
+      "auditNote": "Miami's NetRtg ranks 11th (+1.54), not 13th, so the netrtg gap is 34.48 and the Ledger now leans Miami; Haliburton is playing and Miami's Antetokounmpo is a game-time decision, so the Second Opinion's Miami lean becomes a pass; prices set to Fanatics.",
+      "away": "Miami Heat",
+      "awayMoneyline": 105,
+      "awayNetRtg": 1.54,
+      "awayPDpg": 1.43,
+      "awayScore": null,
+      "awaySpread": 2,
+      "awaySpreadOdds": -110,
+      "confidence": "lean",
+      "correct": null,
+      "gameTotal": 235.5,
+      "gameTotalOverOdds": -112,
+      "gameTotalUnderOdds": -108,
+      "home": "Indiana Pacers",
+      "homeMoneyline": -125,
+      "homeNetRtg": -2.72,
+      "homePDpg": -2.73,
+      "homeScore": null,
+      "homeSpread": -2,
+      "homeSpreadOdds": -110,
+      "injuries": {
+        "away": {
+          "3032977": "day-to-day",
+          "4601025": "day-to-day"
+        },
+        "home": {
+          "4433076": "out",
+          "4592829": "out",
+          "5157066": "out"
+        }
+      },
+      "lineMove": {
+        "spread": [
+          -1.5,
+          -2.5
+        ],
+        "total": [
+          237.5,
+          235.5
+        ],
+        "ml": {
+          "home": [
+            -114.0,
+            -130.0
+          ],
+          "away": [
+            -104.0,
+            110.0
+          ]
+        },
+        "public": {
+          "betsHome": 44,
+          "moneyHome": 56,
+          "rlm": null
+        },
+        "checked": "2026-12-07T18:11:16+00:00"
+      },
+      "netRtgGap": 34.48,
+      "pick": "Miami Heat",
+      "pickCover": null,
+      "pickReturn": null,
+      "pickSpreadReturn": null,
+      "skipReason": null,
+      "skipped": false,
+      "starterOut": {
+        "checked": "2026-12-07T18:11:15+00:00",
+        "line": {
+          "open": -1.5,
+          "now": -2.5
+        },
+        "away": [
+          {
+            "player": "Giannis Antetokounmpo",
+            "pos": "PF",
+            "status": "Day-To-Day",
+            "out": false,
+            "lastGame": true,
+            "missed": 0,
+            "avg": [
+              20,
+              32.5,
+              28.4,
+              12.8,
+              5.0,
+              0.6
+            ],
+            "gainers": [
+              {
+                "player": "Nikola Jovic",
+                "pos": "PF",
+                "with": [
+                  11,
+                  11.6,
+                  2.2,
+                  2.1,
+                  1.5,
+                  0.2
+                ],
+                "without": [
+                  1,
+                  19.0,
+                  15.0,
+                  8.0,
+                  3.0,
+                  3.0
+                ]
+              },
+              {
+                "player": "Simone Fontecchio",
+                "pos": "SF",
+                "with": [
+                  10,
+                  8.4,
+                  2.9,
+                  1.9,
+                  0.6,
+                  0.6
+                ],
+                "without": [
+                  1,
+                  15.0,
+                  11.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              {
+                "player": "Bam Adebayo",
+                "pos": "C",
+                "with": [
+                  20,
+                  33.3,
+                  18.8,
+                  8.3,
+                  3.4,
+                  0.9
+                ],
+                "without": [
+                  1,
+                  37.0,
+                  24.0,
+                  15.0,
+                  12.0,
+                  0.0
+                ]
+              }
+            ]
+          },
+          {
+            "player": "Pelle Larsson",
+            "pos": "SG",
+            "status": "Day-To-Day",
+            "out": false,
+            "lastGame": true,
+            "missed": 0,
+            "avg": [
+              18,
+              28.0,
+              10.8,
+              3.0,
+              3.3,
+              1.3
+            ],
+            "gainers": [
+              {
+                "player": "Myron Gardner",
+                "pos": "SF",
+                "with": [
+                  12,
+                  6.8,
+                  2.7,
+                  1.1,
+                  0.2,
+                  0.3
+                ],
+                "without": [
+                  3,
+                  23.0,
+                  6.3,
+                  5.0,
+                  2.7,
+                  1.7
+                ]
+              },
+              {
+                "player": "Ryan Conwell",
+                "pos": "SG",
+                "with": [
+                  16,
+                  17.4,
+                  6.2,
+                  1.7,
+                  1.4,
+                  1.4
+                ],
+                "without": [
+                  3,
+                  29.7,
+                  14.3,
+                  3.7,
+                  2.0,
+                  2.3
+                ]
+              },
+              {
+                "player": "Tim Hardaway Jr.",
+                "pos": "SG",
+                "with": [
+                  12,
+                  13.3,
+                  4.1,
+                  1.1,
+                  0.6,
+                  0.8
+                ],
+                "without": [
+                  1,
+                  20.0,
+                  4.0,
+                  3.0,
+                  2.0,
+                  0.0
+                ]
+              }
+            ]
+          }
+        ],
+        "home": []
+      },
+      "statLines": [
+        "PD/g +1.4 vs -2.7 (2026-27 season to date)",
+        "NetRtg +1.54 vs -2.72 (65.5th vs 31.0th pct of 30 teams, ranks 11 and 21 \u2014 gap 34.48)",
+        "Miami: Antetokounmpo (toe) and Larsson (ankle) game-time decisions. Indiana: Furphy, Q. Jackson, Sheppard out; Haliburton not on the injury report."
+      ],
+      "statsCheck": "Rule 20: Fading Indiana Pacers: won at better-record Atlanta Hawks 127-119 as a +5.5 underdog last game; now home vs. a better-record team, rested -- 61.9% ATS, 39-24 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 9-11; 2024-now 10-7: below the bar in the 2026-12-06 audit, on trial. Rule 21: Fading Indiana Pacers: won at better-record Atlanta Hawks 127-119 as a +5.5 underdog last game; now home vs. a better-record team, rested -- 60.3% ATS, 47-31 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 10-12; 2024-now 15-10: below the bar in the 2026-12-06 audit, on trial. Rule 24: Fading Indiana Pacers: won at better-record Atlanta Hawks 127-119 as a +5.5 underdog last game; now home vs. a better-record team, rested -- 59.7% ATS, 74-50 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 20-18; 2024-now 22-17: below the bar in the 2026-12-06 audit, on trial. Rule 28: Fading Indiana Pacers: won at better-record Atlanta Hawks 127-119 as a +5.5 underdog last game; now home vs. a better-record team, rested -- 58.6% ATS, 85-60 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 21-21; 2024-now 28-21; on a back-to-back 11-10: below the bar in the 2026-12-06 audit, on trial.",
+      "statsFavors": "Miami Heat",
+      "statsLine": {
+        "homeSpread": -2.5,
+        "awaySpread": 2.5,
+        "homeSpreadOdds": -103,
+        "awaySpreadOdds": -118,
+        "homeMoneyline": -130,
+        "awayMoneyline": 110
+      },
+      "statsRules": [
+        {
+          "rule": 20,
+          "name": "Fade a road-upset winner now home vs. a stronger team, rested, after winning by 1-9 as less than a 7-pt dog (on trial)",
+          "backtest": "61.9% ATS, 39-24 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 9-11; 2024-now 10-7: below the bar in the 2026-12-06 audit, on trial",
+          "detail": "Fading Indiana Pacers: won at better-record Atlanta Hawks 127-119 as a +5.5 underdog last game; now home vs. a better-record team, rested -- 61.9% ATS, 39-24 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 9-11; 2024-now 10-7: below the bar in the 2026-12-06 audit, on trial."
+        },
+        {
+          "rule": 21,
+          "name": "Fade a road-upset winner now home vs. a stronger team, after winning by 1-9 as less than a 7-pt dog (on trial)",
+          "backtest": "60.3% ATS, 47-31 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 10-12; 2024-now 15-10: below the bar in the 2026-12-06 audit, on trial",
+          "detail": "Fading Indiana Pacers: won at better-record Atlanta Hawks 127-119 as a +5.5 underdog last game; now home vs. a better-record team, rested -- 60.3% ATS, 47-31 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 10-12; 2024-now 15-10: below the bar in the 2026-12-06 audit, on trial."
+        },
+        {
+          "rule": 24,
+          "name": "Fade a road-upset winner now home, rested, after winning by 1-9 as less than a 7-pt dog (on trial)",
+          "backtest": "59.7% ATS, 74-50 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 20-18; 2024-now 22-17: below the bar in the 2026-12-06 audit, on trial",
+          "detail": "Fading Indiana Pacers: won at better-record Atlanta Hawks 127-119 as a +5.5 underdog last game; now home vs. a better-record team, rested -- 59.7% ATS, 74-50 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 20-18; 2024-now 22-17: below the bar in the 2026-12-06 audit, on trial."
+        },
+        {
+          "rule": 28,
+          "name": "Fade a road-upset winner now home after winning by 1-9 as less than a 7-pt dog (on trial)",
+          "backtest": "58.6% ATS, 85-60 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 21-21; 2024-now 28-21; on a back-to-back 11-10: below the bar in the 2026-12-06 audit, on trial",
+          "detail": "Fading Indiana Pacers: won at better-record Atlanta Hawks 127-119 as a +5.5 underdog last game; now home vs. a better-record team, rested -- 58.6% ATS, 85-60 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 21-21; 2024-now 28-21; on a back-to-back 11-10: below the bar in the 2026-12-06 audit, on trial."
+        }
+      ],
+      "statsSpread": -2.5,
+      "time": "7:00 PM ET",
+      "totalsLine": 235.5
+    },
+    {
+      "altCategoryTally": "1-3",
+      "altConfidence": "pass",
+      "altCorrect": null,
+      "altCover": null,
+      "altPick": null,
+      "altReasons": [
+        "Scoring margin: Charlotte PD/g -8.1 vs Toronto +0.9 \u2014 favors Toronto",
+        "Rest: neither team played Dec 5 or 6 \u2014 neutral",
+        "Travel: Charlotte enters on an 8-game road losing streak (1-8 on the road) \u2014 favors Toronto",
+        "Injuries/Lineup: both sides have 2+ rotation players out or questionable (Charlotte: Knueppel out, White game-time decision; Toronto: Leonard, Jackson-Davis out, Barrett game-time decision) \u2014 clusters on both sides offset the double-weight; Toronto's loss of Leonard outweighs Charlotte's \u2014 favors Charlotte",
+        "Form: Charlotte 2-8 in last 10 (1-game losing streak); Toronto's form steadier \u2014 favors Toronto",
+        "Motivation/Spot: no rivalry or notable spot found \u2014 neutral",
+        "Venue/Crowd: Scotiabank Arena, no notable edge \u2014 neutral",
+        "Market: 66% of spread bets/60% of money on Toronto -6.5, line moved from -5.5 to -6.5 toward Toronto (moved toward the favorite, not the dog) \u2014 no reverse line movement, neutral",
+        "Matchup splits: no specific verifiable unit-vs-unit mismatch found \u2014 neutral"
+      ],
+      "altReturn": null,
+      "altSpreadReturn": null,
+      "auditNote": "Injury list, streak counts and NetRtg values corrected and prices set to Fanatics (TOR -6 -110, ML -245/+200); the Ledger's Toronto solid and the Second Opinion pass are unchanged.",
+      "away": "Charlotte Hornets",
+      "awayMoneyline": 200,
+      "awayNetRtg": -8.46,
+      "awayPDpg": -8.1,
+      "awayScore": null,
+      "awaySpread": 6,
+      "awaySpreadOdds": -110,
+      "confidence": "solid",
+      "correct": null,
+      "gameTotal": 208.5,
+      "gameTotalOverOdds": -110,
+      "gameTotalUnderOdds": -110,
+      "home": "Toronto Raptors",
+      "homeMoneyline": -245,
+      "homeNetRtg": 0.58,
+      "homePDpg": 0.9,
+      "homeScore": null,
+      "homeSpread": -6,
+      "homeSpreadOdds": -110,
+      "injuries": {
+        "away": {
+          "4395651": "day-to-day",
+          "5061575": "out"
+        },
+        "home": {
+          "4395625": "out",
+          "4431684": "out",
+          "6450": "out"
+        }
+      },
+      "lineMove": {
+        "checked": "2026-12-07T17:15:51+00:00",
+        "ml": {
+          "away": [
+            176.0,
+            196.0
+          ],
+          "home": [
+            -212.0,
+            -237.0
+          ]
+        },
+        "public": {
+          "betsHome": 66,
+          "moneyHome": 59,
+          "rlm": null
+        },
+        "spread": [
+          -6.5,
+          -6.5
+        ],
+        "total": [
+          210.5,
+          208.5
+        ]
+      },
+      "netRtgGap": 48.27,
+      "pick": "Toronto Raptors",
+      "pickCover": null,
+      "pickReturn": null,
+      "pickSpreadReturn": null,
+      "skipReason": null,
+      "skipped": false,
+      "starterOut": {
+        "away": [
+          {
+            "avg": [
+              13,
+              23.6,
+              17.4,
+              2.6,
+              3.8,
+              2.2
+            ],
+            "gainers": [
+              {
+                "player": "Dennis Schroder",
+                "pos": "PG",
+                "with": [
+                  2,
+                  21.5,
+                  5.0,
+                  3.5,
+                  2.5,
+                  0.5
+                ],
+                "without": [
+                  7,
+                  32.4,
+                  11.7,
+                  3.6,
+                  5.6,
+                  0.9
+                ]
+              },
+              {
+                "player": "Grayson Allen",
+                "pos": "SG",
+                "with": [
+                  9,
+                  26.7,
+                  13.7,
+                  3.4,
+                  3.4,
+                  3.0
+                ],
+                "without": [
+                  7,
+                  27.4,
+                  15.4,
+                  3.1,
+                  2.9,
+                  3.4
+                ]
+              },
+              {
+                "player": "Sion James",
+                "pos": "SG",
+                "with": [
+                  13,
+                  26.3,
+                  6.2,
+                  4.2,
+                  2.7,
+                  1.0
+                ],
+                "without": [
+                  7,
+                  25.1,
+                  3.7,
+                  3.0,
+                  3.0,
+                  0.7
+                ]
+              }
+            ],
+            "lastGame": true,
+            "missed": 0,
+            "out": false,
+            "player": "Coby White",
+            "pos": "PG",
+            "status": "Day-To-Day"
+          }
+        ],
+        "checked": "2026-12-07T05:38:03+00:00",
+        "home": [
+          {
+            "avg": [
+              14,
+              34.1,
+              20.9,
+              6.4,
+              4.3,
+              1.5
+            ],
+            "gainers": [
+              {
+                "player": "Allen Graves",
+                "pos": "SF",
+                "with": [
+                  14,
+                  13.7,
+                  4.3,
+                  2.7,
+                  0.9,
+                  0.6
+                ],
+                "without": [
+                  7,
+                  31.0,
+                  12.7,
+                  6.1,
+                  0.9,
+                  2.0
+                ]
+              },
+              {
+                "player": "Malachi Smith",
+                "pos": "SG",
+                "with": [
+                  2,
+                  1.5,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "without": [
+                  3,
+                  9.7,
+                  4.0,
+                  1.3,
+                  1.3,
+                  0.0
+                ]
+              },
+              {
+                "player": "Jamison Battle",
+                "pos": "SF",
+                "with": [
+                  14,
+                  17.6,
+                  8.3,
+                  1.6,
+                  0.4,
+                  1.9
+                ],
+                "without": [
+                  7,
+                  23.6,
+                  9.9,
+                  4.3,
+                  0.1,
+                  2.0
+                ]
+              }
+            ],
+            "lastGame": false,
+            "missed": 7,
+            "out": true,
+            "player": "RJ Barrett",
+            "pos": "SF",
+            "status": "Out"
+          }
+        ],
+        "line": {
+          "now": -6.5,
+          "open": -6.5
+        }
+      },
+      "statLines": [
+        "PD/g -8.1 vs +0.9 (2026-27 season to date)",
+        "NetRtg -8.46 vs +0.58 (6.9th vs 55.2nd pct of 30 teams, ranks 28 and 14 \u2014 gap 48.27)",
+        "Charlotte: Knueppel out, Coby White game-time decision. Toronto: Leonard, Jackson-Davis out; Barrett game-time decision."
+      ],
+      "statsLine": {
+        "homeSpread": -6.5,
+        "awaySpread": 6.5,
+        "homeSpreadOdds": -104,
+        "awaySpreadOdds": -116,
+        "homeMoneyline": -237,
+        "awayMoneyline": 196
+      },
+      "statsSpread": -6.5,
+      "time": "7:30 PM ET",
+      "totalsLine": 208.5
+    },
+    {
+      "altCategoryTally": "1-0",
+      "altConfidence": "pass",
+      "altCorrect": null,
+      "altCover": null,
+      "altPick": null,
+      "altReasons": [
+        "Scoring margin: Chicago's best player (Powell) is a game-time decision, so Scoring margin can't count for Chicago; Brooklyn's PD/g (-7.6) is worse \u2014 neutral",
+        "Rest: neither team played Dec 5 or 6 \u2014 neutral",
+        "Travel: Brooklyn is actually better on the road (5-8) than at home (1-7) this season \u2014 no clear travel edge, neutral",
+        "Injuries/Lineup: both sides have 2+ rotation players out or questionable (Chicago: Wilson out, Powell game-time decision; Brooklyn: Wagner, Traor\u00e9 out, D\u00ebmin game-time decision) \u2014 clusters on both sides offset the double-weight; Powell's status is the bigger loss \u2014 favors Brooklyn",
+        "Form: no verified current last-5-games data found for either team \u2014 neutral",
+        "Motivation/Spot: no rivalry or notable spot found \u2014 neutral",
+        "Venue/Crowd: United Center, no notable edge \u2014 neutral",
+        "Market: 77% of spread bets/76% of money on Chicago -3.5, line steady at -3.5 since open \u2014 no reverse line movement, neutral",
+        "Matchup splits: no specific verifiable unit-vs-unit mismatch found \u2014 neutral"
+      ],
+      "altReturn": null,
+      "altSpreadReturn": null,
+      "auditNote": "Chicago ranks 22nd in NetRtg (gap 17.24, still a skip); Powell is a game-time decision so Scoring margin goes neutral and the tally is 1-0 (was mis-added as 0-2), still a pass.",
+      "away": "Brooklyn Nets",
+      "awayMoneyline": 148,
+      "awayNetRtg": -7.76,
+      "awayPDpg": -7.62,
+      "awayScore": null,
+      "awaySpread": 3.5,
+      "awaySpreadOdds": 100,
+      "confidence": "skip",
+      "correct": null,
+      "gameTotal": 228.5,
+      "gameTotalOverOdds": -112,
+      "gameTotalUnderOdds": -108,
+      "home": "Chicago Bulls",
+      "homeMoneyline": -148,
+      "homeNetRtg": -5.21,
+      "homePDpg": -5.52,
+      "homeScore": null,
+      "homeSpread": -3.5,
+      "homeSpreadOdds": 100,
+      "injuries": {
+        "away": {
+          "3150844": "out",
+          "5175643": "day-to-day",
+          "5279130": "out"
+        },
+        "home": {
+          "2595516": "out",
+          "5095151": "out"
+        }
+      },
+      "lineMove": {
+        "spread": [
+          -2.5,
+          -3.5
+        ],
+        "total": [
+          233.5,
+          228.5
+        ],
+        "ml": {
+          "home": [
+            -138.0,
+            -161.0
+          ],
+          "away": [
+            116.0,
+            136.0
+          ]
+        },
+        "public": {
+          "betsHome": 76,
+          "moneyHome": 71,
+          "rlm": null
+        },
+        "checked": "2026-12-07T18:11:16+00:00"
+      },
+      "netRtgGap": 17.24,
+      "pick": null,
+      "pickCover": null,
+      "pickReturn": null,
+      "pickSpreadReturn": null,
+      "skipReason": "netrtg-gap",
+      "skipped": true,
+      "starterOut": {
+        "away": [
+          {
+            "avg": [
+              14,
+              22.3,
+              12.9,
+              1.6,
+              2.7,
+              1.5
+            ],
+            "gainers": [
+              {
+                "player": "Ben Saraf",
+                "pos": "PG",
+                "with": [
+                  1,
+                  4.0,
+                  2.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                "without": [
+                  1,
+                  9.0,
+                  4.0,
+                  2.0,
+                  2.0,
+                  0.0
+                ]
+              },
+              {
+                "player": "Mikel Brown Jr.",
+                "pos": "PG",
+                "with": [
+                  11,
+                  22.9,
+                  12.0,
+                  1.7,
+                  3.5,
+                  2.0
+                ],
+                "without": [
+                  6,
+                  27.2,
+                  14.3,
+                  2.8,
+                  4.2,
+                  2.5
+                ]
+              },
+              {
+                "player": "Keon Ellis",
+                "pos": "SG",
+                "with": [
+                  13,
+                  18.7,
+                  3.8,
+                  1.5,
+                  1.5,
+                  0.8
+                ],
+                "without": [
+                  7,
+                  21.6,
+                  6.0,
+                  2.3,
+                  2.0,
+                  1.3
+                ]
+              }
+            ],
+            "lastGame": false,
+            "missed": 6,
+            "out": true,
+            "player": "Nolan Traore",
+            "pos": "SG",
+            "status": "Out"
+          }
+        ],
+        "checked": "2026-12-07T05:38:03+00:00",
+        "home": [
+          {
+            "avg": [
+              10,
+              30.7,
+              18.9,
+              6.2,
+              1.9,
+              2.3
+            ],
+            "gainers": [
+              {
+                "player": "Isaac Okoro",
+                "pos": "SF",
+                "with": [
+                  10,
+                  19.1,
+                  5.2,
+                  1.4,
+                  1.4,
+                  0.3
+                ],
+                "without": [
+                  11,
+                  29.7,
+                  9.3,
+                  3.7,
+                  2.2,
+                  1.5
+                ]
+              },
+              {
+                "player": "Zach Collins",
+                "pos": "PF",
+                "with": [
+                  7,
+                  7.9,
+                  1.6,
+                  2.3,
+                  0.7,
+                  0.0
+                ],
+                "without": [
+                  6,
+                  15.5,
+                  5.5,
+                  2.5,
+                  1.8,
+                  0.8
+                ]
+              },
+              {
+                "player": "Matas Buzelis",
+                "pos": "SF",
+                "with": [
+                  10,
+                  26.3,
+                  13.5,
+                  4.3,
+                  2.0,
+                  1.6
+                ],
+                "without": [
+                  11,
+                  31.0,
+                  19.1,
+                  5.5,
+                  1.6,
+                  2.5
+                ]
+              }
+            ],
+            "lastGame": false,
+            "missed": 11,
+            "out": true,
+            "player": "Caleb Wilson",
+            "pos": "PF",
+            "status": "Out"
+          },
+          {
+            "avg": [
+              13,
+              29.5,
+              20.8,
+              2.8,
+              2.4,
+              2.3
+            ],
+            "gainers": [
+              {
+                "player": "Jordan Hawkins",
+                "pos": "SG",
+                "with": [
+                  5,
+                  5.2,
+                  1.6,
+                  0.4,
+                  0.2,
+                  0.0
+                ],
+                "without": [
+                  8,
+                  20.2,
+                  9.9,
+                  2.1,
+                  1.6,
+                  2.1
+                ]
+              },
+              {
+                "player": "Buddy Hield",
+                "pos": "SG",
+                "with": [
+                  13,
+                  16.2,
+                  8.1,
+                  2.3,
+                  1.7,
+                  1.8
+                ],
+                "without": [
+                  6,
+                  28.8,
+                  16.8,
+                  5.2,
+                  3.2,
+                  4.3
+                ]
+              },
+              {
+                "player": "Jalen Smith",
+                "pos": "SF",
+                "with": [
+                  11,
+                  23.6,
+                  12.2,
+                  8.3,
+                  2.1,
+                  1.5
+                ],
+                "without": [
+                  7,
+                  29.4,
+                  17.9,
+                  6.4,
+                  3.0,
+                  3.4
+                ]
+              }
+            ],
+            "lastGame": false,
+            "missed": 6,
+            "out": true,
+            "player": "Norman Powell",
+            "pos": "SG",
+            "status": "Out"
+          }
+        ],
+        "line": {
+          "now": -3.5,
+          "open": -2.5
+        }
+      },
+      "statLines": [
+        "PD/g -7.6 vs -5.5 (2026-27 season to date)",
+        "NetRtg -7.76 vs -5.21 (10.3th vs 27.6th pct of 30 teams, ranks 27 and 22 \u2014 gap 17.24)",
+        "Brooklyn: M. Wagner, Traor\u00e9 out; D\u00ebmin game-time decision. Chicago: C. Wilson out; N. Powell game-time decision."
+      ],
+      "statsLine": {
+        "homeSpread": -3.5,
+        "awaySpread": 3.5,
+        "homeSpreadOdds": -108,
+        "awaySpreadOdds": -112,
+        "homeMoneyline": -161,
+        "awayMoneyline": 136
+      },
+      "statsSpread": -3.5,
+      "time": "8:00 PM ET",
+      "totalsLine": 228.5
+    },
+    {
+      "altCategoryTally": "0-3",
+      "altConfidence": "pass",
+      "altCorrect": null,
+      "altCover": null,
+      "altPick": null,
+      "altReasons": [
+        "Scoring margin: Golden State's best player (Curry) is out, so Scoring margin can't count for GSW; New Orleans's own PD/g (-6.6) is worse than GSW's (-0.9), so it doesn't support New Orleans either \u2014 neutral",
+        "Rest: neither team played Dec 5 or 6 \u2014 neutral",
+        "Travel: Golden State is 2-8 on the road this season vs 9-2 at home \u2014 favors New Orleans",
+        "Injuries/Lineup: Golden State is missing four-plus rotation players outright (Porzingis, Moody, Butler, Payton II, with Curry out or a game-time decision) vs New Orleans's three game-time decisions (Mathurin, Reese, Matkovic) \u2014 multi-player cluster \u2014 favors New Orleans (weighted x2 \u2014 multi-player cluster)",
+        "Form: GSW's form can't count (star Curry out); New Orleans is on a 1-game losing streak, 3-7 in last 10 \u2014 not a clean affirmative either way, neutral",
+        "Motivation/Spot: no rivalry or notable spot found \u2014 neutral",
+        "Venue/Crowd: Smoothie King Center, no notable edge \u2014 neutral",
+        "Market: 41% of spread bets/44% of money on New Orleans +3.5, line steady at +3.5 since open \u2014 no reverse line movement, neutral",
+        "Matchup splits: no specific verifiable unit-vs-unit mismatch found \u2014 neutral"
+      ],
+      "altReturn": null,
+      "altSpreadReturn": null,
+      "auditNote": "Golden State's NetRtg ranks 17th (-0.86), not 18th, so the netrtg gap is 31.03 and the Ledger now leans Golden State (PD/g gap 5.71); prices set to Fanatics; Second Opinion pass unchanged.",
+      "away": "Golden State Warriors",
+      "awayMoneyline": -150,
+      "awayNetRtg": -0.86,
+      "awayPDpg": -0.9,
+      "awayScore": null,
+      "awaySpread": -3,
+      "awaySpreadOdds": -110,
+      "confidence": "lean",
+      "correct": null,
+      "gameTotal": 232.5,
+      "gameTotalOverOdds": -112,
+      "gameTotalUnderOdds": -108,
+      "home": "New Orleans Pelicans",
+      "homeMoneyline": 125,
+      "homeNetRtg": -6.78,
+      "homePDpg": -6.61,
+      "homeScore": null,
+      "homeSpread": 3,
+      "homeSpreadOdds": -110,
+      "injuries": {
+        "away": {
+          "3134903": "out",
+          "3975": "out",
+          "3102531": "out",
+          "4432171": "out",
+          "6430": "out"
+        },
+        "home": {
+          "4997538": "out",
+          "4683634": "out",
+          "4683742": "day-to-day"
+        }
+      },
+      "lineMove": {
+        "spread": [
+          3.5,
+          3.5
+        ],
+        "total": [
+          228.5,
+          232.5
+        ],
+        "ml": {
+          "home": [
+            121.0,
+            130.0
+          ],
+          "away": [
+            -143.0,
+            -155.0
+          ]
+        },
+        "public": {
+          "betsHome": 40,
+          "moneyHome": 44,
+          "rlm": null
+        },
+        "checked": "2026-12-07T18:11:16+00:00"
+      },
+      "netRtgGap": 31.03,
+      "pick": "Golden State Warriors",
+      "pickCover": null,
+      "pickReturn": null,
+      "pickSpreadReturn": null,
+      "skipReason": null,
+      "skipped": false,
+      "starterOut": {
+        "checked": "2026-12-07T18:11:16+00:00",
+        "line": {
+          "open": 3.5,
+          "now": 3.5
+        },
+        "away": [
+          {
+            "player": "Stephen Curry",
+            "pos": "PG",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 9,
+            "avg": [
+              10,
+              26.5,
+              27.8,
+              3.7,
+              3.9,
+              4.3
+            ],
+            "gainers": [
+              {
+                "player": "Will Richard",
+                "pos": "SG",
+                "with": [
+                  9,
+                  15.2,
+                  5.1,
+                  2.4,
+                  0.7,
+                  0.8
+                ],
+                "without": [
+                  11,
+                  21.5,
+                  7.1,
+                  2.2,
+                  1.5,
+                  1.1
+                ]
+              },
+              {
+                "player": "LJ Cryer",
+                "pos": "PG",
+                "with": [
+                  6,
+                  8.7,
+                  6.3,
+                  0.3,
+                  1.5,
+                  1.5
+                ],
+                "without": [
+                  8,
+                  13.5,
+                  6.6,
+                  0.5,
+                  1.9,
+                  1.6
+                ]
+              },
+              {
+                "player": "Brandon Williams",
+                "pos": "PG",
+                "with": [
+                  8,
+                  14.1,
+                  8.4,
+                  1.9,
+                  1.9,
+                  0.4
+                ],
+                "without": [
+                  6,
+                  17.8,
+                  13.5,
+                  2.8,
+                  3.3,
+                  1.2
+                ]
+              }
+            ]
+          }
+        ],
+        "home": []
+      },
+      "statLines": [
+        "PD/g -0.9 vs -6.6 (2026-27 season to date)",
+        "NetRtg -0.86 vs -6.78 (44.8th vs 13.8th pct of 30 teams, ranks 17 and 26 \u2014 gap 31.03)",
+        "Golden State: Porzingis, Moody, Butler, Payton II out; Curry (oblique) out/game-time decision. New Orleans: Mathurin, Reese, Matkovic game-time decisions."
+      ],
+      "statsLine": {
+        "homeSpread": 3.5,
+        "awaySpread": -3.5,
+        "homeSpreadOdds": -116,
+        "awaySpreadOdds": -105,
+        "homeMoneyline": 130,
+        "awayMoneyline": -155
+      },
+      "statsSpread": 3.5,
+      "time": "8:00 PM ET",
+      "totalsLine": 232.5
+    }
   ]
 }
