@@ -147,6 +147,8 @@ section.hero{border-top:0;}
 .game.shut .gfold::after{transform:none;}
 .cardsctl{display:inline-flex;align-items:center;gap:8px;}
 .cardsctl .segctl button{padding:4px 10px;}
+.slateend{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px 0 8px;padding:12px;border:1px dashed var(--rule);border-radius:12px;}
+.slateend .segctl button{padding:6px 14px;}
 #slatepick{display:inline-flex;align-items:center;gap:8px;margin-right:10px;}
 .slatedate{display:inline-flex;align-items:center;gap:4px;}
 .slatedate select{font:inherit;font-size:13px;padding:5px 8px;border:1px solid var(--rule-2);border-radius:8px;background:var(--surface);color:var(--ink);}
@@ -3442,7 +3444,9 @@ footer b{color:var(--ink);}
           : '<p class="sec-p">Tap a side to pick it against the spread.</p>')
         + rulesBox(k, [k==='nba' ? statsRulesTable() : '', k==='nba' ? totalsRulesTable() : '', k==='nfl' ? nflStatsRulesTable() : '', k==='ncaab' ? ncaabStatsRulesTable() : '', storyStrengthTable(k)])
         + '<div class="games">'+sp.games.map(function(g){ return card(k,g); }).join('')+'</div></section>';
-    }).join('');
+    }).join('')
+      // the same Open all / Fold all at the bottom of the slate (the user's ask, 2026-12-07)
+      + (Object.keys(DATA.slate.sports || {}).length ? '<div class="slateend"><span class="flbl">Game cards</span><span class="segctl" role="group" aria-label="Game cards"><button type="button" data-gall="open">Open all</button><button type="button" data-gall="shut" data-bot="1">Hide all details</button></span></div>' : '');
   }
   // The day's results, per model and you: sides against the spread and on the
   // moneyline, then over/unders and props, from the same graded plays the
@@ -3548,7 +3552,11 @@ footer b{color:var(--ink);}
       return;
     }
     var ga = e.target.closest('button[data-gall]');
-    if(ga){ var sh = ga.getAttribute('data-gall') === 'shut'; document.querySelectorAll('#slate article.game').forEach(function(a){ gFold(a.id.slice(2), sh); }); gFoldSave(); jumpSync(); return; }
+    if(ga){ var sh = ga.getAttribute('data-gall') === 'shut'; document.querySelectorAll('#slate article.game').forEach(function(a){ gFold(a.id.slice(2), sh); }); gFoldSave(); jumpSync();
+      // folding everything from the bottom of the slate: go back up to the slate bar
+      if(ga.getAttribute('data-bot')){ var st = document.getElementById('slatetop'), so = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tbh')) || 0;
+        if(st) window.scrollTo({top: Math.max(0, st.getBoundingClientRect().top + window.scrollY - so), behavior: 'auto'}); }
+      return; }
     var fh = e.target.closest('.foldhead[data-fold]');
     if(fh){ foldToggle(fh.getAttribute('data-fold')); return; }
     var rb = e.target.closest('details.rulesbox > summary');
