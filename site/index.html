@@ -143,6 +143,7 @@ section.hero{border-top:0;}
 .gfold{align-self:stretch;font:inherit;font-size:12px;font-weight:600;color:var(--muted);background:transparent;border:1px dashed var(--rule-2);border-radius:8px;padding:5px 10px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;}
 .gfold:hover{color:var(--ink);border-color:var(--muted);}
 .gfold::after{content:"\25BE";transform:rotate(180deg);}
+.gfold.bot{margin-top:2px;}
 .game.shut .gfold::after{transform:none;}
 .cardsctl{display:inline-flex;align-items:center;gap:8px;}
 .cardsctl .segctl button{padding:4px 10px;}
@@ -1193,7 +1194,7 @@ footer b{color:var(--ink);}
     var i = GFOLD.indexOf(id); if(i >= 0) GFOLD.splice(i, 1);
     if(shut){ GFOLD.push(id); if(GFOLD.length > 300) GFOLD = GFOLD.slice(-300); }
     var el = document.getElementById('g-'+id);
-    if(el){ el.classList.toggle('shut', shut); var b = el.querySelector('.gfold'); if(b){ b.setAttribute('aria-expanded', String(!shut)); b.textContent = shut ? 'Show details' : 'Hide details'; } }
+    if(el){ el.classList.toggle('shut', shut); el.querySelectorAll('.gfold:not(.bot)').forEach(function(b){ b.setAttribute('aria-expanded', String(!shut)); b.textContent = shut ? 'Show details' : 'Hide details'; }); }
   }
   function gFoldSave(){ try{ localStorage.setItem('dl-gfold', JSON.stringify(GFOLD)); }catch(e){} }
   function dashHtml(){
@@ -3361,6 +3362,7 @@ footer b{color:var(--ink);}
       + '<div class="models">'+models+'</div>'+pieRow(sport, g)+dvpBlock(sport, g)+dvpNflBlock(sport, g)+tsBlock(sport, g)+atsTrend(sport, g)+injuryWatch(g)+vetoLine(g)+storyBlock(g, sport)
       + stat + checks + reasons
       + '<div class="pickrow" id="pr-'+esc(g.id)+'"></div>'
+      + '<button type="button" class="gfold bot" data-gfold="'+esc(g.id)+'" data-bot="1">Hide details</button>'
       + '</div></article>';
   }
 
@@ -3538,7 +3540,13 @@ footer b{color:var(--ink);}
   window.addEventListener('resize', function(){ jumpSync(); });
   document.addEventListener('click', function(e){
     var gf = e.target.closest('.gfold[data-gfold]');
-    if(gf){ var gid = gf.getAttribute('data-gfold'); gFold(gid, !gShut(gid)); gFoldSave(); jumpSync(); return; }
+    if(gf){
+      var gid = gf.getAttribute('data-gfold'); gFold(gid, !gShut(gid)); gFoldSave(); jumpSync();
+      // folded from the bottom button: bring the card's header back into view
+      if(gf.getAttribute('data-bot')){ var ge = document.getElementById('g-'+gid), off = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tbh')) || 0;
+        if(ge && ge.getBoundingClientRect().top < off) window.scrollTo({top: Math.max(0, ge.getBoundingClientRect().top + window.scrollY - off), behavior: 'auto'}); }
+      return;
+    }
     var ga = e.target.closest('button[data-gall]');
     if(ga){ var sh = ga.getAttribute('data-gall') === 'shut'; document.querySelectorAll('#slate article.game').forEach(function(a){ gFold(a.id.slice(2), sh); }); gFoldSave(); jumpSync(); return; }
     var fh = e.target.closest('.foldhead[data-fold]');

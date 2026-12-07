@@ -846,7 +846,9 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   their header and result tiles ("Show details" / "Hide details", `.gfold`,
   the rest of the card in `.gbody`, display:contents when open; folded game
   ids in localStorage `dl-gfold`, the latest 300), with "Game cards: Open all
-  / Fold all" on the slate bar; picking a game from the Game list opens it. Each
+  / Fold all" on the slate bar; a second "Hide details" sits at the bottom of each
+  open card (`.gfold.bot`, 2026-12-07, the user's ask) and scrolls the folded
+  card's header back under the sticky bar; picking a game from the Game list opens it. Each
   league's rules and storyline tables sit in one closed "Rules and records"
   box (`rulesBox`, `details.rulesbox`; open/shut in `dl-fold` as `r-<sport>`),
   each table inside still opening on its own. The sticky jump strip has a second row,
