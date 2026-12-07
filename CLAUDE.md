@@ -835,6 +835,14 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   button shows after scrolling. Jumps are instant (a smooth window scroll was cut
   short when the strip scrolled itself); `--tbh` is the sticky height, used as
   `scroll-margin-top`.
+- **Folding and the top Sports row** (2026-12-07, the user's ask): the long
+  models write-up under the date is a closed "How the models work" box
+  (`#about`), and the Scorecard and Pick log fold with a Hide/Show button
+  (`foldHead`/`foldToggle`, `section.fold.shut`; open/shut per browser in
+  localStorage `dl-fold`; a jump-bar chip opens a folded section, and opening
+  the Scorecard redraws its charts). The sticky jump strip has a second row,
+  "Sports" (`#sportrow`, a copy of `leagueChips()`), the same filter as the
+  Leagues chips below.
 - `site/index.html` builds its text inside single-quoted JavaScript strings:
   escape apostrophes (`\'`). `scripts/check_site_js.py` syntax-checks every
   built page in pages.yml and stops the deploy on an error, so a broken page
