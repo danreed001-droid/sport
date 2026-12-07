@@ -2,7 +2,7 @@
   "date": "2026-12-07",
   "weekday": "Monday",
   "sport": "soccer",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-07T12:57:14Z",
   "auditChanges": [
     "Soccer Venezia v Sassuolo: Sassuolo GD/g corrected to the 0.5/0.5 blend (-1.15 -> -0.63); picks unchanged.",
@@ -14,7 +14,7 @@
     {
       "altCategoryTally": "Home 4 \u2013 Draw 0 \u2013 Away 0",
       "altConfidence": "lean",
-      "altCorrect": null,
+      "altCorrect": true,
       "altPick": "Sevilla",
       "altReasons": [
         "Scoring margin: Home \u2014 Sevilla -0.18 GD/g (blended) vs M\u00e1laga -1.14 GD/g; no major-lineup-change trigger for either club's usual starters.",
@@ -22,7 +22,7 @@
         "Form: Home \u2014 Sevilla are unbeaten in 3 (WLDDW), including a 4-2 win at Real Sociedad last time out; M\u00e1laga have lost 4 straight and remain winless in La Liga (D5 L9).",
         "Market: Home \u2014 Bet365 prices Sevilla at -238 (\u224870% implied) against M\u00e1laga's +650 (\u224813%), a lopsided gap consistent with the form and table picture."
       ],
-      "altReturn": null,
+      "altReturn": 42.02,
       "attackGap": 0.54,
       "auditNote": "Sevilla's GD/g corrected to the 0.5/0.5 blend (-0.18); the keeper-veto skip and the Sevilla lean are unchanged.",
       "away": "M\u00e1laga",
@@ -31,7 +31,7 @@
       "awayGK": "Alfonso Herrero",
       "awayKeeperSavePct": 70,
       "awayMoneyline": 650,
-      "awayScore": null,
+      "awayScore": 1.0,
       "awayStriker": "J. Cajuste",
       "awayXGpg": -0.05,
       "competition": "La Liga",
@@ -47,7 +47,7 @@
       "homeGK": "Odysseas Vlachodimos",
       "homeKeeperSavePct": 66.2,
       "homeMoneyline": -238,
-      "homeScore": null,
+      "homeScore": 6.0,
       "homeStriker": "Lucas Stassin",
       "homeXGpg": 0.49,
       "lineMove": {
@@ -162,14 +162,7 @@
         "xG/g (net) -0.40 vs -0.58",
         "Draw rate 8% vs 23%"
       ],
-      "time": "6:30 PM CET",
-      "final": true,
-      "gradedFields": [
-        "altCorrect",
-        "altReturn",
-        "awayScore",
-        "homeScore"
-      ]
+      "time": "6:30 PM CET"
     },
     {
       "altCategoryTally": "Home 3 \u2013 Draw 0 \u2013 Away 1",
@@ -244,14 +237,8 @@
         "xG/g (last 10, all competitions) 1.68 vs 1.04",
         "Draw rate 23% vs 8%"
       ],
-      "time": "8:45 PM CET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ]
+      "time": "8:45 PM CET"
     }
-  ]
+  ],
+  "scoredAt": "2026-12-07T22:50:04.702464+00:00"
 }

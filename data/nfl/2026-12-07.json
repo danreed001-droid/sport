@@ -54,10 +54,10 @@
       "injuries": {
         "away": {
           "4710067": "questionable",
-          "4870960": "injured reserve",
-          "4685120": "injured reserve",
           "4685263": "questionable",
-          "4426485": "out"
+          "4426485": "out",
+          "4242355": "out",
+          "4240603": "injured reserve"
         },
         "home": {
           "4429211": "out",
@@ -79,14 +79,14 @@
         "ml": {
           "home": [
             -225.0,
-            -272.0
+            -269.0
           ],
           "away": [
             185.0,
-            223.0
+            221.0
           ]
         },
-        "checked": "2026-12-07T21:54:22+00:00"
+        "checked": "2026-12-07T22:50:14+00:00"
       },
       "offGap": 38.7,
       "pick": null,
@@ -142,7 +142,70 @@
       ],
       "thirdReturn": null,
       "thirdSpreadReturn": null,
-      "time": "8:15 PM ET"
+      "time": "8:15 PM ET",
+      "starterOut": {
+        "checked": "2026-12-07T22:50:13+00:00",
+        "line": {
+          "open": -4.5,
+          "now": -6.0
+        },
+        "away": [
+          {
+            "player": "Jake Ferguson",
+            "pos": "TE",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 3,
+            "avg": [
+              8,
+              3.4,
+              2.4,
+              17.0,
+              0.5
+            ],
+            "gainers": [
+              {
+                "player": "Brevyn Spann-Ford",
+                "pos": "TE",
+                "with": [
+                  7,
+                  2.3,
+                  1.6,
+                  14.1,
+                  0.0
+                ],
+                "without": [
+                  4,
+                  2.8,
+                  2.0,
+                  19.2,
+                  0.2
+                ]
+              },
+              {
+                "player": "Luke Schoonmaker",
+                "pos": "TE",
+                "with": [
+                  3,
+                  1.0,
+                  1.0,
+                  10.0,
+                  0.0
+                ],
+                "without": [
+                  2,
+                  1.5,
+                  1.0,
+                  9.0,
+                  0.0
+                ]
+              }
+            ]
+          }
+        ],
+        "home": []
+      }
     }
   ]
 }
