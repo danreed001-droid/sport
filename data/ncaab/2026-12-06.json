@@ -2,7 +2,7 @@
   "date": "2026-12-06",
   "weekday": "Sunday",
   "sport": "ncaab",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-06T16:21:00Z",
   "auditChanges": [
     "Kansas @ Missouri: Second Opinion Missouri lean \u2192 pass (Peterson injury/Form reasons were stale; tally 0-2); Ledger inputs set to 50/50 blend.",
@@ -91,12 +91,7 @@
           "result": "miss"
         }
       ],
-      "time": "12:00 PM ET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "time": "12:00 PM ET"
     },
     {
       "altCategoryTally": "0-2",
@@ -188,12 +183,7 @@
           "result": "miss"
         }
       ],
-      "time": "5:00 PM ET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "time": "5:00 PM ET"
     },
     {
       "altCategoryTally": "1-1",
@@ -268,12 +258,7 @@
         "Defense: NC State adj. def. 101.88 (rank 90) vs Tennessee 88.75 (rank 5)",
         "Neutral site: Bridgestone Arena, Nashville. No injuries reported for either team"
       ],
-      "time": "7:00 PM ET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "time": "7:00 PM ET"
     },
     {
       "altCategoryTally": "1-1",
@@ -299,7 +284,7 @@
       "awayMoneyline": -470,
       "awayPDpg": 19.3,
       "awayRank": 12,
-      "awayScore": null,
+      "awayScore": 87.0,
       "awaySpread": -9.5,
       "awaySpreadOdds": -105,
       "confidence": "skip",
@@ -311,7 +296,7 @@
       "homeMoneyline": 360,
       "homePDpg": 8.5,
       "homeRank": null,
-      "homeScore": null,
+      "homeScore": 70.0,
       "homeSpread": 9.5,
       "homeSpreadOdds": -115,
       "lineMove": {
@@ -361,7 +346,8 @@
           "says": "back",
           "team": "California Golden Bears",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         },
         {
           "against": false,
@@ -376,10 +362,12 @@
           "says": "fade",
           "team": "Vanderbilt Commodores",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         }
       ],
       "time": "8:00 PM ET"
     }
-  ]
+  ],
+  "scoredAt": "2026-12-07T03:47:00.957485+00:00"
 }
