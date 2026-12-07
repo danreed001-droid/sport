@@ -842,7 +842,11 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   localStorage `dl-fold`; a jump-bar chip opens a folded section, and opening
   the Scorecard redraws its charts). Each league section on the slate folds the
   same way (key = the sport; an empty league is key `e-<sport>` and starts
-  shut), and jumping to a game opens its folded league. The sticky jump strip has a second row,
+  shut), and jumping to a game opens its folded league. Game cards fold to
+  their header and result tiles ("Show details" / "Hide details", `.gfold`,
+  the rest of the card in `.gbody`, display:contents when open; folded game
+  ids in localStorage `dl-gfold`, the latest 300), with "Game cards: Open all
+  / Fold all" on the slate bar; picking a game from the Game list opens it. The sticky jump strip has a second row,
   "Sports" (`#sportrow`, a copy of `leagueChips()`), the same filter as the
   Leagues chips below.
 - `site/index.html` builds its text inside single-quoted JavaScript strings:
