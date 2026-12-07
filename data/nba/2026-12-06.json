@@ -968,23 +968,23 @@
       "awayMoneyline": 241,
       "awayNetRtg": -5.9,
       "awayPDpg": -5.8,
-      "awayScore": null,
+      "awayScore": 104.0,
       "awaySpread": 7.5,
       "awaySpreadOdds": -112,
       "confidence": "solid",
-      "correct": null,
+      "correct": true,
       "home": "Minnesota Timberwolves",
       "homeMoneyline": -296,
       "homeNetRtg": 9.6,
       "homePDpg": 9.7,
-      "homeScore": null,
+      "homeScore": 105.0,
       "homeSpread": -7.5,
       "homeSpreadOdds": -108,
       "netRtgGap": 72.41,
       "pick": "Minnesota Timberwolves",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": false,
+      "pickReturn": 33.78,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "statLines": [
@@ -1278,7 +1278,24 @@
           "rlm": null
         },
         "checked": "2026-12-07T00:00:39+00:00"
-      }
+      },
+      "statsCorrect": true,
+      "statsReturn": 46.3,
+      "statsCover": false,
+      "statsSpreadReturn": -100.0,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickCover",
+        "pickReturn",
+        "pickSpreadReturn",
+        "statsCorrect",
+        "statsCover",
+        "statsReturn",
+        "statsSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "3-1",
@@ -1303,7 +1320,7 @@
       "awayMoneyline": -135,
       "awayNetRtg": 5.8,
       "awayPDpg": 5.7,
-      "awayScore": null,
+      "awayScore": 117.0,
       "awaySpread": -2.5,
       "awaySpreadOdds": -110,
       "confidence": "skip",
@@ -1315,7 +1332,7 @@
       "homeMoneyline": 114,
       "homeNetRtg": 1.9,
       "homePDpg": 1.9,
-      "homeScore": null,
+      "homeScore": 113.0,
       "homeSpread": 2.5,
       "homeSpreadOdds": -110,
       "injuries": {
@@ -1522,7 +1539,12 @@
       },
       "statsSpread": -1.5,
       "time": "7:00 PM ET",
-      "totalsLine": 222.5
+      "totalsLine": 222.5,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "0-4",
