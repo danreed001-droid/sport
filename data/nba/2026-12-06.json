@@ -578,7 +578,7 @@
       "awayMoneyline": 113,
       "awayNetRtg": -2.3,
       "awayPDpg": -2.2,
-      "awayScore": null,
+      "awayScore": 118.0,
       "awaySpread": 1.5,
       "awaySpreadOdds": -103,
       "confidence": "skip",
@@ -590,7 +590,7 @@
       "homeMoneyline": -134,
       "homeNetRtg": -0.2,
       "homePDpg": -0.1,
-      "homeScore": null,
+      "homeScore": 105.0,
       "homeSpread": -1.5,
       "homeSpreadOdds": -117,
       "injuries": {
@@ -733,7 +733,20 @@
       ],
       "statsSpread": -1.5,
       "time": "6:00 PM ET",
-      "totalsLine": 220.5
+      "totalsLine": 220.5,
+      "statsCorrect": true,
+      "statsReturn": 99.01,
+      "statsCover": true,
+      "statsSpreadReturn": 87.72,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "statsCorrect",
+        "statsCover",
+        "statsReturn",
+        "statsSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "0-1",
@@ -758,7 +771,7 @@
       "awayMoneyline": 392,
       "awayNetRtg": -6.8,
       "awayPDpg": -6.7,
-      "awayScore": null,
+      "awayScore": 115.0,
       "awaySpread": 10.5,
       "awaySpreadOdds": -105,
       "confidence": "solid",
@@ -770,7 +783,7 @@
       "homeMoneyline": -515,
       "homeNetRtg": 3.4,
       "homePDpg": 3.3,
-      "homeScore": null,
+      "homeScore": 112.0,
       "homeSpread": -10.5,
       "homeSpreadOdds": -116,
       "injuries": {
@@ -815,9 +828,9 @@
       },
       "netRtgGap": 58.62,
       "pick": "New York Knicks",
-      "pickCover": null,
+      "pickCover": false,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -923,7 +936,14 @@
       },
       "statsSpread": -9.5,
       "time": "6:00 PM ET",
-      "totalsLine": 216.5
+      "totalsLine": 216.5,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "2-0",
