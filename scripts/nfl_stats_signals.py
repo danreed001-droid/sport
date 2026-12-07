@@ -79,11 +79,19 @@ UPSET_MAX_DAYS = 8
 TO_LOSS_LAST_WEEK = 12
 FIELDS = ("nflStatsFavors", "nflStatsCheck", "nflStatsRules")
 GRADE_FIELDS = ("nflStatsCorrect", "nflStatsReturn", "nflStatsCover", "nflStatsSpreadReturn")
-# Picks kept as they stand, never re-checked (the user's call). 2026-12-06 Eagles
-# @ Cardinals: rule 2's pick on Arizona was made before kickoff, removed mid-game
-# by the 2026-12-06 audit (the Eagles' upset was 10 days earlier, over the new
-# 8-day limit), and put back at the user's request.
-KEEP_PICKS = {("2026-12-06", "Philadelphia Eagles", "Arizona Cardinals")}
+# Picks kept as they stand, never re-checked (the user's call). The 2026-12-06
+# audit removed five picks made before kickoff under the old rules; the user had
+# them all put back so the record shows what NFL Stats actually picked (the
+# tightened rules apply to games from then on): Titans 10-18 and Dolphins 10-25
+# (rule 10's fade side, covered), Eagles 11-08 (rule 2, lost), Chargers 12-06
+# (rule 5, week 14, lost) and Cardinals 12-06 (rule 2, removed mid-game).
+KEEP_PICKS = {
+    ("2026-10-18", "Tennessee Titans", "Indianapolis Colts"),
+    ("2026-10-25", "Miami Dolphins", "New York Jets"),
+    ("2026-11-08", "New York Giants", "Philadelphia Eagles"),
+    ("2026-12-06", "Los Angeles Chargers", "Tampa Bay Buccaneers"),
+    ("2026-12-06", "Philadelphia Eagles", "Arizona Cardinals"),
+}
 
 
 def _num(v):

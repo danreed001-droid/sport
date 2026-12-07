@@ -1084,10 +1084,11 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   - NFL Stats: 2 only when the upset was 8 or fewer days ago; 5 weeks 1-12;
     10's fade side needs 7+ games with a line (`ATS_MIN_FADE`). 1, 2, 4, 5, 6,
     10 are on trial: each was about 50% on the seasons before it was found
-    (2010-16; R1 2010-19 79-78). Removed: 10-18 Titans, 10-25 Dolphins (both
-    covered), 11-08 Eagles, 12-06 Chargers (both lost); 12-06 Cardinals was
-    removed mid-game and put back at the user's request (`KEEP_PICKS` in
-    nfl_stats_signals.py: never re-checked).
+    (2010-16; R1 2010-19 79-78). The five picks it removed (10-18 Titans,
+    10-25 Dolphins, both covered; 11-08 Eagles, 12-06 Chargers, both lost;
+    12-06 Cardinals, removed mid-game) were all put back at the user's request
+    the same night, as made before kickoff (`KEEP_PICKS` in
+    nfl_stats_signals.py: never re-checked); the new limits apply from then on.
   - NBA storylines: close_call rest <= 3 (4+ days 22-27); escape rest == 2;
     running_fumes rest <= 2; holiday 0-1 days off (a letdown right after the
     Christmas game, not the holiday); leaky both rest <= 3; quiet_giant both

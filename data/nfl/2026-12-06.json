@@ -1153,7 +1153,21 @@
       "altBlowoutCorrect": null,
       "altBlowoutReturn": null,
       "altBlowoutCover": null,
-      "altBlowoutSpreadReturn": null
+      "altBlowoutSpreadReturn": null,
+      "nflStatsCheck": "Rule 5: Backing Los Angeles Chargers: lost last game by 25 with 3 turnovers while gaining 312 yards to 326 -- a turnover-driven loss, not a beating -- and is on the road now; teams in this spot covered 65.3% ATS, 2017-2025 (n=75), no losing season.",
+      "nflStatsCorrect": false,
+      "nflStatsCover": false,
+      "nflStatsFavors": "Los Angeles Chargers",
+      "nflStatsReturn": -100.0,
+      "nflStatsRules": [
+        {
+          "backtest": "65.3% ATS, n=75 (2017-2025); no losing season",
+          "detail": "Backing Los Angeles Chargers: lost last game by 25 with 3 turnovers while gaining 312 yards to 326 -- a turnover-driven loss, not a beating -- and is on the road now; teams in this spot covered 65.3% ATS, 2017-2025 (n=75), no losing season.",
+          "name": "Back a road team after a 10+ point loss with 3+ turnovers and yards within 75 of the opponent",
+          "rule": 5
+        }
+      ],
+      "nflStatsSpreadReturn": -100.0
     },
     {
       "altBlowoutCheck": "Neither team won its most recent game by 17+ points (49ers won by 3, Giants won by 4), so the blowout-win regression check does not apply to this game.",
