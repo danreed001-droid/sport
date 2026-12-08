@@ -28,6 +28,9 @@ scripts/lib/nfl_stats_rules.py.
   when the road favorite won 2+ of its last 3 games while outgained in those
   wins and the home team has no important player out (QB1/RB1/WR1/TE1 by
   usage, starting left tackle): 19-9 in 2016-2025 (lib/nfl_lucky_fav.py).
+  Rule 12 (on trial, 2026-12-08, the user's call): fade a road team that led
+  by 10+ at the half of its last game while allowing 6+ yards a play in that
+  half, at a better-record team: 12-10 in 2010-2025 (lib/nfl_leaky_lead.py).
   A pick two or more rules agree on is "stacked" (69.4% ATS in the replay).
   Neutral-site games (London, Germany, etc.) are left out, as in the backtests;
   if the rules point at opposite sides, the game gets no pick.
@@ -44,6 +47,7 @@ keeping the NFL Stats fields (scripts/sync_ledger.py).
 
 Usage: python scripts/nfl_stats_signals.py [YYYY-MM-DD ...]   (default: today ET)
        python scripts/nfl_stats_signals.py --backfill-lucky YYYY-MM-DD ...   (rule 11 alone on finished games)
+       python scripts/nfl_stats_signals.py --backfill-leaky YYYY-MM-DD ...   (rule 12 alone on finished games)
 """
 import os
 import sys
@@ -51,7 +55,7 @@ from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(__file__))
-from lib import espn, manual, nfl_lucky_fav, store  # noqa: E402
+from lib import espn, manual, nfl_leaky_lead, nfl_lucky_fav, store  # noqa: E402
 from lib.dates import et_date_of_iso, today_et_str, weekday_et  # noqa: E402
 from lib.nfl_stats_rules import RULE_BACKTEST, RULE_NAMES  # noqa: E402
 
@@ -434,6 +438,11 @@ def _box(session, last, team):
     return out
 
 
+def leaky_detail(leaky):
+    return (f"Fading {leaky['team']}: {leaky['fact']} Road teams in this spot were faded 12-10 ATS, 2010-2025 without 2020 "
+            f"(7-4 on 2016-25 where it was found, 5-6 on 2010-15; on trial, tiny sample).")
+
+
 def evaluate(session, date_str, g, neutral, started=False, week=None):
     """(pick team, [rule dicts]) or None. Collects every rule that fires;
     skips the game if they point at opposite sides."""
@@ -451,6 +460,11 @@ def evaluate(session, date_str, g, neutral, started=False, week=None):
     if lucky:
         picks.append((g["home"], 11, f"Backing {g['home']}: {lucky['fact']} Home dogs of 3+ in this spot covered 67.9% ATS, "
                                      f"2016-2025 without 2020 (19-9; on trial, found after looking)."))
+    # Rule 12 (2026-12-08, the user's call), the same way: added only before kickoff.
+    had12 = any(r.get("rule") == 12 for r in g.get("nflStatsRules") or [])
+    leaky = nfl_leaky_lead.check(session, date_str, g) if (not started or had12) else None
+    if leaky:
+        picks.append((g["home"], 12, leaky_detail(leaky)))
     for team, opp in ((g["home"], g["away"]), (g["away"], g["home"])):
         rec = season_ats(session, team, date_str)
         graded = rec["cov"] + rec["miss"]
@@ -571,6 +585,50 @@ def run_for_date(session, date_str):
     print(f"{date_str}: {sum(1 for g in doc.get('games', []) if g.get('nflStatsFavors'))} NFL Stats pick(s).")
 
 
+def backfill_rule(session, date_str, n):
+    """Rule `n` (11 or 12) alone on a date's finished games."""
+    if n == 11:
+        return backfill_lucky(session, date_str)
+    doc = store.read_doc("nfl", date_str)
+    if not doc:
+        return
+    changed = False
+    for g in doc.get("games", []):
+        if _num(g.get("awayScore")) is None or _num(g.get("homeScore")) is None:
+            continue
+        if any(r.get("rule") == n for r in g.get("nflStatsRules") or []):
+            continue
+        hit = nfl_leaky_lead.check(session, date_str, g)
+        if not hit:
+            continue
+        rule = {"rule": n, "name": RULE_NAMES[n], "backtest": RULE_BACKTEST[n], "detail": leaky_detail(hit)}
+        if g.get("nflStatsFavors") and g["nflStatsFavors"] != g["home"]:
+            print(f"  {date_str} {g['away']} @ {g['home']}: rule {n} fires but NFL Stats already has {g['nflStatsFavors']} -- left alone")
+            continue
+        if not g.get("nflStatsFavors"):
+            g["nflStatsFavors"], g["nflStatsRules"], g["nflStatsBackfill"] = g["home"], [], True
+        g["nflStatsRules"] = sorted(g["nflStatsRules"] + [rule], key=lambda r: r["rule"])
+        g["nflStatsCheck"] = " ".join(f"Rule {r['rule']}: {r['detail']}" for r in g["nflStatsRules"])
+        for k in GRADE_FIELDS:
+            g.pop(k, None)
+        print(f"  {date_str} {g['away']} @ {g['home']}: rule {n} -> {g['home']}")
+        changed = True
+    if changed:
+        _regrade(doc)
+        store.write_doc("nfl", date_str, doc)
+
+
+def _regrade(doc):
+    if doc.get("scored"):
+        from score_slate import TWO_WAY_SIGNAL_FIELDS, grade_named  # noqa: E402
+        fields = next(f for f in TWO_WAY_SIGNAL_FIELDS if f[0] == "nflStatsFavors")
+        for g in doc["games"]:
+            if g.get("nflStatsFavors") and "nflStatsCorrect" not in g and _num(g.get("awayScore")) is not None:
+                graded = grade_named(g, g["nflStatsFavors"], _num(g["awayScore"]), _num(g["homeScore"]))
+                for key, out in zip(("correct", "pickReturn", "pickCover", "pickSpreadReturn"), fields[1:]):
+                    g[out] = graded[key]
+
+
 def backfill_lucky(session, date_str):
     """Rule 11 alone on a date's finished games (it went live 2026-12-06): a
     game with no pick gets one marked nflStatsBackfill; a pick already on the
@@ -619,6 +677,10 @@ def main():
     if "--backfill-lucky" in args:
         for date_str in [a for a in args if not a.startswith("--")]:
             backfill_lucky(session, date_str)
+        return
+    if "--backfill-leaky" in args:
+        for date_str in [a for a in args if not a.startswith("--")]:
+            backfill_rule(session, date_str, 12)
         return
     for date_str in args or [today_et_str()]:
         run_for_date(session, date_str)
