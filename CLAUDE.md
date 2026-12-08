@@ -714,6 +714,20 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   runs, plus `SP_CENTER` 2.4 (the raw adjustment averaged -2.4%). 2026 replay:
   correlation with runs scored .095 -> .112 (first half .072 -> .097, second
   .131 -> .132); best fifth of starters' opponents scored 3.78, worst 4.92.
+  Scheme matchup test (2026-12-08, the user's ask: can the kind of defense
+  tell when an offense will struggle?): nflverse FTN charting 2022-2026 (box
+  count, blitzers, rushers, play action, motion, screens, RPO, no-huddle,
+  shotgun; updated weekly in season) plus Next Gen participation 2022-2025
+  (man/zone, coverage shell, defensive personnel; released after the season,
+  so never live). Each offense's season-to-date EPA by situation, weighted by
+  how tonight's defense differs from what that offense has faced (and the
+  mirror for offense-chosen looks), weeks 5+, 1,920 team-games: it didn't
+  predict the offense's EPA beyond its season averages (r 0.00) or points
+  beyond the implied team total (r 0.03); fifths 43.5/49.2/54.2/49.1/54.0%
+  ATS (the low fifth p=0.01 but 2024 48-48, 2026 20-14: noise); game net vs
+  ATS r 0.05, sum vs totals r 0.01; coverage/personnel (not live) also 0.
+  Bad-vs-blitz offenses facing top-third blitz defenses scored +0.2 vs their
+  implied total, 101-102 ATS. Nothing added. Scripts: scratchpad scratch/.
   College (2026-11-19, the user's ask): NCAAB and CFB cards have the same
   matchup view and score (`dvpNcaab`/`dvpCfb`; `for_slate(..., sport)` in
   `lib/nba_dvp.py` / `lib/nfl_dvp.py`). `scripts/archive_college_player_box.py`
