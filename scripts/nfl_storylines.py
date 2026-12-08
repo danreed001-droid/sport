@@ -134,7 +134,7 @@ STORIES = {
     # follow-up (every venue was 24-19 on 2016-25 but 7-11 on 2010-15). WEAK; also
     # NFL Stats rule 12. Details in lib/nfl_leaky_lead.py.
     "leaky_lead": ("Leaky D behind a big lead", "fade", nfl_leaky_lead.BACKTEST,
-                   "a road team that led by 10+ at the half last game while allowing 6+ yards a play in that half, at a better-record team"),
+                   "a road team that led by 10+ at the half last game while allowing 150+ yards at 6+ a play in that half, at a better-record team"),
 }
 
 CODE = {"Arizona Cardinals": "ARI", "Atlanta Falcons": "ATL", "Baltimore Ravens": "BAL", "Buffalo Bills": "BUF",

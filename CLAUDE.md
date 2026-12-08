@@ -741,8 +741,10 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   the storyline bar (50+ games, p<0.05).
   **Storyline `leaky_lead`** (2026-12-08, the user's call: "add the road one
   as a storyline"; check in `lib/nfl_leaky_lead.py`): fade a ROAD team that
-  led by 10+ at the half of its last game while allowing 6+ yards a play in
-  that half, at a better-record team (neutral sites left out). Found on
+  led by 10+ at the half of its last game while allowing 150+ yards at 6+ a
+  play in that half (the 150-yard floor the user's call; no road case had
+  fewer, so the records don't change), at a better-record team (neutral sites
+  left out). Found on
   2016-25 7-4; the unseen 2010-15 (nflverse play-by-play fetched for this) went
   5-6, so 12-10 all in -- a coin flip on a tiny sample. The every-venue version
   (added first, the same day) was 24-19 on 2016-25 but 7-11 on 2010-15 and at

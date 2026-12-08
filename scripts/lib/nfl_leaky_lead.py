@@ -5,7 +5,7 @@
 The spot (2026-12-08, the user's ask after Eagles @ Cowboys 11-26: Dallas led
 28-10 at the half while Philadelphia gained 170 yards at 7.1 a play, then
 missed by 20.5 at Seattle): the ROAD team led by 10+ at the half of its last
-game while its defense allowed 6+ yards a play in that half, and tonight's home
+game while its defense allowed 150+ yards at 6+ a play in that half, and tonight's home
 team has the better record. Fade the road team.
 
 Backtest (nflverse play-by-play and closing spreads, regular seasons, 2020
@@ -28,6 +28,7 @@ from lib import store
 
 MIN_LEAD = 10
 MIN_YPP = 6.0
+MIN_YARDS = 150  # 2026-12-08, the user's call: a big half, not a few long plays (no road case had fewer)
 RAW = os.path.join(store.REPO_ROOT, "data", "raw")
 BACKTEST = (12, 10)  # for the fade, 2010-2025 without 2020
 
@@ -133,7 +134,7 @@ def check(session, date_str, g):
     if not tp > mp:
         return None
     fh = first_half_allowed(session, eid, opp)
-    if not fh or not fh[1] or fh[0] / fh[1] < MIN_YPP:
+    if not fh or not fh[1] or fh[0] < MIN_YARDS or fh[0] / fh[1] < MIN_YPP:
         return None
     fact = (f"{road} led {opp} by {lead:g} at the half last game ({d[5:]}, final {pf:g}-{pa:g}) but allowed {fh[0]:g} "
             f"yards on {fh[1]} plays ({fh[0] / fh[1]:.1f} a play) in that half, and now plays at {home} "
