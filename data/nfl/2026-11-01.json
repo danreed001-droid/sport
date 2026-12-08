@@ -589,6 +589,23 @@
           "unit": "ATS",
           "backfill": true,
           "result": "hit"
+        },
+        {
+          "weight": 0.5,
+          "live": "0-0",
+          "key": "leaky_lead",
+          "name": "Leaky D behind a big lead",
+          "team": "Tampa Bay Buccaneers",
+          "says": "fade",
+          "fact": "Tampa Bay Buccaneers led Carolina Panthers by 27 at the half last game but allowed 140 yards on 18 plays (7.8 a play) in that half; Atlanta Falcons (3-4) has a better record than Tampa Bay Buccaneers (2-5).",
+          "record": "24-19",
+          "pct": 55.8,
+          "leans": "Atlanta Falcons",
+          "leanPct": 55.8,
+          "against": false,
+          "unit": "ATS",
+          "backfill": true,
+          "result": "miss"
         }
       ]
     },
@@ -895,7 +912,26 @@
       "nflStatsCorrect": null,
       "nflStatsReturn": null,
       "nflStatsCover": true,
-      "nflStatsSpreadReturn": 86.96
+      "nflStatsSpreadReturn": 86.96,
+      "storylines": [
+        {
+          "weight": 0.5,
+          "live": "0-0",
+          "key": "leaky_lead",
+          "name": "Leaky D behind a big lead",
+          "team": "Miami Dolphins",
+          "says": "fade",
+          "fact": "Miami Dolphins led New York Jets by 14 at the half last game but allowed 114 yards on 17 plays (6.7 a play) in that half; New England Patriots (4-3) has a better record than Miami Dolphins (1-5).",
+          "record": "24-19",
+          "pct": 55.8,
+          "leans": "New England Patriots",
+          "leanPct": 55.8,
+          "against": false,
+          "unit": "ATS",
+          "backfill": true,
+          "result": "miss"
+        }
+      ]
     },
     {
       "altBlowoutCheck": "Neither team won its most recent game (both lost) \u2014 check not applicable.",

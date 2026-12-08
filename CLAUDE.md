@@ -738,7 +738,16 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   with the better record (the user's follow-up): 4-10 ATS (6+ yds/play, 14+
   lead), 5-11 (175+ yards), 21-27 (10+ lead); by era 2-6, 0-3, 2-1; worse-record
   opponents 47-55%. Same direction every cut but tiny and overlapping, under
-  the storyline bar (50+ games, p<0.05): watch list only.
+  the storyline bar (50+ games, p<0.05). Added anyway as a WEAK NFL storyline
+  at the user's call (key `leaky_lead`, "Leaky D behind a big lead", fade): led
+  by 10+ at the half last game while allowing 6+ yards a play in that half (the
+  largest sample), now vs a better-record team: 24-19 2016-2025 (p=0.5; 2016-19
+  13-9, 2021-23 7-7, 2024-25 4-3; on the road 7-4, at home vs better 17-18 at
+  10+). Live: halftime margin from the scoreboard's quarter scores (`h1` in
+  `team_log`), first-half yards/plays allowed from data/raw/team_box/nfl.json
+  (else the play-by-play, `first_half_allowed`). Backfilled 2026
+  (`--only=leaky_lead`): 3-2 (Panthers, Cowboys, Packers failed to cover; Dolphins,
+  Buccaneers covered). Not in the lean-size backtest.
   College (2026-11-19, the user's ask): NCAAB and CFB cards have the same
   matchup view and score (`dvpNcaab`/`dvpCfb`; `for_slate(..., sport)` in
   `lib/nba_dvp.py` / `lib/nfl_dvp.py`). `scripts/archive_college_player_box.py`

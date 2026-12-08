@@ -47,6 +47,7 @@ Usage: python scripts/nfl_storylines.py [--dry-run] [--include-final] [YYYY-MM-D
   --dry-run        print what fires, write nothing
   --include-final  (with --dry-run only) also evaluate games that have a score
 """
+import json
 import math
 import os
 import re
@@ -126,6 +127,16 @@ STORIES = {
     # Stats rule 11. Details in lib/nfl_lucky_fav.py.
     "lucky_fav": ("Lucky favorite", "fade", (19, 9),
                   "a road favorite that won 2+ of its last 3 while outgained, vs a healthy home underdog of 3+"),
+    # 2026-12-08, the user's ask after Eagles @ Cowboys 11-26 (Dallas led 28-10 at
+    # the half while Philadelphia gained 170 yards at 7.1 a play; Dallas then missed
+    # by 20.5 at Seattle): a team that led by 10+ at the half of its last game while
+    # its defense allowed 6+ yards a play in that half, now vs a better-record team.
+    # nflverse play-by-play 2016-2025 without 2020 (a shorter span than the rest):
+    # 24-19 for the fade (55.8%, p=0.5; 2016-19 13-9, 2021-23 7-7, 2024-25 4-3; on
+    # the road 7-4). Any opponent it's noise (24-30 ATS at 14+), and vs a worse team
+    # 47-55%. Under the storyline bar: WEAK, the user's call to add it.
+    "leaky_lead": ("Leaky D behind a big lead", "fade", (24, 19),
+                   "led by 10+ at the half last game while allowing 6+ yards a play in that half, now vs a better-record team"),
 }
 
 CODE = {"Arizona Cardinals": "ARI", "Atlanta Falcons": "ATL", "Baltimore Ravens": "BAL", "Buffalo Bills": "BUF",
@@ -233,7 +244,9 @@ WEAK = {'west_early', 'ot_short', 'west_night', 'every_quarter',
         # 2026-12-06 audit: each held in only one half of its seasons -- bye_rust
         # 2010-16 31-31, west_night 2017-25 26-24, hidden_gem 2017-25 24-26,
         # flag_help 2016-20 57-58.
-        'bye_rust', 'hidden_gem', 'flag_help'}
+        'bye_rust', 'hidden_gem', 'flag_help',
+        # 2026-12-08: 24-19, p=0.5 (see STORIES).
+        'leaky_lead'}
 
 
 def entry(key, team, opp, fact):
@@ -330,11 +343,12 @@ def team_log(games, team):
         known = len(mq) >= 3 and len(oq) >= 3 and None not in mq[:3] + oq[:3]
         q3 = sum(mq[:3]) - sum(oq[:3]) if known else None
         lead = max(sum(mq[:i]) - sum(oq[:i]) for i in (1, 2, 3)) if known else None
+        h1 = sum(mq[:2]) - sum(oq[:2]) if known else None
         known4 = len(mq) >= 4 and len(oq) >= 4 and None not in mq[:4] + oq[:4]
         qw = sum(1 for j in range(4) if mq[j] > oq[j]) if known4 else None
         out.append({"date": g["date"], "opp": g["away"] if h else g["home"], "venue": "N" if g["neutral"] else ("H" if h else "A"),
                     "final": g["final"] and pf is not None and pa is not None, "pf": pf, "pa": pa,
-                    "m": None if pf is None or pa is None else pf - pa, "ot": g["ot"], "q3": q3, "lead": lead, "qw": qw, "eid": g["eid"]})
+                    "m": None if pf is None or pa is None else pf - pa, "ot": g["ot"], "q3": q3, "lead": lead, "h1": h1, "qw": qw, "eid": g["eid"]})
     return out
 
 
@@ -388,6 +402,37 @@ def penalty_yards(session, eid):
             out = {}
         _PEN[eid] = out
     return _PEN[eid]
+
+
+_TEAM_BOX = {}
+
+
+def first_half_allowed(session, eid, opp):
+    """(yards, plays) `opp`'s offense had in the first half of a finished game:
+    scrimmage plays as in archive_team_box.py (no penalties, kneels, spikes or
+    two-point tries in the play count), from data/raw/team_box/nfl.json, else
+    ESPN's play-by-play. None when unknown."""
+    if str(eid).startswith("manual") or not eid:
+        return None
+    if not _TEAM_BOX:
+        try:
+            _TEAM_BOX.update(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data",
+                                                          "raw", "team_box", "nfl.json"))))
+        except (OSError, ValueError):
+            _TEAM_BOX["_none"] = {}
+    row = _TEAM_BOX.get(str(eid))
+    if row is None:
+        try:
+            import archive_team_box  # noqa: E402  (only when the saved copy lacks the game)
+            d = session.get(f"https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event={eid}", timeout=20).json()
+            row = archive_team_box.parse(d, "nfl") or {}
+        except Exception:  # noqa: BLE001
+            row = {}
+        _TEAM_BOX[str(eid)] = row
+    v = next((x for k, x in row.items() if k == opp or _same_team(k, opp)), None) if isinstance(row, dict) else None
+    if not v or len(v) < 5 or not isinstance(v[4], list) or len(v[4]) < 3:
+        return None
+    return v[2][0] + v[2][1], v[4][2][0] + v[4][2][1]
 
 
 def team_side(session, date_str, week, team, opp, is_home, prior, oprior, nxt, line, kick, slate_qb):
@@ -477,6 +522,14 @@ def team_side(session, date_str, week, team, opp, is_home, prior, oprior, nxt, l
                 out.append(entry("flag_help", team, opp, f"{team} beat {last['opp']} {last['pf']:g}-{last['pa']:g} last game while "
                                                          f"{last['opp']} was penalized {theirs[0]} times for {theirs[1]} yards "
                                                          f"(to {mine[0]} for {mine[1]})."))
+    if (last and last["final"] and last.get("h1") is not None and last["h1"] >= 10 and oprior
+            and win_pct(oprior) > win_pct(prior)):
+        fh = first_half_allowed(session, last["eid"], last["opp"])
+        if fh and fh[1] and fh[0] / fh[1] >= 6:
+            out.append(entry("leaky_lead", team, opp, f"{team} led {last['opp']} by {last['h1']:g} at the half last game "
+                                                      f"but allowed {fh[0]:g} yards on {fh[1]} plays ({fh[0] / fh[1]:.1f} a play) "
+                                                      f"in that half; {opp} ({record(oprior)}) has a better record than "
+                                                      f"{team} ({record(prior)})."))
     if (is_home and week is not None and week >= 14 and prior and oprior and win_pct(prior) <= 0.35
             and win_pct(oprior) >= 0.6):
         out.append(entry("spoiler", team, opp, f"Week {week}: {team} ({record(prior)}) hosts {opp} ({record(oprior)})."))
