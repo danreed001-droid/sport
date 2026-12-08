@@ -2,7 +2,7 @@
   "date": "2026-12-07",
   "weekday": "Monday",
   "sport": "nfl",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-07T13:21:44Z",
   "games": [
     {
@@ -33,7 +33,7 @@
       "awayPDpg": -0.175,
       "awayQB": "Dak Prescott",
       "awayQBRating": 101.6,
-      "awayScore": null,
+      "awayScore": 10.0,
       "awaySpread": 6.5,
       "awaySpreadOdds": -105,
       "awayYPP": 5.8,
@@ -47,7 +47,7 @@
       "homePDpg": 7.665,
       "homeQB": "Sam Darnold",
       "homeQBRating": 80.3,
-      "homeScore": null,
+      "homeScore": 36.0,
       "homeSpread": -6.5,
       "homeSpreadOdds": -112,
       "homeYPP": 5.3,
@@ -114,7 +114,8 @@
           "says": "fade",
           "team": "Seattle Seahawks",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         }
       ],
       "thirdConfidence": "lean",
@@ -205,7 +206,16 @@
           }
         ],
         "home": []
-      }
+      },
+      "altTrendCorrect": true,
+      "altTrendReturn": 33.44,
+      "altTrendCover": true,
+      "altTrendSpreadReturn": 89.29,
+      "altBlowoutCorrect": null,
+      "altBlowoutReturn": null,
+      "altBlowoutCover": null,
+      "altBlowoutSpreadReturn": null
     }
-  ]
+  ],
+  "scoredAt": "2026-12-08T04:44:59.560479+00:00"
 }
