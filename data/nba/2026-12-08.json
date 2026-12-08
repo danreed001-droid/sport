@@ -79,11 +79,11 @@
           ]
         },
         "public": {
-          "betsHome": 51,
-          "moneyHome": 45,
+          "betsHome": 50,
+          "moneyHome": 46,
           "rlm": null
         },
-        "checked": "2026-12-08T17:58:14+00:00"
+        "checked": "2026-12-08T18:53:58+00:00"
       },
       "netRtgGap": 17.24,
       "pick": null,
@@ -227,9 +227,9 @@
       "awaySpreadOdds": -108,
       "confidence": "skip",
       "correct": null,
-      "gameTotal": 219.5,
-      "gameTotalOverOdds": -113,
-      "gameTotalUnderOdds": -107,
+      "gameTotal": 217.5,
+      "gameTotalOverOdds": -109,
+      "gameTotalUnderOdds": -111,
       "home": "Memphis Grizzlies",
       "homeMoneyline": 283,
       "homeNetRtg": 7.5,
@@ -239,42 +239,43 @@
       "homeSpreadOdds": -112,
       "injuries": {
         "away": {
-          "5101845": "out",
-          "6440": "out"
+          "3064560": "out",
+          "6440": "out",
+          "5101845": "out"
         },
         "home": {
-          "2991070": "out",
-          "4065733": "day-to-day",
-          "4431785": "out",
+          "4065733": "out",
           "4903027": "day-to-day",
+          "2991070": "out",
+          "4431785": "out",
           "5041935": "out"
         }
       },
       "lineMove": {
         "spread": [
           7.5,
-          8.5
+          9.5
         ],
         "total": [
           215.5,
-          219.5
+          217.5
         ],
         "ml": {
           "home": [
             234.0,
-            null
+            312.0
           ],
           "away": [
             -287.0,
-            null
+            -395.0
           ]
         },
         "public": {
-          "betsHome": 44,
-          "moneyHome": 46,
+          "betsHome": 43,
+          "moneyHome": 42,
           "rlm": null
         },
-        "checked": "2026-12-08T17:58:14+00:00"
+        "checked": "2026-12-08T18:53:58+00:00"
       },
       "netRtgGap": 13.79,
       "pick": null,
@@ -284,88 +285,20 @@
       "skipReason": "netrtg-gap",
       "skipped": true,
       "starterOut": {
+        "checked": "2026-12-08T18:53:58+00:00",
+        "line": {
+          "open": 7.5,
+          "now": 9.5
+        },
         "away": [],
-        "checked": "2026-12-08T05:40:44+00:00",
         "home": [
           {
-            "avg": [
-              16,
-              30.8,
-              16.6,
-              9.2,
-              5.3,
-              1.8
-            ],
-            "gainers": [
-              {
-                "player": "Kris Murray",
-                "pos": "SF",
-                "with": [
-                  12,
-                  10.1,
-                  1.4,
-                  1.4,
-                  0.7,
-                  0.2
-                ],
-                "without": [
-                  8,
-                  28.1,
-                  8.0,
-                  4.4,
-                  2.0,
-                  0.6
-                ]
-              },
-              {
-                "player": "Taylor Hendricks",
-                "pos": "PF",
-                "with": [
-                  11,
-                  13.9,
-                  8.7,
-                  3.4,
-                  0.9,
-                  0.8
-                ],
-                "without": [
-                  8,
-                  22.8,
-                  8.4,
-                  4.0,
-                  0.8,
-                  1.4
-                ]
-              },
-              {
-                "player": "Jahmai Mashack",
-                "pos": "SG",
-                "with": [
-                  6,
-                  8.5,
-                  0.8,
-                  0.8,
-                  1.7,
-                  0.2
-                ],
-                "without": [
-                  6,
-                  16.0,
-                  1.3,
-                  2.5,
-                  1.0,
-                  0.2
-                ]
-              }
-            ],
-            "lastGame": false,
-            "missed": 8,
+            "player": "Ty Jerome",
+            "pos": "PG",
+            "status": "Out",
             "out": true,
-            "player": "Cameron Boozer",
-            "pos": "SF",
-            "status": "Out"
-          },
-          {
+            "lastGame": true,
+            "missed": 0,
             "avg": [
               19,
               29.2,
@@ -435,15 +368,93 @@
                   0.2
                 ]
               }
-            ],
-            "lastGame": true,
-            "missed": 0,
-            "out": false,
-            "player": "Ty Jerome",
-            "pos": "PG",
-            "status": "Day-To-Day"
+            ]
           },
           {
+            "player": "Cameron Boozer",
+            "pos": "SF",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 8,
+            "avg": [
+              16,
+              30.8,
+              16.6,
+              9.2,
+              5.3,
+              1.8
+            ],
+            "gainers": [
+              {
+                "player": "Kris Murray",
+                "pos": "SF",
+                "with": [
+                  12,
+                  10.1,
+                  1.4,
+                  1.4,
+                  0.7,
+                  0.2
+                ],
+                "without": [
+                  8,
+                  28.1,
+                  8.0,
+                  4.4,
+                  2.0,
+                  0.6
+                ]
+              },
+              {
+                "player": "Taylor Hendricks",
+                "pos": "PF",
+                "with": [
+                  11,
+                  13.9,
+                  8.7,
+                  3.4,
+                  0.9,
+                  0.8
+                ],
+                "without": [
+                  8,
+                  22.8,
+                  8.4,
+                  4.0,
+                  0.8,
+                  1.4
+                ]
+              },
+              {
+                "player": "Jahmai Mashack",
+                "pos": "SG",
+                "with": [
+                  6,
+                  8.5,
+                  0.8,
+                  0.8,
+                  1.7,
+                  0.2
+                ],
+                "without": [
+                  6,
+                  16.0,
+                  1.3,
+                  2.5,
+                  1.0,
+                  0.2
+                ]
+              }
+            ]
+          },
+          {
+            "player": "Cedric Coward",
+            "pos": "SF",
+            "status": "Day-To-Day",
+            "out": false,
+            "lastGame": true,
+            "missed": 0,
             "avg": [
               23,
               28.9,
@@ -513,19 +524,9 @@
                   0.0
                 ]
               }
-            ],
-            "lastGame": true,
-            "missed": 0,
-            "out": false,
-            "player": "Cedric Coward",
-            "pos": "SF",
-            "status": "Day-To-Day"
+            ]
           }
-        ],
-        "line": {
-          "now": 8.5,
-          "open": 7.5
-        }
+        ]
       },
       "statLines": [
         "PD/g +10.4 (San Antonio) vs +7.3 (Memphis), 2026-27 season-to-date",
@@ -536,8 +537,12 @@
       "statsCheck": "Rule 71: Fading Memphis Grizzlies: first home game after a 3-game road trip that ended at Portland Trail Blazers, 2 time zones west, 2 days off -- 62.0% ATS, 80-49 (2021-22 to 2025-26; 2018-19 not replayed); every season positive (2021-22 12-10); 2024-now 36-16; 3+ days off 9-10 left out.",
       "statsFavors": "San Antonio Spurs",
       "statsLine": {
-        "homeSpread": 8.5,
-        "awaySpread": -8.5
+        "homeSpread": 9.5,
+        "awaySpread": -9.5,
+        "homeSpreadOdds": -110,
+        "awaySpreadOdds": -110,
+        "homeMoneyline": 312,
+        "awayMoneyline": -395
       },
       "statsRules": [
         {
@@ -547,53 +552,53 @@
           "detail": "Fading Memphis Grizzlies: first home game after a 3-game road trip that ended at Portland Trail Blazers, 2 time zones west, 2 days off -- 62.0% ATS, 80-49 (2021-22 to 2025-26; 2018-19 not replayed); every season positive (2021-22 12-10); 2024-now 36-16; 3+ days off 9-10 left out."
         }
       ],
-      "statsSpread": 8.5,
+      "statsSpread": 9.5,
       "storylines": [
         {
-          "against": false,
-          "fact": "Memphis Grizzlies (16-8) is 2-3 in its last five; San Antonio Spurs is 4-1.",
-          "key": "sleeping_giant",
-          "leanPct": 53.1,
-          "leans": "Memphis Grizzlies",
+          "weight": 1,
           "live": "7-5",
+          "key": "sleeping_giant",
           "name": "The sleeping giant",
-          "pct": 53.1,
+          "team": "Memphis Grizzlies",
+          "says": "back",
+          "fact": "Memphis Grizzlies (16-8) is 2-3 in its last five; San Antonio Spurs is 4-1.",
           "record": "163-144",
-          "says": "back",
-          "team": "Memphis Grizzlies",
-          "weight": 1
+          "pct": 53.1,
+          "leans": "Memphis Grizzlies",
+          "leanPct": 53.1,
+          "against": false
         },
         {
-          "against": false,
-          "fact": "Memphis Grizzlies held Portland Trail Blazers to 88 and Detroit Pistons to 97, 20.2 under the league's 112.7 a game, and is at home.",
-          "key": "lockdown",
-          "leanPct": 53.6,
-          "leans": "Memphis Grizzlies",
+          "weight": 1,
           "live": "20-32",
+          "key": "lockdown",
           "name": "Lockdown at home",
-          "pct": 53.6,
-          "record": "811-703",
-          "says": "back",
           "team": "Memphis Grizzlies",
-          "weight": 1
+          "says": "back",
+          "fact": "Memphis Grizzlies held Portland Trail Blazers to 88 and Detroit Pistons to 97, 20.2 under the league's 112.7 a game, and is at home.",
+          "record": "811-703",
+          "pct": 53.6,
+          "leans": "Memphis Grizzlies",
+          "leanPct": 53.6,
+          "against": false
         },
         {
-          "against": false,
-          "fact": "San Antonio Spurs is a -8.5 favorite but has covered 9 of 24 this season.",
-          "key": "emperor",
-          "leanPct": 53.8,
-          "leans": "Memphis Grizzlies",
+          "weight": 1,
           "live": "11-7",
+          "key": "emperor",
           "name": "The emperor's new clothes",
-          "pct": 53.8,
-          "record": "164-141",
-          "says": "fade",
           "team": "San Antonio Spurs",
-          "weight": 1
+          "says": "fade",
+          "fact": "San Antonio Spurs is a -9.5 favorite but has covered 9 of 24 this season.",
+          "record": "164-141",
+          "pct": 53.8,
+          "leans": "Memphis Grizzlies",
+          "leanPct": 53.8,
+          "against": false
         }
       ],
       "time": "9:30 PM ET",
-      "totalsLine": 219.5
+      "totalsLine": 217.5
     }
   ]
 }
