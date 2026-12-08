@@ -13,8 +13,8 @@
     {
       "altCategoryTally": "4-0",
       "altConfidence": "lean",
-      "altCorrect": null,
-      "altCover": null,
+      "altCorrect": true,
+      "altCover": true,
       "altPick": "Indiana Hoosiers",
       "altReasons": [
         "Scoring margin: Indiana PD/g +20.4 vs Iowa +19.9 \u2014 favors Indiana (thin edge)",
@@ -27,14 +27,14 @@
         "Market: line is Iowa -1.5 across major books; no public betting-split data available for this game \u2014 neutral",
         "Matchup splits: no specific verifiable unit-vs-unit mismatch found \u2014 neutral"
       ],
-      "altReturn": null,
-      "altSpreadReturn": null,
+      "altReturn": 110.0,
+      "altSpreadReturn": 90.91,
       "auditNote": "Iowa's Jirak and McKeever are both questionable, so Injuries/Lineup favors Indiana at double weight and the Second Opinion moves from a 2-0 pass to a 4-0 Indiana lean; KenPom efficiency figures corrected, off-gap skip unchanged.",
       "away": "Indiana Hoosiers",
       "awayMoneyline": 110,
       "awayPDpg": 20.4,
       "awayRank": 19,
-      "awayScore": null,
+      "awayScore": 91.0,
       "awaySpread": 1.5,
       "awaySpreadOdds": null,
       "confidence": "skip",
@@ -46,7 +46,7 @@
       "homeMoneyline": -132,
       "homePDpg": 19.9,
       "homeRank": null,
-      "homeScore": null,
+      "homeScore": 71.0,
       "homeSpread": -1.5,
       "homeSpreadOdds": null,
       "lineMove": {
@@ -97,7 +97,8 @@
           "leans": "Iowa Hawkeyes",
           "leanPct": 54.4,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -112,7 +113,8 @@
           "leans": "Iowa Hawkeyes",
           "leanPct": 53.3,
           "against": true,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -127,7 +129,8 @@
           "leans": "Iowa Hawkeyes",
           "leanPct": 53.7,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -142,7 +145,8 @@
           "leans": "Indiana Hoosiers",
           "leanPct": 52.1,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -157,10 +161,20 @@
           "leans": "Iowa Hawkeyes",
           "leanPct": 53.0,
           "against": true,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "hit"
         }
       ],
-      "time": "7:00 PM ET"
+      "time": "7:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "altCorrect",
+        "altCover",
+        "altReturn",
+        "altSpreadReturn",
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "0-2",
