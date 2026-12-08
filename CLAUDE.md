@@ -734,7 +734,11 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   yards a play in that half, next week (NFL 2016-2026 without 2020): 24-30 ATS,
   allowed +1.9 vs the implied total, but 2016-19 13-12 and 2024-26 7-6 (2021-23
   4-12 is all of it); 175+/200+ first-half yards and a 10+ lead 49-52%. Noise;
-  nothing added (Dallas itself missed by 20.5 the next week).
+  nothing added (Dallas itself missed by 20.5 the next week). Next opponent
+  with the better record (the user's follow-up): 4-10 ATS (6+ yds/play, 14+
+  lead), 5-11 (175+ yards), 21-27 (10+ lead); by era 2-6, 0-3, 2-1; worse-record
+  opponents 47-55%. Same direction every cut but tiny and overlapping, under
+  the storyline bar (50+ games, p<0.05): watch list only.
   College (2026-11-19, the user's ask): NCAAB and CFB cards have the same
   matchup view and score (`dvpNcaab`/`dvpCfb`; `for_slate(..., sport)` in
   `lib/nba_dvp.py` / `lib/nfl_dvp.py`). `scripts/archive_college_player_box.py`
