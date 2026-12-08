@@ -739,23 +739,21 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   lead), 5-11 (175+ yards), 21-27 (10+ lead); by era 2-6, 0-3, 2-1; worse-record
   opponents 47-55%. Same direction every cut but tiny and overlapping, under
   the storyline bar (50+ games, p<0.05).
-  **Storyline `leaky_lead` + NFL Stats rule 12** (2026-12-08, the user's call:
-  "add the road one as a storyline ... and also NFL Stats"; one check,
-  `lib/nfl_leaky_lead.py`): fade a ROAD team that led by 10+ at the half of
-  its last game while allowing 6+ yards a play in that half, at a better-record
-  team (neutral sites left out). Found on 2016-25 7-4; the unseen 2010-15
-  (nflverse play-by-play fetched for this) went 5-6, so 12-10 all in -- a coin
-  flip on a tiny sample, on trial. The every-venue version (added first, the
-  same day) was 24-19 on 2016-25 but 7-11 on 2010-15 and at home 20-22, so the
-  storyline is road-only now (its home entries removed). Live: quarter scores
-  and records from data/raw/schedule/nfl.json, first-half yards/plays allowed
-  from data/raw/team_box/nfl.json (else the play-by-play). Storyline WEAK
-  (half weight). Rule 12, like 11, is only added before kickoff. Backfilled
-  2026 (`nfl_storylines.py --only=leaky_lead`, `nfl_stats_signals.py
-  --backfill-leaky DATE...`): storyline 2-0 (Panthers at Minnesota 12-06,
-  Cowboys at Seattle 12-07); rule 12 on Seattle 12-07 (won), Panthers @
-  Vikings left alone (NFL Stats already had Carolina). Not in the lean-size or
-  stacked backtests.
+  **Storyline `leaky_lead`** (2026-12-08, the user's call: "add the road one
+  as a storyline"; check in `lib/nfl_leaky_lead.py`): fade a ROAD team that
+  led by 10+ at the half of its last game while allowing 6+ yards a play in
+  that half, at a better-record team (neutral sites left out). Found on
+  2016-25 7-4; the unseen 2010-15 (nflverse play-by-play fetched for this) went
+  5-6, so 12-10 all in -- a coin flip on a tiny sample. The every-venue version
+  (added first, the same day) was 24-19 on 2016-25 but 7-11 on 2010-15 and at
+  home 20-22, so it's road-only (its home entries removed). Live: quarter
+  scores and records from data/raw/schedule/nfl.json, first-half yards/plays
+  allowed from data/raw/team_box/nfl.json (else the play-by-play). WEAK (half
+  weight). Backfilled 2026 (`nfl_storylines.py --only=leaky_lead`): 2-0
+  (Panthers at Minnesota 12-06, Cowboys at Seattle 12-07). It was also NFL
+  Stats rule 12 for a few hours the same day; the user had it removed (the
+  12-07 Seattle pick it added was taken off; the number isn't reused). Not in
+  the lean-size backtest.
   College (2026-11-19, the user's ask): NCAAB and CFB cards have the same
   matchup view and score (`dvpNcaab`/`dvpCfb`; `for_slate(..., sport)` in
   `lib/nba_dvp.py` / `lib/nfl_dvp.py`). `scripts/archive_college_player_box.py`

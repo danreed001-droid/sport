@@ -19,7 +19,6 @@ RULE_NAMES = {
     9: "Fade a team after a game with both a 100-yard rusher and a 350-yard passer",
     10: "Bet on the ATS record catching up: back a winning team covering under 40%, fade a losing team covering 60%+ (on trial)",
     11: "Back a healthy home underdog of 3+ vs. a favorite that won 2 of its last 3 while outgained (lucky favorite)",
-    12: "Fade a road team that led by 10+ at the half last game while allowing 6+ yards a play in that half, at a better-record team (on trial)",
 }
 # 2026-12-06 audit (nflverse closing lines and play-by-play, 2010-2025
 # without 2020): rules 1, 2, 4, 5, 6 and 10 were about break-even on the
@@ -36,8 +35,9 @@ RULE_BACKTEST = {
     9: "83.3% ATS, n=24 (2017-2025); 2017-21 14-4, 2022-25 6-0; no losing season (small sample)",
     10: "57.5% ATS, 154-114 (2010-2025 without 2020: back side 63-48, fade side 91-66 with 7+ games with a line); 2010-16 60-51 -- failed the seasons before it was found in the 2026-12-06 audit (on trial)",
     11: "67.9% ATS, 19-9 (2016-2025 without 2020); 2016-19 9-6, 2021-25 10-3; found after looking (the user's call, on trial)",
-    12: "54.5% ATS, 12-10 (2010-2025 without 2020); found on 2016-25 7-4, the unseen 2010-15 5-6 -- a coin flip on a tiny sample (the user's call, on trial)",
 }
+# Rule 12 ("leaky D behind a big lead") was here for one day, 2026-12-08: the
+# user moved it to a storyline only. Its number isn't reused.
 # A pick two or more rules agree on ("stacked"). 2026-12-06 audit: replayed
 # with the rules as they now fire on 2010-2025 without 2020 (rule 11 from 2016:
 # no injury data before), a game with rules on both sides left out as live.
