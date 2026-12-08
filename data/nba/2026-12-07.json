@@ -2,7 +2,7 @@
   "date": "2026-12-07",
   "weekday": "Monday",
   "sport": "nba",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-07T16:20:00Z",
   "auditChanges": [
     "NBA Heat @ Pacers: Ledger skip -> Miami Heat lean (Miami NetRtg ranks 11th at +1.54, not 13th; gap 34.48 clears 30).",
@@ -232,20 +232,7 @@
       "statsCorrect": false,
       "statsReturn": -100.0,
       "statsCover": false,
-      "statsSpreadReturn": -100.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickCover",
-        "pickReturn",
-        "pickSpreadReturn",
-        "statsCorrect",
-        "statsCover",
-        "statsReturn",
-        "statsSpreadReturn"
-      ]
+      "statsSpreadReturn": -100.0
     },
     {
       "altCategoryTally": "1-3",
@@ -271,11 +258,11 @@
       "awayMoneyline": 200,
       "awayNetRtg": -8.46,
       "awayPDpg": -8.1,
-      "awayScore": null,
+      "awayScore": 111.0,
       "awaySpread": 6,
       "awaySpreadOdds": -110,
       "confidence": "solid",
-      "correct": null,
+      "correct": true,
       "gameTotal": 207.5,
       "gameTotalOverOdds": -108,
       "gameTotalUnderOdds": -112,
@@ -283,7 +270,7 @@
       "homeMoneyline": -245,
       "homeNetRtg": 0.58,
       "homePDpg": 0.9,
-      "homeScore": null,
+      "homeScore": 117.0,
       "homeSpread": -6,
       "homeSpreadOdds": -110,
       "injuries": {
@@ -325,8 +312,8 @@
       "netRtgGap": 48.27,
       "pick": "Toronto Raptors",
       "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickReturn": 40.82,
+      "pickSpreadReturn": 0.0,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -458,7 +445,7 @@
       "awayMoneyline": 148,
       "awayNetRtg": -7.76,
       "awayPDpg": -7.62,
-      "awayScore": null,
+      "awayScore": 118.0,
       "awaySpread": 3.5,
       "awaySpreadOdds": 100,
       "confidence": "skip",
@@ -470,7 +457,7 @@
       "homeMoneyline": -148,
       "homeNetRtg": -5.21,
       "homePDpg": -5.52,
-      "homeScore": null,
+      "homeScore": 91.0,
       "homeSpread": -3.5,
       "homeSpreadOdds": 100,
       "injuries": {
@@ -881,11 +868,11 @@
       "awayMoneyline": -150,
       "awayNetRtg": -0.86,
       "awayPDpg": -0.9,
-      "awayScore": null,
+      "awayScore": 120.0,
       "awaySpread": -3,
       "awaySpreadOdds": -110,
       "confidence": "lean",
-      "correct": null,
+      "correct": true,
       "gameTotal": 234.5,
       "gameTotalOverOdds": -105,
       "gameTotalUnderOdds": -115,
@@ -893,7 +880,7 @@
       "homeMoneyline": 125,
       "homeNetRtg": -6.78,
       "homePDpg": -6.61,
-      "homeScore": null,
+      "homeScore": 119.0,
       "homeSpread": 3,
       "homeSpreadOdds": -110,
       "injuries": {
@@ -937,9 +924,9 @@
       },
       "netRtgGap": 31.03,
       "pick": "Golden State Warriors",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": false,
+      "pickReturn": 66.67,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "statLines": [
@@ -959,5 +946,6 @@
       "time": "8:00 PM ET",
       "totalsLine": 234.5
     }
-  ]
+  ],
+  "scoredAt": "2026-12-08T03:50:04.342229+00:00"
 }
