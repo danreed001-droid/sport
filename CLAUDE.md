@@ -728,6 +728,13 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   ATS r 0.05, sum vs totals r 0.01; coverage/personnel (not live) also 0.
   Bad-vs-blitz offenses facing top-third blitz defenses scored +0.2 vs their
   implied total, 101-102 ATS. Nothing added. Scripts: scratchpad scratch/.
+  Leaky D behind a big lead (2026-12-08, the user's ask after Eagles @ Cowboys
+  11-26: Dallas led 28-10 at the half while Philadelphia gained 170 yards at
+  7.1 a play): a defense whose team led by 14+ at the half while allowing 6+
+  yards a play in that half, next week (NFL 2016-2026 without 2020): 24-30 ATS,
+  allowed +1.9 vs the implied total, but 2016-19 13-12 and 2024-26 7-6 (2021-23
+  4-12 is all of it); 175+/200+ first-half yards and a 10+ lead 49-52%. Noise;
+  nothing added (Dallas itself missed by 20.5 the next week).
   College (2026-11-19, the user's ask): NCAAB and CFB cards have the same
   matchup view and score (`dvpNcaab`/`dvpCfb`; `for_slate(..., sport)` in
   `lib/nba_dvp.py` / `lib/nfl_dvp.py`). `scripts/archive_college_player_box.py`
