@@ -2,7 +2,7 @@
   "date": "2026-12-08",
   "weekday": "Tuesday",
   "sport": "nba",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-08T16:22:11Z",
   "auditChanges": [
     "Celtics @ Hawks: injury lists corrected (Tatum, Vucevic available; Hawks without Dort, McCollum, Veesaar, Gueye, Newell); Second Opinion re-tallied 4-2 Boston, Atlanta strong -> pass.",
@@ -196,12 +196,7 @@
       },
       "statsSpread": 5.5,
       "time": "7:00 PM ET",
-      "totalsLine": 217.5,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "totalsLine": 217.5
     },
     {
       "altCategoryTally": "3-1",
@@ -227,7 +222,7 @@
       "awayMoneyline": -354,
       "awayNetRtg": 10.5,
       "awayPDpg": 10.4,
-      "awayScore": null,
+      "awayScore": 109.0,
       "awaySpread": -8.5,
       "awaySpreadOdds": -108,
       "confidence": "skip",
@@ -239,7 +234,7 @@
       "homeMoneyline": 283,
       "homeNetRtg": 7.5,
       "homePDpg": 7.3,
-      "homeScore": null,
+      "homeScore": 91.0,
       "homeSpread": 8.5,
       "homeSpreadOdds": -112,
       "injuries": {
@@ -493,7 +488,8 @@
           "pct": 53.1,
           "leans": "Memphis Grizzlies",
           "leanPct": 53.1,
-          "against": false
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -507,7 +503,8 @@
           "pct": 53.6,
           "leans": "Memphis Grizzlies",
           "leanPct": 53.6,
-          "against": false
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -521,11 +518,17 @@
           "pct": 53.8,
           "leans": "Memphis Grizzlies",
           "leanPct": 53.8,
-          "against": false
+          "against": false,
+          "result": "miss"
         }
       ],
       "time": "9:30 PM ET",
-      "totalsLine": 218.5
+      "totalsLine": 218.5,
+      "statsCorrect": true,
+      "statsReturn": 25.32,
+      "statsCover": true,
+      "statsSpreadReturn": 90.91
     }
-  ]
+  ],
+  "scoredAt": "2026-12-09T05:48:05.609887+00:00"
 }
