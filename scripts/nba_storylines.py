@@ -160,6 +160,19 @@ STORIES = {
     "close_call": ("Close call", "fade", (577, 460), "won its last game by 3 or fewer or in overtime, 0-2 days off"),
     "lockdown": ("Lockdown at home", "back", (791, 671),
                  "home team whose last two opponents scored 7+ under the league average (points a game, season to date)"),
+    # 2026-12-09, the user's call, from Magic @ Pistons 11-29 (Detroit won the first meeting 104-86 with the boards
+    # even, 42-41; Orlando then out-rebounded Washington 52-37, Detroit was out-rebounded 49-52 by Milwaukee, and
+    # Orlando won the rematch 108-101 as a 3.5-point underdog, 51-31 on the boards). A team that lost the last
+    # meeting this season (not its last game), won the boards by 10+ in its last game, while tonight's opponent
+    # lost the boards in its own last game: 170-131 (56.5%), 2018-19 and 2021-22 to 2025-26, both teams 8+
+    # games; every season but 2024-25 (21-23) positive; home 56%, road 58%, favorite 56%, underdog 58%. The
+    # same with the opponent out-rebounded by 10+ too: 60-41. It needs the lost meeting (the same rebounding
+    # edges in any game: 51.8%), and the boards being even in that meeting adds nothing (it was the user's first
+    # idea: 70-82). Rebounds were one of 11 stats tried (assists did about as well; turnovers, threes and free
+    # throws nothing), so it's WEAK (half weight). Rebounds: players' rebounds summed (BoxCache).
+    "board_revenge": ("Board revenge", "back", (170, 131),
+                      "lost the last meeting this season, then won the boards by 10+ in its last game while tonight's "
+                      "opponent lost the boards in its own last game"),
 }
 
 
@@ -178,7 +191,7 @@ STRONG = {'escape', 'jet_lag'}
 # Storylines counted as half a point (2026-11-13): their record doesn't hold
 # up in both halves of the seasons, or the same idea went the other way in
 # another sport.
-WEAK = {'body_clock', 'letdown', 'fat_happy', 'prodigal', 'steady'}  # last four: 2026-12-06 audit
+WEAK = {'body_clock', 'letdown', 'fat_happy', 'prodigal', 'steady', 'board_revenge'}  # letdown..steady: 2026-12-06 audit
 
 
 def entry(key, team, opp, fact):
@@ -313,6 +326,16 @@ def top_scorers(points, games, date_str, n=5):
     return ranked[:n] if len(ranked) >= n else None
 
 
+def reb_margin(points, g, team):
+    """Rebounds minus the opponent's in game g (players' rebounds summed), or None."""
+    if str(g.get("event_id", "")).startswith("manual-"):
+        return None
+    reb = points._entry(g["event_id"]).get("reb") or {}
+    mine = next((v for k, v in reb.items() if _same_team(k, team)), None)
+    theirs = next((v for k, v in reb.items() if not _same_team(k, team)), None)
+    return None if mine is None or theirs is None or len(reb) != 2 else mine - theirs
+
+
 def league_ppg(by_team, date_str):
     """League points per team-game this season before date_str (None under 40 team-games)."""
     s0 = ns.season_start(date_str)
@@ -349,6 +372,14 @@ def team_side(session, points, q_cache, date_str, team, opp, is_home, prior, opp
         if margin <= -25 and days > 30:  # 31+ days ago: 2026-12-06 audit
             out.append(entry("payback", team, opp, f"{team} lost the last meeting {m['team_score']:g}-{m['opp_score']:g} "
                                                    f"({m['date']})."))
+        if margin < 0 and m["event_id"] != last["event_id"]:
+            mr = reb_margin(points, last, team)
+            olast = opp_prior[-1]
+            orr = reb_margin(points, olast, opp) if mr is not None and mr >= 10 else None
+            if orr is not None and orr < 0:
+                out.append(entry("board_revenge", team, opp,
+                                 f"{team} lost to {opp} {m['team_score']:g}-{m['opp_score']:g} ({m['date']}), then won the boards "
+                                 f"by {mr:g} vs {last['opp']} last game; {opp} lost them by {-orr:g} to {olast['opp']} in its last game."))
     if t["streak"] >= 5 and t["close_w10"] >= 3 and rest <= 2:  # 0-1 days off: 2026-12-06 audit
         out.append(entry("running_fumes", team, opp, f"{team} has won {t['streak']} straight, {t['close_w10']} of its last 10 "
                                                      f"by 5 or fewer."))

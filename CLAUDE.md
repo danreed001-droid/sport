@@ -1040,6 +1040,22 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   Pairing it with a road team that won on hot threes added nothing. Backfilled
   for 2026-27 (`--only=lockdown`; Nov 22 added before that slate was graded):
   8-17 on the season's graded games at backfill.
+  "Board revenge" (NBA, key `board_revenge`, 2026-12-09, the user's call, from
+  Magic @ Pistons 11-29: Detroit won the first meeting 104-86 with the boards even,
+  Orlando then out-rebounded Washington 52-37 while Detroit was out-rebounded 49-52
+  by Milwaukee, and Orlando won the rematch 108-101 as a 3.5-point dog, 51-31 on the
+  boards): back a team that lost the last meeting this season (not its last game),
+  won the boards by 10+ in its last game, while tonight's opponent lost the boards
+  in its own last game (`reb_margin`: players' rebounds summed, BoxCache). 170-131
+  (56.5%), 2018-19 and 2021-22 to 2025-26, both teams 8+ games; every season but
+  2024-25 (21-23) positive; home/road and favorite/underdog all 56-58%; opponent
+  out-rebounded by 10+ too 60-41. It needs the lost meeting (the same edges in any
+  game 51.8%); the boards being even in that meeting (the user's first idea) went
+  70-82. One of 11 stats tried (assists about as good; turnovers, threes, free
+  throws nothing), so WEAK (half weight). Backfilled 2026-27 (`--only=board_revenge`):
+  4-1 (11-14 Heat, 11-18 Jazz, 11-25 Rockets, 11-29 Magic hit; 11-28 Hornets miss).
+  Same study: money % 5/7/10+ over bet % (Action Network, NBA 2023-24 on, NCAAB
+  2024-25 on, NFL 2023 on) was 49-53% ATS everywhere; nothing added.
   "The numbers say under" (CFB, key `model_under`, 2026-12-06, the user's ask
   after the Poisson study): the first TOTALS storyline. A points-based Poisson
   model of this season's FBS scoring (`poisson_total` in cfb_storylines.py,
