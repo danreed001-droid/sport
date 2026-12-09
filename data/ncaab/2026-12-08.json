@@ -2,7 +2,7 @@
   "date": "2026-12-08",
   "weekday": "Tuesday",
   "sport": "ncaab",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-08T16:22:11Z",
   "auditChanges": [
     "All 10 games: PD/g and offense ranks corrected to the Ledger's 50/50 early-season blend (Sports Reference, 12/8); every screen, pick and tier recomputes unchanged.",
@@ -103,12 +103,7 @@
           "result": "hit"
         }
       ],
-      "time": "6:30 PM ET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "time": "6:30 PM ET"
     },
     {
       "altCategoryTally": "0-4",
@@ -207,18 +202,7 @@
           "result": "hit"
         }
       ],
-      "time": "6:30 PM ET",
-      "final": true,
-      "gradedFields": [
-        "altCorrect",
-        "altCover",
-        "altSpreadReturn",
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickCover",
-        "pickSpreadReturn"
-      ]
+      "time": "6:30 PM ET"
     },
     {
       "altCategoryTally": "2-1",
@@ -358,12 +342,7 @@
           "result": "miss"
         }
       ],
-      "time": "7:00 PM ET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "time": "7:00 PM ET"
     },
     {
       "altCategoryTally": "0-4",
@@ -428,18 +407,7 @@
         "Offense pct 45.05 vs 95.88 (blended adj. ORtg rank 201 vs 16 of 365) - gap 50.82, proceeds past screen",
         "Defense: Virginia blended adj. DRtg ranks 29th, Bethune-Cookman 258th (no def-veto); Virginia 9-1 (5-1 home, 4-0 away/neutral); Bethune-Cookman 1-8, last played Dec 5, an 86-74 loss at Marshall"
       ],
-      "time": "7:00 PM ET",
-      "final": true,
-      "gradedFields": [
-        "altCorrect",
-        "altCover",
-        "altSpreadReturn",
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickCover",
-        "pickSpreadReturn"
-      ]
+      "time": "7:00 PM ET"
     },
     {
       "altCategoryTally": "0-3",
@@ -538,15 +506,7 @@
           "result": "hit"
         }
       ],
-      "time": "7:00 PM ET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickCover",
-        "pickSpreadReturn"
-      ]
+      "time": "7:00 PM ET"
     },
     {
       "altCategoryTally": "0-5",
@@ -661,18 +621,7 @@
           "result": "miss"
         }
       ],
-      "time": "7:30 PM ET",
-      "final": true,
-      "gradedFields": [
-        "altCorrect",
-        "altCover",
-        "altSpreadReturn",
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickCover",
-        "pickSpreadReturn"
-      ]
+      "time": "7:30 PM ET"
     },
     {
       "altCategoryTally": "0-3",
@@ -771,15 +720,7 @@
           "result": "miss"
         }
       ],
-      "time": "8:00 PM ET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickCover",
-        "pickSpreadReturn"
-      ]
+      "time": "8:00 PM ET"
     },
     {
       "altCategoryTally": "2-1",
@@ -903,12 +844,7 @@
           "result": "miss"
         }
       ],
-      "time": "8:00 PM ET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "time": "8:00 PM ET"
     },
     {
       "altCategoryTally": "0-2",
@@ -934,7 +870,7 @@
       "awayMoneyline": 550,
       "awayPDpg": 9.8,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 63.0,
       "awaySpread": 11.5,
       "awaySpreadOdds": -109,
       "confidence": "skip",
@@ -946,7 +882,7 @@
       "homeMoneyline": -800,
       "homePDpg": 18.6,
       "homeRank": 6,
-      "homeScore": null,
+      "homeScore": 74.0,
       "homeSpread": -11.5,
       "homeSpreadOdds": -111,
       "lineMove": {
@@ -996,7 +932,8 @@
           "leans": "Duke Blue Devils",
           "leanPct": 52.9,
           "against": true,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "hit"
         }
       ],
       "time": "9:00 PM ET"
@@ -1025,7 +962,7 @@
       "awayMoneyline": -600,
       "awayPDpg": 10.7,
       "awayRank": 22,
-      "awayScore": null,
+      "awayScore": 66.0,
       "awaySpread": -11.5,
       "awaySpreadOdds": -103,
       "confidence": "skip",
@@ -1037,7 +974,7 @@
       "homeMoneyline": 440,
       "homePDpg": 2.2,
       "homeRank": null,
-      "homeScore": null,
+      "homeScore": 59.0,
       "homeSpread": 11.5,
       "homeSpreadOdds": -118,
       "lineMove": {
@@ -1087,7 +1024,8 @@
           "leans": "San Diego Toreros",
           "leanPct": 52.1,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -1102,7 +1040,8 @@
           "leans": "San Diego Toreros",
           "leanPct": 54.7,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -1117,10 +1056,12 @@
           "leans": "San Diego Toreros",
           "leanPct": 53.9,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "hit"
         }
       ],
       "time": "9:30 PM ET"
     }
-  ]
+  ],
+  "scoredAt": "2026-12-09T04:52:32.123503+00:00"
 }
