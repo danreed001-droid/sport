@@ -34,7 +34,7 @@
       "awayMoneyline": -205,
       "awayNetRtg": 8.8,
       "awayPDpg": 8.3,
-      "awayScore": null,
+      "awayScore": 111.0,
       "awaySpread": -5.5,
       "awaySpreadOdds": -110,
       "confidence": "skip",
@@ -46,7 +46,7 @@
       "homeMoneyline": 171,
       "homeNetRtg": 3.3,
       "homePDpg": 3.4,
-      "homeScore": null,
+      "homeScore": 97.0,
       "homeSpread": 5.5,
       "homeSpreadOdds": -110,
       "injuries": {
@@ -196,7 +196,12 @@
       },
       "statsSpread": 5.5,
       "time": "7:00 PM ET",
-      "totalsLine": 217.5
+      "totalsLine": 217.5,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "3-1",
