@@ -698,11 +698,11 @@
       "awayMoneyline": null,
       "awayPDpg": -18.2,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 41.0,
       "awaySpread": 40.5,
       "awaySpreadOdds": -106,
       "confidence": "solid",
-      "correct": null,
+      "correct": true,
       "gameTotal": 156.5,
       "gameTotalOverOdds": -106,
       "gameTotalUnderOdds": -114,
@@ -710,7 +710,7 @@
       "homeMoneyline": null,
       "homePDpg": 15.3,
       "homeRank": 3,
-      "homeScore": null,
+      "homeScore": 83.0,
       "homeSpread": -40.5,
       "homeSpreadOdds": -114,
       "lineMove": {
@@ -727,9 +727,9 @@
       },
       "offGap": 85.71,
       "pick": "Texas Longhorns",
-      "pickCover": null,
+      "pickCover": true,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": 87.72,
       "skipReason": null,
       "skipped": false,
       "statLines": [
@@ -751,7 +751,8 @@
           "leans": "Texas Longhorns",
           "leanPct": 53.9,
           "against": true,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -766,10 +767,19 @@
           "leans": "Jackson State Tigers",
           "leanPct": 53.8,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         }
       ],
-      "time": "8:00 PM ET"
+      "time": "8:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "2-1",
@@ -1066,13 +1076,13 @@
       "storylines": [
         {
           "weight": 1,
-          "live": "26-19",
+          "live": "26-20",
           "key": "last_season_grudge",
           "name": "Last year's grudge",
           "team": "San Diego Toreros",
           "says": "back",
           "fact": "San Diego lost to USC 81-94 last season (2025-12-09).",
-          "record": "1579-1449",
+          "record": "1579-1450",
           "pct": 52.1,
           "leans": "San Diego Toreros",
           "leanPct": 52.1,
