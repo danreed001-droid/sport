@@ -37,7 +37,7 @@
       "awayMoneyline": 455,
       "awayPDpg": 8.2,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 78.0,
       "awaySpread": 10.5,
       "awaySpreadOdds": -102,
       "confidence": "skip",
@@ -49,7 +49,7 @@
       "homeMoneyline": -625,
       "homePDpg": 20.3,
       "homeRank": 1,
-      "homeScore": null,
+      "homeScore": 84.0,
       "homeSpread": -10.5,
       "homeSpreadOdds": -118,
       "lineMove": {
@@ -99,16 +99,22 @@
           "says": "fade",
           "team": "Houston Cougars",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         }
       ],
-      "time": "6:30 PM ET"
+      "time": "6:30 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "0-4",
       "altConfidence": "lean",
-      "altCorrect": null,
-      "altCover": null,
+      "altCorrect": true,
+      "altCover": false,
       "altPick": "St. John's Red Storm",
       "altReasons": [
         "Scoring margin: St. John's +15.6 blended PD/g vs Wagner's -4.1 - favors St. John's",
@@ -122,17 +128,17 @@
         "Matchup splits: St. John's defense (8th nationally) against Wagner's 327th-ranked offense is a stark mismatch - favors St. John's"
       ],
       "altReturn": null,
-      "altSpreadReturn": null,
+      "altSpreadReturn": -100.0,
       "auditNote": "Ledger inputs corrected to the model's early-season 50/50 blend (blended PD/g and adj. ORtg ranks); Wagner's PD/g was -27.0 (actual -7.9 this season, -4.1 blended); pick and solid tier unchanged.",
       "away": "Wagner Seahawks",
       "awayMoneyline": null,
       "awayPDpg": -4.1,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 55.0,
       "awaySpread": 39.5,
       "awaySpreadOdds": -106,
       "confidence": "solid",
-      "correct": null,
+      "correct": true,
       "gameTotal": 142.5,
       "gameTotalOverOdds": -108,
       "gameTotalUnderOdds": -112,
@@ -140,7 +146,7 @@
       "homeMoneyline": null,
       "homePDpg": 15.6,
       "homeRank": 7,
-      "homeScore": null,
+      "homeScore": 85.0,
       "homeSpread": -39.5,
       "homeSpreadOdds": -114,
       "lineMove": {
@@ -157,9 +163,9 @@
       },
       "offGap": 82.69,
       "pick": "St. John's Red Storm",
-      "pickCover": null,
+      "pickCover": false,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "statLines": [
@@ -181,7 +187,8 @@
           "says": "fade",
           "team": "St. John's Red Storm",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         },
         {
           "against": true,
@@ -196,10 +203,22 @@
           "says": "fade",
           "team": "St. John's Red Storm",
           "unit": "ATS",
-          "weight": 0.5
+          "weight": 0.5,
+          "result": "hit"
         }
       ],
-      "time": "6:30 PM ET"
+      "time": "6:30 PM ET",
+      "final": true,
+      "gradedFields": [
+        "altCorrect",
+        "altCover",
+        "altSpreadReturn",
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "2-1",
@@ -225,7 +244,7 @@
       "awayMoneyline": -700,
       "awayPDpg": 25.4,
       "awayRank": 2,
-      "awayScore": null,
+      "awayScore": 91.0,
       "awaySpread": -11.5,
       "awaySpreadOdds": -106,
       "confidence": "skip",
@@ -237,7 +256,7 @@
       "homeMoneyline": 500,
       "homePDpg": 7.2,
       "homeRank": null,
-      "homeScore": null,
+      "homeScore": 77.0,
       "homeSpread": 11.5,
       "homeSpreadOdds": -114,
       "lineMove": {
@@ -287,7 +306,8 @@
           "says": "back",
           "team": "Minnesota Golden Gophers",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         },
         {
           "against": false,
@@ -302,7 +322,8 @@
           "says": "fade",
           "team": "Illinois Fighting Illini",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         },
         {
           "against": false,
@@ -317,7 +338,8 @@
           "says": "fade",
           "team": "Illinois Fighting Illini",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         },
         {
           "against": true,
@@ -332,10 +354,16 @@
           "says": "fade",
           "team": "Illinois Fighting Illini",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         }
       ],
-      "time": "7:00 PM ET"
+      "time": "7:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "0-4",
@@ -426,11 +454,11 @@
       "awayMoneyline": null,
       "awayPDpg": -21.1,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 50.0,
       "awaySpread": 44.5,
       "awaySpreadOdds": -112,
       "confidence": "solid",
-      "correct": null,
+      "correct": true,
       "gameTotal": 141.5,
       "gameTotalOverOdds": -116,
       "gameTotalUnderOdds": -104,
@@ -438,7 +466,7 @@
       "homeMoneyline": null,
       "homePDpg": 13.1,
       "homeRank": 20,
-      "homeScore": null,
+      "homeScore": 86.0,
       "homeSpread": -44.5,
       "homeSpreadOdds": -108,
       "lineMove": {
@@ -455,9 +483,9 @@
       },
       "offGap": 88.46,
       "pick": "UConn Huskies",
-      "pickCover": null,
+      "pickCover": false,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "statLines": [
@@ -479,7 +507,8 @@
           "says": "fade",
           "team": "UConn Huskies",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         },
         {
           "against": false,
@@ -494,10 +523,19 @@
           "says": "fade",
           "team": "UConn Huskies",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         }
       ],
-      "time": "7:00 PM ET"
+      "time": "7:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "0-5",
@@ -858,9 +896,9 @@
       "awaySpreadOdds": -109,
       "confidence": "skip",
       "correct": null,
-      "gameTotal": 154.5,
-      "gameTotalOverOdds": -115,
-      "gameTotalUnderOdds": -105,
+      "gameTotal": 155.5,
+      "gameTotalOverOdds": -109,
+      "gameTotalUnderOdds": -111,
       "home": "Duke Blue Devils",
       "homeMoneyline": -800,
       "homePDpg": 18.6,
@@ -875,7 +913,7 @@
         ],
         "total": [
           154.5,
-          154.5
+          155.5
         ],
         "ml": {
           "home": [
@@ -887,7 +925,7 @@
             575.0
           ]
         },
-        "checked": "2026-12-09T00:11:18+00:00"
+        "checked": "2026-12-09T02:05:56+00:00"
       },
       "offGap": 4.95,
       "pick": null,
