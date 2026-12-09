@@ -589,6 +589,15 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   no edge (the "ratings say over" fifth went under 58%, both seasons, p=0.02 of 5
   tests); a big net-rating mismatch went over 56.4% (p=0.06; 2025-26 58%, this
   season 52%). NFL 2016-25 success rates vs the total: 46-54% by fifth, nothing.
+  **One chart, one selector** (2026-12-09, the user's ask: don't keep point diff
+  / ATS apart from the other stats, all sports): `cdInner` makes every running-line
+  chart a panel (`.trp`) -- Point diff, ATS (MLB Run line, soccer Moneyline; only
+  where a line is saved), then `fbLines`' panels (it now returns
+  [{k, label, html}]: yds, to, so, sd, sn, sc) -- with one row of buttons
+  (`.trtog`) plus the 1M/2M/3M/Season range above it. The choice applies to every
+  card (`trApply`, localStorage `dl-trmode`, seeded from the old `dl-cdmode`); a
+  card without that stat shows Point diff. The html.cdats / fbto / fbso... classes
+  and `fbMode` are gone. The ATS bars and totals trend stay separate charts.
   Team colors too close to the page background (`needsOutline`: contrast under
   2.6:1, e.g. the Nets' black on the dark theme) get a light outline on the line
   and dots (`.lnhalo`, `circle.lnol`), and their labels use the ink color

@@ -522,7 +522,7 @@ details.rules-tbl th{color:var(--muted);font-weight:600;}
 .abwrap .m-win{display:none;} html.abwin .abwrap .m-win{display:block;} html.abwin .abwrap .m-ats{display:none;}
 .abwrap .at-head{padding-right:170px;}
 @media (max-width:600px){.abtog{position:static;margin:4px 0 6px;} .abwrap .at-head{padding-right:0;}}
-.cdwrap{position:relative;} .cdctl{position:absolute;right:0;top:0;z-index:1;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;} .cdctl button{font-size:11.5px;padding:3px 9px;}
+.cdctl{display:flex;gap:6px 12px;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;margin:14px 0 -6px;} .cdctl button{font-size:11.5px;padding:3px 9px;} .trtog{justify-content:flex-start;flex:0 1 auto;} .trp[hidden]{display:none;}
 .lnp{fill:none;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;} .lntn{stroke:var(--muted);stroke-dasharray:3 4;}
 .lnleg{display:flex;flex-wrap:wrap;gap:6px 16px;margin:6px 0 2px;font-size:13px;} .lnleg span{display:inline-flex;align-items:center;gap:5px;} .lnleg i{display:inline-block;width:16px;height:3px;border-radius:2px;} .lnleg small{color:var(--muted);}
 .lnqt{width:100%;min-width:0;border-collapse:collapse;font-size:12px;margin-top:4px;} .lnqt th{color:var(--muted);font-weight:600;text-align:right;padding:3px 6px;background:none;text-transform:none;letter-spacing:0;font-family:inherit;font-size:11.5px;} .lnqt th:first-child,.lnqt td:first-child{text-align:left;} .lnqt td{text-align:right;padding:3px 6px;border-top:1px solid var(--rule-2);} .lnqt td.pos{color:var(--win);} .lnqt td.neg{color:var(--loss);}
@@ -533,11 +533,8 @@ details.rules-tbl th{color:var(--muted);font-weight:600;}
 .lndet{margin:4px 0 6px;padding:8px 10px;border:1px solid var(--rule-2);border-radius:10px;font-size:12.5px;line-height:1.5;background:var(--surface);} .lndh{font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:3px;}
 .lndr{margin:4px 0;} .lndr i{display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:5px;vertical-align:3px;} .lndr:first-of-type i{background-image:none;} .lndet .pos{color:var(--win);} .lndet .neg{color:var(--loss);} .lnhint{font-size:11px;color:var(--muted);margin:2px 0 4px;}
 .lndet:not([hidden]) + .lnhint{display:none;}
-.m-fto,.m-fso,.m-fsd{display:none;} html.fbto .m-fto,html.fbso .m-fso,html.fbsd .m-fsd{display:block;} html.fbto .m-fyds,html.fbso .m-fyds,html.fbsd .m-fyds{display:none;} html.fbso .nosr .m-fyds,html.fbsd .nosr .m-fyds{display:block;} .m-fsn,.m-fsc{display:none;} html.fbsn .m-fsn,html.fbsc .m-fsc{display:block;} html.fbsn .m-fyds,html.fbsc .m-fyds{display:none;} html.fbsn .nosn .m-fyds,html.fbsc .nosn .m-fyds{display:block;}
 .fbtog{flex-wrap:wrap;justify-content:flex-end;} @media (max-width:600px){.fbctl{justify-content:stretch;} .fbtog{display:flex;width:100%;} .fbtog button{flex:1 1 30%;border-top:1px solid var(--rule-2);margin-top:-1px;} .fbtog button+button{border-left:1px solid var(--rule-2);}} .fbctl{display:flex;justify-content:flex-end;margin:16px 0 -4px;}
-.cdwrap .m-cats{display:none;} html.cdats .cdwrap .m-cats{display:block;} html.cdats .cdwrap .m-cpd{display:none;}
-.cdwrap .at-head{padding-right:330px;}
-@media (max-width:600px){.cdctl{position:static;margin:4px 0 6px;justify-content:flex-start;} .cdwrap .at-head{padding-right:0;}}
+@media (max-width:600px){.cdctl{margin:12px 0 -6px;} .cdrng{display:flex;width:100%;} .cdrng button{flex:1;}}
 .cdk{display:block;width:100%;height:auto;}
 .cdk .grid0{stroke:var(--grid);stroke-width:1;} .cdk .zero0{stroke:var(--axis);stroke-width:1.2;stroke-dasharray:4 3;}
 .cdk .yl,.cdk .xl{fill:var(--muted);font-family:'IBM Plex Mono',monospace;font-size:10px;}
@@ -2292,23 +2289,36 @@ footer b{color:var(--ink);}
     if(!C || (!C[g.away] && !C[g.home])) return '';
     return '<div class="cdwrap" data-sp="'+esc(sport)+'" data-gid="'+esc(g.id)+'">'+cdInner(sport, g)+'</div>';
   }
+  // One chart, one selector (2026-12-09, the user's ask: don't keep point diff / ATS apart from the
+  // other stats): every running-line chart of the card -- point diff, ATS (run line / moneyline) and
+  // the second-chart stats (fbLines) -- is a panel, and one row of buttons picks which shows, on
+  // every card at once (localStorage dl-trmode). A card without the picked stat shows point diff.
+  function trMode(){
+    var m = null; try { m = localStorage.getItem('dl-trmode'); if(!m) m = localStorage.getItem('dl-cdmode') === 'ats' ? 'ats' : 'pd'; } catch(e){}
+    return m || 'pd';
+  }
+  function trApply(w){
+    var m = trMode(), bs = w.querySelectorAll('.trtog button'), keys = [];
+    bs.forEach(function(b){ keys.push(b.getAttribute('data-tr')); });
+    var on = keys.indexOf(m) >= 0 ? m : 'pd';
+    bs.forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-tr') === on)); });
+    w.querySelectorAll('.trp').forEach(function(p){ p.hidden = p.getAttribute('data-k') !== on; });
+  }
   function cdInner(sport, g){
     var C = (DATA.pdCandles || {})[sport];
-    var isSoc = sport==='soccer' || sport==='epl';
-    // the switch needs a line saved: a closing spread, or for soccer (no spread) the closing moneyline (r[7]);
-    // MLB has neither saved, so it shows run differential only
+    var isSoc = sport==='soccer' || sport==='epl', mlb = sport==='mlb';
+    // ATS needs a line saved: a closing spread, or for soccer (no spread) the closing moneyline (r[7])
     var anyLine = [C[g.away], C[g.home]].some(function(T){ return T && (T.r || []).some(function(r){ return isSoc ? r[7] != null : r[6] != null; }); });
-    var soc = !anyLine;
-    var ats = false; if(!soc){ try { ats = localStorage.getItem('dl-cdmode') === 'ats'; } catch(e){} }
-    document.documentElement.classList.toggle('cdats', ats);
+    var P = [{k: 'pd', label: (mlb ? 'Run' : isSoc ? 'Goal' : 'Point')+' diff', html: lnBuild(sport, g, C[g.away], C[g.home], false)}];
+    if(anyLine) P.push({k: 'ats', label: mlb ? 'Run line' : isSoc ? 'Moneyline' : 'ATS', html: lnBuild(sport, g, C[g.away], C[g.home], true)});
+    P = P.concat(fbLines(sport, g));
+    var m = trMode(), on = P.some(function(p){ return p.k === m; }) ? m : 'pd';
     var rg = cdRange();
-    var ctl = '<div class="cdctl"><div class="segctl cdrng" role="group" aria-label="Date range">'
-      + CD_RANGES.map(function(r){ return '<button type="button" data-cdr="'+r[0]+'" aria-pressed="'+(r[0]===rg)+'">'+r[1]+'</button>'; }).join('')+'</div>'
-      + (soc ? '' : '<div class="segctl cdtog" role="group" aria-label="Trend shows"><button type="button" data-cd="pd" aria-pressed="'+(!ats)+'">'+(sport==='mlb'?'Run':isSoc?'Goal':'Point')+' diff</button><button type="button" data-cd="ats" aria-pressed="'+ats+'">'+(sport==='mlb'?'Run line':isSoc?'Moneyline':'ATS')+'</button></div>')
-      + '</div>';
-    var fbx = fbLines(sport, g);
-    if(soc) return ctl + lnBuild(sport, g, C[g.away], C[g.home], false) + fbx;
-    return ctl + '<div class="m-cpd">'+lnBuild(sport, g, C[g.away], C[g.home], false)+'</div><div class="m-cats">'+lnBuild(sport, g, C[g.away], C[g.home], true)+'</div>' + fbx;
+    var ctl = '<div class="cdctl"><div class="segctl fbtog trtog" role="group" aria-label="Chart shows">'
+      + P.map(function(p){ return '<button type="button" data-tr="'+p.k+'" aria-pressed="'+(p.k === on)+'">'+esc(p.label)+'</button>'; }).join('')+'</div>'
+      + '<div class="segctl cdrng" role="group" aria-label="Date range">'
+      + CD_RANGES.map(function(r){ return '<button type="button" data-cdr="'+r[0]+'" aria-pressed="'+(r[0]===rg)+'">'+r[1]+'</button>'; }).join('')+'</div></div>';
+    return ctl + P.map(function(p){ return '<div class="trp" data-k="'+p.k+'"'+(p.k === on ? '' : ' hidden')+'>'+p.html+'</div>'; }).join('');
   }
   // ---- running lines (2026-11-29, the user's ask: replace the candles with both
   // teams' running lines, by quarter, spaced by game; plus net yards and turnovers
@@ -2469,7 +2479,7 @@ footer b{color:var(--ink);}
     soccer: {a: 'Net shots on target', aw: 'shots on target', asub: 'shots on target − allowed', b: 'Net corners', bb: 'Corners', bw: 'corner margin', bsub: 'corners won − conceded', bat: 'corner count', minA: 10, minB: 10}
   };
   function fbLines(sport, g){
-    var C = (DATA.pdCandles || {})[sport]; if(!C) return '';
+    var C = (DATA.pdCandles || {})[sport]; if(!C) return [];
     var kindOf = sport === 'nfl' || sport === 'cfb' ? 'football' : sport === 'nba' || sport === 'ncaab' ? 'bball' : sport === 'mlb' ? 'mlb' : 'soccer';
     var K = X2[kindOf], soc = kindOf === 'soccer';
     var NQ = sport === 'ncaab' ? 2 : sport === 'mlb' ? 3 : 4;
@@ -2511,7 +2521,7 @@ footer b{color:var(--ink);}
       return {teams: teams, table: QC ? {label: kind === 'a' ? 'avg net '+K.aw+' a '+QN : 'avg '+K.bw+' a '+QN, cols: QC, rows: [[g.away, gc[0], avg(qs[0])], [g.home, gc[1], avg(qs[1])]]} : null};
     };
     var A_ = build('a'), B_ = build('b');
-    if(!any) return '';
+    if(!any) return [];
     // football success rate (row[10]: [plays, successful, opponent's plays, its successful]): each
     // team's season success rate after every game vs the league average (DATA.succ), offense
     // (higher = better) or defense (the opponents' rate against it; drawn as average minus it,
@@ -2641,29 +2651,20 @@ footer b{color:var(--ink);}
     });
     var cut = cutD ? ' · counted from the season’s start' : '';
     var dots = soc ? 'big dot = each match' : 'big dot = each game, small dots = after each '+QN+(kindOf === 'football' || kindOf === 'bball' ? ' (play-by-play split, scaled to the box score)' : kindOf === 'mlb' ? ' of the game (play-by-play)' : '');
-    var fm = 'yds'; try { fm = localStorage.getItem('dl-fbmode') || 'yds'; } catch(e){}
-    fbMode(fm);
-    var on = function(k){ return fm === k || (k === 'yds' && ((!SO_ && (fm === 'so' || fm === 'sd')) || (!SN_ && (fm === 'sn' || fm === 'sc')))); };
-    var tog = '<div class="fbctl"><div class="segctl fbtog" role="group" aria-label="Second trend shows"><button type="button" data-fb="yds"'+(SO_ ? (SN_ ? '' : ' data-alt="n"') : ' data-alt="1"')+' aria-pressed="'+on('yds')+'">'+(soc ? 'Shots on target' : K.a)+'</button><button type="button" data-fb="to" aria-pressed="'+on('to')+'">'+K.bb+'</button>'
-      + (SO_ ? '<button type="button" data-fb="so" aria-pressed="'+on('so')+'">'+(BB ? 'Off. rating' : 'Off. success')+'</button><button type="button" data-fb="sd" aria-pressed="'+on('sd')+'">'+(BB ? 'Def. rating' : 'Def. success')+'</button>' : '')
-      + (SN_ ? '<button type="button" data-fb="sn" aria-pressed="'+on('sn')+'">'+(BB ? 'Net rating' : 'Net success')+'</button><button type="button" data-fb="sc" aria-pressed="'+on('sc')+'">'+(BB ? 'Net total' : 'Net success total')+'</button>' : '')+'</div></div>';
     var srNote = BB ? '<p class="dvnote">Offensive rating: points scored per 100 possessions; defensive rating: points allowed per 100 (lower is better). Possessions = field-goal attempts \u2212 offensive rebounds + turnovers + 0.44 \u00d7 free-throw attempts, averaged over the two teams, so pace doesn\u2019t count: a fast team doesn\u2019t look better just for scoring more. Each dot is one game; the number by each team\u2019s name is its latest game and its season rating. The dashed line is this season\u2019s average'+(sport === 'ncaab' ? ' over the saved games (teams that have been on our slates and their opponents)' : '')+'. Context, not a pick: the line already prices how good each team is.</p>' : '<p class="dvnote">Success rate: the share of plays that gain 40% of the yards needed on 1st down, 60% on 2nd and all of them on 3rd or 4th (kneels, spikes and penalties left out). Each dot is one game\u2019s rate; the number by each team\u2019s name is its latest game and its season rate. About 47% is average'+(sport === 'cfb' ? ' (this season\u2019s saved games: '+pc(SRL || 0)+')' : ' this season ('+pc(SRL || 0)+')')+'; 50%+ is a good day for an offense, 55%+ a great one. In NFL games 2023-25, a team at 50%+ in a game won 63% of the time and at 55%+ 75%; season-to-date success rate picked winners but didn\u2019t beat the spread (the line already has it). Chips: each game\u2019s rate.</p>';
     var pct0 = function(v){ return Math.round(v)+(BB ? '' : '%'); }, REF = SRL ? {v: SRL, label: (sport === 'cfb' || sport === 'ncaab' ? 'the average ' : sport === 'nba' ? 'the NBA average ' : 'the NFL average ')+pc(SRL)+(BB ? ' points per 100' : '')} : null;
-    var srOut = SO_ ? '<div class="m-fso">' + lnChart({week: !BB, title: BB ? 'Offensive rating' : 'Offense success rate', sub: (BB ? 'each dot = points scored per 100 possessions that game' : 'each dot = the share of its plays that were successful that game')+' · higher is better · dashed line = '+REF.label+cut, cut: true, ref: REF, fmt: pct0, minSpan: 15, teams: SO_, table: qTable('o'), tfmt: pct0, soc: false, after: srChips(false) + srNote})
-      + '</div><div class="m-fsd">' + lnChart({week: !BB, title: BB ? 'Defensive rating' : 'Defense success rate allowed', sub: (BB ? 'each dot = points allowed per 100 possessions that game' : 'each dot = the share of the opponent\u2019s plays that were successful that game')+' · lower is better · dashed line = '+REF.label+cut, cut: true, ref: REF, fmt: pct0, minSpan: 15, teams: SD_, table: qTable('d'), tfmt: pct0, soc: false, after: srChips(true) + srNote}) + '</div>' : '';
-    if(SN_) srOut += '<div class="m-fsn">' + lnChart(BB ? {title: 'Net rating', sub: 'each dot = points scored minus points allowed per 100 possessions that game (offense above average and defense below average both count plus) · above 0 = outplayed the opponent'+cut, cut: false, fmt: f0, minSpan: 20, teams: SN_, table: qTable('n'), tfmt: f1, soc: false,
-      after: snChips() + '<p class="dvnote">Net rating = offensive rating \u2212 defensive rating, the same as (offense \u2212 average) + (average \u2212 defense): a team that scored 120 and allowed 110 per 100 possessions is +10. It strips out pace, so it\u2019s a cleaner read of how much better a team was than its opponent than the final margin. The number by each team\u2019s name is its latest game and its season figure. Context, not a pick.</p>'}
-      : {week: true, title: 'Net success rate', sub: 'each dot = its offense\u2019s success rate minus the opponent\u2019s that game, in points (offense above average and defense below average both count plus) · above 0 = more efficient than the opponent'+cut, cut: false, fmt: f0, minSpan: 20, teams: SN_, table: qTable('n'), tfmt: f1, soc: false,
-      after: snChips() + '<p class="dvnote">Net success = offense success rate \u2212 the success rate its defense allowed, the same as (offense \u2212 average) + (average \u2212 defense): a team that succeeded on 52% of its plays and held the opponent to 42% is +10. The number by each team\u2019s name is its latest game and its season figure. Context, not a pick.</p>'}) + '</div>';
-    if(SN_) srOut += '<div class="m-fsc">' + lnChart({cum: true, week: !BB, title: BB ? 'Net rating, running total' : 'Net success, running total', sub: 'each game\u2019s '+(BB ? 'net rating' : 'net success rate')+' added up over the season, '+(QC ? 'small dots after each '+QN+' · ' : '')+'rising = outplaying opponents game after game, falling = being outplayed'+cut, cut: !!cutD, fmt: f0, minSpan: 30, teams: SN_.map(function(t){ return t.cum; }), table: qTable('n'), tfmt: f1, soc: false,
-      after: '<p class="dvnote">The running total of the '+(BB ? 'Net rating' : 'Net success')+' button\u2019s per-game numbers, so the slope shows the trend: a steady climb is a team that keeps outplaying opponents, a flat stretch is break-even, and a drop is a slump. The number by each team\u2019s name is its total and its average a game. Context, not a pick.</p>'}) + '</div>';
-    return '<div class="fbw'+(SO_ ? '' : ' nosr')+(SN_ ? '' : ' nosn')+'">' + tog + '<div class="m-fyds">' + lnChart({cum: true, week: kindOf === 'football', title: K.a, sub: 'running '+K.asub+' · '+dots+cut, cut: !!cutD, fmt: f0, minSpan: K.minA, teams: A_.teams, table: A_.table, tfmt: f1, soc: soc})
-      + '</div><div class="m-fto">' + lnChart({cum: true, week: kindOf === 'football', title: K.b, sub: 'running '+K.bsub+' · '+dots+cut, cut: !!cutD, fmt: f0, minSpan: K.minB, teams: B_.teams, table: B_.table, tfmt: f1, soc: soc,
-          after: chips + (notes ? '<ul class="tonotes">'+notes+'</ul>' : '')}) + '</div>' + srOut + '</div>';
-  }
-  function fbMode(fm){
-    var R = document.documentElement.classList;
-    R.toggle('fbto', fm === 'to'); R.toggle('fbso', fm === 'so'); R.toggle('fbsd', fm === 'sd'); R.toggle('fbsn', fm === 'sn'); R.toggle('fbsc', fm === 'sc');
+    var P = [{k: 'yds', label: soc ? 'Shots on target' : K.a, html: lnChart({cum: true, week: kindOf === 'football', title: K.a, sub: 'running '+K.asub+' · '+dots+cut, cut: !!cutD, fmt: f0, minSpan: K.minA, teams: A_.teams, table: A_.table, tfmt: f1, soc: soc})},
+      {k: 'to', label: K.bb, html: lnChart({cum: true, week: kindOf === 'football', title: K.b, sub: 'running '+K.bsub+' · '+dots+cut, cut: !!cutD, fmt: f0, minSpan: K.minB, teams: B_.teams, table: B_.table, tfmt: f1, soc: soc,
+          after: chips + (notes ? '<ul class="tonotes">'+notes+'</ul>' : '')})}];
+    if(SO_) P.push({k: 'so', label: BB ? 'Off. rating' : 'Off. success', html: lnChart({week: !BB, title: BB ? 'Offensive rating' : 'Offense success rate', sub: (BB ? 'each dot = points scored per 100 possessions that game' : 'each dot = the share of its plays that were successful that game')+' · higher is better · dashed line = '+REF.label+cut, cut: true, ref: REF, fmt: pct0, minSpan: 15, teams: SO_, table: qTable('o'), tfmt: pct0, soc: false, after: srChips(false) + srNote})},
+      {k: 'sd', label: BB ? 'Def. rating' : 'Def. success', html: lnChart({week: !BB, title: BB ? 'Defensive rating' : 'Defense success rate allowed', sub: (BB ? 'each dot = points allowed per 100 possessions that game' : 'each dot = the share of the opponent’s plays that were successful that game')+' · lower is better · dashed line = '+REF.label+cut, cut: true, ref: REF, fmt: pct0, minSpan: 15, teams: SD_, table: qTable('d'), tfmt: pct0, soc: false, after: srChips(true) + srNote})});
+    if(SN_) P.push({k: 'sn', label: BB ? 'Net rating' : 'Net success', html: lnChart(BB ? {title: 'Net rating', sub: 'each dot = points scored minus points allowed per 100 possessions that game (offense above average and defense below average both count plus) · above 0 = outplayed the opponent'+cut, cut: false, fmt: f0, minSpan: 20, teams: SN_, table: qTable('n'), tfmt: f1, soc: false,
+      after: snChips() + '<p class="dvnote">Net rating = offensive rating − defensive rating, the same as (offense − average) + (average − defense): a team that scored 120 and allowed 110 per 100 possessions is +10. It strips out pace, so it’s a cleaner read of how much better a team was than its opponent than the final margin. The number by each team’s name is its latest game and its season figure. Context, not a pick.</p>'}
+      : {week: true, title: 'Net success rate', sub: 'each dot = its offense’s success rate minus the opponent’s that game, in points (offense above average and defense below average both count plus) · above 0 = more efficient than the opponent'+cut, cut: false, fmt: f0, minSpan: 20, teams: SN_, table: qTable('n'), tfmt: f1, soc: false,
+      after: snChips() + '<p class="dvnote">Net success = offense success rate − the success rate its defense allowed, the same as (offense − average) + (average − defense): a team that succeeded on 52% of its plays and held the opponent to 42% is +10. The number by each team’s name is its latest game and its season figure. Context, not a pick.</p>'})},
+      {k: 'sc', label: BB ? 'Net total' : 'Net success total', html: lnChart({cum: true, week: !BB, title: BB ? 'Net rating, running total' : 'Net success, running total', sub: 'each game’s '+(BB ? 'net rating' : 'net success rate')+' added up over the season, '+(QC ? 'small dots after each '+QN+' · ' : '')+'rising = outplaying opponents game after game, falling = being outplayed'+cut, cut: !!cutD, fmt: f0, minSpan: 30, teams: SN_.map(function(t){ return t.cum; }), table: qTable('n'), tfmt: f1, soc: false,
+      after: '<p class="dvnote">The running total of the '+(BB ? 'Net rating' : 'Net success')+' button’s per-game numbers, so the slope shows the trend: a steady climb is a team that keeps outplaying opponents, a flat stretch is break-even, and a drop is a slump. The number by each team’s name is its total and its average a game. Context, not a pick.</p>'})});
+    return P;
   }
   function cdBuild(sport, g, A, H, ATS){
     var soc = sport==='soccer' || sport==='epl', fb = sport==='nfl' || sport==='cfb';
@@ -3638,16 +3639,9 @@ footer b{color:var(--ink);}
       if(dv){ var same = dv.getAttribute('data-x') === lh.getAttribute('data-x') && !dv.hidden;
         dv.hidden = same; dv.innerHTML = same ? '' : lh.getAttribute('data-d'); dv.setAttribute('data-x', same ? '' : lh.getAttribute('data-x'));
         if(sel){ sel.style.display = same ? 'none' : ''; sel.setAttribute('x1', lh.getAttribute('data-x')); sel.setAttribute('x2', lh.getAttribute('data-x')); } } }
-    var fbt = e.target.closest('.fbtog button');
-    if(fbt){ var fm = fbt.getAttribute('data-fb'); try { localStorage.setItem('dl-fbmode', fm); } catch(err){}
-      fbMode(fm);
-      document.querySelectorAll('.fbtog button').forEach(function(b){ var k = b.getAttribute('data-fb');
-        var alt = b.getAttribute('data-alt');
-        b.setAttribute('aria-pressed', String(k === fm || (k === 'yds' && ((alt === '1' && (fm === 'so' || fm === 'sd' || fm === 'sn' || fm === 'sc')) || (alt === 'n' && (fm === 'sn' || fm === 'sc')))))); }); }
-    var cdt = e.target.closest('.cdtog button');
-    if(cdt){ var cm = cdt.getAttribute('data-cd'); try { localStorage.setItem('dl-cdmode', cm); } catch(err){}
-      document.documentElement.classList.toggle('cdats', cm === 'ats');
-      document.querySelectorAll('.cdtog button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-cd') === cm)); }); }
+    var trb = e.target.closest('.trtog button');
+    if(trb){ try { localStorage.setItem('dl-trmode', trb.getAttribute('data-tr')); } catch(err){}
+      document.querySelectorAll('.cdwrap').forEach(trApply); }
     var pa = e.target.closest('.pf-add');
     if(pa) (pa.classList.contains('tf-add') ? addTeamProp : addProp)(pa.getAttribute('data-id'));
     var px = e.target.closest('.propx');
