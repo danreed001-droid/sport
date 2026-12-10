@@ -1,0 +1,185 @@
+{
+  "date": "2026-12-10",
+  "weekday": "Thursday",
+  "sport": "nfl",
+  "scored": false,
+  "autoSlate": true,
+  "generatedAt": "2026-12-10T05:55:25Z",
+  "games": [
+    {
+      "espnId": "401873109",
+      "away": "Minnesota Vikings",
+      "home": "New England Patriots",
+      "time": "8:15 PM ET",
+      "homeSpread": 4.5,
+      "awaySpread": -4.5,
+      "homeSpreadOdds": -104.0,
+      "awaySpreadOdds": -115.0,
+      "homeMoneyline": 190.0,
+      "awayMoneyline": -228.0,
+      "nflStatsFavors": "Minnesota Vikings",
+      "nflStatsRules": [
+        {
+          "rule": 2,
+          "name": "Fade a team that won its last game as a 7+ point underdog, 8 or fewer days ago (on trial)",
+          "backtest": "54.4% ATS, 93-78 (2010-2025 without 2020, upset 8 or fewer days ago); 2010-16 41-42, 2017-25 52-36 -- failed the seasons before it was found in the 2026-12-06 audit (on trial)",
+          "detail": "Fading New England Patriots: won last game (2026-12-06, vs. Buffalo Bills) as a 9.5-point underdog (7+) -- teams coming off an upset that big, 8 or fewer days earlier, were faded 54.4% of the time ATS in their next game, 2010-2025 without 2020 (93-78; on trial)."
+        }
+      ],
+      "nflStatsCheck": "Rule 2: Fading New England Patriots: won last game (2026-12-06, vs. Buffalo Bills) as a 9.5-point underdog (7+) -- teams coming off an upset that big, 8 or fewer days earlier, were faded 54.4% of the time ATS in their next game, 2010-2025 without 2020 (93-78; on trial).",
+      "injuries": {
+        "away": {
+          "4044540": "out",
+          "3728281": "questionable",
+          "4430656": "out",
+          "3133487": "out",
+          "4875564": "injured reserve"
+        },
+        "home": {
+          "4431452": "out",
+          "4047646": "injured reserve",
+          "4432710": "injured reserve",
+          "4698181": "injured reserve",
+          "4428232": "injured reserve"
+        }
+      },
+      "starterOut": {
+        "checked": "2026-12-10T05:57:22+00:00",
+        "line": {
+          "open": -4.5,
+          "now": 4.5
+        },
+        "away": [],
+        "home": [
+          {
+            "player": "Drake Maye",
+            "pos": "QB",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 2,
+            "avg": [
+              10,
+              27.6,
+              233.0,
+              1.8,
+              23.0
+            ],
+            "gainers": [
+              {
+                "player": "Tommy DeVito",
+                "pos": "QB",
+                "with": [
+                  3,
+                  10.7,
+                  44.0,
+                  0.3,
+                  7.0
+                ],
+                "without": [
+                  2,
+                  23.5,
+                  226.5,
+                  2.0,
+                  21.5
+                ]
+              }
+            ]
+          },
+          {
+            "player": "A.J. Brown",
+            "pos": "WR",
+            "status": "Injured Reserve",
+            "out": true,
+            "lastGame": false,
+            "missed": 2,
+            "avg": [
+              4,
+              6.5,
+              2.8,
+              32.0,
+              0.0
+            ],
+            "gainers": [
+              {
+                "player": "Efton Chism III",
+                "pos": "WR",
+                "with": [
+                  3,
+                  1.0,
+                  0.3,
+                  5.3,
+                  0.0
+                ],
+                "without": [
+                  6,
+                  3.8,
+                  3.2,
+                  30.7,
+                  0.3
+                ]
+              },
+              {
+                "player": "Romeo Doubs",
+                "pos": "WR",
+                "with": [
+                  2,
+                  2.0,
+                  0.5,
+                  21.0,
+                  0.5
+                ],
+                "without": [
+                  5,
+                  4.4,
+                  2.8,
+                  49.6,
+                  0.4
+                ]
+              },
+              {
+                "player": "Kyle Williams",
+                "pos": "WR",
+                "with": [
+                  3,
+                  1.0,
+                  0.3,
+                  4.0,
+                  0.0
+                ],
+                "without": [
+                  8,
+                  1.9,
+                  0.8,
+                  22.2,
+                  0.2
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "lineMove": {
+        "spread": [
+          -4.5,
+          4.5
+        ],
+        "total": [
+          43.5,
+          39.5
+        ],
+        "ml": {
+          "home": [
+            -225.0,
+            190.0
+          ],
+          "away": [
+            185.0,
+            -228.0
+          ]
+        },
+        "checked": "2026-12-10T05:57:25+00:00"
+      }
+    }
+  ]
+}
