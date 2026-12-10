@@ -402,6 +402,8 @@ def pd_candles(slate_date, slate_sports):
     "a0": running cover margin before it, "r": [[date, opponent, home (1/0),
     points for, points against, [margin per period] or None, team's closing
     spread or None (, soccer: the team's closing moneyline or None)], ...]}}}
+    (row[8] net yards/turnovers..., row[9] the opponent's record, row[10]/[11] efficiency,
+    row[12] football net passing / rushing, basketball net free throws / 3s made)
     -- soccer's "a0"/ATS view is the running profit from $100 on the team to win
     each match at its closing moneyline (data/raw/soccer_odds.json) -- every finished game this season (from H2H_START)
     before the slate's date, from data/raw/schedule/<sport>.json (periods saved
@@ -457,7 +459,8 @@ def pd_candles(slate_date, slate_sports):
                                  _succ_counts(sport, str(r[4]), r[1] if me else r[0], r[0] if me else r[1]),
                                  _succ_quarters(sport, str(r[4]), r[1] if me else r[0], r[0] if me else r[1],
                                                 (r[8] if me else r[7]) if len(r) > 8 else None,
-                                                (r[7] if me else r[8]) if len(r) > 8 else None)])
+                                                (r[7] if me else r[8]) if len(r) > 8 else None),
+                                 _split_stats(sport, str(r[4]), r[1] if me else r[0], r[0] if me else r[1])])
             if rows or c0:
                 res[t] = {"c0": round(c0, 1), "a0": round(a0, 1), "r": rows}
         if res:
@@ -688,6 +691,45 @@ def _succ_quarters(sport, eid, me, opp, pf_q, pa_q):
         return None
     k = c[0] / sum(raw)
     return [[round(v * k, 1) for v in raw], pf, pa]
+
+
+def _split_stats(sport, eid, me, opp):
+    """row[12] of pd_candles (the user's ask, 2026-12-10), shaped like row[8]:
+    football [net passing yards, [by quarter], net rushing yards, [by quarter]];
+    basketball [net free throws made, [by period], net 3s made, [by period]] (NCAAB
+    halves), from data/raw/team_box/<sport>.json (football's 6th item, basketball's
+    7th). Quarter yards are moved evenly to add up to the box score's (sacks and
+    fumbles move them a little); period counts that don't add up are settled in the
+    last period. None when not saved."""
+    if sport not in ("nfl", "cfb", "nba", "ncaab"):
+        return None
+    _yards_turnovers(sport, eid, me, opp)   # loads _TEAM_BOX[sport]
+    e = _TEAM_BOX.get(sport, {}).get(eid) or {}
+    a, b = e.get(me), e.get(opp)
+    i = 5 if sport in ("nfl", "cfb") else 6
+    if not (isinstance(a, list) and isinstance(b, list) and len(a) > i and len(b) > i):
+        return None
+    x, y = a[i], b[i]
+    if sport in ("nfl", "cfb"):
+        if None in x[:2] or None in y[:2]:
+            return None
+        def settle(tot, q):
+            return [v + (tot - sum(q)) / len(q) for v in q]
+        out = []
+        for k in (0, 1):
+            qa, qb = settle(x[k], x[2 + k]), settle(y[k], y[2 + k])
+            out += [round(x[k] - y[k]), [round(u - v, 1) for u, v in zip(qa, qb)]]
+        return out
+    # basketball: [FTM, FTA, 3PM, 3PA, [FTM by period], [3PM by period]]
+    out = []
+    for tot_i, q_i in ((0, 4), (2, 5)):
+        if x[tot_i] is None or y[tot_i] is None:
+            return None
+        qa, qb = list(x[q_i]), list(y[q_i])
+        qa[-1] += x[tot_i] - sum(qa)
+        qb[-1] += y[tot_i] - sum(qb)
+        out += [int(x[tot_i] - y[tot_i]), [int(u - v) for u, v in zip(qa, qb)]]
+    return out
 
 
 def _yards_turnovers(sport, eid, me, opp):
