@@ -612,6 +612,17 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   the possessions-by-period count had missed -- fixed the same day, so NCAAB
   ratings by half changed slightly). 2026 backfilled: NFL 193, CFB 901, NBA 342,
   NCAAB 1,356.
+  Offense and defense of each (2026-12-10, the user's follow-up): Pass off. /
+  Pass def. after Net passing, Rush off. / Rush def. after Net rushing, FT made /
+  FT allowed after Net free throws, 3s made / 3s allowed after Net 3s -- all in
+  the same button row (keys po/pd2, ro/rd, fo/fd, to3/td3; `odPanel` in fbLines):
+  each game's number as a dot, the league's average a team-game dashed, by-quarter
+  table with a League row (lnChart's table `ref` may be one number per column, a
+  row's 4th item overrides its name), chips green/red vs the league. row[12]
+  items 4-5: [A, A allowed, B, B allowed] and the same by period; league averages
+  in `pdCandles[sport]._lg` ({n, a, b, aq, bq}, this season before the slate; NCAAB
+  and CFB over saved games only). The button rows fill left to right (`.cdctl
+  .trtog`).
   Team colors too close to the page background (`needsOutline`: contrast under
   2.6:1, e.g. the Nets' black on the dark theme) get a light outline on the line
   and dots (`.lnhalo`, `circle.lnol`), and their labels use the ink color
