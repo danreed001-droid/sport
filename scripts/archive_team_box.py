@@ -18,6 +18,11 @@ quarter], [successful by quarter]] (success rate,
 the user's ask 2026-12-02: 40% of the yards needed on 1st down, 60% on 2nd, all
 on 3rd/4th; kneels, spikes, two-point tries and penalties left out); games saved
 before it are fetched again once.
+Football rows add a 6th item (2026-12-10, the user's ask: net passing and net
+rushing): [net passing yards, rushing yards, [passing by quarter], [rushing by
+quarter]] (a sack is passing in the NFL, rushing in college, as in ESPN's box
+scores). Basketball rows add a 7th: [FTM, FTA, 3PM, 3PA, [FTM by period], [3PM
+by period]] (net free throws, net 3s made). Games saved before are fetched again once.
 Totals are ESPN's box score (`totalYards`, `turnovers`). The quarter split
 comes from the play-by-play: each offensive play's yards (rushes, passes,
 sacks; not kicks, returns or penalties) and each turnover, credited to the
@@ -44,6 +49,9 @@ MAX_FETCH = int(os.environ.get("TEAM_BOX_MAX", "300"))
 OFFENSE = {"Rush", "Pass Reception", "Pass Incompletion", "Sack", "Passing Touchdown", "Rushing Touchdown",
            "Pass Interception Return", "Interception", "Interception Return Touchdown", "Fumble Recovery (Own)",
            "Fumble Recovery (Opponent)", "Fumble Return Touchdown", "Fumble", "Safety", "Pass"}
+RUSH = {"Rush", "Rushing Touchdown"}
+PASS = {"Pass Reception", "Pass Incompletion", "Sack", "Passing Touchdown", "Pass Interception Return",
+        "Interception", "Interception Return Touchdown", "Pass"}
 
 
 def _n(v):
@@ -80,27 +88,37 @@ def parse_bball(d, sport):
         out[name] = [_n(st.get("totalRebounds")), _n(st.get("totalTurnovers") or st.get("turnovers")), [0.0] * n, [0] * n,
                      [_att(st.get("fieldGoalsMade-fieldGoalsAttempted")), _att(st.get("freeThrowsMade-freeThrowsAttempted")),
                       _n(st.get("offensiveRebounds")), _n(st.get("totalTurnovers") or st.get("turnovers")), pts.get(name)],
-                     [0.0] * n]
+                     [0.0] * n,
+                     [_n(st.get("freeThrowsMade-freeThrowsAttempted")), _att(st.get("freeThrowsMade-freeThrowsAttempted")),
+                      _n(st.get("threePointFieldGoalsMade-threePointFieldGoalsAttempted")),
+                      _att(st.get("threePointFieldGoalsMade-threePointFieldGoalsAttempted")), [0] * n, [0] * n]]
     for p in d.get("plays") or []:
         name = ids.get(str((p.get("team") or {}).get("id")))
         if name not in out:
             continue
         q = min(n, max(1, int(((p.get("period") or {}).get("number")) or 1))) - 1
         typ = (p.get("type") or {}).get("text") or ""
+        ft = "FreeThrow" in typ.replace(" ", "")   # NBA "Free Throw - 1 of 2", NCAAB "MadeFreeThrow"
         if "Rebound" in typ:
             out[name][2][q] += 1
         if "Turnover" in typ:
             out[name][3][q] += 1
         # possessions by period (raw play-by-play: FGA - offensive rebounds + turnovers + 0.44 FTA;
         # build_site.py scales them to the box score's total)
-        if p.get("shootingPlay") and "Free Throw" not in typ:
+        if p.get("shootingPlay") and not ft:
             out[name][5][q] += 1
-        elif "Free Throw" in typ:
+        elif ft:
             out[name][5][q] += 0.44
         if "Offensive" in typ and "Rebound" in typ:
             out[name][5][q] -= 1
         if "Turnover" in typ:
             out[name][5][q] += 1
+        # free throws and threes made by period (the user's ask, 2026-12-10: net free throws / net 3s)
+        if p.get("scoringPlay"):
+            if ft:
+                out[name][6][4][q] += 1
+            elif p.get("scoreValue") == 3:
+                out[name][6][5][q] += 1
     return out or {"skip": True}
 
 
@@ -208,7 +226,8 @@ def parse(d, sport="nfl"):
     for t in (d.get("boxscore") or {}).get("teams") or []:
         name = (t.get("team") or {}).get("displayName")
         st = {x.get("name"): x.get("displayValue") for x in t.get("statistics") or []}
-        out[name] = [_n(st.get("totalYards")), _n(st.get("turnovers")), [0.0] * 4, [0] * 4, [0, 0, [0] * 4, [0] * 4]]
+        out[name] = [_n(st.get("totalYards")), _n(st.get("turnovers")), [0.0] * 4, [0] * 4, [0, 0, [0] * 4, [0] * 4],
+                     [_n(st.get("netPassingYards")), _n(st.get("rushingYards")), [0.0] * 4, [0.0] * 4]]
     for dr in (d.get("drives") or {}).get("previous") or []:
         off = (dr.get("team") or {}).get("displayName")
         if off not in out:
@@ -218,6 +237,13 @@ def parse(d, sport="nfl"):
             typ = (p.get("type") or {}).get("text") or ""
             if typ in OFFENSE and not p.get("isPenalty"):
                 out[off][2][q] += float(p.get("statYardage") or 0)
+                # passing / rushing yards by quarter (2026-12-10): a sack is passing in the NFL's
+                # box score, rushing in college's; fumbles go nowhere (build_site.py settles
+                # each quarter split to the box-score totals)
+                if typ in RUSH or (typ == "Sack" and sport == "cfb"):
+                    out[off][5][3][q] += float(p.get("statYardage") or 0)
+                elif typ in PASS:
+                    out[off][5][2][q] += float(p.get("statYardage") or 0)
                 ok = _success(p)
                 if ok is not None:
                     out[off][4][0] += 1
@@ -256,9 +282,10 @@ def main():
                 return False
             rows_ = [v for v in e.values() if isinstance(v, list)]
             if sport in ("nfl", "cfb"):   # needs [plays, successful, [by quarter], [by quarter]] (2026-12-02)
-                return any(len(v) < 5 or not isinstance(v[4], list) or len(v[4]) < 4 for v in rows_)
+                # and [passing yards, rushing yards, [by quarter], [by quarter]] (2026-12-10)
+                return any(len(v) < 6 or not isinstance(v[4], list) or len(v[4]) < 4 for v in rows_)
             if sport in ("nba", "ncaab"):  # needs the possession inputs and possessions by period (2026-12-02)
-                return any(len(v) < 6 for v in rows_)
+                return any(len(v) < 7 for v in rows_)   # and free throws / threes made (2026-12-10)
             return False
         todo = [str(r[4]) for d in sorted(dates) if d >= start for r in dates[d]
                 if len(r) > 6 and r[5] is not None and missing(str(r[4]))

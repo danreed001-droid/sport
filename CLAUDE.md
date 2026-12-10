@@ -598,6 +598,20 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   card (`trApply`, localStorage `dl-trmode`, seeded from the old `dl-cdmode`); a
   card without that stat shows Point diff. The html.cdats / fbto / fbso... classes
   and `fbMode` are gone. The ATS bars and totals trend stay separate charts.
+  Net passing | Net rushing (NFL/CFB) and Net free throws | Net 3s (NBA/NCAAB)
+  (2026-12-10, the user's ask): four more running-line panels in that selector
+  (keys py/ry, ft/tp), after Turnovers, by quarter (NCAAB halves) with chips and
+  "won / lost that count" records like the turnover panel. pd_candles row[12]
+  (`_split_stats` in build_site.py, shaped like row[8]: [net A, [by period], net
+  B, [by period]]) from archive_team_box.py's new items: football 6th [net
+  passing yards, rushing yards, [passing by quarter], [rushing by quarter]] (ESPN
+  box `netPassingYards`/`rushingYards`; a sack is passing in the NFL, rushing in
+  college, as ESPN's box scores count it; quarter yards moved evenly to add up to
+  the box score), basketball 7th [FTM, FTA, 3PM, 3PA, [FTM by period], [3PM by
+  period]] (scoring plays; NCAAB's free-throw plays are "MadeFreeThrow", which
+  the possessions-by-period count had missed -- fixed the same day, so NCAAB
+  ratings by half changed slightly). 2026 backfilled: NFL 193, CFB 901, NBA 342,
+  NCAAB 1,356.
   Team colors too close to the page background (`needsOutline`: contrast under
   2.6:1, e.g. the Nets' black on the dark theme) get a light outline on the line
   and dots (`.lnhalo`, `circle.lnol`), and their labels use the ink color

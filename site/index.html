@@ -2495,30 +2495,33 @@ footer b{color:var(--ink);}
     var f1 = function(v){ v = Math.round(v*10)/10; return (v>0?'+':v<0?'−':'')+Math.abs(v); };
     var res = function(r){ return r[3]>r[4]?'W':r[3]<r[4]?'L':soc?'D':'T'; };
     var any = false;
-    var build = function(kind){
+    // idx: the row item (8 = the stat pair above; 12 = football passing / rushing,
+    // basketball free throws / 3s made, 2026-12-10); aw / bw name its two stats
+    var build = function(kind, idx, aw, bw){
+      idx = idx || 8; aw = aw || K.aw; bw = bw || K.bw;
       var qs = [[], []];
       var teams = [[g.away, gc[0]], [g.home, gc[1]]].map(function(tc, ti){
         var T = C[tc[0]] || {r: []}, cum = 0, rows = [], start = null, gp = 0;
         (T.r || []).forEach(function(r){
-          var x = r[8], has = !!x, tot = has ? (kind === 'a' ? x[0] : x[2]) : 0, q = has ? (kind === 'a' ? x[1] : x[3]) : null;
+          var x = r[idx], has = !!x, tot = has ? (kind === 'a' ? x[0] : x[2]) : 0, q = has ? (kind === 'a' ? x[1] : x[3]) : null;
           if(has) any = true;
           var pts = []; if(has && q){ var run = cum; q.forEach(function(v){ run += v; pts.push(run); }); pts[pts.length-1] = cum + tot; } else if(has) pts = [cum + tot];
           if(r[0] >= cutD){
             if(start == null) start = cum;
             if(has){ if(q) qs[ti].push(q); gp++; }
-            var oth = has ? (kind === 'a' ? K.bw+' '+f0(x[2]) : 'net '+K.aw+' '+f0(x[0])) : '';
+            var oth = has ? (kind === 'a' ? bw+' '+f0(x[2]) : 'net '+aw+' '+f0(x[0])) : '';
             var det2 = '<span class="muted">'+esc(fmtDay(r[0]))+'</span> '+(r[2]===2?'vs ':r[2]?'vs ':'@ ')+'<b>'+esc(r[1])+'</b>'+(r[9] ? ' <b style="color:'+recShade(r[9], soc)+'">('+esc(r[9])+')</b>' : '')+' · '+res(r)+' '+r[3]+'-'+r[4]
-              + (has ? '<br><span class="muted">'+(kind === 'a' ? 'net '+K.aw : K.bw)+'</span> <b>'+f0(tot)+'</b>'+(q ? ' · <span class="muted">by '+QN+':</span> '+q.map(function(v, j){ return QL(j)+' '+f0(v); }).join(' · ') : '')
+              + (has ? '<br><span class="muted">'+(kind === 'a' ? 'net '+aw : bw)+'</span> <b>'+f0(tot)+'</b>'+(q ? ' · <span class="muted">by '+QN+':</span> '+q.map(function(v, j){ return QL(j)+' '+f0(v); }).join(' · ') : '')
                  + ' · <span class="muted">'+oth+'</span>' : '<br><span class="muted">no box score saved</span>')
               + '<br><span class="muted">running after it:</span> '+f0(cum + tot);
-            rows.push({d: r[0], has: has, pts: pts, v: cum + tot, det: det2, rec: r[9] || '', tip: tc[0]+' — '+fmtDay(r[0])+' '+(r[2]===2?'neutral vs ':r[2]?'vs ':'@ ')+r[1]+': '+(has ? (kind === 'a' ? 'net '+K.aw : K.bw)+' '+f0(tot) : 'no box score saved')+' · running '+f0(cum + tot)});
+            rows.push({d: r[0], has: has, pts: pts, v: cum + tot, det: det2, rec: r[9] || '', tip: tc[0]+' — '+fmtDay(r[0])+' '+(r[2]===2?'neutral vs ':r[2]?'vs ':'@ ')+r[1]+': '+(has ? (kind === 'a' ? 'net '+aw : bw)+' '+f0(tot) : 'no box score saved')+' · running '+f0(cum + tot)});
           }
           cum += tot;
         });
-        return {name: tc[0], color: tc[1], start: start == null ? cum : start, end: cum, rows: rows, note: kind === 'a' && gp ? f1((cum - (start || 0)) / gp)+' a game' : ''};
+        return {name: tc[0], color: tc[1], start: start == null ? cum : start, end: cum, rows: rows, note: (kind === 'a' || idx !== 8) && gp ? f1((cum - (start || 0)) / gp)+' a game' : ''};
       });
       var avg = function(L_){ return QC.map(function(c, j){ return L_.length ? L_.reduce(function(s, x){ return s + (x[j] || 0); }, 0) / L_.length : null; }); };
-      return {teams: teams, table: QC ? {label: kind === 'a' ? 'avg net '+K.aw+' a '+QN : 'avg '+K.bw+' a '+QN, cols: QC, rows: [[g.away, gc[0], avg(qs[0])], [g.home, gc[1], avg(qs[1])]]} : null};
+      return {teams: teams, table: QC ? {label: idx !== 8 ? 'avg a '+QN : kind === 'a' ? 'avg net '+aw+' a '+QN : 'avg '+bw+' a '+QN, cols: QC, rows: [[g.away, gc[0], avg(qs[0])], [g.home, gc[1], avg(qs[1])]]} : null};
     };
     var A_ = build('a'), B_ = build('b');
     if(!any) return [];
@@ -2631,31 +2634,47 @@ footer b{color:var(--ink);}
           return '<span class="'+(Math.abs(v - SRL) < 1 ? 'z' : good ? 'p' : 'n')+'" title="'+esc(fmtDay(r[0])+' '+(r[2]?'vs ':'@ ')+r[1]+': '+pc(v)+(def ? ' allowed' : ''))+'">'+esc(oppShort(sport, r[1]))+' <b>'+Math.round(v)+(BB ? '' : '%')+'</b></span>'; }).join('')+'</div>';
       }).join('');
     };
-    // chips for the second stat, and how each team did when it won / lost that count
-    var chips = '', notes = '';
-    [[g.away, gc[0]], [g.home, gc[1]]].forEach(function(tc){
-      var T = C[tc[0]] || {r: []}, rs = (T.r || []).filter(function(r){ return r[8] && r[0] >= cutD; });
-      if(!rs.length) return;
-      var shown = rs.slice(-15);
-      chips += '<div class="tochips"><b style="color:'+(needsOutline(tc[1]) ? 'var(--ink)' : tc[1])+'">'+esc(teamAbbr(tc[0]))+'</b>'+(rs.length > 15 ? '<i class="muted">last 15:</i>' : '')+shown.map(function(r){ var m = r[8][2]; return '<span class="'+(m>0?'p':m<0?'n':'z')+'" title="'+esc(fmtDay(r[0])+' '+(r[2]?'vs ':'@ ')+r[1]+': '+K.bw+' '+f0(m))+'">'+esc(oppShort(sport, r[1]))+' <b>'+f0(m)+'</b></span>'; }).join('')+'</div>';
-      var rec = function(L_){
-        var w = L_.filter(function(r){ return r[3] > r[4]; }).length, d = L_.filter(function(r){ return r[3] === r[4]; }).length, l = L_.length - w - d;
-        var su = soc ? w+'-'+d+'-'+l+' W-D-L' : w+'-'+l+' straight up';
-        var c = L_.filter(function(r){ return r[6] != null; }), cv = c.filter(function(r){ return r[3] - r[4] + r[6] > 0; }).length;
-        return su + (c.length ? ', '+cv+'-'+(c.length - cv)+(sport === 'mlb' ? ' on the run line' : ' ATS') : ''); };
-      var plus = rs.filter(function(r){ return r[8][2] > 0; }), minus = rs.filter(function(r){ return r[8][2] < 0; });
-      var net = rs.reduce(function(s, r){ return s + r[8][2]; }, 0);
-      var won = kindOf === 'mlb' ? 'Made fewer errors in ' : kindOf === 'soccer' ? 'Won more corners in ' : 'Won the turnover battle in ';
-      var lost = kindOf === 'mlb' ? 'more in ' : kindOf === 'soccer' ? 'fewer in ' : 'lost it in ';
-      notes += '<li><b style="color:'+(needsOutline(tc[1]) ? 'var(--ink)' : tc[1])+'">'+esc(teamAbbr(tc[0]))+'</b> '+K.bw+' '+f0(net)+' in '+rs.length+' games. '+won+plus.length+(plus.length ? ' ('+rec(plus)+')' : '')+', '+lost+minus.length+(minus.length ? ' ('+rec(minus)+')' : '')+'.</li>';
-    });
+    // chips for a stat (row[idx][j]), and how each team did when it won / lost that count
+    var battle = function(idx, j, bw, won, lost){
+      var chips = '', notes = '';
+      [[g.away, gc[0]], [g.home, gc[1]]].forEach(function(tc){
+        var T = C[tc[0]] || {r: []}, rs = (T.r || []).filter(function(r){ return r[idx] && r[0] >= cutD; });
+        if(!rs.length) return;
+        var shown = rs.slice(-15);
+        chips += '<div class="tochips"><b style="color:'+(needsOutline(tc[1]) ? 'var(--ink)' : tc[1])+'">'+esc(teamAbbr(tc[0]))+'</b>'+(rs.length > 15 ? '<i class="muted">last 15:</i>' : '')+shown.map(function(r){ var m = r[idx][j]; return '<span class="'+(m>0?'p':m<0?'n':'z')+'" title="'+esc(fmtDay(r[0])+' '+(r[2]?'vs ':'@ ')+r[1]+': '+bw+' '+f0(m))+'">'+esc(oppShort(sport, r[1]))+' <b>'+f0(m)+'</b></span>'; }).join('')+'</div>';
+        var rec = function(L_){
+          var w = L_.filter(function(r){ return r[3] > r[4]; }).length, d = L_.filter(function(r){ return r[3] === r[4]; }).length, l = L_.length - w - d;
+          var su = soc ? w+'-'+d+'-'+l+' W-D-L' : w+'-'+l+' straight up';
+          var c = L_.filter(function(r){ return r[6] != null; }), cv = c.filter(function(r){ return r[3] - r[4] + r[6] > 0; }).length;
+          return su + (c.length ? ', '+cv+'-'+(c.length - cv)+(sport === 'mlb' ? ' on the run line' : ' ATS') : ''); };
+        var plus = rs.filter(function(r){ return r[idx][j] > 0; }), minus = rs.filter(function(r){ return r[idx][j] < 0; });
+        var net = rs.reduce(function(s, r){ return s + r[idx][j]; }, 0);
+        notes += '<li><b style="color:'+(needsOutline(tc[1]) ? 'var(--ink)' : tc[1])+'">'+esc(teamAbbr(tc[0]))+'</b> '+bw+' '+f0(net)+' in '+rs.length+' games. '+won+plus.length+(plus.length ? ' ('+rec(plus)+')' : '')+', '+lost+minus.length+(minus.length ? ' ('+rec(minus)+')' : '')+'.</li>';
+      });
+      return chips + (notes ? '<ul class="tonotes">'+notes+'</ul>' : '');
+    };
+    var B8 = battle(8, 2, K.bw, kindOf === 'mlb' ? 'Made fewer errors in ' : kindOf === 'soccer' ? 'Won more corners in ' : 'Won the turnover battle in ',
+                    kindOf === 'mlb' ? 'more in ' : kindOf === 'soccer' ? 'fewer in ' : 'lost it in ');
     var cut = cutD ? ' · counted from the season’s start' : '';
     var dots = soc ? 'big dot = each match' : 'big dot = each game, small dots = after each '+QN+(kindOf === 'football' || kindOf === 'bball' ? ' (play-by-play split, scaled to the box score)' : kindOf === 'mlb' ? ' of the game (play-by-play)' : '');
     var srNote = BB ? '<p class="dvnote">Offensive rating: points scored per 100 possessions; defensive rating: points allowed per 100 (lower is better). Possessions = field-goal attempts \u2212 offensive rebounds + turnovers + 0.44 \u00d7 free-throw attempts, averaged over the two teams, so pace doesn\u2019t count: a fast team doesn\u2019t look better just for scoring more. Each dot is one game; the number by each team\u2019s name is its latest game and its season rating. The dashed line is this season\u2019s average'+(sport === 'ncaab' ? ' over the saved games (teams that have been on our slates and their opponents)' : '')+'. Context, not a pick: the line already prices how good each team is.</p>' : '<p class="dvnote">Success rate: the share of plays that gain 40% of the yards needed on 1st down, 60% on 2nd and all of them on 3rd or 4th (kneels, spikes and penalties left out). Each dot is one game\u2019s rate; the number by each team\u2019s name is its latest game and its season rate. About 47% is average'+(sport === 'cfb' ? ' (this season\u2019s saved games: '+pc(SRL || 0)+')' : ' this season ('+pc(SRL || 0)+')')+'; 50%+ is a good day for an offense, 55%+ a great one. In NFL games 2023-25, a team at 50%+ in a game won 63% of the time and at 55%+ 75%; season-to-date success rate picked winners but didn\u2019t beat the spread (the line already has it). Chips: each game\u2019s rate.</p>';
     var pct0 = function(v){ return Math.round(v)+(BB ? '' : '%'); }, REF = SRL ? {v: SRL, label: (sport === 'cfb' || sport === 'ncaab' ? 'the average ' : sport === 'nba' ? 'the NBA average ' : 'the NFL average ')+pc(SRL)+(BB ? ' points per 100' : '')} : null;
     var P = [{k: 'yds', label: soc ? 'Shots on target' : K.a, html: lnChart({cum: true, week: kindOf === 'football', title: K.a, sub: 'running '+K.asub+' · '+dots+cut, cut: !!cutD, fmt: f0, minSpan: K.minA, teams: A_.teams, table: A_.table, tfmt: f1, soc: soc})},
       {k: 'to', label: K.bb, html: lnChart({cum: true, week: kindOf === 'football', title: K.b, sub: 'running '+K.bsub+' · '+dots+cut, cut: !!cutD, fmt: f0, minSpan: K.minB, teams: B_.teams, table: B_.table, tfmt: f1, soc: soc,
-          after: chips + (notes ? '<ul class="tonotes">'+notes+'</ul>' : '')})}];
+          after: B8})}];
+    // net passing / rushing (football) and net free throws / 3s made (basketball), row[12]
+    // (the user's ask, 2026-12-10): running lines like net yards
+    var S3 = kindOf === 'football' ? {a: 'Net passing', aw: 'passing yards', at: 'Net passing yards', asub: 'net passing yards gained − allowed (sacks taken off'+(sport === 'cfb' ? '' : ' passing')+')', b: 'Net rushing', bw: 'net rushing yards', bt: 'Net rushing yards', bsub: 'rushing yards gained − allowed'+(sport === 'cfb' ? ' (college counts sacks as rushing)' : ''), minA: 100, minB: 100,
+               aWon: 'Out-passed the opponent in ', aLost: 'was out-passed in ', bWon: 'Out-rushed the opponent in ', bLost: 'was out-rushed in '}
+           : kindOf === 'bball' ? {a: 'Net free throws', aw: 'free throws made', at: 'Net free throws made', asub: 'free throws made − the opponent’s', b: 'Net 3s', bw: 'net 3s made', bt: 'Net 3-pointers made', bsub: 'threes made − the opponent’s', minA: 10, minB: 10,
+               aWon: 'Made more free throws in ', aLost: 'fewer in ', bWon: 'Made more 3s in ', bLost: 'fewer in '} : null;
+    if(S3 && C && [g.away, g.home].some(function(t){ return ((C[t] || {}).r || []).some(function(r){ return r[12]; }); })){
+      var A3 = build('a', 12, S3.aw, S3.bw), B3 = build('b', 12, S3.aw, S3.bw);
+      P.push({k: kindOf === 'football' ? 'py' : 'ft', label: S3.a, html: lnChart({cum: true, week: kindOf === 'football', title: S3.at, sub: 'running '+S3.asub+' · '+dots+cut, cut: !!cutD, fmt: f0, minSpan: S3.minA, teams: A3.teams, table: A3.table, tfmt: f1, soc: false,
+          after: battle(12, 0, 'net '+S3.aw, S3.aWon, S3.aLost)})},
+        {k: kindOf === 'football' ? 'ry' : 'tp', label: S3.b, html: lnChart({cum: true, week: kindOf === 'football', title: S3.bt, sub: 'running '+S3.bsub+' · '+dots+cut, cut: !!cutD, fmt: f0, minSpan: S3.minB, teams: B3.teams, table: B3.table, tfmt: f1, soc: false,
+          after: battle(12, 2, S3.bw, S3.bWon, S3.bLost)})});
+    }
     if(SO_) P.push({k: 'so', label: BB ? 'Off. rating' : 'Off. success', html: lnChart({week: !BB, title: BB ? 'Offensive rating' : 'Offense success rate', sub: (BB ? 'each dot = points scored per 100 possessions that game' : 'each dot = the share of its plays that were successful that game')+' · higher is better · dashed line = '+REF.label+cut, cut: true, ref: REF, fmt: pct0, minSpan: 15, teams: SO_, table: qTable('o'), tfmt: pct0, soc: false, after: srChips(false) + srNote})},
       {k: 'sd', label: BB ? 'Def. rating' : 'Def. success', html: lnChart({week: !BB, title: BB ? 'Defensive rating' : 'Defense success rate allowed', sub: (BB ? 'each dot = points allowed per 100 possessions that game' : 'each dot = the share of the opponent’s plays that were successful that game')+' · lower is better · dashed line = '+REF.label+cut, cut: true, ref: REF, fmt: pct0, minSpan: 15, teams: SD_, table: qTable('d'), tfmt: pct0, soc: false, after: srChips(true) + srNote})});
     if(SN_) P.push({k: 'sn', label: BB ? 'Net rating' : 'Net success', html: lnChart(BB ? {title: 'Net rating', sub: 'each dot = points scored minus points allowed per 100 possessions that game (offense above average and defense below average both count plus) · above 0 = outplayed the opponent'+cut, cut: false, fmt: f0, minSpan: 20, teams: SN_, table: qTable('n'), tfmt: f1, soc: false,
