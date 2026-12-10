@@ -8,8 +8,8 @@
     {
       "altCategoryTally": "0-4",
       "altConfidence": "lean",
-      "altCorrect": null,
-      "altCover": null,
+      "altCorrect": false,
+      "altCover": false,
       "altPick": "Pittsburgh Panthers",
       "altReasons": [
         "Scoring margin: Pittsburgh +16.8 PD/g vs West Virginia +16.1 \u2014 thin gap but favors Pittsburgh.",
@@ -22,13 +22,13 @@
         "Market: the spread moved from West Virginia -1.5 to -2.5 since the open, growing the Mountaineers' favorite status, but no public bet-percentage split could be found to confirm reverse line movement \u2014 neutral.",
         "Matchup splits: Pittsburgh's defense (19th nationally) against West Virginia's middling offense (52nd, 247th in FG%) is the clearest mismatch in the game \u2014 favors Pittsburgh."
       ],
-      "altReturn": null,
-      "altSpreadReturn": null,
+      "altReturn": -100.0,
+      "altSpreadReturn": -100.0,
       "away": "West Virginia Mountaineers",
       "awayMoneyline": -130,
       "awayPDpg": 16.1,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 93.0,
       "awaySpread": -2.5,
       "awaySpreadOdds": -105,
       "confidence": "skip",
@@ -40,7 +40,7 @@
       "homeMoneyline": 110,
       "homePDpg": 16.8,
       "homeRank": 23,
-      "homeScore": null,
+      "homeScore": 59.0,
       "homeSpread": 2.5,
       "homeSpreadOdds": -116,
       "lineMove": {
@@ -91,7 +91,8 @@
           "says": "back",
           "team": "Pittsburgh Panthers",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         },
         {
           "against": true,
@@ -106,10 +107,20 @@
           "says": "back",
           "team": "Pittsburgh Panthers",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         }
       ],
-      "time": "6:00 PM ET"
+      "time": "6:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "altCorrect",
+        "altCover",
+        "altReturn",
+        "altSpreadReturn",
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "3-2",
@@ -139,9 +150,9 @@
       "awaySpreadOdds": -110,
       "confidence": "skip",
       "correct": null,
-      "gameTotal": 143.5,
-      "gameTotalOverOdds": -106,
-      "gameTotalUnderOdds": -114,
+      "gameTotal": 142.5,
+      "gameTotalOverOdds": -116,
+      "gameTotalUnderOdds": -105,
       "home": "Maryland Terrapins",
       "homeMoneyline": 160,
       "homePDpg": 7.2,
@@ -156,7 +167,7 @@
         ],
         "total": [
           144.5,
-          143.5
+          142.5
         ],
         "ml": {
           "home": [
@@ -168,7 +179,7 @@
             -180.0
           ]
         },
-        "checked": "2026-12-10T00:32:10+00:00"
+        "checked": "2026-12-10T01:27:20+00:00"
       },
       "offGap": 10.16,
       "pick": null,
