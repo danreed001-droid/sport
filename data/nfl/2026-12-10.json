@@ -58,18 +58,18 @@
       "homeYPP": 5.7,
       "injuries": {
         "away": {
-          "3133487": "out",
-          "3728281": "questionable",
-          "4044540": "out",
           "4430656": "out",
-          "4875564": "injured reserve"
+          "4044540": "out",
+          "4710865": "out",
+          "3133487": "out",
+          "2573079": "out"
         },
         "home": {
-          "4047646": "injured reserve",
-          "4428232": "injured reserve",
+          "4613202": "out",
           "4431452": "out",
-          "4432710": "injured reserve",
-          "4698181": "injured reserve"
+          "4565293": "out",
+          "4688779": "out",
+          "4431526": "out"
         }
       },
       "lineMove": {
@@ -84,14 +84,14 @@
         "ml": {
           "home": [
             -225.0,
-            208.0
+            206.0
           ],
           "away": [
             185.0,
-            -251.0
+            -249.0
           ]
         },
-        "checked": "2026-12-10T22:59:30+00:00"
+        "checked": "2026-12-10T23:56:53+00:00"
       },
       "nflStatsCheck": "Rule 2: Fading New England Patriots: won last game (2026-12-06, vs. Buffalo Bills) as a 9.5-point underdog (7+) -- teams coming off an upset that big, 8 or fewer days earlier, were faded 54.4% of the time ATS in their next game, 2010-2025 without 2020 (93-78; on trial).",
       "nflStatsFavors": "Minnesota Vikings",
@@ -111,10 +111,20 @@
       "skipReason": "qb-close",
       "skipped": true,
       "starterOut": {
+        "checked": "2026-12-10T23:56:51+00:00",
+        "line": {
+          "open": -4.5,
+          "now": 4.5
+        },
         "away": [],
-        "checked": "2026-12-10T05:57:22+00:00",
         "home": [
           {
+            "player": "Drake Maye",
+            "pos": "QB",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 2,
             "avg": [
               10,
               27.6,
@@ -141,90 +151,9 @@
                   21.5
                 ]
               }
-            ],
-            "lastGame": false,
-            "missed": 2,
-            "out": true,
-            "player": "Drake Maye",
-            "pos": "QB",
-            "status": "Out"
-          },
-          {
-            "avg": [
-              4,
-              6.5,
-              2.8,
-              32.0,
-              0.0
-            ],
-            "gainers": [
-              {
-                "player": "Efton Chism III",
-                "pos": "WR",
-                "with": [
-                  3,
-                  1.0,
-                  0.3,
-                  5.3,
-                  0.0
-                ],
-                "without": [
-                  6,
-                  3.8,
-                  3.2,
-                  30.7,
-                  0.3
-                ]
-              },
-              {
-                "player": "Romeo Doubs",
-                "pos": "WR",
-                "with": [
-                  2,
-                  2.0,
-                  0.5,
-                  21.0,
-                  0.5
-                ],
-                "without": [
-                  5,
-                  4.4,
-                  2.8,
-                  49.6,
-                  0.4
-                ]
-              },
-              {
-                "player": "Kyle Williams",
-                "pos": "WR",
-                "with": [
-                  3,
-                  1.0,
-                  0.3,
-                  4.0,
-                  0.0
-                ],
-                "without": [
-                  8,
-                  1.9,
-                  0.8,
-                  22.2,
-                  0.2
-                ]
-              }
-            ],
-            "lastGame": false,
-            "missed": 2,
-            "out": true,
-            "player": "A.J. Brown",
-            "pos": "WR",
-            "status": "Injured Reserve"
+            ]
           }
-        ],
-        "line": {
-          "now": 4.5,
-          "open": -4.5
-        }
+        ]
       },
       "statLines": [
         "PD/g (blended) +2.45 vs +5.25",
