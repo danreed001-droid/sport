@@ -145,7 +145,7 @@
       "awayMoneyline": -192,
       "awayPDpg": 15.6,
       "awayRank": 4,
-      "awayScore": null,
+      "awayScore": 76.0,
       "awaySpread": -4.5,
       "awaySpreadOdds": -110,
       "confidence": "skip",
@@ -157,7 +157,7 @@
       "homeMoneyline": 160,
       "homePDpg": 7.2,
       "homeRank": null,
-      "homeScore": null,
+      "homeScore": 66.0,
       "homeSpread": 4.5,
       "homeSpreadOdds": -110,
       "lineMove": {
@@ -208,7 +208,8 @@
           "leans": "Maryland Terrapins",
           "leanPct": 52.1,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -223,7 +224,8 @@
           "leans": "Maryland Terrapins",
           "leanPct": 54.7,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -238,10 +240,16 @@
           "leans": "Maryland Terrapins",
           "leanPct": 54.2,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         }
       ],
-      "time": "8:30 PM ET"
+      "time": "8:30 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "4-1",
