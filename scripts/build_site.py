@@ -424,6 +424,30 @@ def pd_candles(slate_date, slate_sports):
             fa, fh = resolve_teams(sport, slate_date, g.get("away"), g.get("home"))
             full[g.get("away")], full[g.get("home")] = fa, fh
         res = {}
+        # league average a team-game of row[12]'s two stats, total and by period, this season
+        # before the slate (the offense / defense panels' dashed line, 2026-12-10)
+        if sport in ("nfl", "cfb", "nba", "ncaab"):
+            n_, tot_, q_ = 0, [0.0, 0.0], None
+            for d, day in past:
+                for r in day:
+                    if len(r) < 7 or r[5] is None:
+                        continue
+                    for me_, op_ in ((r[0], r[1]), (r[1], r[0])):
+                        x_ = _split_stats(sport, str(r[4]), me_, op_)
+                        if not x_:
+                            continue
+                        n_ += 1
+                        tot_[0] += x_[4][0]
+                        tot_[1] += x_[4][2]
+                        if q_ is None:
+                            q_ = [[0.0] * len(x_[5][0]), [0.0] * len(x_[5][2])]
+                        for j_, v_ in enumerate(x_[5][0]):
+                            q_[0][j_] += v_
+                        for j_, v_ in enumerate(x_[5][2]):
+                            q_[1][j_] += v_
+            if n_:
+                res["_lg"] = {"n": n_, "a": round(tot_[0] / n_, 2), "b": round(tot_[1] / n_, 2),
+                              "aq": [round(v / n_, 2) for v in q_[0]], "bq": [round(v / n_, 2) for v in q_[1]]}
         for t in {t for g in today for t in (g.get("away"), g.get("home")) if t}:
             ft = full.get(t, t)
             c0 = a0 = 0.0
@@ -463,7 +487,7 @@ def pd_candles(slate_date, slate_sports):
                                  _split_stats(sport, str(r[4]), r[1] if me else r[0], r[0] if me else r[1])])
             if rows or c0:
                 res[t] = {"c0": round(c0, 1), "a0": round(a0, 1), "r": rows}
-        if res:
+        if [k for k in res if k != "_lg"]:
             out[sport] = res
     return out
 
@@ -700,7 +724,9 @@ def _split_stats(sport, eid, me, opp):
     halves), from data/raw/team_box/<sport>.json (football's 6th item, basketball's
     7th). Quarter yards are moved evenly to add up to the box score's (sacks and
     fumbles move them a little); period counts that don't add up are settled in the
-    last period. None when not saved."""
+    last period. Then [A, A allowed, B, B allowed] and [[A by period], [A allowed by
+    period], [B ...], [B allowed ...]] for the offense / defense panels (2026-12-10,
+    the user's ask). None when not saved."""
     if sport not in ("nfl", "cfb", "nba", "ncaab"):
         return None
     _yards_turnovers(sport, eid, me, opp)   # loads _TEAM_BOX[sport]
@@ -715,13 +741,15 @@ def _split_stats(sport, eid, me, opp):
             return None
         def settle(tot, q):
             return [v + (tot - sum(q)) / len(q) for v in q]
-        out = []
+        out, own, oq = [], [], []
         for k in (0, 1):
             qa, qb = settle(x[k], x[2 + k]), settle(y[k], y[2 + k])
             out += [round(x[k] - y[k]), [round(u - v, 1) for u, v in zip(qa, qb)]]
-        return out
+            own += [x[k], y[k]]
+            oq += [[round(v, 1) for v in qa], [round(v, 1) for v in qb]]
+        return out + [own, oq]
     # basketball: [FTM, FTA, 3PM, 3PA, [FTM by period], [3PM by period]]
-    out = []
+    out, own, oq = [], [], []
     for tot_i, q_i in ((0, 4), (2, 5)):
         if x[tot_i] is None or y[tot_i] is None:
             return None
@@ -729,7 +757,9 @@ def _split_stats(sport, eid, me, opp):
         qa[-1] += x[tot_i] - sum(qa)
         qb[-1] += y[tot_i] - sum(qb)
         out += [int(x[tot_i] - y[tot_i]), [int(u - v) for u, v in zip(qa, qb)]]
-    return out
+        own += [int(x[tot_i]), int(y[tot_i])]
+        oq += [[int(v) for v in qa], [int(v) for v in qb]]
+    return out + [own, oq]
 
 
 def _yards_turnovers(sport, eid, me, opp):
