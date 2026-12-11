@@ -2,7 +2,7 @@
   "date": "2026-12-10",
   "weekday": "Thursday",
   "sport": "nba",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-10T16:21:58Z",
   "auditChanges": [
     "NBA Pacers @ Wizards: Second Opinion altPick Indiana cleared (2-0 tally is a pass); Furphy removed from injury list",
@@ -203,16 +203,7 @@
           }
         ],
         "home": []
-      },
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickCover",
-        "pickReturn",
-        "pickSpreadReturn"
-      ]
+      }
     },
     {
       "altCategoryTally": "2-0",
@@ -443,14 +434,7 @@
         }
       ],
       "totalsCorrect": true,
-      "totalsReturn": 90.91,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "totalsCorrect",
-        "totalsReturn"
-      ]
+      "totalsReturn": 90.91
     },
     {
       "altCategoryTally": "2-0",
@@ -589,16 +573,7 @@
       "statsCorrect": false,
       "statsReturn": -100.0,
       "statsCover": false,
-      "statsSpreadReturn": -100.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "statsCorrect",
-        "statsCover",
-        "statsReturn",
-        "statsSpreadReturn"
-      ]
+      "statsSpreadReturn": -100.0
     },
     {
       "altCategoryTally": "1-3",
@@ -897,14 +872,7 @@
         }
       ],
       "totalsCorrect": true,
-      "totalsReturn": 90.91,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "totalsCorrect",
-        "totalsReturn"
-      ]
+      "totalsReturn": 90.91
     },
     {
       "altCategoryTally": "0-4",
@@ -1141,22 +1109,7 @@
       "statsCover": true,
       "statsSpreadReturn": 90.91,
       "totalsCorrect": false,
-      "totalsReturn": -100.0,
-      "final": true,
-      "gradedFields": [
-        "altCorrect",
-        "altCover",
-        "altReturn",
-        "altSpreadReturn",
-        "awayScore",
-        "homeScore",
-        "statsCorrect",
-        "statsCover",
-        "statsReturn",
-        "statsSpreadReturn",
-        "totalsCorrect",
-        "totalsReturn"
-      ]
+      "totalsReturn": -100.0
     },
     {
       "altCategoryTally": "2-0",
@@ -1254,12 +1207,7 @@
       },
       "statsSpread": -2.5,
       "time": "7:30 PM ET",
-      "totalsLine": 233.5,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "totalsLine": 233.5
     },
     {
       "altCategoryTally": "0-2",
@@ -1446,16 +1394,7 @@
       },
       "statsSpread": 7.5,
       "time": "8:00 PM ET",
-      "totalsLine": 228.5,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickCover",
-        "pickReturn",
-        "pickSpreadReturn"
-      ]
+      "totalsLine": 228.5
     },
     {
       "altCategoryTally": "0-2",
@@ -1659,20 +1598,7 @@
       "statsCorrect": false,
       "statsReturn": -100.0,
       "statsCover": false,
-      "statsSpreadReturn": -100.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickCover",
-        "pickReturn",
-        "pickSpreadReturn",
-        "statsCorrect",
-        "statsCover",
-        "statsReturn",
-        "statsSpreadReturn"
-      ]
+      "statsSpreadReturn": -100.0
     },
     {
       "altCategoryTally": "1-3",
@@ -1920,22 +1846,13 @@
       },
       "statsSpread": 3.5,
       "time": "9:00 PM ET",
-      "totalsLine": 222.5,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickCover",
-        "pickReturn",
-        "pickSpreadReturn"
-      ]
+      "totalsLine": 222.5
     },
     {
       "altCategoryTally": "4-0",
       "altConfidence": "lean",
-      "altCorrect": null,
-      "altCover": null,
+      "altCorrect": false,
+      "altCover": false,
       "altPick": "Denver Nuggets",
       "altReasons": [
         "Scoring margin: favors Denver Nuggets, marginally (PD/g -0.4 vs Golden State's -0.8, the Ledger's own number)",
@@ -1948,14 +1865,14 @@
         "Market: neutral (Nuggets -1.5 (-106)/Warriors +1.5 (-114), 71% of money on Golden State, line steady from open - no reverse line movement)",
         "Matchup splits: neutral (no specific verifiable style mismatch found)"
       ],
-      "altReturn": null,
-      "altSpreadReturn": null,
+      "altReturn": -100.0,
+      "altSpreadReturn": -100.0,
       "auditNote": "Second Opinion tier corrected strong to lean: a 4-point lead is a lean under the rules (5+ is strong).",
       "away": "Denver Nuggets",
       "awayMoneyline": -115,
       "awayNetRtg": -0.4,
       "awayPDpg": -0.4,
-      "awayScore": null,
+      "awayScore": 117.0,
       "awaySpread": -1.5,
       "awaySpreadOdds": -106,
       "confidence": "skip",
@@ -1967,7 +1884,7 @@
       "homeMoneyline": -103,
       "homeNetRtg": -0.8,
       "homePDpg": -0.8,
-      "homeScore": null,
+      "homeScore": 142.0,
       "homeSpread": 1.5,
       "homeSpreadOdds": -114,
       "injuries": {
@@ -2050,7 +1967,8 @@
           "pct": 55.4,
           "leans": "Denver Nuggets",
           "leanPct": 55.4,
-          "against": false
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 0.5,
@@ -2064,11 +1982,16 @@
           "pct": 48.8,
           "leans": "Denver Nuggets",
           "leanPct": 51.2,
-          "against": true
+          "against": true,
+          "result": "hit"
         }
       ],
       "time": "10:00 PM ET",
-      "totalsLine": 234.5
+      "totalsLine": 234.5,
+      "statsCorrect": false,
+      "statsReturn": -100.0,
+      "statsCover": false,
+      "statsSpreadReturn": -100.0
     },
     {
       "altCategoryTally": "2-0",
@@ -2094,11 +2017,11 @@
       "awayMoneyline": 198,
       "awayNetRtg": -5.3,
       "awayPDpg": -5.3,
-      "awayScore": null,
+      "awayScore": 120.0,
       "awaySpread": 6.5,
       "awaySpreadOdds": -110,
       "confidence": "solid",
-      "correct": null,
+      "correct": false,
       "gameTotal": 224.5,
       "gameTotalOverOdds": -106,
       "gameTotalUnderOdds": -114,
@@ -2106,7 +2029,7 @@
       "homeMoneyline": -239,
       "homeNetRtg": 5.7,
       "homePDpg": 5.7,
-      "homeScore": null,
+      "homeScore": 119.0,
       "homeSpread": -6.5,
       "homeSpreadOdds": -110,
       "injuries": {
@@ -2147,9 +2070,9 @@
       },
       "netRtgGap": 55.17,
       "pick": "Los Angeles Lakers",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": false,
+      "pickReturn": -100.0,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -2438,7 +2361,7 @@
       "awayMoneyline": -424,
       "awayNetRtg": 9.3,
       "awayPDpg": 9.3,
-      "awayScore": null,
+      "awayScore": 106.0,
       "awaySpread": -9.5,
       "awaySpreadOdds": -110,
       "confidence": "solid",
@@ -2450,7 +2373,7 @@
       "homeMoneyline": 331,
       "homeNetRtg": -13.2,
       "homePDpg": -13,
-      "homeScore": null,
+      "homeScore": 109.0,
       "homeSpread": 9.5,
       "homeSpreadOdds": -110,
       "injuries": {
@@ -2494,9 +2417,9 @@
       },
       "netRtgGap": 93.1,
       "pick": "Minnesota Timberwolves",
-      "pickCover": null,
+      "pickCover": false,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -2765,7 +2688,7 @@
       "altCategoryTally": "4-0",
       "altConfidence": "lean",
       "altCorrect": null,
-      "altCover": null,
+      "altCover": true,
       "altPick": "Houston Rockets",
       "altReasons": [
         "Scoring margin: favors Houston Rockets (PD/g +9.3 vs LA Clippers' -5.6, the Ledger's own number; Houston has no injury report entries tonight)",
@@ -2779,13 +2702,13 @@
         "Matchup splits: neutral (no specific verifiable style mismatch found)"
       ],
       "altReturn": null,
-      "altSpreadReturn": null,
+      "altSpreadReturn": 94.34,
       "auditNote": "Second Opinion tier corrected strong to lean: a 4-point lead is a lean under the rules (5+ is strong); Niederhauser is now ruled out.",
       "away": "Houston Rockets",
       "awayMoneyline": -405,
       "awayNetRtg": 9.6,
       "awayPDpg": 9.3,
-      "awayScore": null,
+      "awayScore": 127.0,
       "awaySpread": -9.5,
       "awaySpreadOdds": -106,
       "confidence": "solid",
@@ -2797,7 +2720,7 @@
       "homeMoneyline": 319,
       "homeNetRtg": -5.7,
       "homePDpg": -5.6,
-      "homeScore": null,
+      "homeScore": 113.0,
       "homeSpread": 9.5,
       "homeSpreadOdds": -114,
       "injuries": {
@@ -2836,9 +2759,9 @@
       },
       "netRtgGap": 72.41,
       "pick": "Houston Rockets",
-      "pickCover": null,
+      "pickCover": true,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": 94.34,
       "skipReason": null,
       "skipped": false,
       "statLines": [
@@ -2878,7 +2801,8 @@
           "pct": 53.3,
           "leans": "LA Clippers",
           "leanPct": 53.3,
-          "against": false
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 0.5,
@@ -2892,11 +2816,17 @@
           "pct": 53.0,
           "leans": "Houston Rockets",
           "leanPct": 53.0,
-          "against": false
+          "against": false,
+          "result": "hit"
         }
       ],
       "time": "10:30 PM ET",
-      "totalsLine": 220.5
+      "totalsLine": 220.5,
+      "statsCorrect": false,
+      "statsReturn": -100.0,
+      "statsCover": false,
+      "statsSpreadReturn": -100.0
     }
-  ]
+  ],
+  "scoredAt": "2026-12-11T06:24:52.996893+00:00"
 }
