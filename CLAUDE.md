@@ -660,6 +660,14 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   their own"). Tokens (validated light and dark with the dataviz validator, all
   checks pass): 3s red `#d93a3b`, 2s pink `#f28cc0` light / `#e070b0` dark, free
   throws blue, turnovers gold, offensive rebounds teal.
+  **Last game raw** (2026-12-11, the user's ask): a "By source | Last game raw"
+  switch on the net points chart (`ffMode`, localStorage `dl-ffmode`, every card;
+  `.ffmd`). Raw = each team's last game (`ffRaw`): its points as one stacked column
+  (3s / 2s off a pass and on their own, free throws; "12 × 3 = 36" labels), the two
+  teams side by side, with won/lost and the score, the opponent, home or away and
+  the date; then a table of the counts (points, 3PM, 2PM, FTM, assists, turnovers,
+  offensive rebounds, each with the opponent's that night). 2PM = (points - FTM -
+  3 x 3PM) / 2 from row[13]'s counts.
   **Old view back, plus assists** (2026-12-11, the user's call the same day: "I
   meant the old view with the trend lines and toggles, but add assists"): NBA and
   NCAAB cards show the running-line panels and totals trend again; the net points
