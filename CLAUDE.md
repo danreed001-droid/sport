@@ -1337,6 +1337,13 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   83-36, which is also NBA Stats rule 2; vs an equal or worse record 92-80). Weight 1.
   This season's 8 NBA Close call entries on OT wins were re-keyed (`--only=ot_win`):
   fade 5-3. NCAAB Close call is unchanged.
+  "Early grudge" (NBA, key `early_grudge`, 2026-12-11, the user's call, from the
+  all-factor combination search): back a team in games 9-20 of its season that lost the
+  last meeting this season with tonight's opponent by 15+; skipped when The second battle
+  fires (lost within 10 days, home tonight). 47-29 (61.8%) on 2018-19 and 2021-22 to
+  2025-26, every season positive (2025-26 7-7); 63-37 with the second-battle games. A
+  cliff (games 21-30 44.5%; losses by 5-9 46.9%) found in a big search, so WEAK (half
+  weight). Backfilled 2026-27 (`--only=early_grudge`): 12-4 (11-06 Wizards has no line).
   Live records: `scripts/storyline_records.py` (after scoring, each run)
   marks each storyline on a finished game `result` hit/miss/push for the
   story's bet (ATS at the slate's line, NBA at statsSpread; soccer/MLB the

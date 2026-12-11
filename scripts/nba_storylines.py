@@ -168,6 +168,15 @@ STORIES = {
     # record it's 92-80. Back-to-back 39-18, 1-2 days off 136-98; home 89-56, road 86-60; favorite 87-64,
     # underdog 87-52; any rest 189-131.
     "ot_win": ("Overtime hangover", "fade", (175, 116), "won its last game in overtime, 0-2 days off"),
+    # 2026-12-11, the user's call, from an all-factor pair search (12,800 pairs with a game-level shuffle; this pair
+    # was z 3.5, inside what luck throws up, so it's WEAK): in games 9-20 of its season, a team that lost the last
+    # meeting this season with tonight's opponent by 15+ covered 63-37 (2018-19 and 2021-22 to 2025-26, both teams
+    # 8+ games); left out when The second battle fires (lost within 10 days, home tonight: 16-8), 47-29 (61.8%),
+    # every season positive (2025-26 7-7). A cliff: games 21-30 44.5%, 31-45 56.5%, later 48-49%; by margin 5-9
+    # 46.9%, 10-14 63.8%, 15+ 63.0%. Home 40-20, road 23-17; underdog 48-26, favorite 14-11. 2026-27 (in the
+    # search, so not a test): 16-4.
+    "early_grudge": ("Early grudge", "back", (47, 29),
+                     "games 9-20 of its season, lost the last meeting this season with tonight's opponent by 15+"),
     "lockdown": ("Lockdown at home", "back", (791, 671),
                  "home team whose last two opponents scored 7+ under the league average (points a game, season to date)"),
     # 2026-12-09, the user's call, from Magic @ Pistons 11-29 (Detroit won the first meeting 104-86 with the boards
@@ -217,7 +226,7 @@ STRONG = {'escape', 'jet_lag'}
 # Storylines counted as half a point (2026-11-13): their record doesn't hold
 # up in both halves of the seasons, or the same idea went the other way in
 # another sport.
-WEAK = {'body_clock', 'letdown', 'fat_happy', 'prodigal', 'steady', 'board_revenge', 'road_weary'}  # letdown..steady: 2026-12-06 audit
+WEAK = {'body_clock', 'letdown', 'fat_happy', 'prodigal', 'steady', 'board_revenge', 'road_weary', 'early_grudge'}  # letdown..steady: 2026-12-06 audit
 
 
 def entry(key, team, opp, fact):
@@ -395,6 +404,9 @@ def team_side(session, points, q_cache, date_str, team, opp, is_home, prior, opp
         if days <= 10 and margin < 0 and is_home:
             out.append(entry("second_battle", team, opp, f"{team} lost to {opp} {m['team_score']:g}-{m['opp_score']:g} "
                                                          f"{days} days ago and is at home tonight."))
+        if margin <= -15 and len(prior) <= 19 and not (days <= 10 and is_home):  # early_grudge (second_battle takes those)
+            out.append(entry("early_grudge", team, opp, f"{team} lost to {opp} {m['team_score']:g}-{m['opp_score']:g} "
+                                                        f"({m['date']}) and plays game {len(prior) + 1} of its season tonight."))
         if margin <= -25 and days > 30:  # 31+ days ago: 2026-12-06 audit
             out.append(entry("payback", team, opp, f"{team} lost the last meeting {m['team_score']:g}-{m['opp_score']:g} "
                                                    f"({m['date']})."))
