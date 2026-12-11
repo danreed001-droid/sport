@@ -1103,18 +1103,18 @@
       "statsSpread": 1.5,
       "storylines": [
         {
-          "against": false,
-          "fact": "Brooklyn Nets held Chicago Bulls to 91 and Oklahoma City Thunder to 111, 11.6 under the league's 112.6 a game, and is at home.",
+          "weight": 1,
+          "live": "20-35",
           "key": "lockdown",
-          "leanPct": 53.5,
-          "leans": "Brooklyn Nets",
-          "live": "20-33",
           "name": "Lockdown at home",
-          "pct": 53.5,
-          "record": "811-704",
-          "says": "back",
           "team": "Brooklyn Nets",
-          "weight": 1
+          "says": "back",
+          "fact": "Brooklyn Nets held Chicago Bulls to 91 and Oklahoma City Thunder to 111, 11.6 under the league's 112.6 a game, and is at home.",
+          "record": "811-706",
+          "pct": 53.5,
+          "leans": "Brooklyn Nets",
+          "leanPct": 53.5,
+          "against": false
         }
       ],
       "time": "7:30 PM ET",
@@ -2060,7 +2060,7 @@
       "lineMove": {
         "spread": [
           -6.5,
-          -5.5
+          -6.5
         ],
         "total": [
           223.5,
@@ -2069,11 +2069,11 @@
         "ml": {
           "home": [
             -235.0,
-            -217.0
+            -243.0
           ],
           "away": [
             194.0,
-            180.0
+            200.0
           ]
         },
         "public": {
@@ -2081,7 +2081,7 @@
           "moneyHome": 43,
           "rlm": null
         },
-        "checked": "2026-12-11T02:42:48+00:00"
+        "checked": "2026-12-11T02:57:25+00:00"
       },
       "netRtgGap": 55.17,
       "pick": "Los Angeles Lakers",
@@ -2091,10 +2091,10 @@
       "skipReason": null,
       "skipped": false,
       "starterOut": {
-        "checked": "2026-12-11T01:48:01+00:00",
+        "checked": "2026-12-11T02:57:24+00:00",
         "line": {
           "open": -6.5,
-          "now": -5.5
+          "now": -6.5
         },
         "away": [
           {
@@ -2341,14 +2341,14 @@
         "Jazz: Jaren Jackson Jr (acquired from Memphis in Feb. 2026), Josh Green, Svi Mykhailiuk out, Lauri Markkanen out (hand); Lakers: Luka Doncic out, Adou Thiero game-time decision"
       ],
       "statsLine": {
-        "homeSpread": -5.5,
-        "awaySpread": 5.5,
-        "homeSpreadOdds": -114,
-        "awaySpreadOdds": -106,
-        "homeMoneyline": -217,
-        "awayMoneyline": 180
+        "homeSpread": -6.5,
+        "awaySpread": 6.5,
+        "homeSpreadOdds": -107,
+        "awaySpreadOdds": -114,
+        "homeMoneyline": -243,
+        "awayMoneyline": 200
       },
-      "statsSpread": -5.5,
+      "statsSpread": -6.5,
       "time": "10:00 PM ET",
       "totalsLine": 224.5
     },
@@ -2381,9 +2381,9 @@
       "awaySpreadOdds": -110,
       "confidence": "solid",
       "correct": null,
-      "gameTotal": 216.5,
-      "gameTotalOverOdds": -115,
-      "gameTotalUnderOdds": -105,
+      "gameTotal": 217.5,
+      "gameTotalOverOdds": -105,
+      "gameTotalUnderOdds": -115,
       "home": "Sacramento Kings",
       "homeMoneyline": 331,
       "homeNetRtg": -13.2,
@@ -2411,7 +2411,7 @@
         ],
         "total": [
           218.5,
-          216.5
+          217.5
         ],
         "ml": {
           "home": [
@@ -2428,7 +2428,7 @@
           "moneyHome": 29,
           "rlm": null
         },
-        "checked": "2026-12-11T02:42:48+00:00"
+        "checked": "2026-12-11T02:57:25+00:00"
       },
       "netRtgGap": 93.1,
       "pick": "Minnesota Timberwolves",
@@ -2697,7 +2697,7 @@
       },
       "statsSpread": 10.5,
       "time": "10:00 PM ET",
-      "totalsLine": 216.5
+      "totalsLine": 217.5
     },
     {
       "altCategoryTally": "4-0",
@@ -2805,32 +2805,32 @@
       "statsSpread": 9.5,
       "storylines": [
         {
-          "against": false,
-          "fact": "Houston Rockets has won 6 straight and is a -9.5 favorite.",
-          "key": "fat_happy",
-          "leanPct": 53.3,
-          "leans": "LA Clippers",
+          "weight": 0.5,
           "live": "11-5",
+          "key": "fat_happy",
           "name": "Fat and happy",
-          "pct": 53.3,
-          "record": "162-142",
-          "says": "fade",
           "team": "Houston Rockets",
-          "weight": 0.5
+          "says": "fade",
+          "fact": "Houston Rockets has won 6 straight and is a -9.5 favorite.",
+          "record": "162-142",
+          "pct": 53.3,
+          "leans": "LA Clippers",
+          "leanPct": 53.3,
+          "against": false
         },
         {
-          "against": false,
-          "fact": "Houston Rockets won its last three by 11, 5, 5.",
+          "weight": 0.5,
+          "live": "5-4",
           "key": "steady",
-          "leanPct": 53.3,
-          "leans": "Houston Rockets",
-          "live": "5-3",
           "name": "Steady Eddie",
-          "pct": 53.3,
-          "record": "98-86",
-          "says": "back",
           "team": "Houston Rockets",
-          "weight": 0.5
+          "says": "back",
+          "fact": "Houston Rockets won its last three by 11, 5, 5.",
+          "record": "98-87",
+          "pct": 53.0,
+          "leans": "Houston Rockets",
+          "leanPct": 53.0,
+          "against": false
         }
       ],
       "time": "10:30 PM ET",
