@@ -29,6 +29,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import nba_stats_signals as ns  # noqa: E402
 from lib import storyline_live  # noqa: E402
 from lib import nba_star_back  # noqa: E402
+from lib.altlines import alt_price  # noqa: E402
 from lib import espn, store  # noqa: E402
 from lib.dates import today_et_str  # noqa: E402
 from lib.nba_arenas import time_zone  # noqa: E402
@@ -210,6 +211,14 @@ STORIES = {
     # "Back tonight": ESPN's injury report before tip-off (not listed = plays), the box score once final.
     "star_back": ("The star is back", "back", (153, 240),
                   "its top scorer returns after missing its last game(s), vs a team that lost its last game"),
+    # 2026-12-11, the user's call ("add the rule 72 sell 7 as a storyline too"): the same games, betting the team
+    # that lost its last game at its spread minus 7 (sell 4 ~ +158, sell 7 ~ +241 at a -110 line, priced by
+    # lib/altlines.alt_price). Replay: 144-263 (35.4%; break-even at +241 is 29.3%), +21.2% return at the model's
+    # prices (at the posted spread +17.1%). Every game sold 7 returned -1.7% at those prices (-4.5% at the spread),
+    # so the model prices sell 7 a little generously: about the same edge as the posted spread. Its entry has no
+    # lean (weight 0): the same games as star_back, which is already in the tally; graded at the line sold 7.
+    "star_back_sell7": ("The star is back: sold 7", "back", (144, 263),
+                        "the team that lost its last game vs a returning top scorer, at its spread minus 7"),
     # 2026-12-11, the user's call, from 45 named travel scenarios (each with its bet set before looking; 3 at
     # z>=2 the story's way vs 0.9 by chance, p=0.05): a home team that played 8+ of its last 10 games on the
     # road covered 91-130 (fade 58.8%), 2018-19 and 2021-22 to 2025-26, both teams 8+ games, neutral sites out;
@@ -248,6 +257,23 @@ def entry(key, team, opp, fact):
         lean = None
     return {"weight": 2 if key in STRONG else (0.5 if key in WEAK else 1), "live": f"{lw}-{ll}", "key": key, "name": name, "team": team, "says": says, "fact": fact, "record": f"{w}-{l}", "pct": round(pct, 1),
             "leans": lean, "leanPct": round(max(pct, 100 - pct), 1), "against": pct < 50}
+
+
+SELL_PRICE = 241  # a -110 spread sold 7 (lib/altlines.alt_price), for the record's return
+
+
+def sell_entry(key, team, opp, team_spread, sell, fact):
+    """A storyline graded at an alternate line (the team's spread minus `sell`), kept out of the tally
+    (no lean, weight 0): it repeats a storyline that's already counted."""
+    name, says, (w, l), _ = STORIES[key]
+    lw, ll = storyline_live.live("nba", key)
+    w, l = w + lw, l + ll
+    line = None if team_spread is None else team_spread - sell
+    price = None if team_spread is None else alt_price("nba", "spread", team_spread, -110, line)
+    return {"weight": 0, "live": f"{lw}-{ll}", "key": key, "name": name, "team": team, "says": says, "unit": f"sell {sell}",
+            "sell": sell, "line": line, "price": price, "fact": fact, "record": f"{w}-{l}", "pct": round(100 * w / (w + l), 1),
+            "breakEven": round(100 * 100 / (100 + SELL_PRICE), 1), "roi": round(100 * (w * SELL_PRICE / 100 - l) / (w + l), 1),
+            "leans": None, "leanPct": None, "against": False}
 
 
 def form(games):
@@ -576,6 +602,8 @@ def team_side(session, points, q_cache, date_str, team, opp, is_home, prior, opp
         star = nba_star_back.returning_star(points, prior, team)
         if star and plays(team, star) is True:
             out.append(entry("star_back", team, opp, nba_star_back.fact(team, opp, star, opp_prior[-1]) + "."))
+            out.append(sell_entry("star_back_sell7", opp, team, None if sp is None else -sp, 7,
+                                  f"{opp} at its spread sold 7 points, the same spot as The star is back."))
     if is_home and sp is not None and sp > 0 and out_ids is not None:
         top = top_scorers(points, [dict(g, team=team) for g in prior], date_str)
         gone = [(ppg, name) for ppg, pid, name in (top or []) if pid in out_ids]
@@ -712,8 +740,9 @@ def main():
                     if not final and game_state(tonight, g) != "pre":
                         # Tipped off but no score on the slate yet: who plays was settled
                         # before tip-off, so keep the star_back entries as they were.
-                        new = [e for e in new if e["key"] != "star_back"] + \
-                              [e for e in g.get("storylines") or [] if e.get("key") == "star_back"]
+                        keep = ("star_back", "star_back_sell7")
+                        new = [e for e in new if e["key"] not in keep] + \
+                              [e for e in g.get("storylines") or [] if e.get("key") in keep]
                 if only:
                     old = g.get("storylines") or []
                     have = {(e["key"], e["team"]) for e in old}

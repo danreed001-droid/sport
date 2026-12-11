@@ -3451,7 +3451,13 @@ footer b{color:var(--ink);}
     return '<details class="stories"><summary><b>Storylines ('+rows.length+')</b>'+leanTxt+(lean ? '<br><span class="st-hist">points: '+lean+'</span>' : '')+'</summary><ul>'+rows.map(function(r){
       var says = (r.says==='back'?'back ':'fade ')+esc(r.team);
       var unit = r.unit||'ATS', hist;
-      if(unit==='total'){
+      if(num(r.sell)){
+        // Graded at an alternate line (NBA "The star is back: sold 7"): the same games as another storyline, so no lean.
+        hist = 'Story says back '+esc(r.team)+' at its spread sold '+esc(String(r.sell))+' points'
+          + (num(r.line) ? ' ('+esc(teamAbbr(r.team))+' '+sgn(r.line)+(num(r.price) ? ' at about '+sgn(r.price) : '')+')' : '')
+          + ': '+esc(r.record)+' ('+esc(String(r.pct))+'%) vs '+esc(String(r.breakEven))+'% needed'+(num(r.price) ? '' : ' at about +241')+', '
+          + (r.roi>0?'+':'')+esc(String(r.roi))+'% return — the same games as The star is back, so not in the tally; every game sold 7 lost a little at these prices too, so it\'s about the same edge as the posted spread';
+      } else if(unit==='total'){
         // A totals storyline (CFB "The numbers say under"): its record against the game total, no side.
         hist = 'Story says '+esc(r.says)+': '+esc(r.record)+' ('+esc(String(r.pct))+'%) vs the total at kickoff — a totals lean, not in the side tally';
       } else if(num(r.implied)){
@@ -3465,7 +3471,7 @@ footer b{color:var(--ink);}
       }
       var res = r.result ? ' <span class="chip '+(r.result==='hit'?'w':r.result==='miss'?'l':'p')+'">'+(r.result==='hit'?'✓':r.result==='miss'?'✕':'push')+'</span>' : '';
       var live = (r.live && r.live!=='0-0') ? ' (includes '+esc(r.live)+' since it went live)' : '';
-      return '<li><b>'+esc(r.name)+'</b>'+(r.weight>1?' <span class="st-strong">★ 2 pts</span>':r.weight<1?' <span class="st-weak">½ pt</span>':'')+res+' — '+esc(r.fact)+'<br><span class="st-hist">'+hist+live+'</span></li>';
+      return '<li><b>'+esc(r.name)+'</b>'+(r.weight>1?' <span class="st-strong">★ 2 pts</span>':r.weight===0?' <span class="st-weak">not counted</span>':r.weight<1?' <span class="st-weak">½ pt</span>':'')+res+' — '+esc(r.fact)+'<br><span class="st-hist">'+hist+live+'</span></li>';
     }).join('')+'</ul><div class="st-hist">Context, not a pick: none of these cleared the bar a model rule needs, most are within luck, and they aren\'t graded. ★ marks the ones that held up best (the comeback-win fade, seen in three sports; NBA jet lag; MLB rust): 2 points in the tally; ½ pt the shakiest (their seasons disagree, or the idea flipped in another sport); the rest 1. Records add every game since a storyline went live.</div></details>';
   }
   function totalsChip(r){

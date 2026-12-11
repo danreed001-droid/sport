@@ -1352,6 +1352,17 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   games, halves 60/59, 2018-19 23-24 the only losing season; climbs with the short bench
   (7 players 31-13, 8 198-142, 9 51.8%, 10 49.5%). Weight 1. Backfilled 2026-27
   (`--only=short_bench`): 10-3.
+  "The star is back: sold 7" (NBA, key `star_back_sell7`, 2026-12-11, the user's call:
+  "add the rule 72 sell 7 as a storyline"): on every star_back game, the team that lost
+  its last game at its spread minus 7 (`sell_entry` in nba_storylines.py: `sell`, `line`,
+  `price` from lib/altlines.alt_price, `breakEven`, `roi` at +241). Replay 144-263 (35.4%
+  vs 29.3% needed), +21.2% at the model's prices, but every game sold 7 was -1.7% at those
+  prices, so about the same edge as the posted spread. The first storyline graded at an
+  alternate line: storyline_records.py takes `sell` off the cover margin. Weight 0 and no
+  lean (the same games as star_back, already in the tally), so out of the tally, donut,
+  lean buckets and agreement rows; the card tags it "not counted" (`r.sell` branch in the
+  Storylines list). Kept as it was once a game tips off, like star_back. Backfilled 2026-27
+  (`--only=star_back_sell7`): 6-11, +$346 at +241.
   Live records: `scripts/storyline_records.py` (after scoring, each run)
   marks each storyline on a finished game `result` hit/miss/push for the
   story's bet (ATS at the slate's line, NBA at statsSpread; soccer/MLB the

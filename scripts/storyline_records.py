@@ -59,7 +59,7 @@ def result(sport, g, e):
         hs = g.get("statsSpread") if sport == "nba" and isinstance(g.get("statsSpread"), (int, float)) else g.get("homeSpread")
         if not isinstance(hs, (int, float)):
             return None
-        cover = margin + (hs if side == "home" else -hs)
+        cover = margin + (hs if side == "home" else -hs) - (e.get("sell") or 0)  # sell: graded at the spread minus that
         if cover == 0:
             return "push"
         return "hit" if (cover > 0) == (e.get("says") == "back") else "miss"
