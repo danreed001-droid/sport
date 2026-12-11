@@ -676,6 +676,10 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   (Point diff / ATS / Net rebounds / ... / Net total buttons, `pdCandles`) came off
   NBA and NCAAB cards: they show ATS bars, the net points chart and the totals
   trend. Its code and data stay; other sports keep it.
+  Later the same day (the user's ask: "add the net points trend line and ATS trend
+  line again"): the running-line chart is back on NBA/NCAAB cards with only its
+  Point diff and ATS panels (`cdInner` skips `fbLines` for basketball), after the
+  ATS bars and before the net points chart.
   **Old view back, plus assists** (2026-12-11, the user's call the same day: "I
   meant the old view with the trend lines and toggles, but add assists"): NBA and
   NCAAB cards show the running-line panels and totals trend again; the net points
@@ -1403,6 +1407,21 @@ The "My grading" page (`site/grading.html`, data from
 category grades have held up: for each non-neutral grade, did the graded side
 win and cover, by category, full vs half grade, sport, lean size, and
 favorite vs underdog. It's a record of their grading, never a pick.
+
+
+Your calls (2026-12-11, the user's ask: "a section I check and you record: who is more
+likely to underestimate the opponent", then "who is least comfortable"; all sports):
+each game card's pick row has "Who's more likely to underestimate the opponent?" and
+"Who's least comfortable?" (`CALL_KINDS` / `callRowInner` in site/index.html, pending
+`pendingCalls` {kind: {game id: side}}, sent as `calls` in the picks issue). Not bets,
+not in any record. `intake_picks.py` saves them under `calls` -> `under` / `uncomf` in
+`data/mypicks/<date>.json` with the team's spread and moneyline at the time, locked once
+the game starts (`_started`). `grade_under` in lib/picks.py grades the named team: a
+call is right ("called it") when it fails to cover the saved spread (no spread: doesn't
+win). build_site.py: `myCalls` in slate payloads (SLATE_KEYS), `callRows` (every date)
+in data.json; the "Your calls" section (`callsHtml`/`renderCalls`, after the Pick log,
+jump-bar chip) switches between the two kinds and shows called-it W-L, the named
+team's W-L and ATS, by sport / favorite-underdog / home-road, and every call.
 
 A **Models** filter (multi-select chips, like Leagues; `DASH.models`, empty = all,
 saved in localStorage) sits in the scorecard's filters and the pick log: it limits

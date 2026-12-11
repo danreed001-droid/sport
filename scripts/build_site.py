@@ -28,7 +28,7 @@ from lib import props as props_lib
 from lib import nba_dvp  # noqa: E402
 from lib import nfl_dvp  # noqa: E402
 from lib import team_strength  # noqa: E402
-from lib.picks import game_id, grade, grade_total, is_final, line_for, mine_view, ml_skip, side_of, stake, staked, stats_view, team_for  # noqa: E402
+from lib.picks import game_id, grade, grade_total, grade_under, is_final, line_for, mine_view, ml_skip, side_of, stake, staked, stats_view, team_for  # noqa: E402
 
 REPO = os.environ.get("GITHUB_REPOSITORY", "danreed001-droid/sport")
 SLATE_FIELDS = [
@@ -1427,10 +1427,20 @@ def slate_payload(all_docs, mypicks, slate_date, with_rosters=True):
             entry["result"] = staked(grade_total(game, t["side"], t["line"], t.get("odds")), stake(t))
         my_totals[gid] = entry
 
+    my_calls = {}   # your calls (underestimate / least comfortable), 2026-12-11
+    for kind, cmap in (mypicks.get(slate_date, {}).get("calls") or {}).items():
+        for gid, u in cmap.items():
+            entry = dict(u)
+            game = next((g for g in slate["sports"].get(u.get("sport"), {}).get("games", []) if g["id"] == gid), None)
+            if game and game["final"]:
+                entry["result"] = grade_under(game, u)
+            my_calls.setdefault(kind, {})[gid] = entry
+
     return {
         "slate": slate,
         "myPicks": committed,
         "myTotals": my_totals,
+        "myCalls": my_calls,
         "myProps": mypicks.get(slate_date, {}).get("props", {}),
         "myScores": mypicks.get(slate_date, {}).get("scores", {}),
         "rosters": prop_rosters(slate) if with_rosters else {},
@@ -1484,11 +1494,24 @@ def build():
     totals = {k: blank() for k in ("ledger", "alt", "trend", "blowout", "stats", "nflstats", "ncaabstats", "mine")}
     by_sport = {}
     plays = []
+    call_rows = []   # your calls (underestimate / least comfortable), every date (2026-12-11)
     for sport, docs in all_docs.items():
         for date_str, doc in docs:
             picks_today = mypicks.get(date_str, {}).get("picks", {})
+            calls_today = mypicks.get(date_str, {}).get("calls") or {}
             for g in doc.get("games", []):
                 final = is_final(doc, g)
+                for kind, cmap in calls_today.items():
+                    uc = cmap.get(game_id(sport, date_str, g))
+                    if not (uc and uc.get("side") in ("away", "home")):
+                        continue
+                    side, other = uc["side"], ("home" if uc["side"] == "away" else "away")
+                    row = {"k": kind, "d": date_str, "s": sport, "id": game_id(sport, date_str, g), "t": g.get(side), "o": g.get(other),
+                           "h": 1 if side == "home" else 0, "sp": uc.get("spread"), "ml": uc.get("moneyline")}
+                    if final:
+                        row["r"] = grade_under(g, uc)
+                        row["sc"] = f"{g['awayScore']:g}–{g['homeScore']:g}"
+                    call_rows.append(row)
                 mine = picks_today.get(game_id(sport, date_str, g), {}).get("side")
                 model_sides = [(k, f(g)) for k, f in MODEL_SIDES]
                 for who, side in model_sides + [("mine", mine)]:
@@ -1670,6 +1693,8 @@ def build():
         "slate": slate,
         "myPicks": cur["myPicks"],
         "myTotals": cur["myTotals"],
+        "myCalls": cur["myCalls"],
+        "callRows": sorted(call_rows, key=lambda r: r["d"]),
         "myProps": cur["myProps"],
         "rosters": cur["rosters"],
         "propStats": {k: [[x[0], x[1], x[2]] for x in v] for k, v in props_lib.STATS.items()},

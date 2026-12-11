@@ -110,6 +110,10 @@ def _utext(u):
     return f" · {u:g}u" if u != 1 else ""
 
 
+# Your calls on a game (not bets), shown on each card and recorded on the pick sheet.
+CALL_KINDS = {"under": "more likely to underestimate the opponent", "uncomf": "least comfortable"}
+
+
 def _started(date_str, g):
     t = str(g.get("time") or "")
     if "GMT" in t or "UTC" in t:
@@ -140,6 +144,10 @@ def process(issue):
     # stake it had (a new pick: 1). Props carry their own "units".
     units_in = payload.get("units") if isinstance(payload.get("units"), dict) else {}
     total_units_in = payload.get("totalUnits") if isinstance(payload.get("totalUnits"), dict) else {}
+    # Your calls (2026-12-11, the user's ask), {kind: {game id: "away" / "home" / "none"}}:
+    # "under" = the team more likely to underestimate its opponent, "uncomf" = the team
+    # least comfortable tonight. Not bets; locked at start.
+    calls_in = payload.get("calls") if isinstance(payload.get("calls"), dict) else {}
     if not isinstance(alts, dict): alts = {}
     if not isinstance(total_alts, dict): total_alts = {}
     if (not isinstance(date_str, str) or not DATE.match(date_str) or not isinstance(picks, dict) or not isinstance(scores, dict)
@@ -263,6 +271,35 @@ def process(issue):
         current["totals"][gid] = tentry
         line, odds = tentry["line"], tentry["odds"]
         saved.append(f"{ou.title()} {line:g}{'' if odds is None else f' ({odds:+g})'}{_utext(u)} ({label})")
+
+    # Your calls: which team is more likely to underestimate its opponent / least
+    # comfortable. Saved with that team's spread and moneyline; locked once the game starts.
+    for kind, cmap in calls_in.items():
+        if kind not in CALL_KINDS or not isinstance(cmap, dict):
+            rejected.append(f"unknown call `{kind}`")
+            continue
+        store_k = current.setdefault("calls", {}).setdefault(kind, {})
+        for gid, uc in cmap.items():
+            if gid not in games:
+                rejected.append(f"`{gid}` — not on the {date_str} slate")
+                continue
+            sport, doc, g = games[gid]
+            label = f"{g['away']} @ {g['home']}"
+            if uc not in ("away", "home", "none"):
+                rejected.append(f"{label} — unknown call `{uc}`")
+                continue
+            if is_final(doc, g) or _started(date_str, g):
+                rejected.append(f"{label} — already started, calls are locked")
+                continue
+            if uc == "none":
+                if store_k.pop(gid, None):
+                    cleared.append(f"{label} {CALL_KINDS[kind]} call")
+                continue
+            team = g[uc]
+            store_k[gid] = {"sport": sport, "away": g["away"], "home": g["home"], "time": g.get("time"),
+                            "side": uc, "team": team, "spread": g.get(f"{uc}Spread"),
+                            "moneyline": g.get(f"{uc}Moneyline"), "submittedAt": now, "issue": issue.get("number")}
+            saved.append(f"{team}: {CALL_KINDS[kind]} ({label})")
 
     # A note added or changed on a pick that's already in the repo (side or
     # over/under unchanged): just the reason is updated, until the game is final.
@@ -389,6 +426,11 @@ def process(issue):
         current["scores"] = dict(sorted(current["scores"].items()))
         current["totals"] = dict(sorted(current["totals"].items()))
         current["props"] = dict(sorted(current["props"].items()))
+        calls = {k: dict(sorted(v.items())) for k, v in sorted((current.get("calls") or {}).items()) if v}
+        if calls:
+            current["calls"] = calls
+        else:
+            current.pop("calls", None)
         if not current["props"]:
             current.pop("props")
         with open(path, "w", encoding="utf-8") as f:

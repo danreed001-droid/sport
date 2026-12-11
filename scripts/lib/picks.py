@@ -208,3 +208,25 @@ def grade(sport, g, side):
         else:
             ats = {"result": "push", "profit": 0.0}
     return {"ml": ml, "ats": ats}
+
+
+def grade_under(g, entry):
+    """One of your calls on a game (2026-12-11, the user's ask): "more likely to
+    underestimate the opponent" or "least comfortable"; `entry["side"]` is the
+    team you named. Not a bet. Returns that team's result: su W/L/D, its margin, ats
+    cover/miss/push at the spread saved with the call (else the slate's; None
+    when there's no spread, e.g. soccer), and hit -- the call was right when the
+    team failed to cover, or with no spread, didn't win."""
+    side = entry.get("side")
+    if side not in ("away", "home") or not (_num(g.get("awayScore")) and _num(g.get("homeScore"))):
+        return None
+    other = "home" if side == "away" else "away"
+    mg = g[f"{side}Score"] - g[f"{other}Score"]
+    sp = entry.get("spread") if _num(entry.get("spread")) else g.get(f"{side}Spread")
+    ats = None
+    if _num(sp):
+        c = mg + sp
+        ats = "cover" if c > 0 else "miss" if c < 0 else "push"
+    su = "W" if mg > 0 else "L" if mg < 0 else "D"
+    hit = (None if ats == "push" else ats == "miss") if ats else su != "W"
+    return {"su": su, "mg": mg, "ats": ats, "hit": hit, "sp": sp if _num(sp) else None}
