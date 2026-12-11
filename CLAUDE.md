@@ -342,6 +342,26 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   nothing: miles to tonight's game for either team 49-51% in every bucket to 2,000+,
   time zones crossed 46-51%, miles in the last 7 days 49-51% except the team at 4,500+
   175-204 (46.2%, 10+ miss 26.3%); a road team 1,000+ miles in on a back-to-back 29-40.
+  Travel scenarios (2026-12-11, the user's ask: "travel distance", then "come up with
+  scenarios, be creative"; scratchpad travel/, 13,496 team-games, neutral sites out).
+  Distance alone: 68 cells (miles tonight for either team, the gap, 7-day miles, by
+  rest, home and road, zones) gave 2 at |z|>=2 vs 2.0 by a game-level shuffle. Then 45
+  named scenarios, each with its bet set before looking (red-eye back-to-back, altitude
+  at Denver / Utah and the game after, getaway game, trip opener, one-off cross-country
+  game, pit stop at home, ping-pong, zig-zag trip, same-city road games, series game
+  two, home-and-home, nightlife cities, the Toronto border, 14-day and season miles,
+  body-clock first games, three cities in four nights...): 3 at z>=2 the story's way vs
+  0.9 by chance (p=0.05); 42 were 46-55%. (1) Road-weary host: fade a HOME team that
+  played 8+ of its last 10 on the road, 130-91 (58.8%, halves 62/56, no losing season;
+  favorite 81-58, underdog 49-33), but 7 of 10 is 51.4% (a cliff); the wider 7+ of its
+  last 9 is 273-216 (55.8%, every season positive); the same team as the VISITOR 68-54.
+  (2) Home team with 2+ days off whose last game was at home vs a visitor on a
+  back-to-back: 79-48 (62.2%), unseen 24-21; the visitor's miles don't matter (under 300
+  60%, 800+ 59%), so it's rest (the `home_fresh` storyline's family), not travel. (3)
+  Home team with no road game in 12+ days, fade 150-117, isn't steady (7-9 days the
+  home team covered 54%; 4th straight home game covered 54%, 6th faded 63%): noise.
+  Altitude, nightlife, customs, red-eyes, miles and body clocks: nothing. Not added
+  (the user's call).
   Selling points (2026-12-11, the user's ask; scratchpad sell72/; prices from
   `lib/altlines.alt_price`, -110 posted: sell 4 about +158, sell 7 about +241): rule
   72 ROI +17.1% at the spread / +18.3% sell 4 / +21.2% sell 7 (35.4% wins, break-even
