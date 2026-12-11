@@ -545,7 +545,7 @@ details.rules-tbl th{color:var(--muted);font-weight:600;}
 .lndet:not([hidden]) + .lnhint{display:none;}
 .ffwrap .cdctl{justify-content:flex-end;} .ffhd{display:flex;justify-content:space-between;align-items:baseline;gap:4px 10px;flex-wrap:wrap;margin:12px 0 2px;font-size:13px;} .ffhd b{font-size:14px;} .ffhd span{color:var(--muted);font-size:12px;}
 .ffleg{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 2px;font-size:12.5px;} .ffleg span{display:inline-flex;align-items:center;gap:5px;} .ffleg .ffgrp{gap:4px 10px;flex-wrap:wrap;padding:2px 8px;border:1px solid var(--rule-2);border-radius:8px;} .ffleg .ffgrp b{font-weight:700;} .ffsw{display:inline-block;width:11px;height:11px;border-radius:3px;flex:none;} .ffsw.oth{border:1.5px dashed var(--muted);}
-.ffwrap .cdctl{flex-wrap:wrap;gap:6px 10px;} .ffrl{fill:var(--ink);font-variant-numeric:tabular-nums;} .ffrt{fill:var(--ink);font-weight:700;} .ffgl{display:grid;gap:6px;margin:4px 0 8px;font-size:12.5px;} .ffgl>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 6px;} .ffgl b{min-width:40px;} @media (max-width:600px){.ffgl b{flex-basis:100%;}} .ffgc{padding:2px 7px;border:1px solid var(--rule-2);border-radius:7px;color:var(--muted);white-space:nowrap;} .ffgc .pos,.ffgc .neg{font-weight:700;} .ffgc small{font-size:11px;} .ffrtb th{white-space:normal;vertical-align:bottom;} .ffrtb th small{display:block;font-weight:400;font-size:11.5px;color:var(--muted);} .ffrtb th small .pos{color:var(--win);font-weight:700;} .ffrtb th small .neg{color:var(--loss);font-weight:700;} .ffrtb td small{color:var(--muted);font-weight:400;font-size:11px;} .ffrtb tr.ffsub td:first-child{padding-left:22px;color:var(--muted);} .ffrtb tr.ffsub td{font-size:12.5px;}
+.ffwrap .cdctl{flex-wrap:wrap;gap:6px 10px;} .ffrl{fill:var(--ink);font-variant-numeric:tabular-nums;} .ffrt{fill:var(--ink);font-weight:700;} .ffgl{display:grid;gap:6px;margin:4px 0 8px;font-size:12.5px;} .ffgl>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 6px;} .ffgl b{min-width:40px;} @media (max-width:600px){.ffgl b{flex-basis:100%;}} .ffgc{padding:2px 7px;border:1px solid var(--rule-2);border-radius:7px;color:var(--muted);white-space:nowrap;} .ffgc .pos,.ffgc .neg{font-weight:700;} .ffgc small{font-size:11px;} .ffrtb th{white-space:normal;vertical-align:bottom;} .ffrtb th small{display:block;font-weight:400;font-size:11.5px;color:var(--muted);} .ffrtb th small .pos{color:var(--win);font-weight:700;} .ffrtb th small .neg{color:var(--loss);font-weight:700;} .ffrtb td small{color:var(--muted);font-weight:400;font-size:11px;} .ffrtb tr.ffsub td:first-child{padding-left:22px;color:var(--muted);} .ffrtb tr.ffsub td{font-size:12.5px;} .ffin{paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round;font-weight:700;} .ffctb td.pos{color:var(--win);font-weight:700;} .ffctb td.neg{color:var(--loss);font-weight:700;} .ffctb .ffcg{border-left:1px solid var(--rule-2);} .ffctb tr.ffsubh th{font-size:11.5px;color:var(--muted);font-weight:600;} .ffgc.fflast{border-color:var(--ink);} @media (max-width:600px){.ffctb td,.ffctb th{padding:4px 2px;font-size:11.5px;} .ffctb td:first-child{white-space:normal;} .ffctb tr.ffsub td:first-child{padding-left:8px;} .ffctb .ffsw{display:none;} .ffmd{flex-wrap:wrap;} .ffmd button{flex:1 1 45%;}}
 .ffseg{stroke:var(--surface);stroke-width:1.5;} .ffoth{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:2 2;} .ffnet{fill:var(--ink);stroke:var(--surface);stroke-width:2;} .fflab{font-size:11px;fill:var(--muted);} .fflab.w{fill:var(--win);font-weight:700;} .fflab.l{fill:var(--loss);font-weight:700;}
 .fftb td:first-child{white-space:nowrap;} .fftb tr.ffast td, .ffdr.ffast{color:var(--muted);} .fftb td.hi{font-weight:700;} .fftb tr.net td{font-weight:700;border-top:2px solid var(--rule-2);} .ffdr{display:flex;align-items:center;gap:6px;margin:2px 0;} .ffdr b{margin-left:auto;font-variant-numeric:tabular-nums;} .ffdr small{color:var(--muted);}
 .fbtog{flex-wrap:wrap;justify-content:flex-end;} @media (max-width:600px){.fbctl{justify-content:stretch;} .fbtog{display:flex;width:100%;} .fbtog button{flex:1 1 30%;border-top:1px solid var(--rule-2);margin-top:-1px;} .fbtog button+button{border-left:1px solid var(--rule-2);}} .fbctl{display:flex;justify-content:flex-end;margin:16px 0 -4px;}
@@ -2505,7 +2505,7 @@ footer b{color:var(--ink);}
       : '<i class="ffsw" style="background:'+c+'"></i>';
   }
   var FFP = 0;   // pattern ids for the striped (on their own) parts, unique per chart
-  function ffMode(){ var v = 'src'; try { v = localStorage.getItem('dl-ffmode') || 'src'; } catch(e){} return v === 'raw' || v === 'raw5' ? v : 'src'; }
+  function ffMode(){ var v = 'src'; try { v = localStorage.getItem('dl-ffmode') || 'src'; } catch(e){} return v === 'raw' || v === 'raw5' || v === 'cmp' ? v : 'src'; }
   function ffPat(pid){
     return '<defs>'+[['3', 'var(--ff3)'], ['2', 'var(--ff2)']].map(function(q){ return '<pattern id="'+pid+q[0]+'" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:color-mix(in oklab, '+q[1]+' 18%, var(--surface))"/><rect width="2.2" height="5" style="fill:'+q[1]+'"/></pattern>'; }).join('')+'</defs>';
   }
@@ -2596,9 +2596,90 @@ footer b{color:var(--ink);}
       + '<svg class="cdk" viewBox="0 0 '+W+' '+(Tp+CH+XB)+'" role="img" aria-label="'+(one ? 'Last game' : 'Last '+N+' games')+' points by source, '+esc(g.away)+' and '+esc(g.home)+'">'+ffPat(pid)+out+'</svg>'
       + games + tb + '</div>';
   }
+  // Last game next to the last-5 average (2026-12-11, the user's ask: "the last 5 raw and last game raw
+  // side by side"): each team two columns, its last game and its average over its last five (that game
+  // included), stacked by source; the table gives both and the difference (+/- colored better / worse).
+  function ffCmp(sport, g, ctl){
+    var C = (DATA.pdCandles || {})[sport] || {}, PH = window.innerWidth < 600;
+    var parts = function(r){
+      var c = r[13][8], t3 = c[0], a3 = c[10] || 0, ft = c[2], t2 = Math.max(0, Math.round((r[3] - ft - 3*t3) / 2)), a2 = c[12] || 0;
+      return {pts: r[3], a3: a3, u3: t3 - a3, a2: a2, u2: t2 - a2, t3: t3, t2: t2, ft: ft, un: 3*(t3 - a3) + 2*(t2 - a2),
+        ast: c[8], tov: c[4], orb: c[6], opts: r[4]};
+    };
+    var avg = function(P){ var p = {}; Object.keys(P[0]).forEach(function(k){ p[k] = P.reduce(function(a, q){ return a + q[k]; }, 0) / P.length; }); return p; };
+    var T = [g.away, g.home].map(function(name){
+      var R = ((C[name] && C[name].r) || []).filter(function(r){ return r[13] && r[13][8]; }).slice(-5), t = {name: name, R: R};
+      if(!R.length) return t;
+      t.last = parts(R[R.length - 1]); t.l5 = avg(R.map(parts));
+      t.w = R.filter(function(r){ return r[3] > r[4]; }).length; t.l = R.filter(function(r){ return r[3] < r[4]; }).length;
+      return t;
+    });
+    var n0 = function(v){ return String(Math.round(v)); }, n1 = function(v){ return (Math.round(v*10)/10).toFixed(1); };
+    var where = function(r){ return r[2] === 0 ? 'away' : r[2] === 2 ? 'neutral' : 'home'; };
+    var ab = function(nm){ return esc(teamAbbr(nm)); };
+    var pid = 'ffp' + (++FFP) + '-', fs = PH ? 21 : 11.5, fb = PH ? 26 : 13.5;
+    var W = 600, Tp = PH ? 40 : 24, CH = PH ? 400 : 200, XB = PH ? 168 : 84, bw = PH ? 104 : 72, g1 = PH ? 12 : 10, mid = PH ? 60 : 80;
+    var mx = Math.max(60, Math.max.apply(null, T.map(function(t){ return t.last ? Math.max(t.last.pts, t.l5.pts) : 0; })));
+    var y = function(v){ return Tp + CH - v / mx * CH; };
+    var out = '<line x1="20" x2="580" y1="'+y(0)+'" y2="'+y(0)+'" stroke="var(--axis)" stroke-width="1.5"/>';
+    var col = function(x0, p, nf){
+      var base = 0, s = '';
+      [[p.a3, 3], [p.u3, 3], [p.a2, 2], [p.u2, 2], [p.ft, 1]].forEach(function(q, k){
+        var pts = q[0] * q[1]; if(!pts) return;
+        var ya = y(base), yb = y(base + pts); base += pts;
+        s += '<rect class="ffseg" x="'+x0+'" y="'+yb.toFixed(1)+'" width="'+bw+'" height="'+(ya - yb).toFixed(1)+'" style="fill:'+(FF[k][2] ? 'url(#'+pid+(k === 1 ? '3' : '2')+')' : FF[k][1])+'" rx="2"/>';
+        if(ya - yb >= fs + 2) s += '<text x="'+(x0 + bw/2)+'" y="'+((ya + yb)/2 + fs*0.35).toFixed(1)+'" text-anchor="middle" class="ffrl ffin" style="font-size:'+fs+'px">'+nf(q[0])+'</text>';
+      });
+      return s + '<text x="'+(x0 + bw/2)+'" y="'+(y(p.pts) - 7).toFixed(1)+'" text-anchor="middle" class="ffrt" style="font-size:'+(fb+2)+'px">'+nf(p.pts)+'</text>';
+    };
+    var tx = function(x, yy, cls, size, s){ return '<text x="'+x+'" y="'+yy+'" text-anchor="middle" class="'+cls+'" style="font-size:'+size+'px">'+s+'</text>'; };
+    T.forEach(function(t, i){
+      var x0 = i === 0 ? W/2 - mid/2 - 2*bw - g1 : W/2 + mid/2, x1 = x0 + bw + g1, cx = x0 + bw + g1/2;
+      if(!t.last){ out += tx(cx, Tp + CH/2, 'fflab', fs, 'no game saved'); return; }
+      out += col(x0, t.last, n0) + col(x1, t.l5, n1);
+      var r = t.R[t.R.length - 1], mg = r[3] - r[4], yb = Tp + CH;
+      out += tx(x0 + bw/2, yb + fs + 6, 'fflab', fs, 'Last game') + tx(x1 + bw/2, yb + fs + 6, 'fflab', fs, 'Last '+t.R.length)
+        + tx(x0 + bw/2, yb + 2*fs + 11, 'fflab '+(mg > 0 ? 'w' : mg < 0 ? 'l' : ''), fs, (mg > 0 ? 'W ' : mg < 0 ? 'L ' : 'T ')+r[3]+'-'+r[4])
+        + tx(x1 + bw/2, yb + 2*fs + 11, 'fflab '+(t.w > t.l ? 'w' : t.w < t.l ? 'l' : ''), fs, t.w+'-'+t.l)
+        + tx(x0 + bw/2, yb + 3*fs + 16, 'fflab', fs, (r[2] === 0 ? '@ ' : 'vs ')+ab(r[1]))
+        + tx(x1 + bw/2, yb + 3*fs + 16, 'fflab', fs, 'avg '+n0(t.l5.pts)+'-'+n0(t.l5.opts))
+        + tx(cx, yb + 4*fs + fb + 22, 'ffrt', fb, ab(t.name)+(PH ? '' : ' · last game '+where(r)+', '+fmtDay(r[0])));
+    });
+    var gm = function(r){ var mg = r[3] - r[4]; return '<span class="'+(mg > 0 ? 'pos' : mg < 0 ? 'neg' : '')+'">'+(mg > 0 ? 'W' : mg < 0 ? 'L' : 'T')+' '+r[3]+'-'+r[4]+'</span> '+(r[2] === 0 ? '@' : 'vs')+' '+ab(r[1])+' · '+where(r); };
+    var games = '<div class="ffgl">' + T.map(function(t){
+        return '<div><b>'+ab(t.name)+'</b>'+(t.R.length ? t.R.slice().reverse().map(function(r, j){ return '<span class="ffgc'+(j === 0 ? ' fflast' : '')+'"><small>'+fmtDay(r[0])+'</small> '+gm(r)+'</span>'; }).join('') : ' <span class="ffgc">no games saved</span>')+'</div>';
+      }).join('')+'</div>';
+    // [label, swatch k, key, lower is better]
+    var rows = PH ? [['Points', -1, 'pts'], ['3PM', -1, 't3'], ['  off pass', 0, 'a3'], ['  own', 1, 'u3'], ['2PM', -1, 't2'], ['  off pass', 2, 'a2'], ['  own', 3, 'u2'],
+      ['FTM', 4, 'ft'], ['Unassisted pts', -1, 'un'], ['Assists', -1, 'ast'], ['Turnovers', 5, 'tov', 1], ['Off. reb', 6, 'orb'], ['Pts allowed', -1, 'opts', 1]]
+      : [['Points', -1, 'pts'], ['3-pointers made', -1, 't3'], ['  off a pass', 0, 'a3'], ['  on their own', 1, 'u3'], ['2-pointers made', -1, 't2'], ['  off a pass', 2, 'a2'], ['  on their own', 3, 'u2'],
+      ['Free throws made', 4, 'ft'], ['Unassisted points', -1, 'un'], ['Assists', -1, 'ast'], ['Turnovers', 5, 'tov', 1], ['Off. rebounds', 6, 'orb'], ['Points allowed', -1, 'opts', 1]];
+    var th = function(t){ if(!t.last || PH) return '<th colspan="3" class="ffcg">'+ab(t.name)+'</th>';
+      var r = t.R[t.R.length - 1]; return '<th colspan="3" class="ffcg">'+ab(t.name)+'<small>last game '+gm(r)+'</small></th>'; };
+    var tb = '<table class="lnqt fftb ffrtb ffctb"><thead><tr><th></th>'+th(T[0])+th(T[1])+'</tr><tr class="ffsubh"><th></th>'
+      + [0, 1].map(function(i){ return '<th class="ffcg">Last</th><th>'+(PH ? 'L' : 'Last ')+(T[i].R.length || 5)+'</th><th>±</th>'; }).join('')+'</tr></thead><tbody>'
+      + rows.map(function(rw){
+          var sub = rw[0].charAt(0) === ' ';
+          var cells = T.map(function(t){
+            if(!t.last) return '<td class="ffcg">–</td><td>–</td><td>–</td>';
+            var a = t.last[rw[2]], b = t.l5[rw[2]], d = Math.round((a - b)*10)/10;
+            var cls = d === 0 ? '' : ((d > 0) !== !!rw[3] ? 'pos' : 'neg');
+            return '<td class="ffcg">'+n0(a)+'</td><td>'+n1(b)+'</td><td class="'+cls+'">'+(d > 0 ? '+' : d < 0 ? '−' : '')+Math.abs(d).toFixed(1)+'</td>';
+          }).join('');
+          return '<tr'+(sub ? ' class="ffsub"' : '')+'><td>'+(rw[1] >= 0 ? ffSw(FF[rw[1]][1], FF[rw[1]][2])+' ' : '')+rw[0].trim()+'</td>'+cells+'</tr>';
+        }).join('')+'</tbody></table>';
+    var head = '<b>Last game vs last 5</b><span>each team’s last game (left column) next to its average a game over its last 5, that game included (right), points stacked by where they came from (3s and 2s: solid = off a pass, striped = on their own; free throws), the number in each part = baskets made; the table gives both and ± = last game minus the last-5 average (green better, red worse; unassisted points = 3s and 2s on their own)</span>';
+    return '<div class="atstrend"><div class="at-head">'+head+'</div>'
+      + ctl + '<div class="ffleg">'
+        + [['3-pointers', FF[0][1]], ['2-pointers', FF[2][1]]].map(function(p){ return '<span class="ffgrp"><b>'+p[0]+'</b><span>'+ffSw(p[1])+'off a pass</span><span>'+ffSw(p[1], 1)+'on their own</span></span>'; }).join('')
+        + '<span>'+ffSw(FF[4][1])+'Free throws</span></div>'
+      + '<svg class="cdk" viewBox="0 0 '+W+' '+(Tp+CH+XB)+'" role="img" aria-label="Last game and last 5 games points by source, '+esc(g.away)+' and '+esc(g.home)+'">'+ffPat(pid)+out+'</svg>'
+      + games + tb + '</div>';
+  }
   function ffInner(sport, g){
     var C = (DATA.pdCandles || {})[sport], tonight = (DATA.slate && DATA.slate.date) || todayStr();
-    var md = ffMode(), mctl = '<div class="segctl ffmd" role="group" aria-label="Chart">'+[['src', 'By source'], ['raw', 'Last game raw'], ['raw5', 'Last 5 raw']].map(function(m){ return '<button type="button" data-ffm="'+m[0]+'" aria-pressed="'+(m[0] === md)+'">'+m[1]+'</button>'; }).join('')+'</div>';
+    var md = ffMode(), mctl = '<div class="segctl ffmd" role="group" aria-label="Chart">'+[['src', 'By source'], ['raw', 'Last game raw'], ['raw5', 'Last 5 raw'], ['cmp', 'Last game vs 5']].map(function(m){ return '<button type="button" data-ffm="'+m[0]+'" aria-pressed="'+(m[0] === md)+'">'+m[1]+'</button>'; }).join('')+'</div>';
+    if(md === 'cmp') return ffCmp(sport, g, '<div class="cdctl">'+mctl+'</div>');
     if(md !== 'src') return ffRaw(sport, g, '<div class="cdctl">'+mctl+'</div>', md === 'raw5' ? 5 : 1);
     var rg = cdRange(), rDays = (CD_RANGES.filter(function(r){ return r[0] === rg; })[0] || [0,0,0])[2];
     var cutD = rDays ? new Date(Date.parse(tonight+'T00:00:00Z') - rDays*864e5).toISOString().slice(0,10) : '';

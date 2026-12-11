@@ -672,6 +672,15 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   the same view averaged a game over each team's last five, with its record and
   home / away count in them, each game listed (date, W/L and score, @/vs opponent,
   home or away; `.ffgl`), and the table's numbers a game.
+  "Last game vs 5" (the user's ask the same day: "the last 5 raw and last game raw side
+  by side"; `dl-ffmode` 'cmp', `ffCmp`): each team two stacked columns, its last game and
+  its last-5 average (that game included), baskets made printed in each part; a table of
+  last / last 5 / ± (green better, red worse; adds unassisted points = 3s and 2s on their
+  own, and points allowed). Same day's test (scratchpad l5/): a team whose last game beat
+  its last-5 average in unassisted points (NBA/NCAAB this season) or 3PM (NBA 2018-19 and
+  2021-22 to now, 14,282 team-games) did nothing ATS next game, home or away, vs a .500+
+  or worse team (49-53%); NBA 3PM 5+ above went 505-444 (53.2%, p~0.05, one of many cuts,
+  2026-27 13-14): context, nothing added.
   The same day (the user's call, "take it off the cards"), the running-line chart
   (Point diff / ATS / Net rebounds / ... / Net total buttons, `pdCandles`) came off
   NBA and NCAAB cards: they show ATS bars, the net points chart and the totals
