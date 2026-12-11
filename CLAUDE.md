@@ -623,6 +623,26 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   in `pdCandles[sport]._lg` ({n, a, b, aq, bq}, this season before the slate; NCAAB
   and CFB over saved games only). The button rows fill left to right (`.cdctl
   .trtog`).
+  **Net points by source** (2026-12-11, the user's ask: each team's net points a
+  game colored by turnovers, free throws and 3s, "some kind of model"; the user
+  chose replace + four factors + basketball only): NBA and NCAAB cards now show the
+  ATS / Win margin bars and then this chart (`ffWrap`/`ffInner` in site/index.html)
+  in place of the running-line panels and the totals trend (`atsTrend`; their code
+  stays and other sports keep them; Headlines are unchanged). One panel per team, a
+  stacked bar per game (parts that helped up from zero, hurt down; dot = final
+  margin), tap for the game's split (`.lnhit`/`.lndet`), the 1M/2M/3M/Season range
+  (`.ffwrap` redrawn by the `.cdrng` handler), and an "Average a game" table for
+  the two teams. Colors `--ff3/--ff2/--fft/--ffto/--ffor` (validated light and
+  dark), Other a dashed outline. Data: pd_candles row[13] (`_four_factors` in
+  build_site.py): [3s, 2s, FT, TO, OREB, other] adding up exactly to the margin,
+  then [3PM, opp, FTM, opp, TOV, opp, OREB, opp]. Model: scoring attempts S = FGA +
+  0.44 FTA, points per attempt e = PTS / S; margin = (S_A - S_B) x avg e + (e_A -
+  e_B) x avg S; the first part splits by S = possessions - TOV + OREB into
+  turnovers (opp TOV - TOV), offensive rebounds and the leftover possession count
+  (other), each x avg e; the second into 3 x 3PM / S, 2 x 2PM / S, FTM / S (each
+  team's minus the other's) x avg S. Other averages ~2.8 NBA / 1.7 NCAAB points.
+  A team heavy on 3s shows big + on 3s and - on 2s (real: its points came from 3s).
+  NCAAB covers only games of teams that have been on our slates (team_box).
   Team colors too close to the page background (`needsOutline`: contrast under
   2.6:1, e.g. the Nets' black on the dark theme) get a light outline on the line
   and dots (`.lnhalo`, `circle.lnol`), and their labels use the ink color

@@ -403,7 +403,8 @@ def pd_candles(slate_date, slate_sports):
     points for, points against, [margin per period] or None, team's closing
     spread or None (, soccer: the team's closing moneyline or None)], ...]}}}
     (row[8] net yards/turnovers..., row[9] the opponent's record, row[10]/[11] efficiency,
-    row[12] football net passing / rushing, basketball net free throws / 3s made)
+    row[12] football net passing / rushing, basketball net free throws / 3s made,
+    row[13] basketball's four-factors split of the margin, `_four_factors`)
     -- soccer's "a0"/ATS view is the running profit from $100 on the team to win
     each match at its closing moneyline (data/raw/soccer_odds.json) -- every finished game this season (from H2H_START)
     before the slate's date, from data/raw/schedule/<sport>.json (periods saved
@@ -484,7 +485,8 @@ def pd_candles(slate_date, slate_sports):
                                  _succ_quarters(sport, str(r[4]), r[1] if me else r[0], r[0] if me else r[1],
                                                 (r[8] if me else r[7]) if len(r) > 8 else None,
                                                 (r[7] if me else r[8]) if len(r) > 8 else None),
-                                 _split_stats(sport, str(r[4]), r[1] if me else r[0], r[0] if me else r[1])])
+                                 _split_stats(sport, str(r[4]), r[1] if me else r[0], r[0] if me else r[1]),
+                                 _four_factors(sport, str(r[4]), r[1] if me else r[0], r[0] if me else r[1])])
             if rows or c0:
                 res[t] = {"c0": round(c0, 1), "a0": round(a0, 1), "r": rows}
         if [k for k in res if k != "_lg"]:
@@ -760,6 +762,46 @@ def _split_stats(sport, eid, me, opp):
         own += [int(x[tot_i]), int(y[tot_i])]
         oq += [[int(v) for v in qa], [int(v) for v in qb]]
     return out + [own, oq]
+
+
+def _four_factors(sport, eid, me, opp):
+    """row[13] of pd_candles, basketball (the user's ask, 2026-12-11: net points for each
+    game, colored by where they came from): [3s, 2s, FT, TO, OREB, other] points that add
+    up exactly to the final margin, then [3PM, opp 3PM, FTM, opp FTM, TOV, opp TOV, OREB,
+    opp OREB]. A team's scoring attempts S = FGA + 0.44 x FTA, its points per attempt
+    e = PTS / S; margin = (S_A - S_B) x avg e + (e_A - e_B) x avg S. The first part is
+    extra shots, and S = possessions - turnovers + offensive rebounds, so it splits into
+    turnovers (opp TOV - TOV), offensive rebounds (OREB - opp OREB) and the leftover
+    possession count (other: end-of-period trips, team rebounds, the 0.44), each times
+    avg e. The second is shooting per attempt, split by how the points were scored:
+    3 x 3PM / S, 2 x 2PM / S, FTM / S, each team's minus the other's, times avg S (with
+    equal shots it's just the net points from 3s, 2s and free throws). From
+    data/raw/team_box/<sport>.json (5th item FGA, FTA, OREB, TOV, PTS; 7th FTM, FTA,
+    3PM, 3PA). None when not saved."""
+    if sport not in ("nba", "ncaab"):
+        return None
+    _yards_turnovers(sport, eid, me, opp)   # loads _TEAM_BOX[sport]
+    e = _TEAM_BOX.get(sport, {}).get(eid) or {}
+    a, b = e.get(me), e.get(opp)
+    if not (isinstance(a, list) and isinstance(b, list) and len(a) > 6 and len(b) > 6 and a[4] and b[4] and a[6] and b[6]):
+        return None
+    if None in list(a[4][:5]) + list(b[4][:5]) + list(a[6][:3]) + list(b[6][:3]):
+        return None
+    def parts(x):
+        fga, fta, orb, tov, pts = x[4][:5]
+        ftm, tpm = x[6][0], x[6][2]
+        two = (pts - 3 * tpm - ftm) / 2
+        return fga + 0.44 * fta, pts, tpm, two, ftm, tov, orb, fga - orb + tov + 0.44 * fta
+    SA, PA, TA, WA, FA, VA, OA, QA = parts(a)
+    SB, PB, TB, WB, FB, VB, OB, QB = parts(b)
+    if SA <= 0 or SB <= 0 or WA < 0 or WB < 0:
+        return None
+    eb, sb = (PA / SA + PB / SB) / 2, (SA + SB) / 2
+    c = [3 * (TA / SA - TB / SB) * sb, 2 * (WA / SA - WB / SB) * sb, (FA / SA - FB / SB) * sb,
+         (VB - VA) * eb, (OA - OB) * eb, (QA - QB) * eb]
+    out = [round(v, 1) for v in c]
+    out[1] = round(out[1] + (PA - PB) - sum(out), 1)   # rounding settled in 2s, so the parts add up to the margin
+    return out + [[int(v) for v in (TA, TB, FA, FB, VA, VB, OA, OB)]]
 
 
 def _yards_turnovers(sport, eid, me, opp):
