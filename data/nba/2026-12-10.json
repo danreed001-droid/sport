@@ -42,11 +42,11 @@
       "awayMoneyline": -197,
       "awayNetRtg": 3.1,
       "awayPDpg": 3,
-      "awayScore": null,
+      "awayScore": 114.0,
       "awaySpread": -4.5,
       "awaySpreadOdds": -115,
       "confidence": "solid",
-      "correct": null,
+      "correct": true,
       "gameTotal": 208.5,
       "gameTotalOverOdds": -108,
       "gameTotalUnderOdds": -112,
@@ -54,7 +54,7 @@
       "homeMoneyline": 165,
       "homeNetRtg": -8.4,
       "homePDpg": -8,
-      "homeScore": null,
+      "homeScore": 103.0,
       "homeSpread": 4.5,
       "homeSpreadOdds": -105,
       "injuries": {
@@ -95,9 +95,9 @@
       },
       "netRtgGap": 65.51,
       "pick": "New York Knicks",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": true,
+      "pickReturn": 50.76,
+      "pickSpreadReturn": 86.96,
       "skipReason": null,
       "skipped": false,
       "statLines": [
@@ -203,7 +203,16 @@
           }
         ],
         "home": []
-      }
+      },
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickCover",
+        "pickReturn",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "2-0",
@@ -228,7 +237,7 @@
       "awayMoneyline": 276,
       "awayNetRtg": -6.4,
       "awayPDpg": -6.5,
-      "awayScore": null,
+      "awayScore": 106.0,
       "awaySpread": 8.5,
       "awaySpreadOdds": -119,
       "confidence": "skip",
@@ -240,7 +249,7 @@
       "homeMoneyline": -344,
       "homeNetRtg": -1.5,
       "homePDpg": -1.5,
-      "homeScore": null,
+      "homeScore": 101.0,
       "homeSpread": -8.5,
       "homeSpreadOdds": -102,
       "injuries": {
@@ -402,7 +411,8 @@
           "record": "98-86",
           "says": "back",
           "team": "Orlando Magic",
-          "weight": 0.5
+          "weight": 0.5,
+          "result": "miss"
         },
         {
           "against": false,
@@ -416,7 +426,8 @@
           "record": "811-704",
           "says": "back",
           "team": "Orlando Magic",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         }
       ],
       "time": "7:00 PM ET",
@@ -430,6 +441,15 @@
           "name": "Under when a team lost at home to a worse-record team and now plays on the road vs. a better-record team (on trial)",
           "backtest": "62.2% unders, 107-65 (2018-19 and 2021-22 to now; 2019-20 and 2020-21 left out); unseen when found, 2018-19 + 2021-22: 38-30"
         }
+      ],
+      "totalsCorrect": true,
+      "totalsReturn": 90.91,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "totalsCorrect",
+        "totalsReturn"
       ]
     },
     {
@@ -456,7 +476,7 @@
       "awayMoneyline": -197,
       "awayNetRtg": -1.4,
       "awayPDpg": -1.4,
-      "awayScore": null,
+      "awayScore": 105.0,
       "awaySpread": -4.5,
       "awaySpreadOdds": -115,
       "confidence": "skip",
@@ -468,7 +488,7 @@
       "homeMoneyline": 164,
       "homeNetRtg": -6.4,
       "homePDpg": -6.3,
-      "homeScore": null,
+      "homeScore": 106.0,
       "homeSpread": 4.5,
       "homeSpreadOdds": -105,
       "injuries": {
@@ -562,8 +582,22 @@
           "pct": 57.5,
           "leans": "Washington Wizards",
           "leanPct": 57.5,
-          "against": false
+          "against": false,
+          "result": "hit"
         }
+      ],
+      "statsCorrect": false,
+      "statsReturn": -100.0,
+      "statsCover": false,
+      "statsSpreadReturn": -100.0,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "statsCorrect",
+        "statsCover",
+        "statsReturn",
+        "statsSpreadReturn"
       ]
     },
     {
@@ -590,7 +624,7 @@
       "awayMoneyline": 164,
       "awayNetRtg": 5.1,
       "awayPDpg": 5,
-      "awayScore": null,
+      "awayScore": 110.0,
       "awaySpread": 4.5,
       "awaySpreadOdds": -106,
       "confidence": "skip",
@@ -602,7 +636,7 @@
       "homeMoneyline": -197,
       "homeNetRtg": 1.7,
       "homePDpg": 1.6,
-      "homeScore": null,
+      "homeScore": 93.0,
       "homeSpread": -4.5,
       "homeSpreadOdds": -115,
       "injuries": {
@@ -846,7 +880,8 @@
           "record": "811-704",
           "says": "back",
           "team": "Philadelphia 76ers",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         }
       ],
       "time": "7:00 PM ET",
@@ -860,6 +895,15 @@
           "name": "Under when a team lost at home to a worse-record team and now plays on the road vs. a better-record team (on trial)",
           "backtest": "62.2% unders, 107-65 (2018-19 and 2021-22 to now; 2019-20 and 2020-21 left out); unseen when found, 2018-19 + 2021-22: 38-30"
         }
+      ],
+      "totalsCorrect": true,
+      "totalsReturn": 90.91,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "totalsCorrect",
+        "totalsReturn"
       ]
     },
     {
@@ -1898,7 +1942,7 @@
           "moneyHome": 62,
           "rlm": null
         },
-        "checked": "2026-12-11T02:42:16+00:00"
+        "checked": "2026-12-11T02:42:48+00:00"
       },
       "netRtgGap": 6.89,
       "pick": null,
@@ -2037,7 +2081,7 @@
           "moneyHome": 43,
           "rlm": null
         },
-        "checked": "2026-12-11T02:42:16+00:00"
+        "checked": "2026-12-11T02:42:48+00:00"
       },
       "netRtgGap": 55.17,
       "pick": "Los Angeles Lakers",
@@ -2384,7 +2428,7 @@
           "moneyHome": 29,
           "rlm": null
         },
-        "checked": "2026-12-11T02:42:16+00:00"
+        "checked": "2026-12-11T02:42:48+00:00"
       },
       "netRtgGap": 93.1,
       "pick": "Minnesota Timberwolves",
@@ -2726,7 +2770,7 @@
           "moneyHome": 27,
           "rlm": null
         },
-        "checked": "2026-12-11T02:42:16+00:00"
+        "checked": "2026-12-11T02:42:48+00:00"
       },
       "netRtgGap": 72.41,
       "pick": "Houston Rockets",
