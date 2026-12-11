@@ -909,8 +909,8 @@
     {
       "altCategoryTally": "0-4",
       "altConfidence": "lean",
-      "altCorrect": null,
-      "altCover": null,
+      "altCorrect": true,
+      "altCover": true,
       "altPick": "Brooklyn Nets",
       "altReasons": [
         "Scoring margin: favors Brooklyn Nets, marginally (PD/g -6.0 vs New Orleans' -6.4, the Ledger's own number - a thin edge)",
@@ -923,14 +923,14 @@
         "Market: neutral (Pelicans +1.5 (-115)/Nets -1.5 (-105), 47% of money on Brooklyn, line steady from open - no reverse line movement)",
         "Matchup splits: neutral (no specific verifiable style mismatch found)"
       ],
-      "altReturn": null,
-      "altSpreadReturn": null,
+      "altReturn": 86.21,
+      "altSpreadReturn": 95.24,
       "auditNote": "Second Opinion tier corrected strong to lean: a 4-point lead is a lean under the rules (5+ is strong).",
       "away": "New Orleans Pelicans",
       "awayMoneyline": -102,
       "awayNetRtg": -6.3,
       "awayPDpg": -6.4,
-      "awayScore": null,
+      "awayScore": 116.0,
       "awaySpread": 1.5,
       "awaySpreadOdds": -115,
       "confidence": "skip",
@@ -942,7 +942,7 @@
       "homeMoneyline": -116,
       "homeNetRtg": -6.2,
       "homePDpg": -6,
-      "homeScore": null,
+      "homeScore": 121.0,
       "homeSpread": -1.5,
       "homeSpreadOdds": -105,
       "injuries": {
@@ -1114,7 +1114,8 @@
           "pct": 53.5,
           "leans": "Brooklyn Nets",
           "leanPct": 53.5,
-          "against": false
+          "against": false,
+          "result": "hit"
         }
       ],
       "time": "7:30 PM ET",
@@ -1134,6 +1135,27 @@
           "name": "Under when the home team is back from a 20+ road win, now vs. a weaker team, and wasn't a 7+ pt favorite in that win (on trial)",
           "backtest": "61.8% unders, 55-34 (2018-19 and 2021-22 to now; 2019-20 and 2020-21 left out), replayed in the 2026-12-06 audit; unseen 2018-19 + 2021-22: 22-17"
         }
+      ],
+      "statsCorrect": true,
+      "statsReturn": 102.0,
+      "statsCover": true,
+      "statsSpreadReturn": 90.91,
+      "totalsCorrect": false,
+      "totalsReturn": -100.0,
+      "final": true,
+      "gradedFields": [
+        "altCorrect",
+        "altCover",
+        "altReturn",
+        "altSpreadReturn",
+        "awayScore",
+        "homeScore",
+        "statsCorrect",
+        "statsCover",
+        "statsReturn",
+        "statsSpreadReturn",
+        "totalsCorrect",
+        "totalsReturn"
       ]
     },
     {
@@ -1160,7 +1182,7 @@
       "awayMoneyline": 106,
       "awayNetRtg": -0.7,
       "awayPDpg": -0.7,
-      "awayScore": null,
+      "awayScore": 89.0,
       "awaySpread": 1.5,
       "awaySpreadOdds": -107,
       "confidence": "skip",
@@ -1172,7 +1194,7 @@
       "homeMoneyline": -125,
       "homeNetRtg": 0.1,
       "homePDpg": 0.1,
-      "homeScore": null,
+      "homeScore": 139.0,
       "homeSpread": -1.5,
       "homeSpreadOdds": -113,
       "injuries": {
@@ -1232,7 +1254,12 @@
       },
       "statsSpread": -2.5,
       "time": "7:30 PM ET",
-      "totalsLine": 233.5
+      "totalsLine": 233.5,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "0-2",
@@ -1258,11 +1285,11 @@
       "awayMoneyline": -277,
       "awayNetRtg": 1.3,
       "awayPDpg": 1.1,
-      "awayScore": null,
+      "awayScore": 130.0,
       "awaySpread": -6.5,
       "awaySpreadOdds": -108,
       "confidence": "solid",
-      "correct": null,
+      "correct": true,
       "gameTotal": 228.5,
       "gameTotalOverOdds": -114,
       "gameTotalUnderOdds": -106,
@@ -1270,7 +1297,7 @@
       "homeMoneyline": 227,
       "homeNetRtg": -9.6,
       "homePDpg": -9.5,
-      "homeScore": null,
+      "homeScore": 119.0,
       "homeSpread": 6.5,
       "homeSpreadOdds": -112,
       "injuries": {
@@ -1311,9 +1338,9 @@
       },
       "netRtgGap": 55.17,
       "pick": "Toronto Raptors",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": true,
+      "pickReturn": 36.1,
+      "pickSpreadReturn": 92.59,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -1419,7 +1446,16 @@
       },
       "statsSpread": 7.5,
       "time": "8:00 PM ET",
-      "totalsLine": 228.5
+      "totalsLine": 228.5,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickCover",
+        "pickReturn",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "0-2",
@@ -2766,11 +2802,11 @@
           ]
         },
         "public": {
-          "betsHome": 26,
-          "moneyHome": 27,
+          "betsHome": 28,
+          "moneyHome": 30,
           "rlm": null
         },
-        "checked": "2026-12-11T02:42:48+00:00"
+        "checked": "2026-12-11T03:38:45+00:00"
       },
       "netRtgGap": 72.41,
       "pick": "Houston Rockets",
