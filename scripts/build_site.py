@@ -404,7 +404,8 @@ def pd_candles(slate_date, slate_sports):
     spread or None (, soccer: the team's closing moneyline or None)], ...]}}}
     (row[8] net yards/turnovers..., row[9] the opponent's record, row[10]/[11] efficiency,
     row[12] football net passing / rushing, basketball net free throws / 3s made,
-    row[13] basketball's four-factors split of the margin, `_four_factors`)
+    row[13] basketball's four-factors split of the margin, `_four_factors`,
+    row[14] basketball assists, `_assists`)
     -- soccer's "a0"/ATS view is the running profit from $100 on the team to win
     each match at its closing moneyline (data/raw/soccer_odds.json) -- every finished game this season (from H2H_START)
     before the slate's date, from data/raw/schedule/<sport>.json (periods saved
@@ -446,6 +447,28 @@ def pd_candles(slate_date, slate_sports):
                             q_[0][j_] += v_
                         for j_, v_ in enumerate(x_[5][2]):
                             q_[1][j_] += v_
+            if sport in ("nba", "ncaab"):   # assists a team-game (row[14], 2026-12-11)
+                an_, at_, aq_ = 0, 0.0, None
+                for d, day in past:
+                    for r in day:
+                        if len(r) < 7 or r[5] is None:
+                            continue
+                        for me_, op_ in ((r[0], r[1]), (r[1], r[0])):
+                            x_ = _assists(sport, str(r[4]), me_, op_)
+                            if not x_:
+                                continue
+                            an_ += 1
+                            at_ += x_[4][0]
+                            if x_[5]:
+                                if aq_ is None:
+                                    aq_ = [0.0] * len(x_[5][0]) + [0]
+                                if len(x_[5][0]) == len(aq_) - 1:
+                                    for j_, v_ in enumerate(x_[5][0]):
+                                        aq_[j_] += v_
+                                    aq_[-1] += 1
+                if an_:
+                    res["_lga"] = {"n": an_, "a": round(at_ / an_, 2),
+                                   "aq": [round(v / aq_[-1], 2) for v in aq_[:-1]] if aq_ and aq_[-1] else None}
             if n_:
                 res["_lg"] = {"n": n_, "a": round(tot_[0] / n_, 2), "b": round(tot_[1] / n_, 2),
                               "aq": [round(v / n_, 2) for v in q_[0]], "bq": [round(v / n_, 2) for v in q_[1]]}
@@ -486,10 +509,11 @@ def pd_candles(slate_date, slate_sports):
                                                 (r[8] if me else r[7]) if len(r) > 8 else None,
                                                 (r[7] if me else r[8]) if len(r) > 8 else None),
                                  _split_stats(sport, str(r[4]), r[1] if me else r[0], r[0] if me else r[1]),
-                                 _four_factors(sport, str(r[4]), r[1] if me else r[0], r[0] if me else r[1])])
+                                 _four_factors(sport, str(r[4]), r[1] if me else r[0], r[0] if me else r[1]),
+                                 _assists(sport, str(r[4]), r[1] if me else r[0], r[0] if me else r[1])])
             if rows or c0:
                 res[t] = {"c0": round(c0, 1), "a0": round(a0, 1), "r": rows}
-        if [k for k in res if k != "_lg"]:
+        if [k for k in res if k not in ("_lg", "_lga")]:
             out[sport] = res
     return out
 
@@ -762,6 +786,32 @@ def _split_stats(sport, eid, me, opp):
         own += [int(x[tot_i]), int(y[tot_i])]
         oq += [[int(v) for v in qa], [int(v) for v in qb]]
     return out + [own, oq]
+
+
+def _assists(sport, eid, me, opp):
+    """row[14] of pd_candles (the user's ask, 2026-12-11: assists in the running-line
+    charts), shaped like row[12] with only its first stat: [net assists, [net by period],
+    0, None, [assists, assists allowed, 0, 0], [[by period], [allowed by period], None,
+    None] or None]. Assists from the box score (team_box's 8th item); by period from the
+    play-by-play's assisted baskets (NCAAB halves), the last period settling any gap to
+    the box score. None when not saved."""
+    if sport not in ("nba", "ncaab"):
+        return None
+    _yards_turnovers(sport, eid, me, opp)   # loads _TEAM_BOX[sport]
+    e = _TEAM_BOX.get(sport, {}).get(eid) or {}
+    a, b = e.get(me), e.get(opp)
+    if not (isinstance(a, list) and isinstance(b, list) and len(a) > 7 and len(b) > 7):
+        return None
+    x, y = a[7], b[7]
+    if x[0] is None or y[0] is None:
+        return None
+    net = int(x[0] - y[0])
+    if len(x) > 3 and len(y) > 3 and x[3] and y[3] and len(x[3]) == len(y[3]):
+        qa, qb = [int(v) for v in x[3]], [int(v) for v in y[3]]
+        qa[-1] += int(x[0]) - sum(qa)
+        qb[-1] += int(y[0]) - sum(qb)
+        return [net, [u - v for u, v in zip(qa, qb)], 0, None, [int(x[0]), int(y[0]), 0, 0], [qa, qb, None, None]]
+    return [net, None, 0, None, [int(x[0]), int(y[0]), 0, 0], None]
 
 
 def _four_factors(sport, eid, me, opp):

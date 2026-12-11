@@ -653,6 +653,18 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   item [assists (box), assisted 3PM, assisted 2PM]: scoring plays worth 2 or 3
   whose text has "assist" (matches the box-score assists exactly on checked
   games). Backfilled 2026: NBA 342, NCAAB 1,475.
+  **Old view back, plus assists** (2026-12-11, the user's call the same day: "I
+  meant the old view with the trend lines and toggles, but add assists"): NBA and
+  NCAAB cards show the running-line panels and totals trend again; the net points
+  chart is off the cards (`ffWrap`/`_four_factors` kept, not drawn; to bring it
+  back, return `trendChart(sport, g, 'ats') + ffWrap(sport, g)` for basketball in
+  `atsTrend`). Three panels join the toggle row after 3s allowed: Net assists
+  (running, by quarter / half, chips and "had more assists" records, key `as`),
+  Assists and Assists allowed (`ao`/`ad`, `odPanel(..., 14, C._lga)`: each game
+  vs the league's average a team-game, dashed). Data: pd_candles row[14]
+  (`_assists` in build_site.py, shaped like row[12] with only its first stat) and
+  `pdCandles[sport]._lga` ({n, a, aq}); team_box's 8th item adds [assisted baskets
+  by period] (re-fetched once). NBA averages 26.3 assists a team-game.
   Team colors too close to the page background (`needsOutline`: contrast under
   2.6:1, e.g. the Nets' black on the dark theme) get a light outline on the line
   and dots (`.lnhalo`, `circle.lnol`), and their labels use the ink color

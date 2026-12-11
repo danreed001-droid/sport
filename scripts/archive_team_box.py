@@ -23,7 +23,7 @@ rushing): [net passing yards, rushing yards, [passing by quarter], [rushing by
 quarter]] (a sack is passing in the NFL, rushing in college, as in ESPN's box
 scores). Basketball rows add a 7th: [FTM, FTA, 3PM, 3PA, [FTM by period], [3PM
 by period]] (net free throws, net 3s made), and an 8th (2026-12-11): [assists, assisted
-3PM, assisted 2PM] (box score's assists; assisted baskets from the play-by-play, whose
+3PM, assisted 2PM, [assisted baskets by period]] (box score's assists; assisted baskets from the play-by-play, whose
 text names the passer). Games saved before are fetched again once.
 Totals are ESPN's box score (`totalYards`, `turnovers`). The quarter split
 comes from the play-by-play: each offensive play's yards (rushes, passes,
@@ -94,7 +94,7 @@ def parse_bball(d, sport):
                      [_n(st.get("freeThrowsMade-freeThrowsAttempted")), _att(st.get("freeThrowsMade-freeThrowsAttempted")),
                       _n(st.get("threePointFieldGoalsMade-threePointFieldGoalsAttempted")),
                       _att(st.get("threePointFieldGoalsMade-threePointFieldGoalsAttempted")), [0] * n, [0] * n],
-                     [_n(st.get("assists")), 0, 0]]
+                     [_n(st.get("assists")), 0, 0, [0] * n]]
     for p in d.get("plays") or []:
         name = ids.get(str((p.get("team") or {}).get("id")))
         if name not in out:
@@ -126,6 +126,7 @@ def parse_bball(d, sport):
             # play text names the passer, "X makes layup (Y assists)"
             if not ft and p.get("scoreValue") in (2, 3) and "assist" in (p.get("text") or "").lower():
                 out[name][7][1 if p.get("scoreValue") == 3 else 2] += 1
+                out[name][7][3][q] += 1
     return out or {"skip": True}
 
 
@@ -292,7 +293,7 @@ def main():
                 # and [passing yards, rushing yards, [by quarter], [by quarter]] (2026-12-10)
                 return any(len(v) < 6 or not isinstance(v[4], list) or len(v[4]) < 4 for v in rows_)
             if sport in ("nba", "ncaab"):  # needs the possession inputs and possessions by period (2026-12-02)
-                return any(len(v) < 8 for v in rows_)   # free throws / threes made (2026-12-10), assists (2026-12-11)
+                return any(len(v) < 8 or len(v[7]) < 4 for v in rows_)   # free throws / threes made (2026-12-10), assists (2026-12-11)
             return False
         todo = [str(r[4]) for d in sorted(dates) if d >= start for r in dates[d]
                 if len(r) > 6 and r[5] is not None and missing(str(r[4]))

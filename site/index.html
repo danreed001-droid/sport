@@ -2140,7 +2140,6 @@ footer b{color:var(--ink);}
   // Basketball cards (2026-12-11, the user's call): the ATS bars, then the net-points-by-source chart in
   // place of the running-line charts and the totals trend (their code is kept for the other sports).
   function atsTrend(sport, g){
-    if(sport === 'nba' || sport === 'ncaab') return trendChart(sport, g, 'ats') + ffWrap(sport, g);
     return trendChart(sport, g, 'ats') + pdCandles(sport, g) + trendChart(sport, g, 'ou');
   }
   // kind 'ats': running cover margin; 'ou': running points over (+) / under (-) the closing total.
@@ -2609,10 +2608,10 @@ footer b{color:var(--ink);}
           if(r[0] >= cutD){
             if(start == null) start = cum;
             if(has){ if(q) qs[ti].push(q); gp++; }
-            var oth = has ? (kind === 'a' ? bw+' '+f0(x[2]) : 'net '+aw+' '+f0(x[0])) : '';
+            var oth = has ? (kind === 'a' ? (bw ? bw+' '+f0(x[2]) : '') : 'net '+aw+' '+f0(x[0])) : '';
             var det2 = '<span class="muted">'+esc(fmtDay(r[0]))+'</span> '+(r[2]===2?'vs ':r[2]?'vs ':'@ ')+'<b>'+esc(r[1])+'</b>'+(r[9] ? ' <b style="color:'+recShade(r[9], soc)+'">('+esc(r[9])+')</b>' : '')+' · '+res(r)+' '+r[3]+'-'+r[4]
               + (has ? '<br><span class="muted">'+(kind === 'a' ? 'net '+aw : bw)+'</span> <b>'+f0(tot)+'</b>'+(q ? ' · <span class="muted">by '+QN+':</span> '+q.map(function(v, j){ return QL(j)+' '+f0(v); }).join(' · ') : '')
-                 + ' · <span class="muted">'+oth+'</span>' : '<br><span class="muted">no box score saved</span>')
+                 + (oth ? ' · <span class="muted">'+oth+'</span>' : '') : '<br><span class="muted">no box score saved</span>')
               + '<br><span class="muted">running after it:</span> '+f0(cum + tot);
             rows.push({d: r[0], has: has, pts: pts, v: cum + tot, det: det2, rec: r[9] || '', tip: tc[0]+' — '+fmtDay(r[0])+' '+(r[2]===2?'neutral vs ':r[2]?'vs ':'@ ')+r[1]+': '+(has ? (kind === 'a' ? 'net '+aw : bw)+' '+f0(tot) : 'no box score saved')+' · running '+f0(cum + tot)});
           }
@@ -2774,12 +2773,13 @@ footer b{color:var(--ink);}
       // league's average a team-game dashed (C._lg from build_site.py), defense = what it allowed
       var FB = kindOf === 'football', LG = C._lg || {};
       var fv = function(v){ return String(Math.round(v)); }, fa = FB ? fv : function(v){ return (Math.round(v*10)/10).toFixed(1); };
-      var odPanel = function(j, def, sp){   // j 0 = stat A, 2 = stat B; row[12][4] = [A, A allowed, B, B allowed]
-        var lg = j === 0 ? LG.a : LG.b, lgq = j === 0 ? LG.aq : LG.bq, qs = [[], []], tol = FB ? 10 : 1;
+      var odPanel = function(j, def, sp, IX, LGX){   // j 0 = stat A, 2 = stat B; row[IX][4] = [A, A allowed, B, B allowed] (IX 12, or 14 assists)
+        IX = IX || 12; var LL = LGX || LG;
+        var lg = j === 0 ? LL.a : LL.b, lgq = j === 0 ? LL.aq : LL.bq, qs = [[], []], tol = FB ? 10 : 1;
         var teams = [[g.away, gc[0]], [g.home, gc[1]]].map(function(tc, ti){
           var T = C[tc[0]] || {r: []}, rows = [], sum = 0, n = 0, last = null;
           (T.r || []).forEach(function(r){
-            var x = r[12]; if(!x || !x[4]) return;
+            var x = r[IX]; if(!x || !x[4]) return;
             var v = x[4][j + def], q = x[5] ? x[5][j + def] : null;
             sum += v; n++; last = v;
             if(r[0] < cutD) return;
@@ -2795,10 +2795,10 @@ footer b{color:var(--ink);}
         var avgq = function(L_){ return QC.map(function(c, k){ return L_.length ? L_.reduce(function(s_, y){ return s_ + (y[k] || 0); }, 0) / L_.length : null; }); };
         var tbl = QC ? {label: 'avg a '+QN, cols: QC, ref: lgq || null, low: !!def, rows: [[g.away, gc[0], avgq(qs[0])], [g.home, gc[1], avgq(qs[1])]].concat(lgq ? [['', '#8a8a8a', lgq, 'League']] : [])} : null;
         var chipsOD = [[g.away, gc[0]], [g.home, gc[1]]].map(function(tc){
-          var rs = ((C[tc[0]] || {}).r || []).filter(function(r){ return r[12] && r[12][4] && r[0] >= cutD; }).slice(-15);
+          var rs = ((C[tc[0]] || {}).r || []).filter(function(r){ return r[IX] && r[IX][4] && r[0] >= cutD; }).slice(-15);
           if(!rs.length) return '';
           return '<div class="tochips"><b style="color:'+(needsOutline(tc[1]) ? 'var(--ink)' : tc[1])+'">'+esc(teamAbbr(tc[0]))+'</b>'+rs.map(function(r){
-            var v = r[12][4][j + def], good = def ? v < lg : v > lg;
+            var v = r[IX][4][j + def], good = def ? v < lg : v > lg;
             return '<span class="'+(lg == null || Math.abs(v - lg) < tol ? 'z' : good ? 'p' : 'n')+'" title="'+esc(fmtDay(r[0])+' '+(r[2]?'vs ':'@ ')+r[1]+': '+sp.w+' '+fv(v))+'">'+esc(oppShort(sport, r[1]))+' <b>'+fv(v)+'</b></span>'; }).join('')+'</div>';
         }).join('');
         return {k: sp.k, label: sp.label, html: lnChart({week: FB, title: sp.title, sub: 'each dot = '+sp.w+' that game · '+(def ? 'lower' : 'higher')+' is better'+(lg != null ? ' · dashed line = the league average, '+fa(lg)+' a game'+(sport === 'ncaab' || sport === 'cfb' ? ' (saved games)' : '') : '')+cut,
@@ -2820,6 +2820,15 @@ footer b{color:var(--ink);}
         {k: kindOf === 'football' ? 'ry' : 'tp', label: S3.b, html: lnChart({cum: true, week: kindOf === 'football', title: S3.bt, sub: 'running '+S3.bsub+' · '+dots+cut, cut: !!cutD, fmt: f0, minSpan: S3.minB, teams: B3.teams, table: B3.table, tfmt: f1, soc: false,
           after: battle(12, 2, S3.bw, S3.bWon, S3.bLost)})},
         odPanel(2, 0, OD[2]), odPanel(2, 1, OD[3]));
+      // assists (the user's ask, 2026-12-11): net assists as a running line by period, then
+      // assists and assists allowed a game vs the league (row[14], C._lga)
+      if(!FB && [g.away, g.home].some(function(t){ return ((C[t] || {}).r || []).some(function(r){ return r[14]; }); })){
+        var AS = build('a', 14, 'assists', '');
+        P.push({k: 'as', label: 'Net assists', html: lnChart({cum: true, title: 'Net assists', sub: 'running assists − the opponent’s · '+dots.replace(' (play-by-play split, scaled to the box score)', ' (assisted baskets in the play-by-play)')+cut, cut: !!cutD, fmt: f0, minSpan: 10, teams: AS.teams, table: AS.table, tfmt: f1, soc: false,
+            after: battle(14, 0, 'net assists', 'Had more assists in ', 'fewer in ') + '<p class="dvnote">An assist is a pass that leads straight to a made basket, so net assists say which team made more of its baskets off ball movement. Context, not a pick.</p>'})},
+          odPanel(0, 0, {k: 'ao', label: 'Assists', title: 'Assists', w: 'assists', note: 'Assists each game.'}, 14, C._lga || {}),
+          odPanel(0, 1, {k: 'ad', label: 'Assists allowed', title: 'Assists allowed', w: 'assists allowed', note: 'Assists the opponent had each game: fewer means the defense broke up its passing.'}, 14, C._lga || {}));
+      }
     }
     if(SO_) P.push({k: 'so', label: BB ? 'Off. rating' : 'Off. success', html: lnChart({week: !BB, title: BB ? 'Offensive rating' : 'Offense success rate', sub: (BB ? 'each dot = points scored per 100 possessions that game' : 'each dot = the share of its plays that were successful that game')+' · higher is better · dashed line = '+REF.label+cut, cut: true, ref: REF, fmt: pct0, minSpan: 15, teams: SO_, table: qTable('o'), tfmt: pct0, soc: false, after: srChips(false) + srNote})},
       {k: 'sd', label: BB ? 'Def. rating' : 'Def. success', html: lnChart({week: !BB, title: BB ? 'Defensive rating' : 'Defense success rate allowed', sub: (BB ? 'each dot = points allowed per 100 possessions that game' : 'each dot = the share of the opponent’s plays that were successful that game')+' · lower is better · dashed line = '+REF.label+cut, cut: true, ref: REF, fmt: pct0, minSpan: 15, teams: SD_, table: qTable('d'), tfmt: pct0, soc: false, after: srChips(true) + srNote})});
