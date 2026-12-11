@@ -416,7 +416,7 @@ details.why{font-size:12px;color:var(--muted);}
 .gpl{padding:6px 0;border-top:1px solid var(--rule-2);} .gpl:first-of-type{margin-top:6px;} .gph{margin-bottom:2px;} .gps{color:var(--ink-2, var(--ink));font-size:12px;padding-left:10px;}
 .gpall > summary{cursor:pointer;color:var(--muted);font-size:12px;padding:6px 0 2px;} .gptb{width:100%;min-width:0;border-collapse:collapse;font-size:12px;} .gptb th{text-align:right;color:var(--muted);font-weight:600;padding:3px 4px;} .gptb th:first-child{text-align:left;}
 .gptb td{text-align:right;padding:3px 4px;border-top:1px solid var(--rule-2);white-space:nowrap;} .gptb td:first-child{text-align:left;white-space:normal;} .gptb tr.gpf td{background:color-mix(in oklab, var(--accent, #888) 10%, transparent);font-weight:600;}
-.gpvw{display:inline-block;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:1px 6px;border-radius:6px;background:var(--loss);color:#fff;margin-right:2px;} .gps.gpk{font-weight:600;color:var(--ink);} .gpsc{overflow-x:auto;} @media (max-width:560px){.gptb{font-size:11px;} .gptb td,.gptb th{padding:3px 2px;} .gptb td:first-child{min-width:78px;} .gptb .muted{display:none;} .gptb td b{display:block;font-size:10px;} .gptb td:first-child{white-space:normal;}} .gpnote{color:var(--muted);font-size:11.5px;margin:6px 0 0;line-height:1.45;}
+.gpvw{display:inline-block;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:1px 6px;border-radius:6px;background:var(--loss);color:#fff;margin-right:2px;} .gpg{color:var(--win);font-size:11.5px;font-weight:700;} .gpb{color:var(--loss);font-size:11.5px;font-weight:700;} .gps.gpk{font-weight:600;color:var(--ink);} .gpsc{overflow-x:auto;} @media (max-width:560px){.gptb{font-size:11px;} .gptb td,.gptb th{padding:3px 2px;} .gptb td:first-child{min-width:78px;} .gptb .muted{display:none;} .gptb td b{display:block;font-size:10px;} .gptb td:first-child{white-space:normal;}} .gpnote{color:var(--muted);font-size:11.5px;margin:6px 0 0;line-height:1.45;}
 .h2hbox{margin:8px 0 2px;padding:8px 12px;border:1px solid var(--rule-2);border-radius:10px;background:var(--surface-2);font-size:12.5px;}
 .h2hbox .h2hh{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;margin-bottom:4px;} .h2hbox .h2hh b:first-child{font-weight:800;}
 .h2hbox details > summary{cursor:pointer;color:var(--muted);font-size:12px;padding:4px 0;} .h2hg{display:grid;grid-template-columns:52px 1fr;gap:2px 10px;padding:5px 0;border-top:1px solid var(--rule-2);align-items:baseline;}
@@ -1749,38 +1749,30 @@ footer b{color:var(--ink);}
       var m = me ? x.home : x.away, o = op ? x.home : x.away, v = VB[x.k] || ['has', 'allows'];
       return '<b>'+esc(ab[me])+'</b> '+v[0]+' '+m.off+' ('+rkS(m.offRk)+') vs <b>'+esc(ab[op])+'</b> '+v[1]+' '+o.def+' ('+rkS(o.defRk)+')';
     };
-    var edge = function(x){
-      var aw = x.low ? x.net < 0 : x.net > 0, amt = Math.abs(x.net).toFixed(1);
-      return '<b>'+esc(ab[aw ? 0 : 1])+'</b> by about '+amt+(x.low ? ' fewer' : ' more')+' a game';
-    };
-    // a stat is wide when the edge between the teams is (flag), or when one team's own expected
-    // number is far from the league's (fa / fh: its offense vs the other's defense)
-    var top = function(x){ return Math.max(x.flag ? Math.abs(x.z) : 0, x.fa ? Math.abs(x.za) : 0, x.fh ? Math.abs(x.zh) : 0); };
-    var F = G.s.filter(function(x){ return x.flag || x.fa || x.fh; }).sort(function(a, b){ return top(b) - top(a); });
-    var oneS = function(x, me){
-      var e = me ? x.eh : x.ea, d = e - x.lg, hi = d > 0;
-      return '<b>'+esc(ab[me])+'</b> expected about '+e.toFixed(1)+', '+Math.abs(d).toFixed(1)+(hi ? ' above' : ' below')+' the league’s '+x.lg.toFixed(1)+((x.low ? !hi : hi) ? ' (good for it)' : ' (bad for it)');
-    };
-    var lines = F.map(function(x){
-      var hd = [];
-      if(x.flag) hd.push(edge(x));
-      if(x.fa) hd.push(oneS(x, 0));
-      if(x.fh) hd.push(oneS(x, 1));
-      // 2+ SD "very wide" (the user's question, 2026-12-11: about a third as many; went the
-      // expected way a bit more often, 3-point attempts 19 of 21 one-sided, still no ATS edge)
-      return '<div class="gpl"><div class="gph">'+(top(x) >= 2 ? '<span class="gpvw">very wide</span> ' : '')+'<b>'+esc(x.label.charAt(0).toUpperCase()+x.label.slice(1))+'</b> · '+hd.join(' · ')+'</div>'
-        + '<div class="gps'+(x.fa && !x.fh ? ' gpk' : '')+'">'+side(x, 0, 1)+'</div><div class="gps'+(x.fh && !x.fa ? ' gpk' : '')+'">'+side(x, 1, 0)+'</div></div>';
+    // the gap the user means (2026-12-11: "Detroit 3-point D vs Philly 3-point O"): one team's
+    // offense in a stat vs the other team's defense in it, wide when that team's expected number
+    // ((its average + what the defense allows) / 2) is 1.5+ SD from the league's (fa / fh)
+    var M = [];
+    G.s.forEach(function(x){ if(x.fa) M.push([x, 0, Math.abs(x.za)]); if(x.fh) M.push([x, 1, Math.abs(x.zh)]); });
+    M.sort(function(a, b){ return b[2] - a[2]; });
+    var lines = M.map(function(mm){
+      var x = mm[0], me = mm[1], op = 1 - me, m = me ? x.home : x.away, o = op ? x.home : x.away, v = VB[x.k] || ['has', 'allows'];
+      var e = me ? x.eh : x.ea, d = e - x.lg, good = x.low ? d < 0 : d > 0;
+      // 2+ SD "very wide" (the user's question, 2026-12-11: about a third as many)
+      return '<div class="gpl"><div class="gph">'+(mm[2] >= 2 ? '<span class="gpvw">very wide</span> ' : '')
+        + '<b>'+esc(ab[me])+' '+esc(x.label)+'</b> vs <b>'+esc(ab[op])+'’s defense</b>'
+        + ' <span class="'+(good ? 'gpg' : 'gpb')+'">'+(good ? 'good' : 'bad')+' for '+esc(ab[me])+'</span></div>'
+        + '<div class="gps gpk">'+esc(ab[me])+' '+v[0]+' '+m.off+' a game ('+rkS(m.offRk)+') · '+esc(ab[op])+' '+v[1]+' '+o.def+' ('+rkS(o.defRk)+')</div>'
+        + '<div class="gps">expect about '+e.toFixed(1)+' for '+esc(ab[me])+', '+Math.abs(d).toFixed(1)+(d > 0 ? ' above' : ' below')+' the league’s '+x.lg.toFixed(1)+'</div></div>';
     }).join('');
-    var tbl = '<table class="gptb"><thead><tr><th></th><th>'+esc(ab[0])+'</th><th>allows</th><th>'+esc(ab[1])+'</th><th>allows</th><th>edge</th></tr></thead><tbody>'
+    var tbl = '<table class="gptb"><thead><tr><th></th><th>'+esc(ab[0])+'</th><th>allows</th><th>'+esc(ab[1])+'</th><th>allows</th></tr></thead><tbody>'
       + G.s.map(function(x){
-          var aw = x.low ? x.net < 0 : x.net > 0;
-          return '<tr'+(x.flag || x.fa || x.fh ? ' class="gpf"' : '')+'><td>'+esc(x.label)+(x.low ? ' <span class="muted">(fewer is better)</span>' : '')+'</td>'
+          return '<tr'+(x.fa || x.fh ? ' class="gpf"' : '')+'><td>'+esc(x.label)+(x.low ? ' <span class="muted">(fewer is better)</span>' : '')+'</td>'
             + '<td>'+x.away.off+' '+rkS(x.away.offRk)+'</td><td>'+x.away.def+' '+rkS(x.away.defRk)+'</td>'
-            + '<td>'+x.home.off+' '+rkS(x.home.offRk)+'</td><td>'+x.home.def+' '+rkS(x.home.defRk)+'</td>'
-            + '<td>'+(Math.abs(x.net) < 0.05 ? 'even' : esc(ab[aw ? 0 : 1])+' '+Math.abs(x.net).toFixed(1))+'</td></tr>';
+            + '<td>'+x.home.off+' '+rkS(x.home.offRk)+'</td><td>'+x.home.def+' '+rkS(x.home.defRk)+'</td></tr>';
         }).join('')+'</tbody></table>';
-    var note = '<p class="gpnote">Each team’s averages this season: what it '+'makes and what it allows a game, ranked among '+n+' teams'+(sport === 'ncaab' ? ' with 6+ saved games (teams that have been on our slates)' : '')+' (1st = best; for turnovers, fewest committed / most forced). Edge = (its average + what the opponent allows) / 2 for each team, one minus the other. Wide = 1.5+ standard deviations of that edge over every pairing of teams, or of one team\u2019s own expected number vs the league (a weak offense into a strong defense, or the other way round); very wide = 2+, about a third as many (3-point attempts went that way 19 of 21 one-sided, but still no edge against the spread: 64-72). In NBA games this season, gaps that wide mostly showed up in the game (3-point attempts 48 of 54 one-sided; 3s made only 38 of 57, since shooting % swings), but the team they helped was 189-204 against the spread (the edge between the teams 98-108): the line already has it. Context, not a pick.</p>';
-    return '<details class="gpbox"'+(F.length ? ' open' : '')+'><summary><b>↕ Stat gaps</b><span class="gpn">'+(F.length ? F.length+' wide: '+F.map(function(x){ return esc(x.label)+(top(x) >= 2 ? ' (very)' : ''); }).join(', ') : 'no wide gaps')+'</span></summary>'
+    var note = '<p class="gpnote">Each line is one team’s offense in a stat against the other team’s defense in that stat, with this season’s averages (what it '+'makes, what the defense allows) and ranks among '+n+' teams'+(sport === 'ncaab' ? ' with 6+ saved games (teams that have been on our slates)' : '')+' (1st = best; for turnovers, fewest committed / most forced). Expect = (the offense’s average + what the defense allows) / 2. Wide = that expected number 1.5+ standard deviations from the league’s (a weak offense into a strong defense, or a strong one into a weak one); very wide = 2+. In NBA games this season, wide ones mostly showed up in the game (3-point attempts 48 of 54, 19 of 21 at 2+; free throws 43 of 61; assists 42 of 54; 3s made only 38 of 57, since shooting % swings), but the team they helped was 189-204 against the spread (64-72 at 2+): the line already has them. Context, not a pick.</p>';
+    return '<details class="gpbox"'+(M.length ? ' open' : '')+'><summary><b>↕ Stat gaps</b><span class="gpn">'+(M.length ? M.length+' offense vs defense: '+M.map(function(mm){ return esc(ab[mm[1]])+' '+esc(mm[0].label)+(mm[2] >= 2 ? ' (very wide)' : ''); }).join(', ') : 'no wide offense-vs-defense gaps')+'</span></summary>'
       + lines + '<details class="gpall"><summary>All '+G.s.length+' stats</summary><div class="gpsc">'+tbl+'</div></details>' + note + '</details>';
   }
   function newsBlock(sport, g){

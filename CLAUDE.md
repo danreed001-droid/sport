@@ -681,6 +681,12 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   mostly showed up in the game (one-sided 3PA 48 of 54, 3PM 38 of 57, AST 42 of 54;
   at 2 SD 3PA 19 of 21) but ATS the side helped went 189-204 one-sided, 98-108 on the
   edge (2 SD 64-72): context, not a pick.
+  Offense vs defense only (2026-12-11, the user's follow-up: "it's Detroit 3-point D vs
+  Philly 3-point O -- that's the gap I'm looking for"): the box lists each wide
+  matchup as one team's offense in a stat vs the other's defense in it (`fa`/`fh`),
+  "good / bad for" that team, its average and rank, the defense's and rank, and the
+  expected number vs the league; the edge-between-the-teams flag (`flag`, `net`) is
+  still in the payload but no longer shown, and the table's edge column is gone.
   Team colors too close to the page background (`needsOutline`: contrast under
   2.6:1, e.g. the Nets' black on the dark theme) get a light outline on the line
   and dots (`.lnhalo`, `circle.lnol`), and their labels use the ink color
