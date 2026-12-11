@@ -656,9 +656,9 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   **Old view back, plus assists** (2026-12-11, the user's call the same day: "I
   meant the old view with the trend lines and toggles, but add assists"): NBA and
   NCAAB cards show the running-line panels and totals trend again; the net points
-  chart is off the cards (`ffWrap`/`_four_factors` kept, not drawn; to bring it
-  back, return `trendChart(sport, g, 'ats') + ffWrap(sport, g)` for basketball in
-  `atsTrend`). Three panels join the toggle row after 3s allowed: Net assists
+  chart came off the cards, then went back the same day at the user's ask ("bring
+  it all back"): `atsTrend` draws ATS bars, the running lines, the net points chart
+  (assisted / unassisted 3s and 2s) and the totals trend, in that order. Three panels join the toggle row after 3s allowed: Net assists
   (running, by quarter / half, chips and "had more assists" records, key `as`),
   Assists and Assists allowed (`ao`/`ad`, `odPanel(..., 14, C._lga)`: each game
   vs the league's average a team-game, dashed). Data: pd_candles row[14]
