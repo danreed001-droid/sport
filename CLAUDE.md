@@ -279,6 +279,30 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   luck 0.1% of the time. From a 2026-11-13 search of what precedes an 8+ point
   cover (base rate 26.8%; single factors reach ~31%, pairs were at chance, 4
   vs 2.5). No 2026-27 game had both conditions at backfill.
+  **Cover-by-10+ deep dive** (2026-12-11, the user's ask: what do teams that cover by
+  10+ do in prior games, injuries; scratchpad cover10/): 13,666 team-games (2018-19,
+  2021-22 to 2026-12-06, both teams 8+ games). A 10+ cover is 21.7% of team-games (so is
+  a 10+ miss; cover-margin SD 13.4) and is mostly the night's shooting (covering team
+  40.7% on 3s vs 31.3%; 45% were already 10+ ahead of the spread at the half). 129
+  pre-game factors (last game / last 2-3-5-10, schedule, line, who is out / back by
+  scoring rank and games missed, reasons from the box score's DNP notes): 6 at |z|>=2.6
+  vs 0.9 by a game-level shuffle; 27,495 pairs: 82 at 58%+ in both halves vs 52 by
+  chance (p=0.02); no spot lifts the 10+ cover rate past ~30% (the top-30 pairs average
+  30.0% vs 29.0% by chance), the best ones mostly cut the 10+ miss rate to 12-15%.
+  What held up: (1) fade a team whose TOP scorer (season ppg, 5+ games) returns after
+  missing its last game(s): 462-384 (54.6%), and when the team being backed lost its
+  last game 250-157 (61.4%, every season positive, halves 62/61, 2026-27 10-4; home
+  and road, favorite and underdog 59-62%; after that team's win 48.3%; a returning #2
+  or #3 scorer 49-51%) -- found in the pair scan, so optimistic; not a rule yet (the
+  user's call). (2) A team that missed the spread 3+ straight vs an opponent whose last
+  game used 8 or fewer players for 10+ minutes: 240-158 (60.3%, 2018-19 23-24, the rest
+  positive; 2026-27 10-2); + opponent's last game OT 61-31 (rule 66's family). (3)
+  Already live: rest edge 2+ days at home 235-174, covered its last two by 15+
+  124-87, last-game win by 1-9 fade 1,699-1,534. Injuries otherwise priced: top scorer
+  newly out 491-491, more points sitting than the opponent 49-51%, getting healthier
+  since the last game 47.5% (937-1,036), 4 of the top 5 out 186-225. Last-3 unders by
+  12+ a game covered 54.6% (568-472; no totals saved for 2023-25) and 57.7% as a
+  favorite.
   Rule 67 (retired 2026-11-13, the day it was added, because 2022-23 was a
   losing season; code kept, in `RETIRED`; "jet lag homecoming") faded an Eastern home team in its
   first game back from a road game on the Pacific coast, 3 time zones west
