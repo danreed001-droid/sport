@@ -1328,6 +1328,15 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   moneyline's implied %) and soccer (fewer shots on target: at the implied %)
   showed nothing, so no storyline there. `ncaab_storylines.py` takes `--only=KEY`
   too. Backfilled 2026-27 with `--only=close_call`: NBA 15-16, NCAAB 10-5.
+  "Overtime hangover" (NBA, key `ot_win`, 2026-12-11, the user's call: "add the OT win
+  fade as a storyline"): NBA overtime wins were split out of Close call so a game isn't
+  counted twice; NBA Close call is now regulation wins by 1-3 (fade 409-344, 54.3%,
+  halves 52/57) and Overtime hangover fades a team that won its last game in OT, 0-2 days
+  off, escape-artist games left out: 175-116 (60.1%), halves 59/61 (2018-19 and 2021-22 to
+  2025-26, both teams 8+ games; any rest 189-131; back-to-back 39-18; vs a better record
+  83-36, which is also NBA Stats rule 2; vs an equal or worse record 92-80). Weight 1.
+  This season's 8 NBA Close call entries on OT wins were re-keyed (`--only=ot_win`):
+  fade 5-3. NCAAB Close call is unchanged.
   Live records: `scripts/storyline_records.py` (after scoring, each run)
   marks each storyline on a finished game `result` hit/miss/push for the
   story's bet (ATS at the slate's line, NBA at statsSpread; soccer/MLB the

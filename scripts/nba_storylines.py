@@ -158,7 +158,16 @@ STORIES = {
     # 53.4%); NFL, MLB and soccer didn't. Skipped when Escape artists fires (that
     # game's comeback is already counted).
     # 2026-12-06 audit: 0-2 days off only (3+ days off went 22-27 for the fade, 4+ days 7-15).
-    "close_call": ("Close call", "fade", (577, 460), "won its last game by 3 or fewer or in overtime, 0-2 days off"),
+    # 2026-12-11, the user's call ("add the OT win fade as a storyline"): overtime wins split off into their own
+    # storyline (ot_win) so a game isn't counted twice; Close call is now regulation wins by 1-3 only. Replay
+    # (2018-19 and 2021-22 to 2025-26, both teams 8+ games, 0-2 days off, escape-artist games left out): OT win
+    # fade 175-116 (60.1%), halves 59/61; regulation by 1-3 fade 409-344 (54.3%), halves 52/57. This season's
+    # Close call entries on OT wins (8 games, fade 5-3) were re-keyed to ot_win.
+    "close_call": ("Close call", "fade", (409, 344), "won its last game by 3 or fewer in regulation, 0-2 days off"),
+    # OT win vs a better-record team is also NBA Stats rule 2 (fade 83-36 in this replay); vs an equal or worse
+    # record it's 92-80. Back-to-back 39-18, 1-2 days off 136-98; home 89-56, road 86-60; favorite 87-64,
+    # underdog 87-52; any rest 189-131.
+    "ot_win": ("Overtime hangover", "fade", (175, 116), "won its last game in overtime, 0-2 days off"),
     "lockdown": ("Lockdown at home", "back", (791, 671),
                  "home team whose last two opponents scored 7+ under the league average (points a game, season to date)"),
     # 2026-12-09, the user's call, from Magic @ Pistons 11-29 (Detroit won the first meeting 104-86 with the boards
@@ -415,9 +424,12 @@ def team_side(session, points, q_cache, date_str, team, opp, is_home, prior, opp
     escaped = trailed is not None and trailed >= 10 and last["won"] and rest == 2  # as escape fires (2026-12-06 audit)
     lm = last["team_score"] - last["opp_score"]
     ot = bool(qe) and len(qe["teams"].get(team) or []) > 4
-    if lm > 0 and (lm <= 3 or ot) and not escaped and rest <= 3:  # 0-2 days off: 2026-12-06 audit
+    if lm > 0 and ot and not escaped and rest <= 3:  # ot_win: split from close_call 2026-12-11
+        out.append(entry("ot_win", team, opp, f"{team} beat {last['opp']} {last['team_score']:g}-{last['opp_score']:g} "
+                                              f"in overtime last time out."))
+    elif lm > 0 and lm <= 3 and not escaped and rest <= 3:  # 0-2 days off: 2026-12-06 audit
         out.append(entry("close_call", team, opp, f"{team} beat {last['opp']} {last['team_score']:g}-{last['opp_score']:g}"
-                                                  f"{' in overtime' if ot else ''} last time out."))
+                                                  f" last time out."))
     if trailed is not None:
         if trailed >= 10 and last["won"] and rest == 2:  # exactly 1 day off: 2026-12-06 audit
             out.append(entry("escape", team, opp, f"{team} trailed {last['opp']} by {trailed:g} after three quarters and won "
