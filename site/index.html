@@ -544,7 +544,7 @@ details.rules-tbl th{color:var(--muted);font-weight:600;}
 .lndet:not([hidden]) + .lnhint{display:none;}
 .ffwrap .cdctl{justify-content:flex-end;} .ffhd{display:flex;justify-content:space-between;align-items:baseline;gap:4px 10px;flex-wrap:wrap;margin:12px 0 2px;font-size:13px;} .ffhd b{font-size:14px;} .ffhd span{color:var(--muted);font-size:12px;}
 .ffleg{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 2px;font-size:12.5px;} .ffleg span{display:inline-flex;align-items:center;gap:5px;} .ffleg .ffgrp{gap:4px 10px;flex-wrap:wrap;padding:2px 8px;border:1px solid var(--rule-2);border-radius:8px;} .ffleg .ffgrp b{font-weight:700;} .ffsw{display:inline-block;width:11px;height:11px;border-radius:3px;flex:none;} .ffsw.oth{border:1.5px dashed var(--muted);}
-.ffwrap .cdctl{flex-wrap:wrap;gap:6px 10px;} .ffrl{fill:var(--ink);font-variant-numeric:tabular-nums;} .ffrt{fill:var(--ink);font-weight:700;} .ffrtb th{white-space:normal;vertical-align:bottom;} .ffrtb th small{display:block;font-weight:400;font-size:11.5px;color:var(--muted);} .ffrtb th small .pos{color:var(--win);font-weight:700;} .ffrtb th small .neg{color:var(--loss);font-weight:700;} .ffrtb td small{color:var(--muted);font-weight:400;font-size:11px;} .ffrtb tr.ffsub td:first-child{padding-left:22px;color:var(--muted);} .ffrtb tr.ffsub td{font-size:12.5px;}
+.ffwrap .cdctl{flex-wrap:wrap;gap:6px 10px;} .ffrl{fill:var(--ink);font-variant-numeric:tabular-nums;} .ffrt{fill:var(--ink);font-weight:700;} .ffgl{display:grid;gap:6px;margin:4px 0 8px;font-size:12.5px;} .ffgl>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 6px;} .ffgl b{min-width:40px;} @media (max-width:600px){.ffgl b{flex-basis:100%;}} .ffgc{padding:2px 7px;border:1px solid var(--rule-2);border-radius:7px;color:var(--muted);white-space:nowrap;} .ffgc .pos,.ffgc .neg{font-weight:700;} .ffgc small{font-size:11px;} .ffrtb th{white-space:normal;vertical-align:bottom;} .ffrtb th small{display:block;font-weight:400;font-size:11.5px;color:var(--muted);} .ffrtb th small .pos{color:var(--win);font-weight:700;} .ffrtb th small .neg{color:var(--loss);font-weight:700;} .ffrtb td small{color:var(--muted);font-weight:400;font-size:11px;} .ffrtb tr.ffsub td:first-child{padding-left:22px;color:var(--muted);} .ffrtb tr.ffsub td{font-size:12.5px;}
 .ffseg{stroke:var(--surface);stroke-width:1.5;} .ffoth{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:2 2;} .ffnet{fill:var(--ink);stroke:var(--surface);stroke-width:2;} .fflab{font-size:11px;fill:var(--muted);} .fflab.w{fill:var(--win);font-weight:700;} .fflab.l{fill:var(--loss);font-weight:700;}
 .fftb td:first-child{white-space:nowrap;} .fftb tr.ffast td, .ffdr.ffast{color:var(--muted);} .fftb td.hi{font-weight:700;} .fftb tr.net td{font-weight:700;border-top:2px solid var(--rule-2);} .ffdr{display:flex;align-items:center;gap:6px;margin:2px 0;} .ffdr b{margin-left:auto;font-variant-numeric:tabular-nums;} .ffdr small{color:var(--muted);}
 .fbtog{flex-wrap:wrap;justify-content:flex-end;} @media (max-width:600px){.fbctl{justify-content:stretch;} .fbtog{display:flex;width:100%;} .fbtog button{flex:1 1 30%;border-top:1px solid var(--rule-2);margin-top:-1px;} .fbtog button+button{border-left:1px solid var(--rule-2);}} .fbctl{display:flex;justify-content:flex-end;margin:16px 0 -4px;}
@@ -2409,37 +2409,50 @@ footer b{color:var(--ink);}
       : '<i class="ffsw" style="background:'+c+'"></i>';
   }
   var FFP = 0;   // pattern ids for the striped (on their own) parts, unique per chart
-  function ffMode(){ var v = 'src'; try { v = localStorage.getItem('dl-ffmode') || 'src'; } catch(e){} return v === 'raw' ? 'raw' : 'src'; }
+  function ffMode(){ var v = 'src'; try { v = localStorage.getItem('dl-ffmode') || 'src'; } catch(e){} return v === 'raw' || v === 'raw5' ? v : 'src'; }
   function ffPat(pid){
     return '<defs>'+[['3', 'var(--ff3)'], ['2', 'var(--ff2)']].map(function(q){ return '<pattern id="'+pid+q[0]+'" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:color-mix(in oklab, '+q[1]+' 18%, var(--surface))"/><rect width="2.2" height="5" style="fill:'+q[1]+'"/></pattern>'; }).join('')+'</defs>';
   }
   // Last game, raw numbers (2026-12-11, the user's ask: a toggle showing what each team did in its
   // last game, its points stacked by where they came from, the two teams side by side, with the
   // result, the opponent and home or away).
-  function ffRaw(sport, g, ctl){
-    var C = (DATA.pdCandles || {})[sport] || {}, PH = window.innerWidth < 600;
-    var last = function(name){ var R = ((C[name] && C[name].r) || []).filter(function(r){ return r[13] && r[13][8]; }); return R.length ? R[R.length - 1] : null; };
+  function ffRaw(sport, g, ctl, N){
+    // N = 1: the last game; N = 5: the last five games, averaged a game (2026-12-11, the user's ask)
+    var C = (DATA.pdCandles || {})[sport] || {}, PH = window.innerWidth < 600, one = N === 1;
+    var lastN = function(name){ var R = ((C[name] && C[name].r) || []).filter(function(r){ return r[13] && r[13][8]; }); return R.slice(-N); };
     var parts = function(r){
       var c = r[13][8], t3 = c[0], a3 = c[10] || 0, ft = c[2], t2 = Math.max(0, Math.round((r[3] - ft - 3*t3) / 2)), a2 = c[12] || 0;
       var o3 = c[1], oft = c[3], o2 = Math.max(0, Math.round((r[4] - oft - 3*o3) / 2));
-      return {seg: [[a3, 3], [t3 - a3, 3], [a2, 2], [t2 - a2, 2], [ft, 1]], t3: t3, a3: a3, t2: t2, a2: a2, ft: ft, o3: o3, o2: o2, oft: oft,
-        tov: c[4], otov: c[5], orb: c[6], oorb: c[7], ast: c[8], oast: c[9]};
+      return {a3: a3, u3: t3 - a3, a2: a2, u2: t2 - a2, t3: t3, t2: t2, ft: ft, o3: o3, o2: o2, oft: oft,
+        tov: c[4], otov: c[5], orb: c[6], oorb: c[7], ast: c[8], oast: c[9], pts: r[3], opts: r[4]};
     };
-    var T = [[g.away, last(g.away)], [g.home, last(g.home)]].map(function(x){ return {name: x[0], r: x[1], p: x[1] ? parts(x[1]) : null}; });
-    var pid = 'ffp' + (++FFP) + '-', fs = PH ? 25 : 12, fb = PH ? 28 : 13.5;
-    var W = 600, Tp = PH ? 40 : 24, CH = PH ? 420 : 210, XB = PH ? 150 : 72, bw = PH ? 100 : 92, gap = PH ? 84 : 36;
-    var mx = Math.max(60, Math.max.apply(null, T.map(function(t){ return t.r ? t.r[3] : 0; })));
+    var T = [g.away, g.home].map(function(name){
+      var R = lastN(name), t = {name: name, R: R, p: null};
+      if(!R.length) return t;
+      var P = R.map(parts), p = {};
+      Object.keys(P[0]).forEach(function(k){ p[k] = P.reduce(function(a, q){ return a + q[k]; }, 0) / P.length; });
+      t.p = p; t.w = R.filter(function(r){ return r[3] > r[4]; }).length; t.l = R.filter(function(r){ return r[3] < r[4]; }).length;
+      t.home = R.filter(function(r){ return r[2] === 1; }).length; t.away = R.filter(function(r){ return r[2] === 0; }).length; t.neu = R.length - t.home - t.away;
+      return t;
+    });
+    var nf = function(v){ return one ? String(Math.round(v)) : (Math.round(v*10)/10).toFixed(1); };
+    var pid = 'ffp' + (++FFP) + '-', fs = PH ? (one ? 25 : 22) : 12, fb = PH ? 28 : 13.5;
+    var W = 600, Tp = PH ? 40 : 24, CH = PH ? 420 : 210, XB = PH ? 150 : 72, bw = PH ? (one ? 100 : 80) : 92, gap = PH ? (one ? 84 : 100) : 36;
+    var X = PH && !one ? '×' : ' × ', EQ = PH && !one ? '=' : ' = ';
+    var mx = Math.max(60, Math.max.apply(null, T.map(function(t){ return t.p ? t.p.pts : 0; })));
     var y = function(v){ return Tp + CH - v / mx * CH; };
     var out = '<line x1="40" x2="560" y1="'+y(0)+'" y2="'+y(0)+'" stroke="var(--axis)" stroke-width="1.5"/>';
+    var where = function(r){ return r[2] === 0 ? 'away' : r[2] === 2 ? 'neutral' : 'home'; };
+    var hw = function(t){ return [t.home ? t.home+' home' : '', t.away ? t.away+' away' : '', t.neu ? t.neu+' neutral' : ''].filter(Boolean).join(' · '); };
     T.forEach(function(t, i){
       var x0 = i === 0 ? W/2 - gap/2 - bw : W/2 + gap/2, cx = x0 + bw/2;
-      if(!t.r){ out += '<text x="'+cx+'" y="'+(Tp + CH/2)+'" text-anchor="middle" class="fflab" style="font-size:'+fs+'px">no game saved</text>'; return; }
-      var r = t.r, mg = r[3] - r[4], base = 0, lastY = -99, labs = [];
-      t.p.seg.forEach(function(s, k){
+      if(!t.p){ out += '<text x="'+cx+'" y="'+(Tp + CH/2)+'" text-anchor="middle" class="fflab" style="font-size:'+fs+'px">no game saved</text>'; return; }
+      var p = t.p, base = 0, lastY = -99, labs = [];
+      [[p.a3, 3], [p.u3, 3], [p.a2, 2], [p.u2, 2], [p.ft, 1]].forEach(function(s, k){
         var pts = s[0] * s[1]; if(!pts) return;
         var ya = y(base), yb = y(base + pts); base += pts;
         out += '<rect class="ffseg" x="'+x0+'" y="'+yb.toFixed(1)+'" width="'+bw+'" height="'+(ya - yb).toFixed(1)+'" style="fill:'+(FF[k][2] ? 'url(#'+pid+(k === 1 ? '3' : '2')+')' : FF[k][1])+'" rx="2"/>';
-        labs.push({ym: (ya + yb) / 2, txt: k === 4 ? s[0]+' FT' : s[0]+' × '+s[1]+' = '+pts, k: k});
+        labs.push({ym: (ya + yb) / 2, txt: k === 4 ? nf(s[0])+' FT' : nf(s[0])+X+s[1]+EQ+nf(pts)});
       });
       // labels outside the bar (away on the left, home on the right), top to bottom, nudged apart
       labs.reverse().forEach(function(l){
@@ -2447,40 +2460,50 @@ footer b{color:var(--ink);}
         var lx = i === 0 ? x0 - 8 : x0 + bw + 8;
         out += '<text x="'+lx+'" y="'+ly.toFixed(1)+'" text-anchor="'+(i === 0 ? 'end' : 'start')+'" class="ffrl" style="font-size:'+fs+'px">'+l.txt+'</text>';
       });
-      out += '<text x="'+cx+'" y="'+(y(r[3]) - 7).toFixed(1)+'" text-anchor="middle" class="ffrt" style="font-size:'+(fb+3)+'px">'+r[3]+'</text>';
-      var where = r[2] === 0 ? 'away' : r[2] === 2 ? 'neutral site' : 'home';
+      out += '<text x="'+cx+'" y="'+(y(p.pts) - 7).toFixed(1)+'" text-anchor="middle" class="ffrt" style="font-size:'+(fb+3)+'px">'+nf(p.pts)+'</text>';
+      var r = t.R[t.R.length - 1], mg = r[3] - r[4], l1, l2, l3;
+      if(one){ l1 = ['fflab '+(mg > 0 ? 'w' : mg < 0 ? 'l' : ''), (mg > 0 ? 'Won ' : mg < 0 ? 'Lost ' : 'Tied ')+r[3]+'-'+r[4]];
+        l2 = (r[2] === 0 ? '@ ' : 'vs ')+esc(teamAbbr(r[1]))+' · '+where(r); l3 = fmtDay(r[0]); }
+      else { l1 = ['fflab '+(t.w > t.l ? 'w' : t.w < t.l ? 'l' : ''), t.w+'-'+t.l+' in last '+t.R.length];
+        l2 = 'avg '+nf(p.pts)+'-'+nf(p.opts); l3 = PH ? '' : hw(t); }   // phone: home / away is in the game list and table
       out += '<text x="'+cx+'" y="'+(Tp+CH+fb+6)+'" text-anchor="middle" class="ffrt" style="font-size:'+fb+'px">'+esc(teamAbbr(t.name))+'</text>'
-        + '<text x="'+cx+'" y="'+(Tp+CH+fb+fs+12)+'" text-anchor="middle" class="fflab '+(mg > 0 ? 'w' : mg < 0 ? 'l' : '')+'" style="font-size:'+fs+'px">'+(mg > 0 ? 'Won ' : mg < 0 ? 'Lost ' : 'Tied ')+r[3]+'-'+r[4]+'</text>'
-        + '<text x="'+cx+'" y="'+(Tp+CH+fb+2*fs+17)+'" text-anchor="middle" class="fflab" style="font-size:'+fs+'px">'+(r[2] === 0 ? '@ ' : 'vs ')+esc(teamAbbr(r[1]))+' · '+where+'</text>'
-        + '<text x="'+cx+'" y="'+(Tp+CH+fb+3*fs+22)+'" text-anchor="middle" class="fflab" style="font-size:'+fs+'px">'+fmtDay(r[0])+'</text>';
+        + '<text x="'+cx+'" y="'+(Tp+CH+fb+fs+12)+'" text-anchor="middle" class="'+l1[0]+'" style="font-size:'+fs+'px">'+l1[1]+'</text>'
+        + '<text x="'+cx+'" y="'+(Tp+CH+fb+2*fs+17)+'" text-anchor="middle" class="fflab" style="font-size:'+fs+'px">'+l2+'</text>'
+        + '<text x="'+cx+'" y="'+(Tp+CH+fb+3*fs+22)+'" text-anchor="middle" class="fflab" style="font-size:'+fs+'px">'+l3+'</text>';
     });
     var ab = function(nm){ return esc(teamAbbr(nm)); };
-    var hd = function(t){ if(!t.r) return ab(t.name); var r = t.r, mg = r[3] - r[4];
-      return ab(t.name)+'<small><span class="'+(mg > 0 ? 'pos' : mg < 0 ? 'neg' : '')+'">'+(mg > 0 ? 'W' : mg < 0 ? 'L' : 'T')+' '+r[3]+'-'+r[4]+'</span> '+(r[2] === 0 ? '@' : 'vs')+' '+ab(r[1])+' · '+(r[2] === 0 ? 'away' : r[2] === 2 ? 'neutral' : 'home')+'</small>'; };
+    var gm = function(r){ var mg = r[3] - r[4]; return '<span class="'+(mg > 0 ? 'pos' : mg < 0 ? 'neg' : '')+'">'+(mg > 0 ? 'W' : mg < 0 ? 'L' : 'T')+' '+r[3]+'-'+r[4]+'</span> '+(r[2] === 0 ? '@' : 'vs')+' '+ab(r[1])+' · '+where(r); };
+    var hd = function(t){ if(!t.p) return ab(t.name);
+      return ab(t.name)+'<small>'+(one ? gm(t.R[0]) : '<span class="'+(t.w > t.l ? 'pos' : t.w < t.l ? 'neg' : '')+'">'+t.w+'-'+t.l+'</span> · '+hw(t))+'</small>'; };
+    // the five games, newest first: result, score, opponent, home or away
+    var games = one ? '' : '<div class="ffgl">' + T.map(function(t){
+        return '<div><b>'+ab(t.name)+'</b>'+(t.R.length ? t.R.slice().reverse().map(function(r){ return '<span class="ffgc"><small>'+fmtDay(r[0])+'</small> '+gm(r)+'</span>'; }).join('') : ' <span class="ffgc">no games saved</span>')+'</div>';
+      }).join('')+'</div>';
     // [label, swatch k, value, opponent's value, lower is better]
-    var rows = [['Points', -1, 'pts'], ['3-pointers made', -1, 't3', 'o3'], ['  off a pass', 0, 'a3'], ['  on their own', 1, 'u3'], ['2-pointers made', -1, 't2', 'o2'], ['  off a pass', 2, 'a2'], ['  on their own', 3, 'u2'],
+    var rows = [['Points', -1, 'pts', 'opts'], ['3-pointers made', -1, 't3', 'o3'], ['  off a pass', 0, 'a3'], ['  on their own', 1, 'u3'], ['2-pointers made', -1, 't2', 'o2'], ['  off a pass', 2, 'a2'], ['  on their own', 3, 'u2'],
       ['Free throws made', 4, 'ft', 'oft'], ['Assists', -1, 'ast', 'oast'], ['Turnovers', 5, 'tov', 'otov', 1], ['Off. rebounds', 6, 'orb', 'oorb']];
-    var val = function(t, key){ if(!t.r) return null; var p = t.p; return key === 'pts' ? t.r[3] : key === 'opts' ? t.r[4] : key === 'u3' ? p.t3 - p.a3 : key === 'u2' ? p.t2 - p.a2 : p[key]; };
-    rows[0][3] = 'opts';
-    var tb = '<table class="lnqt fftb ffrtb"><thead><tr><th>Last game</th><th>'+hd(T[0])+'</th><th>'+hd(T[1])+'</th></tr></thead><tbody>'
+    var val = function(t, key){ return t.p ? t.p[key] : null; };
+    var tb = '<table class="lnqt fftb ffrtb"><thead><tr><th>'+(one ? 'Last game' : 'Last '+N+', a game')+'</th><th>'+hd(T[0])+'</th><th>'+hd(T[1])+'</th></tr></thead><tbody>'
       + rows.map(function(rw){
           var va = val(T[0], rw[2]), vh = val(T[1], rw[2]), sub = rw[0].charAt(0) === ' ';
-          var hi = va != null && vh != null && va !== vh ? ((va > vh) !== !!rw[4] ? 0 : 1) : -1;
+          var hi = va != null && vh != null && nf(va) !== nf(vh) ? ((va > vh) !== !!rw[4] ? 0 : 1) : -1;
           var cell = function(t, v, j){ if(v == null) return '<td>–</td>'; var o = rw[3] ? val(t, rw[3]) : null;
-            return '<td'+(hi === j ? ' class="hi"' : '')+'>'+v+(o != null ? ' <small>opp '+o+'</small>' : '')+'</td>'; };
+            return '<td'+(hi === j ? ' class="hi"' : '')+'>'+nf(v)+(o != null ? ' <small>opp '+nf(o)+'</small>' : '')+'</td>'; };
           return '<tr'+(sub ? ' class="ffsub"' : '')+'><td>'+(rw[1] >= 0 ? ffSw(FF[rw[1]][1], FF[rw[1]][2])+' ' : '')+rw[0].trim()+'</td>'+cell(T[0], va, 0)+cell(T[1], vh, 1)+'</tr>';
         }).join('')+'</tbody></table>';
-    return '<div class="atstrend"><div class="at-head"><b>Last game, raw numbers</b><span>each team’s points in its last game stacked by where they came from (3s and 2s: solid = off a pass, striped = on their own; free throws), side by side, with the result, the opponent and home or away; the table adds assists, turnovers and offensive rebounds (opp = the other team that night)</span></div>'
+    var head = one ? '<b>Last game, raw numbers</b><span>each team’s points in its last game stacked by where they came from (3s and 2s: solid = off a pass, striped = on their own; free throws), side by side, with the result, the opponent and home or away; the table adds assists, turnovers and offensive rebounds (opp = the other team that night)</span>'
+      : '<b>Last '+N+' games, raw numbers a game</b><span>each team’s points a game over its last '+N+' games stacked by where they came from (3s and 2s: solid = off a pass, striped = on their own; free throws), side by side, with its record and home / away in those games and each game listed; the table adds assists, turnovers and offensive rebounds (opp = its opponents, a game)</span>';
+    return '<div class="atstrend"><div class="at-head">'+head+'</div>'
       + ctl + '<div class="ffleg">'
         + [['3-pointers', FF[0][1]], ['2-pointers', FF[2][1]]].map(function(p){ return '<span class="ffgrp"><b>'+p[0]+'</b><span>'+ffSw(p[1])+'off a pass</span><span>'+ffSw(p[1], 1)+'on their own</span></span>'; }).join('')
         + '<span>'+ffSw(FF[4][1])+'Free throws</span></div>'
-      + '<svg class="cdk" viewBox="0 0 '+W+' '+(Tp+CH+XB)+'" role="img" aria-label="Last game points by source, '+esc(g.away)+' and '+esc(g.home)+'">'+ffPat(pid)+out+'</svg>'
-      + tb + '</div>';
+      + '<svg class="cdk" viewBox="0 0 '+W+' '+(Tp+CH+XB)+'" role="img" aria-label="'+(one ? 'Last game' : 'Last '+N+' games')+' points by source, '+esc(g.away)+' and '+esc(g.home)+'">'+ffPat(pid)+out+'</svg>'
+      + games + tb + '</div>';
   }
   function ffInner(sport, g){
     var C = (DATA.pdCandles || {})[sport], tonight = (DATA.slate && DATA.slate.date) || todayStr();
-    var md = ffMode(), mctl = '<div class="segctl ffmd" role="group" aria-label="Chart">'+[['src', 'By source'], ['raw', 'Last game raw']].map(function(m){ return '<button type="button" data-ffm="'+m[0]+'" aria-pressed="'+(m[0] === md)+'">'+m[1]+'</button>'; }).join('')+'</div>';
-    if(md === 'raw') return ffRaw(sport, g, '<div class="cdctl">'+mctl+'</div>');
+    var md = ffMode(), mctl = '<div class="segctl ffmd" role="group" aria-label="Chart">'+[['src', 'By source'], ['raw', 'Last game raw'], ['raw5', 'Last 5 raw']].map(function(m){ return '<button type="button" data-ffm="'+m[0]+'" aria-pressed="'+(m[0] === md)+'">'+m[1]+'</button>'; }).join('')+'</div>';
+    if(md !== 'src') return ffRaw(sport, g, '<div class="cdctl">'+mctl+'</div>', md === 'raw5' ? 5 : 1);
     var rg = cdRange(), rDays = (CD_RANGES.filter(function(r){ return r[0] === rg; })[0] || [0,0,0])[2];
     var cutD = rDays ? new Date(Date.parse(tonight+'T00:00:00Z') - rDays*864e5).toISOString().slice(0,10) : '';
     var f1 = function(v){ v = Math.round(v*10)/10; return (v>0?'+':v<0?'−':'')+Math.abs(v); };

@@ -668,6 +668,10 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   the date; then a table of the counts (points, 3PM, 2PM, FTM, assists, turnovers,
   offensive rebounds, each with the opponent's that night). 2PM = (points - FTM -
   3 x 3PM) / 2 from row[13]'s counts.
+  "Last 5 raw" (the user's ask the same day; `dl-ffmode` 'raw5', `ffRaw(..., 5)`):
+  the same view averaged a game over each team's last five, with its record and
+  home / away count in them, each game listed (date, W/L and score, @/vs opponent,
+  home or away; `.ffgl`), and the table's numbers a game.
   The same day (the user's call, "take it off the cards"), the running-line chart
   (Point diff / ATS / Net rebounds / ... / Net total buttons, `pdCandles`) came off
   NBA and NCAAB cards: they show ATS bars, the net points chart and the totals
