@@ -342,6 +342,16 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   nothing: miles to tonight's game for either team 49-51% in every bucket to 2,000+,
   time zones crossed 46-51%, miles in the last 7 days 49-51% except the team at 4,500+
   175-204 (46.2%, 10+ miss 26.3%); a road team 1,000+ miles in on a back-to-back 29-40.
+  Selling points (2026-12-11, the user's ask; scratchpad sell72/; prices from
+  `lib/altlines.alt_price`, -110 posted: sell 4 about +158, sell 7 about +241): rule
+  72 ROI +17.1% at the spread / +18.3% sell 4 / +21.2% sell 7 (35.4% wins, break-even
+  29.3%); the slump spot (missed the spread 3+ straight vs an opponent that used 8 or
+  fewer players last game) +15.0% / +12.7% / +23.0%. But every game sold 7 was -1.7%
+  against -4.5% at the spread, so the model prices sell 7 a bit generously; measured
+  against that, all three lines are about the same edge (rule 72 +21.6 / +22.8 / +22.9
+  points over the baseline). The edge is a ~2.5-point shift in the cover margin (SD
+  unchanged), not more blowout covers. Nothing added; real books' alternate lines
+  usually carry more hold than the model's 4.5%.
   Rule 67 (retired 2026-11-13, the day it was added, because 2022-23 was a
   losing season; code kept, in `RETIRED`; "jet lag homecoming") faded an Eastern home team in its
   first game back from a road game on the Pacific coast, 3 time zones west
