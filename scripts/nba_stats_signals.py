@@ -909,6 +909,11 @@ def evaluate_game(session, points, by_team, q_cache, date_str, home, away, tonig
                                                 f"-- {RULE_BACKTEST.get(72, '')}."))
                     elif st is None and prev:  # the injury report couldn't be read: keep the pick
                         picks.append((team, 72, prev.get("detail", "")))
+                    elif st == "watch" and "watch" in tonight:
+                        # Listed questionable / doubtful / day-to-day: the pick fires if he plays.
+                        tonight["watch"].append({"player": star["name"], "pts": round(star["ppg"], 1), "status": star["status"],
+                                                 "rule": 72, "missed": star["missed"],
+                                                 "ifPlays": f"NBA Stats rule 72 would back {slate_name.get(team, team)}"})
 
         # Rules 69-70: the team's last game had a spread within 3 and it covered
         # or missed by 20+ (closing line, data/raw/nba_lines.csv). Records within

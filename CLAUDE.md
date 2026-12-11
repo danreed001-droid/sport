@@ -316,7 +316,11 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   listed = plays; questionable / doubtful / day-to-day = nothing fires yet; Out = no),
   then frozen (rule: the game's existing statsRules; storyline: its old entry once the
   game isn't "pre"); a finished game uses the box score. A report that can't be read
-  keeps an existing rule-72 pick. Backfilled 2026-27 (`--backfill 72`,
+  keeps an existing rule-72 pick. While he's listed questionable / doubtful /
+  day-to-day the game's `statsWatch` gets an `ifPlays` row ({player, pts = his points a
+  game, status, rule 72, missed, ifPlays}) and the card's Injury watch reads "if he
+  plays: NBA Stats rule 72 would back X" (`injuryWatch` in site/index.html; the other
+  rows are "if he sits"). Backfilled 2026-27 (`--backfill 72`,
   `nba_storylines.py --only=star_back`): 17 games; rule 72 11-4 (14 new picks, 11-30
   Hornets added to rule 44; 11-13 Hawks and 11-21 Bucks left alone, NBA Stats had the
   other side), the storyline's fade 12-5. Backfills rewrite a slate through

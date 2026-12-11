@@ -1994,6 +1994,8 @@ footer b{color:var(--ink);}
     var rows = (g.statsWatch||[]).concat(g.totalsWatch||[]);
     if(g.final || !rows.length) return '';
     return '<div class="injwatch"><b>Injury watch</b> · '+rows.map(function(r){
+      // ifPlays (NBA Stats rule 72): a top scorer who missed the last game(s) and may be back tonight.
+      if(r.ifPlays) return esc(r.player)+' ('+esc(r.status)+', '+esc(String(r.pts))+' a game, missed the last '+(r.missed > 1 ? esc(String(r.missed))+' games' : 'game')+') — if he plays: '+esc(r.ifPlays);
       return esc(r.player)+' ('+esc(r.status)+', scored '+esc(String(r.pts))+' last game) — if he sits: '+esc(r.ifOut);
     }).join('<br>')+'</div>';
   }

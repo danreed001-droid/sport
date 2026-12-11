@@ -7,7 +7,9 @@ Stats rule 18 (scripts/nba_stats_signals.py) and NBA Totals rule 3
 didn't play, so a late scratch the report misses is a known gap. A player
 listed with a WATCH status (questionable, doubtful, day-to-day...) isn't out
 yet, but the pick would fire if he sits: the scripts write him to the game's
-statsWatch / totalsWatch so the pick sheet can show an injury watch. After a
+statsWatch / totalsWatch so the pick sheet can show an injury watch (NBA Stats
+rule 72 adds the opposite kind, `ifPlays`: a returning top scorer listed with a
+WATCH status, where the pick fires if he plays). After a
 game is final (backfill), "out" means he isn't in that game's box score."""
 
 WATCH = {"day-to-day", "questionable", "doubtful", "game time decision", "gtd"}
