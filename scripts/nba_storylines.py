@@ -183,6 +183,13 @@ STORIES = {
     # "Back tonight": ESPN's injury report before tip-off (not listed = plays), the box score once final.
     "star_back": ("The star is back", "back", (153, 240),
                   "its top scorer returns after missing its last game(s), vs a team that lost its last game"),
+    # 2026-12-11, the user's call, from 45 named travel scenarios (each with its bet set before looking; 3 at
+    # z>=2 the story's way vs 0.9 by chance, p=0.05): a home team that played 8+ of its last 10 games on the
+    # road covered 91-130 (fade 58.8%), 2018-19 and 2021-22 to 2025-26, both teams 8+ games, neutral sites out;
+    # halves 62/56, no losing season; favorite 81-58, underdog 49-33 for the fade. It's a cliff, not a slope
+    # (exactly 7 of 10 is 51.4%; the wider 7+ of its last 9 is 273-216, every season positive), and miles and
+    # time zones did nothing in the same study, so it's WEAK (half weight).
+    "road_weary": ("Road-weary host", "fade", (130, 91), "home team that played 8+ of its last 10 games on the road"),
 }
 
 
@@ -201,7 +208,7 @@ STRONG = {'escape', 'jet_lag'}
 # Storylines counted as half a point (2026-11-13): their record doesn't hold
 # up in both halves of the seasons, or the same idea went the other way in
 # another sport.
-WEAK = {'body_clock', 'letdown', 'fat_happy', 'prodigal', 'steady', 'board_revenge'}  # letdown..steady: 2026-12-06 audit
+WEAK = {'body_clock', 'letdown', 'fat_happy', 'prodigal', 'steady', 'board_revenge', 'road_weary'}  # letdown..steady: 2026-12-06 audit
 
 
 def entry(key, team, opp, fact):
@@ -510,6 +517,11 @@ def team_side(session, points, q_cache, date_str, team, opp, is_home, prior, opp
             out.append(entry("lockdown", team, opp, f"{team} held {g1['opp']} to {g1['opp_score']:g} and {g2['opp']} to "
                                                     f"{g2['opp_score']:g}, {under:.1f} under the league's {lg:.1f} a game, "
                                                     f"and is at home."))
+    if is_home and len(prior) >= 10:
+        road10 = sum(1 for g in prior[-10:] if not g["is_home"])
+        if road10 >= 8:
+            out.append(entry("road_weary", team, opp, f"{team} is home after playing {road10} of its last 10 games "
+                                                      f"on the road."))
     if plays is not None and not opp_prior[-1]["won"]:  # star_back: the other team lost its last game
         star = nba_star_back.returning_star(points, prior, team)
         if star and plays(team, star) is True:

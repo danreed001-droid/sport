@@ -1278,6 +1278,13 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   Pairing it with a road team that won on hot threes added nothing. Backfilled
   for 2026-27 (`--only=lockdown`; Nov 22 added before that slate was graded):
   8-17 on the season's graded games at backfill.
+  "Road-weary host" (NBA, key `road_weary`, 2026-12-11, the user's call, from the travel
+  scenarios above): fade a home team that played 8+ of its last 10 games on the road (as
+  the scores archive lists home/away; both teams 8+ games). 130-91 for the fade (58.8%),
+  2018-19 and 2021-22 to 2025-26, neutral sites out, halves 62/56, no losing season; a
+  cliff (7 of 10 is 51.4%), so WEAK (half weight). Backfilled 2026-27
+  (`--only=road_weary`): 2-1 (11-18 Thunder, 11-27 Celtics hit; 11-12 Wizards miss);
+  first live game 12-11 Spurs @ Celtics. Not in the lean-size backtest.
   "Board revenge" (NBA, key `board_revenge`, 2026-12-09, the user's call, from
   Magic @ Pistons 11-29: Detroit won the first meeting 104-86 with the boards even,
   Orlando then out-rebounded Washington 52-37 while Detroit was out-rebounded 49-52
