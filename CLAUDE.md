@@ -362,6 +362,22 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   home team covered 54%; 4th straight home game covered 54%, 6th faded 63%): noise.
   Altitude, nightlife, customs, red-eyes, miles and body clocks: nothing. Not added
   (the user's call).
+  Combinations (2026-12-11, the user's ask: "combine scenarios, permutation combos", then
+  "not just travel but everything"; scratchpad travel/combos.py, all/): a game-level
+  shuffle on every pair and triple (100+ games, 30+ each half; pass = 58%+ one way and
+  55%+ in both halves) of the 45 travel scenarios, the 129 cover10 factors, every NBA
+  Stats rule as replayed and every storyline (13,496 team-games). With rules or
+  storylines in, nearly everything "passes" (81% of rule pairs): they were chosen on these
+  seasons, so that says nothing. Raw pieces only (travel + factors): pairs 294 vs 214 by
+  chance (p=0.01), triples 5,298 vs 4,040 (p=0.03); travel + travel 2 vs 1.8, travel +
+  factor 76 vs 52 (p=0.03) with no single pair past what luck gives (top z 3.2; Ping-pong
+  in 14 of them, 53.1% alone). The top raw pair is rule 72 itself (lost last game + the
+  opponent's star back, 250-155, z 4.7 vs a chance 95th of 4.6), then the slump spot (a
+  team that used 8 or fewer players last game vs an opponent that missed 3+ straight,
+  fade 240-158). New but unconfirmed: games 9-20 after losing the last meeting by 15+
+  79-41 (2026-27 16-4); won its last game in OT, fade 195-134. Inside rule picks (3,398
+  replayed, 60.9%) no raw flag splits them beyond luck (|z|>=2.6: 1 vs 1.6). All rules
+  replayed on 2026-27 to 12-05: 73-65 (52.9%). Nothing added.
   Selling points (2026-12-11, the user's ask; scratchpad sell72/; prices from
   `lib/altlines.alt_price`, -110 posted: sell 4 about +158, sell 7 about +241): rule
   72 ROI +17.1% at the spread / +18.3% sell 4 / +21.2% sell 7 (35.4% wins, break-even
