@@ -643,6 +643,16 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   team's minus the other's) x avg S. Other averages ~2.8 NBA / 1.7 NCAAB points.
   A team heavy on 3s shows big + on 3s and - on 2s (real: its points came from 3s).
   NCAAB covers only games of teams that have been on our slates (team_box).
+  Assists (2026-12-11, the user's ask; they chose the split): the 3s and 2s parts
+  are each split into assisted (solid) and unassisted (lighter, `color-mix` with
+  the surface) baskets, so row[13] is now 8 parts [3s ast, 3s unast, 2s ast, 2s
+  unast, FT, TO, OREB, other] (still adding up exactly to the margin) and 14 counts
+  [3PM, opp, FTM, opp, TOV, opp, OREB, opp, AST, opp, assisted 3PM, opp, assisted
+  2PM, opp]; the tap panel and the averages table add net assists (inside the 3s
+  and 2s, not a separate part). archive_team_box.py's basketball rows carry an 8th
+  item [assists (box), assisted 3PM, assisted 2PM]: scoring plays worth 2 or 3
+  whose text has "assist" (matches the box-score assists exactly on checked
+  games). Backfilled 2026: NBA 342, NCAAB 1,475.
   Team colors too close to the page background (`needsOutline`: contrast under
   2.6:1, e.g. the Nets' black on the dark theme) get a light outline on the line
   and dots (`.lnhalo`, `circle.lnol`), and their labels use the ink color

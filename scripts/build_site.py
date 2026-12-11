@@ -767,8 +767,11 @@ def _split_stats(sport, eid, me, opp):
 def _four_factors(sport, eid, me, opp):
     """row[13] of pd_candles, basketball (the user's ask, 2026-12-11: net points for each
     game, colored by where they came from): [3s, 2s, FT, TO, OREB, other] points that add
-    up exactly to the final margin, then [3PM, opp 3PM, FTM, opp FTM, TOV, opp TOV, OREB,
-    opp OREB]. A team's scoring attempts S = FGA + 0.44 x FTA, its points per attempt
+    up exactly to the final margin -- since 2026-12-11 (the user's ask: add assists)
+    [3s assisted, 3s unassisted, 2s assisted, 2s unassisted, FT, TO, OREB, other] --
+    then [3PM, opp, FTM, opp, TOV, opp, OREB, opp, AST, opp, assisted 3PM, opp,
+    assisted 2PM, opp]. Each shot type's per-attempt points split into assisted and
+    unassisted baskets the same way (3 x assisted 3PM / S ...). A team's scoring attempts S = FGA + 0.44 x FTA, its points per attempt
     e = PTS / S; margin = (S_A - S_B) x avg e + (e_A - e_B) x avg S. The first part is
     extra shots, and S = possessions - turnovers + offensive rebounds, so it splits into
     turnovers (opp TOV - TOV), offensive rebounds (OREB - opp OREB) and the leftover
@@ -777,31 +780,33 @@ def _four_factors(sport, eid, me, opp):
     3 x 3PM / S, 2 x 2PM / S, FTM / S, each team's minus the other's, times avg S (with
     equal shots it's just the net points from 3s, 2s and free throws). From
     data/raw/team_box/<sport>.json (5th item FGA, FTA, OREB, TOV, PTS; 7th FTM, FTA,
-    3PM, 3PA). None when not saved."""
+    3PM, 3PA; 8th assists, assisted 3PM, assisted 2PM). None when not saved."""
     if sport not in ("nba", "ncaab"):
         return None
     _yards_turnovers(sport, eid, me, opp)   # loads _TEAM_BOX[sport]
     e = _TEAM_BOX.get(sport, {}).get(eid) or {}
     a, b = e.get(me), e.get(opp)
-    if not (isinstance(a, list) and isinstance(b, list) and len(a) > 6 and len(b) > 6 and a[4] and b[4] and a[6] and b[6]):
+    if not (isinstance(a, list) and isinstance(b, list) and len(a) > 7 and len(b) > 7 and a[4] and b[4] and a[6] and b[6] and a[7] and b[7]):
         return None
-    if None in list(a[4][:5]) + list(b[4][:5]) + list(a[6][:3]) + list(b[6][:3]):
+    if None in list(a[4][:5]) + list(b[4][:5]) + list(a[6][:3]) + list(b[6][:3]) + list(a[7][:3]) + list(b[7][:3]):
         return None
     def parts(x):
         fga, fta, orb, tov, pts = x[4][:5]
         ftm, tpm = x[6][0], x[6][2]
+        ast, a3, a2 = x[7][:3]
         two = (pts - 3 * tpm - ftm) / 2
-        return fga + 0.44 * fta, pts, tpm, two, ftm, tov, orb, fga - orb + tov + 0.44 * fta
-    SA, PA, TA, WA, FA, VA, OA, QA = parts(a)
-    SB, PB, TB, WB, FB, VB, OB, QB = parts(b)
-    if SA <= 0 or SB <= 0 or WA < 0 or WB < 0:
+        return (fga + 0.44 * fta, pts, a3, tpm - a3, a2, two - a2, ftm, tov, orb, fga - orb + tov + 0.44 * fta,
+                [tpm, ftm, tov, orb, ast, a3, a2])
+    A_, B_ = parts(a), parts(b)
+    SA, PA, SB, PB = A_[0], A_[1], B_[0], B_[1]
+    if SA <= 0 or SB <= 0 or min(A_[2:6] + B_[2:6]) < 0:
         return None
     eb, sb = (PA / SA + PB / SB) / 2, (SA + SB) / 2
-    c = [3 * (TA / SA - TB / SB) * sb, 2 * (WA / SA - WB / SB) * sb, (FA / SA - FB / SB) * sb,
-         (VB - VA) * eb, (OA - OB) * eb, (QA - QB) * eb]
+    c = [w * (A_[i] / SA - B_[i] / SB) * sb for i, w in ((2, 3), (3, 3), (4, 2), (5, 2), (6, 1))]
+    c += [(B_[7] - A_[7]) * eb, (A_[8] - B_[8]) * eb, (A_[9] - B_[9]) * eb]
     out = [round(v, 1) for v in c]
-    out[1] = round(out[1] + (PA - PB) - sum(out), 1)   # rounding settled in 2s, so the parts add up to the margin
-    return out + [[int(v) for v in (TA, TB, FA, FB, VA, VB, OA, OB)]]
+    out[3] = round(out[3] + (PA - PB) - sum(out), 1)   # rounding settled in unassisted 2s, so the parts add up to the margin
+    return out + [[int(v) for pair in zip(A_[10], B_[10]) for v in pair]]
 
 
 def _yards_turnovers(sport, eid, me, opp):
