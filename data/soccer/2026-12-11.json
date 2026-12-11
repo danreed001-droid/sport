@@ -2,7 +2,7 @@
   "date": "2026-12-11",
   "weekday": "Friday",
   "sport": "soccer",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-11T12:55:00Z",
   "auditChanges": [
     "Sevilla FC @ Elche CF: Second Opinion Sevilla (strong, 0-0-5) -> pass (0-0-2); Rest and Injuries/Lineup x2 votes removed (Sevilla also played Copa del Rey on Dec 3; Bigas/Rafa Mir injuries not current). Ledger pick (Sevilla, lean) unchanged."
@@ -55,12 +55,7 @@
         "Keeper save% 64.2 vs 73.2 (Heuer Fernandes vs Karius)",
         "Last 5 (league): L-W-L-D-W vs L-L-D-L-L"
       ],
-      "time": "8:30 PM CET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "time": "8:30 PM CET"
     },
     {
       "altCategoryTally": "Home 0 \u2013 Draw 0 \u2013 Away 2",
@@ -80,12 +75,12 @@
       "awayGK": "Odysseas Vlachodimos",
       "awayKeeperSavePct": 66.2,
       "awayMoneyline": -105,
-      "awayScore": null,
+      "awayScore": 0.0,
       "awayStriker": "Isaac Romero",
       "awayXGpg": 0.06,
       "competition": "La Liga",
       "confidence": "lean",
-      "correct": null,
+      "correct": false,
       "drawMoneyline": 250,
       "gameTotal": 2.5,
       "gameTotalOverOdds": -105,
@@ -96,7 +91,7 @@
       "homeGK": "Mat\u00edas Dituro",
       "homeKeeperSavePct": 60.6,
       "homeMoneyline": 295,
-      "homeScore": null,
+      "homeScore": 0.0,
       "homeStriker": "Fer Ni\u00f1o",
       "homeXGpg": -0.53,
       "lineMove": {
@@ -125,7 +120,7 @@
         "checked": "2026-12-11T19:59:12+00:00"
       },
       "pick": "Sevilla FC",
-      "pickReturn": null,
+      "pickReturn": -100.0,
       "result": null,
       "skipped": false,
       "statLines": [
@@ -207,14 +202,7 @@
         "Keeper save% 63.4 vs 78.8 (Okoye vs Palmisani)",
         "Last 5 (league): L-L-D-W-L vs W-L-L-W-D"
       ],
-      "time": "8:45 PM CET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ]
+      "time": "8:45 PM CET"
     },
     {
       "altCategoryTally": "Home 0 \u2013 Draw 0 \u2013 Away 2",
@@ -287,14 +275,8 @@
         "Keeper save% n/a vs ~68.0 (Nardi save% not findable vs Restes, estimated from saves/shots faced)",
         "Last 5 (league): L-L-D-L-D vs L-W-D-W-L"
       ],
-      "time": "8:45 PM CET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ]
+      "time": "8:45 PM CET"
     }
-  ]
+  ],
+  "scoredAt": "2026-12-11T22:46:40.019223+00:00"
 }
