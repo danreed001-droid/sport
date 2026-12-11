@@ -668,6 +668,10 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   the date; then a table of the counts (points, 3PM, 2PM, FTM, assists, turnovers,
   offensive rebounds, each with the opponent's that night). 2PM = (points - FTM -
   3 x 3PM) / 2 from row[13]'s counts.
+  The same day (the user's call, "take it off the cards"), the running-line chart
+  (Point diff / ATS / Net rebounds / ... / Net total buttons, `pdCandles`) came off
+  NBA and NCAAB cards: they show ATS bars, the net points chart and the totals
+  trend. Its code and data stay; other sports keep it.
   **Old view back, plus assists** (2026-12-11, the user's call the same day: "I
   meant the old view with the trend lines and toggles, but add assists"): NBA and
   NCAAB cards show the running-line panels and totals trend again; the net points

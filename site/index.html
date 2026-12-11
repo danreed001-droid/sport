@@ -2187,8 +2187,9 @@ footer b{color:var(--ink);}
   // Basketball cards (2026-12-11, the user's call): the ATS bars, then the net-points-by-source chart in
   // place of the running-line charts and the totals trend (their code is kept for the other sports).
   function atsTrend(sport, g){
-    // basketball: the net points by source chart (with assists) after the running lines (2026-12-11, the user's call: keep both)
-    if(sport === 'nba' || sport === 'ncaab') return trendChart(sport, g, 'ats') + pdCandles(sport, g) + ffWrap(sport, g) + trendChart(sport, g, 'ou');
+    // basketball: ATS bars, the net points by source chart, the totals trend; the running-line
+    // chart (Point diff / ATS / Net rebounds ... buttons) came off (2026-12-11, the user's call; pdCandles code stays)
+    if(sport === 'nba' || sport === 'ncaab') return trendChart(sport, g, 'ats') + ffWrap(sport, g) + trendChart(sport, g, 'ou');
     return trendChart(sport, g, 'ats') + pdCandles(sport, g) + trendChart(sport, g, 'ou');
   }
   // kind 'ats': running cover margin; 'ou': running points over (+) / under (-) the closing total.
