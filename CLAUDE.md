@@ -687,6 +687,10 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   "good / bad for" that team, its average and rank, the defense's and rank, and the
   expected number vs the league; the edge-between-the-teams flag (`flag`, `net`) is
   still in the payload but no longer shown, and the table's edge column is gone.
+  2+ SD only (the user's call the same night: "if no gap of 2 SD, don't list"):
+  `GAP_Z` 2.0, and a game without one gets no box at all (about a third as many:
+  2 SD one-sided, NBA this season, 3PA 19 of 21 showed up, FTM 17 of 21, AST 13 of
+  18, 3PM 8 of 14; ATS 64-72).
   Team colors too close to the page background (`needsOutline`: contrast under
   2.6:1, e.g. the Nets' black on the dark theme) get a light outline on the line
   and dots (`.lnhalo`, `circle.lnol`), and their labels use the ink color

@@ -1008,7 +1008,7 @@ GAP_STATS = [   # key, label, value from a team_box basketball row, lower is bet
     ("TOV", "turnovers", lambda a: a[1], True),
 ]
 GAP_MIN_G = 6      # games for a team to be ranked / compared
-GAP_Z = 1.5        # flag a gap this many standard deviations of all matchups' gaps
+GAP_Z = 2.0        # flag a gap this many standard deviations (1.5 at first; 2.0 the user's call, 2026-12-11: "if no gap of 2 SD, don't list")
 
 
 def stat_gaps(slate_date, slate_sports):

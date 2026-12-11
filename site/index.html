@@ -1755,11 +1755,12 @@ footer b{color:var(--ink);}
     var M = [];
     G.s.forEach(function(x){ if(x.fa) M.push([x, 0, Math.abs(x.za)]); if(x.fh) M.push([x, 1, Math.abs(x.zh)]); });
     M.sort(function(a, b){ return b[2] - a[2]; });
+    if(!M.length) return '';   // only gaps of 2+ SD are listed (GAP_Z); none, no box (the user's call, 2026-12-11)
     var lines = M.map(function(mm){
       var x = mm[0], me = mm[1], op = 1 - me, m = me ? x.home : x.away, o = op ? x.home : x.away, v = VB[x.k] || ['has', 'allows'];
       var e = me ? x.eh : x.ea, d = e - x.lg, good = x.low ? d < 0 : d > 0;
       // 2+ SD "very wide" (the user's question, 2026-12-11: about a third as many)
-      return '<div class="gpl"><div class="gph">'+(mm[2] >= 2 ? '<span class="gpvw">very wide</span> ' : '')
+      return '<div class="gpl"><div class="gph">'
         + '<b>'+esc(ab[me])+' '+esc(x.label)+'</b> vs <b>'+esc(ab[op])+'’s defense</b>'
         + ' <span class="'+(good ? 'gpg' : 'gpb')+'">'+(good ? 'good' : 'bad')+' for '+esc(ab[me])+'</span></div>'
         + '<div class="gps gpk">'+esc(ab[me])+' '+v[0]+' '+m.off+' a game ('+rkS(m.offRk)+') · '+esc(ab[op])+' '+v[1]+' '+o.def+' ('+rkS(o.defRk)+')</div>'
@@ -1771,8 +1772,8 @@ footer b{color:var(--ink);}
             + '<td>'+x.away.off+' '+rkS(x.away.offRk)+'</td><td>'+x.away.def+' '+rkS(x.away.defRk)+'</td>'
             + '<td>'+x.home.off+' '+rkS(x.home.offRk)+'</td><td>'+x.home.def+' '+rkS(x.home.defRk)+'</td></tr>';
         }).join('')+'</tbody></table>';
-    var note = '<p class="gpnote">Each line is one team’s offense in a stat against the other team’s defense in that stat, with this season’s averages (what it '+'makes, what the defense allows) and ranks among '+n+' teams'+(sport === 'ncaab' ? ' with 6+ saved games (teams that have been on our slates)' : '')+' (1st = best; for turnovers, fewest committed / most forced). Expect = (the offense’s average + what the defense allows) / 2. Wide = that expected number 1.5+ standard deviations from the league’s (a weak offense into a strong defense, or a strong one into a weak one); very wide = 2+. In NBA games this season, wide ones mostly showed up in the game (3-point attempts 48 of 54, 19 of 21 at 2+; free throws 43 of 61; assists 42 of 54; 3s made only 38 of 57, since shooting % swings), but the team they helped was 189-204 against the spread (64-72 at 2+): the line already has them. Context, not a pick.</p>';
-    return '<details class="gpbox"'+(M.length ? ' open' : '')+'><summary><b>↕ Stat gaps</b><span class="gpn">'+(M.length ? M.length+' offense vs defense: '+M.map(function(mm){ return esc(ab[mm[1]])+' '+esc(mm[0].label)+(mm[2] >= 2 ? ' (very wide)' : ''); }).join(', ') : 'no wide offense-vs-defense gaps')+'</span></summary>'
+    var note = '<p class="gpnote">Each line is one team’s offense in a stat against the other team’s defense in that stat, with this season’s averages (what it '+'makes, what the defense allows) and ranks among '+n+' teams'+(sport === 'ncaab' ? ' with 6+ saved games (teams that have been on our slates)' : '')+' (1st = best; for turnovers, fewest committed / most forced). Expect = (the offense’s average + what the defense allows) / 2. Listed only when that expected number is 2+ standard deviations from the league’s (a weak offense into a strong defense, or a strong one into a weak one). In NBA games this season, gaps that wide mostly showed up in the game (3-point attempts 19 of 21, free throws 17 of 21, assists 13 of 18; 3s made only 8 of 14, since shooting % swings), but the team they helped was 64-72 against the spread: the line already has them. Context, not a pick.</p>';
+    return '<details class="gpbox"'+(M.length ? ' open' : '')+'><summary><b>↕ Stat gaps</b><span class="gpn">'+(M.length ? M.length+' offense vs defense: '+M.map(function(mm){ return esc(ab[mm[1]])+' '+esc(mm[0].label); }).join(', ') : 'no wide offense-vs-defense gaps')+'</span></summary>'
       + lines + '<details class="gpall"><summary>All '+G.s.length+' stats</summary><div class="gpsc">'+tbl+'</div></details>' + note + '</details>';
   }
   function newsBlock(sport, g){
