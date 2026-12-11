@@ -1344,6 +1344,14 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   2025-26, every season positive (2025-26 7-7); 63-37 with the second-battle games. A
   cliff (games 21-30 44.5%; losses by 5-9 46.9%) found in a big search, so WEAK (half
   weight). Backfilled 2026-27 (`--only=early_grudge`): 12-4 (11-06 Wizards has no line).
+  "Slump meets a short bench" (NBA, key `short_bench`, 2026-12-11, the user's call: the
+  slump spot from the cover-by-10+ deep dive): back a team that missed the closing spread
+  in each of its last 3+ games with a line (`ns.home_spread_of`, pushes skipped) vs an
+  opponent that used 8 or fewer players for 10+ minutes in its last game
+  (`BoxCache.rotation`). 230-156 (59.6%), 2018-19 and 2021-22 to 2025-26, both teams 8+
+  games, halves 60/59, 2018-19 23-24 the only losing season; climbs with the short bench
+  (7 players 31-13, 8 198-142, 9 51.8%, 10 49.5%). Weight 1. Backfilled 2026-27
+  (`--only=short_bench`): 10-3.
   Live records: `scripts/storyline_records.py` (after scoring, each run)
   marks each storyline on a finished game `result` hit/miss/push for the
   story's bet (ATS at the slate's line, NBA at statsSpread; soccer/MLB the

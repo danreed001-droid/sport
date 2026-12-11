@@ -175,6 +175,15 @@ STORIES = {
     # every season positive (2025-26 7-7). A cliff: games 21-30 44.5%, 31-45 56.5%, later 48-49%; by margin 5-9
     # 46.9%, 10-14 63.8%, 15+ 63.0%. Home 40-20, road 23-17; underdog 48-26, favorite 14-11. 2026-27 (in the
     # search, so not a test): 16-4.
+    # 2026-12-11, the user's call, from the cover-by-10+ deep dive: a team that missed the closing spread in each of
+    # its last 3+ games with a line (pushes skipped) vs an opponent that used 8 or fewer players for 10+ minutes in
+    # its last game (BoxCache.rotation). 230-156 (59.6%), 2018-19 and 2021-22 to 2025-26, both teams 8+ games,
+    # halves 60/59; 2018-19 23-24, every other season positive. It climbs with the short bench (opponent used 7:
+    # 31-13, 8: 198-142, 9: 51.8%, 10: 49.5%); streak 3 123-79, 4 41-45, 5+ 66-32; home 110-84, road 120-72,
+    # favorite 92-59, underdog 138-96. Missed 3+ straight vs any opponent 52.7%. 2026-27 (in the search) 10-2.
+    "short_bench": ("Slump meets a short bench", "back", (230, 156),
+                    "missed the spread in each of its last 3+ games, vs an opponent that used 8 or fewer players for "
+                    "10+ minutes in its last game"),
     "early_grudge": ("Early grudge", "back", (47, 29),
                      "games 9-20 of its season, lost the last meeting this season with tonight's opponent by 15+"),
     "lockdown": ("Lockdown at home", "back", (791, 671),
@@ -546,6 +555,23 @@ def team_side(session, points, q_cache, date_str, team, opp, is_home, prior, opp
         if road10 >= 8:
             out.append(entry("road_weary", team, opp, f"{team} is home after playing {road10} of its last 10 games "
                                                       f"on the road."))
+    misses = 0
+    for g in reversed(prior):  # short_bench: straight games missing the closing spread (pushes, no line skipped)
+        hs = ns.home_spread_of(g["event_id"])
+        if hs is None:
+            continue
+        cm = g["team_score"] - g["opp_score"] + (hs if g["is_home"] else -hs)
+        if cm == 0:
+            continue
+        if cm > 0:
+            break
+        misses += 1
+    if misses >= 3:
+        olast = opp_prior[-1]
+        rot = points.rotation(olast["event_id"], opp)
+        if rot is not None and rot <= 8:
+            out.append(entry("short_bench", team, opp, f"{team} has missed the spread {misses} straight, and {opp} used only "
+                                                       f"{rot} players for 10+ minutes in its last game (vs {olast['opp']})."))
     if plays is not None and not opp_prior[-1]["won"]:  # star_back: the other team lost its last game
         star = nba_star_back.returning_star(points, prior, team)
         if star and plays(team, star) is True:
