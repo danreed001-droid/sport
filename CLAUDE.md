@@ -653,6 +653,13 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   item [assists (box), assisted 3PM, assisted 2PM]: scoring plays worth 2 or 3
   whose text has "assist" (matches the box-score assists exactly on checked
   games). Backfilled 2026: NBA 342, NCAAB 1,475.
+  Colors (2026-12-11, the user's ask: "better colors ... easy to digest", then "red
+  3s, pink 2s"): one hue per shot type, solid = off a pass (assisted), striped in the
+  same hue = on their own (SVG `<pattern>` per panel, `pid`/`FFP`; swatches a CSS
+  stripe, `ffSw(c, striped)`); the legend groups them ("3-pointers: off a pass / on
+  their own"). Tokens (validated light and dark with the dataviz validator, all
+  checks pass): 3s red `#d93a3b`, 2s pink `#f28cc0` light / `#e070b0` dark, free
+  throws blue, turnovers gold, offensive rebounds teal.
   **Old view back, plus assists** (2026-12-11, the user's call the same day: "I
   meant the old view with the trend lines and toggles, but add assists"): NBA and
   NCAAB cards show the running-line panels and totals trend again; the net points
