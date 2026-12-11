@@ -2,7 +2,7 @@
   "date": "2026-12-10",
   "weekday": "Thursday",
   "sport": "nfl",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-10T13:00:00-05:00",
   "auditChanges": [
     "NFL Vikings @ Patriots: QB ratings corrected (Cousins 96.8 -> 94.3, DeVito 80.8 -> 98.3); Ledger skip reason qb-veto -> qb-close, still no pick"
@@ -38,7 +38,7 @@
       "awayPDpg": 2.45,
       "awayQB": "Kirk Cousins",
       "awayQBRating": 94.3,
-      "awayScore": null,
+      "awayScore": 10.0,
       "awaySpread": -4.5,
       "awaySpreadOdds": -110,
       "awayYPP": 4.9,
@@ -52,7 +52,7 @@
       "homePDpg": 5.25,
       "homeQB": "Tommy DeVito",
       "homeQBRating": 98.3,
-      "homeScore": null,
+      "homeScore": 9.0,
       "homeSpread": 4.5,
       "homeSpreadOdds": -110,
       "homeYPP": 5.7,
@@ -182,7 +182,20 @@
       ],
       "thirdReturn": null,
       "thirdSpreadReturn": null,
-      "time": "8:15 PM ET"
+      "time": "8:15 PM ET",
+      "altTrendCorrect": null,
+      "altTrendReturn": null,
+      "altTrendCover": null,
+      "altTrendSpreadReturn": null,
+      "altBlowoutCorrect": null,
+      "altBlowoutReturn": null,
+      "altBlowoutCover": null,
+      "altBlowoutSpreadReturn": null,
+      "nflStatsCorrect": true,
+      "nflStatsReturn": 42.55,
+      "nflStatsCover": false,
+      "nflStatsSpreadReturn": -100.0
     }
-  ]
+  ],
+  "scoredAt": "2026-12-11T04:33:55.211663+00:00"
 }
