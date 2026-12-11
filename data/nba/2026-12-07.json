@@ -419,7 +419,41 @@
       },
       "statsSpread": -5.5,
       "time": "7:30 PM ET",
-      "totalsLine": 207.5
+      "totalsLine": 207.5,
+      "statsFavors": "Charlotte Hornets",
+      "statsRules": [
+        {
+          "rule": 72,
+          "name": "Back a team that lost its last game when the opponent's top scorer is back tonight after missing its last game(s) (on trial)",
+          "backtest": "61.1% ATS, 240-153 (2018-19 and 2021-22 to 2025-26, who actually played); unseen 2018-19 + 2021-22: 73-44; 2024-now 78-52; every season positive; after the backed team's win 212-227 (left out)",
+          "detail": "Backing Charlotte Hornets: lost its last game (99-105 at Boston Celtics), and Toronto Raptors' top scorer Scottie Barnes (27.5 a game) is back tonight after missing 1 game -- 61.1% ATS, 240-153 (2018-19 and 2021-22 to 2025-26, who actually played); unseen 2018-19 + 2021-22: 73-44; 2024-now 78-52; every season positive; after the backed team's win 212-227 (left out).",
+          "backfill": true
+        }
+      ],
+      "statsBackfill": true,
+      "statsCheck": "Rule 72: Backing Charlotte Hornets: lost its last game (99-105 at Boston Celtics), and Toronto Raptors' top scorer Scottie Barnes (27.5 a game) is back tonight after missing 1 game -- 61.1% ATS, 240-153 (2018-19 and 2021-22 to 2025-26, who actually played); unseen 2018-19 + 2021-22: 73-44; 2024-now 78-52; every season positive; after the backed team's win 212-227 (left out).",
+      "storylines": [
+        {
+          "weight": 1,
+          "live": "0-0",
+          "key": "star_back",
+          "name": "The star is back",
+          "team": "Toronto Raptors",
+          "says": "back",
+          "fact": "Charlotte Hornets lost its last game (99-105 at Boston Celtics), and Toronto Raptors' top scorer Scottie Barnes (27.5 a game) is back tonight after missing 1 game.",
+          "record": "153-240",
+          "pct": 38.9,
+          "leans": "Charlotte Hornets",
+          "leanPct": 61.1,
+          "against": true,
+          "backfill": true,
+          "result": "hit"
+        }
+      ],
+      "statsCorrect": false,
+      "statsReturn": -100.0,
+      "statsCover": false,
+      "statsSpreadReturn": -100.0
     },
     {
       "altCategoryTally": "1-0",
@@ -944,7 +978,41 @@
       },
       "statsSpread": 2.5,
       "time": "8:00 PM ET",
-      "totalsLine": 234.5
+      "totalsLine": 234.5,
+      "statsFavors": "New Orleans Pelicans",
+      "statsRules": [
+        {
+          "rule": 72,
+          "name": "Back a team that lost its last game when the opponent's top scorer is back tonight after missing its last game(s) (on trial)",
+          "backtest": "61.1% ATS, 240-153 (2018-19 and 2021-22 to 2025-26, who actually played); unseen 2018-19 + 2021-22: 73-44; 2024-now 78-52; every season positive; after the backed team's win 212-227 (left out)",
+          "detail": "Backing New Orleans Pelicans: lost its last game (123-129 vs Los Angeles Lakers), and Golden State Warriors' top scorer Stephen Curry (27.8 a game) is back tonight after missing 9 games -- 61.1% ATS, 240-153 (2018-19 and 2021-22 to 2025-26, who actually played); unseen 2018-19 + 2021-22: 73-44; 2024-now 78-52; every season positive; after the backed team's win 212-227 (left out).",
+          "backfill": true
+        }
+      ],
+      "statsBackfill": true,
+      "statsCheck": "Rule 72: Backing New Orleans Pelicans: lost its last game (123-129 vs Los Angeles Lakers), and Golden State Warriors' top scorer Stephen Curry (27.8 a game) is back tonight after missing 9 games -- 61.1% ATS, 240-153 (2018-19 and 2021-22 to 2025-26, who actually played); unseen 2018-19 + 2021-22: 73-44; 2024-now 78-52; every season positive; after the backed team's win 212-227 (left out).",
+      "storylines": [
+        {
+          "weight": 1,
+          "live": "0-0",
+          "key": "star_back",
+          "name": "The star is back",
+          "team": "Golden State Warriors",
+          "says": "back",
+          "fact": "New Orleans Pelicans lost its last game (123-129 vs Los Angeles Lakers), and Golden State Warriors' top scorer Stephen Curry (27.8 a game) is back tonight after missing 9 games.",
+          "record": "153-240",
+          "pct": 38.9,
+          "leans": "New Orleans Pelicans",
+          "leanPct": 61.1,
+          "against": true,
+          "backfill": true,
+          "result": "miss"
+        }
+      ],
+      "statsCorrect": false,
+      "statsReturn": -100.0,
+      "statsCover": true,
+      "statsSpreadReturn": 94.34
     }
   ],
   "scoredAt": "2026-12-08T03:50:04.342229+00:00"

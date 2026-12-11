@@ -28,6 +28,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import nba_stats_signals as ns  # noqa: E402
 from lib import storyline_live  # noqa: E402
+from lib import nba_star_back  # noqa: E402
 from lib import espn, store  # noqa: E402
 from lib.dates import today_et_str  # noqa: E402
 from lib.nba_arenas import time_zone  # noqa: E402
@@ -173,6 +174,15 @@ STORIES = {
     "board_revenge": ("Board revenge", "back", (170, 131),
                       "lost the last meeting this season, then won the boards by 10+ in its last game while tonight's "
                       "opponent lost the boards in its own last game"),
+    # 2026-12-11, the user's call, from the cover-by-10+ deep dive (lib/nba_star_back.py, shared with NBA Stats
+    # rule 72): a team's top scorer (season points a game, 5+ games, seen in its last 25) is back tonight after
+    # missing its last game(s). The story says back his team; history says fade it when the other team lost its
+    # last game: that team covered 240-153 (61.1%), 2018-19 and 2021-22 to 2025-26, both teams 8+ games, every
+    # season positive, home 61%, road 62%, favorite 60%, underdog 62%. When the other team won its last game it's
+    # 212-227, and a returning #2 or #3 scorer does nothing (49-51%). Found in a pair scan, so optimistic.
+    # "Back tonight": ESPN's injury report before tip-off (not listed = plays), the box score once final.
+    "star_back": ("The star is back", "back", (153, 240),
+                  "its top scorer returns after missing its last game(s), vs a team that lost its last game"),
 }
 
 
@@ -345,7 +355,7 @@ def league_ppg(by_team, date_str):
 
 
 def team_side(session, points, q_cache, date_str, team, opp, is_home, prior, opp_prior, my_spread, tip, by_team=None,
-              out_ids=None):
+              out_ids=None, plays=None):
     """Storylines about `team` tonight."""
     out = []
     D = date.fromisoformat(date_str)
@@ -500,6 +510,10 @@ def team_side(session, points, q_cache, date_str, team, opp, is_home, prior, opp
             out.append(entry("lockdown", team, opp, f"{team} held {g1['opp']} to {g1['opp_score']:g} and {g2['opp']} to "
                                                     f"{g2['opp_score']:g}, {under:.1f} under the league's {lg:.1f} a game, "
                                                     f"and is at home."))
+    if plays is not None and not opp_prior[-1]["won"]:  # star_back: the other team lost its last game
+        star = nba_star_back.returning_star(points, prior, team)
+        if star and plays(team, star) is True:
+            out.append(entry("star_back", team, opp, nba_star_back.fact(team, opp, star, opp_prior[-1]) + "."))
     if is_home and sp is not None and sp > 0 and out_ids is not None:
         top = top_scorers(points, [dict(g, team=team) for g in prior], date_str)
         gone = [(ppg, name) for ppg, pid, name in (top or []) if pid in out_ids]
@@ -509,8 +523,10 @@ def team_side(session, points, q_cache, date_str, team, opp, is_home, prior, opp
     return out
 
 
-def storylines_for(session, points, by_team, q_cache, date_str, home, away, home_spread, tip, out_fn=None):
-    """out_fn(team) -> set of player ids out tonight (None if unknown)."""
+def storylines_for(session, points, by_team, q_cache, date_str, home, away, home_spread, tip, out_fn=None, plays=None):
+    """out_fn(team) -> set of player ids out tonight (None if unknown);
+    plays(team, star) -> is that team's returning top scorer playing tonight
+    (lib/nba_star_back.plays: True / False / "watch" / None)."""
     s0 = ns.season_start(date_str)
 
     def resolve(name):
@@ -526,9 +542,9 @@ def storylines_for(session, points, by_team, q_cache, date_str, home, away, home
     if len(hp) < 8 or len(ap) < 8:  # as backtested: both teams 8+ games
         return []
     out = team_side(session, points, q_cache, date_str, h, a, True, hp, ap, home_spread, tip, by_team,
-                    out_fn(home) if out_fn else None)
+                    out_fn(home) if out_fn else None, plays=plays)
     out += team_side(session, points, q_cache, date_str, a, h, False, ap, hp,
-                     None if home_spread is None else -home_spread, tip, by_team)
+                     None if home_spread is None else -home_spread, tip, by_team, plays=plays)
     # Name teams as the slate does.
     names = {h: home, a: away}
     for e in out:
@@ -563,6 +579,30 @@ def out_fn(tonight, g, final, points):
             return _NotIn(set(box)) if box else None
         return t["out"](team)
     return f
+
+
+def plays_fn(tonight, g, final, points):
+    """(team, star) -> is the returning top scorer playing tonight? ESPN's
+    injury report before tip-off, the box score once the game is final, None
+    (unknown) in between or when ESPN doesn't list the game."""
+    t = next((v for (a, h), v in tonight.items() if _same_team(a or "", g["away"]) and _same_team(h or "", g["home"])), None)
+    if t is None:
+        return None
+
+    def f(team, star):
+        if final:
+            boxes = points._entry(t["id"]).get("pts", {})
+            box = next((v for k, v in boxes.items() if _same_team(k, team)), None)
+            return nba_star_back.plays(star, box=box) if box else None
+        if t.get("state") != "pre":
+            return None
+        return nba_star_back.plays(star, statuses=t["status"](team))
+    return f
+
+
+def game_state(tonight, g):
+    t = next((v for (a, h), v in tonight.items() if _same_team(a or "", g["away"]) and _same_team(h or "", g["home"])), None)
+    return (t or {}).get("state")
 
 
 def main():
@@ -606,7 +646,12 @@ def main():
                 else:
                     new = storylines_for(session, points, by_team, q_cache, date_str, g["home"], g["away"],
                                          g.get("statsSpread", g.get("homeSpread")), tip_hour(g.get("time")),
-                                         out_fn(tonight, g, final, points))
+                                         out_fn(tonight, g, final, points), plays_fn(tonight, g, final, points))
+                    if not final and game_state(tonight, g) != "pre":
+                        # Tipped off but no score on the slate yet: who plays was settled
+                        # before tip-off, so keep the star_back entries as they were.
+                        new = [e for e in new if e["key"] != "star_back"] + \
+                              [e for e in g.get("storylines") or [] if e.get("key") == "star_back"]
                 if only:
                     old = g.get("storylines") or []
                     have = {(e["key"], e["team"]) for e in old}

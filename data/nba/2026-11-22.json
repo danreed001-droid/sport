@@ -2335,11 +2335,43 @@
           "leanPct": 59.0,
           "against": false,
           "result": "hit"
+        },
+        {
+          "weight": 1,
+          "live": "0-0",
+          "key": "star_back",
+          "name": "The star is back",
+          "team": "Boston Celtics",
+          "says": "back",
+          "fact": "Golden State Warriors lost its last game (98-126 at Memphis Grizzlies), and Boston Celtics' top scorer Jayson Tatum (26.4 a game) is back tonight after missing 1 game.",
+          "record": "153-240",
+          "pct": 38.9,
+          "leans": "Golden State Warriors",
+          "leanPct": 61.1,
+          "against": true,
+          "backfill": true,
+          "result": "miss"
         }
       ],
       "time": "8:30 PM ET",
       "totalsLine": 211.5,
-      "totalsBackfill": 12
+      "totalsBackfill": 12,
+      "statsFavors": "Golden State Warriors",
+      "statsRules": [
+        {
+          "rule": 72,
+          "name": "Back a team that lost its last game when the opponent's top scorer is back tonight after missing its last game(s) (on trial)",
+          "backtest": "61.1% ATS, 240-153 (2018-19 and 2021-22 to 2025-26, who actually played); unseen 2018-19 + 2021-22: 73-44; 2024-now 78-52; every season positive; after the backed team's win 212-227 (left out)",
+          "detail": "Backing Golden State Warriors: lost its last game (98-126 at Memphis Grizzlies), and Boston Celtics' top scorer Jayson Tatum (26.4 a game) is back tonight after missing 1 game -- 61.1% ATS, 240-153 (2018-19 and 2021-22 to 2025-26, who actually played); unseen 2018-19 + 2021-22: 73-44; 2024-now 78-52; every season positive; after the backed team's win 212-227 (left out).",
+          "backfill": true
+        }
+      ],
+      "statsBackfill": true,
+      "statsCheck": "Rule 72: Backing Golden State Warriors: lost its last game (98-126 at Memphis Grizzlies), and Boston Celtics' top scorer Jayson Tatum (26.4 a game) is back tonight after missing 1 game -- 61.1% ATS, 240-153 (2018-19 and 2021-22 to 2025-26, who actually played); unseen 2018-19 + 2021-22: 73-44; 2024-now 78-52; every season positive; after the backed team's win 212-227 (left out).",
+      "statsCorrect": true,
+      "statsReturn": 270.0,
+      "statsCover": true,
+      "statsSpreadReturn": 87.72
     }
   ],
   "scoredAt": "2026-11-23T08:15:09.721521+00:00"

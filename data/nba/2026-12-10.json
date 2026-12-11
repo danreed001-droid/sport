@@ -1207,7 +1207,41 @@
       },
       "statsSpread": -2.5,
       "time": "7:30 PM ET",
-      "totalsLine": 233.5
+      "totalsLine": 233.5,
+      "statsFavors": "Cleveland Cavaliers",
+      "statsRules": [
+        {
+          "rule": 72,
+          "name": "Back a team that lost its last game when the opponent's top scorer is back tonight after missing its last game(s) (on trial)",
+          "backtest": "61.1% ATS, 240-153 (2018-19 and 2021-22 to 2025-26, who actually played); unseen 2018-19 + 2021-22: 73-44; 2024-now 78-52; every season positive; after the backed team's win 212-227 (left out)",
+          "detail": "Backing Cleveland Cavaliers: lost its last game (105-118 vs Orlando Magic), and Miami Heat's top scorer Giannis Antetokounmpo (28.4 a game) is back tonight after missing 1 game -- 61.1% ATS, 240-153 (2018-19 and 2021-22 to 2025-26, who actually played); unseen 2018-19 + 2021-22: 73-44; 2024-now 78-52; every season positive; after the backed team's win 212-227 (left out).",
+          "backfill": true
+        }
+      ],
+      "statsBackfill": true,
+      "statsCheck": "Rule 72: Backing Cleveland Cavaliers: lost its last game (105-118 vs Orlando Magic), and Miami Heat's top scorer Giannis Antetokounmpo (28.4 a game) is back tonight after missing 1 game -- 61.1% ATS, 240-153 (2018-19 and 2021-22 to 2025-26, who actually played); unseen 2018-19 + 2021-22: 73-44; 2024-now 78-52; every season positive; after the backed team's win 212-227 (left out).",
+      "storylines": [
+        {
+          "weight": 1,
+          "live": "0-0",
+          "key": "star_back",
+          "name": "The star is back",
+          "team": "Miami Heat",
+          "says": "back",
+          "fact": "Cleveland Cavaliers lost its last game (105-118 vs Orlando Magic), and Miami Heat's top scorer Giannis Antetokounmpo (28.4 a game) is back tonight after missing 1 game.",
+          "record": "153-240",
+          "pct": 38.9,
+          "leans": "Cleveland Cavaliers",
+          "leanPct": 61.1,
+          "against": true,
+          "backfill": true,
+          "result": "hit"
+        }
+      ],
+      "statsCorrect": false,
+      "statsReturn": -100.0,
+      "statsCover": false,
+      "statsSpreadReturn": -100.0
     },
     {
       "altCategoryTally": "0-2",

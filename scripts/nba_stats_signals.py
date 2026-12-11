@@ -68,6 +68,9 @@ scripts/lib/nba_stats_rules.py and ALLOWED_REST below.
   71 (on trial, 2026-12-06, the user's call): fade a home team in its first game
   back from a 3+ game road trip that ended 2+ time zones west, with 0-2 days
   off ("jet lag homecoming", promoted from the NBA storyline; 3+ days off 9-10).
+  72 (on trial, 2026-12-11, the user's call): back a team that lost its last game
+  when the opponent's top scorer is back tonight after missing its last game(s)
+  ("star-back fade", lib/nba_star_back.py, shared with the NBA storyline).
   Retired: rule 4 (never cleared 62%); rules 1, 3, 6, 7, 8, 10, 11, 12 and
   15, which went under 60% ATS when replayed on 2023-24 and 2024-25 --
   seasons none of the rules were found on (ESPN's core odds feed has their
@@ -103,6 +106,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from lib import action_network, espn, manual, store  # noqa: E402
 from lib.nba_absence import big_scorers, injury_status, watch_entries  # noqa: E402
 from lib.nba_revenge import revenge_facts  # noqa: E402
+from lib import nba_star_back  # noqa: E402
 from lib.nba_arenas import miles_between, time_zone  # noqa: E402
 from lib import nba_heights  # noqa: E402
 from score_slate import _same_team  # noqa: E402
@@ -249,6 +253,7 @@ ALLOWED_REST = {
     69: {"b2b", "1", "2+"},
     70: {"b2b", "1", "2+"},
     71: {"b2b", "1", "2+"},  # 0-2 days off is checked in the rule itself
+    72: {"b2b", "1", "2+"},
 }
 STATS_LINE_KEYS = ("homeSpread", "awaySpread", "homeSpreadOdds", "awaySpreadOdds", "homeMoneyline", "awayMoneyline")
 LATE_COMEBACK = 5
@@ -877,6 +882,33 @@ def evaluate_game(session, points, by_team, q_cache, date_str, home, away, tonig
                 off = "on a back-to-back" if days == 1 else f"{days - 1} day{'s' if days > 2 else ''} off"
                 picks.append((opp, 71, f"Fading {team}: first home game after a {trip}-game road trip that ended at "
                                        f"{last['opp']}, {zh - zl} time zones west, {off} -- {RULE_BACKTEST.get(71, '')}."))
+
+        # Rule 72 (2026-12-11, the user's call; lib/nba_star_back.py, shared with
+        # the storyline): back a team that lost its last game when the opponent's
+        # top scorer (season points a game, 5+ games, seen in its last 25) is back
+        # tonight after missing its last game(s). Both teams 8+ games played, as
+        # backtested. "Back tonight" is ESPN's injury report until tip-off (not
+        # listed = plays), then frozen; on a finished game (backfill) the box score.
+        if not last["won"] and len(prior) >= 8 and len(opp_prior) >= 8:
+            prev = next((r for r in (tonight or {}).get("prior") or []
+                         if r.get("rule") == 72 and str(r.get("detail", "")).startswith(f"Backing {team}:")), None)
+            if tonight is not None and tonight.get("state") != "pre":
+                if prev:  # started or final: keep what was decided before tip-off
+                    picks.append((team, 72, prev.get("detail", "")))
+            else:
+                star = nba_star_back.returning_star(points, opp_prior, opp)
+                if star:
+                    if tonight is None:
+                        now = next((g for g in by_team.get(opp, []) if g["date"] == date_str and _same_team(g["opp"], team)), None)
+                        box = points.get(now["event_id"], opp) if now else None
+                        st = nba_star_back.plays(star, box=box) if box else None
+                    else:
+                        st = nba_star_back.plays(star, statuses=tonight["status"](opp))
+                    if st is True:
+                        picks.append((team, 72, f"Backing {team}: {nba_star_back.fact(opp, team, star, last, name_opp=False)} "
+                                                f"-- {RULE_BACKTEST.get(72, '')}."))
+                    elif st is None and prev:  # the injury report couldn't be read: keep the pick
+                        picks.append((team, 72, prev.get("detail", "")))
 
         # Rules 69-70: the team's last game had a spread within 3 and it covered
         # or missed by 20+ (closing line, data/raw/nba_lines.csv). Records within

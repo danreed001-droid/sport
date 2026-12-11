@@ -49,6 +49,7 @@ RULE_NAMES = {
     70: "Back a home team that missed the spread by 20+ in a close-spread game (within 3), now vs a worse-record team, with 0-2 days off (on trial)",
     68: "Back a team with 4+ days since its last game vs an opponent on 2, at home or as an underdog (on trial)",
     71: "Fade a home team in its first game back from a 3+ game road trip that ended 2+ time zones west, with 0-2 days off (on trial)",
+    72: "Back a team that lost its last game when the opponent's top scorer is back tonight after missing its last game(s) (on trial)",
     67: "Fade an Eastern home team in its first game back from a road game on the Pacific coast (3 time zones west) (on trial)",
     65: "Near pick'em (spread within 2.5): back the team facing an opponent that plays 60+ more minutes a game of players 6'4\" and under (on trial)",
 }
@@ -90,6 +91,7 @@ RULE_BACKTEST = {
     69: "65.4% ATS, 51-27 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 14-11; 2024-now 17-9; climbs 15+ 56.9% / 25+ 68.8% (first backtest)",
     70: "65.1% ATS, 28-15 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay, 0-2 days off); unseen 2018-19 + 2021-22: 13-7; 2024-now 6-2; any rest was 57.1% (28-21; 3+ days off 0-6, cut chosen after looking): below the bar in the 2026-12-06 audit, on trial",
     71: "62.0% ATS, 80-49 (2021-22 to 2025-26; 2018-19 not replayed); every season positive (2021-22 12-10); 2024-now 36-16; 3+ days off 9-10 left out",
+    72: "61.1% ATS, 240-153 (2018-19 and 2021-22 to 2025-26, who actually played); unseen 2018-19 + 2021-22: 73-44; 2024-now 78-52; every season positive; after the backed team's win 212-227 (left out)",
     68: "60.6% ATS, 109-71 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 40-33; 2024-now 31-16: below the bar in the 2026-12-06 audit, on trial",
     67: "67.9% ATS, 38-18 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 12-3; 2024-now 16-7; 2022-23 4-7",
     65: "70.2% ATS, 85-36 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay, spread within 2.5); unseen 2018-19 + 2021-22: 37-17; 2024-now 27-8; spreads of 3-3.5 (34-32) left out",

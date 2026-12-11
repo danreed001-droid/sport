@@ -1362,6 +1362,22 @@
           "against": false,
           "backfill": true,
           "result": "miss"
+        },
+        {
+          "weight": 1,
+          "live": "0-0",
+          "key": "star_back",
+          "name": "The star is back",
+          "team": "Detroit Pistons",
+          "says": "back",
+          "fact": "Toronto Raptors lost its last game (99-103 vs Washington Wizards), and Detroit Pistons' top scorer Cade Cunningham (25.8 a game) is back tonight after missing 1 game.",
+          "record": "153-240",
+          "pct": 38.9,
+          "leans": "Toronto Raptors",
+          "leanPct": 61.1,
+          "against": true,
+          "backfill": true,
+          "result": "miss"
         }
       ],
       "time": "7:30 PM ET",
@@ -1377,7 +1393,23 @@
         }
       ],
       "totalsCorrect": true,
-      "totalsReturn": 90.91
+      "totalsReturn": 90.91,
+      "statsFavors": "Toronto Raptors",
+      "statsRules": [
+        {
+          "rule": 72,
+          "name": "Back a team that lost its last game when the opponent's top scorer is back tonight after missing its last game(s) (on trial)",
+          "backtest": "61.1% ATS, 240-153 (2018-19 and 2021-22 to 2025-26, who actually played); unseen 2018-19 + 2021-22: 73-44; 2024-now 78-52; every season positive; after the backed team's win 212-227 (left out)",
+          "detail": "Backing Toronto Raptors: lost its last game (99-103 vs Washington Wizards), and Detroit Pistons' top scorer Cade Cunningham (25.8 a game) is back tonight after missing 1 game -- 61.1% ATS, 240-153 (2018-19 and 2021-22 to 2025-26, who actually played); unseen 2018-19 + 2021-22: 73-44; 2024-now 78-52; every season positive; after the backed team's win 212-227 (left out).",
+          "backfill": true
+        }
+      ],
+      "statsBackfill": true,
+      "statsCheck": "Rule 72: Backing Toronto Raptors: lost its last game (99-103 vs Washington Wizards), and Detroit Pistons' top scorer Cade Cunningham (25.8 a game) is back tonight after missing 1 game -- 61.1% ATS, 240-153 (2018-19 and 2021-22 to 2025-26, who actually played); unseen 2018-19 + 2021-22: 73-44; 2024-now 78-52; every season positive; after the backed team's win 212-227 (left out).",
+      "statsCorrect": true,
+      "statsReturn": 217.0,
+      "statsCover": true,
+      "statsSpreadReturn": 96.15
     },
     {
       "altCategoryTally": "1-2 (away-home)",

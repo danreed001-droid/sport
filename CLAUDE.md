@@ -91,7 +91,7 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   2019-20 bubble and 2020-21 empty-arena seasons left out; 2018-19 and
   2021-22 were never seen by the rules found on 2022-26), and 55%+ on those two
   unseen seasons alone. Active: NBA Stats 2, 9, 16, 17, 20, 21, 24, 28, 36,
-  37, 39, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 68, 69, 70, 71; NBA Totals 3, 6, 9, 10, 14, 16, 20, 21, 22, 23, 24. Retired rules are listed in `RETIRED` in each rules file;
+  37, 39, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 68, 69, 70, 71, 72; NBA Totals 3, 6, 9, 10, 14, 16, 20, 21, 22, 23, 24. Retired rules are listed in `RETIRED` in each rules file;
   their code stays but the scripts drop them, and numbers aren't reused.
   `data/raw/nba_lines.csv` dates for 2025-26 are the UTC date (a day late for
   evening games; 2026-27 rows are Eastern): backtests date games by ESPN's
@@ -293,8 +293,8 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   missing its last game(s): 462-384 (54.6%), and when the team being backed lost its
   last game 250-157 (61.4%, every season positive, halves 62/61, 2026-27 10-4; home
   and road, favorite and underdog 59-62%; after that team's win 48.3%; a returning #2
-  or #3 scorer 49-51%) -- found in the pair scan, so optimistic; not a rule yet (the
-  user's call). (2) A team that missed the spread 3+ straight vs an opponent whose last
+  or #3 scorer 49-51%) -- found in the pair scan, so optimistic; NBA Stats rule 72 and
+  the `star_back` storyline since the same day (below). (2) A team that missed the spread 3+ straight vs an opponent whose last
   game used 8 or fewer players for 10+ minutes: 240-158 (60.3%, 2018-19 23-24, the rest
   positive; 2026-27 10-2); + opponent's last game OT 61-31 (rule 66's family). (3)
   Already live: rest edge 2+ days at home 235-174, covered its last two by 15+
@@ -303,6 +303,41 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   since the last game 47.5% (937-1,036), 4 of the top 5 out 186-225. Last-3 unders by
   12+ a game covered 54.6% (568-472; no totals saved for 2023-25) and 57.7% as a
   favorite.
+  **Rule 72 / storyline "The star is back"** (2026-12-11, the user's call: "add the
+  star back fade as a storyline and NBA Stats rule"; one check, `lib/nba_star_back.py`,
+  feeds both, as lib/nfl_lucky_fav.py does for NFL): a team's top scorer (season points
+  a game, 5+ games, seen in the team's last 25 games; the team has 5+ such players)
+  missed its last game or more and plays tonight -> back the OTHER team when it lost
+  its last game (both teams 8+ games, any rest). Rule 72 (on trial) backs that team;
+  the storyline is about the star's team (story "back", record 153-240, so `against`,
+  weight 1). Record 240-153 (61.1%) on 2018-19 and 2021-22 to 2025-26, unseen 73-44,
+  2024-now 78-52, every season positive (2018-19 32-26 the low). "Plays tonight": the
+  replay used who actually played; live it's ESPN's injury report until tip-off (not
+  listed = plays; questionable / doubtful / day-to-day = nothing fires yet; Out = no),
+  then frozen (rule: the game's existing statsRules; storyline: its old entry once the
+  game isn't "pre"); a finished game uses the box score. A report that can't be read
+  keeps an existing rule-72 pick. Backfilled 2026-27 (`--backfill 72`,
+  `nba_storylines.py --only=star_back`): 17 games; rule 72 11-4 (14 new picks, 11-30
+  Hornets added to rule 44; 11-13 Hawks and 11-21 Bucks left alone, NBA Stats had the
+  other side), the storyline's fade 12-5. Backfills rewrite a slate through
+  store.write_doc (indent 2) and score_slate.py (scores become 119.0, new scoredAt):
+  put the file back in its layout (`sync_ledger.render` for the one-game-per-line
+  ones) and keep unchanged values as they were before committing.
+  Same deep dive, part two (the user's ask: who they played, home / road, how many
+  home or road games, travel for either side; 13,666 team-games): ATS is ~50% vs every
+  opponent record (vs .300-or-worse 52.5%, vs .700+ 52.3%, the middle 48-50%) and the
+  10+ cover rate 20-22% in each; by line the 10+ cover rate is highest for small
+  underdogs (road dog 1-4.5 25.8%, home 24.3%) and big favorites (23%), lowest for a
+  home underdog of 10+ (16.1%). Stands and trips: 4th straight home game 304-257
+  (54.2%, 10+ cover 25.7%) but 5th+ 205-240; road games 1-5+ of a trip 48-51%; first
+  home game after a 4+ game trip 47-48% (10+ miss 26%). Two opponent-schedule spots,
+  not added (cliffs, found after looking): opponent played 8+ of its last 10 on the
+  road -> back the team 197-142 (58.1%, halves 61/56, 2018-19 16-17, 2025-26 25-26;
+  exactly 7 of 10 is 49.6%); opponent's last 5 all at home -> back the team 257-192
+  (57.2%, halves 54/59, 2018-19 19-24; that opponent home again 110-71). Travel does
+  nothing: miles to tonight's game for either team 49-51% in every bucket to 2,000+,
+  time zones crossed 46-51%, miles in the last 7 days 49-51% except the team at 4,500+
+  175-204 (46.2%, 10+ miss 26.3%); a road team 1,000+ miles in on a back-to-back 29-40.
   Rule 67 (retired 2026-11-13, the day it was added, because 2022-23 was a
   losing season; code kept, in `RETIRED`; "jet lag homecoming") faded an Eastern home team in its
   first game back from a road game on the Pacific coast, 3 time zones west
