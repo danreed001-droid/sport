@@ -411,6 +411,12 @@ details.why{font-size:12px;color:var(--muted);}
 .nwh a{color:inherit;text-decoration:none;font-weight:650;} .nwh a:hover{text-decoration:underline;} .nwh{font-weight:650;line-height:1.3;}
 .nwd{color:var(--muted);font-size:12px;line-height:1.35;} .nwr .nwh{font-weight:500;} .nwboth .nwteam{margin-top:6px;}
 .nwnote{color:var(--muted);font-size:11px;margin:8px 0 2px;}
+.gpbox{margin:8px 0 2px;padding:8px 12px;border:1px solid var(--rule-2);border-radius:10px;background:var(--surface-2);font-size:12.5px;}
+.gpbox > summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;} .gpbox > summary b{font-weight:800;} .gpn{color:var(--muted);}
+.gpl{padding:6px 0;border-top:1px solid var(--rule-2);} .gpl:first-of-type{margin-top:6px;} .gph{margin-bottom:2px;} .gps{color:var(--ink-2, var(--ink));font-size:12px;padding-left:10px;}
+.gpall > summary{cursor:pointer;color:var(--muted);font-size:12px;padding:6px 0 2px;} .gptb{width:100%;min-width:0;border-collapse:collapse;font-size:12px;} .gptb th{text-align:right;color:var(--muted);font-weight:600;padding:3px 4px;} .gptb th:first-child{text-align:left;}
+.gptb td{text-align:right;padding:3px 4px;border-top:1px solid var(--rule-2);white-space:nowrap;} .gptb td:first-child{text-align:left;white-space:normal;} .gptb tr.gpf td{background:color-mix(in oklab, var(--accent, #888) 10%, transparent);font-weight:600;}
+.gpvw{display:inline-block;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:1px 6px;border-radius:6px;background:var(--loss);color:#fff;margin-right:2px;} .gps.gpk{font-weight:600;color:var(--ink);} .gpsc{overflow-x:auto;} @media (max-width:560px){.gptb{font-size:11px;} .gptb td,.gptb th{padding:3px 2px;} .gptb td:first-child{min-width:78px;} .gptb .muted{display:none;} .gptb td b{display:block;font-size:10px;} .gptb td:first-child{white-space:normal;}} .gpnote{color:var(--muted);font-size:11.5px;margin:6px 0 0;line-height:1.45;}
 .h2hbox{margin:8px 0 2px;padding:8px 12px;border:1px solid var(--rule-2);border-radius:10px;background:var(--surface-2);font-size:12.5px;}
 .h2hbox .h2hh{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;margin-bottom:4px;} .h2hbox .h2hh b:first-child{font-weight:800;}
 .h2hbox details > summary{cursor:pointer;color:var(--muted);font-size:12px;padding:4px 0;} .h2hg{display:grid;grid-template-columns:52px 1fr;gap:2px 10px;padding:5px 0;border-top:1px solid var(--rule-2);align-items:baseline;}
@@ -1731,6 +1737,52 @@ footer b{color:var(--ink);}
   // Headlines going into the game (scripts/archive_news.py: each team's ESPN news
   // feed, frozen at the last look before the game): stories tagged with both teams
   // first, then each team's, its latest game recap last. Context, not a pick.
+  // Wide stat gaps (the user's ask, 2026-12-11, after Pistons @ 76ers: a good 3-point defense
+  // vs a team that doesn't shoot many): DATA.gaps from stat_gaps in build_site.py
+  function gapBlock(sport, g){
+    var G = (DATA.gaps || {})[g.id]; if(!G || !G.s || !G.s.length) return '';
+    var n = G.n, ab = [teamAbbr(g.away), teamAbbr(g.home)];
+    var VB = {'3PA': ['takes', 'allows'], '3PM': ['makes', 'allows'], FTM: ['makes', 'allows'], AST: ['has', 'allows'], REB: ['has', 'allows'], OREB: ['has', 'allows'], TOV: ['commits', 'forces']};
+    var ord = function(k){ var v = k % 100; return k+(v >= 11 && v <= 13 ? 'th' : ['th','st','nd','rd','th','th','th','th','th','th'][k % 10]); };
+    var rkS = function(r){ var c = r <= n / 3 ? 'var(--win)' : r > 2 * n / 3 ? 'var(--loss)' : 'var(--muted)'; return '<b style="color:'+c+'">'+ord(r)+'</b>'; };
+    var side = function(x, me, op){   // me / op: 0 away, 1 home
+      var m = me ? x.home : x.away, o = op ? x.home : x.away, v = VB[x.k] || ['has', 'allows'];
+      return '<b>'+esc(ab[me])+'</b> '+v[0]+' '+m.off+' ('+rkS(m.offRk)+') vs <b>'+esc(ab[op])+'</b> '+v[1]+' '+o.def+' ('+rkS(o.defRk)+')';
+    };
+    var edge = function(x){
+      var aw = x.low ? x.net < 0 : x.net > 0, amt = Math.abs(x.net).toFixed(1);
+      return '<b>'+esc(ab[aw ? 0 : 1])+'</b> by about '+amt+(x.low ? ' fewer' : ' more')+' a game';
+    };
+    // a stat is wide when the edge between the teams is (flag), or when one team's own expected
+    // number is far from the league's (fa / fh: its offense vs the other's defense)
+    var top = function(x){ return Math.max(x.flag ? Math.abs(x.z) : 0, x.fa ? Math.abs(x.za) : 0, x.fh ? Math.abs(x.zh) : 0); };
+    var F = G.s.filter(function(x){ return x.flag || x.fa || x.fh; }).sort(function(a, b){ return top(b) - top(a); });
+    var oneS = function(x, me){
+      var e = me ? x.eh : x.ea, d = e - x.lg, hi = d > 0;
+      return '<b>'+esc(ab[me])+'</b> expected about '+e.toFixed(1)+', '+Math.abs(d).toFixed(1)+(hi ? ' above' : ' below')+' the league’s '+x.lg.toFixed(1)+((x.low ? !hi : hi) ? ' (good for it)' : ' (bad for it)');
+    };
+    var lines = F.map(function(x){
+      var hd = [];
+      if(x.flag) hd.push(edge(x));
+      if(x.fa) hd.push(oneS(x, 0));
+      if(x.fh) hd.push(oneS(x, 1));
+      // 2+ SD "very wide" (the user's question, 2026-12-11: about a third as many; went the
+      // expected way a bit more often, 3-point attempts 19 of 21 one-sided, still no ATS edge)
+      return '<div class="gpl"><div class="gph">'+(top(x) >= 2 ? '<span class="gpvw">very wide</span> ' : '')+'<b>'+esc(x.label.charAt(0).toUpperCase()+x.label.slice(1))+'</b> · '+hd.join(' · ')+'</div>'
+        + '<div class="gps'+(x.fa && !x.fh ? ' gpk' : '')+'">'+side(x, 0, 1)+'</div><div class="gps'+(x.fh && !x.fa ? ' gpk' : '')+'">'+side(x, 1, 0)+'</div></div>';
+    }).join('');
+    var tbl = '<table class="gptb"><thead><tr><th></th><th>'+esc(ab[0])+'</th><th>allows</th><th>'+esc(ab[1])+'</th><th>allows</th><th>edge</th></tr></thead><tbody>'
+      + G.s.map(function(x){
+          var aw = x.low ? x.net < 0 : x.net > 0;
+          return '<tr'+(x.flag || x.fa || x.fh ? ' class="gpf"' : '')+'><td>'+esc(x.label)+(x.low ? ' <span class="muted">(fewer is better)</span>' : '')+'</td>'
+            + '<td>'+x.away.off+' '+rkS(x.away.offRk)+'</td><td>'+x.away.def+' '+rkS(x.away.defRk)+'</td>'
+            + '<td>'+x.home.off+' '+rkS(x.home.offRk)+'</td><td>'+x.home.def+' '+rkS(x.home.defRk)+'</td>'
+            + '<td>'+(Math.abs(x.net) < 0.05 ? 'even' : esc(ab[aw ? 0 : 1])+' '+Math.abs(x.net).toFixed(1))+'</td></tr>';
+        }).join('')+'</tbody></table>';
+    var note = '<p class="gpnote">Each team’s averages this season: what it '+'makes and what it allows a game, ranked among '+n+' teams'+(sport === 'ncaab' ? ' with 6+ saved games (teams that have been on our slates)' : '')+' (1st = best; for turnovers, fewest committed / most forced). Edge = (its average + what the opponent allows) / 2 for each team, one minus the other. Wide = 1.5+ standard deviations of that edge over every pairing of teams, or of one team\u2019s own expected number vs the league (a weak offense into a strong defense, or the other way round); very wide = 2+, about a third as many (3-point attempts went that way 19 of 21 one-sided, but still no edge against the spread: 64-72). In NBA games this season, gaps that wide mostly showed up in the game (3-point attempts 48 of 54 one-sided; 3s made only 38 of 57, since shooting % swings), but the team they helped was 189-204 against the spread (the edge between the teams 98-108): the line already has it. Context, not a pick.</p>';
+    return '<details class="gpbox"'+(F.length ? ' open' : '')+'><summary><b>↕ Stat gaps</b><span class="gpn">'+(F.length ? F.length+' wide: '+F.map(function(x){ return esc(x.label)+(top(x) >= 2 ? ' (very)' : ''); }).join(', ') : 'no wide gaps')+'</span></summary>'
+      + lines + '<details class="gpall"><summary>All '+G.s.length+' stats</summary><div class="gpsc">'+tbl+'</div></details>' + note + '</details>';
+  }
   function newsBlock(sport, g){
     var N = (DATA.news || {})[g.id]; if(!N) return '';
     var A = N.away || [], H = N.home || [];
@@ -3536,6 +3588,7 @@ footer b{color:var(--ink);}
       + leanMeter(sport, g)
       + lineMoveRow(sport, g)
       + h2hBlock(sport, g)
+      + gapBlock(sport, g)
       + newsBlock(sport, g)
       + starterAlert(sport, g)
       + '<div class="models">'+models+'</div>'+pieRow(sport, g)+dvpBlock(sport, g)+dvpNflBlock(sport, g)+tsBlock(sport, g)+atsTrend(sport, g)+injuryWatch(g)+vetoLine(g)+storyBlock(g, sport)
@@ -3579,7 +3632,7 @@ footer b{color:var(--ink);}
   }
   // ---- slate date picker: past slates (slates/<date>.json) shown view-only ----
   var LATEST = null, VIEW_PAST = false;
-  var SLATE_KEYS = ['slate','myPicks','myTotals','myProps','myScores','atsTrend','ouTrend','atsNext','pdCandles','h2h','news','rosters','dvp','dvpNfl','dvpNcaab','dvpCfb','teamStr','succ'];
+  var SLATE_KEYS = ['slate','myPicks','myTotals','myProps','myScores','atsTrend','ouTrend','atsNext','pdCandles','h2h','news','rosters','dvp','dvpNfl','dvpNcaab','dvpCfb','teamStr','succ','gaps'];
   function slateDateLabel(d){ return new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric',timeZone:'UTC'}); }
   function slatePicker(){
     var cur = DATA.slate.date, latest = LATEST ? LATEST.slate.date : cur, short = function(d){ return new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'}); };

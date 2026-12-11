@@ -996,6 +996,104 @@ def success_rates(slate_date, slate_sports):
     return out
 
 
+# Wide stat gaps (the user's ask, 2026-12-11, after Pistons @ 76ers: "Detroit is a good 3
+# defender, the Sixers don't shoot much -- where there's a wide gap like that, point it out")
+GAP_STATS = [   # key, label, value from a team_box basketball row, lower is better for the team
+    ("3PA", "3-point attempts", lambda a: a[6][3], False),
+    ("3PM", "3s made", lambda a: a[6][2], False),
+    ("FTM", "free throws made", lambda a: a[6][0], False),
+    ("AST", "assists", lambda a: a[7][0], False),
+    ("REB", "rebounds", lambda a: a[0], False),
+    ("OREB", "offensive rebounds", lambda a: a[4][2], False),
+    ("TOV", "turnovers", lambda a: a[1], True),
+]
+GAP_MIN_G = 6      # games for a team to be ranked / compared
+GAP_Z = 1.5        # flag a gap this many standard deviations of all matchups' gaps
+
+
+def stat_gaps(slate_date, slate_sports):
+    """{game id: {"n": teams ranked, "s": [{"k", "label", "low", "z", "net" (expected
+    away - home a game), "flag", "lg" (league), "ea"/"eh" (each team's expected), "za"/"zh",
+    "fa"/"fh" (one team's expected far from the league on its own: its offense vs the
+    other's defense), "away"/"home": {"off", "offRk", "def", "defRk"}}]}} for
+    NBA / NCAAB slate games: each team's averages this season before the slate (what it
+    makes and what it allows, from data/raw/team_box/<sport>.json), the game's expected
+    count for each team = (its average + what the opponent allows) / 2, and the gap
+    between the two in standard deviations of that gap over every pairing of ranked
+    teams ("z"; "flag" at GAP_Z+). Ranks: 1 = best (makes most, allows fewest; for
+    turnovers commits fewest, forces most). Context, not a pick: in NBA games this
+    season, the side a 1.5-SD gap favored was 98-108 ATS over all seven stats."""
+    import statistics as _st
+    out = {}
+    for sport in ("nba", "ncaab"):
+        today = (slate_sports.get(sport) or {}).get("games") or []
+        if not today or not slate_date:
+            continue
+        _yards_turnovers(sport, "", "", "")   # loads _TEAM_BOX[sport]
+        TB = _TEAM_BOX.get(sport) or {}
+        start = H2H_START.get(sport, "")
+        T = {}
+        for d, rows in _sched_rows(sport):
+            if not (start <= d < slate_date):
+                continue
+            for r in rows:
+                if len(r) < 7 or r[5] is None:
+                    continue
+                e = TB.get(str(r[4])) or {}
+                a, h = e.get(r[0]), e.get(r[1])
+                if not (isinstance(a, list) and isinstance(h, list) and len(a) > 7 and len(h) > 7):
+                    continue
+                try:
+                    va = [f(a) for _, _, f, _ in GAP_STATS]
+                    vh = [f(h) for _, _, f, _ in GAP_STATS]
+                except (IndexError, TypeError):
+                    continue
+                if None in va or None in vh:
+                    continue
+                for nm, me, op in ((r[0], va, vh), (r[1], vh, va)):
+                    t = T.setdefault(nm, {"g": 0, "o": [0.0] * len(GAP_STATS), "d": [0.0] * len(GAP_STATS)})
+                    t["g"] += 1
+                    for i in range(len(GAP_STATS)):
+                        t["o"][i] += me[i]
+                        t["d"][i] += op[i]
+        ranked = [n for n, t in T.items() if t["g"] >= GAP_MIN_G]
+        if len(ranked) < 4:
+            continue
+        avg = {n: ([v / T[n]["g"] for v in T[n]["o"]], [v / T[n]["g"] for v in T[n]["d"]]) for n in ranked}
+        rk = {}
+        for i, (_, _, _, low) in enumerate(GAP_STATS):
+            for side, rev in ((0, not low), (1, low)):   # offense: most first (turnovers fewest); defense: fewest allowed first
+                for j, n in enumerate(sorted(ranked, key=lambda n: avg[n][side][i], reverse=rev)):
+                    rk[(n, side, i)] = j + 1
+        sd, one = [], []
+        for i in range(len(GAP_STATS)):
+            gaps = [(avg[x][0][i] + avg[y][1][i]) / 2 - (avg[y][0][i] + avg[x][1][i]) / 2
+                    for x in ranked for y in ranked if x < y]
+            sd.append(_st.pstdev(gaps) or 1.0)
+            # one side alone (2026-12-11, the user's example: the 76ers' 3s, 25th, vs Detroit's
+            # 3-point defense, 2nd): a team's expected count vs every opponent, mean and SD
+            ex = [(avg[x][0][i] + avg[y][1][i]) / 2 for x in ranked for y in ranked if x != y]
+            one.append((_st.mean(ex), _st.pstdev(ex) or 1.0))
+        for g in today:
+            names = resolve_teams(sport, slate_date, g.get("away"), g.get("home"))
+            if not all(n in avg for n in names):
+                continue
+            A, H = names
+            rows_ = []
+            for i, (k, label, _, low) in enumerate(GAP_STATS):
+                ea, eh = (avg[A][0][i] + avg[H][1][i]) / 2, (avg[H][0][i] + avg[A][1][i]) / 2
+                net = ea - eh
+                z = net / sd[i]
+                za, zh = (ea - one[i][0]) / one[i][1], (eh - one[i][0]) / one[i][1]
+                rows_.append({"k": k, "label": label, "low": low, "net": round(net, 1), "z": round(z, 2),
+                              "lg": round(one[i][0], 1), "ea": round(ea, 1), "eh": round(eh, 1), "za": round(za, 2), "zh": round(zh, 2),
+                              "flag": abs(z) >= GAP_Z, "fa": abs(za) >= GAP_Z, "fh": abs(zh) >= GAP_Z,
+                              "away": {"off": round(avg[A][0][i], 1), "offRk": rk[(A, 0, i)], "def": round(avg[A][1][i], 1), "defRk": rk[(A, 1, i)]},
+                              "home": {"off": round(avg[H][0][i], 1), "offRk": rk[(H, 0, i)], "def": round(avg[H][1][i], 1), "defRk": rk[(H, 1, i)]}})
+            out[g["id"]] = {"n": len(ranked), "s": rows_}
+    return out
+
+
 def game_news(slate_date, slate_sports):
     """{game id: {"away": [item...], "home": [item...]}}: each team's ESPN headlines
     going into the game (scripts/archive_news.py, data/raw/news/<sport>/<date>.json;
@@ -1353,6 +1451,7 @@ def slate_payload(all_docs, mypicks, slate_date, with_rosters=True):
         "dvpCfb": nfl_dvp.for_slate(slate_date, [(g["id"], g.get("away"), g.get("home"))
                                                  for g in (slate.get("sports") or {}).get("cfb", {}).get("games", [])], "cfb"),
         "succ": success_rates(slate.get("date"), slate.get("sports") or {}),
+        "gaps": stat_gaps(slate.get("date"), slate.get("sports") or {}),
         "teamStr": {sp: team_strength.for_slate(slate_date, [(g["id"], g.get("away"), g.get("home"))
                                                              for g in (slate.get("sports") or {}).get(sp, {}).get("games", [])], sp,
                                                 {g["id"]: g.get("injuries") for g in (slate.get("sports") or {}).get(sp, {}).get("games", [])},
@@ -1594,6 +1693,7 @@ def build():
         "dvpCfb": cur["dvpCfb"],
         "teamStr": cur["teamStr"],
         "succ": cur["succ"],
+        "gaps": cur["gaps"],
         "slateDates": past_slate_dates(all_docs, slate_date),
         "storyVetoFrom": STORY_VETO_FROM,
         "storyVetoRemoved": STORY_VETO_REMOVED,

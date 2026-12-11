@@ -665,6 +665,22 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   (`_assists` in build_site.py, shaped like row[12] with only its first stat) and
   `pdCandles[sport]._lga` ({n, a, aq}); team_box's 8th item adds [assisted baskets
   by period] (re-fetched once). NBA averages 26.3 assists a team-game.
+  **Stat gaps** (2026-12-11, the user's ask after Pistons @ 76ers: "Detroit is a good
+  3 defender, the Sixers don't shoot much -- where there's a wide gap like that, point
+  it out"): a "↕ Stat gaps" box on NBA / NCAAB cards under the head-to-head
+  (`gapBlock` in site/index.html, `gaps` in slate payloads / SLATE_KEYS from
+  `stat_gaps` in build_site.py). Seven stats (`GAP_STATS`: 3PA, 3PM, FTM, AST, REB,
+  OREB, TOV) from team_box this season before the slate: each team's average made and
+  allowed, ranked (1st = best; turnovers fewest committed / most forced; teams with
+  `GAP_MIN_G` 6+ games, NCAAB over saved games). Each team's expected = (its average +
+  what the opponent allows) / 2. Wide (`GAP_Z` 1.5 SD) when the edge between the teams
+  is, or when one team's own expected is far from the league (a weak offense into a
+  strong defense: the 76ers' 3s, 25th, vs Detroit's 2nd, 1.8 SD); 2+ SD is tagged
+  "very wide" (the user asked about 2: about a third as many). Open when something is
+  wide; the full table folds. Test, NBA this season (scratchpad gaps/): wide gaps
+  mostly showed up in the game (one-sided 3PA 48 of 54, 3PM 38 of 57, AST 42 of 54;
+  at 2 SD 3PA 19 of 21) but ATS the side helped went 189-204 one-sided, 98-108 on the
+  edge (2 SD 64-72): context, not a pick.
   Team colors too close to the page background (`needsOutline`: contrast under
   2.6:1, e.g. the Nets' black on the dark theme) get a light outline on the line
   and dots (`.lnhalo`, `circle.lnol`), and their labels use the ink color
