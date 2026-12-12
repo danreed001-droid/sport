@@ -2,7 +2,7 @@
   "date": "2026-12-11",
   "weekday": "Friday",
   "sport": "ncaab",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-11T16:17:08Z",
   "games": [
     {
@@ -28,7 +28,7 @@
       "awayMoneyline": -133,
       "awayPDpg": 10.15,
       "awayRank": 17,
-      "awayScore": null,
+      "awayScore": 63.0,
       "awaySpread": -2.5,
       "awaySpreadOdds": 100,
       "confidence": "skip",
@@ -40,7 +40,7 @@
       "homeMoneyline": 133,
       "homePDpg": 4.5,
       "homeRank": null,
-      "homeScore": null,
+      "homeScore": 90.0,
       "homeSpread": 2.5,
       "homeSpreadOdds": 100,
       "lineMove": {
@@ -91,7 +91,8 @@
           "says": "fade",
           "team": "Tennessee Volunteers",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         },
         {
           "against": false,
@@ -106,10 +107,12 @@
           "says": "fade",
           "team": "Tennessee Volunteers",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         }
       ],
       "time": "8:00 PM ET"
     }
-  ]
+  ],
+  "scoredAt": "2026-12-12T03:25:04.022476+00:00"
 }
