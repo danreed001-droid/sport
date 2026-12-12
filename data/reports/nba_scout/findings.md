@@ -260,3 +260,36 @@ by 1-5", which the older rows have):
 
 None holds on the older seasons. Fading a favorite's narrow win has been good since 2024-25 (the
 Close call storyline's ground) but was even before.
+
+### Starting from the 10+ covers: what was common, then tested (the user's ask)
+
+All 1,052 team-games that covered by 10+ (2024-25 to 2026-12-11), and for each: its last game's
+scout report (the written labels and the numbers, top / bottom 15%, both teams), the situation
+each team was in during its last game (home or road, favored or underdog, back-to-back, the record
+of that game's opponent), and tonight's situation. 400 single things, 300 pairs, 300 triples
+ranked by how often they showed up before a 10+ cover.
+
+The most common things are common everywhere: "the opponent was favored last game" was there
+before 53% of 10+ covers, 49% of all games and 50% of 10+ misses; "tonight's underdog" 52 / 50 /
+48%; every one of the top 25 singles bet 49-51% ATS. So the useful list is the common things
+(10%+ of 10+ covers) that showed up more before covers than in games overall:
+
+| Common before 10+ covers | Covers / all / misses | ATS, scout seasons | ATS, 2018-19 and 2021-22 to 2023-24 |
+|---|---|---|---|
+| Held its last opponent to 1.0 points per possession or less | 17 / 15 / 13% | 401-321 (55.5%) | proxy, bottom-15% points allowed: 938-879 (51.6%) |
+| Won its last game by 16+ | 18 / 16 / 15% | 414-351 (54.1%) | (won by 20+ checked earlier: ~50%) |
+| Opponent was favored last game and missed the spread | 29 / 25 / 23% (pair) | 635-577 (52.4%) | 1,044-1,065 (49.5%) |
+| ... and tonight the team is the underdog | 19 / 16 / 14% | 427-364 (54.0%) | 648-665 (49.4%) |
+| ... and the team was at home last game | 16 / 12 / 10% | 342-281 (54.9%) | 524-530 (49.7%) |
+| Opponent favored and on the road last game, team at home last game | 14 / 11 / 9% | 282-239 (54.1%) | 405-429 (48.6%) |
+| Opponent favored and on the road last game, team the underdog tonight | 16 / 13 / 13% | 341-301 (53.1%) | 502-537 (48.3%) |
+| Opponent on the road last game vs a worse record, team the underdog tonight | 14 / 11 / 11% | 295-250 (54.1%) | 446-470 (48.7%) |
+| Last game: offensive rebound edge 6+ | 20 / 16 / 17% | 417-372 (52.9%) | (no scout data) |
+| Last game: 9+ more shots than the opponent | 21 / 17 / 17% | 442-394 (52.9%) | (no scout data) |
+
+One theme ran through the most over-represented combinations of 2024-26: a team getting points
+tonight against an opponent that was favored last game and didn't cover, often on the road. It
+was positive in all three scout seasons, but even on the four seasons before (48-50%), so it's
+how 2024-26 went, not something the line misses. The scout-only facts (points per possession
+allowed, offensive rebounds, extra shots) can't be checked further back without fetching older
+seasons' game data. Nothing added. Script: scratchpad scout/pat/common.py.
