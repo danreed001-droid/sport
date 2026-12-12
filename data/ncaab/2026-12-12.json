@@ -35,7 +35,7 @@
       "awayMoneyline": 2700,
       "awayPDpg": 4.7,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 77.0,
       "awaySpread": 23.5,
       "awaySpreadOdds": -110,
       "confidence": "lean",
@@ -47,7 +47,7 @@
       "homeMoneyline": -7800,
       "homePDpg": 12.8,
       "homeRank": 9,
-      "homeScore": null,
+      "homeScore": 92.0,
       "homeSpread": -23.5,
       "homeSpreadOdds": -110,
       "lineMove": {
@@ -73,9 +73,9 @@
       },
       "offGap": 43.96,
       "pick": "Florida Gators",
-      "pickCover": null,
+      "pickCover": false,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "statLines": [
@@ -84,7 +84,14 @@
         "Neutral-site game at Kia Center, Orlando; Florida (8-2) is the designated home team, Georgia Tech is 7-4",
         "No multi-player injury cluster verified for either side"
       ],
-      "time": "12:00 PM ET"
+      "time": "12:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "0-1",
@@ -109,7 +116,7 @@
       "awayMoneyline": 670,
       "awayPDpg": 8.6,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 80.0,
       "awaySpread": 12.5,
       "awaySpreadOdds": -105,
       "confidence": "skip",
@@ -121,7 +128,7 @@
       "homeMoneyline": -950,
       "homePDpg": 20.4,
       "homeRank": 15,
-      "homeScore": null,
+      "homeScore": 82.0,
       "homeSpread": -12.5,
       "homeSpreadOdds": -115,
       "lineMove": {
@@ -158,7 +165,12 @@
         "UCF 7-3, Indiana 11-0",
         "No multi-player injury cluster verified for either side"
       ],
-      "time": "12:00 PM ET"
+      "time": "12:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "0-1",
@@ -646,17 +658,6 @@
       "homeSpread": 3.5,
       "homeSpreadOdds": -107,
       "lineMove": {
-        "checked": "2026-12-12T17:18:35+00:00",
-        "ml": {
-          "away": [
-            -251.0,
-            -165.0
-          ],
-          "home": [
-            204.0,
-            136.0
-          ]
-        },
         "spread": [
           5.5,
           3.5
@@ -664,7 +665,18 @@
         "total": [
           172.5,
           175.5
-        ]
+        ],
+        "ml": {
+          "home": [
+            204.0,
+            128.0
+          ],
+          "away": [
+            -251.0,
+            -155.0
+          ]
+        },
+        "checked": "2026-12-12T19:43:35+00:00"
       },
       "offGap": 0.27,
       "pick": null,
@@ -778,14 +790,14 @@
         "ml": {
           "home": [
             107.0,
-            124.0
+            120.0
           ],
           "away": [
             -129.0,
-            -150.0
+            -145.0
           ]
         },
-        "checked": "2026-12-12T18:13:57+00:00"
+        "checked": "2026-12-12T19:43:35+00:00"
       },
       "offGap": 7.42,
       "pick": null,
@@ -1098,7 +1110,7 @@
       "lineMove": {
         "spread": [
           1.5,
-          -4.5
+          -5.5
         ],
         "total": [
           149.5,
@@ -1114,7 +1126,7 @@
             164.0
           ]
         },
-        "checked": "2026-12-12T19:09:34+00:00"
+        "checked": "2026-12-12T19:43:35+00:00"
       },
       "offGap": 3.57,
       "pick": null,
@@ -1237,9 +1249,9 @@
       "awaySpreadOdds": -104,
       "confidence": "solid",
       "correct": null,
-      "gameTotal": 172.5,
-      "gameTotalOverOdds": -105,
-      "gameTotalUnderOdds": -115,
+      "gameTotal": 171.5,
+      "gameTotalOverOdds": -115,
+      "gameTotalUnderOdds": -105,
       "home": "Utah State Aggies",
       "homeMoneyline": null,
       "homePDpg": 26.5,
@@ -1254,7 +1266,7 @@
         ],
         "total": [
           171.5,
-          172.5
+          171.5
         ],
         "ml": {
           "away": [
@@ -1262,7 +1274,7 @@
             5400.0
           ]
         },
-        "checked": "2026-12-12T18:13:58+00:00"
+        "checked": "2026-12-12T19:43:35+00:00"
       },
       "offGap": 48.08,
       "pick": "Utah State Aggies",

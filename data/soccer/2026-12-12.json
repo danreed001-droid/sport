@@ -252,14 +252,14 @@
     {
       "altCategoryTally": "Home 4 \u2013 Draw 0 \u2013 Away 0",
       "altConfidence": "lean",
-      "altCorrect": null,
+      "altCorrect": false,
       "altPick": "Manchester City",
       "altReasons": [
         "Scoring margin: favors Home \u2014 City blended GD/g +0.91 vs Chelsea +0.19",
         "Injuries/Lineup (weighted x2 \u2014 multi-player cluster): favors Home \u2014 Chelsea missing four defenders (Reece James, Anselmino, Hato, Lacroix) with City at full strength",
         "Motivation/Spot: favors Home \u2014 City (2nd) in the title race vs mid-table Chelsea (7th, 3 losses in last 5)"
       ],
-      "altReturn": null,
+      "altReturn": -100.0,
       "attackGap": 0.63,
       "away": "Chelsea",
       "awayDrawRate": 0.071,
@@ -267,12 +267,12 @@
       "awayGK": "Emiliano Mart\u00ednez",
       "awayKeeperSavePct": null,
       "awayMoneyline": 400,
-      "awayScore": null,
+      "awayScore": 3.0,
       "awayStriker": "Cole Palmer",
       "awayXGpg": -0.04,
       "competition": "English Premier League",
       "confidence": "lean",
-      "correct": null,
+      "correct": false,
       "drawMoneyline": 320,
       "gameTotal": 3.5,
       "gameTotalOverOdds": 125,
@@ -283,7 +283,7 @@
       "homeGK": "Gianluigi Donnarumma",
       "homeKeeperSavePct": null,
       "homeMoneyline": -154,
-      "homeScore": null,
+      "homeScore": 3.0,
       "homeStriker": "Erling Haaland",
       "homeXGpg": 0.59,
       "lineMove": {
@@ -312,7 +312,7 @@
         ]
       },
       "pick": "Manchester City",
-      "pickReturn": null,
+      "pickReturn": -100.0,
       "result": null,
       "skipped": false,
       "statLines": [
@@ -320,7 +320,16 @@
         "xG/g (net) +0.59 vs -0.04",
         "Chelsea missing four defenders: Reece James, Anselmino, Hato, Lacroix"
       ],
-      "time": "5:30 PM GMT"
+      "time": "5:30 PM GMT",
+      "final": true,
+      "gradedFields": [
+        "altCorrect",
+        "altReturn",
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickReturn"
+      ]
     },
     {
       "altCategoryTally": "Home 2 \u2013 Draw 0 \u2013 Away 2",
@@ -472,7 +481,7 @@
       "awayGK": "Joan Garc\u00eda",
       "awayKeeperSavePct": null,
       "awayMoneyline": -800,
-      "awayScore": null,
+      "awayScore": 6.0,
       "awayStriker": "Raphinha",
       "awayXGpg": 2.15,
       "competition": "Spain's La Liga",
@@ -488,7 +497,7 @@
       "homeGK": "Alfonso Herrero (unconfirmed)",
       "homeKeeperSavePct": null,
       "homeMoneyline": 2000,
-      "homeScore": null,
+      "homeScore": 0.0,
       "homeStriker": "Adri\u00e1n Ni\u00f1o",
       "homeXGpg": -0.86,
       "lineMove": {
@@ -525,7 +534,12 @@
         "xG/g (net) -0.86 vs +2.15",
         "Barcelona missing Lamine Yamal, Pedri, de Jong, Christensen; M\u00e1laga winless in 5"
       ],
-      "time": "5:30 PM CET"
+      "time": "5:30 PM CET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "Home 3 \u2013 Draw 0 \u2013 Away 0",
@@ -765,7 +779,7 @@
     {
       "altCategoryTally": "Home 1 \u2013 Draw 0 \u2013 Away 5",
       "altConfidence": "lean",
-      "altCorrect": null,
+      "altCorrect": false,
       "altPick": "Eintracht Frankfurt",
       "altReasons": [
         "Scoring margin: favors Away \u2014 Frankfurt blended GD/g -0.18 vs Gladbach -0.83",
@@ -774,7 +788,7 @@
         "Matchup splits: favors Away \u2014 Frankfurt won the last meeting 3-0",
         "Motivation/Spot: favors Home \u2014 Gladbach sit bottom of the table fighting relegation"
       ],
-      "altReturn": null,
+      "altReturn": -100.0,
       "attackGap": 0.58,
       "away": "Eintracht Frankfurt",
       "awayDrawRate": 0.333,
@@ -782,12 +796,12 @@
       "awayGK": "Atubolu",
       "awayKeeperSavePct": null,
       "awayMoneyline": 124,
-      "awayScore": null,
+      "awayScore": 2.0,
       "awayStriker": "Jonathan Burkardt",
       "awayXGpg": -0.15,
       "competition": "Germany's Bundesliga",
       "confidence": "lean",
-      "correct": null,
+      "correct": false,
       "drawMoneyline": 295,
       "gameTotal": 3.5,
       "gameTotalOverOdds": -130,
@@ -798,7 +812,7 @@
       "homeGK": "Batz",
       "homeKeeperSavePct": null,
       "homeMoneyline": 193,
-      "homeScore": null,
+      "homeScore": 2.0,
       "homeStriker": "Machino",
       "homeXGpg": -0.73,
       "lineMove": {
@@ -827,7 +841,7 @@
         ]
       },
       "pick": "Eintracht Frankfurt",
-      "pickReturn": null,
+      "pickReturn": -100.0,
       "result": null,
       "skipped": false,
       "statLines": [
@@ -835,7 +849,16 @@
         "xG/g (net) -0.73 vs -0.15",
         "Gladbach winless in 4 of last 5 and bottom of the table; Frankfurt unbeaten in 5"
       ],
-      "time": "5:30 PM CET"
+      "time": "5:30 PM CET",
+      "final": true,
+      "gradedFields": [
+        "altCorrect",
+        "altReturn",
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickReturn"
+      ]
     },
     {
       "altCategoryTally": "Home 2 \u2013 Draw 0 \u2013 Away 1",
@@ -1050,8 +1073,8 @@
       "correct": null,
       "drawMoneyline": 295,
       "gameTotal": 2.5,
-      "gameTotalOverOdds": -130,
-      "gameTotalUnderOdds": 100,
+      "gameTotalOverOdds": -120,
+      "gameTotalUnderOdds": -105,
       "home": "Como 1907",
       "homeDrawRate": 0.143,
       "homeGDpg": 0.866,
@@ -1073,7 +1096,7 @@
         "ml": {
           "home": [
             -200.0,
-            -165.0
+            -160.0
           ],
           "away": [
             425.0,
@@ -1081,10 +1104,10 @@
           ],
           "draw": [
             300.0,
-            275.0
+            270.0
           ]
         },
-        "checked": "2026-12-12T19:09:34+00:00"
+        "checked": "2026-12-12T19:43:36+00:00"
       },
       "pick": null,
       "pickReturn": null,
@@ -1226,18 +1249,18 @@
         "ml": {
           "home": [
             310.0,
-            310.0
+            320.0
           ],
           "away": [
             -130.0,
-            -110.0
+            -115.0
           ],
           "draw": [
             275.0,
-            260.0
+            265.0
           ]
         },
-        "checked": "2026-12-12T19:09:34+00:00"
+        "checked": "2026-12-12T19:43:36+00:00"
       },
       "pick": null,
       "pickReturn": null,
@@ -1352,7 +1375,7 @@
       "correct": null,
       "drawMoneyline": 226,
       "gameTotal": 2.5,
-      "gameTotalOverOdds": 100,
+      "gameTotalOverOdds": 105,
       "gameTotalUnderOdds": -130,
       "home": "Le Havre",
       "homeDrawRate": 0.154,
@@ -1375,7 +1398,7 @@
         "ml": {
           "home": [
             145.0,
-            175.0
+            180.0
           ],
           "away": [
             170.0,
@@ -1383,10 +1406,10 @@
           ],
           "draw": [
             245.0,
-            230.0
+            225.0
           ]
         },
-        "checked": "2026-12-12T18:13:58+00:00"
+        "checked": "2026-12-12T19:43:37+00:00"
       },
       "pick": null,
       "pickReturn": null,
@@ -1426,7 +1449,7 @@
       "correct": null,
       "drawMoneyline": 270,
       "gameTotal": 2.5,
-      "gameTotalOverOdds": -150,
+      "gameTotalOverOdds": -145,
       "gameTotalUnderOdds": 115,
       "home": "Nice",
       "homeDrawRate": 0.154,
@@ -1449,18 +1472,18 @@
         "ml": {
           "home": [
             135.0,
-            140.0
+            145.0
           ],
           "away": [
             180.0,
-            185.0
+            175.0
           ],
           "draw": [
             245.0,
-            260.0
+            255.0
           ]
         },
-        "checked": "2026-12-12T19:09:34+00:00"
+        "checked": "2026-12-12T19:43:37+00:00"
       },
       "pick": null,
       "pickReturn": null,
