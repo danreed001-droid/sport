@@ -130,3 +130,27 @@ The "best" ones read like stories (a team that won by 16+ while its opponent's t
 tonight 144-90 in the two seasons, then 5-4; a 7+ favorite that scored under a point a
 possession last game 61-29, then 5-9), but as a group they're what luck gives. Nothing added.
 Scripts: scratchpad scout/pat/ (profile.py, buckets.py, combo.py, combo2.py), not in the repo.
+
+### Three at a time (the user's follow-up: "check multiple combos")
+
+Every set of three from the same 234 flags (200 last-game facts for both teams and the 34
+situations): 2.1 million combinations. Bar: 30+ games and 58%+ against the spread in **both**
+2024-25 and 2025-26. Luck from 100 runs of the same game-level shuffle.
+
+- **5,733 passed vs 4,168 by luck** (95th percentile 5,226; none of the 100 shuffles reached
+  5,733). So across those two seasons, three-way spots did beat luck as a group.
+- **But they didn't carry to this season.** Counted together (they overlap, so this is a rough
+  read), they went **22,893-25,012 (47.8%)** on 2026-27. The 369 with 150+ games went
+  2,867-3,251 (46.9%). Of the 1,982 with 10+ games this season, 987 were under 50%.
+- What they're built from: the most common pieces were "the team's last game was not close
+  late" and "the opponent's last game was close late" (620 and 614 of them; the one fact that
+  had held in the single-fact check), then "won its last game by 16+" (393; 2026-27
+  1,386-1,910) and "covered by 13.5+" (358; 1,530-2,230). Backing a team off a big win or
+  cover worked in 2024-25 and 2025-26 and has flipped this season. The close-late pieces were
+  about even this season (2,543-2,983 and 3,309-3,396).
+- Best-looking by the two seasons (150+ games): last game 45+ threes tried, favorite tonight,
+  opponent's top scorer out: 47-23 and 57-24, then 5-7. Not close late last game, opponent had
+  2 or fewer blocks last game, better record: 44-18 and 56-32, then 3-2.
+
+Nothing added. Three-way combinations add many more chances to fit two seasons, and the ones
+that fit didn't hold on the games they hadn't seen. Script: scratchpad scout/pat/triple.py.

@@ -815,6 +815,10 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   those situations are priced (10+ cover / miss rates within a point or two), and every
   last-game fact x 34 situations (7,034 combinations) was at luck (58%+ in both 2024-25 and
   2025-26: 28 vs 24 by chance; those went 201-237 on 2026-27). In findings.md. Nothing added.
+  Threes (the user's ask: "check multiple combos"): 2.1 million triples of those flags,
+  58%+ in both 2024-25 and 2025-26: 5,733 vs 4,168 by chance (p<0.01), but 47.8% on
+  2026-27 together (built mostly on close-late last games and backing big wins / covers,
+  which flipped this season). Nothing added.
   The same day (the user's call, "take it off the cards"), the running-line chart
   (Point diff / ATS / Net rebounds / ... / Net total buttons, `pdCandles`) came off
   NBA and NCAAB cards: they show ATS bars, the net points chart and the totals
