@@ -20,6 +20,7 @@ story's bet ("back"/"fade" that team), `record`/`pct` are that bet's history
 ATS, and `leans`/`leanPct` the side history favors. Once a game has a score
 the entry is kept as it was before tip-off.
 """
+import json
 import os
 import sys
 from datetime import date
@@ -613,10 +614,29 @@ def team_side(session, points, q_cache, date_str, team, opp, is_home, prior, opp
     return out
 
 
-def storylines_for(session, points, by_team, q_cache, date_str, home, away, home_spread, tip, out_fn=None, plays=None):
+# Storylines about playing at home or on the road. Their backtests had a real
+# home team (neutral sites left out), so they don't fire at a neutral site
+# (2026-12-12: lockdown, road_weary and friday fired on the Cup final at
+# Hinkle Fieldhouse).
+HOME_ROAD_KEYS = {"second_battle", "body_clock", "dog_days", "jet_lag", "schedule_loss", "friday", "fresh_legs",
+                  "home_fresh", "road_fresh_fav", "road_fresh_dog", "tired_hosts", "leaky", "lockdown", "road_weary",
+                  "gutted"}
+
+
+def neutral_ids():
+    try:
+        with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "raw", "neutral_sites.json")) as f:
+            return set((json.load(f).get("nba") or {}).keys())
+    except (OSError, ValueError):
+        return set()
+
+
+def storylines_for(session, points, by_team, q_cache, date_str, home, away, home_spread, tip, out_fn=None, plays=None,
+                   neutral=False):
     """out_fn(team) -> set of player ids out tonight (None if unknown);
     plays(team, star) -> is that team's returning top scorer playing tonight
-    (lib/nba_star_back.plays: True / False / "watch" / None)."""
+    (lib/nba_star_back.plays: True / False / "watch" / None); neutral: the
+    game is at a neutral site (home/road storylines left out)."""
     s0 = ns.season_start(date_str)
 
     def resolve(name):
@@ -635,6 +655,8 @@ def storylines_for(session, points, by_team, q_cache, date_str, home, away, home
                     out_fn(home) if out_fn else None, plays=plays)
     out += team_side(session, points, q_cache, date_str, a, h, False, ap, hp,
                      None if home_spread is None else -home_spread, tip, by_team, plays=plays)
+    if neutral:
+        out = [e for e in out if e["key"] not in HOME_ROAD_KEYS]
     # Name teams as the slate does.
     names = {h: home, a: away}
     for e in out:
@@ -690,6 +712,13 @@ def plays_fn(tonight, g, final, points):
     return f
 
 
+def is_neutral(tonight, g, nids):
+    t = next((v for (a, h), v in tonight.items() if _same_team(a or "", g["away"]) and _same_team(h or "", g["home"])), None)
+    if g.get("neutral"):
+        return True
+    return bool(t) and (t.get("neutral") or str(t.get("id")) in nids)
+
+
 def game_state(tonight, g):
     t = next((v for (a, h), v in tonight.items() if _same_team(a or "", g["away"]) and _same_team(h or "", g["home"])), None)
     return (t or {}).get("state")
@@ -716,6 +745,7 @@ def main():
 
     by_team = {team: [g for g in games if regular(g, team)] for team, games in ns.load_team_logs().items()}
     q_cache = {}
+    nids = neutral_ids()
     try:
         for date_str in dates:
             doc = store.read_doc("nba", date_str)
@@ -736,7 +766,8 @@ def main():
                 else:
                     new = storylines_for(session, points, by_team, q_cache, date_str, g["home"], g["away"],
                                          g.get("statsSpread", g.get("homeSpread")), tip_hour(g.get("time")),
-                                         out_fn(tonight, g, final, points), plays_fn(tonight, g, final, points))
+                                         out_fn(tonight, g, final, points), plays_fn(tonight, g, final, points),
+                                         neutral=is_neutral(tonight, g, nids))
                     if not final and game_state(tonight, g) != "pre":
                         # Tipped off but no score on the slate yet: who plays was settled
                         # before tip-off, so keep the star_back entries as they were.

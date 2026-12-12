@@ -1322,6 +1322,14 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   cliff (7 of 10 is 51.4%), so WEAK (half weight). Backfilled 2026-27
   (`--only=road_weary`): 2-1 (11-18 Thunder, 11-27 Celtics hit; 11-12 Wizards miss);
   first live game 12-11 Spurs @ Celtics. Not in the lean-size backtest.
+  Neutral sites (2026-12-12, the user's call after the Cup final at Hinkle Fieldhouse had
+  Lockdown at home, Road-weary host and Friday night lights on it): NBA storylines about
+  home or road (`HOME_ROAD_KEYS` in nba_storylines.py: second battle, body clock, dog days,
+  jet lag, schedule loss, Friday, home/road rest, leaky, lockdown, road-weary, gutted) don't
+  fire at a neutral site -- their backtests had a real home team. Neutral = the slate game's
+  `neutral`, ESPN's scoreboard `neutralSite` (`tonight_games`) or data/raw/neutral_sites.json.
+  The 12-11 Spurs @ Celtics entries were removed (lockdown hit, road_weary miss, friday hit);
+  11-07 Nuggets @ Pacers (Mexico City) had none.
   "Board revenge" (NBA, key `board_revenge`, 2026-12-09, the user's call, from
   Magic @ Pistons 11-29: Detroit won the first meeting 104-86 with the boards even,
   Orlando then out-rebounded Washington 52-37 while Detroit was out-rebounded 49-52

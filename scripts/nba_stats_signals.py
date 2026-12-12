@@ -351,7 +351,8 @@ def tonight_games(session, date_str):
             st = status_fn(team)
             return None if st is None else {pid for pid, v in st.items() if v[1] == "out"}
         out[(teams.get("away"), teams.get("home"))] = {"state": (comp.get("status") or {}).get("type", {}).get("state"),
-                                                       "out": out_fn, "status": status_fn, "id": ev["id"]}
+                                                       "out": out_fn, "status": status_fn, "id": ev["id"],
+                                                       "neutral": bool(comp.get("neutralSite"))}
     return out
 
 
