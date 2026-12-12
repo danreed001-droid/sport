@@ -70,3 +70,63 @@ What decided a game (the glass, turnovers, a hot or cold shooting night, a star 
 without passing, a blown lead) is real in that game. It **does not carry to the next game**
 in a way the closing line misses, except the hard-win fade that the models and storylines
 already have. The written reports are for understanding games and context, not for picks.
+
+## What came before 10+ covers and 10+ misses (2026-12-12)
+
+The user's follow-up: not only patterns that carry over, but anything in a team's last
+game (the facts the reports are written from) that shows up before a 10+ point cover or a
+10+ point miss, together with who they play (record), home / road, the line, rest, travel
+(miles from the last game's arena to tonight's) and injuries (season top scorer and points a
+game sitting, star back from missing games). 4,810 team-games with a line, 2024-25 to
+2026-12-11, both teams 8+ games. A 10+ cover and a 10+ miss are each 21.9% of games.
+
+### One thing at a time
+
+| Spot | ATS | 10+ cover | 10+ miss | 24-25 / 25-26 / 26-27 |
+|---|---|---|---|---|
+| Everyone | 50.0% | 21.9% | 21.9% | |
+| Opponent .650+ | 50.2% | 20.5% | 22.8% | 170-182 / 207-203 / 79-68 |
+| Opponent under .350 | 49.8% | 20.6% | 19.6% | 231-213 / 267-264 / 57-82 |
+| Record 20+ points better / worse than the opponent | 49.7% / 50.3% | 21.5 / 20.0% | 20.1 / 21.5% | |
+| Home / road | 49.7% / 50.3% | 21.6 / 22.1% | 22.1 / 21.6% | |
+| Small underdog (+0.5 to +4.5) | 52.5% | 25.7% | 19.5% | 214-201 / 226-199 / 56-48 |
+| Favorite of 10+ | 48.7% | 18.1% | 24.9% | 115-136 / 146-152 / 27-15 |
+| 2+ more days of rest than the opponent | 57.2% | 24.9% | 18.4% | 50-34 / 49-39 / 16-13 |
+| On a back-to-back | 48.4% | 22.1% | 23.8% | |
+| Traveled 1,500+ miles | 46.2% | 20.3% | 25.9% | 62-72 / 64-71 / 13-19 |
+| Top scorer out | 48.6% | 20.0% | 23.0% | 295-309 / 332-361 / 32-28 |
+| Top scorer newly out (played last game) | 48.2% | 19.9% | 24.4% | |
+| Opponent's star back + team lost its last game | 61.3% | 24.6% | 18.3% | 33-27 / 43-22 / 11-6 |
+| Won all of its last 5 | 45.6% | 20.8% | 22.8% | 69-71 / 58-77 / 13-19 |
+
+Most of it is priced: opponent strength, home / road and who's hurt move the 10+ cover and
+10+ miss rates by a point or two at most. What stands out is already in the models or
+storylines (2+ days more rest at home: `home_fresh` family; the star back: rule 72 / `star_back`)
+or was checked on a longer history and didn't hold (1,500+ miles was 49-51% on 2018-19 and
+2021-22 to 2026; small underdogs and 5-game win streaks are leans of about a point and a half,
+under the -110 break-even).
+
+In a team's last game, only one fact differed between 10+ covers and 10+ misses in every
+season beyond chance: a game that was within 5 points in the last 5 minutes. That team covered
+44.0% when the opponent's last game wasn't close (2025-26), but 48.3% in 2024-25 and 49.6% in
+2026-27, so it's mostly one season. The other was a player at 40+ minutes (the hard-win fade above).
+
+### Last-game facts combined with the situations
+
+Every last-game fact (top / bottom 15% of 50 numbers: shooting, the glass, turnovers, steals,
+blocks, the shot diet, the top scorer's line, bench, rotation, runs, leads, the margin and the
+cover, for both teams) crossed with 34 situations (home / road, favorite / underdog, 7+ either
+way, back-to-back, rest edge, 1,000+ miles or stayed put, top scorer out or back, 30+ points
+a game sitting, records .600+ / .400-, better or worse record, won or covered 4+ / 1- of the
+last 5): 7,034 combinations. A game-level shuffle (each game's cover margin given to a random
+side) measured luck.
+
+- Found on 2025-26 (58%+, 40+ games) and held on the other seasons (55%+): 56, by luck 49.6 (p 0.30).
+- Found on 2024-25 and held on the others: 71, by luck 51.4 (p 0.08).
+- 58%+ in both 2024-25 and 2025-26: 28, by luck 24.0 (p 0.30). Those 28 went **201-237 (45.9%)**
+  on this season's games, which none of them had seen.
+
+The "best" ones read like stories (a team that won by 16+ while its opponent's top scorer is out
+tonight 144-90 in the two seasons, then 5-4; a 7+ favorite that scored under a point a
+possession last game 61-29, then 5-9), but as a group they're what luck gives. Nothing added.
+Scripts: scratchpad scout/pat/ (profile.py, buckets.py, combo.py, combo2.py), not in the repo.

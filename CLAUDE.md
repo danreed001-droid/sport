@@ -810,6 +810,11 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   fade a team that won with a player at 40+ minutes (2025-26 58-91, 2024-25 87-110, 2026-27
   9-12), which is mostly OT wins (Overtime hangover) and rule 56. Totals 30 vs 30.7, none
   held. Nothing added.
+  Follow-up the same day (the user's ask: anything in the last game, plus opponent
+  strength, home / road, line, rest, travel, injuries, before 10+ covers and 10+ misses):
+  those situations are priced (10+ cover / miss rates within a point or two), and every
+  last-game fact x 34 situations (7,034 combinations) was at luck (58%+ in both 2024-25 and
+  2025-26: 28 vs 24 by chance; those went 201-237 on 2026-27). In findings.md. Nothing added.
   The same day (the user's call, "take it off the cards"), the running-line chart
   (Point diff / ATS / Net rebounds / ... / Net total buttons, `pdCandles`) came off
   NBA and NCAAB cards: they show ATS bars, the net points chart and the totals
