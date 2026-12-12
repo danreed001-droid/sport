@@ -154,3 +154,34 @@ situations): 2.1 million combinations. Bar: 30+ games and 58%+ against the sprea
 
 Nothing added. Three-way combinations add many more chances to fit two seasons, and the ones
 that fit didn't hold on the games they hadn't seen. Script: scratchpad scout/pat/triple.py.
+
+### The written reports themselves (the user's ask: use the scout write-ups, not only the numbers)
+
+Each report was read back and turned into its labels for both teams (2,824 games, 41 labels:
+the bottom line -- won on shooting and possessions / on shooting while losing possessions / on
+extra possessions while shooting worse, and the loser's side of each; the top scorer's tag --
+"scored, but created little", "contained", "ran the offense", 35+ points; the supporting cast
+at 52%+ or 38%- from the field; comeback win after trailing 10+; won from behind after three
+quarters; cruised (up 15+ into the 4th); tied into the 4th; close late; overtime; won or lost
+by 20+; a 15-0 run for or against; 8 or fewer players at 10+ minutes; covered / missed (by
+10+), covered as the loser; upset win or loss; the game over or under). Each team's labels from
+its last game, and its opponent's, against its next game.
+
+- **One label at a time:** none was 55%+ (or 45%-) in both 2024-25 and 2025-26 with 60+ games
+  each (0; by luck 0.1). The ones furthest from 50% across all three seasons:
+  - Fade a team that **won from behind after three quarters**: 223-181 for the fade (55.2%), every
+    season (95-76, 106-89, 22-16); without overtime 190-160. Nearly all of them were also close
+    late, which is the "Escape artists" / "Close call" storyline family already on the cards; on a
+    back-to-back 31-18 for the fade (small).
+  - Fade an **overtime winner**: 74-48 for the fade (the Overtime hangover storyline / rule 2).
+  - Back a team that **won by 20+**: 287-229 (55.6%) in 2024-25 and 2025-26, then 18-25 this season.
+  - Fade a team that **won on extra possessions while shooting worse**: 45.5% for it, but 87-88 in
+    2024-25 (one season).
+- **Labels with your situations** (110 flags: the labels for both teams plus the 34 situations --
+  opponent's record, home / road, the line, rest, travel, who's out or back, recent form):
+  pairs 58%+ in both 2024-25 and 2025-26 (40+ games each): **19 vs 16 by luck** (p 0.31), then
+  107-108 on 2026-27; triples (30+ each): **463 vs 386** (p 0.15), then 1,960-2,089 (48.4%).
+
+So the written calls (who controlled the glass, who shot it, who ran the offense, how the game
+was won) don't point to the next game beyond what's already in the storylines and rules.
+Scripts: scratchpad scout/pat/textparse.py, textscan.py, texttri.py.

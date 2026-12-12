@@ -819,6 +819,10 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   58%+ in both 2024-25 and 2025-26: 5,733 vs 4,168 by chance (p<0.01), but 47.8% on
   2026-27 together (built mostly on close-late last games and backing big wins / covers,
   which flipped this season). Nothing added.
+  The written reports read back as labels (41 per team: how it was won, the top scorer's
+  tag, comebacks, runs, covers, upsets): no label held at 55%+ in both seasons; with the
+  situations, pairs 19 vs 16 by luck and triples 463 vs 386 (2026-27 48.4%). Fading a
+  win from behind after three quarters (223-181) is the Escape artists / Close call family.
   The same day (the user's call, "take it off the cards"), the running-line chart
   (Point diff / ATS / Net rebounds / ... / Net total buttons, `pdCandles`) came off
   NBA and NCAAB cards: they show ATS bars, the net points chart and the totals
