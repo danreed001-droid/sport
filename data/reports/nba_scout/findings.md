@@ -237,3 +237,26 @@ misses in almost every split. The biggest that agreed all three seasons, turned 
 Every one that could be rebuilt on the older seasons (from the cover-by-10+ study's rows) fell to
 48-51% there. Looking back finds ideas; only a forward test on seasons it wasn't found on says
 whether it's a bet.
+
+### The situation each team was in during its last game, plus what the report said
+
+Same lookback, but with the last game's own situation (home or road there, favored or underdog,
+7+ either way, on a back-to-back or rested, its opponent on a back-to-back, vs a better or worse
+record, 1,000+ miles in, either top scorer out) crossed with that game's written labels (432
+combinations with 80+ games). The ones furthest apart (scout seasons, ATS next game) and the same
+spot on 2018-19 and 2021-22 to 2023-24 (cover-by-10+ rows; "won close late" approximated as "won
+by 1-5", which the older rows have):
+
+| Spot (fade or back the team next game) | Scout seasons | Older seasons |
+|---|---|---|
+| Fade: last game a 7+ favorite and won close late | 157-116 (57.5%) | won by 1-5: 98-103 (48.8%) |
+| Fade: last game a favorite and won by 1-5 | 196-139 (58.5%) | 311-303 (50.7%) |
+| Fade: last game's opponent missing its top scorer and won close late | 179-129 (58.1%) | won by 1-5: 104-123 (45.8%) |
+| Fade: last game's opponent missing its top scorer and won as an underdog | 80-63 | 104-91 (53.3%) |
+| Back: last game at home and won by 20+ | 165-128 (56.3%) | 242-239 (50.3%) |
+| Back: last game a 7+ favorite and won by 20+ | 151-119 (55.9%) | 186-188 (49.7%) |
+| Back: last game a 7+ underdog and won | 108-89 (54.8%) | 154-180 (46.1%) |
+| Back: last game's opponent missing its top scorer and won by 20+ | 122-97 (55.7%) | 121-119 (50.4%) |
+
+None holds on the older seasons. Fading a favorite's narrow win has been good since 2024-25 (the
+Close call storyline's ground) but was even before.
