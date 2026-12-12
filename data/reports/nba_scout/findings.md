@@ -214,3 +214,26 @@ triples, in both 2024-25 and 2025-26.
 
 Nothing in the written reports points to the next game's total either. Scripts: scratchpad
 scout/pat/textbig.py, totscan.py.
+
+### Looking back from the 10+ covers (the user's way round)
+
+Start from the result: every 10+ cover and 10+ miss, split by the situation (home, road, favorite,
+underdog, 7+ either way, back-to-back either side, 2+ days more rest, 1,000+ miles, vs a better or
+worse record, either top scorer out), and list which written labels from the team's and the
+opponent's last game were more common before the covers than before the misses. Most gaps were
+3-7 points and ran the same way in only 2 of 3 seasons; "close late" (won or lost) showed up before
+misses in almost every split. The biggest that agreed all three seasons, turned into bets:
+
+| Bet | Scout seasons | 2018-19, 2021-22 to 2023-24 |
+|---|---|---|
+| Back a team that covered by 10+ last game vs an opponent missing its top scorer | 174-123 (58.6%) | 223-239 (48.3%) |
+| Back a team that covered by 10+ last game vs a better record | 175-141 (55.4%) | 276-269 (50.6%) |
+| Back a road team that covered and won last game | 468-439 (51.6%) | 869-930 (48.3%) |
+| Fade a home team that lost as a favorite last game | 179-166 (51.9%) | 362-366 (49.7%) |
+| Back a 7+ underdog that lost on shooting while winning possessions | 163-134 (54.9%) | (no scout data) |
+| Fade a 7+ favorite whose top scorer scored 35+ last game | 113-95 (54.3%) | (no scout data) |
+| Fade a team 1,000+ miles in vs an opponent that cruised last game | 78-60 (56.5%) | (no scout data) |
+
+Every one that could be rebuilt on the older seasons (from the cover-by-10+ study's rows) fell to
+48-51% there. Looking back finds ideas; only a forward test on seasons it wasn't found on says
+whether it's a bet.
