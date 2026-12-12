@@ -680,7 +680,7 @@
       "awayMoneyline": -182,
       "awayPDpg": 20.8,
       "awayRank": 7,
-      "awayScore": null,
+      "awayScore": 83.0,
       "awaySpread": -3.5,
       "awaySpreadOdds": -113,
       "confidence": "skip",
@@ -692,7 +692,7 @@
       "homeMoneyline": 150,
       "homePDpg": 6.5,
       "homeRank": null,
-      "homeScore": null,
+      "homeScore": 90.0,
       "homeSpread": 3.5,
       "homeSpreadOdds": -107,
       "lineMove": {
@@ -743,7 +743,8 @@
           "leans": "St. John's Red Storm",
           "leanPct": 53.8,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -758,7 +759,8 @@
           "leans": "St. John's Red Storm",
           "leanPct": 52.1,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         },
         {
           "weight": 0.5,
@@ -773,10 +775,16 @@
           "leans": "St. John's Red Storm",
           "leanPct": 52.8,
           "against": true,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "hit"
         }
       ],
-      "time": "3:30 PM ET"
+      "time": "3:30 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "1-0",
@@ -801,7 +809,7 @@
       "awayMoneyline": -139,
       "awayPDpg": 8.6,
       "awayRank": 18,
-      "awayScore": null,
+      "awayScore": 66.0,
       "awaySpread": -2.5,
       "awaySpreadOdds": -104,
       "confidence": "skip",
@@ -813,7 +821,7 @@
       "homeMoneyline": 115,
       "homePDpg": 7.8,
       "homeRank": null,
-      "homeScore": null,
+      "homeScore": 68.0,
       "homeSpread": 2.5,
       "homeSpreadOdds": -116,
       "lineMove": {
@@ -864,7 +872,8 @@
           "leans": "Kentucky Wildcats",
           "leanPct": 52.1,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -879,10 +888,16 @@
           "leans": "Kentucky Wildcats",
           "leanPct": 54.0,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "hit"
         }
       ],
-      "time": "4:00 PM ET"
+      "time": "4:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "0-1",
@@ -1061,9 +1076,9 @@
       "awaySpreadOdds": -106,
       "confidence": "skip",
       "correct": null,
-      "gameTotal": 149.5,
-      "gameTotalOverOdds": -105,
-      "gameTotalUnderOdds": -116,
+      "gameTotal": 148.5,
+      "gameTotalOverOdds": -107,
+      "gameTotalUnderOdds": -113,
       "home": "Nebraska Cornhuskers",
       "homeMoneyline": -208,
       "homePDpg": 19.3,
@@ -1072,25 +1087,25 @@
       "homeSpread": -4.5,
       "homeSpreadOdds": -115,
       "lineMove": {
-        "checked": "2026-12-12T15:27:44+00:00",
-        "ml": {
-          "away": [
-            164.0,
-            178.0
-          ],
-          "home": [
-            -200.0,
-            -218.0
-          ]
-        },
         "spread": [
           -4.5,
           -5.5
         ],
         "total": [
           150.5,
-          149.5
-        ]
+          148.5
+        ],
+        "ml": {
+          "home": [
+            -200.0,
+            -218.0
+          ],
+          "away": [
+            164.0,
+            178.0
+          ]
+        },
+        "checked": "2026-12-12T23:27:49+00:00"
       },
       "offGap": 6.31,
       "pick": null,
@@ -1135,9 +1150,9 @@
       "awaySpreadOdds": -106,
       "confidence": "skip",
       "correct": null,
-      "gameTotal": 147.5,
-      "gameTotalOverOdds": -108,
-      "gameTotalUnderOdds": -112,
+      "gameTotal": 148.5,
+      "gameTotalOverOdds": -105,
+      "gameTotalUnderOdds": -115,
       "home": "UConn Huskies",
       "homeMoneyline": -169,
       "homePDpg": 17.1,
@@ -1148,23 +1163,23 @@
       "lineMove": {
         "spread": [
           1.5,
-          -5.5
+          -4.5
         ],
         "total": [
           149.5,
-          147.5
+          148.5
         ],
         "ml": {
           "home": [
             -101.0,
-            -209.0
+            -217.0
           ],
           "away": [
             -120.0,
-            171.0
+            177.0
           ]
         },
-        "checked": "2026-12-12T22:31:39+00:00"
+        "checked": "2026-12-12T23:27:49+00:00"
       },
       "offGap": 3.57,
       "pick": null,
@@ -1287,9 +1302,9 @@
       "awaySpreadOdds": -104,
       "confidence": "solid",
       "correct": null,
-      "gameTotal": 171.5,
-      "gameTotalOverOdds": -115,
-      "gameTotalUnderOdds": -105,
+      "gameTotal": 173.5,
+      "gameTotalOverOdds": -106,
+      "gameTotalUnderOdds": -114,
       "home": "Utah State Aggies",
       "homeMoneyline": null,
       "homePDpg": 26.5,
@@ -1300,11 +1315,11 @@
       "lineMove": {
         "spread": [
           -31.5,
-          -31.5
+          -32.5
         ],
         "total": [
           171.5,
-          171.5
+          173.5
         ],
         "ml": {
           "away": [
@@ -1312,7 +1327,7 @@
             5400.0
           ]
         },
-        "checked": "2026-12-12T21:36:04+00:00"
+        "checked": "2026-12-12T23:27:50+00:00"
       },
       "offGap": 48.08,
       "pick": "Utah State Aggies",
