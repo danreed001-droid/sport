@@ -271,8 +271,8 @@
       ],
       "time": "5:30 PM GMT",
       "gameTotal": 3.5,
-      "gameTotalOverOdds": 125,
-      "gameTotalUnderOdds": -160,
+      "gameTotalOverOdds": 120,
+      "gameTotalUnderOdds": -150,
       "lineMove": {
         "spread": [
           -1.5,
@@ -487,14 +487,14 @@
           ],
           "away": [
             -650.0,
-            -650.0
+            -700.0
           ],
           "draw": [
             750.0,
-            800.0
+            850.0
           ]
         },
-        "checked": "2026-12-12T14:32:15+00:00"
+        "checked": "2026-12-12T16:23:01+00:00"
       }
     },
     {
@@ -574,7 +574,7 @@
     {
       "altCategoryTally": "Home 0 \u2013 Draw 0 \u2013 Away 4",
       "altConfidence": "lean",
-      "altCorrect": null,
+      "altCorrect": false,
       "altPick": "RB Leipzig",
       "altReasons": [
         "Scoring margin: favors Away \u2014 Leipzig blended GD/g +0.95 vs K\u00f6ln -0.25",
@@ -582,7 +582,7 @@
         "Motivation/Spot: favors Away \u2014 Leipzig (2nd) in the title/European race vs mid-table K\u00f6ln (7th)",
         "Matchup splits: favors Away \u2014 Leipzig won both meetings last season"
       ],
-      "altReturn": null,
+      "altReturn": -100.0,
       "attackGap": 0.85,
       "away": "RB Leipzig",
       "awayDrawRate": 0.083,
@@ -590,12 +590,12 @@
       "awayGK": "Maarten Vandevoordt",
       "awayKeeperSavePct": null,
       "awayMoneyline": -116,
-      "awayScore": null,
+      "awayScore": 1.0,
       "awayStriker": "Nkunku (rotates with Nusa/R\u00f4mulo)",
       "awayXGpg": 0.92,
       "competition": "Germany's Bundesliga",
       "confidence": "solid",
-      "correct": null,
+      "correct": false,
       "drawMoneyline": 310,
       "home": "1. FC K\u00f6ln",
       "homeDrawRate": 0.333,
@@ -603,11 +603,11 @@
       "homeGK": "Marvin Schw\u00e4be",
       "homeKeeperSavePct": null,
       "homeMoneyline": 268,
-      "homeScore": null,
+      "homeScore": 4.0,
       "homeStriker": "B\u00fclter",
       "homeXGpg": 0.07,
       "pick": "RB Leipzig",
-      "pickReturn": null,
+      "pickReturn": -100.0,
       "result": null,
       "skipped": false,
       "statLines": [
@@ -615,7 +615,16 @@
         "xG/g (net) +0.07 vs +0.92",
         "Both sides carry 8-player absence lists; Leipzig won both meetings last season"
       ],
-      "time": "2:30 PM CET"
+      "time": "2:30 PM CET",
+      "final": true,
+      "gradedFields": [
+        "altCorrect",
+        "altReturn",
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickReturn"
+      ]
     },
     {
       "altCategoryTally": "Home 2 \u2013 Draw 0 \u2013 Away 1",
@@ -835,7 +844,7 @@
     {
       "altCategoryTally": "Home 4 \u2013 Draw 0 \u2013 Away 0",
       "altConfidence": "lean",
-      "altCorrect": null,
+      "altCorrect": false,
       "altPick": "Cagliari",
       "altReasons": [
         "Scoring margin: favors Home \u2014 Cagliari blended GD/g -0.53 vs Venezia -1.14 (promoted, this-season-only)",
@@ -851,7 +860,7 @@
       "awayGK": "Radu (unconfirmed)",
       "awayKeeperSavePct": null,
       "awayMoneyline": null,
-      "awayScore": null,
+      "awayScore": 0.0,
       "awayStriker": "Akor Adams",
       "awayXGpg": null,
       "competition": "Italy's Serie A",
@@ -864,7 +873,7 @@
       "homeGK": "Elia Caprile (unconfirmed)",
       "homeKeeperSavePct": null,
       "homeMoneyline": null,
-      "homeScore": null,
+      "homeScore": 0.0,
       "homeStriker": "Roberto Piccoli (unconfirmed)",
       "homeXGpg": null,
       "pick": null,
@@ -877,7 +886,13 @@
         "xG/g not found for either club this run \u2014 Ledger attack-gap screen could not be evaluated",
         "Odds came back internally inconsistent across sources \u2014 stored as null"
       ],
-      "time": "2:00 PM CET"
+      "time": "2:00 PM CET",
+      "final": true,
+      "gradedFields": [
+        "altCorrect",
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "Home 3 \u2013 Draw 0 \u2013 Away 1",
@@ -926,7 +941,7 @@
       ],
       "time": "5:00 PM CET",
       "gameTotal": 2.5,
-      "gameTotalOverOdds": -115,
+      "gameTotalOverOdds": -110,
       "gameTotalUnderOdds": -115,
       "lineMove": {
         "spread": [
@@ -940,18 +955,18 @@
         "ml": {
           "home": [
             160.0,
-            180.0
+            170.0
           ],
           "away": [
             135.0,
-            145.0
+            160.0
           ],
           "draw": [
             235.0,
             215.0
           ]
         },
-        "checked": "2026-12-12T15:27:45+00:00"
+        "checked": "2026-12-12T16:23:01+00:00"
       }
     },
     {
@@ -1148,8 +1163,8 @@
       ],
       "time": "7:45 PM CET",
       "gameTotal": 2.5,
-      "gameTotalOverOdds": -135,
-      "gameTotalUnderOdds": 105,
+      "gameTotalOverOdds": -130,
+      "gameTotalUnderOdds": 100,
       "lineMove": {
         "spread": [
           0.5,
