@@ -318,12 +318,12 @@
       "awayGK": "Antonio Sivera (unconfirmed)",
       "awayKeeperSavePct": null,
       "awayMoneyline": null,
-      "awayScore": null,
+      "awayScore": 3.0,
       "awayStriker": "Toni Mart\u00ednez",
       "awayXGpg": 0.12,
       "competition": "Spain's La Liga",
       "confidence": "lean",
-      "correct": null,
+      "correct": false,
       "drawMoneyline": null,
       "home": "Levante",
       "homeDrawRate": 0.4,
@@ -331,7 +331,7 @@
       "homeGK": "Mathew Ryan (unconfirmed)",
       "homeKeeperSavePct": null,
       "homeMoneyline": null,
-      "homeScore": null,
+      "homeScore": 3.0,
       "homeStriker": "Iv\u00e1n Romero",
       "homeXGpg": -0.73,
       "pick": "Deportivo Alav\u00e9s",
@@ -343,7 +343,13 @@
         "xG/g (net) -0.73 vs +0.12",
         "Odds not cleanly found this run \u2014 stored as null, flagged for manual check"
       ],
-      "time": "1:00 PM CET"
+      "time": "1:00 PM CET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "Home 2 \u2013 Draw 0 \u2013 Away 0",
@@ -920,8 +926,8 @@
       ],
       "time": "5:00 PM CET",
       "gameTotal": 2.5,
-      "gameTotalOverOdds": -120,
-      "gameTotalUnderOdds": -110,
+      "gameTotalOverOdds": -115,
+      "gameTotalUnderOdds": -115,
       "lineMove": {
         "spread": [
           0.5,
@@ -934,18 +940,18 @@
         "ml": {
           "home": [
             160.0,
-            170.0
+            180.0
           ],
           "away": [
             135.0,
-            150.0
+            145.0
           ],
           "draw": [
             235.0,
-            225.0
+            215.0
           ]
         },
-        "checked": "2026-12-12T14:32:15+00:00"
+        "checked": "2026-12-12T15:27:45+00:00"
       }
     },
     {
