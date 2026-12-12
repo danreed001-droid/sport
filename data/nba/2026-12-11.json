@@ -2,14 +2,14 @@
   "date": "2026-12-11",
   "weekday": "Friday",
   "sport": "nba",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-11T16:17:08Z",
   "games": [
     {
       "altCategoryTally": "0-5",
       "altConfidence": "strong",
-      "altCorrect": null,
-      "altCover": null,
+      "altCorrect": true,
+      "altCover": true,
       "altPick": "Boston Celtics",
       "altReasons": [
         "Scoring margin: Spurs lead PD/g +10.7 to +8.6, but Wembanyama is questionable tonight so this can't count in San Antonio's favor \u2014 neutral.",
@@ -22,13 +22,13 @@
         "Market: 38% of spread bets and 52% of the money are on Boston +2.5, and the line hasn't moved off the 2.5 open \u2014 no reverse line movement, neutral.",
         "Matchup splits: Boston's size (Mitchell Robinson, Neemias Queta) faces a Spurs frontcourt thinned by Tobias Harris, Kornet and Quaintance being out \u2014 favors Boston Celtics."
       ],
-      "altReturn": null,
-      "altSpreadReturn": null,
+      "altReturn": 110.0,
+      "altSpreadReturn": 90.91,
       "away": "San Antonio Spurs",
       "awayMoneyline": -130,
       "awayNetRtg": 8.3,
       "awayPDpg": 10.7,
-      "awayScore": null,
+      "awayScore": 84.0,
       "awaySpread": -2.5,
       "awaySpreadOdds": -110,
       "confidence": "skip",
@@ -40,7 +40,7 @@
       "homeMoneyline": 110,
       "homeNetRtg": 8.1,
       "homePDpg": 8.6,
-      "homeScore": null,
+      "homeScore": 94.0,
       "homeSpread": 2.5,
       "homeSpreadOdds": -110,
       "injuries": {
@@ -112,7 +112,8 @@
           "pct": 53.5,
           "leans": "Boston Celtics",
           "leanPct": 53.5,
-          "against": false
+          "against": false,
+          "result": "hit"
         },
         {
           "weight": 0.5,
@@ -126,7 +127,8 @@
           "pct": 58.9,
           "leans": "San Antonio Spurs",
           "leanPct": 58.9,
-          "against": false
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -140,11 +142,13 @@
           "pct": 45.8,
           "leans": "San Antonio Spurs",
           "leanPct": 54.2,
-          "against": true
+          "against": true,
+          "result": "hit"
         }
       ],
       "time": "8:00 PM ET",
       "totalsLine": 213.5
     }
-  ]
+  ],
+  "scoredAt": "2026-12-12T04:20:41.671436+00:00"
 }
