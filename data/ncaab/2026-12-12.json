@@ -731,49 +731,49 @@
       ],
       "storylines": [
         {
-          "against": false,
-          "fact": "Alabama played #1 Houston last time out (lost 78-84).",
-          "key": "big_stage",
-          "leanPct": 53.8,
-          "leans": "St. John's Red Storm",
+          "weight": 1,
           "live": "7-6",
+          "key": "big_stage",
           "name": "Down from the big stage",
-          "pct": 53.8,
-          "record": "279-240",
-          "says": "fade",
           "team": "Alabama Crimson Tide",
-          "unit": "ATS",
-          "weight": 1
-        },
-        {
-          "against": false,
-          "fact": "St. John's lost to Alabama 96-103 last season (2025-11-08).",
-          "key": "last_season_grudge",
-          "leanPct": 52.1,
-          "leans": "St. John's Red Storm",
-          "live": "27-22",
-          "name": "Last year's grudge",
-          "pct": 52.1,
-          "record": "1580-1452",
-          "says": "back",
-          "team": "St. John's Red Storm",
-          "unit": "ATS",
-          "weight": 1
-        },
-        {
-          "against": true,
-          "fact": "St. John's moved up from #15 to #7 in this week's AP poll.",
-          "key": "poll_riser",
-          "leanPct": 52.8,
-          "leans": "St. John's Red Storm",
-          "live": "9-8",
-          "name": "Poll riser",
-          "pct": 47.2,
-          "record": "244-273",
           "says": "fade",
+          "fact": "Alabama played #1 Houston last time out (lost 78-84).",
+          "record": "279-240",
+          "pct": 53.8,
+          "leans": "St. John's Red Storm",
+          "leanPct": 53.8,
+          "against": false,
+          "unit": "ATS"
+        },
+        {
+          "weight": 1,
+          "live": "28-23",
+          "key": "last_season_grudge",
+          "name": "Last year's grudge",
           "team": "St. John's Red Storm",
-          "unit": "ATS",
-          "weight": 0.5
+          "says": "back",
+          "fact": "St. John's lost to Alabama 96-103 last season (2025-11-08).",
+          "record": "1581-1453",
+          "pct": 52.1,
+          "leans": "St. John's Red Storm",
+          "leanPct": 52.1,
+          "against": false,
+          "unit": "ATS"
+        },
+        {
+          "weight": 0.5,
+          "live": "9-8",
+          "key": "poll_riser",
+          "name": "Poll riser",
+          "team": "St. John's Red Storm",
+          "says": "fade",
+          "fact": "St. John's moved up from #15 to #7 in this week's AP poll.",
+          "record": "244-273",
+          "pct": 47.2,
+          "leans": "St. John's Red Storm",
+          "leanPct": 52.8,
+          "against": true,
+          "unit": "ATS"
         }
       ],
       "time": "3:30 PM ET"
@@ -852,34 +852,34 @@
       ],
       "storylines": [
         {
-          "against": false,
-          "fact": "Kentucky lost to Louisville 88-96 last season (2025-11-11).",
+          "weight": 1,
+          "live": "28-23",
           "key": "last_season_grudge",
-          "leanPct": 52.1,
-          "leans": "Kentucky Wildcats",
-          "live": "27-22",
           "name": "Last year's grudge",
-          "pct": 52.1,
-          "record": "1580-1452",
-          "says": "back",
           "team": "Kentucky Wildcats",
-          "unit": "ATS",
-          "weight": 1
+          "says": "back",
+          "fact": "Kentucky lost to Louisville 88-96 last season (2025-11-11).",
+          "record": "1581-1453",
+          "pct": 52.1,
+          "leans": "Kentucky Wildcats",
+          "leanPct": 52.1,
+          "against": false,
+          "unit": "ATS"
         },
         {
-          "against": false,
-          "fact": "#18 Louisville plays a non-conference game at Kentucky.",
-          "key": "nonconf_road",
-          "leanPct": 54.0,
-          "leans": "Kentucky Wildcats",
+          "weight": 1,
           "live": "10-13",
+          "key": "nonconf_road",
           "name": "Non-conference road trip",
-          "pct": 54.0,
-          "record": "210-179",
-          "says": "fade",
           "team": "Louisville Cardinals",
-          "unit": "ATS",
-          "weight": 1
+          "says": "fade",
+          "fact": "#18 Louisville plays a non-conference game at Kentucky.",
+          "record": "210-179",
+          "pct": 54.0,
+          "leans": "Kentucky Wildcats",
+          "leanPct": 54.0,
+          "against": false,
+          "unit": "ATS"
         }
       ],
       "time": "4:00 PM ET"
@@ -998,25 +998,25 @@
       "homeSpread": -1.5,
       "homeSpreadOdds": 103,
       "lineMove": {
-        "checked": "2026-12-12T07:07:33+00:00",
-        "ml": {
-          "away": [
-            -140.0,
-            -105.0
-          ],
-          "home": [
-            116.0,
-            -115.0
-          ]
-        },
         "spread": [
           1.5,
-          -1.5
+          1.5
         ],
         "total": [
           153.5,
           153.5
-        ]
+        ],
+        "ml": {
+          "home": [
+            116.0,
+            -111.0
+          ],
+          "away": [
+            -140.0,
+            -109.0
+          ]
+        },
+        "checked": "2026-12-12T22:31:39+00:00"
       },
       "offGap": 2.47,
       "pick": null,
@@ -1135,9 +1135,9 @@
       "awaySpreadOdds": -106,
       "confidence": "skip",
       "correct": null,
-      "gameTotal": 148.5,
-      "gameTotalOverOdds": -110,
-      "gameTotalUnderOdds": -110,
+      "gameTotal": 147.5,
+      "gameTotalOverOdds": -108,
+      "gameTotalUnderOdds": -112,
       "home": "UConn Huskies",
       "homeMoneyline": -169,
       "homePDpg": 17.1,
@@ -1148,11 +1148,11 @@
       "lineMove": {
         "spread": [
           1.5,
-          -4.5
+          -5.5
         ],
         "total": [
           149.5,
-          148.5
+          147.5
         ],
         "ml": {
           "home": [
@@ -1164,7 +1164,7 @@
             171.0
           ]
         },
-        "checked": "2026-12-12T21:36:04+00:00"
+        "checked": "2026-12-12T22:31:39+00:00"
       },
       "offGap": 3.57,
       "pick": null,
@@ -1181,79 +1181,79 @@
       ],
       "storylines": [
         {
-          "against": true,
-          "fact": "#5 Kansas is a +3.5 underdog at UConn.",
-          "key": "ranked_road_dog",
-          "leanPct": 53.2,
-          "leans": "UConn Huskies",
+          "weight": 1,
           "live": "9-2",
+          "key": "ranked_road_dog",
           "name": "Disrespected on the road",
-          "pct": 46.8,
+          "team": "Kansas Jayhawks",
+          "says": "back",
+          "fact": "#5 Kansas is a +3.5 underdog at UConn.",
           "record": "455-517",
-          "says": "back",
-          "team": "Kansas Jayhawks",
-          "unit": "ATS",
-          "weight": 1
-        },
-        {
-          "against": false,
-          "fact": "#5 Kansas plays a non-conference game at UConn.",
-          "key": "nonconf_road",
-          "leanPct": 54.0,
+          "pct": 46.8,
           "leans": "UConn Huskies",
-          "live": "10-13",
-          "name": "Non-conference road trip",
-          "pct": 54.0,
-          "record": "210-179",
-          "says": "fade",
-          "team": "Kansas Jayhawks",
-          "unit": "ATS",
-          "weight": 1
-        },
-        {
-          "against": false,
-          "fact": "#5 Kansas' first true road game of the season.",
-          "key": "first_road",
-          "leanPct": 53.7,
-          "leans": "UConn Huskies",
-          "live": "9-8",
-          "name": "Leaving home",
-          "pct": 53.7,
-          "record": "139-120",
-          "says": "fade",
-          "team": "Kansas Jayhawks",
-          "unit": "ATS",
-          "weight": 1
-        },
-        {
-          "against": false,
-          "fact": "Kansas lost to UConn 56-61 last season (2025-12-02).",
-          "key": "last_season_grudge",
-          "leanPct": 52.1,
-          "leans": "Kansas Jayhawks",
-          "live": "27-22",
-          "name": "Last year's grudge",
-          "pct": 52.1,
-          "record": "1580-1452",
-          "says": "back",
-          "team": "Kansas Jayhawks",
-          "unit": "ATS",
-          "weight": 1
-        },
-        {
+          "leanPct": 53.2,
           "against": true,
-          "fact": "Kansas moved up from #10 to #5 in this week's AP poll.",
-          "key": "poll_riser",
-          "leanPct": 52.8,
-          "leans": "Kansas Jayhawks",
-          "live": "9-8",
-          "name": "Poll riser",
-          "pct": 47.2,
-          "record": "244-273",
-          "says": "fade",
+          "unit": "ATS"
+        },
+        {
+          "weight": 1,
+          "live": "10-13",
+          "key": "nonconf_road",
+          "name": "Non-conference road trip",
           "team": "Kansas Jayhawks",
-          "unit": "ATS",
-          "weight": 0.5
+          "says": "fade",
+          "fact": "#5 Kansas plays a non-conference game at UConn.",
+          "record": "210-179",
+          "pct": 54.0,
+          "leans": "UConn Huskies",
+          "leanPct": 54.0,
+          "against": false,
+          "unit": "ATS"
+        },
+        {
+          "weight": 1,
+          "live": "9-8",
+          "key": "first_road",
+          "name": "Leaving home",
+          "team": "Kansas Jayhawks",
+          "says": "fade",
+          "fact": "#5 Kansas' first true road game of the season.",
+          "record": "139-120",
+          "pct": 53.7,
+          "leans": "UConn Huskies",
+          "leanPct": 53.7,
+          "against": false,
+          "unit": "ATS"
+        },
+        {
+          "weight": 1,
+          "live": "28-23",
+          "key": "last_season_grudge",
+          "name": "Last year's grudge",
+          "team": "Kansas Jayhawks",
+          "says": "back",
+          "fact": "Kansas lost to UConn 56-61 last season (2025-12-02).",
+          "record": "1581-1453",
+          "pct": 52.1,
+          "leans": "Kansas Jayhawks",
+          "leanPct": 52.1,
+          "against": false,
+          "unit": "ATS"
+        },
+        {
+          "weight": 0.5,
+          "live": "9-8",
+          "key": "poll_riser",
+          "name": "Poll riser",
+          "team": "Kansas Jayhawks",
+          "says": "fade",
+          "fact": "Kansas moved up from #10 to #5 in this week's AP poll.",
+          "record": "244-273",
+          "pct": 47.2,
+          "leans": "Kansas Jayhawks",
+          "leanPct": 52.8,
+          "against": true,
+          "unit": "ATS"
         }
       ],
       "time": "8:00 PM ET"

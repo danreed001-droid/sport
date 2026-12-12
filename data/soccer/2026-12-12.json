@@ -2,7 +2,7 @@
   "date": "2026-12-12",
   "weekday": "Saturday",
   "sport": "soccer",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-12T13:05:35Z",
   "auditChanges": [
     "Como 1907 v Bologna: Injuries/Lineup reason corrected (Kean is not Como's lead striker; Douvikas doubtful); tally unchanged, still a pass."
@@ -35,14 +35,9 @@
       "confidence": "skip",
       "correct": null,
       "drawMoneyline": 255,
-      "final": true,
       "gameTotal": 2.5,
       "gameTotalOverOdds": -130,
       "gameTotalUnderOdds": 105,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ],
       "home": "Fulham",
       "homeDrawRate": 0.5,
       "homeGDpg": -0.055,
@@ -114,16 +109,9 @@
       "confidence": "lean",
       "correct": true,
       "drawMoneyline": 260,
-      "final": true,
       "gameTotal": 2.5,
       "gameTotalOverOdds": -130,
       "gameTotalUnderOdds": 105,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ],
       "home": "Ipswich Town",
       "homeDrawRate": 0.214,
       "homeGDpg": -0.714,
@@ -194,16 +182,9 @@
       "confidence": "draw-lean",
       "correct": true,
       "drawMoneyline": 270,
-      "final": true,
       "gameTotal": 2.5,
       "gameTotalOverOdds": -155,
       "gameTotalUnderOdds": 125,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ],
       "home": "Liverpool",
       "homeDrawRate": 0.286,
       "homeGDpg": 0.346,
@@ -320,16 +301,7 @@
         "xG/g (net) +0.59 vs -0.04",
         "Chelsea missing four defenders: Reece James, Anselmino, Hato, Lacroix"
       ],
-      "time": "5:30 PM GMT",
-      "final": true,
-      "gradedFields": [
-        "altCorrect",
-        "altReturn",
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ]
+      "time": "5:30 PM GMT"
     },
     {
       "altCategoryTally": "Home 2 \u2013 Draw 0 \u2013 Away 2",
@@ -357,12 +329,6 @@
       "confidence": "lean",
       "correct": false,
       "drawMoneyline": null,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore"
-      ],
       "home": "Levante",
       "homeDrawRate": 0.4,
       "homeGDpg": -0.451,
@@ -407,16 +373,9 @@
       "confidence": "solid",
       "correct": true,
       "drawMoneyline": 320,
-      "final": true,
       "gameTotal": 3.5,
       "gameTotalOverOdds": 125,
       "gameTotalUnderOdds": -155,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ],
       "home": "Villarreal",
       "homeDrawRate": 0.2,
       "homeGDpg": 0.476,
@@ -534,12 +493,7 @@
         "xG/g (net) -0.86 vs +2.15",
         "Barcelona missing Lamine Yamal, Pedri, de Jong, Christensen; M\u00e1laga winless in 5"
       ],
-      "time": "5:30 PM CET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "time": "5:30 PM CET"
     },
     {
       "altCategoryTally": "Home 3 \u2013 Draw 0 \u2013 Away 0",
@@ -559,7 +513,7 @@
       "awayGK": "Julen Agirrezabala (unconfirmed)",
       "awayKeeperSavePct": null,
       "awayMoneyline": 454,
-      "awayScore": null,
+      "awayScore": 1.0,
       "awayStriker": "Yassir Zabiri",
       "awayXGpg": -0.55,
       "competition": "Spain's La Liga",
@@ -575,7 +529,7 @@
       "homeGK": "\u00c1lvaro Valles (unconfirmed)",
       "homeKeeperSavePct": null,
       "homeMoneyline": -206,
-      "homeScore": null,
+      "homeScore": 1.0,
       "homeStriker": "Cucho Hern\u00e1ndez",
       "homeXGpg": -0.33,
       "lineMove": {
@@ -641,15 +595,6 @@
       "confidence": "solid",
       "correct": false,
       "drawMoneyline": 310,
-      "final": true,
-      "gradedFields": [
-        "altCorrect",
-        "altReturn",
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ],
       "home": "1. FC K\u00f6ln",
       "homeDrawRate": 0.333,
       "homeGDpg": -0.248,
@@ -695,14 +640,7 @@
       "confidence": "solid",
       "correct": true,
       "drawMoneyline": 408,
-      "final": true,
       "gameTotal": 3.5,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ],
       "home": "VfB Stuttgart",
       "homeDrawRate": 0.167,
       "homeGDpg": 0.199,
@@ -750,11 +688,6 @@
       "confidence": "skip",
       "correct": null,
       "drawMoneyline": 370,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ],
       "home": "Borussia Dortmund",
       "homeDrawRate": 0.25,
       "homeGDpg": 0.946,
@@ -849,16 +782,7 @@
         "xG/g (net) -0.73 vs -0.15",
         "Gladbach winless in 4 of last 5 and bottom of the table; Frankfurt unbeaten in 5"
       ],
-      "time": "5:30 PM CET",
-      "final": true,
-      "gradedFields": [
-        "altCorrect",
-        "altReturn",
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ]
+      "time": "5:30 PM CET"
     },
     {
       "altCategoryTally": "Home 2 \u2013 Draw 0 \u2013 Away 1",
@@ -885,11 +809,6 @@
       "confidence": "skip",
       "correct": null,
       "drawMoneyline": 273,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ],
       "home": "SC Paderborn 07",
       "homeDrawRate": 0.333,
       "homeGDpg": -0.083,
@@ -937,12 +856,6 @@
       "confidence": "skip",
       "correct": null,
       "drawMoneyline": null,
-      "final": true,
-      "gradedFields": [
-        "altCorrect",
-        "awayScore",
-        "homeScore"
-      ],
       "home": "Cagliari",
       "homeDrawRate": 0.071,
       "homeGDpg": -0.528,
@@ -1037,12 +950,7 @@
         "xG/g not found for either club this run \u2014 Ledger attack-gap screen could not be evaluated",
         "Lecce never beaten Sassuolo at home in Serie A"
       ],
-      "time": "5:00 PM CET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "time": "5:00 PM CET"
     },
     {
       "altCategoryTally": "Home 1 \u2013 Draw 0 \u2013 Away 4",
@@ -1065,7 +973,7 @@
       "awayGK": "\u0141ukasz Skorupski",
       "awayKeeperSavePct": null,
       "awayMoneyline": 495,
-      "awayScore": null,
+      "awayScore": 1.0,
       "awayStriker": "Riccardo Orsolini",
       "awayXGpg": null,
       "competition": "Italy's Serie A",
@@ -1081,7 +989,7 @@
       "homeGK": "Jean Butez (unconfirmed)",
       "homeKeeperSavePct": null,
       "homeMoneyline": -165,
-      "homeScore": null,
+      "homeScore": 2.0,
       "homeStriker": "Anastasios Douvikas",
       "homeXGpg": null,
       "lineMove": {
@@ -1191,14 +1099,7 @@
         "xG/g (net, averaged across conflicting sources) +1.15 vs +0.61 \u2014 Paris FC's xG figure disputed between sources (0.98 vs 0.23)",
         "Keeper save% (derived) 74.5 vs 68.6 (Safonov vs Trapp); PSG missing Dou\u00e9, Fabian Ruiz, Kvaratskhelia"
       ],
-      "time": "4:15 PM CET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ]
+      "time": "4:15 PM CET"
     },
     {
       "altCategoryTally": "Home 1 \u2013 Draw 0 \u2013 Away 2",
@@ -1218,7 +1119,7 @@
       "awayGK": "Filip J\u00f8rgensen",
       "awayKeeperSavePct": 60,
       "awayMoneyline": -104,
-      "awayScore": null,
+      "awayScore": 0.0,
       "awayStriker": "G. Yassine",
       "awayXGpg": -0.01,
       "competition": "France's Ligue 1",
@@ -1234,7 +1135,7 @@
       "homeGK": "Anthony Lopes",
       "homeKeeperSavePct": 63.4,
       "homeMoneyline": 288,
-      "homeScore": null,
+      "homeScore": 1.0,
       "homeStriker": "A. Ouazzani",
       "homeXGpg": -0.7,
       "lineMove": {
@@ -1292,12 +1193,12 @@
       "awayGK": "Hillel Konat\u00e9",
       "awayKeeperSavePct": null,
       "awayMoneyline": 400,
-      "awayScore": null,
+      "awayScore": 1.0,
       "awayStriker": "Timoth\u00e9 Nkada (disputed with Antoine Mille)",
       "awayXGpg": -0.28,
       "competition": "France's Ligue 1",
       "confidence": "solid",
-      "correct": null,
+      "correct": false,
       "drawMoneyline": 300,
       "gameTotal": 2.5,
       "gameTotalOverOdds": -135,
@@ -1308,7 +1209,7 @@
       "homeGK": "Egil Selvik",
       "homeKeeperSavePct": 71.4,
       "homeMoneyline": -125,
-      "homeScore": null,
+      "homeScore": 0.0,
       "homeStriker": "Ludovic Ajorque",
       "homeXGpg": 0.135,
       "lineMove": {
@@ -1337,7 +1238,7 @@
         "checked": "2026-12-12T19:09:34+00:00"
       },
       "pick": "Brest",
-      "pickReturn": null,
+      "pickReturn": -100.0,
       "result": null,
       "skipped": false,
       "statLines": [
@@ -1367,7 +1268,7 @@
       "awayGK": "Nicolas Kocik",
       "awayKeeperSavePct": 70,
       "awayMoneyline": 149,
-      "awayScore": null,
+      "awayScore": 0.0,
       "awayStriker": "Louis Mafouta",
       "awayXGpg": -0.22,
       "competition": "France's Ligue 1",
@@ -1383,7 +1284,7 @@
       "homeGK": "Arnaud Bodart (data unconfirmed)",
       "homeKeeperSavePct": null,
       "homeMoneyline": 176,
-      "homeScore": null,
+      "homeScore": 2.0,
       "homeStriker": "Josh Maja",
       "homeXGpg": -0.32,
       "lineMove": {
@@ -1441,7 +1342,7 @@
       "awayGK": "Robin Risser",
       "awayKeeperSavePct": null,
       "awayMoneyline": 190,
-      "awayScore": null,
+      "awayScore": 2.0,
       "awayStriker": "Florian Thauvin (both Sima and \u00c9douard reportedly out)",
       "awayXGpg": -0.06,
       "competition": "France's Ligue 1",
@@ -1457,7 +1358,7 @@
       "homeGK": "Yehvann Diouf",
       "homeKeeperSavePct": null,
       "homeMoneyline": 130,
-      "homeScore": null,
+      "homeScore": 1.0,
       "homeStriker": "Elye Wahi",
       "homeXGpg": -0.43,
       "lineMove": {
@@ -1497,5 +1398,6 @@
       ],
       "time": "7:45 PM CET"
     }
-  ]
+  ],
+  "scoredAt": "2026-12-12T22:31:33.662056+00:00"
 }
