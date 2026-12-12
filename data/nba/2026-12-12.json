@@ -528,11 +528,11 @@
         "ml": {
           "home": [
             -121.0,
-            -101.0
+            103.0
           ],
           "away": [
             102.0,
-            -117.0
+            -121.0
           ]
         },
         "public": {
@@ -540,7 +540,7 @@
           "moneyHome": 64,
           "rlm": null
         },
-        "checked": "2026-12-12T22:31:39+00:00"
+        "checked": "2026-12-12T23:21:39+00:00"
       },
       "netRtgGap": 10.34,
       "pick": null,
@@ -560,8 +560,8 @@
         "awaySpread": -1.5,
         "homeSpreadOdds": -113,
         "awaySpreadOdds": -107,
-        "homeMoneyline": -101,
-        "awayMoneyline": -117
+        "homeMoneyline": 103,
+        "awayMoneyline": -121
       },
       "statsSpread": 1.5,
       "storylines": [
@@ -623,11 +623,11 @@
       "homeSpreadOdds": -110,
       "injuries": {
         "away": {
-          "4065654": "out",
-          "4432573": "out",
-          "4593034": "day-to-day",
+          "4593034": "out",
           "5107251": "out",
-          "5214637": "out"
+          "5214637": "out",
+          "4065654": "out",
+          "4432573": "out"
         },
         "home": {
           "3912848": "out",
@@ -638,7 +638,7 @@
       "lineMove": {
         "spread": [
           -3.5,
-          -2.5
+          -1.5
         ],
         "total": [
           216.5,
@@ -647,11 +647,11 @@
         "ml": {
           "home": [
             -152.0,
-            -130.0
+            -125.0
           ],
           "away": [
             128.0,
-            110.0
+            105.0
           ]
         },
         "public": {
@@ -659,7 +659,7 @@
           "moneyHome": 46,
           "rlm": null
         },
-        "checked": "2026-12-12T22:36:07+00:00"
+        "checked": "2026-12-12T23:21:39+00:00"
       },
       "netRtgGap": 10.34,
       "pick": null,
@@ -669,10 +669,20 @@
       "skipReason": "netrtg-gap",
       "skipped": true,
       "starterOut": {
+        "checked": "2026-12-12T23:21:38+00:00",
+        "line": {
+          "open": -3.5,
+          "now": -1.5
+        },
         "away": [],
-        "checked": "2026-12-12T16:22:58+00:00",
         "home": [
           {
+            "player": "Jaylen Brown",
+            "pos": "SG",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 6,
             "avg": [
               16,
               33.2,
@@ -742,19 +752,9 @@
                   0.3
                 ]
               }
-            ],
-            "lastGame": false,
-            "missed": 6,
-            "out": true,
-            "player": "Jaylen Brown",
-            "pos": "SG",
-            "status": "Out"
+            ]
           }
-        ],
-        "line": {
-          "now": -2.5,
-          "open": -3.5
-        }
+        ]
       },
       "statLines": [
         "PD/g -1.6 vs +0.9 (2026-27 season)",
@@ -762,15 +762,15 @@
         "Magic missing Paolo Banchero (ankle), Jonathan Isaac (knee), Noah Penda (hamstring); Alex Morales game-time decision",
         "76ers missing Jaylen Brown (hamstring), Dean Wade (hamstring); Ariel Hukporti out for the season"
       ],
-      "statsCheck": "Rule 57: Backing Orlando Magic: beat the spread by 7.9 a game over its last five, and Philadelphia 76ers had no double-digit rebounder in its last two games (top: 7 and 8) -- 61.9% ATS, 135-83 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 36-24; 2024-now 60-38. Rule 65: Backing Orlando Magic: Philadelphia 76ers has given 69 minutes a game to players 6'4\" and under over its last five, 61 more than Orlando Magic (9), and the spread is +2.5 -- 70.2% ATS, 85-36 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay, spread within 2.5); unseen 2018-19 + 2021-22: 37-17; 2024-now 27-8; spreads of 3-3.5 (34-32) left out.",
+      "statsCheck": "Rule 57: Backing Orlando Magic: beat the spread by 7.9 a game over its last five, and Philadelphia 76ers had no double-digit rebounder in its last two games (top: 7 and 8) -- 61.9% ATS, 135-83 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 36-24; 2024-now 60-38. Rule 65: Backing Orlando Magic: Philadelphia 76ers has given 69 minutes a game to players 6'4\" and under over its last five, 61 more than Orlando Magic (9), and the spread is +1.5 -- 70.2% ATS, 85-36 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay, spread within 2.5); unseen 2018-19 + 2021-22: 37-17; 2024-now 27-8; spreads of 3-3.5 (34-32) left out.",
       "statsFavors": "Orlando Magic",
       "statsLine": {
-        "homeSpread": -2.5,
-        "awaySpread": 2.5,
-        "homeSpreadOdds": -103,
-        "awaySpreadOdds": -117,
-        "homeMoneyline": -130,
-        "awayMoneyline": 110
+        "homeSpread": -1.5,
+        "awaySpread": 1.5,
+        "homeSpreadOdds": -116,
+        "awaySpreadOdds": -104,
+        "homeMoneyline": -125,
+        "awayMoneyline": 105
       },
       "statsRules": [
         {
@@ -783,10 +783,10 @@
           "rule": 65,
           "name": "Near pick'em (spread within 2.5): back the team facing an opponent that plays 60+ more minutes a game of players 6'4\" and under (on trial)",
           "backtest": "70.2% ATS, 85-36 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay, spread within 2.5); unseen 2018-19 + 2021-22: 37-17; 2024-now 27-8; spreads of 3-3.5 (34-32) left out",
-          "detail": "Backing Orlando Magic: Philadelphia 76ers has given 69 minutes a game to players 6'4\" and under over its last five, 61 more than Orlando Magic (9), and the spread is +2.5 -- 70.2% ATS, 85-36 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay, spread within 2.5); unseen 2018-19 + 2021-22: 37-17; 2024-now 27-8; spreads of 3-3.5 (34-32) left out."
+          "detail": "Backing Orlando Magic: Philadelphia 76ers has given 69 minutes a game to players 6'4\" and under over its last five, 61 more than Orlando Magic (9), and the spread is +1.5 -- 70.2% ATS, 85-36 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay, spread within 2.5); unseen 2018-19 + 2021-22: 37-17; 2024-now 27-8; spreads of 3-3.5 (34-32) left out."
         }
       ],
-      "statsSpread": -2.5,
+      "statsSpread": -1.5,
       "storylines": [
         {
           "against": false,
