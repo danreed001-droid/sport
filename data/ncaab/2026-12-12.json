@@ -195,7 +195,7 @@
       "awayMoneyline": 3600,
       "awayPDpg": 9,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 63.0,
       "awaySpread": 30.5,
       "awaySpreadOdds": -114,
       "confidence": "skip",
@@ -207,7 +207,7 @@
       "homeMoneyline": -10000,
       "homePDpg": 34.2,
       "homeRank": 2,
-      "homeScore": null,
+      "homeScore": 115.0,
       "homeSpread": -30.5,
       "homeSpreadOdds": -106,
       "lineMove": {
@@ -258,7 +258,8 @@
           "says": "fade",
           "team": "Illinois Fighting Illini",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         },
         {
           "against": false,
@@ -273,10 +274,16 @@
           "says": "back",
           "team": "Penn State Nittany Lions",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         }
       ],
-      "time": "2:00 PM ET"
+      "time": "2:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "0-1",
@@ -301,7 +308,7 @@
       "awayMoneyline": 4800,
       "awayPDpg": -2.6,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 55.0,
       "awaySpread": 27.5,
       "awaySpreadOdds": -104,
       "confidence": "solid",
@@ -313,7 +320,7 @@
       "homeMoneyline": -10000,
       "homePDpg": 15,
       "homeRank": 4,
-      "homeScore": null,
+      "homeScore": 83.0,
       "homeSpread": -27.5,
       "homeSpreadOdds": -116,
       "lineMove": {
@@ -339,9 +346,9 @@
       },
       "offGap": 62.09,
       "pick": "Michigan State Spartans",
-      "pickCover": null,
+      "pickCover": true,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": 86.21,
       "skipReason": null,
       "skipped": false,
       "statLines": [
@@ -364,10 +371,18 @@
           "says": "fade",
           "team": "Michigan State Spartans",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         }
       ],
-      "time": "2:00 PM ET"
+      "time": "2:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "0-1",
@@ -393,11 +408,11 @@
       "awayMoneyline": 10000,
       "awayPDpg": -14.3,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 59.0,
       "awaySpread": 42.5,
       "awaySpreadOdds": -108,
       "confidence": "solid",
-      "correct": null,
+      "correct": true,
       "gameTotal": 158.5,
       "gameTotalOverOdds": -110,
       "gameTotalUnderOdds": -110,
@@ -405,7 +420,7 @@
       "homeMoneyline": null,
       "homePDpg": 26.7,
       "homeRank": 10,
-      "homeScore": null,
+      "homeScore": 109.0,
       "homeSpread": -42.5,
       "homeSpreadOdds": -112,
       "lineMove": {
@@ -427,9 +442,9 @@
       },
       "offGap": 83.24,
       "pick": "Vanderbilt Commodores",
-      "pickCover": null,
+      "pickCover": true,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": 89.29,
       "skipReason": null,
       "skipped": false,
       "statLines": [
@@ -438,7 +453,15 @@
         "West Georgia 4-6, Vanderbilt 10-0",
         "No multi-player injury cluster verified for either side"
       ],
-      "time": "2:00 PM ET"
+      "time": "2:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "0-1",
@@ -464,11 +487,11 @@
       "awayMoneyline": 6100,
       "awayPDpg": -20,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 58.0,
       "awaySpread": 30.5,
       "awaySpreadOdds": -109,
       "confidence": "solid",
-      "correct": null,
+      "correct": true,
       "gameTotal": 149.5,
       "gameTotalOverOdds": -115,
       "gameTotalUnderOdds": -105,
@@ -476,7 +499,7 @@
       "homeMoneyline": null,
       "homePDpg": 21.6,
       "homeRank": 21,
-      "homeScore": null,
+      "homeScore": 85.0,
       "homeSpread": -30.5,
       "homeSpreadOdds": -111,
       "lineMove": {
@@ -498,9 +521,9 @@
       },
       "offGap": 64.56,
       "pick": "Ole Miss Rebels",
-      "pickCover": null,
+      "pickCover": false,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "statLines": [
@@ -523,10 +546,19 @@
           "says": "back",
           "team": "UL Monroe Warhawks",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         }
       ],
-      "time": "2:00 PM ET"
+      "time": "2:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "0-1",
@@ -551,7 +583,7 @@
       "awayMoneyline": 2500,
       "awayPDpg": 9.9,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 101.0,
       "awaySpread": 24.5,
       "awaySpreadOdds": -114,
       "confidence": "skip",
@@ -563,7 +595,7 @@
       "homeMoneyline": -6800,
       "homePDpg": 13.3,
       "homeRank": 13,
-      "homeScore": null,
+      "homeScore": 132.0,
       "homeSpread": -24.5,
       "homeSpreadOdds": -106,
       "lineMove": {
@@ -614,10 +646,16 @@
           "says": "back",
           "team": "Tennessee Tech Golden Eagles",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         }
       ],
-      "time": "2:30 PM ET"
+      "time": "2:30 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "1-0",
@@ -875,9 +913,9 @@
       "awaySpreadOdds": -111,
       "confidence": "solid",
       "correct": null,
-      "gameTotal": 172.5,
-      "gameTotalOverOdds": -110,
-      "gameTotalUnderOdds": -110,
+      "gameTotal": 173.5,
+      "gameTotalOverOdds": -108,
+      "gameTotalUnderOdds": -111,
       "home": "BYU Cougars",
       "homeMoneyline": -4000,
       "homePDpg": 14.7,
@@ -1110,7 +1148,7 @@
       "lineMove": {
         "spread": [
           1.5,
-          -5.5
+          -4.5
         ],
         "total": [
           149.5,
@@ -1119,14 +1157,14 @@
         "ml": {
           "home": [
             -101.0,
-            -200.0
+            -209.0
           ],
           "away": [
             -120.0,
-            164.0
+            171.0
           ]
         },
-        "checked": "2026-12-12T19:43:35+00:00"
+        "checked": "2026-12-12T21:36:04+00:00"
       },
       "offGap": 3.57,
       "pick": null,
@@ -1262,7 +1300,7 @@
       "lineMove": {
         "spread": [
           -31.5,
-          -32.5
+          -31.5
         ],
         "total": [
           171.5,
@@ -1274,7 +1312,7 @@
             5400.0
           ]
         },
-        "checked": "2026-12-12T20:40:11+00:00"
+        "checked": "2026-12-12T21:36:04+00:00"
       },
       "offGap": 48.08,
       "pick": "Utah State Aggies",
