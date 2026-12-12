@@ -790,6 +790,26 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   2021-22 to now, 14,282 team-games) did nothing ATS next game, home or away, vs a .500+
   or worse team (49-53%); NBA 3PM 5+ above went 505-444 (53.2%, p~0.05, one of many cuts,
   2026-27 13-14): context, nothing added.
+  **NBA scouting reports** (2026-12-12, the user's ask after a scout write-up of the
+  Celtics' Cup final win over the Spurs: "the same done for last season, every game ... record
+  your findings ... find patterns prior game that carried to next game for bets"):
+  `scripts/nba_scout.py fetch <season>` saves each regular-season game's facts from ESPN's
+  summary (team box, players with 5+ minutes, zero fields left out; each top scorer's shot
+  zones; team shot zones from the play-by-play text: rim 0-4 ft, 5-14, 15-22, three; biggest
+  runs, largest leads, the margin into the 4th, close late; DraftKings closing spread/total)
+  to `data/raw/nba_scout/<season>.json` (2024-25, 2025-26, 2026-27 to 12-11; ESPN's summaries
+  have no odds for 2024-25 or Oct-Nov 2025, so those lines came from the ESPN core-odds
+  closes saved for earlier studies, `lineSource: espn-core`). `nba_scout.py text <season>`
+  writes one short analysis per game (`scripts/nba_scout_text.py`: line result, bottom line
+  split into shot-making vs possession battle, possessions, shooting, each top scorer's line
+  and shot diet with everyone else's shooting, bench, flow) to
+  `data/reports/nba_scout/<season>/<YYYY-MM>.md`. Not run automatically. Pattern test
+  (`data/reports/nba_scout/findings.md`): 54 last-game facts plus story flags, top/bottom 15%,
+  the team's and the opponent's last game, found on 2025-26 and checked on 2024-25 and
+  2026-27: ATS 38 patterns vs 13.6 by luck in 2025-26 but only 1 held elsewhere (1.9 by luck):
+  fade a team that won with a player at 40+ minutes (2025-26 58-91, 2024-25 87-110, 2026-27
+  9-12), which is mostly OT wins (Overtime hangover) and rule 56. Totals 30 vs 30.7, none
+  held. Nothing added.
   The same day (the user's call, "take it off the cards"), the running-line chart
   (Point diff / ATS / Net rebounds / ... / Net total buttons, `pdCandles`) came off
   NBA and NCAAB cards: they show ATS bars, the net points chart and the totals
