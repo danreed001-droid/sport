@@ -185,3 +185,32 @@ its last game, and its opponent's, against its next game.
 So the written calls (who controlled the glass, who shot it, who ran the offense, how the game
 was won) don't point to the next game beyond what's already in the storylines and rules.
 Scripts: scratchpad scout/pat/textparse.py, textscan.py, texttri.py.
+
+### The written labels vs 10+ covers and 10+ misses
+
+The same 41 labels, scored on the next game's big results only (a 10+ cover vs a 10+ miss; each
+21.9% of games). Bar: 62%+ of the big results one way in both 2024-25 and 2025-26.
+
+- One label at a time: none (luck 0). Steadiest lean: a team whose last game was **close late**
+  (won or lost) while the opponent's wasn't: 10+ covers 18.1% vs 10+ misses 25.3% (91-124,
+  96-149, then 28-27 this season), the same thing the numbers found. "Star scored, but created
+  little" 136-160 (all three seasons the same way, small).
+- With the situations: pairs **9 vs 6.6 by luck** (p 0.23), then 40-35 on 2026-27; triples
+  **125 vs 96** (p 0.22), then 351-398.
+
+### The written labels vs totals
+
+One row per game (2,281 with a closing total; 2024-25 totals filled from ESPN's saved closes,
+`totalSource: espn-core`, and its reports rewritten with them). Each label for the home team,
+the away team, either, or both, plus 26 game situations (the total's size, the spread, either
+or both on a back-to-back or rested, travel, stars out or back, both good or bad, form, early or
+late season): 165 flags. Over or under at 55%+ alone (60+ games a season) or 58%+ in pairs and
+triples, in both 2024-25 and 2025-26.
+
+- Alone: 1 vs 2.6 by luck: under when the home team **blew a 10+ lead** last game, 76-60 and
+  73-57, then 10-15 this season.
+- Pairs: **49 vs 60 by luck**; triples: **1,465 vs 1,631**, below chance (p 0.61 and 0.63), and
+  50.5% for their bet on 2026-27.
+
+Nothing in the written reports points to the next game's total either. Scripts: scratchpad
+scout/pat/textbig.py, totscan.py.

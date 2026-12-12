@@ -823,6 +823,10 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   tag, comebacks, runs, covers, upsets): no label held at 55%+ in both seasons; with the
   situations, pairs 19 vs 16 by luck and triples 463 vs 386 (2026-27 48.4%). Fading a
   win from behind after three quarters (223-181) is the Escape artists / Close call family.
+  Same labels for 10+ covers vs 10+ misses (pairs 9 vs 6.6 by luck, triples 125 vs 96) and
+  for totals (one row per game; pairs 49 vs 60, triples 1,465 vs 1,631): nothing. 2024-25's
+  scout file got closing totals from ESPN's saved closes (`totalSource: espn-core`) and its
+  reports were rewritten with them.
   The same day (the user's call, "take it off the cards"), the running-line chart
   (Point diff / ATS / Net rebounds / ... / Net total buttons, `pdCandles`) came off
   NBA and NCAAB cards: they show ATS bars, the net points chart and the totals
