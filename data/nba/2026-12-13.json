@@ -40,8 +40,8 @@
       "confidence": "solid",
       "correct": null,
       "gameTotal": 213.5,
-      "gameTotalOverOdds": -115,
-      "gameTotalUnderOdds": -105,
+      "gameTotalOverOdds": -110,
+      "gameTotalUnderOdds": -110,
       "home": "Brooklyn Nets",
       "homeMoneyline": 261,
       "homeNetRtg": -5.63,
@@ -64,7 +64,7 @@
       "lineMove": {
         "spread": [
           8.5,
-          8.5
+          7.5
         ],
         "total": [
           211.5,
@@ -73,11 +73,11 @@
         "ml": {
           "home": [
             293.0,
-            261.0
+            221.0
           ],
           "away": [
             -368.0,
-            -324.0
+            -270.0
           ]
         },
         "public": {
@@ -85,7 +85,7 @@
           "moneyHome": 50,
           "rlm": null
         },
-        "checked": "2026-12-13T17:54:43+00:00"
+        "checked": "2026-12-13T18:49:44+00:00"
       },
       "netRtgGap": 68.97,
       "pick": "Boston Celtics",
@@ -95,8 +95,19 @@
       "skipReason": null,
       "skipped": false,
       "starterOut": {
+        "checked": "2026-12-13T18:49:43+00:00",
+        "line": {
+          "open": 8.5,
+          "now": 7.5
+        },
         "away": [
           {
+            "player": "Paul George",
+            "pos": "SF",
+            "status": "Day-To-Day",
+            "out": false,
+            "lastGame": true,
+            "missed": 0,
             "avg": [
               21,
               30.9,
@@ -166,15 +177,15 @@
                   0.3
                 ]
               }
-            ],
-            "lastGame": true,
-            "missed": 0,
-            "out": false,
-            "player": "Paul George",
-            "pos": "SF",
-            "status": "Day-To-Day"
+            ]
           },
           {
+            "player": "Neemias Queta",
+            "pos": "C",
+            "status": "Day-To-Day",
+            "out": false,
+            "lastGame": true,
+            "missed": 0,
             "avg": [
               24,
               23.5,
@@ -244,18 +255,17 @@
                   0.0
                 ]
               }
-            ],
-            "lastGame": true,
-            "missed": 0,
-            "out": false,
-            "player": "Neemias Queta",
-            "pos": "C",
-            "status": "Day-To-Day"
+            ]
           }
         ],
-        "checked": "2026-12-13T15:07:02+00:00",
         "home": [
           {
+            "player": "Nolan Traore",
+            "pos": "SG",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 8,
             "avg": [
               14,
               22.3,
@@ -325,19 +335,9 @@
                   1.1
                 ]
               }
-            ],
-            "lastGame": false,
-            "missed": 8,
-            "out": true,
-            "player": "Nolan Traore",
-            "pos": "SG",
-            "status": "Out"
+            ]
           }
-        ],
-        "line": {
-          "now": 8.5,
-          "open": 8.5
-        }
+        ]
       },
       "statLines": [
         "PD/g +8.6 vs -5.6 (2026-27 full season, both teams 20+ games played)",
@@ -347,92 +347,92 @@
       "statsCheck": "Rule 2: Fading Brooklyn Nets: won last game in OT, now facing a better-record opponent with 0-2 days off since -- faded 67.4% of the time ATS (91-44, 2018-19 and 2021-22 to 2025-26).",
       "statsFavors": "Boston Celtics",
       "statsLine": {
-        "awayMoneyline": -324,
-        "awaySpread": -8.5,
-        "awaySpreadOdds": -112,
-        "homeMoneyline": 261,
-        "homeSpread": 8.5,
-        "homeSpreadOdds": -108
+        "homeSpread": 7.5,
+        "awaySpread": -7.5,
+        "homeSpreadOdds": -110,
+        "awaySpreadOdds": -110,
+        "homeMoneyline": 221,
+        "awayMoneyline": -270
       },
       "statsRules": [
         {
-          "backtest": "67.4% ATS, 91-44 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay, 0-2 days off); unseen 2018-19 + 2021-22: 37-16; 2024-now 27-10; 3+ days off (5-5) left out, any rest was 96-49",
-          "detail": "Fading Brooklyn Nets: won last game in OT, now facing a better-record opponent with 0-2 days off since -- faded 67.4% of the time ATS (91-44, 2018-19 and 2021-22 to 2025-26).",
+          "rule": 2,
           "name": "Fade an OT winner vs. a stronger team (0-2 days off)",
-          "rule": 2
+          "backtest": "67.4% ATS, 91-44 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay, 0-2 days off); unseen 2018-19 + 2021-22: 37-16; 2024-now 27-10; 3+ days off (5-5) left out, any rest was 96-49",
+          "detail": "Fading Brooklyn Nets: won last game in OT, now facing a better-record opponent with 0-2 days off since -- faded 67.4% of the time ATS (91-44, 2018-19 and 2021-22 to 2025-26)."
         }
       ],
-      "statsSpread": 8.5,
+      "statsSpread": 7.5,
       "storylines": [
         {
-          "against": false,
-          "fact": "Brooklyn Nets beat New Orleans Pelicans 121-116 in overtime last time out.",
-          "key": "ot_win",
-          "leanPct": 60.2,
-          "leans": "Boston Celtics",
+          "weight": 1,
           "live": "5-3",
+          "key": "ot_win",
           "name": "Overtime hangover",
-          "pct": 60.2,
+          "team": "Brooklyn Nets",
+          "says": "fade",
+          "fact": "Brooklyn Nets beat New Orleans Pelicans 121-116 in overtime last time out.",
           "record": "180-119",
-          "says": "fade",
-          "team": "Brooklyn Nets",
-          "weight": 1
-        },
-        {
-          "against": false,
-          "fact": "Brooklyn Nets held New Orleans Pelicans to 116 and Chicago Bulls to 91, 9.1 under the league's 112.6 a game, and is at home.",
-          "key": "lockdown",
-          "leanPct": 53.5,
-          "leans": "Brooklyn Nets",
-          "live": "22-35",
-          "name": "Lockdown at home",
-          "pct": 53.5,
-          "record": "813-706",
-          "says": "back",
-          "team": "Brooklyn Nets",
-          "weight": 1
-        },
-        {
-          "against": false,
-          "fact": "Boston Celtics has won 5 straight and is a -8.5 favorite.",
-          "key": "fat_happy",
-          "leanPct": 53.1,
-          "leans": "Brooklyn Nets",
-          "live": "11-6",
-          "name": "Fat and happy",
-          "pct": 53.1,
-          "record": "162-143",
-          "says": "fade",
-          "team": "Boston Celtics",
-          "weight": 0.5
-        },
-        {
-          "against": false,
-          "fact": "Boston Celtics won its last three by 10, 14, 14.",
-          "key": "steady",
-          "leanPct": 53.2,
+          "pct": 60.2,
           "leans": "Boston Celtics",
-          "live": "6-4",
-          "name": "Steady Eddie",
-          "pct": 53.2,
-          "record": "99-87",
-          "says": "back",
-          "team": "Boston Celtics",
-          "weight": 0.5
+          "leanPct": 60.2,
+          "against": false
         },
         {
-          "against": false,
-          "fact": "Boston Celtics beat San Antonio Spurs 94-84 on national TV and is a -8.5 favorite tonight off national TV.",
-          "key": "spotlight",
-          "leanPct": 57.7,
+          "weight": 1,
+          "live": "22-35",
+          "key": "lockdown",
+          "name": "Lockdown at home",
+          "team": "Brooklyn Nets",
+          "says": "back",
+          "fact": "Brooklyn Nets held New Orleans Pelicans to 116 and Chicago Bulls to 91, 9.1 under the league's 112.6 a game, and is at home.",
+          "record": "813-706",
+          "pct": 53.5,
           "leans": "Brooklyn Nets",
-          "live": "6-0",
-          "name": "Spotlight letdown",
-          "pct": 57.7,
-          "record": "146-107",
-          "says": "fade",
+          "leanPct": 53.5,
+          "against": false
+        },
+        {
+          "weight": 0.5,
+          "live": "11-6",
+          "key": "fat_happy",
+          "name": "Fat and happy",
           "team": "Boston Celtics",
-          "weight": 1
+          "says": "fade",
+          "fact": "Boston Celtics has won 5 straight and is a -7.5 favorite.",
+          "record": "162-143",
+          "pct": 53.1,
+          "leans": "Brooklyn Nets",
+          "leanPct": 53.1,
+          "against": false
+        },
+        {
+          "weight": 0.5,
+          "live": "6-4",
+          "key": "steady",
+          "name": "Steady Eddie",
+          "team": "Boston Celtics",
+          "says": "back",
+          "fact": "Boston Celtics won its last three by 10, 14, 14.",
+          "record": "99-87",
+          "pct": 53.2,
+          "leans": "Boston Celtics",
+          "leanPct": 53.2,
+          "against": false
+        },
+        {
+          "weight": 1,
+          "live": "6-0",
+          "key": "spotlight",
+          "name": "Spotlight letdown",
+          "team": "Boston Celtics",
+          "says": "fade",
+          "fact": "Boston Celtics beat San Antonio Spurs 94-84 on national TV and is a -7.5 favorite tonight off national TV.",
+          "record": "146-107",
+          "pct": 57.7,
+          "leans": "Brooklyn Nets",
+          "leanPct": 57.7,
+          "against": false
         }
       ],
       "time": "3:00 PM ET",
@@ -446,11 +446,11 @@
       },
       "totalsRules": [
         {
-          "backtest": "57.0% at the opening total, overs and unders, 346-261 (2023-24 to 2025-26, ESPN openers), both teams on 2+ days off left out (audit 2026-12-06: 13-26 there, losing every season); 2023-24 154-124, 2024-25 98-71, 2025-26 94-66; at the close about 50%",
+          "rule": 25,
+          "side": "Over",
           "detail": "The Poisson model of this season's scoring says 218.6, 7.1 above the opening total of 211.5: over. Locked at 212.5, the total when this first showed.",
           "name": "Poisson model 6+ points off the opening total, not when both teams have 2+ days off: bet its side, locked at the line when it first shows (on trial, below the 61% bar)",
-          "rule": 25,
-          "side": "Over"
+          "backtest": "57.0% at the opening total, overs and unders, 346-261 (2023-24 to 2025-26, ESPN openers), both teams on 2+ days off left out (audit 2026-12-06: 13-26 there, losing every season); 2023-24 154-124, 2024-25 98-71, 2025-26 94-66; at the close about 50%"
         }
       ]
     },
@@ -482,9 +482,9 @@
       "awaySpreadOdds": -110,
       "confidence": "skip",
       "correct": null,
-      "gameTotal": 222.5,
-      "gameTotalOverOdds": -107,
-      "gameTotalUnderOdds": -113,
+      "gameTotal": 221.5,
+      "gameTotalOverOdds": -110,
+      "gameTotalUnderOdds": -110,
       "home": "Oklahoma City Thunder",
       "homeMoneyline": -184,
       "homeNetRtg": 2.31,
@@ -512,12 +512,12 @@
         ],
         "total": [
           224.5,
-          222.5
+          221.5
         ],
         "ml": {
           "home": [
             -195.0,
-            -197.0
+            -196.0
           ],
           "away": [
             163.0,
@@ -525,11 +525,11 @@
           ]
         },
         "public": {
-          "betsHome": 57,
+          "betsHome": 56,
           "moneyHome": 57,
           "rlm": null
         },
-        "checked": "2026-12-13T17:54:43+00:00"
+        "checked": "2026-12-13T18:49:44+00:00"
       },
       "netRtgGap": 3.45,
       "pick": null,
@@ -710,16 +710,16 @@
         "Toronto missing Kawhi Leonard (out), Collin Murray-Boyles (game-time decision); OKC missing Thomas Sorber, Chet Holmgren, Jalen Williams, Cason Wallace (all out)"
       ],
       "statsLine": {
-        "awayMoneyline": 164,
-        "awaySpread": 4.5,
-        "awaySpreadOdds": -102,
-        "homeMoneyline": -197,
         "homeSpread": -4.5,
-        "homeSpreadOdds": -118
+        "awaySpread": 4.5,
+        "homeSpreadOdds": -118,
+        "awaySpreadOdds": -102,
+        "homeMoneyline": -196,
+        "awayMoneyline": 164
       },
       "statsSpread": -4.5,
       "time": "3:30 PM ET",
-      "totalsLine": 222.5
+      "totalsLine": 221.5
     },
     {
       "altCategoryTally": "0-2",
@@ -750,8 +750,8 @@
       "confidence": "lean",
       "correct": null,
       "gameTotal": 218.5,
-      "gameTotalOverOdds": -108,
-      "gameTotalUnderOdds": -112,
+      "gameTotalOverOdds": -105,
+      "gameTotalUnderOdds": -115,
       "home": "Indiana Pacers",
       "homeMoneyline": -114,
       "homeNetRtg": -1.35,
@@ -777,7 +777,7 @@
       "lineMove": {
         "spread": [
           1.5,
-          -1.5
+          -2.5
         ],
         "total": [
           216.5,
@@ -786,19 +786,19 @@
         "ml": {
           "home": [
             -109.0,
-            -121.0
+            -135.0
           ],
           "away": [
             -109.0,
-            103.0
+            114.0
           ]
         },
         "public": {
           "betsHome": 68,
-          "moneyHome": 83,
+          "moneyHome": 82,
           "rlm": null
         },
-        "checked": "2026-12-13T17:54:43+00:00"
+        "checked": "2026-12-13T18:49:44+00:00"
       },
       "netRtgGap": 37.93,
       "pick": "Detroit Pistons",
@@ -808,8 +808,19 @@
       "skipReason": null,
       "skipped": false,
       "starterOut": {
+        "checked": "2026-12-13T18:49:43+00:00",
+        "line": {
+          "open": 1.5,
+          "now": -2.5
+        },
         "away": [
           {
+            "player": "Cade Cunningham",
+            "pos": "PG",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 7,
             "avg": [
               15,
               34.9,
@@ -879,18 +890,17 @@
                   4.0
                 ]
               }
-            ],
-            "lastGame": false,
-            "missed": 7,
-            "out": true,
-            "player": "Cade Cunningham",
-            "pos": "PG",
-            "status": "Out"
+            ]
           }
         ],
-        "checked": "2026-12-13T05:01:46+00:00",
         "home": [
           {
+            "player": "Tyrese Haliburton",
+            "pos": "PG",
+            "status": "Day-To-Day",
+            "out": false,
+            "lastGame": true,
+            "missed": 0,
             "avg": [
               7,
               27.9,
@@ -960,19 +970,9 @@
                   2.2
                 ]
               }
-            ],
-            "lastGame": true,
-            "missed": 0,
-            "out": false,
-            "player": "Tyrese Haliburton",
-            "pos": "PG",
-            "status": "Day-To-Day"
+            ]
           }
-        ],
-        "line": {
-          "now": -1.5,
-          "open": 1.5
-        }
+        ]
       },
       "statLines": [
         "PD/g +5.5 vs -1.4 (2026-27 full season, both teams 20+ games played)",
@@ -982,22 +982,22 @@
       "statsCheck": "Rule 48: Fading Indiana Pacers: Indiana Pacers lost the last meeting by 12 (Detroit Pistons 133 @ Indiana Pacers 121, 2026-04-12) as the underdog, its 4 straight loss to them; tonight home, favored, with the worse record -- 62.9% ATS, 90-53 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 24-12; 2024-now 34-27.",
       "statsFavors": "Detroit Pistons",
       "statsLine": {
-        "awayMoneyline": 103,
-        "awaySpread": 1.5,
-        "awaySpreadOdds": -110,
-        "homeMoneyline": -121,
-        "homeSpread": -1.5,
-        "homeSpreadOdds": -110
+        "homeSpread": -2.5,
+        "awaySpread": 2.5,
+        "homeSpreadOdds": -108,
+        "awaySpreadOdds": -112,
+        "homeMoneyline": -135,
+        "awayMoneyline": 114
       },
       "statsRules": [
         {
-          "backtest": "62.9% ATS, 90-53 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 24-12; 2024-now 34-27",
-          "detail": "Fading Indiana Pacers: Indiana Pacers lost the last meeting by 12 (Detroit Pistons 133 @ Indiana Pacers 121, 2026-04-12) as the underdog, its 4 straight loss to them; tonight home, favored, with the worse record -- 62.9% ATS, 90-53 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 24-12; 2024-now 34-27.",
+          "rule": 48,
           "name": "Revenge: fade a home favorite that lost the last meeting at home as the underdog (on trial)",
-          "rule": 48
+          "backtest": "62.9% ATS, 90-53 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 24-12; 2024-now 34-27",
+          "detail": "Fading Indiana Pacers: Indiana Pacers lost the last meeting by 12 (Detroit Pistons 133 @ Indiana Pacers 121, 2026-04-12) as the underdog, its 4 straight loss to them; tonight home, favored, with the worse record -- 62.9% ATS, 90-53 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 24-12; 2024-now 34-27."
         }
       ],
-      "statsSpread": -1.5,
+      "statsSpread": -2.5,
       "time": "5:00 PM ET",
       "totalsLine": 218.5
     },
@@ -1029,9 +1029,9 @@
       "awaySpreadOdds": -106,
       "confidence": "solid",
       "correct": null,
-      "gameTotal": 226.5,
-      "gameTotalOverOdds": -115,
-      "gameTotalUnderOdds": -106,
+      "gameTotal": 227.5,
+      "gameTotalOverOdds": -107,
+      "gameTotalUnderOdds": -113,
       "home": "Chicago Bulls",
       "homeMoneyline": 348,
       "homeNetRtg": -5.77,
@@ -1042,36 +1042,36 @@
       "injuries": {
         "away": {},
         "home": {
+          "5044385": "out",
           "2595516": "out",
-          "5044385": "day-to-day",
           "5095151": "out"
         }
       },
       "lineMove": {
-        "checked": "2026-12-13T16:58:04+00:00",
-        "ml": {
-          "away": [
-            -474.0,
-            -440.0
-          ],
-          "home": [
-            365.0,
-            343.0
-          ]
-        },
-        "public": {
-          "betsHome": 53,
-          "moneyHome": 63,
-          "rlm": null
-        },
         "spread": [
           11.5,
           10.5
         ],
         "total": [
           224.5,
-          226.5
-        ]
+          227.5
+        ],
+        "ml": {
+          "home": [
+            365.0,
+            343.0
+          ],
+          "away": [
+            -474.0,
+            -440.0
+          ]
+        },
+        "public": {
+          "betsHome": 54,
+          "moneyHome": 61,
+          "rlm": null
+        },
+        "checked": "2026-12-13T18:49:44+00:00"
       },
       "netRtgGap": 75.86,
       "pick": "Houston Rockets",
@@ -1252,12 +1252,12 @@
         "Houston has no notable absences reported; Chicago is missing Norman Powell and Caleb Wilson (out), Leonard Miller (game-time decision, illness)"
       ],
       "statsLine": {
-        "awayMoneyline": -440,
+        "homeSpread": 10.5,
         "awaySpread": -10.5,
+        "homeSpreadOdds": -110,
         "awaySpreadOdds": -110,
         "homeMoneyline": 343,
-        "homeSpread": 10.5,
-        "homeSpreadOdds": -110
+        "awayMoneyline": -440
       },
       "statsSpread": 10.5,
       "storylines": [
@@ -1305,7 +1305,7 @@
         }
       ],
       "time": "6:00 PM ET",
-      "totalsLine": 226.5
+      "totalsLine": 227.5
     },
     {
       "altCategoryTally": "2-0",
@@ -1642,12 +1642,12 @@
         "Clippers missing Bradley Beal, Jordan Miller (out), Yanic Konan Niederhauser (game-time decision); Spurs missing De'Aaron Fox, Keldon Johnson, Jayden Quaintance (out), plus Victor Wembanyama, Dylan Harper, Tobias Harris all game-time decisions"
       ],
       "statsLine": {
-        "awayMoneyline": 228,
+        "homeSpread": -7.5,
         "awaySpread": 7.5,
+        "homeSpreadOdds": -112,
         "awaySpreadOdds": -108,
         "homeMoneyline": -279,
-        "homeSpread": -7.5,
-        "homeSpreadOdds": -112
+        "awayMoneyline": 228
       },
       "statsSpread": -7.5,
       "storylines": [
@@ -1712,9 +1712,9 @@
       "awaySpreadOdds": -105,
       "confidence": "skip",
       "correct": null,
-      "gameTotal": 230.5,
-      "gameTotalOverOdds": -105,
-      "gameTotalUnderOdds": -115,
+      "gameTotal": 229.5,
+      "gameTotalOverOdds": -115,
+      "gameTotalUnderOdds": -105,
       "home": "Sacramento Kings",
       "homeMoneyline": 140,
       "homeNetRtg": -12.35,
@@ -1739,7 +1739,7 @@
         ],
         "total": [
           229.5,
-          230.5
+          229.5
         ],
         "ml": {
           "home": [
@@ -1753,10 +1753,10 @@
         },
         "public": {
           "betsHome": 26,
-          "moneyHome": 39,
+          "moneyHome": 40,
           "rlm": null
         },
-        "checked": "2026-12-13T17:54:43+00:00"
+        "checked": "2026-12-13T18:49:44+00:00"
       },
       "netRtgGap": 10.34,
       "pick": null,
@@ -1859,12 +1859,12 @@
         "Pelicans missing Karlo Matkovic and Bennedict Mathurin (both game-time decision, conflicting out/questionable reports); Kings missing Ben Simmons (out for the season) and Keegan Murray (game-time decision)"
       ],
       "statsLine": {
-        "awayMoneyline": -179,
+        "homeSpread": 4.5,
         "awaySpread": -4.5,
+        "homeSpreadOdds": -110,
         "awaySpreadOdds": -110,
         "homeMoneyline": 150,
-        "homeSpread": 4.5,
-        "homeSpreadOdds": -110
+        "awayMoneyline": -179
       },
       "statsSpread": 4.5,
       "storylines": [
@@ -1884,7 +1884,7 @@
         }
       ],
       "time": "9:00 PM ET",
-      "totalsLine": 230.5
+      "totalsLine": 229.5
     }
   ]
 }

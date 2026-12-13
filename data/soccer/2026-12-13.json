@@ -168,7 +168,7 @@
     {
       "altCategoryTally": "Home 0 \u2013 Draw 0 \u2013 Away 5",
       "altConfidence": "strong",
-      "altCorrect": null,
+      "altCorrect": true,
       "altPick": "Aston Villa",
       "altReasons": [
         "Scoring margin: favors Away (Villa +0.02 vs Coventry -0.79; neither side's figure affected by tonight's absences)",
@@ -176,7 +176,7 @@
         "Form: favors Away (Villa 1W-3D-1L, only one defeat in last 5, vs Coventry's 2W-3L)",
         "Matchup splits: favors Away (Villa's attack, 21 scored, against Coventry's league-worst defense among the two, 27 conceded in 14)"
       ],
-      "altReturn": null,
+      "altReturn": 94.34,
       "attackGap": null,
       "away": "Aston Villa",
       "awayDrawRate": 0.5,
@@ -184,12 +184,12 @@
       "awayGK": "Zion Suzuki",
       "awayKeeperSavePct": null,
       "awayMoneyline": -106,
-      "awayScore": null,
+      "awayScore": 6.0,
       "awayStriker": "Nicolas Jackson",
       "awayXGpg": -0.03,
       "competition": "Premier League",
       "confidence": "solid",
-      "correct": null,
+      "correct": true,
       "drawMoneyline": 275,
       "home": "Coventry City",
       "homeDrawRate": 0,
@@ -197,11 +197,11 @@
       "homeGK": "Carl Rushworth",
       "homeKeeperSavePct": null,
       "homeMoneyline": 330,
-      "homeScore": null,
+      "homeScore": 0.0,
       "homeStriker": "Brandon Thomas-Asante",
       "homeXGpg": null,
       "pick": "Aston Villa",
-      "pickReturn": null,
+      "pickReturn": 94.34,
       "result": null,
       "skipped": false,
       "statLines": [
@@ -237,7 +237,16 @@
           ]
         },
         "checked": "2026-12-13T16:02:52+00:00"
-      }
+      },
+      "final": true,
+      "gradedFields": [
+        "altCorrect",
+        "altReturn",
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickReturn"
+      ]
     },
     {
       "altCategoryTally": "Home 0 \u2013 Draw 1 \u2013 Away 1",
@@ -283,9 +292,9 @@
         "Draw rate 14.3% vs 35.7%"
       ],
       "time": "7:00 PM GMT",
-      "gameTotal": 3.5,
-      "gameTotalOverOdds": 130,
-      "gameTotalUnderOdds": -160,
+      "gameTotal": 2.5,
+      "gameTotalOverOdds": -170,
+      "gameTotalUnderOdds": 135,
       "lineMove": {
         "spread": [
           0.5,
@@ -293,12 +302,12 @@
         ],
         "total": [
           2.5,
-          3.5
+          2.5
         ],
         "ml": {
           "home": [
             230.0,
-            205.0
+            210.0
           ],
           "away": [
             100.0,
@@ -306,10 +315,10 @@
           ],
           "draw": [
             270.0,
-            275.0
+            265.0
           ]
         },
-        "checked": "2026-12-13T17:54:44+00:00"
+        "checked": "2026-12-13T18:49:44+00:00"
       }
     },
     {
@@ -542,7 +551,7 @@
       "time": "8:45 PM CET",
       "gameTotal": 2.5,
       "gameTotalOverOdds": -135,
-      "gameTotalUnderOdds": 110,
+      "gameTotalUnderOdds": 105,
       "lineMove": {
         "spread": [
           -0.5,
@@ -555,18 +564,18 @@
         "ml": {
           "home": [
             115.0,
-            110.0
+            120.0
           ],
           "away": [
             195.0,
-            220.0
+            215.0
           ],
           "draw": [
             225.0,
-            235.0
+            230.0
           ]
         },
-        "checked": "2026-12-13T14:13:13+00:00"
+        "checked": "2026-12-13T18:49:44+00:00"
       }
     },
     {
@@ -935,7 +944,7 @@
     {
       "altCategoryTally": "Home 0 \u2013 Draw 0 \u2013 Away 4",
       "altConfidence": "lean",
-      "altCorrect": null,
+      "altCorrect": false,
       "altPick": "Bayern Munich",
       "altReasons": [
         "Scoring margin: favors Bayern Munich (blended GD/g +2.14 vs Hoffenheim -0.06)",
@@ -943,7 +952,7 @@
         "Market: favors Bayern Munich (-122 away favorite vs Hoffenheim +300)",
         "Matchup splits: favors Bayern Munich (won both meetings last season by an aggregate blowout)"
       ],
-      "altReturn": null,
+      "altReturn": -100.0,
       "attackGap": 1.14,
       "away": "Bayern Munich",
       "awayDrawRate": 0.417,
@@ -951,12 +960,12 @@
       "awayGK": "Sven Ulreich",
       "awayKeeperSavePct": null,
       "awayMoneyline": -122,
-      "awayScore": null,
+      "awayScore": 1.0,
       "awayStriker": "Michael Olise",
       "awayXGpg": 2.9,
       "competition": "Bundesliga",
       "confidence": "solid",
-      "correct": null,
+      "correct": false,
       "drawMoneyline": 320,
       "home": "TSG Hoffenheim",
       "homeDrawRate": 0.083,
@@ -964,11 +973,11 @@
       "homeGK": "Oliver Baumann",
       "homeKeeperSavePct": null,
       "homeMoneyline": 300,
-      "homeScore": null,
+      "homeScore": 3.0,
       "homeStriker": "Adam Hlozek",
       "homeXGpg": 1.76,
       "pick": "Bayern Munich",
-      "pickReturn": null,
+      "pickReturn": -100.0,
       "result": null,
       "skipped": false,
       "statLines": [
@@ -1004,7 +1013,16 @@
           ]
         },
         "checked": "2026-12-13T16:02:52+00:00"
-      }
+      },
+      "final": true,
+      "gradedFields": [
+        "altCorrect",
+        "altReturn",
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickReturn"
+      ]
     },
     {
       "altCategoryTally": "Home 2 \u2013 Draw 0 \u2013 Away 3",
@@ -1156,7 +1174,7 @@
       "awayGK": "Lukas Hradecky",
       "awayKeeperSavePct": 73.6,
       "awayMoneyline": 185,
-      "awayScore": null,
+      "awayScore": 2.0,
       "awayStriker": "Folarin Balogun",
       "awayXGpg": 0.06,
       "competition": "Ligue 1",
@@ -1169,7 +1187,7 @@
       "homeGK": "Kilian Belazzoug",
       "homeKeeperSavePct": null,
       "homeMoneyline": 153,
-      "homeScore": null,
+      "homeScore": 4.0,
       "homeStriker": "Esteban Lepaul",
       "homeXGpg": -0.16,
       "pick": null,
@@ -1211,7 +1229,12 @@
           ]
         },
         "checked": "2026-12-13T16:02:53+00:00"
-      }
+      },
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "Home 2 - Away 4 - Draw 0",
