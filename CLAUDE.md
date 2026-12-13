@@ -1250,7 +1250,10 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   window, t, c, g [[window, a|h, "Q1 13:32", text, type, label]]}}; backfilled 194 games, 165
   KB); `soccer_poss(..., sport)` in build_site.py (`POSS_FILES`) puts it on finished NFL cards;
   live NFL cards read the game's summary every 2 minutes (`nflPlays`, `nflDriveBins`, the
-  current drive included). One drawing function for both sports, `possSvg(bins, goals, ta, th,
+  current drive included). Both archives also take today's and yesterday's games whatever the
+  saved schedule says (2026-12-13: its scores refresh only every few hours, so the day's finished
+  games had no chart until then; fetch() skips a game ESPN doesn't call final yet). One drawing
+  function for both sports, `possSvg(bins, goals, ta, th,
   cfg)` with `SOC_CFG` / `NFL_CFG` (columns, gaps, axis, faded-under, labels); its width is
   capped at 1.55x the chart's own units so the 13-column NFL chart doesn't blow up on desktop,
   and a label past the last column widens the chart instead of being cut off.
