@@ -1330,6 +1330,10 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   `neutral`, ESPN's scoreboard `neutralSite` (`tonight_games`) or data/raw/neutral_sites.json.
   The 12-11 Spurs @ Celtics entries were removed (lockdown hit, road_weary miss, friday hit);
   11-07 Nuggets @ Pacers (Mexico City) had none.
+  Other sports checked the same day: NFL and MLB skip neutral games outright; CFB and
+  NCAAB treat a neutral site as its own `site` (ESPN's flag), so their road/home stories
+  can't fire there (42 NCAAB and 3 CFB neutral games with storylines: none home/road);
+  soccer's one venue story (MLS midweek road) has fired once, at a normal ground.
   "Board revenge" (NBA, key `board_revenge`, 2026-12-09, the user's call, from
   Magic @ Pistons 11-29: Detroit won the first meeting 104-86 with the boards even,
   Orlando then out-rebounded Washington 52-37 while Detroit was out-rebounded 49-52
