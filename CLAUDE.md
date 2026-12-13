@@ -1229,7 +1229,17 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   90+; extra time left out), home on top, away below with its share printed, a dashed 50% line,
   windows under 12 passes faded, future windows dashed outlines; goals as dots in the scoring
   team's color with the minute (home above, away below; red cards as red bars) in the window
-  they came in (`socDetailBin`). Nothing saved.
+  they came in (`socDetailBin`); a goal whose label would touch another moves a row out.
+  Finished games too (the user's ask the same day): `scripts/archive_soccer_possession.py`
+  (scoring run, after archive_soccer_odds.py; 120 matches a run) saves each finished slate
+  match this season (ESPN event id from data/raw/schedule/soccer.json by team names) to
+  `data/raw/soccer_possession.json` ({event id: {a, h: 20 windows of passes, t abbrs, n
+  names, c colors, g [[window, a|h, minute, player, g|pen|og|r]]}} or null with no
+  play-by-play; ESPN's away / home, own goals on the team credited), about 350 bytes a match
+  (backfilled 2026-12-13: 378 matches, 131 KB, 371 with play-by-play). build_site.py's
+  `soccer_poss` puts it on finished soccer payload games as `poss`, turned round to the
+  slate's away / home; the card draws it at the top of its details (`socPossSaved`, same
+  `socPossSvg` as the live chart), past slates included.
 - `site/index.html` builds its text inside single-quoted JavaScript strings:
   escape apostrophes (`\'`). `scripts/check_site_js.py` syntax-checks every
   built page in pages.yml and stops the deploy on an error, so a broken page

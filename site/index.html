@@ -109,6 +109,7 @@ h1,h2,h3{font-family:'Big Shoulders Display','Arial Narrow',system-ui,sans-serif
 .lvpbar{flex:1;display:flex;height:6px;border-radius:3px;overflow:hidden;gap:1px;} .lvpbar i{display:block;height:100%;}
 .lvshots{margin-top:1px;font-size:10.5px;}
 .lvpwrap{margin-top:6px;padding-top:6px;border-top:1px dashed var(--rule);}
+.possbox{margin:0 0 12px;padding:8px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--surface-2);} .possbox .lvpwrap{margin:0;padding:0;border:0;} .possbox .lvpsvg{max-width:560px;}
 .lvpttl{font-size:12px;font-weight:700;} .lvpttl span{font-weight:400;font-size:11px;color:var(--muted);margin-left:4px;}
 .lvpleg{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:11.5px;margin:3px 0 2px;} .lvpleg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 25%,transparent);} .lvpleg em{font-style:normal;color:var(--muted);font-size:10.5px;}
 .lvpsvg{display:block;width:100%;height:auto;max-width:520px;}
@@ -3957,6 +3958,7 @@ footer b{color:var(--ink);}
       + resultStrip(sport, g)
       + '<button type="button" class="gfold" data-gfold="'+esc(g.id)+'" aria-expanded="'+!gShut(g.id)+'">'+(gShut(g.id) ? 'Show details' : 'Hide details')+'</button>'
       + '<div class="gbody">'
+      + (sport === 'soccer' && g.final ? socPossSaved(g) : '')
       + leanMeter(sport, g)
       + lineMoveRow(sport, g)
       + h2hBlock(sport, g)
@@ -4440,15 +4442,45 @@ footer b{color:var(--ink);}
   function socPossChart(e){
     var c = (LIVE.sp||{})[e.id]; if(!c) return '<div class="lvsub">Loading possession by 5 minutes…</div>';
     var s = liveSides(e), ta = (s.away||{}).team || {}, th = (s.home||{}).team || {};
-    var cols = liveTwoCols(ta, th), bins = SP_BINS.map(function(){ return [0, 0]; }), any = 0;
+    var bins = SP_BINS.map(function(){ return [0, 0]; });
     Object.keys(c.pages).forEach(function(k){ c.pages[k].rows.forEach(function(r){
       var b = socBin(r[0], r[1]); if(b < 0) return;
-      if(r[2] === String(ta.id)) bins[b][0]++; else if(r[2] === String(th.id)) bins[b][1]++; else return;
-      any++;
+      if(r[2] === String(ta.id)) bins[b][0]++; else if(r[2] === String(th.id)) bins[b][1]++;
     }); });
-    if(!any) return '<div class="lvsub">No play-by-play from ESPN for this match yet.</div>';
-    var last = 0; bins.forEach(function(b, i){ if(b[0]+b[1]) last = i; });
-    var W = 15, G = 2, HG = 8, top = 26, H = 70, bot = 24, x = function(i){ return 4 + i*(W+G) + (i >= 10 ? HG : 0); };
+    var goals = [];
+    (((e.competitions||[])[0]||{}).details||[]).forEach(function(d){
+      if(!d || !(d.scoringPlay || d.redCard) || d.shootout) return;
+      var tid = String((d.team||{}).id), side = tid === String(th.id) ? 'h' : tid === String(ta.id) ? 'a' : null; if(!side) return;
+      var a = (d.athletesInvolved||[])[0] || {};
+      goals.push([socDetailBin(d), side, ((d.clock||{}).displayValue)||'', a.displayName||'', d.redCard ? 'r' : d.ownGoal ? 'og' : d.penaltyKick ? 'pen' : 'g']);
+    });
+    return socPossSvg(bins, goals, ta, th) || '<div class="lvsub">No play-by-play from ESPN for this match yet.</div>';
+  }
+  // a finished match's saved chart (g.poss, from data/raw/soccer_possession.json; slate's away / home)
+  function socPossSaved(g){
+    var p = g.poss; if(!p || !p.a || !p.h) return '';
+    var c = p.c || [], t = p.t || [];
+    var bins = p.a.map(function(v, i){ return [v, p.h[i] || 0]; });
+    var html = socPossSvg(bins, p.g || [], {abbreviation: t[0] || teamAbbr(g.away), color: c[0], alternateColor: c[1]}, {abbreviation: t[1] || teamAbbr(g.home), color: c[2], alternateColor: c[3]});
+    return html ? '<div class="possbox">'+html+'</div>' : '';
+  }
+  // the stacked 100% chart: bins [[away passes, home passes] x 20], goals [[window, 'a'|'h', minute, player, g|pen|og|r]]
+  function socPossSvg(bins, goals, ta, th){
+    var cols = liveTwoCols(ta, th), any = 0, last = 0;
+    bins.forEach(function(b, i){ if(b[0]+b[1]){ any++; last = i; } });
+    if(!any) return '';
+    // goals and red cards: home above the chart, away below, at the window they came in; a marker plus
+    // its minute takes ~[X-6, X+8+5/char], and one that would touch an earlier one on its side moves a row out
+    var W = 15, G = 2, HG = 8, H = 70, x = function(i){ return 4 + i*(W+G) + (i >= 10 ? HG : 0); };
+    var rows = {a: [], h: []}, marks = [];
+    goals.slice().sort(function(p, q){ return p[0] - q[0]; }).forEach(function(d){
+      var b = d[0], side = d[1]; if(b == null || b < 0 || b > 19 || (side !== 'a' && side !== 'h')) return;
+      var X = x(b) + W/2, lab = String(d[2]||'').replace(/'/g, ''), x0 = X - 6, x1 = X + 8 + 5*lab.length, lv = 0;
+      while((rows[side][lv]||[]).some(function(r){ return x0 < r[1] && x1 > r[0]; })) lv++;
+      (rows[side][lv] = rows[side][lv] || []).push([x0, x1]);
+      marks.push({d: d, X: X, lv: lv, side: side, lab: lab});
+    });
+    var top = 14 + 12*Math.max(1, rows.h.length), bot = 12 + 12*Math.max(1, rows.a.length);
     var VW = x(19) + W + 4, svg = '';
     svg += '<line class="lvpmid" x1="2" x2="'+(VW-2)+'" y1="'+(top+H/2)+'" y2="'+(top+H/2)+'"/>';
     bins.forEach(function(b, i){
@@ -4457,19 +4489,15 @@ footer b{color:var(--ink);}
       var pa = b[0]/n, ha = Math.round(H*(1-pa)), thin = n < 12 ? ' opacity=".45"' : '';
       var tip = SP_BINS[i]+(i === 9 || i === 19 ? '' : '–'+(i < 9 ? (i+1)*5 : 45+(i-9)*5)+'\'')+': '+(ta.abbreviation||'Away')+' '+Math.round(100*pa)+'%, '+(th.abbreviation||'Home')+' '+Math.round(100*(1-pa))+'% ('+n+' passes)';
       svg += '<g'+thin+'><title>'+esc(tip)+'</title><rect x="'+X+'" y="'+top+'" width="'+W+'" height="'+ha+'" fill="'+cols[1]+'"/><rect x="'+X+'" y="'+(top+ha)+'" width="'+W+'" height="'+(H-ha)+'" fill="'+cols[0]+'"/></g>';
-      if(n >= 12 && W >= 14) svg += '<text class="lvppct" x="'+(X+W/2)+'" y="'+(top+H-4)+'">'+Math.round(100*pa)+'</text>';
+      if(n >= 12) svg += '<text class="lvppct" x="'+(X+W/2)+'" y="'+(top+H-4)+'">'+Math.round(100*pa)+'</text>';
     });
-    // goals and red cards: home above the chart, away below, at the window they came in
-    var stack = {};
-    (((e.competitions||[])[0]||{}).details||[]).forEach(function(d){
-      if(!d || !(d.scoringPlay || d.redCard) || d.shootout) return;
-      var tid = String((d.team||{}).id), side = tid === String(th.id) ? 'h' : tid === String(ta.id) ? 'a' : null; if(!side) return;
-      var b = socDetailBin(d), k = side+b, nth = stack[k] = (stack[k]||0) + 1, X = x(b) + W/2;
-      var Y = side === 'h' ? top - 8 - (nth-1)*12 : top + H + 8 + (nth-1)*12;
-      var a = (d.athletesInvolved||[])[0] || {}, tip = (d.redCard ? 'Red card ' : 'Goal ')+(((d.clock||{}).displayValue)||'')+' '+(a.displayName||'')+(d.ownGoal ? ' (own goal)' : d.penaltyKick ? ' (pen)' : '')+' – '+((side === 'h' ? th : ta).abbreviation||'');
-      svg += '<g><title>'+esc(tip)+'</title>'+(d.redCard ? '<rect x="'+(X-3)+'" y="'+(Y-5)+'" width="6" height="9" rx="1" fill="#d32f2f"/>'
+    marks.forEach(function(m){
+      var d = m.d, side = m.side, X = m.X, red = d[4] === 'r';
+      var Y = side === 'h' ? top - 8 - m.lv*12 : top + H + 8 + m.lv*12;
+      var tip = (red ? 'Red card ' : 'Goal ')+(d[2]||'')+' '+(d[3]||'')+(d[4] === 'og' ? ' (own goal)' : d[4] === 'pen' ? ' (pen)' : '')+' \u2013 '+((side === 'h' ? th : ta).abbreviation||'');
+      svg += '<g><title>'+esc(tip)+'</title>'+(red ? '<rect x="'+(X-3)+'" y="'+(Y-5)+'" width="6" height="9" rx="1" fill="#d32f2f"/>'
         : '<circle cx="'+X+'" cy="'+Y+'" r="5.2" fill="'+cols[side === 'h' ? 1 : 0]+'" class="lvpgoal"/><circle cx="'+X+'" cy="'+Y+'" r="1.8" fill="#fff"/>')
-        + '<text class="lvpgm" x="'+(X+7)+'" y="'+(Y+2.6)+'">'+esc((((d.clock||{}).displayValue)||'').replace(/'/g, ''))+'</text></g>';
+        + '<text class="lvpgm" x="'+(X+7)+'" y="'+(Y+2.6)+'">'+esc(m.lab)+'</text></g>';
     });
     [0, 3, 6, 9, 10, 13, 16, 19].forEach(function(i){ svg += '<text class="lvpax'+(i === 9 || i === 19 ? ' st' : '')+'" x="'+(x(i)+W/2)+'" y="'+(top+H+bot+9)+'">'+SP_BINS[i]+(i === 9 || i === 19 ? '' : '\'')+'</text>'; });
     var tot = bins.reduce(function(t, b){ return [t[0]+b[0], t[1]+b[1]]; }, [0, 0]), tp = Math.round(100*tot[0]/(tot[0]+tot[1]));

@@ -655,6 +655,48 @@ def neutral_of(sport, date_str, away, home):
     return nm.get(best) if best and best in nm else None
 
 
+_SOC_POSS = {}
+
+
+def soccer_poss(date_str, away, home):
+    """Possession by 5 minutes for a finished soccer slate match (the user's ask, 2026-12-13),
+    from data/raw/soccer_possession.json (archive_soccer_possession.py), turned round to the
+    slate's away / home when ESPN lists the match the other way. None when not saved."""
+    if "d" not in _SOC_POSS:
+        try:
+            with open(os.path.join(store.REPO_ROOT, "data", "raw", "soccer_possession.json"), encoding="utf-8") as f:
+                _SOC_POSS["d"] = json.load(f)
+        except (OSError, ValueError):
+            _SOC_POSS["d"] = {}
+    have = _SOC_POSS["d"]
+    if not have or not away or not home:
+        return None
+    from datetime import date as _date, timedelta as _td
+    try:
+        d0 = _date.fromisoformat(date_str)
+    except (TypeError, ValueError):
+        return None
+    days = {(d0 + _td(days=k)).isoformat() for k in (-1, 0, 1)}
+    best, fit, swap = None, 0, False
+    for d, rows in _sched_rows("soccer"):
+        if d not in days:
+            continue
+        for r in rows:
+            for sw, (a_, h_) in ((False, (r[0], r[1])), (True, (r[1], r[0]))):
+                fa, fh = _name_fit(a_, away), _name_fit(h_, home)
+                if fa and fh and fa + fh > fit:
+                    best, fit, swap = str(r[4]), fa + fh, sw
+    e = have.get(best) if best else None
+    if not e:
+        return None
+    if not swap:
+        return e
+    c = e.get("c") or [None] * 4
+    return {"a": e["h"], "h": e["a"], "t": list(reversed(e.get("t") or [None, None])),
+            "n": list(reversed(e.get("n") or [None, None])), "c": c[2:4] + c[0:2],
+            "g": [[x[0], "h" if x[1] == "a" else "a"] + x[2:] for x in e.get("g") or []]}
+
+
 def tag_neutral(rows, sport_key, date_key, game_key):
     """Adds "nu" (the venue, or "") to each pick-log / results row whose game was
     at a neutral site, so the pick log and the public results page say so."""
@@ -1393,6 +1435,10 @@ def slate_payload(all_docs, mypicks, slate_date, with_rosters=True):
                 if venue is not None or g.get("neutral"):
                     row["neutral"] = True
                     row["venue"] = venue or None
+                if sport == "soccer" and row["final"]:
+                    pz = soccer_poss(date_str, g.get("away"), g.get("home"))
+                    if pz:
+                        row["poss"] = pz
                 if row["final"]:
                     row["results"] = {
                         who: ({"sx": 1} if story_vetoed(date_str, g, side) else grade(sport, stats_view(g) if who == "stats" else g, side))
