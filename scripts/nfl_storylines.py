@@ -57,7 +57,7 @@ from zoneinfo import ZoneInfo
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from lib import storyline_live  # noqa: E402
-from lib import espn, manual, nfl_leaky_lead, nfl_lucky_fav, store  # noqa: E402
+from lib import espn, manual, nfl_leaky_lead, nfl_lucky_fav, nfl_steady_control, store  # noqa: E402
 from lib.dates import today_et_str  # noqa: E402
 from score_slate import _same_team  # noqa: E402
 
@@ -135,6 +135,12 @@ STORIES = {
     # NFL Stats rule 12. Details in lib/nfl_leaky_lead.py.
     "leaky_lead": ("Leaky D behind a big lead", "fade", nfl_leaky_lead.BACKTEST,
                    "a road team that led by 10+ at the half last game while allowing 150+ yards at 6+ a play in that half, at a better-record team"),
+    # 2026-12-13, the user's call after the possession-pattern test (nflverse drives 2010-2025
+    # without 2020): a team that had the ball 56.3%+ of its last game's regulation clock, evenly
+    # through the game (12 five-minute windows, share std 0.214 or less) -- fade it, 195-137.
+    # Halves 88-68 / 107-69, climbs with the share. Details in lib/nfl_steady_control.py.
+    "steady_control": ("Steady ball control", "fade", nfl_steady_control.BACKTEST,
+                       "had the ball 56%+ of its last game, evenly through the game (5-minute windows)"),
 }
 
 CODE = {"Arizona Cardinals": "ARI", "Atlanta Falcons": "ATL", "Baltimore Ravens": "BAL", "Buffalo Bills": "BUF",
@@ -525,6 +531,10 @@ def storylines_for(session, games, date_str, g):
     leaky = nfl_leaky_lead.check(session, date_str, g)
     if leaky:
         out.append(entry("leaky_lead", away, home, leaky["fact"]))
+    for team, opp in ((home, away), (away, home)):
+        sc = nfl_steady_control.check(session, date_str, team)
+        if sc:
+            out.append(entry("steady_control", team, opp, sc["fact"]))
     # A story that points at both teams in one game says nothing: drop it
     # (the backtest skipped those games).
     sides = {}

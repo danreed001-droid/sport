@@ -1272,7 +1272,15 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   vs 1-8 53.6%. (B) fade a 7+ point favorite whose last game's possession swung window to
   window (std top fifth): 115-81 (58.7%), 2010-15 49-28, 2016-25 66-53; climbs with the
   spread (3+ 53.8%, 5+ 56.9%, 10+ 62.8%); a 7+ favorite after losing the ball late (2H share
-  far under 1H) 103-74 overlaps it. Found in a search, so optimistic. Nothing added.
+  far under 1H) 103-74 overlaps it. Found in a search, so optimistic.
+  **Storyline "Steady ball control"** (NFL, key `steady_control`, 2026-12-13, the user's call:
+  "add the steady ball control fade as a storyline"; check in `lib/nfl_steady_control.py`):
+  fade a team that had the ball 56.3%+ of its last game's regulation clock (`MIN_SHARE`, the
+  top fifth) with the window shares' std 0.214 or less (`MAX_STD`, the bottom fifth), from
+  data/raw/nfl_possession.json (else ESPN's summary); either team, any venue (neutral games
+  skipped like every NFL storyline). Record 195-137 (spot A above). Weight 1 (halves agree,
+  dose-response; found in a search). Fires on about 3% of team-games this season (11 of 388).
+  Backfilled 2026 (`nfl_storylines.py --only=steady_control`): 7-4 for the fade.
 - `site/index.html` builds its text inside single-quoted JavaScript strings:
   escape apostrophes (`\'`). `scripts/check_site_js.py` syntax-checks every
   built page in pages.yml and stops the deploy on an error, so a broken page

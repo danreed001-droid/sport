@@ -194,7 +194,26 @@
       "nflStatsCorrect": true,
       "nflStatsReturn": 42.55,
       "nflStatsCover": false,
-      "nflStatsSpreadReturn": -100.0
+      "nflStatsSpreadReturn": -100.0,
+      "storylines": [
+        {
+          "weight": 1,
+          "live": "0-0",
+          "key": "steady_control",
+          "name": "Steady ball control",
+          "team": "Minnesota Vikings",
+          "says": "fade",
+          "fact": "had the ball 61% of regulation in its last game (12-06, won 30-17 vs Carolina Panthers; 36:33), evenly through the game (window spread 0.21)",
+          "record": "195-137",
+          "pct": 58.7,
+          "leans": "New England Patriots",
+          "leanPct": 58.7,
+          "against": false,
+          "unit": "ATS",
+          "backfill": true,
+          "result": "hit"
+        }
+      ]
     }
   ],
   "scoredAt": "2026-12-11T04:33:55.211663+00:00"
