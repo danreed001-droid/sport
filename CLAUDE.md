@@ -1455,6 +1455,17 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   (season) 254-167 (60.3%), 50+ 160-98, 60+ 84-46 -- but that's rule 65's spot; without rule 65's games (last
   5, 60+, within 2.5) 40+ is 178-139 (56.2%) and 60+ 39-33. Same edges at spreads of 4+: 48-50%. Tonight's
   players' version weaker (40+ small 53.5%). Rule 65 already plays it; nothing added.
+  What good teams are made of (2026-12-13, the user's ask: the makeup of good teams, last 5 years, does it
+  change; scratchpad bigs/makeup.py, makeup2.py; box file, 2018-19 and 2021-22 to 2025-26 full seasons, 2026-27
+  to 12-06; top 8 vs bottom 8 by point differential). Size doesn't separate them: minutes-weighted height r
+  -0.17 to +0.05 every season; minutes by height bucket flip sign year to year (6'5"-6'7" wings the most
+  consistent, +0.14 to +0.27 in 4 of 7; 2025-26 top 8 101 a game vs 86 league). What does: concentration. The
+  top 5 players' share of minutes (top 8 ~55-58% vs bottom 8 ~45-50%, r +0.47 to +0.66), the top scorer's
+  share of points (19-21% vs 13.5-17%, r +0.42 to +0.72) and top 3's (r +0.58 to +0.76), and a short rotation
+  (15+ mpg regulars 10-11 vs 12.5-14.6, r -0.40 to -0.69); 3PA a game r +0.03 to +0.35 (good teams shot more
+  3s in 2018-19, about the same since). Partly cause and effect the other way (bad teams churn rosters through
+  injuries and tanking): 25 games into 2026-27 those gaps haven't opened (top 3 share r +0.06). Stable across
+  seasons; nothing changed except 3s flattening. Context only, nothing tested ATS.
   "The numbers say under" (CFB, key `model_under`, 2026-12-06, the user's ask
   after the Poisson study): the first TOTALS storyline. A points-based Poisson
   model of this season's FBS scoring (`poisson_total` in cfb_storylines.py,
