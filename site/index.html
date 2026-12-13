@@ -108,6 +108,16 @@ h1,h2,h3{font-family:'Big Shoulders Display','Arial Narrow',system-ui,sans-serif
 .lvposs{display:flex;align-items:center;gap:5px;margin-top:4px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--muted);}
 .lvpbar{flex:1;display:flex;height:6px;border-radius:3px;overflow:hidden;gap:1px;} .lvpbar i{display:block;height:100%;}
 .lvshots{margin-top:1px;font-size:10.5px;}
+.lvpwrap{margin-top:6px;padding-top:6px;border-top:1px dashed var(--rule);}
+.lvpttl{font-size:12px;font-weight:700;} .lvpttl span{font-weight:400;font-size:11px;color:var(--muted);margin-left:4px;}
+.lvpleg{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:11.5px;margin:3px 0 2px;} .lvpleg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 25%,transparent);} .lvpleg em{font-style:normal;color:var(--muted);font-size:10.5px;}
+.lvpsvg{display:block;width:100%;height:auto;max-width:520px;}
+.lvpmid{stroke:var(--ink);stroke-width:.8;stroke-dasharray:2 2;opacity:.55;}
+.lvpfut{fill:none;stroke:color-mix(in srgb,var(--ink) 20%,transparent);stroke-width:.8;stroke-dasharray:2 2;}
+.lvppct{font-family:'IBM Plex Mono',monospace;font-size:6.5px;font-weight:700;fill:#fff;text-anchor:middle;paint-order:stroke;stroke:rgba(0,0,0,.45);stroke-width:1.6px;}
+.lvpax{font-family:'IBM Plex Mono',monospace;font-size:7.5px;fill:var(--muted);text-anchor:middle;} .lvpax.st{font-size:6.5px;}
+.lvpgm{font-family:'IBM Plex Mono',monospace;font-size:8px;font-weight:700;fill:var(--ink);}
+.lvpgoal{stroke:var(--surface-2);stroke-width:1.2;}
 .lvfield{display:block;width:100%;height:auto;}
 .lvfbg{fill:color-mix(in srgb,#2f8f46 22%,var(--surface));}
 .lvfrz{fill:color-mix(in srgb,var(--loss) 22%,transparent);}
@@ -4386,6 +4396,88 @@ footer b{color:var(--ink);}
     }
     return (lines.length ? '<div class="lvsevs">'+lines.join('')+'</div>' : '') + bar;
   }
+  // Soccer possession by 5 minutes (2026-12-13, the user's ask): ESPN gives possession only
+  // for the match so far, so each window's share of the two teams' passes stands in for it
+  // (Milan-Napoli 12-13: passes 55/45, ESPN's possession 57/43). Plays from ESPN's core API
+  // (every touch, with team and clock); pages that are full (1,000 plays) are kept, only the
+  // last is read again, at most every 2 minutes, for slate matches that have started.
+  var SP_BINS = ['0','5','10','15','20','25','30','35','40','45+','45','50','55','60','65','70','75','80','85','90+'];
+  function socBin(period, sec){
+    var m = sec/60;
+    if(period === 1) return m < 45 ? Math.floor(m/5) : 9;
+    if(period === 2) return m < 45 ? 10 : m < 90 ? 10 + Math.floor((m-45)/5) : 19;
+    return -1;
+  }
+  function socDetailBin(d){
+    var dv = ((d.clock||{}).displayValue)||'', v = +((d.clock||{}).value) || 0;
+    if(/^45'\+/.test(dv)) return 9;
+    if(/^90'\+/.test(dv)) return 19;
+    return v < 2700 ? Math.floor(v/300) : v < 5400 ? 10 + Math.floor((v-2700)/300) : 19;
+  }
+  function socPlays(e){
+    LIVE.sp = LIVE.sp || {};
+    var eid = e.id, c = LIVE.sp[eid] || (LIVE.sp[eid] = {pages: {}, at: 0, busy: false, done: false}), st = liveState(e);
+    if(c.busy || c.done || st === 'pre' || Date.now() - c.at < 110000) return;
+    c.busy = true;
+    var base = 'https://sports.core.api.espn.com/v2/sports/soccer/leagues/all/events/'+eid+'/competitions/'+eid+'/plays?limit=1000&page=';
+    var first = 1; while(c.pages[first] && c.pages[first].full) first++;
+    var get = function(k){
+      return fetch(base+k, {cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(d){
+        var it = d.items || [], rows = [];
+        it.forEach(function(p){
+          if(!p || !p.type || p.type.type !== 'pass') return;
+          var tm = /\/teams\/(\d+)/.exec(((p.team||{}).$ref)||''); if(!tm) return;
+          rows.push([((p.period||{}).number)||0, +((p.clock||{}).value) || 0, tm[1]]);
+        });
+        c.pages[k] = {full: it.length >= 1000, rows: rows};
+        if((d.pageCount||1) > k) return get(k+1);
+      });
+    };
+    get(first).then(function(){ c.at = Date.now(); if(st === 'post') c.done = true; })
+      .catch(function(){ c.at = Date.now(); })
+      .then(function(){ c.busy = false; var el = document.getElementById('lvp-'+eid); if(el) el.innerHTML = socPossChart(e); });
+  }
+  function socPossChart(e){
+    var c = (LIVE.sp||{})[e.id]; if(!c) return '<div class="lvsub">Loading possession by 5 minutes…</div>';
+    var s = liveSides(e), ta = (s.away||{}).team || {}, th = (s.home||{}).team || {};
+    var cols = liveTwoCols(ta, th), bins = SP_BINS.map(function(){ return [0, 0]; }), any = 0;
+    Object.keys(c.pages).forEach(function(k){ c.pages[k].rows.forEach(function(r){
+      var b = socBin(r[0], r[1]); if(b < 0) return;
+      if(r[2] === String(ta.id)) bins[b][0]++; else if(r[2] === String(th.id)) bins[b][1]++; else return;
+      any++;
+    }); });
+    if(!any) return '<div class="lvsub">No play-by-play from ESPN for this match yet.</div>';
+    var last = 0; bins.forEach(function(b, i){ if(b[0]+b[1]) last = i; });
+    var W = 15, G = 2, HG = 8, top = 26, H = 70, bot = 24, x = function(i){ return 4 + i*(W+G) + (i >= 10 ? HG : 0); };
+    var VW = x(19) + W + 4, svg = '';
+    svg += '<line class="lvpmid" x1="2" x2="'+(VW-2)+'" y1="'+(top+H/2)+'" y2="'+(top+H/2)+'"/>';
+    bins.forEach(function(b, i){
+      var n = b[0] + b[1], X = x(i);
+      if(!n){ if(i > last) svg += '<rect class="lvpfut" x="'+X+'" y="'+top+'" width="'+W+'" height="'+H+'" rx="1.5"/>'; return; }
+      var pa = b[0]/n, ha = Math.round(H*(1-pa)), thin = n < 12 ? ' opacity=".45"' : '';
+      var tip = SP_BINS[i]+(i === 9 || i === 19 ? '' : '–'+(i < 9 ? (i+1)*5 : 45+(i-9)*5)+'\'')+': '+(ta.abbreviation||'Away')+' '+Math.round(100*pa)+'%, '+(th.abbreviation||'Home')+' '+Math.round(100*(1-pa))+'% ('+n+' passes)';
+      svg += '<g'+thin+'><title>'+esc(tip)+'</title><rect x="'+X+'" y="'+top+'" width="'+W+'" height="'+ha+'" fill="'+cols[1]+'"/><rect x="'+X+'" y="'+(top+ha)+'" width="'+W+'" height="'+(H-ha)+'" fill="'+cols[0]+'"/></g>';
+      if(n >= 12 && W >= 14) svg += '<text class="lvppct" x="'+(X+W/2)+'" y="'+(top+H-4)+'">'+Math.round(100*pa)+'</text>';
+    });
+    // goals and red cards: home above the chart, away below, at the window they came in
+    var stack = {};
+    (((e.competitions||[])[0]||{}).details||[]).forEach(function(d){
+      if(!d || !(d.scoringPlay || d.redCard) || d.shootout) return;
+      var tid = String((d.team||{}).id), side = tid === String(th.id) ? 'h' : tid === String(ta.id) ? 'a' : null; if(!side) return;
+      var b = socDetailBin(d), k = side+b, nth = stack[k] = (stack[k]||0) + 1, X = x(b) + W/2;
+      var Y = side === 'h' ? top - 8 - (nth-1)*12 : top + H + 8 + (nth-1)*12;
+      var a = (d.athletesInvolved||[])[0] || {}, tip = (d.redCard ? 'Red card ' : 'Goal ')+(((d.clock||{}).displayValue)||'')+' '+(a.displayName||'')+(d.ownGoal ? ' (own goal)' : d.penaltyKick ? ' (pen)' : '')+' – '+((side === 'h' ? th : ta).abbreviation||'');
+      svg += '<g><title>'+esc(tip)+'</title>'+(d.redCard ? '<rect x="'+(X-3)+'" y="'+(Y-5)+'" width="6" height="9" rx="1" fill="#d32f2f"/>'
+        : '<circle cx="'+X+'" cy="'+Y+'" r="5.2" fill="'+cols[side === 'h' ? 1 : 0]+'" class="lvpgoal"/><circle cx="'+X+'" cy="'+Y+'" r="1.8" fill="#fff"/>')
+        + '<text class="lvpgm" x="'+(X+7)+'" y="'+(Y+2.6)+'">'+esc((((d.clock||{}).displayValue)||'').replace(/'/g, ''))+'</text></g>';
+    });
+    [0, 3, 6, 9, 10, 13, 16, 19].forEach(function(i){ svg += '<text class="lvpax'+(i === 9 || i === 19 ? ' st' : '')+'" x="'+(x(i)+W/2)+'" y="'+(top+H+bot+9)+'">'+SP_BINS[i]+(i === 9 || i === 19 ? '' : '\'')+'</text>'; });
+    var tot = bins.reduce(function(t, b){ return [t[0]+b[0], t[1]+b[1]]; }, [0, 0]), tp = Math.round(100*tot[0]/(tot[0]+tot[1]));
+    return '<div class="lvpwrap"><div class="lvpttl">Possession by 5 minutes <span>share of passes · ● goal (minute) · ▮ red card</span></div>'
+      + '<div class="lvpleg"><span><i style="background:'+cols[1]+'"></i>'+esc(th.abbreviation||'Home')+' '+(100-tp)+'% <em>(top, goals above)</em></span><span><i style="background:'+cols[0]+'"></i>'+esc(ta.abbreviation||'Away')+' '+tp+'% <em>(bottom, goals below)</em></span></div>'
+      + '<svg class="lvpsvg" viewBox="0 0 '+VW+' '+(top+H+bot+12)+'" role="img" aria-label="Possession by five-minute window">'+svg+'</svg>'
+      + '<div class="lvsub">Each column is 5 minutes (45+ and 90+ are stoppage time); faded = under 12 passes. Numbers are '+esc(ta.abbreviation||'the away team')+'\'s share.</div></div>';
+  }
   function liveLink(e){
     var l = (e.links||[]).filter(function(x){ return x && x.href && (x.rel||[]).indexOf('desktop') >= 0 && (x.rel||[]).indexOf('event') >= 0; })[0] || (e.links||[])[0];
     return l && /^https:\/\/www\.espn\.com\//.test(l.href) ? l.href : '';
@@ -4481,7 +4573,7 @@ footer b{color:var(--ink);}
           + (st === 'post' ? '<span class="lvsub">Final on ESPN · graded here on the next scoring run</span>' : '')
           + (x[0] === 'nfl' || x[0] === 'cfb' ? (function(){ var sx = ((h.e.competitions||[])[0]||{}).situation || {}; return (st === 'in' && sx.downDistanceText ? '<span class="lvsub">'+esc(sx.downDistanceText)+'</span>' : '') + liveField(h.e); })() : '')
           + (x[0] === 'mlb' && st === 'in' ? '<div class="lvfull">'+liveMlb(h.e, true)+'</div>' : '')
-          + (x[0] === 'soccer' ? '<div class="lvfull">'+liveSoc(h.e, true)+'</div>' : '')
+          + (x[0] === 'soccer' ? '<div class="lvfull">'+liveSoc(h.e, true)+'</div><div class="lvfull" id="lvp-'+esc(h.e.id)+'">'+(socPlays(h.e), socPossChart(h.e))+'</div>' : '')
           + ((x[0] === 'nba' || x[0] === 'ncaab') && st === 'in' ? (function(){ var lp = (((h.e.competitions||[])[0]||{}).situation||{}).lastPlay; return lp && lp.text ? '<div class="lvfull lvlast">Last: '+esc(lp.text)+'</div>' : ''; })() : '');
       });
     });

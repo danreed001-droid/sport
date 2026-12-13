@@ -1218,6 +1218,18 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   the card adds corners. Bar colors from `liveTwoCols` (a white kit color takes the team's
   alternate, else gray; two close colors are pulled apart). Basketball's "Last:" line wraps
   instead of being cut off, and the card's live line shows it too.
+  Soccer possession by 5 minutes (2026-12-13, the user's ask, "a stacked 100 chart" with the
+  goals marked): ESPN gives possession only for the match so far, so each 5-minute window's
+  share of the two teams' passes stands in for it (Milan-Napoli 12-13: passes 55/45, ESPN
+  57/43). `socPlays` reads ESPN's core API in the browser
+  (`sports.core.api.espn.com/v2/sports/soccer/leagues/all/events/<id>/competitions/<id>/plays?limit=1000&page=N`,
+  CORS open, every touch with its team and clock; full pages kept in `LIVE.sp`, only the last
+  read again, at most every 2 minutes, slate matches that have started, once more after the
+  final). `socPossChart` on the card's live line: 20 columns (0-40 by 5, 45+, 45-85 by 5,
+  90+; extra time left out), home on top, away below with its share printed, a dashed 50% line,
+  windows under 12 passes faded, future windows dashed outlines; goals as dots in the scoring
+  team's color with the minute (home above, away below; red cards as red bars) in the window
+  they came in (`socDetailBin`). Nothing saved.
 - `site/index.html` builds its text inside single-quoted JavaScript strings:
   escape apostrophes (`\'`). `scripts/check_site_js.py` syntax-checks every
   built page in pages.yml and stops the deploy on an error, so a broken page
