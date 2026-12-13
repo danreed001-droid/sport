@@ -3958,7 +3958,7 @@ footer b{color:var(--ink);}
       + resultStrip(sport, g)
       + '<button type="button" class="gfold" data-gfold="'+esc(g.id)+'" aria-expanded="'+!gShut(g.id)+'">'+(gShut(g.id) ? 'Show details' : 'Hide details')+'</button>'
       + '<div class="gbody">'
-      + ((sport === 'soccer' || sport === 'nfl') && g.final ? possSaved(sport, g) : '')
+      + ((sport === 'soccer' || sport === 'nfl' || sport === 'cfb') && g.final ? possSaved(sport, g) : '')
       + leanMeter(sport, g)
       + lineMoveRow(sport, g)
       + h2hBlock(sport, g)
@@ -4463,7 +4463,7 @@ footer b{color:var(--ink);}
     var c = p.c || [], t = p.t || [];
     var bins = p.a.map(function(v, i){ return [v, p.h[i] || 0]; });
     var ta = {abbreviation: t[0] || teamAbbr(g.away), color: c[0], alternateColor: c[1]}, th = {abbreviation: t[1] || teamAbbr(g.home), color: c[2], alternateColor: c[3]};
-    var html = possSvg(bins, p.g || [], ta, th, sport === 'nfl' ? NFL_CFG : SOC_CFG);
+    var html = possSvg(bins, p.g || [], ta, th, sport === 'nfl' || sport === 'cfb' ? fbCfg(sport === 'cfb', bins.length) : SOC_CFG);
     return html ? '<div class="possbox">'+html+'</div>' : '';
   }
   // NFL time of possession by 5 minutes of game clock (2026-12-13, the user's ask): ESPN's drives
@@ -4478,7 +4478,7 @@ footer b{color:var(--ink);}
       var side = ids[String((d.team||{}).id)], st = d.start || {}, p = ((st.period||{}).number) || 0;
       var left = nflMmss((st.clock||{}).displayValue), dur = nflMmss((d.timeElapsed||{}).displayValue);
       if(side == null || !p || left == null || !dur) return;
-      var t = nflGameSec(p, left), end = t + dur, guard = 0;
+      var t = nflGameSec(p, left), end = Math.min(t + dur, p <= 2 ? 1800 : p <= 4 ? 3600 : 3600 + (p-4)*600), guard = 0;   // not past the half / regulation
       while(t < end && guard++ < 40){
         var w = nflWin(t), nxt = w >= 12 ? end : Math.min(end, (w+1)*300);
         if(nxt <= t) nxt = end;
@@ -4495,8 +4495,8 @@ footer b{color:var(--ink);}
       if(side == null || !p || left == null) return;
       var sc = [sp.awayScore, sp.homeScore], pts = typeof sc[0] === 'number' && typeof sc[1] === 'number' ? sc[side] - last[side] : null;
       if(pts != null) last = sc;
-      var ab = ((sp.type||{}).abbreviation) || '', lab = ab === 'TD' || ab === 'FG' || ab === 'SF' ? ab : pts ? String(pts) : (ab || 'pts');
-      out.push([nflWin(Math.max(0, nflGameSec(p, left) - 0.5)), side ? 'h' : 'a', ((p <= 4 ? 'Q'+p : 'OT')+' '+(c.displayValue||'')).trim(), sp.text||'', ab, lab]);
+      var ab = ((sp.type||{}).abbreviation) || '', lab = ab === 'TD' || ab === 'FG' || ab === 'SF' ? ab : pts >= 6 && pts <= 8 ? 'TD' : pts === 3 ? 'FG' : pts ? String(pts) : (ab || 'pts');
+      out.push([nflWin(Math.max(0, nflGameSec(p, left) - 0.5)), side ? 'h' : 'a', ((p <= 4 ? 'Q'+p : p === 5 ? 'OT' : (p-4)+'OT')+' '+(c.displayValue||'')).trim(), sp.text||'', ab, lab]);
     });
     return out;
   }
@@ -4509,13 +4509,20 @@ footer b{color:var(--ink);}
     thin: 150, amount: function(n, v){ return nflMmssTxt(v)+' of '+nflMmssTxt(n); }, lab: function(d){ return d[5] || d[4] || ''; },
     note: 'Each column is 5 minutes of game clock (overtime one column), from ESPN\'s drive chart; faded = under 2:30 inside drives (kickoffs and extra points aren\'t in a drive).'
   };
-  // live NFL: the game's summary every 2 minutes (finished and current drives)
+  // CFB (2026-12-13, the user's ask): the same chart; college overtime has no game clock, so its
+  // column holds no time, only the scores (dashed outline)
+  var CFB_CFG = Object.assign({}, NFL_CFG, {
+    label: function(i){ return i >= 12 ? 'OT (no clock)' : NFL_CFG.label(i); },
+    note: 'Each column is 5 minutes of game clock, from ESPN\'s drive chart; faded = under 2:30 inside drives (kickoffs and extra points aren\'t in a drive). College overtime has no clock, so the OT column (dashed) shows only its scores.'
+  });
+  function fbCfg(cfb, n){ return !cfb ? NFL_CFG : n > 12 ? CFB_CFG : Object.assign({}, CFB_CFG, {note: NFL_CFG.note.replace(' (overtime one column)', '')}); }
+  // live NFL / CFB: the game's summary every 2 minutes (finished and current drives)
   function nflPlays(e){
     LIVE.nf = LIVE.nf || {};
     var eid = e.id, c = LIVE.nf[eid] || (LIVE.nf[eid] = {at: 0, busy: false, done: false, d: null}), st = liveState(e);
     if(c.busy || c.done || st === 'pre' || Date.now() - c.at < 110000) return;
     c.busy = true;
-    fetch('https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event='+eid, {cache:'no-store'})
+    fetch('https://site.api.espn.com/apis/site/v2/sports/football/'+(e._cfb ? 'college-football' : 'nfl')+'/summary?event='+eid, {cache:'no-store'})
       .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
       .then(function(d){
         var s = liveSides(e), ids = {}; ids[String(((s.away||{}).team||{}).id)] = 0; ids[String(((s.home||{}).team||{}).id)] = 1;
@@ -4528,8 +4535,10 @@ footer b{color:var(--ink);}
   }
   function nflPossChart(e){
     var c = (LIVE.nf||{})[e.id]; if(!c || !c.d) return '<div class="lvsub">Loading time of possession by 5 minutes…</div>';
-    var s = liveSides(e), bins = c.d.bins.slice(0, c.d.bins[12][0] + c.d.bins[12][1] ? 13 : 12);
-    return possSvg(bins, c.d.goals, (s.away||{}).team || {}, (s.home||{}).team || {}, NFL_CFG) || '<div class="lvsub">No drives from ESPN for this game yet.</div>';
+    var s = liveSides(e), bins;
+    var ot = c.d.bins[12][0] + c.d.bins[12][1] || c.d.goals.some(function(d){ return d[0] >= 12; });
+    bins = c.d.bins.slice(0, ot ? 13 : 12);
+    return possSvg(bins, c.d.goals, (s.away||{}).team || {}, (s.home||{}).team || {}, fbCfg(e._cfb, bins.length)) || '<div class="lvsub">No drives from ESPN for this game yet.</div>';
   }
   var SOC_CFG = {
     title: 'Possession by 5 minutes', what: 'share of passes', mark: '\u25cf goal (minute)',
@@ -4677,7 +4686,7 @@ footer b{color:var(--ink);}
           + livePickNotes(x[0], g, as, hs, st)
           + (st === 'post' ? '<span class="lvsub">Final on ESPN · graded here on the next scoring run</span>' : '')
           + (x[0] === 'nfl' || x[0] === 'cfb' ? (function(){ var sx = ((h.e.competitions||[])[0]||{}).situation || {}; return (st === 'in' && sx.downDistanceText ? '<span class="lvsub">'+esc(sx.downDistanceText)+'</span>' : '') + liveField(h.e); })() : '')
-          + (x[0] === 'nfl' ? '<div class="lvfull" id="lvn-'+esc(h.e.id)+'">'+(nflPlays(h.e), nflPossChart(h.e))+'</div>' : '')
+          + (x[0] === 'nfl' || x[0] === 'cfb' ? '<div class="lvfull" id="lvn-'+esc(h.e.id)+'">'+(h.e._cfb = x[0] === 'cfb', nflPlays(h.e), nflPossChart(h.e))+'</div>' : '')
           + (x[0] === 'mlb' && st === 'in' ? '<div class="lvfull">'+liveMlb(h.e, true)+'</div>' : '')
           + (x[0] === 'soccer' ? '<div class="lvfull">'+liveSoc(h.e, true)+'</div><div class="lvfull" id="lvp-'+esc(h.e.id)+'">'+(socPlays(h.e), socPossChart(h.e))+'</div>' : '')
           + ((x[0] === 'nba' || x[0] === 'ncaab') && st === 'in' ? (function(){ var lp = (((h.e.competitions||[])[0]||{}).situation||{}).lastPlay; return lp && lp.text ? '<div class="lvfull lvlast">Last: '+esc(lp.text)+'</div>' : ''; })() : '');
