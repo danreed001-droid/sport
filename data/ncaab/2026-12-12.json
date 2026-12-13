@@ -1162,7 +1162,7 @@
       "awayMoneyline": 140,
       "awayPDpg": 20.2,
       "awayRank": 5,
-      "awayScore": null,
+      "awayScore": 77.0,
       "awaySpread": 3.5,
       "awaySpreadOdds": -106,
       "confidence": "skip",
@@ -1174,7 +1174,7 @@
       "homeMoneyline": -169,
       "homePDpg": 17.1,
       "homeRank": 20,
-      "homeScore": null,
+      "homeScore": 84.0,
       "homeSpread": -3.5,
       "homeSpreadOdds": -114,
       "lineMove": {
@@ -1225,7 +1225,8 @@
           "leans": "UConn Huskies",
           "leanPct": 53.2,
           "against": true,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -1240,7 +1241,8 @@
           "leans": "UConn Huskies",
           "leanPct": 54.1,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -1255,7 +1257,8 @@
           "leans": "UConn Huskies",
           "leanPct": 53.7,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -1270,7 +1273,8 @@
           "leans": "Kansas Jayhawks",
           "leanPct": 52.1,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         },
         {
           "weight": 0.5,
@@ -1285,10 +1289,16 @@
           "leans": "Kansas Jayhawks",
           "leanPct": 52.7,
           "against": true,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "hit"
         }
       ],
-      "time": "8:00 PM ET"
+      "time": "8:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "0-1",
