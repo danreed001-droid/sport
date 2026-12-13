@@ -1253,6 +1253,13 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   current drive included). Both archives also take today's and yesterday's games whatever the
   saved schedule says (2026-12-13: its scores refresh only every few hours, so the day's finished
   games had no chart until then; fetch() skips a game ESPN doesn't call final yet). One drawing
+  CFB too (the user's ask the same day): `archive_nfl_possession.py [nfl] [cfb]` (both by default)
+  -> `data/raw/cfb_possession.json`, only games on our CFB slates (214 backfilled, 195 KB); college
+  overtime has no game clock, so its column holds only the scores (dashed; `CFB_CFG`/`fbCfg`); live
+  CFB cards read the college summary. Fixes found doing it: a drive is clipped at the half and at
+  the end of regulation (ESPN's elapsed time can run a few seconds over, which put regulation
+  seconds in an OT column), and a 6-8 point score ESPN types REC / RUSH / nothing is labelled TD.
+  One drawing
   function for both sports, `possSvg(bins, goals, ta, th,
   cfg)` with `SOC_CFG` / `NFL_CFG` (columns, gaps, axis, faded-under, labels); its width is
   capped at 1.55x the chart's own units so the 13-column NFL chart doesn't blow up on desktop,

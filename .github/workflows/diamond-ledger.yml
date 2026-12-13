@@ -166,7 +166,7 @@ jobs:
         continue-on-error: true
         run: python scripts/archive_soccer_possession.py
 
-      - name: Save NFL time of possession by 5 minutes (finished games' chart)
+      - name: Save NFL and CFB time of possession by 5 minutes (finished games' chart)
         continue-on-error: true
         run: python scripts/archive_nfl_possession.py
 

@@ -658,13 +658,13 @@ def neutral_of(sport, date_str, away, home):
 _SOC_POSS = {}
 
 
-POSS_FILES = {"soccer": "soccer_possession.json", "nfl": "nfl_possession.json"}
+POSS_FILES = {"soccer": "soccer_possession.json", "nfl": "nfl_possession.json", "cfb": "cfb_possession.json"}
 
 
 def soccer_poss(date_str, away, home, sport="soccer"):
     """Possession by 5 minutes for a finished slate game (the user's ask, 2026-12-13): soccer
     from data/raw/soccer_possession.json (archive_soccer_possession.py), NFL time of possession
-    from data/raw/nfl_possession.json (archive_nfl_possession.py), turned round to the slate's
+    from data/raw/nfl_possession.json (archive_nfl_possession.py; CFB cfb_possession.json), turned round to the slate's
     away / home when ESPN lists the game the other way. None when not saved."""
     if sport not in _SOC_POSS:
         try:
