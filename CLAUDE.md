@@ -1428,6 +1428,13 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   + covering 46.6%, + regular rest 48.3%, + short travel 47.5%; leaving any piece out 46-49%; home 42-51,
   favorite 53-63, at home after a home game 32-44. The market prices a good, healthy, rested team fully, if
   anything a little too high. Nothing added.
+  Not rested (the user's follow-up: a steady, busy schedule instead of rest; bigs/groove2.py): the same
+  groove with exactly 1 day off before tonight and each of the last 4 games 34-34; 0-1 days off each time
+  (back-to-backs in the rhythm, no 2+ day break) 81-80; 4+ games in the last 7 days 51-52; 3 games 125-146;
+  no rest condition at all 218-253; 2+ days off tonight 49-56. On a back-to-back tonight 30-47 (39.0%,
+  p=0.05; 2022-23 4-4); .600+ and covering on a back-to-back with any health or travel 107-139 (43.5%,
+  p=0.04; 2022-23 16-14, 2025-26 25-25). One of ~14 cuts and rule 56 / 63 territory (fading a winning team
+  on a back-to-back). Nothing added.
   "The numbers say under" (CFB, key `model_under`, 2026-12-06, the user's ask
   after the Poisson study): the first TOTALS storyline. A points-based Poisson
   model of this season's FBS scoring (`poisson_total` in cfb_storylines.py,
