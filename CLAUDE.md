@@ -1330,6 +1330,17 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   `neutral`, ESPN's scoreboard `neutralSite` (`tonight_games`) or data/raw/neutral_sites.json.
   The 12-11 Spurs @ Celtics entries were removed (lockdown hit, road_weary miss, friday hit);
   11-07 Nuggets @ Pacers (Mexico City) had none.
+  Missing bigs + rebounding gap (2026-12-13, the user's ask after the Cup final: the
+  Spurs without Kornet / Quaintance gave up 17 offensive rebounds to Boston's 5; scratchpad
+  bigs/; 13,482 team-games, 2018-19 and 2021-22 to 2026-12-06, both teams 8+ games, neutral
+  sites out; who sits from the box score, as in rule 72's replay): back the team whose
+  opponent is missing rebounders -- top rebounder out 1,131-1,106 (50.6%), newly out
+  428-407, top two out 252-247, 10+ / 15+ rebounds a game sitting 50.7% / 51.6%. With the
+  backed team a good rebounding team: rebound margin 0+ 603-522 (53.6%, p=0.02) but +2
+  52.3%, +4 50.9% (not steady); offensive rebounding (2024-25 on) 12+ a game and 10+ rpg
+  sitting 335-286 (p=0.05), 13+ 50.9%, 2026-27 20-23. About 45 cuts, so ~2 at p<0.05 by luck.
+  It barely shows on the glass either: with the opponent's top rebounder out a team gets
+  0.25 more offensive rebounds than expected (+0.6 margin). Priced; nothing added.
   Other sports checked the same day: NFL and MLB skip neutral games outright; CFB and
   NCAAB treat a neutral site as its own `site` (ESPN's flag), so their road/home stories
   can't fire there (42 NCAAB and 3 CFB neutral games with storylines: none home/road);
