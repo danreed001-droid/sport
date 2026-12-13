@@ -1359,6 +1359,16 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   3PM over the league with its top wing out, 29-18 (p=0.11, one of ~30). In the game the
   opponent missing wings gives up 0.2-0.6 more 3PM than expected (60+ wing minutes out +0.5
   3PM margin, about 1.5 points). Priced; nothing added.
+  Good defensive rebounders vs high-volume 3s (2026-12-13, the user's idea: long 3-point
+  misses take away a strong rebounding team's edge; scratchpad bigs/dreb3.py; scout files
+  2024-25 to 2026-12-11, 4,778 team-games, season-to-date DREB% and 3PA/FGA, thirds within
+  each season): the top-third DREB% team vs a top-third 3-point-rate offense went 269-261
+  ATS (50.8%; vs a bottom-third 3-point offense 239-240), top fifth vs top fifth 111-104;
+  overs 48.5%. In the game its DREB% was 0.3 points under expected vs high-3 teams, -0.1
+  vs low-3, +0.4 vs the middle, and weak rebounders slipped the same (-0.3); over every
+  team-game the opponent's 3-point rate vs DREB% beyond expected r = -0.01. The one
+  standout went the other way (good DREB team vs a high-3, poor offensive rebounding team
+  88-66, p=0.08, one of ~12 cuts). Nothing added.
   Other sports checked the same day: NFL and MLB skip neutral games outright; CFB and
   NCAAB treat a neutral site as its own `site` (ESPN's flag), so their road/home stories
   can't fire there (42 NCAAB and 3 CFB neutral games with storylines: none home/road);
