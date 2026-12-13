@@ -1182,6 +1182,21 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   each table inside still opening on its own. The sticky jump strip has a second row,
   "Sports" (`#sportrow`, a copy of `leagueChips()`), the same filter as the
   Leagues chips below.
+- **Live scores** (2026-12-13, the user's ask: "a live scoreline for each sport ... maybe a
+  code snippet from another site"): no embed -- ESPN's public scoreboard
+  (`site.api.espn.com/apis/site/v2/sports/<path>/scoreboard`) answers any site
+  (Access-Control-Allow-Origin *), so the page reads it in the browser (`LIVE_SPORTS`,
+  `liveTick`/`liveRender` in site/index.html). A foldable "Live scores" section at the top
+  (`#live`, jump chip "Live"): a tab per sport with games (NBA, NFL, NCAAB, CFB, MLB, soccer;
+  live count), "Our slate | All games" (`dl-livescope`, tab `dl-livetab`), tiles with logo,
+  record, score, clock, NFL/CFB down and distance and possession, MLB outs and runners, TV
+  before the start; a slate game's tile links to its card and shows your side pick and O/U
+  against the score now (covering by / short by, already over / to spare). Today's cards get a
+  live line under the header (`.lvstrip`, `liveCards`; also "Final on ESPN" until graded here).
+  Slate games are matched by team names (`liveFit`: display name, short name, location, pro
+  nickname; `LIVE_ALIAS`). Every 30 s while a game is live and the page is in view, else every
+  2 minutes; only due sports are fetched again (open tab, live or starting soon, today's slate
+  sports), all every 10 minutes. Display only: grading still comes from the scoring run.
 - `site/index.html` builds its text inside single-quoted JavaScript strings:
   escape apostrophes (`\'`). `scripts/check_site_js.py` syntax-checks every
   built page in pages.yml and stops the deploy on an error, so a broken page
