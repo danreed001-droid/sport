@@ -1369,6 +1369,13 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   team-game the opponent's 3-point rate vs DREB% beyond expected r = -0.01. The one
   standout went the other way (good DREB team vs a high-3, poor offensive rebounding team
   88-66, p=0.08, one of ~12 cuts). Nothing added.
+  Scenarios (the user's follow-up; bigs/dreb3s.py): 35 splits of that matchup (home / road,
+  favorite / underdog / 7+, home or road favorite / dog, either team on a back-to-back or
+  rested, both on a back-to-back, rest edge, the 3-point team shooting well or poorly, its
+  offensive rebounding, the DREB team's own 3s, last game won / lost / boards / 45+ 3s, season
+  stage): 0 at p<0.05 vs 1.8 by luck; the widest 41-44% (DREB team a 7+ dog 31-44, on a
+  back-to-back 41-52, won the boards by 10+ last game 46-59) and 55-57% (3-point team on a
+  back-to-back 59-45, DREB team lost the boards last game 102-81), none steady by season.
   Other sports checked the same day: NFL and MLB skip neutral games outright; CFB and
   NCAAB treat a neutral site as its own `site` (ESPN's flag), so their road/home stories
   can't fire there (42 NCAAB and 3 CFB neutral games with storylines: none home/road);
