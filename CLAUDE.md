@@ -1210,6 +1210,14 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   are links (`href="#g-<id>"`, `liveGo`), and a league hidden by the Leagues filter is shown for
   the jump; other games link to ESPN. A floating "N live" / "Live scores" button (`#tolive`,
   above back-to-top, which is now instant) jumps back to the section once it's off screen.
+  MLB, soccer and the full last play (2026-12-13, the user's ask): MLB tiles draw the bases
+  (filled = runner on) and three out dots (`liveDiamond`/`liveMlb`), with the count, "Bases
+  loaded / On 1st, 3rd" and who's batting vs who's pitching; the card's live line adds the
+  last play. Soccer tiles list each goal and red card with the minute and player ((pen),
+  (og); `liveSoc`, from the competition's `details`), a possession bar and shots (on target);
+  the card adds corners. Bar colors from `liveTwoCols` (a white kit color takes the team's
+  alternate, else gray; two close colors are pulled apart). Basketball's "Last:" line wraps
+  instead of being cut off, and the card's live line shows it too.
 - `site/index.html` builds its text inside single-quoted JavaScript strings:
   escape apostrophes (`\'`). `scripts/check_site_js.py` syntax-checks every
   built page in pages.yml and stops the deploy on an error, so a broken page

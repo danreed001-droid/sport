@@ -95,7 +95,19 @@ h1,h2,h3{font-family:'Big Shoulders Display','Arial Narrow',system-ui,sans-serif
 .lvrow.poss{box-shadow:inset 3px 0 0 var(--pc,var(--warn));background:color-mix(in srgb,var(--warn) 13%,transparent);border-radius:4px;margin:0 -5px;padding:1px 5px;}
 .lvrow.poss .lvab{font-weight:800;}
 .lvfwrap{margin-top:5px;} .lvfwrap.sm{margin-top:3px;} .lvdrive.sm{margin-top:2px;font-size:10.5px;}
-.lvlast{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.lvlast{font-size:11px;line-height:1.35;color:var(--muted);overflow-wrap:anywhere;}
+.lvfull{flex-basis:100%;max-width:520px;}
+.lvmlb{display:flex;align-items:center;gap:8px;margin-top:3px;} .lvdia{width:76px;height:31px;flex:none;} .lvdia.big{width:104px;height:42px;}
+.lvmlbt{font-size:11px;line-height:1.3;color:var(--muted);} .lvmlbt b{color:var(--ink);} .lvmlb.big .lvmlbt{font-size:12.5px;}
+.lvbase{fill:none;stroke:color-mix(in srgb,var(--ink) 45%,transparent);stroke-width:1.4;} .lvbase.on{fill:#f2a900;stroke:#b87e00;}
+.lvplate{fill:color-mix(in srgb,var(--ink) 30%,transparent);}
+.lvout{fill:none;stroke:color-mix(in srgb,var(--ink) 45%,transparent);stroke-width:1.3;} .lvout.on{fill:var(--loss);stroke:var(--loss);}
+.lvsevs{display:flex;flex-direction:column;gap:1px;margin-top:2px;font-size:11px;line-height:1.35;}
+.lvsev{overflow-wrap:anywhere;} .lvsev .mono{color:var(--muted);} .lvsab{font-size:10px;font-weight:700;color:var(--muted);}
+.lvrc{display:inline-block;width:7px;height:10px;border-radius:1.5px;background:#d32f2f;vertical-align:-1px;}
+.lvposs{display:flex;align-items:center;gap:5px;margin-top:4px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--muted);}
+.lvpbar{flex:1;display:flex;height:6px;border-radius:3px;overflow:hidden;gap:1px;} .lvpbar i{display:block;height:100%;}
+.lvshots{margin-top:1px;font-size:10.5px;}
 .lvfield{display:block;width:100%;height:auto;}
 .lvfbg{fill:color-mix(in srgb,#2f8f46 22%,var(--surface));}
 .lvfrz{fill:color-mix(in srgb,var(--loss) 22%,transparent);}
@@ -4276,6 +4288,22 @@ footer b{color:var(--ink);}
     return ['away','home'].filter(function(k){ return s[k] && s[k].team && String(s[k].team.id) === String(id); })[0] || null;
   }
   function liveCol(t){ var c = t && t.color; return /^[0-9a-f]{6}$/i.test(c||'') ? '#'+c : 'var(--ink)'; }
+  // two team colors that show on the page and differ from each other: a white kit color
+  // (Real Madrid, Lyon) takes the alternate color, else gray; a near match swaps the home side's
+  function liveTwoCols(ta, th){
+    var rgb = function(c){ return /^[0-9a-f]{6}$/i.test(c||'') ? [0,2,4].map(function(i){ return parseInt(c.substr(i,2),16); }) : null; };
+    var pale = function(v){ return v && (0.2126*v[0]+0.7152*v[1]+0.0722*v[2]) > 215; };
+    var pick = function(t){ var a = rgb(t.color), b = rgb(t.alternateColor); return !a || pale(a) ? (b && !pale(b) ? b : [140,140,140]) : a; };
+    var alt = function(t, not){ var b = rgb(t.alternateColor); return b && !pale(b) && dist(b, not) > 90 ? b : null; };
+    var dist = function(x, y){ return Math.sqrt(Math.pow(x[0]-y[0],2)+Math.pow(x[1]-y[1],2)+Math.pow(x[2]-y[2],2)); };
+    var a = pick(ta), h = pick(th);
+    if(dist(a, h) < 90){
+      var x = alt(th, a), y = alt(ta, h);
+      if(x) h = x; else if(y) a = y; else h = dist(a, [140,140,140]) > 90 ? [140,140,140] : [60,60,60];
+    }
+    var hex = function(v){ return '#'+v.map(function(n){ return ('0'+n.toString(16)).slice(-2); }).join(''); };
+    return [hex(a), hex(h)];
+  }
   function liveField(e, compact){
     var off = livePoss(e); if(!off) return '';
     var s = liveSides(e), sit = e.competitions[0].situation, ot = s[off].team, ytg = liveYtg(sit.possessionText, ot.abbreviation);
@@ -4314,6 +4342,50 @@ footer b{color:var(--ink);}
     }
     return '<div class="lvfwrap">'+svg+'<div class="lvdrive">'+LV_BALL+'<b>'+esc(ot.abbreviation||'')+'</b> ball'+(sit.isRedZone ? ' <span class="lvrz">Red zone</span>' : '')+' · '+drv+'</div></div>';
   }
+  // MLB: bases (filled = runner on) and outs (2026-12-13, the user's ask)
+  function liveDiamond(sit, big){
+    var on = function(b){ return b ? ' on' : ''; }, outs = +sit.outs || 0;
+    var base = function(x, y, b){ return '<rect class="lvbase'+on(b)+'" x="'+(x-5)+'" y="'+(y-5)+'" width="10" height="10" rx="1.2" transform="rotate(45 '+x+' '+y+')"/>'; };
+    var dots = ''; for(var i = 0; i < 3; i++) dots += '<circle class="lvout'+(i < outs ? ' on' : '')+'" cx="'+(60+i*10)+'" cy="21" r="3.6"/>';
+    return '<svg class="lvdia'+(big ? ' big' : '')+'" viewBox="0 0 88 36" role="img" aria-label="'+esc(liveBases(sit)+', '+outs+' out'+(outs === 1 ? '' : 's'))+'">'
+      + base(24, 8, sit.onSecond) + base(36, 20, sit.onFirst) + base(12, 20, sit.onThird)
+      + '<path class="lvplate" d="M21 29h6v3l-3 3l-3-3z"/>' + dots + '</svg>';
+  }
+  function liveBases(sit){
+    var on = [sit.onFirst ? '1st' : '', sit.onSecond ? '2nd' : '', sit.onThird ? '3rd' : ''].filter(Boolean);
+    return on.length === 3 ? 'Bases loaded' : on.length ? 'On '+on.join(', ') : 'Bases empty';
+  }
+  function liveMlb(e, big){
+    var sit = ((e.competitions||[])[0]||{}).situation || {};
+    if(sit.outs == null) return '';
+    var outs = +sit.outs || 0, cnt = sit.balls != null && sit.strikes != null ? sit.balls+'-'+sit.strikes : '';
+    var who = function(p){ var a = p && p.athlete; return a ? (a.shortName || a.displayName || '') : ''; };
+    var bat = who(sit.batter), pit = who(sit.pitcher);
+    var txt = '<b>'+outs+' out'+(outs === 1 ? '' : 's')+'</b>'+(cnt ? ' · '+cnt : '')+'<br>'+esc(liveBases(sit));
+    var more = big ? ((bat ? '<div class="lvsub"><b>'+esc(bat)+'</b> batting'+(pit ? ' vs '+esc(pit) : '')+'</div>' : '')
+      + (sit.lastPlay && sit.lastPlay.text ? '<div class="lvlast">Last: '+esc(sit.lastPlay.text)+'</div>' : '')) : (bat ? '<div class="lvlast">'+esc(bat)+' up'+(pit ? ' vs '+esc(pit) : '')+'</div>' : '');
+    return '<div class="lvmlb'+(big ? ' big' : '')+'">'+liveDiamond(sit, big)+'<div class="lvmlbt">'+txt+'</div></div>'+more;
+  }
+  // Soccer: goals and red cards by minute, possession and shots (2026-12-13, the user's ask)
+  function liveSoc(e, big){
+    var comp = (e.competitions||[])[0] || {}, s = liveSides(e);
+    var ab = {}; ['away','home'].forEach(function(k){ var t = (s[k]||{}).team || {}; ab[t.id] = t.abbreviation || t.shortDisplayName || ''; });
+    var ev = (comp.details||[]).filter(function(d){ return d && (d.scoringPlay || d.redCard) && !d.shootout; });
+    var lines = ev.map(function(d){
+      var a = (d.athletesInvolved||[])[0] || {}, nm = a.shortName || a.displayName || '';
+      var tag = d.ownGoal ? ' (og)' : d.penaltyKick ? ' (pen)' : '';
+      return '<span class="lvsev">'+(d.redCard ? '<i class="lvrc" aria-label="Red card"></i>' : '⚽')+' <span class="mono">'+esc(((d.clock||{}).displayValue)||'')+'</span> '+esc(nm)+tag+' <span class="lvsab">'+esc(ab[(d.team||{}).id]||'')+'</span></span>';
+    });
+    var st = function(k, n){ var x = ((s[k]||{}).statistics||[]).filter(function(q){ return q.name === n; })[0]; return x ? x.displayValue : null; };
+    var pa = parseFloat(st('away','possessionPct')), ph = parseFloat(st('home','possessionPct')), bar = '';
+    if(liveState(e) !== 'pre' && pa + ph > 0){
+      var cc = liveTwoCols((s.away||{}).team||{}, (s.home||{}).team||{}), ca = cc[0], ch = cc[1], w =Math.round(100*pa/(pa+ph));
+      bar = '<div class="lvposs"><span>'+Math.round(pa)+'%</span><div class="lvpbar"><i style="width:'+w+'%;background:'+ca+'"></i><i style="width:'+(100-w)+'%;background:'+ch+'"></i></div><span>'+Math.round(ph)+'%</span></div>'
+        + '<div class="lvsub lvshots">Shots '+(st('away','totalShots')||0)+' ('+(st('away','shotsOnTarget')||0)+' on target) – '+(st('home','totalShots')||0)+' ('+(st('home','shotsOnTarget')||0)+')'
+        + (big ? ' · Corners '+(st('away','wonCorners')||0)+' – '+(st('home','wonCorners')||0) : '')+'</div>';
+    }
+    return (lines.length ? '<div class="lvsevs">'+lines.join('')+'</div>' : '') + bar;
+  }
   function liveLink(e){
     var l = (e.links||[]).filter(function(x){ return x && x.href && (x.rel||[]).indexOf('desktop') >= 0 && (x.rel||[]).indexOf('event') >= 0; })[0] || (e.links||[])[0];
     return l && /^https:\/\/www\.espn\.com\//.test(l.href) ? l.href : '';
@@ -4334,10 +4406,6 @@ footer b{color:var(--ink);}
     };
     var extra = '';
     if(live && sit.downDistanceText) extra = esc(sit.downDistanceText);
-    else if(live && sport === 'mlb' && sit.outs != null){
-      var on = [sit.onFirst ? '1st' : '', sit.onSecond ? '2nd' : '', sit.onThird ? '3rd' : ''].filter(Boolean);
-      extra = sit.outs+' out'+(sit.outs === 1 ? '' : 's')+(on.length ? ' · on '+on.join(', ') : '');
-    }
     var g = hit && hit.g, notes = '';
     if(g){
       var as = liveScore(hit.sw ? s.home : s.away), hs = liveScore(hit.sw ? s.away : s.home);
@@ -4350,6 +4418,8 @@ footer b{color:var(--ink);}
       + row('away') + row('home')
       + (extra ? '<div class="lvx">'+extra+'</div>' : '')
       + (sport === 'nfl' || sport === 'cfb' ? liveField(e, true) : '')
+      + (live && sport === 'mlb' ? liveMlb(e) : '')
+      + (sport === 'soccer' ? liveSoc(e) : '')
       + (live && (sport === 'nba' || sport === 'ncaab') && sit.lastPlay && sit.lastPlay.text ? '<div class="lvlast" title="'+esc(sit.lastPlay.text)+'">Last: '+esc(sit.lastPlay.text)+'</div>' : '')
       + (notes ? '<div class="lvnotes">'+notes+'</div>' : '')
       + '</'+tag+'>';
@@ -4409,7 +4479,10 @@ footer b{color:var(--ink);}
               return '<span class="lvline mono">'+(pa ? liveBallIcon(x[0])+' ' : '')+esc(teamAbbr(g.away))+' <b>'+(as == null ? '' : as)+'</b> \u2013 <b>'+(hs == null ? '' : hs)+'</b> '+esc(teamAbbr(g.home))+(ph ? ' '+liveBallIcon(x[0]) : '')+'</span>'; })()
           + livePickNotes(x[0], g, as, hs, st)
           + (st === 'post' ? '<span class="lvsub">Final on ESPN · graded here on the next scoring run</span>' : '')
-          + (x[0] === 'nfl' || x[0] === 'cfb' ? (function(){ var sx = ((h.e.competitions||[])[0]||{}).situation || {}; return (st === 'in' && sx.downDistanceText ? '<span class="lvsub">'+esc(sx.downDistanceText)+'</span>' : '') + liveField(h.e); })() : '');
+          + (x[0] === 'nfl' || x[0] === 'cfb' ? (function(){ var sx = ((h.e.competitions||[])[0]||{}).situation || {}; return (st === 'in' && sx.downDistanceText ? '<span class="lvsub">'+esc(sx.downDistanceText)+'</span>' : '') + liveField(h.e); })() : '')
+          + (x[0] === 'mlb' && st === 'in' ? '<div class="lvfull">'+liveMlb(h.e, true)+'</div>' : '')
+          + (x[0] === 'soccer' ? '<div class="lvfull">'+liveSoc(h.e, true)+'</div>' : '')
+          + ((x[0] === 'nba' || x[0] === 'ncaab') && st === 'in' ? (function(){ var lp = (((h.e.competitions||[])[0]||{}).situation||{}).lastPlay; return lp && lp.text ? '<div class="lvfull lvlast">Last: '+esc(lp.text)+'</div>' : ''; })() : '');
       });
     });
   }
