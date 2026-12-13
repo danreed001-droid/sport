@@ -1475,6 +1475,17 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   underdog, back-to-backs, rest edge, records, ATS form, season stage) plus 23 of the top-scorer version: 95 cuts,
   4 at p<0.05 vs ~5 by luck (the profile team as a 1-6.5 favorite 171-210, games 15-40 233-280; a team bottom 8
   in 3-4 of the stats, deep and spread out, 939-1,046). Priced; nothing added.
+  Deep team fade with scenarios (the user's follow-up; bigs/deep.py, deep2.py; records for the fade): bottom 8
+  in 1+ / 2+ / 3+ / 4 of the four 50.2% / 51.4% / 52.7% / 52.6%. 45 scenarios: 14 at p<0.05 (nested in an
+  already-positive set, so more than the 2.2 a fresh search would give means little), but one is a clean
+  story: season stage. Games 15-30 46.4%, 31-50 51.8%, 51-65 52.1%, 66+ 336-245 (57.8%, every season
+  positive: 24-22, 58-40, 54-44, 48-30, 85-60, 67-49); before game 66 deep teams are 710-694. Late (66+) it
+  climbs with depth (bottom 8 in 1+ 51.2%, 2+ 53.9%, 3+ 57.8%, 4 59.1%), games 75+ 151-101, and it's the
+  depth, not the record: under .400 and deep 204-145, under .400 not deep 69-75, .400+ and deep 132-100; any
+  team 66+ 49.9%. Best slices: deep team at home 177-114, as an underdog 255-170, vs a .500+ opponent
+  195-128, rested 281-198. Unseen 2018-19 + 2021-22 82-62 (56.9%). Story: late-season teams spreading
+  minutes (resting, developing, tanking). Below the 61% rule bar; found in a scenario search. Not added
+  (the user's call).
   "The numbers say under" (CFB, key `model_under`, 2026-12-06, the user's ask
   after the Poisson study): the first TOTALS storyline. A points-based Poisson
   model of this season's FBS scoring (`poisson_total` in cfb_storylines.py,
