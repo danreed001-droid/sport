@@ -48,18 +48,18 @@
       "homeYPP": 6.45,
       "injuries": {
         "away": {
-          "4239094": "injured reserve",
-          "4240459": "injured reserve",
-          "4259545": "questionable",
+          "15168": "out",
           "4723086": "out",
-          "5150662": "injured reserve"
+          "4360319": "out",
+          "4911952": "out",
+          "4259545": "out"
         },
         "home": {
-          "4242512": "injured reserve",
-          "4271632": "doubtful",
-          "4430681": "out",
           "4431664": "questionable",
-          "4711533": "doubtful"
+          "4711533": "out",
+          "4430681": "out",
+          "4875079": "out",
+          "4362135": "out"
         }
       },
       "lineMove": {
@@ -74,14 +74,14 @@
         "ml": {
           "home": [
             200.0,
-            1060.0
+            1000.0
           ],
           "away": [
             -245.0,
-            -2100.0
+            -1860.0
           ]
         },
-        "checked": "2026-12-13T16:02:53+00:00"
+        "checked": "2026-12-13T16:58:06+00:00"
       },
       "nflStatsCheck": "Rule 1: Backing Miami Dolphins: a 17.5-point home underdog (7+) -- home dogs this big covered 62.7% ATS in 2021-2025 but only 79-78 in 2010-2019 (on trial).",
       "nflStatsFavors": "Miami Dolphins",
@@ -99,8 +99,72 @@
       "pickReturn": null,
       "pickSpreadReturn": null,
       "starterOut": {
+        "checked": "2026-12-13T16:58:03+00:00",
+        "line": {
+          "open": 5.5,
+          "now": 16.5
+        },
         "away": [
           {
+            "player": "D'Andre Swift",
+            "pos": "RB",
+            "status": "Out",
+            "out": true,
+            "lastGame": true,
+            "missed": 0,
+            "avg": [
+              12,
+              15.8,
+              60.6,
+              2.8,
+              22.2
+            ],
+            "gainers": [
+              {
+                "player": "Kyle Monangai",
+                "pos": "RB",
+                "with": [
+                  7,
+                  12.6,
+                  58.9,
+                  1.0,
+                  9.4
+                ],
+                "without": null
+              },
+              {
+                "player": "Roschon Johnson",
+                "pos": "RB",
+                "with": [
+                  5,
+                  5.8,
+                  20.6,
+                  1.8,
+                  17.2
+                ],
+                "without": null
+              },
+              {
+                "player": "Salvon Ahmed",
+                "pos": "RB",
+                "with": [
+                  3,
+                  4.7,
+                  36.0,
+                  0.7,
+                  5.7
+                ],
+                "without": null
+              }
+            ]
+          },
+          {
+            "player": "Colston Loveland",
+            "pos": "TE",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 1,
             "avg": [
               11,
               5.5,
@@ -157,71 +221,17 @@
                 ],
                 "without": null
               }
-            ],
-            "lastGame": false,
-            "missed": 1,
-            "out": true,
-            "player": "Colston Loveland",
-            "pos": "TE",
-            "status": "Out"
-          },
-          {
-            "avg": [
-              12,
-              15.8,
-              60.6,
-              2.8,
-              22.2
-            ],
-            "gainers": [
-              {
-                "player": "Kyle Monangai",
-                "pos": "RB",
-                "with": [
-                  7,
-                  12.6,
-                  58.9,
-                  1.0,
-                  9.4
-                ],
-                "without": null
-              },
-              {
-                "player": "Roschon Johnson",
-                "pos": "RB",
-                "with": [
-                  5,
-                  5.8,
-                  20.6,
-                  1.8,
-                  17.2
-                ],
-                "without": null
-              },
-              {
-                "player": "Salvon Ahmed",
-                "pos": "RB",
-                "with": [
-                  3,
-                  4.7,
-                  36.0,
-                  0.7,
-                  5.7
-                ],
-                "without": null
-              }
-            ],
-            "lastGame": true,
-            "missed": 0,
-            "out": false,
-            "player": "D'Andre Swift",
-            "pos": "RB",
-            "status": "Questionable"
+            ]
           }
         ],
-        "checked": "2026-12-13T05:01:47+00:00",
         "home": [
           {
+            "player": "Ollie Gordon II",
+            "pos": "RB",
+            "status": "Out",
+            "out": true,
+            "lastGame": true,
+            "missed": 0,
             "avg": [
               11,
               14.6,
@@ -278,19 +288,9 @@
                 ],
                 "without": null
               }
-            ],
-            "lastGame": true,
-            "missed": 0,
-            "out": false,
-            "player": "Ollie Gordon II",
-            "pos": "RB",
-            "status": "Doubtful"
+            ]
           }
-        ],
-        "line": {
-          "now": 16.5,
-          "open": 5.5
-        }
+        ]
       },
       "statLines": [
         "PD/g +4.39 vs -7.89",
@@ -393,18 +393,18 @@
       "homeYPP": 41.94,
       "injuries": {
         "away": {
-          "3045527": "questionable",
-          "4360248": "questionable",
+          "4685590": "out",
           "4376288": "out",
-          "4429014": "questionable",
-          "4431194": "out"
+          "4575860": "out",
+          "4431210": "out",
+          "4427479": "out"
         },
         "home": {
-          "2515270": "injured reserve",
-          "3122840": "injured reserve",
-          "4600415": "questionable",
+          "4808839": "out",
           "4685702": "out",
-          "4876017": "injured reserve"
+          "4698598": "out",
+          "4431325": "out",
+          "5150249": "out"
         }
       },
       "lineMove": {
@@ -446,52 +446,20 @@
       "skipReason": "off-gap",
       "skipped": true,
       "starterOut": {
-        "away": [
-          {
-            "avg": [
-              12,
-              4.4,
-              2.9,
-              27.8,
-              0.3
-            ],
-            "gainers": [
-              {
-                "player": "Austin Hooper",
-                "pos": "TE",
-                "with": [
-                  8,
-                  1.6,
-                  1.4,
-                  11.2,
-                  0.1
-                ],
-                "without": null
-              },
-              {
-                "player": "Charlie Woerner",
-                "pos": "TE",
-                "with": [
-                  7,
-                  1.4,
-                  0.7,
-                  4.7,
-                  0.1
-                ],
-                "without": null
-              }
-            ],
-            "lastGame": true,
-            "missed": 0,
-            "out": false,
-            "player": "Kyle Pitts Sr.",
-            "pos": "TE",
-            "status": "Questionable"
-          }
-        ],
-        "checked": "2026-12-13T13:16:42+00:00",
+        "checked": "2026-12-13T16:58:03+00:00",
+        "line": {
+          "open": -1.5,
+          "now": -3.0
+        },
+        "away": [],
         "home": [
           {
+            "player": "Quinshon Judkins",
+            "pos": "RB",
+            "status": "Out",
+            "out": true,
+            "lastGame": true,
+            "missed": 0,
             "avg": [
               11,
               13.6,
@@ -519,6 +487,24 @@
                 ]
               },
               {
+                "player": "Michael Burton",
+                "pos": "RB",
+                "with": [
+                  1,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "without": [
+                  1,
+                  1.0,
+                  2.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              {
                 "player": "Dylan Sampson",
                 "pos": "RB",
                 "with": [
@@ -529,67 +515,10 @@
                   29.7
                 ],
                 "without": null
-              },
-              {
-                "player": "Raheim Sanders",
-                "pos": "RB",
-                "with": [
-                  6,
-                  2.2,
-                  9.3,
-                  1.8,
-                  12.3
-                ],
-                "without": null
               }
-            ],
-            "lastGame": true,
-            "missed": 0,
-            "out": true,
-            "player": "Quinshon Judkins",
-            "pos": "RB",
-            "status": "Out"
-          },
-          {
-            "avg": [
-              10,
-              32.6,
-              238.8,
-              0.8,
-              29.2
-            ],
-            "gainers": [
-              {
-                "player": "Shedeur Sanders",
-                "pos": "QB",
-                "with": [
-                  3,
-                  1.3,
-                  0.7,
-                  0.0,
-                  0.0
-                ],
-                "without": [
-                  2,
-                  26.0,
-                  253.0,
-                  2.0,
-                  51.5
-                ]
-              }
-            ],
-            "lastGame": false,
-            "missed": 1,
-            "out": true,
-            "player": "Deshaun Watson",
-            "pos": "QB",
-            "status": "Injured Reserve"
+            ]
           }
-        ],
-        "line": {
-          "now": -3.0,
-          "open": -1.5
-        }
+        ]
       },
       "statLines": [
         "PD/g -4.70 vs -3.69 (both teams playing backup QBs)",
@@ -680,8 +609,8 @@
       "confidence": "skip",
       "correct": null,
       "gameTotal": 43.5,
-      "gameTotalOverOdds": -101,
-      "gameTotalUnderOdds": -119,
+      "gameTotalOverOdds": -104,
+      "gameTotalUnderOdds": -115,
       "home": "New York Jets",
       "homeMoneyline": 136,
       "homePDpg": -7.89,
@@ -693,18 +622,18 @@
       "homeYPP": 51.61,
       "injuries": {
         "away": {
-          "4039007": "out",
-          "4066109": "questionable",
-          "4432208": "injured reserve",
-          "4603189": "injured reserve",
-          "4687592": "injured reserve"
+          "4683535": "out",
+          "4868598": "out",
+          "4241820": "out",
+          "5159802": "out",
+          "4039007": "out"
         },
         "home": {
-          "4905597": "injured reserve",
+          "4241410": "out",
+          "4683815": "out",
+          "3134353": "out",
           "4429636": "out",
-          "4692024": "questionable",
-          "4361331": "questionable",
-          "4373656": "injured reserve"
+          "4039485": "out"
         }
       },
       "lineMove": {
@@ -719,14 +648,14 @@
         "ml": {
           "home": [
             200.0,
-            149.0
+            153.0
           ],
           "away": [
             -245.0,
-            -177.0
+            -183.0
           ]
         },
-        "checked": "2026-12-13T16:02:53+00:00"
+        "checked": "2026-12-13T16:58:06+00:00"
       },
       "offGap": 38.71,
       "pick": null,
@@ -835,18 +764,18 @@
       "homeYPP": 45.16,
       "injuries": {
         "away": {
-          "3043109": "out",
-          "4033812": "out",
-          "4366031": "questionable",
-          "4429022": "out",
-          "4429693": "out"
+          "3045474": "out",
+          "4362504": "out",
+          "4575558": "out",
+          "4429693": "out",
+          "4033812": "out"
         },
         "home": {
-          "3051890": "injured reserve",
-          "3929865": "out",
-          "4426948": "injured reserve",
-          "4568617": "questionable",
-          "5081432": "out"
+          "4432722": "out",
+          "5151317": "out",
+          "5081432": "out",
+          "5153070": "out",
+          "4605488": "out"
         }
       },
       "lineMove": {
@@ -865,10 +794,10 @@
           ],
           "away": [
             -130.0,
-            -163.0
+            -162.0
           ]
         },
-        "checked": "2026-12-13T16:02:53+00:00"
+        "checked": "2026-12-13T16:58:06+00:00"
       },
       "offGap": 16.13,
       "pick": null,
@@ -949,17 +878,17 @@
       "injuries": {
         "away": {
           "3843843": "out",
-          "4240896": "injured reserve",
+          "4696488": "out",
           "4362523": "out",
-          "4686468": "out",
-          "4722908": "questionable"
+          "4570577": "out",
+          "5153072": "out"
         },
         "home": {
-          "2971027": "out",
           "4245185": "out",
+          "4432777": "out",
+          "2971027": "out",
           "4428992": "out",
-          "4429013": "questionable",
-          "4432777": "out"
+          "4696203": "out"
         }
       },
       "lineMove": {
@@ -974,14 +903,14 @@
         "ml": {
           "home": [
             -245.0,
-            -157.0
+            -158.0
           ],
           "away": [
             200.0,
-            132.0
+            134.0
           ]
         },
-        "checked": "2026-12-13T16:02:53+00:00"
+        "checked": "2026-12-13T16:58:06+00:00"
       },
       "offGap": 3.23,
       "pick": null,
@@ -1077,18 +1006,18 @@
       "homeYPP": 90.32,
       "injuries": {
         "away": {
+          "4591008": "out",
           "4040432": "injured reserve",
           "4362921": "injured reserve",
-          "4372070": "injured reserve",
-          "4591008": "out",
-          "5082630": "injured reserve"
+          "5082630": "injured reserve",
+          "4372070": "injured reserve"
         },
         "home": {
-          "3050481": "injured reserve",
-          "3051746": "injured reserve",
-          "4240434": "injured reserve",
-          "4427834": "injured reserve",
-          "4710752": "injured reserve"
+          "5081542": "out",
+          "4690070": "out",
+          "4870866": "out",
+          "4689117": "out",
+          "3125356": "out"
         }
       },
       "lineMove": {
@@ -1192,8 +1121,8 @@
       "confidence": "skip",
       "correct": null,
       "gameTotal": 45.5,
-      "gameTotalOverOdds": -105,
-      "gameTotalUnderOdds": -114,
+      "gameTotalOverOdds": -101,
+      "gameTotalUnderOdds": -119,
       "home": "Carolina Panthers",
       "homeMoneyline": -257,
       "homePDpg": -2.45,
@@ -1205,18 +1134,18 @@
       "homeYPP": 74.19,
       "injuries": {
         "away": {
-          "3918310": "questionable",
-          "4429568": "out",
-          "4698597": "out",
-          "5081999": "injured reserve",
-          "5208518": "questionable"
+          "4430379": "out",
+          "4076951": "out",
+          "4360689": "out",
+          "4879276": "out",
+          "4429568": "out"
         },
         "home": {
-          "2576925": "questionable",
-          "4034948": "questionable",
+          "2576925": "out",
           "4036063": "out",
-          "4362847": "injured reserve",
-          "4427132": "out"
+          "4428993": "out",
+          "4431077": "out",
+          "4874515": "out"
         }
       },
       "lineMove": {
@@ -1231,14 +1160,14 @@
         "ml": {
           "home": [
             -142.0,
-            -260.0
+            -251.0
           ],
           "away": [
             120.0,
-            214.0
+            207.0
           ]
         },
-        "checked": "2026-12-13T15:07:05+00:00"
+        "checked": "2026-12-13T16:58:06+00:00"
       },
       "offGap": 58.06,
       "pick": null,
@@ -1248,10 +1177,56 @@
       "skipReason": "qb-veto",
       "skipped": true,
       "starterOut": {
-        "away": [],
-        "checked": "2026-12-13T05:01:47+00:00",
+        "checked": "2026-12-13T16:58:04+00:00",
+        "line": {
+          "open": -2.5,
+          "now": -5.5
+        },
+        "away": [
+          {
+            "player": "Tyler Shough",
+            "pos": "QB",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 1,
+            "avg": [
+              11,
+              38.5,
+              239.4,
+              1.5,
+              21.6
+            ],
+            "gainers": [
+              {
+                "player": "Spencer Rattler",
+                "pos": "QB",
+                "with": [
+                  1,
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "without": [
+                  1,
+                  24.0,
+                  114.0,
+                  2.0,
+                  25.0
+                ]
+              }
+            ]
+          }
+        ],
         "home": [
           {
+            "player": "Darren Waller",
+            "pos": "TE",
+            "status": "Out",
+            "out": true,
+            "lastGame": true,
+            "missed": 0,
             "avg": [
               12,
               4.0,
@@ -1284,19 +1259,9 @@
                 ],
                 "without": null
               }
-            ],
-            "lastGame": true,
-            "missed": 0,
-            "out": false,
-            "player": "Darren Waller",
-            "pos": "TE",
-            "status": "Questionable"
+            ]
           }
-        ],
-        "line": {
-          "now": -5.5,
-          "open": -2.5
-        }
+        ]
       },
       "statLines": [
         "PD/g -4.98 vs -2.45 (New Orleans on its 4th different starting QB arrangement this season)",
@@ -1368,18 +1333,18 @@
       "homeYPP": 77.42,
       "injuries": {
         "away": {
-          "3116165": "questionable",
-          "3915777": "out",
           "4034790": "out",
-          "4248545": "questionable",
-          "4371733": "injured reserve"
+          "3915777": "out",
+          "3120590": "out",
+          "4429007": "out",
+          "3116165": "out"
         },
         "home": {
+          "4685526": "out",
+          "4702918": "out",
+          "4565311": "out",
           "3052743": "out",
-          "3916387": "injured reserve",
-          "4360939": "doubtful",
-          "4697745": "injured reserve",
-          "4832793": "questionable"
+          "15846": "out"
         }
       },
       "lineMove": {
@@ -1398,10 +1363,10 @@
           ],
           "away": [
             215.0,
-            115.0
+            114.0
           ]
         },
-        "checked": "2026-12-13T16:02:53+00:00"
+        "checked": "2026-12-13T16:58:06+00:00"
       },
       "offGap": 51.61,
       "pick": null,
@@ -1411,8 +1376,19 @@
       "skipReason": "qb-close",
       "skipped": true,
       "starterOut": {
+        "checked": "2026-12-13T16:58:04+00:00",
+        "line": {
+          "open": -6.0,
+          "now": -2.5
+        },
         "away": [
           {
+            "player": "Chris Godwin Jr.",
+            "pos": "WR",
+            "status": "Out",
+            "out": true,
+            "lastGame": true,
+            "missed": 0,
             "avg": [
               12,
               4.5,
@@ -1457,21 +1433,10 @@
                 ],
                 "without": null
               }
-            ],
-            "lastGame": true,
-            "missed": 0,
-            "out": false,
-            "player": "Chris Godwin Jr.",
-            "pos": "WR",
-            "status": "Questionable"
+            ]
           }
         ],
-        "checked": "2026-12-13T05:01:47+00:00",
-        "home": [],
-        "line": {
-          "now": -2.5,
-          "open": -6.0
-        }
+        "home": []
       },
       "statLines": [
         "PD/g -0.75 vs -1.53 (Baltimore on Brissett, its 3rd start replacing injured Lamar Jackson)",
@@ -1547,8 +1512,8 @@
       "confidence": "solid",
       "correct": null,
       "gameTotal": 53.5,
-      "gameTotalOverOdds": -114,
-      "gameTotalUnderOdds": -105,
+      "gameTotalOverOdds": -117,
+      "gameTotalUnderOdds": -103,
       "home": "Detroit Lions",
       "homeMoneyline": -549,
       "homePDpg": 5,
@@ -1560,18 +1525,18 @@
       "homeYPP": 93.55,
       "injuries": {
         "away": {
-          "4240920": "out",
-          "4367828": "out",
-          "4695280": "questionable",
+          "4573318": "out",
+          "4876319": "injured reserve",
           "4710661": "questionable",
-          "4876319": "injured reserve"
+          "4695280": "questionable",
+          "4367828": "out"
         },
         "home": {
-          "2580216": "questionable",
-          "4036507": "injured reserve",
-          "4361529": "questionable",
-          "4373825": "injured reserve",
-          "4429795": "questionable"
+          "4566092": "out",
+          "4361861": "out",
+          "4429187": "out",
+          "2580216": "out",
+          "5093004": "out"
         }
       },
       "lineMove": {
@@ -1586,59 +1551,20 @@
         "ml": {
           "home": [
             -355.0,
-            -514.0
+            -508.0
           ],
           "away": [
             280.0,
-            392.0
+            388.0
           ]
         },
-        "checked": "2026-12-13T16:02:53+00:00"
+        "checked": "2026-12-13T16:58:06+00:00"
       },
       "offGap": 58.06,
       "pick": "Detroit Lions",
       "pickCover": null,
       "pickReturn": null,
       "pickSpreadReturn": null,
-      "starterOut": {
-        "away": [],
-        "checked": "2026-12-13T12:20:09+00:00",
-        "home": [
-          {
-            "avg": [
-              12,
-              21.7,
-              111.4,
-              4.6,
-              45.2
-            ],
-            "gainers": [
-              {
-                "player": "Sione Vaki",
-                "pos": "RB",
-                "with": [
-                  12,
-                  4.3,
-                  19.2,
-                  1.0,
-                  7.3
-                ],
-                "without": null
-              }
-            ],
-            "lastGame": true,
-            "missed": 0,
-            "out": false,
-            "player": "Jahmyr Gibbs",
-            "pos": "RB",
-            "status": "Questionable"
-          }
-        ],
-        "line": {
-          "now": -9.5,
-          "open": -7.5
-        }
-      },
       "statLines": [
         "PD/g -10.0 vs +5.0",
         "YPP pctile 35.5 vs 93.6 (58.1-pt gap)",
@@ -1698,8 +1624,8 @@
       "confidence": "skip",
       "correct": null,
       "gameTotal": 43.5,
-      "gameTotalOverOdds": -109,
-      "gameTotalUnderOdds": -110,
+      "gameTotalOverOdds": -107,
+      "gameTotalUnderOdds": -112,
       "home": "Las Vegas Raiders",
       "homeMoneyline": -166,
       "homePDpg": -7.66,
@@ -2159,7 +2085,7 @@
       "correct": null,
       "gameTotal": 39.5,
       "gameTotalOverOdds": -116,
-      "gameTotalUnderOdds": -104,
+      "gameTotalUnderOdds": -103,
       "home": "Seattle Seahawks",
       "homeMoneyline": -312,
       "homePDpg": 8.58,
@@ -2188,7 +2114,7 @@
       "lineMove": {
         "spread": [
           -7.5,
-          -9.5
+          -8.5
         ],
         "total": [
           45.5,
@@ -2197,14 +2123,14 @@
         "ml": {
           "home": [
             -355.0,
-            -431.0
+            -403.0
           ],
           "away": [
             280.0,
-            337.0
+            318.0
           ]
         },
-        "checked": "2026-12-13T16:02:53+00:00"
+        "checked": "2026-12-13T16:58:06+00:00"
       },
       "offGap": 9.68,
       "pick": null,
@@ -2288,8 +2214,8 @@
       "confidence": "skip",
       "correct": null,
       "gameTotal": 51.5,
-      "gameTotalOverOdds": -102,
-      "gameTotalUnderOdds": -118,
+      "gameTotalOverOdds": -108,
+      "gameTotalUnderOdds": -111,
       "home": "Green Bay Packers",
       "homeMoneyline": 121,
       "homePDpg": 1.12,
