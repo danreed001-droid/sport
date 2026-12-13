@@ -1254,6 +1254,25 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   cfg)` with `SOC_CFG` / `NFL_CFG` (columns, gaps, axis, faded-under, labels); its width is
   capped at 1.55x the chart's own units so the 13-column NFL chart doesn't blow up on desktop,
   and a label past the last column widens the chart instead of being cut off.
+  Test: does last game's possession pattern carry to the next game? (2026-12-13, the user's
+  ask, then "test with scenarios and combis"; scratchpad topstudy/; nflverse drives 2010-2025
+  without 2020, regular season, 7,154 team-games with a next game within 2 weeks; the same
+  5-minute windows). Alone: nothing -- fifths of ToP share, 1H / 2H / Q1 / Q4 share, the
+  half-to-half swing, windows at 75%+ / 25%-, window-to-window spread (std) were 47-52% ATS
+  next game (1 cell at p<0.05 vs 1.2 by a game-level shuffle); the opponent's last game,
+  last-3 averages and next-game totals the same. Pairs with 19 situations (home / road,
+  favorite / dog, 7+, within 3, won / lost / by 14+, covered / missed, short week, 9+ days,
+  opponent won / lost, weeks 1-6 / 13+): 7 pass (58%+, 55%+ in 2010-15 and 2016-25) vs 2.7 by
+  chance (p=0.03; each spot shows twice, once from each side); triples 210 vs 192 (luck). Two
+  spots with a steady dose-response: (A) "steady ball control" -- fade a team that had the
+  ball 56%+ of its last game (top fifth) spread evenly across the windows (window std bottom
+  fifth): 195-137 (58.7%, p=0.002), 2010-15 88-68, 2016-25 107-69, 12 of 15 seasons positive;
+  climbs with ToP (55%+ 55.8%, 58%+ 57.7%, 62%+ 61.7%, 64%+ 63.2%), top-fifth ToP that wasn't
+  even is 49.0%; won or lost last, home or road, favorite or dog all 57-64%, weeks 9+ 62.4%
+  vs 1-8 53.6%. (B) fade a 7+ point favorite whose last game's possession swung window to
+  window (std top fifth): 115-81 (58.7%), 2010-15 49-28, 2016-25 66-53; climbs with the
+  spread (3+ 53.8%, 5+ 56.9%, 10+ 62.8%); a 7+ favorite after losing the ball late (2H share
+  far under 1H) 103-74 overlaps it. Found in a search, so optimistic. Nothing added.
 - `site/index.html` builds its text inside single-quoted JavaScript strings:
   escape apostrophes (`\'`). `scripts/check_site_js.py` syntax-checks every
   built page in pages.yml and stops the deploy on an error, so a broken page
