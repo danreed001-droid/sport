@@ -1446,6 +1446,15 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   3 on the same rest 22-22; game 3+ of a road trip with steady rest the whole way 11-4 (15 games, p=0.07);
   the wider .600+ and healthy version of that 35-37, .600+ and covering 22-18, any team 214-221. The 11-4 is
   a tiny slice that the wider versions don't back up. Nothing added.
+  Size edge in near pick'ems (2026-12-13, the user's ask after a Grizzlies / Celtics size comparison;
+  scratchpad bigs/size.py, size2.py; 13,482 team-games, minutes-weighted height from data/raw/nba_heights.json,
+  season to date, last 5, or tonight's players at their season minutes). Spread within 3.5: taller by 0.5+ in
+  579-505 (53.4%), 1+ in 231-220, 1.5+ in 82-68; fifths of the height edge 47.5 / 47.9 / 49.9 / 52.1 / 52.6%
+  (the same tilt as 2026-11-12); 20+ / 40+ more minutes a game at 6'10" and up 48.3% / 49.0% (big men
+  nothing). The one real piece is the opponent's small guards: 40+ more minutes a game at 6'4" and under
+  (season) 254-167 (60.3%), 50+ 160-98, 60+ 84-46 -- but that's rule 65's spot; without rule 65's games (last
+  5, 60+, within 2.5) 40+ is 178-139 (56.2%) and 60+ 39-33. Same edges at spreads of 4+: 48-50%. Tonight's
+  players' version weaker (40+ small 53.5%). Rule 65 already plays it; nothing added.
   "The numbers say under" (CFB, key `model_under`, 2026-12-06, the user's ask
   after the Poisson study): the first TOTALS storyline. A points-based Poisson
   model of this season's FBS scoring (`poisson_total` in cfb_storylines.py,
