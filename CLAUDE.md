@@ -1466,6 +1466,15 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   3s in 2018-19, about the same since). Partly cause and effect the other way (bad teams churn rosters through
   injuries and tanking): 25 games into 2026-27 those gaps haven't opened (top 3 share r +0.06). Stable across
   seasons; nothing changed except 3s flattening. Context only, nothing tested ATS.
+  Vs the spread (the user's follow-up; bigs/mkats.py, mkats2.py; 11,988 team-games, both teams 15+ games,
+  each stat season to date before tonight, ranked among the league that day): top scorer share of points rank
+  1-8 1,551-1,520 (50.5%), 23-30 49.4%; top 3 share 50.2% / 48.6%; top 5 minutes share 49.6% / 49.7%; short
+  rotation 49.7% / 49.7%; 3PA 51.1% / 48.9%; height 51.0% / 50.0%; wing minutes 50.6% / 50.1%. Team top 8 vs
+  opponent bottom 8 in the stat: 49.1-52.3% for all seven. Concentration profile (top 8 in 2+ of the four
+  concentration stats vs an opponent bottom 8 in 2+) 604-616, and 23 scenarios of it (home / road, favorite /
+  underdog, back-to-backs, rest edge, records, ATS form, season stage) plus 23 of the top-scorer version: 95 cuts,
+  4 at p<0.05 vs ~5 by luck (the profile team as a 1-6.5 favorite 171-210, games 15-40 233-280; a team bottom 8
+  in 3-4 of the stats, deep and spread out, 939-1,046). Priced; nothing added.
   "The numbers say under" (CFB, key `model_under`, 2026-12-06, the user's ask
   after the Poisson study): the first TOTALS storyline. A points-based Poisson
   model of this season's FBS scoring (`poisson_total` in cfb_storylines.py,
