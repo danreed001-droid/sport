@@ -1281,6 +1281,11 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   skipped like every NFL storyline). Record 195-137 (spot A above). Weight 1 (halves agree,
   dose-response; found in a search). Fires on about 3% of team-games this season (11 of 388).
   Backfilled 2026 (`nfl_storylines.py --only=steady_control`): 7-4 for the fade.
+  Won with little of the ball (the user's follow-up the same day: "teams with 23 min or less but
+  won"): next game ATS 27-31 (23:00 or less, 2010-2025 without 2020, OT included), 22:00 or
+  less 10-17, 24:00 53-65, 25:00 94-109, 26:00 148-169 (46-47%, p 0.2-0.6; any win 49.8%);
+  after a loss with 23:00 or less 207-195. Slightly fadeable, never significant; 2026 so far 1-1
+  (25:00 or less 4-3). Nothing added.
 - `site/index.html` builds its text inside single-quoted JavaScript strings:
   escape apostrophes (`\'`). `scripts/check_site_js.py` syntax-checks every
   built page in pages.yml and stops the deploy on an error, so a broken page
