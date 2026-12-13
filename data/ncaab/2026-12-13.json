@@ -188,7 +188,7 @@
       "awayMoneyline": 551,
       "awayPDpg": 20.6,
       "awayRank": 14,
-      "awayScore": null,
+      "awayScore": 76.0,
       "awaySpread": 11.5,
       "awaySpreadOdds": -112,
       "confidence": "skip",
@@ -200,7 +200,7 @@
       "homeMoneyline": -750,
       "homePDpg": 24.3,
       "homeRank": 1,
-      "homeScore": null,
+      "homeScore": 63.0,
       "homeSpread": -11.5,
       "homeSpreadOdds": -108,
       "lineMove": {
@@ -251,7 +251,8 @@
           "says": "back",
           "team": "LSU Tigers",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         },
         {
           "against": true,
@@ -266,10 +267,16 @@
           "says": "fade",
           "team": "LSU Tigers",
           "unit": "ATS",
-          "weight": 0.5
+          "weight": 0.5,
+          "result": "miss"
         }
       ],
-      "time": "3:30 PM ET"
+      "time": "3:30 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "2-1",

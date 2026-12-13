@@ -34,11 +34,11 @@
       "awayMoneyline": -324,
       "awayNetRtg": 8.88,
       "awayPDpg": 8.6,
-      "awayScore": null,
+      "awayScore": 115.0,
       "awaySpread": -8.5,
       "awaySpreadOdds": -110,
       "confidence": "solid",
-      "correct": null,
+      "correct": true,
       "gameTotal": 213.5,
       "gameTotalOverOdds": -115,
       "gameTotalUnderOdds": -105,
@@ -46,7 +46,7 @@
       "homeMoneyline": 261,
       "homeNetRtg": -5.63,
       "homePDpg": -5.6,
-      "homeScore": null,
+      "homeScore": 105.0,
       "homeSpread": 8.5,
       "homeSpreadOdds": -110,
       "injuries": {
@@ -89,9 +89,9 @@
       },
       "netRtgGap": 68.97,
       "pick": "Boston Celtics",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": true,
+      "pickReturn": 30.86,
+      "pickSpreadReturn": 90.91,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -376,7 +376,8 @@
           "pct": 60.2,
           "leans": "Boston Celtics",
           "leanPct": 60.2,
-          "against": false
+          "against": false,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -390,7 +391,8 @@
           "pct": 53.5,
           "leans": "Brooklyn Nets",
           "leanPct": 53.5,
-          "against": false
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 0.5,
@@ -404,7 +406,8 @@
           "pct": 53.1,
           "leans": "Brooklyn Nets",
           "leanPct": 53.1,
-          "against": false
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 0.5,
@@ -418,7 +421,8 @@
           "pct": 53.2,
           "leans": "Boston Celtics",
           "leanPct": 53.2,
-          "against": false
+          "against": false,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -432,7 +436,8 @@
           "pct": 57.7,
           "leans": "Brooklyn Nets",
           "leanPct": 57.7,
-          "against": false
+          "against": false,
+          "result": "miss"
         }
       ],
       "time": "3:00 PM ET",
@@ -452,6 +457,27 @@
           "name": "Poisson model 6+ points off the opening total, not when both teams have 2+ days off: bet its side, locked at the line when it first shows (on trial, below the 61% bar)",
           "backtest": "57.0% at the opening total, overs and unders, 346-261 (2023-24 to 2025-26, ESPN openers), both teams on 2+ days off left out (audit 2026-12-06: 13-26 there, losing every season); 2023-24 154-124, 2024-25 98-71, 2025-26 94-66; at the close about 50%"
         }
+      ],
+      "statsCorrect": true,
+      "statsReturn": 33.67,
+      "statsCover": true,
+      "statsSpreadReturn": 86.96,
+      "totalsCorrect": true,
+      "totalsReturn": 90.91,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickCover",
+        "pickReturn",
+        "pickSpreadReturn",
+        "statsCorrect",
+        "statsCover",
+        "statsReturn",
+        "statsSpreadReturn",
+        "totalsCorrect",
+        "totalsReturn"
       ]
     },
     {
@@ -477,7 +503,7 @@
       "awayMoneyline": 154,
       "awayNetRtg": 1.29,
       "awayPDpg": 1.6,
-      "awayScore": null,
+      "awayScore": 110.0,
       "awaySpread": 4.5,
       "awaySpreadOdds": -110,
       "confidence": "skip",
@@ -489,7 +515,7 @@
       "homeMoneyline": -184,
       "homeNetRtg": 2.31,
       "homePDpg": 2.4,
-      "homeScore": null,
+      "homeScore": 116.0,
       "homeSpread": -4.5,
       "homeSpreadOdds": -110,
       "injuries": {
@@ -744,7 +770,12 @@
       },
       "statsSpread": -3.5,
       "time": "3:30 PM ET",
-      "totalsLine": 222.5
+      "totalsLine": 222.5,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "0-2",
@@ -1351,8 +1382,8 @@
       "confidence": "solid",
       "correct": null,
       "gameTotal": 219.5,
-      "gameTotalOverOdds": -112,
-      "gameTotalUnderOdds": -108,
+      "gameTotalOverOdds": -105,
+      "gameTotalUnderOdds": -115,
       "home": "San Antonio Spurs",
       "homeMoneyline": -237,
       "homeNetRtg": 10.87,
@@ -1377,7 +1408,7 @@
       "lineMove": {
         "spread": [
           -7.5,
-          -8.5
+          -9.5
         ],
         "total": [
           221.5,
@@ -1386,11 +1417,11 @@
         "ml": {
           "home": [
             -260.0,
-            -333.0
+            -420.0
           ],
           "away": [
             214.0,
-            268.0
+            329.0
           ]
         },
         "public": {
@@ -1398,7 +1429,7 @@
           "moneyHome": 57,
           "rlm": null
         },
-        "checked": "2026-12-13T23:22:30+00:00"
+        "checked": "2026-12-13T23:28:44+00:00"
       },
       "netRtgGap": 86.21,
       "pick": "San Antonio Spurs",
@@ -1408,10 +1439,10 @@
       "skipReason": null,
       "skipped": false,
       "starterOut": {
-        "checked": "2026-12-13T23:22:29+00:00",
+        "checked": "2026-12-13T23:28:44+00:00",
         "line": {
           "open": -7.5,
-          "now": -8.5
+          "now": -9.5
         },
         "away": [],
         "home": [
@@ -1657,14 +1688,14 @@
         "Clippers missing Bradley Beal, Jordan Miller (out), Yanic Konan Niederhauser (game-time decision); Spurs missing De'Aaron Fox, Keldon Johnson, Jayden Quaintance (out), plus Victor Wembanyama, Dylan Harper, Tobias Harris all game-time decisions"
       ],
       "statsLine": {
-        "homeSpread": -8.5,
-        "awaySpread": 8.5,
-        "homeSpreadOdds": -115,
-        "awaySpreadOdds": -105,
-        "homeMoneyline": -333,
-        "awayMoneyline": 268
+        "homeSpread": -9.5,
+        "awaySpread": 9.5,
+        "homeSpreadOdds": -112,
+        "awaySpreadOdds": -108,
+        "homeMoneyline": -420,
+        "awayMoneyline": 329
       },
-      "statsSpread": -8.5,
+      "statsSpread": -9.5,
       "storylines": [
         {
           "weight": 1,
@@ -1673,7 +1704,7 @@
           "name": "The emperor's new clothes",
           "team": "San Antonio Spurs",
           "says": "fade",
-          "fact": "San Antonio Spurs is a -8.5 favorite but has covered 10 of 26 this season.",
+          "fact": "San Antonio Spurs is a -9.5 favorite but has covered 10 of 26 this season.",
           "record": "164-143",
           "pct": 53.4,
           "leans": "LA Clippers",
