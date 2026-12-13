@@ -1004,7 +1004,7 @@
       "awayMoneyline": -101,
       "awayPDpg": 26.3,
       "awayRank": 16,
-      "awayScore": null,
+      "awayScore": 80.0,
       "awaySpread": 1.5,
       "awaySpreadOdds": -125,
       "confidence": "skip",
@@ -1016,7 +1016,7 @@
       "homeMoneyline": -120,
       "homePDpg": 25.9,
       "homeRank": 3,
-      "homeScore": null,
+      "homeScore": 85.0,
       "homeSpread": -1.5,
       "homeSpreadOdds": 103,
       "lineMove": {
@@ -1053,7 +1053,12 @@
         "Neutral-site game at Toyota Center, Houston; Miami 9-2, Texas (designated home) 10-0",
         "No multi-player injury cluster verified for either side"
       ],
-      "time": "5:30 PM ET"
+      "time": "5:30 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "0-1",
