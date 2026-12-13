@@ -40,8 +40,8 @@
       "confidence": "solid",
       "correct": null,
       "gameTotal": 213.5,
-      "gameTotalOverOdds": -110,
-      "gameTotalUnderOdds": -110,
+      "gameTotalOverOdds": -115,
+      "gameTotalUnderOdds": -105,
       "home": "Brooklyn Nets",
       "homeMoneyline": 261,
       "homeNetRtg": -5.63,
@@ -51,13 +51,13 @@
       "homeSpreadOdds": -110,
       "injuries": {
         "away": {
-          "4066354": "out",
-          "4251": "day-to-day",
-          "4397424": "day-to-day"
+          "4397424": "out",
+          "4251": "out",
+          "4066354": "out"
         },
         "home": {
-          "3150844": "out",
           "4702670": "out",
+          "3150844": "out",
           "5279130": "out"
         }
       },
@@ -73,19 +73,19 @@
         "ml": {
           "home": [
             293.0,
-            221.0
+            242.0
           ],
           "away": [
             -368.0,
-            -270.0
+            -297.0
           ]
         },
         "public": {
-          "betsHome": 40,
-          "moneyHome": 50,
+          "betsHome": 41,
+          "moneyHome": 62,
           "rlm": null
         },
-        "checked": "2026-12-13T18:49:44+00:00"
+        "checked": "2026-12-13T19:45:04+00:00"
       },
       "netRtgGap": 68.97,
       "pick": "Boston Celtics",
@@ -95,7 +95,7 @@
       "skipReason": null,
       "skipped": false,
       "starterOut": {
-        "checked": "2026-12-13T18:49:43+00:00",
+        "checked": "2026-12-13T19:45:03+00:00",
         "line": {
           "open": 8.5,
           "now": 7.5
@@ -104,8 +104,8 @@
           {
             "player": "Paul George",
             "pos": "SF",
-            "status": "Day-To-Day",
-            "out": false,
+            "status": "Out",
+            "out": true,
             "lastGame": true,
             "missed": 0,
             "avg": [
@@ -182,8 +182,8 @@
           {
             "player": "Neemias Queta",
             "pos": "C",
-            "status": "Day-To-Day",
-            "out": false,
+            "status": "Out",
+            "out": true,
             "lastGame": true,
             "missed": 0,
             "avg": [
@@ -349,10 +349,10 @@
       "statsLine": {
         "homeSpread": 7.5,
         "awaySpread": -7.5,
-        "homeSpreadOdds": -110,
-        "awaySpreadOdds": -110,
-        "homeMoneyline": 221,
-        "awayMoneyline": -270
+        "homeSpreadOdds": -105,
+        "awaySpreadOdds": -115,
+        "homeMoneyline": 242,
+        "awayMoneyline": -297
       },
       "statsRules": [
         {
@@ -482,9 +482,9 @@
       "awaySpreadOdds": -110,
       "confidence": "skip",
       "correct": null,
-      "gameTotal": 221.5,
-      "gameTotalOverOdds": -110,
-      "gameTotalUnderOdds": -110,
+      "gameTotal": 222.5,
+      "gameTotalOverOdds": -112,
+      "gameTotalUnderOdds": -108,
       "home": "Oklahoma City Thunder",
       "homeMoneyline": -184,
       "homeNetRtg": 2.31,
@@ -494,42 +494,43 @@
       "homeSpreadOdds": -110,
       "injuries": {
         "away": {
-          "4431684": "out",
-          "5093267": "day-to-day",
-          "6450": "out"
+          "5093267": "out",
+          "6450": "out",
+          "4431684": "out"
         },
         "home": {
-          "4433255": "out",
+          "4222252": "out",
           "4593803": "out",
+          "5061603": "out",
           "4683692": "out",
-          "5061603": "out"
+          "4433255": "out"
         }
       },
       "lineMove": {
         "spread": [
           -5.5,
-          -4.5
+          -3.5
         ],
         "total": [
           224.5,
-          221.5
+          222.5
         ],
         "ml": {
           "home": [
             -195.0,
-            -196.0
+            -162.0
           ],
           "away": [
             163.0,
-            164.0
+            136.0
           ]
         },
         "public": {
-          "betsHome": 56,
-          "moneyHome": 57,
+          "betsHome": 57,
+          "moneyHome": 54,
           "rlm": null
         },
-        "checked": "2026-12-13T18:49:44+00:00"
+        "checked": "2026-12-13T19:45:04+00:00"
       },
       "netRtgGap": 3.45,
       "pick": null,
@@ -539,10 +540,64 @@
       "skipReason": "netrtg-gap",
       "skipped": true,
       "starterOut": {
+        "checked": "2026-12-13T19:45:03+00:00",
+        "line": {
+          "open": -5.5,
+          "now": -3.5
+        },
         "away": [],
-        "checked": "2026-12-13T16:58:03+00:00",
         "home": [
           {
+            "player": "Isaiah Hartenstein",
+            "pos": "C",
+            "status": "Out",
+            "out": true,
+            "lastGame": true,
+            "missed": 0,
+            "avg": [
+              24,
+              26.5,
+              7.8,
+              11.1,
+              3.5,
+              0.0
+            ],
+            "gainers": [
+              {
+                "player": "Aday Mara",
+                "pos": "C",
+                "with": [
+                  19,
+                  22.7,
+                  10.3,
+                  7.7,
+                  1.8,
+                  0.1
+                ],
+                "without": null
+              },
+              {
+                "player": "Jaylin Williams",
+                "pos": "PF",
+                "with": [
+                  9,
+                  17.1,
+                  2.9,
+                  3.3,
+                  1.4,
+                  0.8
+                ],
+                "without": null
+              }
+            ]
+          },
+          {
+            "player": "Jalen Williams",
+            "pos": "SG",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 21,
             "avg": [
               3,
               31.7,
@@ -612,15 +667,15 @@
                   2.2
                 ]
               }
-            ],
-            "lastGame": false,
-            "missed": 21,
-            "out": true,
-            "player": "Jalen Williams",
-            "pos": "SG",
-            "status": "Out"
+            ]
           },
           {
+            "player": "Chet Holmgren",
+            "pos": "C",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 21,
             "avg": [
               3,
               30.0,
@@ -669,40 +724,10 @@
                   1.5,
                   0.8
                 ]
-              },
-              {
-                "player": "Isaiah Hartenstein",
-                "pos": "C",
-                "with": [
-                  3,
-                  22.3,
-                  7.3,
-                  7.0,
-                  2.0,
-                  0.0
-                ],
-                "without": [
-                  21,
-                  27.1,
-                  7.9,
-                  11.7,
-                  3.8,
-                  0.0
-                ]
               }
-            ],
-            "lastGame": false,
-            "missed": 21,
-            "out": true,
-            "player": "Chet Holmgren",
-            "pos": "C",
-            "status": "Out"
+            ]
           }
-        ],
-        "line": {
-          "now": -4.5,
-          "open": -5.5
-        }
+        ]
       },
       "statLines": [
         "PD/g +1.6 vs +2.4 (2026-27 full season, both teams 20+ games played)",
@@ -710,16 +735,16 @@
         "Toronto missing Kawhi Leonard (out), Collin Murray-Boyles (game-time decision); OKC missing Thomas Sorber, Chet Holmgren, Jalen Williams, Cason Wallace (all out)"
       ],
       "statsLine": {
-        "homeSpread": -4.5,
-        "awaySpread": 4.5,
-        "homeSpreadOdds": -118,
-        "awaySpreadOdds": -102,
-        "homeMoneyline": -196,
-        "awayMoneyline": 164
+        "homeSpread": -3.5,
+        "awaySpread": 3.5,
+        "homeSpreadOdds": -115,
+        "awaySpreadOdds": -105,
+        "homeMoneyline": -162,
+        "awayMoneyline": 136
       },
-      "statsSpread": -4.5,
+      "statsSpread": -3.5,
       "time": "3:30 PM ET",
-      "totalsLine": 221.5
+      "totalsLine": 222.5
     },
     {
       "altCategoryTally": "0-2",
@@ -1644,8 +1669,8 @@
       "statsLine": {
         "homeSpread": -7.5,
         "awaySpread": 7.5,
-        "homeSpreadOdds": -112,
-        "awaySpreadOdds": -108,
+        "homeSpreadOdds": -106,
+        "awaySpreadOdds": -115,
         "homeMoneyline": -279,
         "awayMoneyline": 228
       },
@@ -1712,9 +1737,9 @@
       "awaySpreadOdds": -105,
       "confidence": "skip",
       "correct": null,
-      "gameTotal": 229.5,
-      "gameTotalOverOdds": -115,
-      "gameTotalUnderOdds": -105,
+      "gameTotal": 230.5,
+      "gameTotalOverOdds": -107,
+      "gameTotalUnderOdds": -113,
       "home": "Sacramento Kings",
       "homeMoneyline": 140,
       "homeNetRtg": -12.35,
@@ -1739,7 +1764,7 @@
         ],
         "total": [
           229.5,
-          229.5
+          230.5
         ],
         "ml": {
           "home": [
@@ -1756,7 +1781,7 @@
           "moneyHome": 40,
           "rlm": null
         },
-        "checked": "2026-12-13T18:49:44+00:00"
+        "checked": "2026-12-13T19:45:04+00:00"
       },
       "netRtgGap": 10.34,
       "pick": null,
@@ -1884,7 +1909,7 @@
         }
       ],
       "time": "9:00 PM ET",
-      "totalsLine": 229.5
+      "totalsLine": 230.5
     }
   ]
 }

@@ -428,7 +428,7 @@
     {
       "altCategoryTally": "Home 0 \u2013 Draw 0 \u2013 Away 4",
       "altConfidence": "lean",
-      "altCorrect": null,
+      "altCorrect": false,
       "altPick": "Fiorentina",
       "altReasons": [
         "Scoring margin: Away (Fiorentina -0.48 GD/g blend vs Parma -0.81)",
@@ -436,7 +436,7 @@
         "Form: Away (Parma on a 4-game losing streak conceding heavily; Fiorentina just snapped a 3-game winless run with a 3-1 win over Cagliari)",
         "Market: Away (Fiorentina favored at -172/1.57-1.65 across books)"
       ],
-      "altReturn": null,
+      "altReturn": -100.0,
       "attackGap": 0.27,
       "away": "Fiorentina",
       "awayDrawRate": 0.214,
@@ -444,7 +444,7 @@
       "awayGK": "David de Gea",
       "awayKeeperSavePct": null,
       "awayMoneyline": -172,
-      "awayScore": null,
+      "awayScore": 0.0,
       "awayStriker": "Mateo Pellegrino",
       "awayXGpg": 1.39,
       "competition": "Serie A",
@@ -457,7 +457,7 @@
       "homeGK": "Zion Suzuki",
       "homeKeeperSavePct": null,
       "homeMoneyline": 475,
-      "homeScore": null,
+      "homeScore": 1.0,
       "homeStriker": "Lontani",
       "homeXGpg": 1.12,
       "pick": null,
@@ -498,7 +498,14 @@
           ]
         },
         "checked": "2026-12-13T16:58:05+00:00"
-      }
+      },
+      "final": true,
+      "gradedFields": [
+        "altCorrect",
+        "altReturn",
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "Home 4 \u2013 Draw 0 \u2013 Away 3",
@@ -551,7 +558,7 @@
       "time": "8:45 PM CET",
       "gameTotal": 2.5,
       "gameTotalOverOdds": -135,
-      "gameTotalUnderOdds": 105,
+      "gameTotalUnderOdds": 110,
       "lineMove": {
         "spread": [
           -0.5,
@@ -564,18 +571,18 @@
         "ml": {
           "home": [
             115.0,
-            120.0
+            115.0
           ],
           "away": [
             195.0,
-            215.0
+            210.0
           ],
           "draw": [
             225.0,
-            230.0
+            235.0
           ]
         },
-        "checked": "2026-12-13T18:49:44+00:00"
+        "checked": "2026-12-13T19:45:05+00:00"
       }
     },
     {
@@ -713,7 +720,7 @@
     {
       "altCategoryTally": "Home 5 \u2013 Draw 0 \u2013 Away 0",
       "altConfidence": "strong",
-      "altCorrect": null,
+      "altCorrect": true,
       "altPick": "Real Sociedad",
       "altReasons": [
         "Scoring margin: Home \u2014 Real Sociedad's blended GD/g of -0.23 is meaningfully better than Getafe's -0.54.",
@@ -721,7 +728,7 @@
         "Form: Home \u2014 Real Sociedad have 7 wins this season to Getafe's 3, with Getafe just above the relegation zone.",
         "Market: Home \u2014 Real Sociedad are priced as clear favorites (-175) against a struggling Getafe (+460)."
       ],
-      "altReturn": null,
+      "altReturn": 57.14,
       "attackGap": 0.58,
       "away": "Getafe",
       "awayDrawRate": 0.286,
@@ -729,12 +736,12 @@
       "awayGK": "David Soria",
       "awayKeeperSavePct": null,
       "awayMoneyline": 460,
-      "awayScore": null,
+      "awayScore": 0.0,
       "awayStriker": "Mart\u00edn Satriano",
       "awayXGpg": -0.89,
       "competition": "La Liga",
       "confidence": "lean",
-      "correct": null,
+      "correct": true,
       "drawMoneyline": 325,
       "home": "Real Sociedad",
       "homeDrawRate": 0.067,
@@ -742,11 +749,11 @@
       "homeGK": "\u00c1lex Remiro",
       "homeKeeperSavePct": null,
       "homeMoneyline": -175,
-      "homeScore": null,
+      "homeScore": 2.0,
       "homeStriker": "Orri \u00d3skarsson",
       "homeXGpg": -0.31,
       "pick": "Real Sociedad",
-      "pickReturn": null,
+      "pickReturn": 57.14,
       "result": null,
       "skipped": false,
       "statLines": [
@@ -782,7 +789,16 @@
           ]
         },
         "checked": "2026-12-13T16:58:05+00:00"
-      }
+      },
+      "final": true,
+      "gradedFields": [
+        "altCorrect",
+        "altReturn",
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickReturn"
+      ]
     },
     {
       "altCategoryTally": "Home 6 \u2013 Draw 0 \u2013 Away 0",
@@ -831,8 +847,8 @@
       ],
       "time": "9:00 PM CET",
       "gameTotal": 3.5,
-      "gameTotalOverOdds": -135,
-      "gameTotalUnderOdds": 110,
+      "gameTotalOverOdds": -130,
+      "gameTotalUnderOdds": 105,
       "lineMove": {
         "spread": [
           -2.5,
@@ -845,18 +861,18 @@
         "ml": {
           "home": [
             -1000.0,
-            -900.0
+            -800.0
           ],
           "away": [
             1500.0,
-            1800.0
+            1700.0
           ],
           "draw": [
             900.0,
             900.0
           ]
         },
-        "checked": "2026-12-13T16:02:52+00:00"
+        "checked": "2026-12-13T19:45:05+00:00"
       }
     },
     {
@@ -1286,7 +1302,7 @@
       "time": "8:45 PM CET",
       "gameTotal": 2.5,
       "gameTotalOverOdds": -130,
-      "gameTotalUnderOdds": 100,
+      "gameTotalUnderOdds": 105,
       "lineMove": {
         "spread": [
           -0.5,
@@ -1299,18 +1315,18 @@
         "ml": {
           "home": [
             105.0,
-            125.0
+            130.0
           ],
           "away": [
             225.0,
-            220.0
+            215.0
           ],
           "draw": [
             260.0,
-            245.0
+            240.0
           ]
         },
-        "checked": "2026-12-13T17:54:45+00:00"
+        "checked": "2026-12-13T19:45:05+00:00"
       }
     }
   ]
