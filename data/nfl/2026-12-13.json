@@ -34,7 +34,7 @@
       "awayPDpg": 4.39,
       "awayQB": "Caleb Williams",
       "awayQBRating": 98.2,
-      "awayScore": null,
+      "awayScore": 29.0,
       "awaySpread": -17.5,
       "awaySpreadOdds": 100,
       "awayYPP": 58.06,
@@ -48,7 +48,7 @@
       "homePDpg": -7.89,
       "homeQB": "Kyle McCord",
       "homeQBRating": 65.3,
-      "homeScore": null,
+      "homeScore": 23.0,
       "homeSpread": 17.5,
       "homeSpreadOdds": -120,
       "homeYPP": 6.45,
@@ -101,9 +101,9 @@
       ],
       "offGap": 51.61,
       "pick": "Chicago Bears",
-      "pickCover": null,
+      "pickCover": false,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": -100.0,
       "starterOut": {
         "away": [
           {
@@ -317,7 +317,8 @@
           "says": "back",
           "team": "Miami Dolphins",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         },
         {
           "against": false,
@@ -332,7 +333,8 @@
           "says": "back",
           "team": "Chicago Bears",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         }
       ],
       "thirdConfidence": "lean",
@@ -355,7 +357,30 @@
       ],
       "thirdReturn": null,
       "thirdSpreadReturn": null,
-      "time": "1:00 PM ET"
+      "time": "1:00 PM ET",
+      "altTrendCorrect": null,
+      "altTrendReturn": null,
+      "altTrendCover": null,
+      "altTrendSpreadReturn": null,
+      "altBlowoutCorrect": null,
+      "altBlowoutReturn": null,
+      "altBlowoutCover": true,
+      "altBlowoutSpreadReturn": 83.33,
+      "nflStatsCorrect": null,
+      "nflStatsReturn": null,
+      "nflStatsCover": true,
+      "nflStatsSpreadReturn": 83.33,
+      "final": true,
+      "gradedFields": [
+        "altBlowoutCover",
+        "altBlowoutSpreadReturn",
+        "awayScore",
+        "homeScore",
+        "nflStatsCover",
+        "nflStatsSpreadReturn",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altBlowoutCheck": "Cleveland's last game was a 27-10 win over Cincinnati (margin 17, qualifies): favored -4.5 today (TRUE, meets 3+ threshold), some turnover-history evidence for Sanders (TRUE); takeaway-margin/halftime-script and run-heavy-win sub-conditions were not confirmed (Cleveland led 14-0 early, suggesting not a come-from-behind script), and Atlanta's defensive ranking to satisfy 'opponent takes it away' is unconfirmed. Only 2 of 5 sub-conditions reasonably confirmed \u2014 flag OFF, no points awarded.",
@@ -379,7 +404,7 @@
       "awayPDpg": -4.7,
       "awayQB": "Andy Dalton",
       "awayQBRating": 89.1,
-      "awayScore": null,
+      "awayScore": 13.0,
       "awaySpread": 4.5,
       "awaySpreadOdds": -105,
       "awayYPP": 54.84,
@@ -393,7 +418,7 @@
       "homePDpg": -3.69,
       "homeQB": "Shedeur Sanders",
       "homeQBRating": 109.1,
-      "homeScore": null,
+      "homeScore": 27.0,
       "homeSpread": -4.5,
       "homeSpreadOdds": -115,
       "homeYPP": 41.94,
@@ -545,7 +570,8 @@
           "says": "fade",
           "team": "Cleveland Browns",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         },
         {
           "against": false,
@@ -560,7 +586,8 @@
           "says": "fade",
           "team": "Cleveland Browns",
           "unit": "ATS",
-          "weight": 0.5
+          "weight": 0.5,
+          "result": "miss"
         }
       ],
       "thirdConfidence": "lean",
@@ -583,15 +610,36 @@
       ],
       "thirdReturn": null,
       "thirdSpreadReturn": null,
-      "time": "1:00 PM ET"
+      "time": "1:00 PM ET",
+      "altTrendCorrect": null,
+      "altTrendReturn": null,
+      "altTrendCover": null,
+      "altTrendSpreadReturn": null,
+      "altBlowoutCorrect": null,
+      "altBlowoutReturn": null,
+      "altBlowoutCover": null,
+      "altBlowoutSpreadReturn": null,
+      "nflStatsCorrect": false,
+      "nflStatsReturn": -100.0,
+      "nflStatsCover": false,
+      "nflStatsSpreadReturn": -100.0,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "nflStatsCorrect",
+        "nflStatsCover",
+        "nflStatsReturn",
+        "nflStatsSpreadReturn"
+      ]
     },
     {
       "altBlowoutCheck": "Denver's last game was a 41-10 win over Miami (margin 31, qualifies): favored by only 3 today, at the literal 3+ threshold (TRUE), 40 rush attempts in that win (TRUE, run-heavy), Bo Nix has had recurring turnover/'sophomore slump' concerns this season (TRUE); takeaway-margin detail and the Jets' defensive ranking were not confirmed. 3 of 5 sub-conditions confirmed, regression flag ON: +6 to the NY Jets.",
       "altBlowoutFavors": "New York Jets",
       "altCategoryTally": "2-8",
       "altConfidence": "strong",
-      "altCorrect": null,
-      "altCover": null,
+      "altCorrect": false,
+      "altCover": true,
       "altPick": "New York Jets",
       "altReasons": [
         "Scoring margin: favors Denver (PD/g +4.11 vs -7.89, no QB change either side)",
@@ -599,8 +647,8 @@
         "Rest: favors NY Jets (coming off a Week 13 bye)",
         "Market: favors NY Jets (Broncos -3 is a modest number for a 9-3 team over a 4-8 team, suggesting the market already respects the Jets' rest/recent form)"
       ],
-      "altReturn": null,
-      "altSpreadReturn": null,
+      "altReturn": -100.0,
+      "altSpreadReturn": 87.72,
       "altTrendCheck": "Denver's prior game (W 41-10 vs MIA, Dec 6): 397 total yds, 264 pass/29 att (YPA 9.1), 40 rush att \u2192 overall YPP 5.75, just above Pattern B's 5.15 ceiling \u2014 does not fire. NY Jets' prior game (W 23-12 vs MIA, Nov 29, before their Week 13 bye): 305 total yds, 230 pass/22 att (YPA 10.5), 29 rush att \u2192 overall YPP 5.98, also misses Pattern B's ceiling. No pattern matched for either team.",
       "altTrendFavors": null,
       "away": "Denver Broncos",
@@ -608,7 +656,7 @@
       "awayPDpg": 4.11,
       "awayQB": "Bo Nix",
       "awayQBRating": 83.9,
-      "awayScore": null,
+      "awayScore": 24.0,
       "awaySpread": -3,
       "awaySpreadOdds": -105,
       "awayYPP": 12.9,
@@ -622,7 +670,7 @@
       "homePDpg": -7.89,
       "homeQB": "Geno Smith",
       "homeQBRating": 103.6,
-      "homeScore": null,
+      "homeScore": 22.0,
       "homeSpread": 3,
       "homeSpreadOdds": -114,
       "homeYPP": 51.61,
@@ -689,7 +737,8 @@
           "says": "back",
           "team": "New York Jets",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         },
         {
           "against": false,
@@ -704,7 +753,8 @@
           "says": "fade",
           "team": "Denver Broncos",
           "unit": "ATS",
-          "weight": 0.5
+          "weight": 0.5,
+          "result": "hit"
         }
       ],
       "thirdConfidence": "lean",
@@ -727,7 +777,28 @@
       ],
       "thirdReturn": null,
       "thirdSpreadReturn": null,
-      "time": "1:00 PM ET"
+      "time": "1:00 PM ET",
+      "altTrendCorrect": null,
+      "altTrendReturn": null,
+      "altTrendCover": null,
+      "altTrendSpreadReturn": null,
+      "altBlowoutCorrect": false,
+      "altBlowoutReturn": -100.0,
+      "altBlowoutCover": true,
+      "altBlowoutSpreadReturn": 87.72,
+      "final": true,
+      "gradedFields": [
+        "altBlowoutCorrect",
+        "altBlowoutCover",
+        "altBlowoutReturn",
+        "altBlowoutSpreadReturn",
+        "altCorrect",
+        "altCover",
+        "altReturn",
+        "altSpreadReturn",
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altBlowoutCheck": "Neither team's last game was a win of any margin (Houston lost by 3, Washington lost by 7) \u2014 check does not apply to either team this week.",
@@ -750,7 +821,7 @@
       "awayPDpg": 4.75,
       "awayQB": "C.J. Stroud",
       "awayQBRating": 101.4,
-      "awayScore": null,
+      "awayScore": 19.0,
       "awaySpread": -2.5,
       "awaySpreadOdds": -114,
       "awayYPP": 61.29,
@@ -764,7 +835,7 @@
       "homePDpg": -3.71,
       "homeQB": "Jayden Daniels",
       "homeQBRating": 92,
-      "homeScore": null,
+      "homeScore": 22.0,
       "homeSpread": 2.5,
       "homeSpreadOdds": -106,
       "homeYPP": 45.16,
@@ -837,7 +908,20 @@
       ],
       "thirdReturn": null,
       "thirdSpreadReturn": null,
-      "time": "1:00 PM ET"
+      "time": "1:00 PM ET",
+      "altTrendCorrect": null,
+      "altTrendReturn": null,
+      "altTrendCover": null,
+      "altTrendSpreadReturn": null,
+      "altBlowoutCorrect": null,
+      "altBlowoutReturn": null,
+      "altBlowoutCover": null,
+      "altBlowoutSpreadReturn": null,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altBlowoutCheck": "Both teams lost their last game (Indianapolis by 4, Philadelphia by 1) \u2014 check does not apply to either team.",
@@ -863,7 +947,7 @@
       "awayPDpg": -2.16,
       "awayQB": "Anthony Richardson Sr.",
       "awayQBRating": 62.9,
-      "awayScore": null,
+      "awayScore": 27.0,
       "awaySpread": 2.5,
       "awaySpreadOdds": -110,
       "awayYPP": 3.23,
@@ -877,7 +961,7 @@
       "homePDpg": -1.33,
       "homeQB": "Joe Milton",
       "homeQBRating": 88.4,
-      "homeScore": null,
+      "homeScore": 0.0,
       "homeSpread": -2.5,
       "homeSpreadOdds": -110,
       "homeYPP": 0,
@@ -944,7 +1028,8 @@
           "says": "fade",
           "team": "Philadelphia Eagles",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         }
       ],
       "thirdConfidence": "lean",
@@ -967,15 +1052,28 @@
       ],
       "thirdReturn": null,
       "thirdSpreadReturn": null,
-      "time": "1:00 PM ET"
+      "time": "1:00 PM ET",
+      "altTrendCorrect": null,
+      "altTrendReturn": null,
+      "altTrendCover": null,
+      "altTrendSpreadReturn": null,
+      "altBlowoutCorrect": null,
+      "altBlowoutReturn": null,
+      "altBlowoutCover": null,
+      "altBlowoutSpreadReturn": null,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altBlowoutCheck": "Kansas City won its last game by only 7 points (not 17+) \u2014 check does not apply to either team.",
       "altBlowoutFavors": null,
       "altCategoryTally": "4-0",
       "altConfidence": "lean",
-      "altCorrect": null,
-      "altCover": null,
+      "altCorrect": false,
+      "altCover": false,
       "altPick": "Kansas City Chiefs",
       "altReasons": [
         "Scoring margin: favors Kansas City (PD/g +5.67 vs +0.87, no QB change either side)",
@@ -983,8 +1081,8 @@
         "Weather/Venue: favors Kansas City (rain forecast in Cincinnati; Cincinnati has struggled in similar wet conditions, including last week vs. Cleveland)",
         "Matchup splits: favors Kansas City (Cincinnati's run game managed only 17 attempts for 61 yards last week, an exploitable weakness)"
       ],
-      "altReturn": null,
-      "altSpreadReturn": null,
+      "altReturn": -100.0,
+      "altSpreadReturn": -100.0,
       "altTrendCheck": "Cincinnati's prior game (L 10-27 vs CLE, Dec 6): 358 total yds (fails Pattern A's 426-yd floor despite the 17-point margin), YPA 6.32 fails Pattern B, 17 rush att fails Pattern C/D. Kansas City's prior game (W 17-10 vs LAR, Dec 6): YPA 7.33 (just misses Pattern B's 7.5 floor), overall YPP 5.78 also fails; 26 rush att fails Pattern C/D. No pattern matched for either team.",
       "altTrendFavors": null,
       "away": "Kansas City Chiefs",
@@ -992,7 +1090,7 @@
       "awayPDpg": 5.67,
       "awayQB": "Patrick Mahomes",
       "awayQBRating": 105.5,
-      "awayScore": null,
+      "awayScore": 20.0,
       "awaySpread": -2.5,
       "awaySpreadOdds": -110,
       "awayYPP": 96.77,
@@ -1006,7 +1104,7 @@
       "homePDpg": 0.87,
       "homeQB": "Joe Burrow",
       "homeQBRating": 110.5,
-      "homeScore": null,
+      "homeScore": 30.0,
       "homeSpread": 2.5,
       "homeSpreadOdds": -110,
       "homeYPP": 90.32,
@@ -1073,7 +1171,8 @@
           "says": "back",
           "team": "Kansas City Chiefs",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         }
       ],
       "thirdConfidence": "pass",
@@ -1096,7 +1195,24 @@
       ],
       "thirdReturn": null,
       "thirdSpreadReturn": null,
-      "time": "1:00 PM ET"
+      "time": "1:00 PM ET",
+      "altTrendCorrect": null,
+      "altTrendReturn": null,
+      "altTrendCover": null,
+      "altTrendSpreadReturn": null,
+      "altBlowoutCorrect": null,
+      "altBlowoutReturn": null,
+      "altBlowoutCover": null,
+      "altBlowoutSpreadReturn": null,
+      "final": true,
+      "gradedFields": [
+        "altCorrect",
+        "altCover",
+        "altReturn",
+        "altSpreadReturn",
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altBlowoutCheck": "Both teams lost their last game (New Orleans by 13, Carolina by 13) \u2014 check does not apply to either team.",
@@ -1121,12 +1237,12 @@
       "awayPDpg": -4.98,
       "awayQB": "Spencer Rattler",
       "awayQBRating": 78.8,
-      "awayScore": null,
+      "awayScore": 35.0,
       "awaySpread": 5.5,
       "awaySpreadOdds": -103,
       "awayYPP": 16.13,
       "confidence": "toss-up",
-      "correct": null,
+      "correct": true,
       "gameTotal": 45.5,
       "gameTotalOverOdds": -101,
       "gameTotalUnderOdds": -119,
@@ -1135,7 +1251,7 @@
       "homePDpg": -2.45,
       "homeQB": "Bryce Young",
       "homeQBRating": 94.7,
-      "homeScore": null,
+      "homeScore": 52.0,
       "homeSpread": -5.5,
       "homeSpreadOdds": -116,
       "homeYPP": 74.19,
@@ -1178,9 +1294,9 @@
       },
       "offGap": 58.06,
       "pick": "Carolina Panthers",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": true,
+      "pickReturn": 38.91,
+      "pickSpreadReturn": 86.21,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -1295,7 +1411,24 @@
       ],
       "thirdReturn": null,
       "thirdSpreadReturn": null,
-      "time": "1:00 PM ET"
+      "time": "1:00 PM ET",
+      "altTrendCorrect": null,
+      "altTrendReturn": null,
+      "altTrendCover": null,
+      "altTrendSpreadReturn": null,
+      "altBlowoutCorrect": null,
+      "altBlowoutReturn": null,
+      "altBlowoutCover": null,
+      "altBlowoutSpreadReturn": null,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickCover",
+        "pickReturn",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altBlowoutCheck": "Neither team's last game was a win by 17+ points (Tampa Bay won by 8, Baltimore lost in OT) \u2014 check does not apply to either team.",
@@ -1320,7 +1453,7 @@
       "awayPDpg": -0.75,
       "awayQB": "Baker Mayfield",
       "awayQBRating": 80.1,
-      "awayScore": null,
+      "awayScore": 33.0,
       "awaySpread": 2.5,
       "awaySpreadOdds": -115,
       "awayYPP": 25.81,
@@ -1334,7 +1467,7 @@
       "homePDpg": -1.53,
       "homeQB": "Jacoby Brissett",
       "homeQBRating": 80.9,
-      "homeScore": null,
+      "homeScore": 32.0,
       "homeSpread": -2.5,
       "homeSpreadOdds": -105,
       "homeYPP": 77.42,
@@ -1464,7 +1597,8 @@
           "says": "fade",
           "team": "Baltimore Ravens",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         }
       ],
       "thirdConfidence": "lean",
@@ -1487,7 +1621,24 @@
       ],
       "thirdReturn": null,
       "thirdSpreadReturn": null,
-      "time": "1:00 PM ET"
+      "time": "1:00 PM ET",
+      "altTrendCorrect": true,
+      "altTrendReturn": 115.0,
+      "altTrendCover": true,
+      "altTrendSpreadReturn": 86.96,
+      "altBlowoutCorrect": null,
+      "altBlowoutReturn": null,
+      "altBlowoutCover": null,
+      "altBlowoutSpreadReturn": null,
+      "final": true,
+      "gradedFields": [
+        "altTrendCorrect",
+        "altTrendCover",
+        "altTrendReturn",
+        "altTrendSpreadReturn",
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altBlowoutCheck": "Neither team won its last game by 17+ points (Tennessee by 7, Detroit by 8) \u2014 check does not apply to either team.",
@@ -1512,7 +1663,7 @@
       "awayPDpg": -10,
       "awayQB": "Cam Ward",
       "awayQBRating": 89.6,
-      "awayScore": null,
+      "awayScore": 24.0,
       "awaySpread": 10,
       "awaySpreadOdds": -112,
       "awayYPP": 35.48,
@@ -1526,7 +1677,7 @@
       "homePDpg": 5,
       "homeQB": "Jared Goff",
       "homeQBRating": 106.3,
-      "homeScore": null,
+      "homeScore": 31.0,
       "homeSpread": -10,
       "homeSpreadOdds": -107,
       "homeYPP": 93.55,
@@ -1569,9 +1720,9 @@
       },
       "offGap": 58.06,
       "pick": "Detroit Lions",
-      "pickCover": null,
+      "pickCover": false,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": -100.0,
       "statLines": [
         "PD/g -10.0 vs +5.0",
         "YPP pctile 35.5 vs 93.6 (58.1-pt gap)",
@@ -1597,7 +1748,22 @@
       ],
       "thirdReturn": null,
       "thirdSpreadReturn": null,
-      "time": "1:00 PM ET"
+      "time": "1:00 PM ET",
+      "altTrendCorrect": null,
+      "altTrendReturn": null,
+      "altTrendCover": null,
+      "altTrendSpreadReturn": null,
+      "altBlowoutCorrect": null,
+      "altBlowoutReturn": null,
+      "altBlowoutCover": null,
+      "altBlowoutSpreadReturn": null,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altBlowoutCheck": "Las Vegas won its last game by only 3 points (not 17+) \u2014 check does not apply to either team.",

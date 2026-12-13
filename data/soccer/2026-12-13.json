@@ -265,7 +265,7 @@
       "awayGK": "Senne Lammens",
       "awayKeeperSavePct": null,
       "awayMoneyline": -83,
-      "awayScore": null,
+      "awayScore": 1.0,
       "awayStriker": "Matheus Cunha",
       "awayXGpg": 0.1,
       "competition": "Premier League",
@@ -278,7 +278,7 @@
       "homeGK": "Dean Henderson",
       "homeKeeperSavePct": null,
       "homeMoneyline": 240,
-      "homeScore": null,
+      "homeScore": 2.0,
       "homeStriker": "Jean-Philippe Mateta",
       "homeXGpg": 0.04,
       "pick": null,
@@ -319,7 +319,12 @@
           ]
         },
         "checked": "2026-12-13T18:49:44+00:00"
-      }
+      },
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "Home 2 \u2013 Draw 0 \u2013 Away 3",
