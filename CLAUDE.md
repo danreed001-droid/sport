@@ -1197,6 +1197,19 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   nickname; `LIVE_ALIAS`). Every 30 s while a game is live and the page is in view, else every
   2 minutes; only due sports are fetched again (open tab, live or starting soon, today's slate
   sports), all every 10 minutes. Display only: grading still comes from the scoring run.
+  Who has the ball and the drive (2026-12-13, the user's ask): football uses ESPN's
+  `situation.possession`, basketball reads it off the last play (`liveBBPoss`: rebound /
+  timeout -> that team; basket, last free throw, turnover, foul -> the other; a miss or
+  stoppage -> nobody); the team with the ball gets a tinted row and a ball icon (`LV_BALL` /
+  `LV_BB`), basketball tiles add the last play. NFL/CFB draw the field (`liveField`: away goal
+  line left, home right, end zones in team colors, first-down line, red zone, an arrow from the
+  drive's start -- `lastPlay.drive.start.text`, only when the last play was the offense's -- to
+  the ball; ESPN spots like "KC 30" are read against the offense's abbreviation): a small bar
+  and "Drive 53 yds · 11 plays" on the tile (`compact`), the full field with end-zone labels
+  and the drive's plays, yards, time and start on the card's live line. Tiles of slate games
+  are links (`href="#g-<id>"`, `liveGo`), and a league hidden by the Leagues filter is shown for
+  the jump; other games link to ESPN. A floating "N live" / "Live scores" button (`#tolive`,
+  above back-to-top, which is now instant) jumps back to the section once it's off screen.
 - `site/index.html` builds its text inside single-quoted JavaScript strings:
   escape apostrophes (`\'`). `scripts/check_site_js.py` syntax-checks every
   built page in pages.yml and stops the deploy on an error, so a broken page
