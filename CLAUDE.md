@@ -1409,6 +1409,17 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   over bets on all these games 47.8%, revenge alone 52.0%, so it's mostly college rematches
   favoring the team that lost, with the money on the other side. Money on the revenge team
   itself 576-572. NFL (378): tiny, 55-50. Nothing added.
+  Hot underdog (2026-12-13, the user's ask: won its last 2 / last 4 by double digits, now an
+  underdog, no major injuries; scratchpad bigs/hotdog.py, NBA 13,482 team-games, 2018-19 and
+  2021-22 to 2026-12-06; "healthy" = the top 2 / top 3 scorers by season ppg play, from the
+  box score): won last 2 by 10+ 636-512 (55.4%) at any line, as a favorite 454-361, as an
+  underdog 182-151 (54.7%), underdog with the top 3 playing 98-72 (57.6%, p=0.05), with a
+  top-2 scorer out 72-57 -- injuries don't change it. Most of it is losing-record teams (rule
+  51's spot: 114-60 at any line, underdog + healthy 31-15); .500-or-better teams 522-452 any
+  line, as an underdog 119-113, healthy underdog 67-57. More wins fade it: last 3 by 10+
+  242-208 (underdog 57-52, healthy 29-29), last 4 by 10+ 93-100 (underdog 21-19), won last 4
+  any margin as a healthy underdog 77-80. Margin: last 2 by 5+ 51.9%, 10+ 55.4%, 15+ 55.5%,
+  20+ 52.6%. Nothing added (rule 51 already plays it).
   "The numbers say under" (CFB, key `model_under`, 2026-12-06, the user's ask
   after the Poisson study): the first TOTALS storyline. A points-based Poisson
   model of this season's FBS scoring (`poisson_total` in cfb_storylines.py,
