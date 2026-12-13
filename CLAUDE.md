@@ -1396,6 +1396,19 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   4-1 (11-14 Heat, 11-18 Jazz, 11-25 Rockets, 11-29 Magic hit; 11-28 Hornets miss).
   Same study: money % 5/7/10+ over bet % (Action Network, NBA 2023-24 on, NCAAB
   2024-25 on, NFL 2023 on) was 49-53% ATS everywhere; nothing added.
+  Money over bets + revenge (2026-12-13, the user's ask: money % well over bet % on a team
+  that lost its last meeting with tonight's opponent; scratchpad mvb/rev.py, the same Action
+  Network splits, meetings within 400 days from the same feed). NBA (3,897 games): money 7+
+  over bets and lost the last meeting 415-375 (52.5%; not revenge 331-328), 15+ 173-135 but
+  2023-24 131-99 and 42-36 since (2023-24's feed has far more big gaps); lost that meeting by
+  10+ 228-177 (56.3%, p=0.01; 2024-25 36-48), by 1-9 187-198; lost it by 10+ at home 109-73
+  (59.9%, every season positive) -- one of ~35 cuts, found after looking. Revenge alone
+  1,977-1,920. NCAAB (5,528): the money side goes the WRONG way -- money 7+ over bets on the
+  team that WON the last meeting 639-754 (45.9%), and the revenge team the money is against
+  covers 754-639 (54.1%, p<0.01, 2024-25 186-145, 2025-26 487-425, 2026-27 81-69); money 7+
+  over bets on all these games 47.8%, revenge alone 52.0%, so it's mostly college rematches
+  favoring the team that lost, with the money on the other side. Money on the revenge team
+  itself 576-572. NFL (378): tiny, 55-50. Nothing added.
   "The numbers say under" (CFB, key `model_under`, 2026-12-06, the user's ask
   after the Poisson study): the first TOTALS storyline. A points-based Poisson
   model of this season's FBS scoring (`poisson_total` in cfb_storylines.py,
