@@ -1349,6 +1349,16 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   With the team forcing 15+ / 16+ turnovers a game, the opponent committing 15+, or a season
   turnover gap of 3+ / 5+: 46-53% in every combination. In the game the short-handed side
   commits about 0.3 more turnovers than expected (top two out +0.7). Priced; nothing added.
+  Missing wings + 3-point defense gap (2026-12-13, the user's follow-up; scratchpad
+  bigs/wings.py; 13,482 team-games, 2018-19 and 2021-22 to 2026-12-06; wing = 6'5" to 6'9",
+  15+ minutes a game; who sits from the box score): back the team whose opponent is missing
+  wings -- top wing out 1,067-1,088 (49.5%; newly out 380-404), top two out 243-224 (52.0%),
+  25+ / 40+ / 60+ wing minutes a game sitting 49.6% / 49.8% / 51.1%. With the team making or
+  taking more 3s than the league, the opponent allowing more 3s (made or %), or the expected
+  3PM gap between the teams: 43-54% in every combination; the best cell, opponent allowing 2+
+  3PM over the league with its top wing out, 29-18 (p=0.11, one of ~30). In the game the
+  opponent missing wings gives up 0.2-0.6 more 3PM than expected (60+ wing minutes out +0.5
+  3PM margin, about 1.5 points). Priced; nothing added.
   Other sports checked the same day: NFL and MLB skip neutral games outright; CFB and
   NCAAB treat a neutral site as its own `site` (ESPN's flag), so their road/home stories
   can't fire there (42 NCAAB and 3 CFB neutral games with storylines: none home/road);
