@@ -1435,6 +1435,13 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   p=0.05; 2022-23 4-4); .600+ and covering on a back-to-back with any health or travel 107-139 (43.5%,
   p=0.04; 2022-23 16-14, 2025-26 25-25). One of ~14 cuts and rule 56 / 63 territory (fading a winning team
   on a back-to-back). Nothing added.
+  Steady rhythm (the user's clarification: the same interval between every game, e.g. every other day;
+  bigs/groove3.py, groove4.py): in practice that's 1 day off each time (3 straight games on 2 days off
+  happened 30 times in all). Any team on the same rest for its last 3 / 4 / 5 / 6 games (tonight included)
+  50.6% / 51.4% / 50.5% / 50.1%. The groove team on it 53-58 / 34-34 / 15-19 / 6-9; .600+ and covering
+  144-156 / 86-89 / 42-51 / 18-30; .600+ and healthy 257-299 / 156-170 / 84-98 / 41-67 (38.0%, p=0.01,
+  every season negative but tiny ones, one of ~30 cuts). A steady schedule does nothing; good healthy
+  teams keep sliding under 50%. Nothing added.
   "The numbers say under" (CFB, key `model_under`, 2026-12-06, the user's ask
   after the Poisson study): the first TOTALS storyline. A points-based Poisson
   model of this season's FBS scoring (`poisson_total` in cfb_storylines.py,
