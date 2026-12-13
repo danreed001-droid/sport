@@ -508,7 +508,7 @@
       "awayMoneyline": -111,
       "awayNetRtg": -8.55,
       "awayPDpg": -8.1,
-      "awayScore": null,
+      "awayScore": 96.0,
       "awaySpread": -1.5,
       "awaySpreadOdds": -110,
       "confidence": "skip",
@@ -520,7 +520,7 @@
       "homeMoneyline": -109,
       "homeNetRtg": -5.99,
       "homePDpg": -6,
-      "homeScore": null,
+      "homeScore": 90.0,
       "homeSpread": 1.5,
       "homeSpreadOdds": -110,
       "injuries": {
@@ -594,11 +594,17 @@
           "record": "421-360",
           "says": "fade",
           "team": "Washington Wizards",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         }
       ],
       "time": "7:00 PM ET",
-      "totalsLine": 216.5
+      "totalsLine": 216.5,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "0-2",
@@ -623,7 +629,7 @@
       "awayMoneyline": 125,
       "awayNetRtg": -1.51,
       "awayPDpg": -1.6,
-      "awayScore": null,
+      "awayScore": 118.0,
       "awaySpread": 3.5,
       "awaySpreadOdds": -110,
       "confidence": "skip",
@@ -635,7 +641,7 @@
       "homeMoneyline": -150,
       "homeNetRtg": 0.68,
       "homePDpg": 0.9,
-      "homeScore": null,
+      "homeScore": 100.0,
       "homeSpread": -3.5,
       "homeSpreadOdds": -110,
       "injuries": {
@@ -817,7 +823,8 @@
           "record": "163-145",
           "says": "back",
           "team": "Philadelphia 76ers",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         },
         {
           "against": false,
@@ -831,7 +838,8 @@
           "record": "66-54",
           "says": "back",
           "team": "Philadelphia 76ers",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         }
       ],
       "time": "7:30 PM ET",
@@ -845,6 +853,23 @@
           "name": "Under when a team lost at home to a worse-record team and now plays on the road vs. a better-record team (on trial)",
           "backtest": "62.2% unders, 107-65 (2018-19 and 2021-22 to now; 2019-20 and 2020-21 left out); unseen when found, 2018-19 + 2021-22: 38-30"
         }
+      ],
+      "statsCorrect": true,
+      "statsReturn": 105.0,
+      "statsCover": true,
+      "statsSpreadReturn": 92.59,
+      "totalsCorrect": false,
+      "totalsReturn": -100.0,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "statsCorrect",
+        "statsCover",
+        "statsReturn",
+        "statsSpreadReturn",
+        "totalsCorrect",
+        "totalsReturn"
       ]
     },
     {
@@ -1874,9 +1899,9 @@
       "awaySpreadOdds": -110,
       "confidence": "skip",
       "correct": null,
-      "gameTotal": 226.5,
-      "gameTotalOverOdds": -115,
-      "gameTotalUnderOdds": -105,
+      "gameTotal": 227.5,
+      "gameTotalOverOdds": -110,
+      "gameTotalUnderOdds": -110,
       "home": "Portland Trail Blazers",
       "homeMoneyline": -118,
       "homeNetRtg": 3.94,
@@ -1906,16 +1931,16 @@
         ],
         "total": [
           225.5,
-          226.5
+          227.5
         ],
         "ml": {
           "home": [
             -128.0,
-            -117.0
+            -121.0
           ],
           "away": [
             108.0,
-            -101.0
+            102.0
           ]
         },
         "public": {
@@ -1923,7 +1948,7 @@
           "moneyHome": 51,
           "rlm": null
         },
-        "checked": "2026-12-13T02:54:47+00:00"
+        "checked": "2026-12-13T03:10:42+00:00"
       },
       "netRtgGap": 6.9,
       "pick": null,
@@ -2112,8 +2137,8 @@
         "awaySpread": 1.5,
         "homeSpreadOdds": -108,
         "awaySpreadOdds": -112,
-        "homeMoneyline": -117,
-        "awayMoneyline": -101
+        "homeMoneyline": -121,
+        "awayMoneyline": 102
       },
       "statsRules": [
         {
@@ -2147,7 +2172,7 @@
         }
       ],
       "time": "10:00 PM ET",
-      "totalsLine": 226.5
+      "totalsLine": 227.5
     }
   ]
 }
