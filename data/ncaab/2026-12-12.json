@@ -923,7 +923,7 @@
       "awayMoneyline": 1920,
       "awayPDpg": 4.3,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 57.0,
       "awaySpread": 22.5,
       "awaySpreadOdds": -111,
       "confidence": "solid",
@@ -935,7 +935,7 @@
       "homeMoneyline": -4000,
       "homePDpg": 14.7,
       "homeRank": 19,
-      "homeScore": null,
+      "homeScore": 98.0,
       "homeSpread": -22.5,
       "homeSpreadOdds": -109,
       "lineMove": {
@@ -961,9 +961,9 @@
       },
       "offGap": 35.71,
       "pick": "BYU Cougars",
-      "pickCover": null,
+      "pickCover": true,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": 91.74,
       "skipReason": null,
       "skipped": false,
       "statLines": [
@@ -972,7 +972,14 @@
         "Cal State Fullerton 6-3, BYU 8-2",
         "No multi-player injury cluster verified for either side"
       ],
-      "time": "4:30 PM ET"
+      "time": "4:30 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "1-0",
@@ -1150,9 +1157,9 @@
       "awaySpreadOdds": -106,
       "confidence": "skip",
       "correct": null,
-      "gameTotal": 148.5,
-      "gameTotalOverOdds": -105,
-      "gameTotalUnderOdds": -115,
+      "gameTotal": 147.5,
+      "gameTotalOverOdds": -115,
+      "gameTotalUnderOdds": -105,
       "home": "UConn Huskies",
       "homeMoneyline": -169,
       "homePDpg": 17.1,
@@ -1163,11 +1170,11 @@
       "lineMove": {
         "spread": [
           1.5,
-          -4.5
+          -5.5
         ],
         "total": [
           149.5,
-          148.5
+          147.5
         ],
         "ml": {
           "home": [
@@ -1179,7 +1186,7 @@
             177.0
           ]
         },
-        "checked": "2026-12-12T23:27:49+00:00"
+        "checked": "2026-12-13T00:23:31+00:00"
       },
       "offGap": 3.57,
       "pick": null,
@@ -1212,16 +1219,16 @@
         },
         {
           "weight": 1,
-          "live": "10-13",
+          "live": "11-13",
           "key": "nonconf_road",
           "name": "Non-conference road trip",
           "team": "Kansas Jayhawks",
           "says": "fade",
           "fact": "#5 Kansas plays a non-conference game at UConn.",
-          "record": "210-179",
-          "pct": 54.0,
+          "record": "211-179",
+          "pct": 54.1,
           "leans": "UConn Huskies",
-          "leanPct": 54.0,
+          "leanPct": 54.1,
           "against": false,
           "unit": "ATS"
         },
@@ -1242,13 +1249,13 @@
         },
         {
           "weight": 1,
-          "live": "28-23",
+          "live": "29-24",
           "key": "last_season_grudge",
           "name": "Last year's grudge",
           "team": "Kansas Jayhawks",
           "says": "back",
           "fact": "Kansas lost to UConn 56-61 last season (2025-12-02).",
-          "record": "1581-1453",
+          "record": "1582-1454",
           "pct": 52.1,
           "leans": "Kansas Jayhawks",
           "leanPct": 52.1,
@@ -1257,16 +1264,16 @@
         },
         {
           "weight": 0.5,
-          "live": "9-8",
+          "live": "10-8",
           "key": "poll_riser",
           "name": "Poll riser",
           "team": "Kansas Jayhawks",
           "says": "fade",
           "fact": "Kansas moved up from #10 to #5 in this week's AP poll.",
-          "record": "244-273",
-          "pct": 47.2,
+          "record": "245-273",
+          "pct": 47.3,
           "leans": "Kansas Jayhawks",
-          "leanPct": 52.8,
+          "leanPct": 52.7,
           "against": true,
           "unit": "ATS"
         }
