@@ -658,17 +658,21 @@ def neutral_of(sport, date_str, away, home):
 _SOC_POSS = {}
 
 
-def soccer_poss(date_str, away, home):
-    """Possession by 5 minutes for a finished soccer slate match (the user's ask, 2026-12-13),
-    from data/raw/soccer_possession.json (archive_soccer_possession.py), turned round to the
-    slate's away / home when ESPN lists the match the other way. None when not saved."""
-    if "d" not in _SOC_POSS:
+POSS_FILES = {"soccer": "soccer_possession.json", "nfl": "nfl_possession.json"}
+
+
+def soccer_poss(date_str, away, home, sport="soccer"):
+    """Possession by 5 minutes for a finished slate game (the user's ask, 2026-12-13): soccer
+    from data/raw/soccer_possession.json (archive_soccer_possession.py), NFL time of possession
+    from data/raw/nfl_possession.json (archive_nfl_possession.py), turned round to the slate's
+    away / home when ESPN lists the game the other way. None when not saved."""
+    if sport not in _SOC_POSS:
         try:
-            with open(os.path.join(store.REPO_ROOT, "data", "raw", "soccer_possession.json"), encoding="utf-8") as f:
-                _SOC_POSS["d"] = json.load(f)
+            with open(os.path.join(store.REPO_ROOT, "data", "raw", POSS_FILES[sport]), encoding="utf-8") as f:
+                _SOC_POSS[sport] = json.load(f)
         except (OSError, ValueError):
-            _SOC_POSS["d"] = {}
-    have = _SOC_POSS["d"]
+            _SOC_POSS[sport] = {}
+    have = _SOC_POSS[sport]
     if not have or not away or not home:
         return None
     from datetime import date as _date, timedelta as _td
@@ -678,7 +682,7 @@ def soccer_poss(date_str, away, home):
         return None
     days = {(d0 + _td(days=k)).isoformat() for k in (-1, 0, 1)}
     best, fit, swap = None, 0, False
-    for d, rows in _sched_rows("soccer"):
+    for d, rows in _sched_rows(sport):
         if d not in days:
             continue
         for r in rows:
@@ -1435,8 +1439,8 @@ def slate_payload(all_docs, mypicks, slate_date, with_rosters=True):
                 if venue is not None or g.get("neutral"):
                     row["neutral"] = True
                     row["venue"] = venue or None
-                if sport == "soccer" and row["final"]:
-                    pz = soccer_poss(date_str, g.get("away"), g.get("home"))
+                if sport in POSS_FILES and row["final"]:
+                    pz = soccer_poss(date_str, g.get("away"), g.get("home"), sport)
                     if pz:
                         row["poss"] = pz
                 if row["final"]:

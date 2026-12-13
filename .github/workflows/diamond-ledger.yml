@@ -166,6 +166,10 @@ jobs:
         continue-on-error: true
         run: python scripts/archive_soccer_possession.py
 
+      - name: Save NFL time of possession by 5 minutes (finished games' chart)
+        continue-on-error: true
+        run: python scripts/archive_nfl_possession.py
+
       - name: Save college player box scores (NCAAB/CFB matchup by position)
         continue-on-error: true
         run: python scripts/archive_college_player_box.py

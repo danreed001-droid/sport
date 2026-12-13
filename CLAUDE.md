@@ -1240,6 +1240,20 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   `soccer_poss` puts it on finished soccer payload games as `poss`, turned round to the
   slate's away / home; the card draws it at the top of its details (`socPossSaved`, same
   `socPossSvg` as the live chart), past slates included.
+  NFL time of possession by 5 minutes (the user's ask the same day): real time of possession,
+  not a stand-in -- ESPN's drive chart (each drive's team, start quarter and clock, time
+  elapsed) spread over twelve 5-minute windows of the game clock (Q1 15:00-10:00 ... Q4
+  5:00-0:00) plus one OT column; the drives add up to the box score's time of possession
+  (12-07 Cowboys @ Seahawks 28:36 / 31:24 exactly). Scoring plays marked TD / FG / SF.
+  `scripts/archive_nfl_possession.py` (scoring run, after the soccer one; every finished game
+  this season, 150 a run) -> `data/raw/nfl_possession.json` ({event id: {a, h: seconds per
+  window, t, c, g [[window, a|h, "Q1 13:32", text, type, label]]}}; backfilled 194 games, 165
+  KB); `soccer_poss(..., sport)` in build_site.py (`POSS_FILES`) puts it on finished NFL cards;
+  live NFL cards read the game's summary every 2 minutes (`nflPlays`, `nflDriveBins`, the
+  current drive included). One drawing function for both sports, `possSvg(bins, goals, ta, th,
+  cfg)` with `SOC_CFG` / `NFL_CFG` (columns, gaps, axis, faded-under, labels); its width is
+  capped at 1.55x the chart's own units so the 13-column NFL chart doesn't blow up on desktop,
+  and a label past the last column widens the chart instead of being cut off.
 - `site/index.html` builds its text inside single-quoted JavaScript strings:
   escape apostrophes (`\'`). `scripts/check_site_js.py` syntax-checks every
   built page in pages.yml and stops the deploy on an error, so a broken page
