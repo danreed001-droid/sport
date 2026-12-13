@@ -260,18 +260,18 @@
         "ml": {
           "home": [
             -118.0,
-            -170.0
+            -167.0
           ],
           "away": [
             -102.0,
-            143.0
+            142.0
           ]
         },
-        "checked": "2026-12-13T10:30:05+00:00"
+        "checked": "2026-12-13T12:20:09+00:00"
       },
       "gameTotal": 36.5,
-      "gameTotalOverOdds": -104,
-      "gameTotalUnderOdds": -116
+      "gameTotalOverOdds": -111,
+      "gameTotalUnderOdds": -108
     },
     {
       "espnId": "401873117",
@@ -293,11 +293,11 @@
           "4240920": "out"
         },
         "home": {
+          "4429795": "questionable",
           "4036507": "injured reserve",
           "4373825": "injured reserve",
           "4361529": "questionable",
-          "2580216": "questionable",
-          "4361861": "out"
+          "2580216": "questionable"
         }
       },
       "lineMove": {
@@ -312,18 +312,57 @@
         "ml": {
           "home": [
             -355.0,
-            -547.0
+            -556.0
           ],
           "away": [
             280.0,
-            413.0
+            418.0
           ]
         },
-        "checked": "2026-12-13T11:24:48+00:00"
+        "checked": "2026-12-13T12:20:09+00:00"
       },
       "gameTotal": 53.5,
       "gameTotalOverOdds": -114,
-      "gameTotalUnderOdds": -105
+      "gameTotalUnderOdds": -105,
+      "starterOut": {
+        "checked": "2026-12-13T12:20:09+00:00",
+        "line": {
+          "open": -7.5,
+          "now": -9.5
+        },
+        "away": [],
+        "home": [
+          {
+            "player": "Jahmyr Gibbs",
+            "pos": "RB",
+            "status": "Questionable",
+            "out": false,
+            "lastGame": true,
+            "missed": 0,
+            "avg": [
+              12,
+              21.7,
+              111.4,
+              4.6,
+              45.2
+            ],
+            "gainers": [
+              {
+                "player": "Sione Vaki",
+                "pos": "RB",
+                "with": [
+                  12,
+                  4.3,
+                  19.2,
+                  1.0,
+                  7.3
+                ],
+                "without": null
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "espnId": "401873111",
@@ -908,14 +947,14 @@
         "ml": {
           "home": [
             -142.0,
-            -257.0
+            -258.0
           ],
           "away": [
             120.0,
             212.0
           ]
         },
-        "checked": "2026-12-13T05:01:48+00:00"
+        "checked": "2026-12-13T12:20:10+00:00"
       },
       "gameTotal": 45.5,
       "gameTotalOverOdds": -111,
@@ -1483,11 +1522,11 @@
           "4685347": "injured reserve"
         },
         "home": {
+          "4047365": "questionable",
           "4428037": "questionable",
           "4259762": "questionable",
           "4426411": "questionable",
-          "4242390": "questionable",
-          "4683059": "injured reserve"
+          "4242390": "questionable"
         }
       },
       "lineMove": {
@@ -1513,7 +1552,88 @@
       },
       "gameTotal": 50.5,
       "gameTotalOverOdds": -113,
-      "gameTotalUnderOdds": -106
+      "gameTotalUnderOdds": -106,
+      "starterOut": {
+        "checked": "2026-12-13T12:20:09+00:00",
+        "line": {
+          "open": -1.5,
+          "now": 2.5
+        },
+        "away": [],
+        "home": [
+          {
+            "player": "Josh Jacobs",
+            "pos": "RB",
+            "status": "Questionable",
+            "out": false,
+            "lastGame": true,
+            "missed": 0,
+            "avg": [
+              4,
+              13.5,
+              37.2,
+              3.5,
+              19.0
+            ],
+            "gainers": [
+              {
+                "player": "Pierre Strong Jr.",
+                "pos": "RB",
+                "with": [
+                  2,
+                  4.5,
+                  12.0,
+                  1.0,
+                  5.5
+                ],
+                "without": [
+                  2,
+                  8.0,
+                  17.5,
+                  4.0,
+                  25.0
+                ]
+              },
+              {
+                "player": "MarShawn Lloyd",
+                "pos": "RB",
+                "with": [
+                  2,
+                  4.5,
+                  13.5,
+                  1.5,
+                  12.0
+                ],
+                "without": [
+                  8,
+                  6.6,
+                  18.1,
+                  1.8,
+                  10.9
+                ]
+              },
+              {
+                "player": "Chris Brooks",
+                "pos": "RB",
+                "with": [
+                  1,
+                  2.0,
+                  7.0,
+                  1.0,
+                  29.0
+                ],
+                "without": [
+                  6,
+                  3.0,
+                  12.5,
+                  1.3,
+                  8.0
+                ]
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }
