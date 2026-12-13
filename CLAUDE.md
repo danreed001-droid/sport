@@ -1442,6 +1442,10 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   144-156 / 86-89 / 42-51 / 18-30; .600+ and healthy 257-299 / 156-170 / 84-98 / 41-67 (38.0%, p=0.01,
   every season negative but tiny ones, one of ~30 cuts). A steady schedule does nothing; good healthy
   teams keep sliding under 50%. Nothing added.
+  On the road (the user's follow-up; bigs/groove5.py): the groove team on the road 89-99; road with its last
+  3 on the same rest 22-22; game 3+ of a road trip with steady rest the whole way 11-4 (15 games, p=0.07);
+  the wider .600+ and healthy version of that 35-37, .600+ and covering 22-18, any team 214-221. The 11-4 is
+  a tiny slice that the wider versions don't back up. Nothing added.
   "The numbers say under" (CFB, key `model_under`, 2026-12-06, the user's ask
   after the Poisson study): the first TOTALS storyline. A points-based Poisson
   model of this season's FBS scoring (`poisson_total` in cfb_storylines.py,
