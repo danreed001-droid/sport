@@ -1296,6 +1296,20 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   less 10-17, 24:00 53-65, 25:00 94-109, 26:00 148-169 (46-47%, p 0.2-0.6; any win 49.8%);
   after a loss with 23:00 or less 207-195. Slightly fadeable, never significant; 2026 so far 1-1
   (25:00 or less 4-3). Nothing added.
+  CFB possession test (2026-12-13, the user's ask: "test CFB possession trends with scenarios and
+  combis"; scratchpad cfbposs/): cfbfastR play-by-play drives (sportsdataverse-data releases,
+  `cfbfastR_cfb_pbp`; ESPN game ids) 2015-2025 without 2020, regular season, FBS vs FBS, the same
+  5-minute windows (regulation, drives clipped at the half), ESPN core-odds closes; 12,586 team-games
+  with a next game within 16 days. ATS: nothing -- fifths of every fact 48-52% (0 cells at p<0.05 vs
+  1.3 by a game-level shuffle), pairs with 22 situations (home / road / neutral, favorite / dog by
+  7 / 14, within 3, won / lost / by 14+, covered, short week, off a bye, opponent won / lost, weeks
+  1-4 / 9+) 1 vs 0.6, triples 183 vs 186; NFL's steady-control fade 297-259 (2015-19 163-165), at its
+  exact cuts 520-493; won with 23 min or less 132-118 for the team. Totals: a team that had the ball
+  a lot (top-fifth share, 56.9%+) -> its next game under 1,185-1,055 (52.9%, base 51.2%; halves
+  53.5 / 52.3; 2026 98-84), the bottom fifth leans over; pairs 7 vs 1.5 by chance (p=0.02, each
+  mirrored once), triples 342 vs 240 (p=0.08). Best: top-fifth share and now a 14+ underdog, under
+  181-128 (58.6%), but by share 50%+ 56.4 / 55%+ 58.9 / 60%+ 54.4%, 2016 13-23, 2026 10-8; both
+  teams under ~45% of the ball last game -> over 53.9% (2026 53-52). Nothing added.
 - `site/index.html` builds its text inside single-quoted JavaScript strings:
   escape apostrophes (`\'`). `scripts/check_site_js.py` syntax-checks every
   built page in pages.yml and stops the deploy on an error, so a broken page
