@@ -1341,6 +1341,14 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   sitting 335-286 (p=0.05), 13+ 50.9%, 2026-27 20-23. About 45 cuts, so ~2 at p<0.05 by luck.
   It barely shows on the glass either: with the opponent's top rebounder out a team gets
   0.25 more offensive rebounds than expected (+0.6 margin). Priced; nothing added.
+  Missing guards + turnover gap (2026-12-13, the user's follow-up; scratchpad bigs/guards.py;
+  the scout files, 2024-25 to 2026-12-11, 4,778 team-games: older seasons have no saved player
+  assists or team turnovers): back the team whose opponent is missing ball handlers -- top
+  assist man out 435-460 (48.6%; newly out 158-181), top two out 115-92 (55.6%, p=0.11),
+  8+ / 10+ assists a game sitting 50.3% / 49.6%, 50+ guard minutes (6'5" and under) 49.5%.
+  With the team forcing 15+ / 16+ turnovers a game, the opponent committing 15+, or a season
+  turnover gap of 3+ / 5+: 46-53% in every combination. In the game the short-handed side
+  commits about 0.3 more turnovers than expected (top two out +0.7). Priced; nothing added.
   Other sports checked the same day: NFL and MLB skip neutral games outright; CFB and
   NCAAB treat a neutral site as its own `site` (ESPN's flag), so their road/home stories
   can't fire there (42 NCAAB and 3 CFB neutral games with storylines: none home/road);
