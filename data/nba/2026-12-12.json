@@ -1089,7 +1089,7 @@
       "awayMoneyline": 112,
       "awayNetRtg": 3.77,
       "awayPDpg": 3.3,
-      "awayScore": null,
+      "awayScore": 98.0,
       "awaySpread": 2.5,
       "awaySpreadOdds": -110,
       "confidence": "skip",
@@ -1101,7 +1101,7 @@
       "homeMoneyline": -134,
       "homeNetRtg": 2.36,
       "homePDpg": 2.3,
-      "homeScore": null,
+      "homeScore": 104.0,
       "homeSpread": -2.5,
       "homeSpreadOdds": -110,
       "injuries": {
@@ -1250,7 +1250,12 @@
       },
       "statsSpread": -1.5,
       "time": "8:30 PM ET",
-      "totalsLine": 220.5
+      "totalsLine": 220.5,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "0-2",
@@ -1275,11 +1280,11 @@
       "awayMoneyline": -126,
       "awayNetRtg": 8.78,
       "awayPDpg": 8.8,
-      "awayScore": null,
+      "awayScore": 131.0,
       "awaySpread": -1.5,
       "awaySpreadOdds": -110,
       "confidence": "solid",
-      "correct": null,
+      "correct": true,
       "gameTotal": 214.5,
       "gameTotalOverOdds": -110,
       "gameTotalUnderOdds": -110,
@@ -1287,7 +1292,7 @@
       "homeMoneyline": 105,
       "homeNetRtg": -2.8,
       "homePDpg": -2.5,
-      "homeScore": null,
+      "homeScore": 119.0,
       "homeSpread": 1.5,
       "homeSpreadOdds": -110,
       "injuries": {
@@ -1331,9 +1336,9 @@
       },
       "netRtgGap": 55.17,
       "pick": "Minnesota Timberwolves",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": true,
+      "pickReturn": 79.37,
+      "pickSpreadReturn": 90.91,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -1528,7 +1533,24 @@
       ],
       "statsSpread": 1.5,
       "time": "9:00 PM ET",
-      "totalsLine": 214.5
+      "totalsLine": 214.5,
+      "statsCorrect": false,
+      "statsReturn": -100.0,
+      "statsCover": false,
+      "statsSpreadReturn": -100.0,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickCover",
+        "pickReturn",
+        "pickSpreadReturn",
+        "statsCorrect",
+        "statsCover",
+        "statsReturn",
+        "statsSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "3-0",
@@ -1553,7 +1575,7 @@
       "awayMoneyline": -220,
       "awayNetRtg": -1.65,
       "awayPDpg": -1.5,
-      "awayScore": null,
+      "awayScore": 137.0,
       "awaySpread": -5.5,
       "awaySpreadOdds": -110,
       "confidence": "skip",
@@ -1565,7 +1587,7 @@
       "homeMoneyline": 180,
       "homeNetRtg": -5.04,
       "homePDpg": -5,
-      "homeScore": null,
+      "homeScore": 123.0,
       "homeSpread": 5.5,
       "homeSpreadOdds": -110,
       "injuries": {
@@ -1832,7 +1854,8 @@
           "pct": 58.7,
           "leans": "Denver Nuggets",
           "leanPct": 58.7,
-          "against": false
+          "against": false,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -1846,7 +1869,8 @@
           "pct": 53.6,
           "leans": "Utah Jazz",
           "leanPct": 53.6,
-          "against": false
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -1860,7 +1884,8 @@
           "pct": 60.2,
           "leans": "Denver Nuggets",
           "leanPct": 60.2,
-          "against": false
+          "against": false,
+          "result": "hit"
         }
       ],
       "time": "9:30 PM ET",
@@ -1874,6 +1899,23 @@
           "name": "Over when the home team's last game, 2-3 days ago, went over its total by 10+ and the road team allowed 130+ in its last game (on trial)",
           "backtest": "64.9% overs, 120-65 (2018-19 and 2021-22 to 2025-26), home team on 1-2 days off (audit 2026-12-06: 19-18 on a back-to-back and 3-7 with 3+ days off, now left out); unseen 2018-19 + 2021-22: 21-14; 2024-25 to 2026-27 so far 54-27"
         }
+      ],
+      "statsCorrect": true,
+      "statsReturn": 46.08,
+      "statsCover": true,
+      "statsSpreadReturn": 86.21,
+      "totalsCorrect": true,
+      "totalsReturn": 90.91,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "statsCorrect",
+        "statsCover",
+        "statsReturn",
+        "statsSpreadReturn",
+        "totalsCorrect",
+        "totalsReturn"
       ]
     },
     {
