@@ -1420,6 +1420,14 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   242-208 (underdog 57-52, healthy 29-29), last 4 by 10+ 93-100 (underdog 21-19), won last 4
   any margin as a healthy underdog 77-80. Margin: last 2 by 5+ 51.9%, 10+ 55.4%, 15+ 55.5%,
   20+ 52.6%. Nothing added (rule 51 already plays it).
+  In a groove (2026-12-13, the user's ask: a winning, healthy team beating the spread, on a regular
+  schedule with no long trips; scratchpad bigs/groove.py, the same 13,482 team-games): .600+ record, top 3
+  scorers playing, 55%+ ATS this season and 3+ of its last 5, 1-2 days off before tonight and each of its
+  last 4 games, under 1,000 miles to tonight and 2,000 in 7 days: 67-74 (47.5%). Built up a piece at a time
+  it only slides: .600+ 48.8%, + healthy 1,078-1,194 (47.4%, p=0.01; the fade is +0.3% ROI after the vig),
+  + covering 46.6%, + regular rest 48.3%, + short travel 47.5%; leaving any piece out 46-49%; home 42-51,
+  favorite 53-63, at home after a home game 32-44. The market prices a good, healthy, rested team fully, if
+  anything a little too high. Nothing added.
   "The numbers say under" (CFB, key `model_under`, 2026-12-06, the user's ask
   after the Poisson study): the first TOTALS storyline. A points-based Poisson
   model of this season's FBS scoring (`poisson_total` in cfb_storylines.py,
