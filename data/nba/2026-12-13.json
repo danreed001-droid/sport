@@ -1350,9 +1350,9 @@
       "awaySpreadOdds": -105,
       "confidence": "solid",
       "correct": null,
-      "gameTotal": 220.5,
-      "gameTotalOverOdds": -110,
-      "gameTotalUnderOdds": -109,
+      "gameTotal": 219.5,
+      "gameTotalOverOdds": -112,
+      "gameTotalUnderOdds": -108,
       "home": "San Antonio Spurs",
       "homeMoneyline": -237,
       "homeNetRtg": 10.87,
@@ -1362,35 +1362,35 @@
       "homeSpreadOdds": -115,
       "injuries": {
         "away": {
-          "4396818": "out",
           "5108024": "out",
-          "6580": "out"
+          "6580": "out",
+          "4396818": "out"
         },
         "home": {
+          "5037871": "out",
           "4066259": "out",
-          "4395723": "out",
-          "5037871": "day-to-day",
           "5104157": "day-to-day",
-          "6440": "out"
+          "6440": "out",
+          "4395723": "out"
         }
       },
       "lineMove": {
         "spread": [
           -7.5,
-          -6.5
+          -8.5
         ],
         "total": [
           221.5,
-          220.5
+          219.5
         ],
         "ml": {
           "home": [
             -260.0,
-            -243.0
+            -333.0
           ],
           "away": [
             214.0,
-            200.0
+            268.0
           ]
         },
         "public": {
@@ -1398,7 +1398,7 @@
           "moneyHome": 57,
           "rlm": null
         },
-        "checked": "2026-12-13T22:36:48+00:00"
+        "checked": "2026-12-13T23:22:30+00:00"
       },
       "netRtgGap": 86.21,
       "pick": "San Antonio Spurs",
@@ -1408,13 +1408,91 @@
       "skipReason": null,
       "skipped": false,
       "starterOut": {
-        "checked": "2026-12-13T20:50:07+00:00",
+        "checked": "2026-12-13T23:22:29+00:00",
         "line": {
           "open": -7.5,
-          "now": -6.5
+          "now": -8.5
         },
         "away": [],
         "home": [
+          {
+            "player": "Dylan Harper",
+            "pos": "PG",
+            "status": "Out",
+            "out": true,
+            "lastGame": true,
+            "missed": 0,
+            "avg": [
+              21,
+              30.1,
+              18.5,
+              4.9,
+              4.4,
+              1.0
+            ],
+            "gainers": [
+              {
+                "player": "Ja'Kobi Gillespie",
+                "pos": "SG",
+                "with": [
+                  2,
+                  2.0,
+                  2.5,
+                  0.0,
+                  0.0,
+                  0.5
+                ],
+                "without": [
+                  3,
+                  8.3,
+                  1.0,
+                  1.0,
+                  1.3,
+                  0.3
+                ]
+              },
+              {
+                "player": "Jordan McLaughlin",
+                "pos": "SG",
+                "with": [
+                  13,
+                  9.1,
+                  3.0,
+                  1.4,
+                  1.2,
+                  0.4
+                ],
+                "without": [
+                  5,
+                  13.2,
+                  2.0,
+                  1.8,
+                  1.4,
+                  0.0
+                ]
+              },
+              {
+                "player": "Stephon Castle",
+                "pos": "PG",
+                "with": [
+                  20,
+                  30.4,
+                  16.1,
+                  5.2,
+                  5.7,
+                  2.2
+                ],
+                "without": [
+                  5,
+                  33.8,
+                  23.0,
+                  6.8,
+                  9.2,
+                  3.6
+                ]
+              }
+            ]
+          },
           {
             "player": "De'Aaron Fox",
             "pos": "PG",
@@ -1570,84 +1648,6 @@
                 ]
               }
             ]
-          },
-          {
-            "player": "Dylan Harper",
-            "pos": "PG",
-            "status": "Day-To-Day",
-            "out": false,
-            "lastGame": true,
-            "missed": 0,
-            "avg": [
-              21,
-              30.1,
-              18.5,
-              4.9,
-              4.4,
-              1.0
-            ],
-            "gainers": [
-              {
-                "player": "Ja'Kobi Gillespie",
-                "pos": "SG",
-                "with": [
-                  2,
-                  2.0,
-                  2.5,
-                  0.0,
-                  0.0,
-                  0.5
-                ],
-                "without": [
-                  3,
-                  8.3,
-                  1.0,
-                  1.0,
-                  1.3,
-                  0.3
-                ]
-              },
-              {
-                "player": "Jordan McLaughlin",
-                "pos": "SG",
-                "with": [
-                  13,
-                  9.1,
-                  3.0,
-                  1.4,
-                  1.2,
-                  0.4
-                ],
-                "without": [
-                  5,
-                  13.2,
-                  2.0,
-                  1.8,
-                  1.4,
-                  0.0
-                ]
-              },
-              {
-                "player": "Stephon Castle",
-                "pos": "PG",
-                "with": [
-                  20,
-                  30.4,
-                  16.1,
-                  5.2,
-                  5.7,
-                  2.2
-                ],
-                "without": [
-                  5,
-                  33.8,
-                  23.0,
-                  6.8,
-                  9.2,
-                  3.6
-                ]
-              }
-            ]
           }
         ]
       },
@@ -1657,14 +1657,14 @@
         "Clippers missing Bradley Beal, Jordan Miller (out), Yanic Konan Niederhauser (game-time decision); Spurs missing De'Aaron Fox, Keldon Johnson, Jayden Quaintance (out), plus Victor Wembanyama, Dylan Harper, Tobias Harris all game-time decisions"
       ],
       "statsLine": {
-        "homeSpread": -6.5,
-        "awaySpread": 6.5,
-        "homeSpreadOdds": -104,
-        "awaySpreadOdds": -117,
-        "homeMoneyline": -243,
-        "awayMoneyline": 200
+        "homeSpread": -8.5,
+        "awaySpread": 8.5,
+        "homeSpreadOdds": -115,
+        "awaySpreadOdds": -105,
+        "homeMoneyline": -333,
+        "awayMoneyline": 268
       },
-      "statsSpread": -6.5,
+      "statsSpread": -8.5,
       "storylines": [
         {
           "weight": 1,
@@ -1673,7 +1673,7 @@
           "name": "The emperor's new clothes",
           "team": "San Antonio Spurs",
           "says": "fade",
-          "fact": "San Antonio Spurs is a -6.5 favorite but has covered 10 of 26 this season.",
+          "fact": "San Antonio Spurs is a -8.5 favorite but has covered 10 of 26 this season.",
           "record": "164-143",
           "pct": 53.4,
           "leans": "LA Clippers",
@@ -1696,7 +1696,7 @@
         }
       ],
       "time": "7:00 PM ET",
-      "totalsLine": 220.5
+      "totalsLine": 219.5
     },
     {
       "altCategoryTally": "1-0",
