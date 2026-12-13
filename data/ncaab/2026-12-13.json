@@ -25,9 +25,21 @@
           149.5,
           148.5
         ],
-        "ml": {},
-        "checked": "2026-12-13T05:01:48+00:00"
-      }
+        "ml": {
+          "home": [
+            -10000.0,
+            -10000.0
+          ],
+          "away": [
+            3800.0,
+            3800.0
+          ]
+        },
+        "checked": "2026-12-13T05:57:17+00:00"
+      },
+      "gameTotal": 148.5,
+      "gameTotalOverOdds": -110,
+      "gameTotalUnderOdds": -110
     },
     {
       "espnId": "401921136",
@@ -62,7 +74,10 @@
           ]
         },
         "checked": "2026-12-13T05:01:48+00:00"
-      }
+      },
+      "gameTotal": 144.5,
+      "gameTotalOverOdds": -111,
+      "gameTotalUnderOdds": -109
     },
     {
       "espnId": "401921705",
@@ -97,7 +112,42 @@
           ]
         },
         "checked": "2026-12-13T05:01:48+00:00"
-      }
+      },
+      "gameTotal": 144.5,
+      "gameTotalOverOdds": -114,
+      "gameTotalUnderOdds": -106,
+      "storylines": [
+        {
+          "weight": 1,
+          "live": "11-9",
+          "key": "rolling_dog",
+          "name": "Rolling underdog",
+          "team": "LSU Tigers",
+          "says": "back",
+          "fact": "LSU has won 10 straight and is a +11.5 underdog.",
+          "record": "275-311",
+          "pct": 46.9,
+          "leans": "Houston Cougars",
+          "leanPct": 53.1,
+          "against": true,
+          "unit": "ATS"
+        },
+        {
+          "weight": 0.5,
+          "live": "0-2",
+          "key": "rust",
+          "name": "Holiday rust",
+          "team": "LSU Tigers",
+          "says": "fade",
+          "fact": "LSU hasn't played since 2026-12-05 (8 days).",
+          "record": "143-167",
+          "pct": 46.1,
+          "leans": "LSU Tigers",
+          "leanPct": 53.9,
+          "against": true,
+          "unit": "ATS"
+        }
+      ]
     },
     {
       "espnId": "401921890",
@@ -131,7 +181,87 @@
           ]
         },
         "checked": "2026-12-13T05:01:48+00:00"
-      }
+      },
+      "gameTotal": 145.5,
+      "gameTotalOverOdds": -106,
+      "gameTotalUnderOdds": -114,
+      "storylines": [
+        {
+          "weight": 1,
+          "live": "29-25",
+          "key": "last_season_grudge",
+          "name": "Last year's grudge",
+          "team": "Washington Huskies",
+          "says": "back",
+          "fact": "Washington lost to UCLA 73-77 last season (2026-02-07).",
+          "record": "1582-1455",
+          "pct": 52.1,
+          "leans": "Washington Huskies",
+          "leanPct": 52.1,
+          "against": false,
+          "unit": "ATS"
+        },
+        {
+          "weight": 1,
+          "live": "0-5",
+          "key": "hostile_gym",
+          "name": "Big Ten / Big 12 snake pit",
+          "team": "UCLA Bruins",
+          "says": "fade",
+          "fact": "#12 UCLA plays at Washington in a Big Ten game.",
+          "record": "429-363",
+          "pct": 54.2,
+          "leans": "Washington Huskies",
+          "leanPct": 54.2,
+          "against": false,
+          "unit": "ATS"
+        },
+        {
+          "weight": 1,
+          "live": "10-8",
+          "key": "first_road",
+          "name": "Leaving home",
+          "team": "UCLA Bruins",
+          "says": "fade",
+          "fact": "#12 UCLA's first true road game of the season.",
+          "record": "140-120",
+          "pct": 53.8,
+          "leans": "Washington Huskies",
+          "leanPct": 53.8,
+          "against": false,
+          "unit": "ATS"
+        },
+        {
+          "weight": 1,
+          "live": "7-6",
+          "key": "close_call",
+          "name": "Close call",
+          "team": "UCLA Bruins",
+          "says": "fade",
+          "fact": "UCLA beat Gonzaga 89-81 in overtime last time out.",
+          "record": "382-287",
+          "pct": 57.1,
+          "leans": "Washington Huskies",
+          "leanPct": 57.1,
+          "against": false,
+          "unit": "ATS"
+        },
+        {
+          "weight": 0.5,
+          "live": "0-2",
+          "key": "rust",
+          "name": "Holiday rust",
+          "team": "UCLA Bruins",
+          "says": "fade",
+          "fact": "UCLA hasn't played since 2026-12-05 (8 days).",
+          "record": "143-167",
+          "pct": 46.1,
+          "leans": "UCLA Bruins",
+          "leanPct": 53.9,
+          "against": true,
+          "unit": "ATS"
+        }
+      ]
     }
   ]
 }
