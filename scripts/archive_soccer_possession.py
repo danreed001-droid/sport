@@ -27,6 +27,7 @@ from datetime import date, timedelta
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib import espn, store  # noqa: E402
 from build_site import _name_fit, _sched_rows  # noqa: E402
+from lib.dates import today_et_str  # noqa: E402
 
 OUT = os.path.join(store.REPO_ROOT, "data", "raw", "soccer_possession.json")
 SUMMARY = "https://site.api.espn.com/apis/site/v2/sports/soccer/all/summary?event={}"
@@ -139,9 +140,13 @@ def main():
         have = {}
     rows_by_date = dict(_sched_rows("soccer"))
     todo, seen = [], set()
+    today = today_et_str()
+    recent = (date.fromisoformat(today) - timedelta(days=1)).isoformat()
     for d, a, h in sorted(slate_matches(), reverse=True):
         hit = event_of(rows_by_date, d, a, h)
-        if hit and hit[1] and hit[0] not in have and hit[0] not in seen:
+        # finished by the saved schedule, or played today / yesterday (its scores are refreshed
+        # only every few hours; fetch() skips a match ESPN doesn't call final yet)
+        if hit and (hit[1] or d >= recent) and d <= today and hit[0] not in have and hit[0] not in seen:
             seen.add(hit[0])
             todo.append(hit[0])
     session = espn.make_session()

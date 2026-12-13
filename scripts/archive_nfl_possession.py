@@ -22,6 +22,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib import espn, store  # noqa: E402
+from lib.dates import today_et_str  # noqa: E402
 
 SCHED = os.path.join(store.REPO_ROOT, "data", "raw", "schedule", "nfl.json")
 OUT = os.path.join(store.REPO_ROOT, "data", "raw", "nfl_possession.json")
@@ -116,6 +117,11 @@ def fetch(session, eid):
             "g": g}
 
 
+def _yesterday(d):
+    from datetime import date, timedelta
+    return (date.fromisoformat(d) - timedelta(days=1)).isoformat()
+
+
 def main():
     try:
         with open(SCHED, encoding="utf-8") as f:
@@ -128,8 +134,12 @@ def main():
             have = json.load(f)
     except (OSError, ValueError):
         have = {}
-    todo = [str(r[4]) for d in sorted(dates, reverse=True) if d >= SEASON_START for r in dates[d]
-            if len(r) > 6 and r[5] is not None and str(r[4]) not in have]
+    # Games dated today or earlier, finished or not by the saved schedule: its scores are only
+    # refreshed every few hours, and fetch() skips a game ESPN doesn't call final yet (looked at
+    # again next run), so a finished game's chart shows up within the hour.
+    today = today_et_str()
+    todo = [str(r[4]) for d in sorted(dates, reverse=True) if SEASON_START <= d <= today for r in dates[d]
+            if len(r) > 4 and str(r[4]) not in have and (r[5] is not None or d >= _yesterday(today))]
     session = espn.make_session()
     got = 0
     for eid in todo[:MAX_FETCH]:
