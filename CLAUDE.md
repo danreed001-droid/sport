@@ -1336,8 +1336,15 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   168-146; next game home / away / favored / underdog all 55.6-56.5%; the turnover battle and yards
   don't change it. After a loss the same red zone is 357-357, so it's a win built on field goals that
   the market overrates. A shuffle of the 12-cell threshold grid gives a cell this strong 2% of the
-  time (more cuts were tried around it). Not added; live it could read ESPN's box "Red Zone
-  (Made-Att)" (the Falcons game: 1-5).
+  time (more cuts were tried around it).
+  **Storyline "Won on field goals"** (NFL, key `fg_win`, 2026-12-14, the user's call; check in
+  `lib/nfl_redzone_win.py`): fade a team that won its last game with 3+ red-zone trips and TDs on a
+  third or fewer (3 * TD <= trips), 344-270 above; either team, any venue (neutral games skipped
+  like every NFL storyline). Weight 1. Live: the last game from data/raw/schedule/nfl.json
+  (`nfl_steady_control.last_game`) and ESPN's box `redZoneAttempts` ("TD-trips"; matched the
+  play-by-play on 50 of 50 team-games in 2025), saved once per game to data/raw/nfl_redzone.json
+  ({event id: {"a": [TD, trips], "h": [...]}} or null; `save()` at the end of nfl_storylines.py).
+  Backfilled 2026 (`--only=fg_win`): 20 games, 12-8 for the fade. Not in the lean-size backtest.
   CFB possession test (2026-12-13, the user's ask: "test CFB possession trends with scenarios and
   combis"; scratchpad cfbposs/): cfbfastR play-by-play drives (sportsdataverse-data releases,
   `cfbfastR_cfb_pbp`; ESPN game ids) 2015-2025 without 2020, regular season, FBS vs FBS, the same

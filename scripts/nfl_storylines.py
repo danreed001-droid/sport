@@ -57,7 +57,7 @@ from zoneinfo import ZoneInfo
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from lib import storyline_live  # noqa: E402
-from lib import espn, manual, nfl_leaky_lead, nfl_lucky_fav, nfl_steady_control, store  # noqa: E402
+from lib import espn, manual, nfl_leaky_lead, nfl_lucky_fav, nfl_redzone_win, nfl_steady_control, store  # noqa: E402
 from lib.dates import today_et_str  # noqa: E402
 from score_slate import _same_team  # noqa: E402
 
@@ -141,6 +141,12 @@ STORIES = {
     # Halves 88-68 / 107-69, climbs with the share. Details in lib/nfl_steady_control.py.
     "steady_control": ("Steady ball control", "fade", nfl_steady_control.BACKTEST,
                        "had the ball 56%+ of its last game, evenly through the game (5-minute windows)"),
+    # 2026-12-14, the user's call after the 2025 Falcons (won 22-6 at Minnesota with 1 TD on 5
+    # red-zone trips, then lost 30-0 at Carolina): a team that won its last game with 3+ red-zone
+    # trips and TDs on a third or fewer -- fade it, 344-270 (2010-2025 without 2020). Halves
+    # 207-162 / 137-108; after a loss 357-357. Details in lib/nfl_redzone_win.py.
+    "fg_win": ("Won on field goals", "fade", nfl_redzone_win.BACKTEST,
+               "won its last game with 3+ red-zone trips and touchdowns on a third or fewer"),
 }
 
 CODE = {"Arizona Cardinals": "ARI", "Atlanta Falcons": "ATL", "Baltimore Ravens": "BAL", "Buffalo Bills": "BUF",
@@ -535,6 +541,9 @@ def storylines_for(session, games, date_str, g):
         sc = nfl_steady_control.check(session, date_str, team)
         if sc:
             out.append(entry("steady_control", team, opp, sc["fact"]))
+        fg = nfl_redzone_win.check(session, date_str, team)
+        if fg:
+            out.append(entry("fg_win", team, opp, fg["fact"]))
     # A story that points at both teams in one game says nothing: drop it
     # (the backtest skipped those games).
     sides = {}
@@ -601,6 +610,8 @@ def main():
             store.write_doc("nfl", date_str, doc)
         print(f"{date_str}: storylines on {sum(1 for g in doc.get('games', []) if g.get('storylines'))} game(s)"
               f"{' (dry run, nothing written)' if dry else ''}.")
+    if not dry:
+        nfl_redzone_win.save()  # red-zone figures read this run (data/raw/nfl_redzone.json)
 
 
 if __name__ == "__main__":

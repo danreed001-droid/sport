@@ -1391,6 +1391,23 @@
           "team": "San Francisco 49ers",
           "unit": "ATS",
           "weight": 1
+        },
+        {
+          "weight": 1,
+          "live": "0-0",
+          "key": "fg_win",
+          "name": "Won on field goals",
+          "team": "New York Giants",
+          "says": "fade",
+          "fact": "won its last game 34-30 vs Indianapolis Colts (11-29) with 1 touchdown on 3 red-zone trips",
+          "record": "344-270",
+          "pct": 56.0,
+          "leans": "San Francisco 49ers",
+          "leanPct": 56.0,
+          "against": false,
+          "unit": "ATS",
+          "backfill": true,
+          "result": "hit"
         }
       ],
       "thirdConfidence": "lean",
@@ -2048,6 +2065,23 @@
           "team": "Buffalo Bills",
           "unit": "ATS",
           "weight": 0.5
+        },
+        {
+          "weight": 1,
+          "live": "0-0",
+          "key": "fg_win",
+          "name": "Won on field goals",
+          "team": "Buffalo Bills",
+          "says": "fade",
+          "fact": "won its last game 13-10 vs Kansas City Chiefs (11-26) with 1 touchdown on 3 red-zone trips",
+          "record": "344-270",
+          "pct": 56.0,
+          "leans": "New England Patriots",
+          "leanPct": 56.0,
+          "against": false,
+          "unit": "ATS",
+          "backfill": true,
+          "result": "hit"
         }
       ],
       "thirdConfidence": "lean",
@@ -2375,7 +2409,26 @@
       "altBlowoutCorrect": null,
       "altBlowoutReturn": null,
       "altBlowoutCover": null,
-      "altBlowoutSpreadReturn": null
+      "altBlowoutSpreadReturn": null,
+      "storylines": [
+        {
+          "weight": 1,
+          "live": "0-0",
+          "key": "fg_win",
+          "name": "Won on field goals",
+          "team": "Houston Texans",
+          "says": "fade",
+          "fact": "won its last game 26-23 vs Baltimore Ravens (11-29) with 1 touchdown on 3 red-zone trips",
+          "record": "344-270",
+          "pct": 56.0,
+          "leans": "Pittsburgh Steelers",
+          "leanPct": 56.0,
+          "against": false,
+          "unit": "ATS",
+          "backfill": true,
+          "result": "hit"
+        }
+      ]
     }
   ],
   "scoredAt": "2026-12-07T04:42:09.090832+00:00"

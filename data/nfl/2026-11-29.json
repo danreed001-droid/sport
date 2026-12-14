@@ -1536,7 +1536,26 @@
       "altBlowoutCorrect": null,
       "altBlowoutReturn": null,
       "altBlowoutCover": null,
-      "altBlowoutSpreadReturn": null
+      "altBlowoutSpreadReturn": null,
+      "storylines": [
+        {
+          "weight": 1,
+          "live": "0-0",
+          "key": "fg_win",
+          "name": "Won on field goals",
+          "team": "Washington Commanders",
+          "says": "fade",
+          "fact": "won its last game 22-20 vs Cincinnati Bengals (11-23) with 1 touchdown on 4 red-zone trips",
+          "record": "344-270",
+          "pct": 56.0,
+          "leans": "Arizona Cardinals",
+          "leanPct": 56.0,
+          "against": false,
+          "unit": "ATS",
+          "backfill": true,
+          "result": "miss"
+        }
+      ]
     },
     {
       "altBlowoutCheck": "Not applicable \u2014 neither team's most recent game was a win by 17+ (Raiders lost, Browns won by only 3).",

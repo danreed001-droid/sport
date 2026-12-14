@@ -81,7 +81,26 @@
       "nflStatsCorrect": false,
       "nflStatsReturn": -100.0,
       "nflStatsCover": false,
-      "nflStatsSpreadReturn": -100.0
+      "nflStatsSpreadReturn": -100.0,
+      "storylines": [
+        {
+          "weight": 1,
+          "live": "0-0",
+          "key": "fg_win",
+          "name": "Won on field goals",
+          "team": "Cleveland Browns",
+          "says": "fade",
+          "fact": "won its last game 23-19 vs Tampa Bay Buccaneers (09-20) with 1 touchdown on 3 red-zone trips",
+          "record": "344-270",
+          "pct": 56.0,
+          "leans": "Carolina Panthers",
+          "leanPct": 56.0,
+          "against": false,
+          "unit": "ATS",
+          "backfill": true,
+          "result": "miss"
+        }
+      ]
     },
     {
       "altBlowoutCheck": "N/A \u2014 neither team's last game was a win of 17+ points (Bengals won by 14, Steelers lost by 17).",

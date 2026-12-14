@@ -65,7 +65,26 @@
       "altBlowoutCorrect": true,
       "altBlowoutReturn": 145.0,
       "altBlowoutCover": true,
-      "altBlowoutSpreadReturn": 95.24
+      "altBlowoutSpreadReturn": 95.24,
+      "storylines": [
+        {
+          "weight": 1,
+          "live": "0-0",
+          "key": "fg_win",
+          "name": "Won on field goals",
+          "team": "Seattle Seahawks",
+          "says": "fade",
+          "fact": "won its last game 20-3 vs Kansas City Chiefs (10-25) with 0 touchdowns on 3 red-zone trips",
+          "record": "344-270",
+          "pct": 56.0,
+          "leans": "Chicago Bears",
+          "leanPct": 56.0,
+          "against": false,
+          "unit": "ATS",
+          "backfill": true,
+          "result": "hit"
+        }
+      ]
     }
   ],
   "scoredAt": "2026-11-03T10:55:35.690575+00:00"
