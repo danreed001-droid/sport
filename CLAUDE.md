@@ -1109,6 +1109,21 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   ESPN's full names from the schedule game that night (`_name_fit`: exact, or
   the slate name plus a one-word or known two-word mascot), so "Texas" no
   longer matches Texas A&M or "Missouri" Missouri State; `next_games` uses it too.
+  **Back for the rematch** (2026-12-14, the user's ask: "a player who did not play the last
+  game who is playing in the rematch", all sports): under the meetings, `backHtml` lists each
+  team's regulars who missed the LAST meeting and play tonight (`back` in slate payloads /
+  SLATE_KEYS, `rematch_back` in build_site.py, from the saved player box scores
+  `BACK_FILES`). Regulars (`_regulars`, this season before tonight): NBA/NCAAB 20+ minutes a
+  game (3+ games), NFL/CFB QB1, RB1, WR1-2, TE1 by usage (2+ games; the football box files
+  only hold players with a stat, so a receiver shut out reads as missing), MLB hitters who
+  started half the team's games (10+). Playing tonight: in tonight's box score once saved;
+  before that NBA/NFL/MLB on the day's saved roster (else played one of the last 5) and not
+  listed out / IR / suspended (questionable, doubtful, day-to-day shown as "listed ...");
+  college (no injury report) played the team's last game. Up to 4 a team, best first; "hadn't
+  played for them yet" when his first game for the team came after that meeting (new or hurt
+  all season to then). Soccer: no saved player box scores, so none. MLB lists a lot (series
+  games, regulars' days off). This season: NBA 73 rematches with someone back of 381 games,
+  NFL 11, MLB 178, NCAAB 2, CFB 2. Context, not a pick.
   build_site.py runs in pages.yml without `curl_cffi` installed: it must not
   import a script that imports `lib.espn` (the first h2h push failed the Pages
   build on `from archive_schedule import CFG`; the live site stayed up).

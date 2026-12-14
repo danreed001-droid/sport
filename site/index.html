@@ -529,6 +529,12 @@ details.why{font-size:12px;color:var(--muted);}
 .h2hbox details > summary{cursor:pointer;color:var(--muted);font-size:12px;padding:4px 0;} .h2hg{display:grid;grid-template-columns:52px 1fr;gap:2px 10px;padding:5px 0;border-top:1px solid var(--rule-2);align-items:baseline;}
 .h2hg .hd{color:var(--muted);font-size:11.5px;white-space:nowrap;} .h2hg .hs{font-weight:700;} .h2hg .hx{grid-column:2;color:var(--muted);font-size:12px;}
 .h2hg .hx b{color:var(--ink);font-weight:600;} .h2hbox .w{color:var(--win);} .h2hbox .l{color:var(--loss);}
+.bkbox{margin-top:6px;padding-top:6px;border-top:1px solid var(--rule-2);}
+.bkh{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;margin-bottom:2px;} .bkh b{font-weight:800;} .bkh span{color:var(--muted);font-size:12px;}
+.bkp{display:grid;grid-template-columns:52px 1fr;gap:2px 10px;padding:3px 0;align-items:baseline;}
+.bkt{font-weight:700;color:var(--muted);font-size:11.5px;} .bkl{color:var(--muted);font-size:12px;}
+.bks{display:inline-block;font-size:11px;font-weight:600;padding:0 6px;border-radius:999px;background:var(--surface);border:1px solid var(--rule-2);color:var(--ink);white-space:nowrap;}
+.bks.q{border-color:var(--warn);color:var(--warn);}
 .lmrow{margin:8px 0 2px;padding:7px 12px;border:1px solid var(--rule-2);border-radius:10px;background:var(--surface-2);font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;}
 .lmrow .lmh{font-weight:800;} .lmrow .lmi{white-space:nowrap;} .lmrow .lma{color:var(--muted);} .lmrow .lmz{color:var(--muted);}
 .lmrow .lmtag{display:inline-block;font-size:10.5px;font-weight:700;border-radius:4px;padding:0 5px;margin-left:4px;background:#e07b00;color:#fff;vertical-align:1px;}
@@ -1935,7 +1941,22 @@ footer b{color:var(--ink);}
     }).join('');
     var rec = SOC ? esc(A)+' '+wA+'-'+dr+'-'+wH+' (W-D-L)' : (wA === wH ? 'split '+wA+'-'+wH : esc(wA > wH ? A : H)+' leads '+Math.max(wA, wH)+'-'+Math.min(wA, wH));
     var ats = (cA + cH + cp) ? 'ATS: '+(cA === cH ? 'split '+cA+'-'+cH : esc(cA > cH ? A : H)+' '+Math.max(cA, cH)+'-'+Math.min(cA, cH))+(cp ? ', '+cp+' push' : '') : '';
-    return '<div class="h2hbox"><div class="h2hh"><b>⇄ Earlier this season</b><span>'+R.length+' meeting'+(R.length > 1 ? 's' : '')+' · '+rec+(ats ? ' · '+ats : '')+'</span></div>'+rows+'</div>';
+    return '<div class="h2hbox"><div class="h2hh"><b>⇄ Earlier this season</b><span>'+R.length+' meeting'+(R.length > 1 ? 's' : '')+' · '+rec+(ats ? ' · '+ats : '')+'</span></div>'+rows+backHtml(g)+'</div>';
+  }
+  // Back for the rematch (the user's ask, 2026-12-14): each team's regulars who missed the
+  // last meeting and are playing tonight (DATA.back from rematch_back in build_site.py).
+  function backHtml(g){
+    var B = (DATA.back || {})[g.id]; if(!B || !(B.away || B.home)) return '';
+    var ST = {'played': 'played', 'expected': 'expected to play', 'played last game': 'played the last game (no injury report)'};
+    var team = function(side){
+      var L = B[side]; if(!L || !L.length) return '';
+      return L.map(function(p){
+        var st = ST[p[2]] || p[2], q = /^listed /.test(p[2]);
+        return '<div class="bkp"><span class="bkt">'+esc(teamAbbr(g[side]))+'</span><span><b>'+esc(p[0])+'</b> <span class="bkl">'+esc(p[1])+'</span>'
+          +' <span class="bks'+(q ? ' q' : '')+'">'+esc(st)+'</span>'+(p[3] ? ' <span class="bkl">· '+esc(p[3])+'</span>' : '')+'</span></div>';
+      }).join('');
+    };
+    return '<div class="bkbox"><div class="bkh"><b>↩ Back for the rematch</b><span>missed the '+esc(fmtDay(B.d))+' meeting</span></div>'+team('away')+team('home')+'</div>';
   }
   // Headlines going into the game (scripts/archive_news.py: each team's ESPN news
   // feed, frozen at the last look before the game): stories tagged with both teams
@@ -4025,7 +4046,7 @@ footer b{color:var(--ink);}
   }
   // ---- slate date picker: past slates (slates/<date>.json) shown view-only ----
   var LATEST = null, VIEW_PAST = false;
-  var SLATE_KEYS = ['slate','myPicks','myTotals','myCalls','myProps','myScores','atsTrend','ouTrend','atsNext','pdCandles','h2h','news','rosters','dvp','dvpNfl','dvpNcaab','dvpCfb','teamStr','succ','gaps'];
+  var SLATE_KEYS = ['slate','myPicks','myTotals','myCalls','myProps','myScores','atsTrend','ouTrend','atsNext','pdCandles','h2h','back','news','rosters','dvp','dvpNfl','dvpNcaab','dvpCfb','teamStr','succ','gaps'];
   function slateDateLabel(d){ return new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric',timeZone:'UTC'}); }
   // The slate's date: the same calendar control as Live scores (2026-12-14, the user's ask). Any day can be
   // typed; a day without a slate shows the nearest earlier one (the first slate if it's before the season).

@@ -1204,6 +1204,156 @@ def head_to_head(all_docs, slate_date, slate_sports):
                 out[g["id"]] = rows
     return out
 
+_BOX = {}
+BACK_FILES = {"nba": "nba_player_box.json", "ncaab": "ncaab_player_box.json", "nfl": "nfl_player_box.json",
+              "cfb": "cfb_player_box.json", "mlb": "mlb_player_box.json"}
+BACK_MAX = 4          # players listed per team
+BACK_OUT = {"out", "injured reserve", "suspended", "ir"}
+
+
+def _box(sport):
+    if sport not in _BOX:
+        try:
+            with open(os.path.join(store.REPO_ROOT, "data", "raw", BACK_FILES[sport]), encoding="utf-8") as f:
+                _BOX[sport] = json.load(f)
+        except (OSError, ValueError):
+            _BOX[sport] = {}
+    return _BOX[sport]
+
+
+def _box_players(sport, b, team):
+    """{athlete id: row} for one team in a saved box score, or None when the team isn't in it."""
+    if not b:
+        return None
+    rows = (b.get("bat") if sport == "mlb" else b.get("players")) or {}
+    if team not in rows:
+        return None
+    return {str(p[0]): p for p in rows[team]}
+
+
+def _regulars(sport, games):
+    """[(value, athlete id, name, label, first game date)] for a team's regulars over
+    `games` ([(date, box rows by id)], oldest first): NBA/NCAAB 20+ minutes a game
+    (3+ games); football QB1, RB1, WR1-2, TE1 (2+ games); MLB hitters who started
+    half the team's games (10+ games)."""
+    n = len(games)
+    agg = {}
+    for d, rows in games:
+        for pid, p in rows.items():
+            a = agg.setdefault(pid, {"name": p[1], "pos": p[2], "gp": 0, "s": [0.0] * 12, "first": d})
+            a["gp"] += 1
+            if sport in ("nba", "ncaab"):
+                a["s"][0] += p[4] or 0; a["s"][1] += p[5] or 0
+            elif sport in ("nfl", "cfb"):
+                for i in range(12):
+                    a["s"][i] += (p[3 + i] or 0) if len(p) > 3 + i else 0
+            else:
+                a["s"][0] += 1 if p[3] else 0
+                for i, k in enumerate((4, 6, 8, 7)):   # AB, H, HR, RBI
+                    a["s"][1 + i] += p[k] or 0
+    out = []
+    if sport in ("nba", "ncaab"):
+        for pid, a in agg.items():
+            mpg, ppg = a["s"][0] / a["gp"], a["s"][1] / a["gp"]
+            if a["gp"] >= 3 and mpg >= 20:
+                out.append((ppg, pid, a["name"], f"{ppg:.1f} pts, {mpg:.0f} min a game", a["first"]))
+    elif sport in ("nfl", "cfb"):
+        pos = {"QB": (1, 1, "pass yds"), "RB": (6, 1, "rush yds"), "WR": (9, 2, "rec yds"), "TE": (9, 1, "rec yds")}
+        for P, (k, top, lab) in pos.items():
+            usage = 1 if P == "QB" else 5 if P == "RB" else 8   # pass att / carries / rec yds
+            cands = sorted(((a["s"][usage] / a["gp"], pid, a) for pid, a in agg.items()
+                            if a["pos"] == P and a["gp"] >= 2), key=lambda x: -x[0])[:top]
+            for _u, pid, a in cands:
+                v = a["s"][2 if P == "QB" else k] / a["gp"]
+                out.append((v, pid, a["name"], f"{P} · {v:.0f} {lab} a game", a["first"]))
+    else:
+        for pid, a in agg.items():
+            st = a["s"][0]
+            if a["gp"] >= 10 and st >= n / 2:
+                ab, h, hr, rbi = a["s"][1:5]
+                avg = f"{h / ab:.3f}".lstrip("0") if ab else "-"
+                out.append((st + hr, pid, a["name"], f"{avg} AVG, {hr:.0f} HR, {rbi:.0f} RBI · started {st:.0f} of {n}", a["first"]))
+    return out
+
+
+def rematch_back(slate_date, slate_sports):
+    """{game id: {"d": last meeting's date, "away": [...], "home": [...]}} for rematches
+    (the teams met earlier this season, H2H_START on): each team's regulars (_regulars,
+    games before tonight) who did NOT play the last meeting and are playing tonight --
+    once tonight's box score is saved, he's in it; before then NBA/NFL/MLB: on the saved
+    roster (or played one of the team's last 5 games) and not listed out on the game's
+    injury report (questionable / doubtful / day-to-day kept, with the status); college
+    (no injury report): played the team's last game. Each player: [name, label, status,
+    note] (status "played", "listed <status>", "expected", "played last game"; note
+    "hadn't played for them yet" when his first game for the team came after it). The user's
+    ask, 2026-12-14. Soccer has no saved player box scores."""
+    out = {}
+    for sport, sp in (slate_sports or {}).items():
+        games = sp.get("games") or []
+        if not games or sport not in BACK_FILES or sport not in H2H_START:
+            continue
+        box = _box(sport)
+        if not box:
+            continue
+        start = H2H_START[sport]
+        sched = [(d, r) for d, rows in _sched_rows(sport) if start <= d <= slate_date for r in rows]
+        roster = None
+        try:
+            with open(os.path.join(store.REPO_ROOT, "data", "raw", "rosters", f"{sport}.json"), encoding="utf-8") as f:
+                roster = (json.load(f).get(slate_date) or {}).get("teams")
+        except (OSError, ValueError):
+            pass
+        for g in games:
+            A, H = resolve_teams(sport, slate_date, g.get("away"), g.get("home"))
+            meets = [(d, r) for d, r in sched if d < slate_date and len(r) > 6 and r[5] is not None
+                     and {r[0], r[1]} == {A, H}]
+            if not meets:
+                continue
+            ld, lr = meets[-1]
+            lbox = box.get(str(lr[4]))
+            tonight = next((r for d, r in sched if d == slate_date and {r[0], r[1]} == {A, H}), None)
+            tbox = box.get(str(tonight[4])) if tonight else None
+            res = {"d": ld}
+            for side, T in (("away", A), ("home", H)):
+                last = _box_players(sport, lbox, T)
+                if last is None:
+                    continue
+                played = [(d, _box_players(sport, box.get(str(r[4])), T)) for d, r in sched
+                          if d < slate_date and T in (r[0], r[1]) and len(r) > 6 and r[5] is not None]
+                played = [(d, x) for d, x in played if x is not None]
+                if not played:
+                    continue
+                inj = {str(k): str(v).lower() for k, v in ((g.get("injuries") or {}).get(side) or {}).items()}
+                tnow = _box_players(sport, tbox, T)
+                ros = {str(p[0]) for p in (roster or {}).get(T, [])} if roster and T in roster else None
+                recent = {pid for _d, x in played[-5:] for pid in x}
+                rows = []
+                for v, pid, name, label, first in sorted(_regulars(sport, played), key=lambda x: -x[0]):
+                    if pid in last:
+                        continue
+                    if tnow is not None:
+                        if pid not in tnow:
+                            continue
+                        status = "played"
+                    elif sport in ("ncaab", "cfb"):
+                        if pid not in played[-1][1]:
+                            continue
+                        status = "played last game"
+                    else:
+                        st = inj.get(pid)
+                        if st in BACK_OUT or (ros is not None and pid not in ros) or (ros is None and pid not in recent):
+                            continue
+                        status = f"listed {st}" if st else "expected"
+                    rows.append([name, label, status, "hadn't played for them yet" if first > ld else ""])
+                    if len(rows) >= BACK_MAX:
+                        break
+                if rows:
+                    res[side] = rows
+            if len(res) > 1:
+                out[g["id"]] = res
+    return out
+
+
 def backtest_wl(text):
     """(wins, losses) from a rule's backtest text ("66.0% ATS, 97-50 (...)" or
     "60.0% ATS, n=100 (...)"), or (None, None) when it can't be read."""
@@ -1499,6 +1649,7 @@ def slate_payload(all_docs, mypicks, slate_date, with_rosters=True):
         "atsNext": next_games(slate.get("date"), slate.get("sports") or {}),
         "pdCandles": pd_candles(slate.get("date"), slate.get("sports") or {}),
         "h2h": head_to_head(all_docs, slate.get("date"), slate.get("sports") or {}),
+        "back": rematch_back(slate.get("date"), slate.get("sports") or {}),
         "news": game_news(slate.get("date"), slate.get("sports") or {}),
         "dvp": nba_dvp.for_slate(slate_date, [(g["id"], g.get("away"), g.get("home"))
                                               for g in (slate.get("sports") or {}).get("nba", {}).get("games", [])], "nba",
@@ -1761,6 +1912,7 @@ def build():
         "atsNext": cur["atsNext"],
         "pdCandles": cur["pdCandles"],
         "h2h": cur["h2h"],
+        "back": cur["back"],
         "news": cur["news"],
         "dvp": cur["dvp"],
         "dvpNfl": cur["dvpNfl"],
