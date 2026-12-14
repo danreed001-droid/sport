@@ -73,6 +73,10 @@ h1,h2,h3{font-family:'Big Shoulders Display','Arial Narrow',system-ui,sans-serif
 .lvref{font:inherit;font-size:12px;font-weight:600;background:var(--surface);color:var(--ink);border:1px solid var(--rule-2);border-radius:8px;padding:5px 10px;cursor:pointer;}
 .lvstamp{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);margin-left:auto;}
 .lvnote{color:var(--muted);margin:6px 0;} .lvnote .lvstamp{margin-left:8px;}
+.lvdbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:2px 0 10px;}
+.lvdbar input[type=date]{font:inherit;font-size:13px;padding:4px 6px;border:1px solid var(--rule-2);border-radius:8px;background:var(--surface);color:var(--ink);color-scheme:light dark;}
+.lvdbar .lvdtd{font:inherit;font-size:12px;font-weight:600;background:var(--surface);color:var(--ink);border:1px solid var(--rule-2);border-radius:8px;padding:5px 10px;cursor:pointer;}
+.lvdbar .lvdtd[disabled]{opacity:.45;cursor:default;} .lvdlbl{font-size:13px;font-weight:600;color:var(--muted);}
 .lvfilt{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;margin-bottom:8px;}
 .lvstc button .lvn{margin-left:2px;} .lvstc button[disabled]{opacity:.45;cursor:default;}
 .lvq{font:inherit;font-size:13px;padding:5px 10px;border:1px solid var(--rule-2);border-radius:8px;background:var(--surface);color:var(--ink);min-width:0;flex:1 1 150px;max-width:240px;}
@@ -4030,11 +4034,11 @@ footer b{color:var(--ink);}
       + (DATA.slateDates||[]).map(function(d){ return '<option value="'+esc(d)+'"'+(cur===d?' selected':'')+'>'+esc(short(d))+'</option>'; }).join('')
       + '</select><button type="button" class="stepbtn" id="sdnext" aria-label="Later slate">\u203a</button></span>';
   }
-  function showSlate(d){
+  function showSlate(d, then){
     var latest = LATEST.slate.date;
     var apply = function(src, past){
       SLATE_KEYS.forEach(function(k){ DATA[k] = src[k]; });
-      VIEW_PAST = past; rerenderSlate();
+      VIEW_PAST = past; rerenderSlate(); if(then) then();
     };
     if(d === latest) return apply(LATEST, false);
     var sel = document.getElementById('slatedate'); if(sel) sel.disabled = true;
@@ -4200,7 +4204,8 @@ footer b{color:var(--ink);}
   // open tab and today's slate sports are fetched again. Slate games are matched
   // by team names; their cards get a live line, and your pick's cover status.
   var LIVE_SPORTS = [['nba','NBA','basketball/nba'],['nfl','NFL','football/nfl'],['ncaab','NCAAB','basketball/mens-college-basketball'],['cfb','CFB','football/college-football'],['mlb','MLB','baseball/mlb'],['soccer','Soccer','soccer/all']];
-  var LIVE = {ev:{}, err:{}, at:null, tab:null, scope:'slate', timer:0, busy:false, full:0, st:'all', grp:{}, q:'', shut:{}};
+  var LIVE = {ev:{}, err:{}, at:null, tab:null, scope:'slate', timer:0, busy:false, full:0, st:'all', grp:{}, q:'', shut:{},
+    date:null, dev:{}, derr:{}, dat:{}, pays:{}};  // date: another day's board (Eastern 'YYYY-MM-DD'), null = ESPN's current one
   try{ LIVE.tab = localStorage.getItem('dl-livetab'); LIVE.scope = localStorage.getItem('dl-livescope') || 'slate';
     LIVE.st = localStorage.getItem('dl-livest') || 'all'; LIVE.grp = JSON.parse(localStorage.getItem('dl-livegrp') || '{}') || {};
     LIVE.shut = JSON.parse(localStorage.getItem('dl-liveshut') || '{}') || {}; }catch(e){}
@@ -4217,9 +4222,57 @@ footer b{color:var(--ink);}
   function liveToday(){ return (VIEW_PAST && LATEST) ? LATEST : DATA; }
   function liveSlateGames(sport){ var s = liveToday().slate; return (s && s.sports && s.sports[sport] && s.sports[sport].games) || []; }
   // the ESPN event for a slate game (sw: ESPN lists the teams the other way round)
-  function liveFind(sport, g){
+  // ---- the section's date (2026-12-14, the user's ask): any day's board from ESPN (?dates=YYYYMMDD) ----
+  function liveETDay(t){ return (t || new Date()).toLocaleDateString('en-CA', {timeZone:'America/New_York'}); }
+  function liveAddDays(d, n){ var t = new Date(d+'T12:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); }
+  function liveBoard(sport){ return LIVE.date ? (LIVE.dev[LIVE.date] || {})[sport] : LIVE.ev[sport]; }
+  function liveBoardErr(sport){ return LIVE.date ? (LIVE.derr[LIVE.date] || {})[sport] : LIVE.err[sport]; }
+  // the slate (with your picks) the section matches games against: today's, or the chosen day's if it had one
+  function liveSecPay(){
+    if(!LIVE.date) return liveToday();
+    if(DATA.slate && DATA.slate.date === LIVE.date) return DATA;
+    if(LATEST && LATEST.slate.date === LIVE.date) return LATEST;
+    return LIVE.pays[LIVE.date] || null;
+  }
+  function liveSecSlate(sport){ var p = liveSecPay(), s = p && p.slate; return (s && s.sports && s.sports[sport] && s.sports[sport].games) || []; }
+  function liveFetchDate(d){
+    var ymd = d.replace(/-/g, ''), box = LIVE.dev[d] = LIVE.dev[d] || {}, er = LIVE.derr[d] = {};
+    var get = function(url){ return fetch('https://site.api.espn.com/apis/site/v2/sports/'+url, {cache:'no-store'})
+      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(j){ return j.events || []; }); };
+    var jobs = LIVE_SPORTS.map(function(sp){
+      var p;
+      if(sp[0] === 'cfb')  // the bowl board ignores the date and lists every bowl: read both and keep that day's games
+        p = Promise.all([get(sp[2]+'/scoreboard?groups=80&limit=300&seasontype=2&dates='+ymd), get(sp[2]+'/scoreboard?groups=80&limit=300&seasontype=3&dates='+ymd).catch(function(){ return []; })])
+          .then(function(r){ var seen = {}; return r[0].concat(r[1]).filter(function(e){ if(seen[e.id] || liveETDay(new Date(e.date)) !== d) return false; return seen[e.id] = 1; }); });
+      else p = get(sp[2]+'/scoreboard?dates='+ymd+(sp[0] === 'soccer' ? '&limit=400' : sp[0] === 'ncaab' ? '&groups=50&limit=400' : ''));
+      return p.then(function(ev){ box[sp[0]] = ev; }).catch(function(){ er[sp[0]] = true; });
+    });
+    // a past day we had a slate for: load it so "Our slate" and your picks work there too
+    if(!LIVE.pays[d] && (DATA.slateDates||[]).indexOf(d) >= 0 && !(DATA.slate.date === d || (LATEST && LATEST.slate.date === d)))
+      jobs.push(fetch('slates/'+d+'.json', {cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function(p){ LIVE.pays[d] = p; }).catch(function(){}));
+    return Promise.all(jobs).then(function(){ LIVE.dat[d] = new Date(); });
+  }
+  function liveSetDate(d){
+    if(d && (!/^\d{4}-\d{2}-\d{2}$/.test(d) || d < '2000' || d > '2100')) return;  // half-typed years
+    LIVE.date = !d || d === liveETDay() ? null : d;
+    liveRender();
+    if(LIVE.date && !LIVE.dat[LIVE.date]){ var want = LIVE.date; liveFetchDate(want).then(function(){ if(LIVE.date === want) liveRender(); }); }
+  }
+  function liveDateBar(){
+    var today = liveETDay(), d = LIVE.date || today;
+    var lbl = new Date(d+'T12:00:00Z').toLocaleDateString('en-US', {weekday:'short', month:'short', day:'numeric', timeZone:'UTC'});
+    var rel = !LIVE.date ? 'Today' : d === liveAddDays(today, -1) ? 'Yesterday' : d === liveAddDays(today, 1) ? 'Tomorrow' : '';
+    return '<div class="lvdbar"><span class="flbl">Date</span><span class="slatedate">'
+      + '<button type="button" class="stepbtn" data-ldstep="-1" aria-label="Day before">‹</button>'
+      + '<input type="date" id="lvdate" value="'+d+'" aria-label="Scores for date">'
+      + '<button type="button" class="stepbtn" data-ldstep="1" aria-label="Day after">›</button></span>'
+      + '<span class="lvdlbl">'+esc((rel ? rel+' · ' : '')+lbl)+'</span>'
+      + '<button type="button" class="lvdtd" data-ldtoday="1"'+(LIVE.date ? '' : ' disabled')+'>Today</button></div>';
+  }
+  function liveFind(sport, g, board){
     var best = null, bs = 0, rank = {'in':3, 'pre':2, 'post':1};
-    (LIVE.ev[sport]||[]).forEach(function(e){
+    (board || LIVE.ev[sport] || []).forEach(function(e){
       var s = liveSides(e); if(!s.home || !s.away) return;
       var a = liveFit(sport, g.away, s.away.team), h = liveFit(sport, g.home, s.home.team), sw = false;
       if(!(a && h)){ a = liveFit(sport, g.away, s.home.team); h = liveFit(sport, g.home, s.away.team); sw = true; }
@@ -4243,8 +4296,8 @@ footer b{color:var(--ink);}
   }
   function liveScore(t){ var v = parseInt(t && t.score, 10); return isFinite(v) ? v : null; }
   // your side pick and over/under on a slate game, against the score now
-  function livePickNotes(sport, g, as, hs, state){
-    var T = liveToday(), mp = (T.myPicks||{})[g.id], mt = (T.myTotals||{})[g.id], out = [];
+  function livePickNotes(sport, g, as, hs, state, T){
+    T = T || liveToday(); var mp = (T.myPicks||{})[g.id], mt = (T.myTotals||{})[g.id], out = [];
     var fin = state === 'post', go = state !== 'pre' && as != null && hs != null;
     if(mp && mp.side){
       var lbl = mp.side === 'draw' ? 'Draw' : teamAbbr(mp.team || (mp.side === 'away' ? g.away : g.home)) + (sport !== 'soccer' && num(mp.spread) ? ' '+(mp.spread === 0 ? 'PK' : sgn(mp.spread)) : ' ML');
@@ -4631,11 +4684,11 @@ footer b{color:var(--ink);}
     var g = hit && hit.g, notes = '';
     if(g){
       var as = liveScore(hit.sw ? s.home : s.away), hs = liveScore(hit.sw ? s.away : s.home);
-      notes = livePickNotes(sport, g, as, hs, state);
+      notes = livePickNotes(sport, g, as, hs, state, hit.T);
     }
     var tv = ((comp.broadcasts||[])[0]||{}).names; tv = tv && tv.length ? tv[0] : '';
     var tag = g ? 'a' : 'div';
-    return '<'+tag+' class="lvt'+(live ? ' on' : '')+(g ? ' slate' : '')+'"'+(g ? ' href="#g-'+esc(g.id)+'" data-lgo="g-'+esc(g.id)+'" title="Go to this game\'s card"' : '')+'>'
+    return '<'+tag+' class="lvt'+(live ? ' on' : '')+(g ? ' slate' : '')+'"'+(g ? ' href="#g-'+esc(g.id)+'" data-lgo="g-'+esc(g.id)+'"'+(hit.d ? ' data-ldt="'+esc(hit.d)+'"' : '')+' title="Go to this game\'s card"' : '')+'>'
       + '<div class="lvst">'+(live ? '<span class="lvdot"></span>' : '')+'<span class="'+(live ? 'lvlive' : fin ? 'lvfin' : '')+'">'+esc(liveDetail(e))+'</span>'+(state === 'pre' && tv ? '<span class="lvtv">'+esc(tv)+'</span>' : '')+(g ? '<span class="lvtag" aria-hidden="true">\u203a</span>' : liveLink(e) ? '<a class="lvesp" href="'+esc(liveLink(e))+'" target="_blank" rel="noopener">ESPN \u2197</a>' : '')+'</div>'
       + row('away') + row('home')
       + (extra ? '<div class="lvx">'+extra+'</div>' : '')
@@ -4646,8 +4699,8 @@ footer b{color:var(--ink);}
       + (notes ? '<div class="lvnotes">'+notes+'</div>' : '')
       + '</'+tag+'>';
   }
-  function liveCounts(sport){
-    var ev = LIVE.ev[sport] || [], n = {all: ev.length, live: 0};
+  function liveCounts(sport, board){
+    var ev = board || LIVE.ev[sport] || [], n = {all: ev.length, live: 0};
     ev.forEach(function(e){ if(liveState(e) === 'in') n.live++; });
     return n;
   }
@@ -4739,7 +4792,7 @@ footer b{color:var(--ink);}
   // the tiles under the chips: status, group and search applied; soccer / college grouped under headers
   function liveBody(tab, base, hits){
     var q = liveNorm(LIVE.q), list = base, ord = {'in':0, 'pre':1, 'post':2}, note = '';
-    if(q){ list = (LIVE.ev[tab] || []).filter(function(e){ return liveMatchQ(e, q); }); note = '<p class="lvnote lvqn">Teams matching “'+esc(LIVE.q)+'”, every game on the board ('+list.length+')</p>'; }
+    if(q){ list = (liveBoard(tab) || []).filter(function(e){ return liveMatchQ(e, q); }); note = '<p class="lvnote lvqn">Teams matching “'+esc(LIVE.q)+'”, every game on the board ('+list.length+')</p>'; }
     else {
       var gk = LIVE.grp[tab]; if(gk) list = list.filter(function(e){ return liveHasTag(tab, e, gk); });
       if(LIVE.stEff !== 'all') list = list.filter(function(e){ return liveState(e) === LIVE.stEff; });
@@ -4747,8 +4800,8 @@ footer b{color:var(--ink);}
     list = list.slice().sort(function(a, b){ var sa = ord[liveState(a)], sb = ord[liveState(b)]; if(sa !== sb) return sa - sb;
       var da = new Date(a.date) - new Date(b.date); return sa === 2 ? -da : da; });
     var stw = {'in':'live', 'pre':'upcoming', 'post':'finished'}[LIVE.stEff];
-    if(LIVE.err[tab] && !(LIVE.ev[tab]||[]).length) return '<p class="lvnote">Couldn\'t reach ESPN\'s '+esc(tab.toUpperCase())+' scoreboard. Trying again shortly.</p>';
-    if(!list.length) return note + '<p class="lvnote">'+(q ? 'No team on today\'s board matches that.' : stw ? 'No '+stw+' games here right now.' : 'No games on ESPN\'s scoreboard for this league right now.')+'</p>';
+    if(liveBoardErr(tab) && !(liveBoard(tab)||[]).length) return '<p class="lvnote">Couldn\'t reach ESPN\'s '+esc(tab.toUpperCase())+' scoreboard. Trying again shortly.</p>';
+    if(!list.length) return note + '<p class="lvnote">'+(q ? 'No team on this board matches that.' : stw ? 'No '+stw+' games here'+(LIVE.date ? '.' : ' right now.') : 'No games on ESPN\'s scoreboard for this league'+(LIVE.date ? ' that day.' : ' right now.'))+'</p>';
     var tile = function(e){ return liveTile(tab, e, hits[e.id]); };
     var grouped = !q && !LIVE.grp[tab] && list.some(function(e){ return liveGroup(tab, e); });
     if(!grouped) return note + '<div class="lvgrid">'+list.map(tile).join('')+'</div>';
@@ -4789,22 +4842,26 @@ footer b{color:var(--ink);}
     return '<div class="lvfilt">'+st+srch+'</div>'+chips+on;
   }
   function liveInner(){
-    var avail = LIVE_SPORTS.filter(function(x){ return (LIVE.ev[x[0]]||[]).length || liveSlateGames(x[0]).length; });
-    if(!LIVE.at && !Object.keys(LIVE.err).length) return '<p class="lvnote">Loading scores from ESPN…</p>';
-    if(!avail.length) return '<p class="lvnote">No games on ESPN\'s scoreboards right now.'+liveStamp()+'</p>';
+    var bar = liveDateBar();
+    if(LIVE.date && !LIVE.dat[LIVE.date]) return bar + '<p class="lvnote">Loading '+esc(LIVE.date)+' from ESPN…</p>';
+    var avail = LIVE_SPORTS.filter(function(x){ return (liveBoard(x[0])||[]).length || liveSecSlate(x[0]).length; });
+    if(!LIVE.date && !LIVE.at && !Object.keys(LIVE.err).length) return bar + '<p class="lvnote">Loading scores from ESPN…</p>';
+    if(!avail.length) return bar + '<p class="lvnote">No games on ESPN\'s scoreboards '+(LIVE.date ? 'that day.' : 'right now.')+liveStamp()+'</p>';
     var keys = avail.map(function(x){ return x[0]; });
+    var cnt = function(k){ return liveCounts(k, liveBoard(k) || []); };
     var tab = keys.indexOf(LIVE.tab) >= 0 ? LIVE.tab : null;
-    if(!tab) keys.some(function(k){ if(liveCounts(k).live && liveSlateGames(k).length){ tab = k; return true; } });
-    if(!tab) keys.some(function(k){ if(liveCounts(k).live){ tab = k; return true; } });
-    if(!tab) keys.some(function(k){ if(liveSlateGames(k).length){ tab = k; return true; } });
+    if(!tab) keys.some(function(k){ if(cnt(k).live && liveSecSlate(k).length){ tab = k; return true; } });
+    if(!tab) keys.some(function(k){ if(cnt(k).live){ tab = k; return true; } });
+    if(!tab) keys.some(function(k){ if(liveSecSlate(k).length){ tab = k; return true; } });
     tab = tab || keys[0]; LIVE.cur = tab;
     var tabs = '<div class="lvtabs" role="tablist">'+avail.map(function(x){
-      var c = liveCounts(x[0]);
+      var c = cnt(x[0]);
       return '<button type="button" role="tab" data-ltab="'+x[0]+'" aria-selected="'+(x[0] === tab)+'"'+(x[0] === tab ? ' class="on"' : '')+'>'+x[1]
-        + (c.live ? '<span class="lvn live">'+c.live+' live</span>' : '<span class="lvn" title="Games on ESPN\'s scoreboard today">'+c.all+'</span>')+'</button>';
+        + (c.live ? '<span class="lvn live">'+c.live+' live</span>' : '<span class="lvn" title="Games on ESPN\'s scoreboard '+(LIVE.date ? 'that day' : 'today')+'">'+c.all+'</span>')+'</button>';
     }).join('')+'</div>';
-    var ev = LIVE.ev[tab] || [], slate = liveSlateGames(tab), hits = {};
-    slate.forEach(function(g){ var h = liveFind(tab, g); if(h) hits[h.e.id] = {g:g, sw:h.sw}; });
+    var ev = liveBoard(tab) || [], slate = liveSecSlate(tab), hits = {}, pay = liveSecPay();
+    var dHit = LIVE.date && pay && pay.slate && pay.slate.date !== DATA.slate.date ? pay.slate.date : null;  // its card is on another slate: switch to it first
+    slate.forEach(function(g){ var h = liveFind(tab, g, ev); if(h) hits[h.e.id] = {g:g, sw:h.sw, T:pay, d:dHit}; });
     var nSlate = Object.keys(hits).length, scope = LIVE.scope === 'all' || !nSlate ? 'all' : 'slate';
     var list = ev.filter(function(e){ return scope === 'all' || hits[e.id]; });
     if(LIVE.grp[tab] && !list.some(function(e){ return liveHasTag(tab, e, LIVE.grp[tab]); })) delete LIVE.grp[tab];
@@ -4814,9 +4871,10 @@ footer b{color:var(--ink);}
       + '<button type="button" data-lscope="slate"'+(scope === 'slate' ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"')+(nSlate ? '' : ' disabled')+'>Our slate'+(nSlate ? ' ('+nSlate+')' : '')+'</button>'
       + '<button type="button" data-lscope="all"'+(scope === 'all' ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"')+'>All games ('+ev.length+')</button></span>'
       + '<button type="button" class="lvref" data-lref="1" title="Check ESPN again now">↻ Refresh</button>'+liveStamp()+'</div>';
-    return tabs + ctl + (ev.length ? liveFilters(tab, list) : '') + '<div id="lvbody">'+liveBody(tab, list, hits)+'</div>';
+    return bar + tabs + ctl + (ev.length ? liveFilters(tab, list) : '') + '<div id="lvbody">'+liveBody(tab, list, hits)+'</div>';
   }
   function liveStamp(){
+    if(LIVE.date){ var t = LIVE.dat[LIVE.date]; return t ? '<span class="lvstamp">ESPN · '+esc(LIVE.date)+' · read '+t.toLocaleTimeString('en-US', {hour:'numeric', minute:'2-digit'})+'</span>' : ''; }
     return LIVE.at ? '<span class="lvstamp">ESPN · '+LIVE.at.toLocaleTimeString('en-US', {hour:'numeric', minute:'2-digit', second:'2-digit'})+'</span>' : '';
   }
   // the live line on today's slate cards (in progress, or final on ESPN but not graded here yet)
@@ -4881,23 +4939,29 @@ footer b{color:var(--ink);}
     LIVE.busy = true;
     var full = all || Date.now() - LIVE.full > 10*60000;
     if(full) LIVE.full = Date.now();
-    Promise.all(LIVE_SPORTS.filter(function(sp){ return liveDue(sp, full); }).map(liveFetch)).then(function(){
+    var jobs = LIVE_SPORTS.filter(function(sp){ return liveDue(sp, full); }).map(liveFetch), dd = LIVE.date;
+    var soon = Date.now() + 3*60000, dLive = dd && LIVE.dat[dd] && LIVE_SPORTS.some(function(sp){ return ((LIVE.dev[dd]||{})[sp[0]]||[]).some(function(e){
+      var s = liveState(e); return s === 'in' || (s === 'pre' && new Date(e.date) <= soon); }); });
+    if(dd && (all || dLive)) jobs.push(liveFetchDate(dd));
+    Promise.all(jobs).then(function(){
       LIVE.busy = false; LIVE.at = new Date(); liveRender();
-      var any = LIVE_SPORTS.some(function(sp){ return liveCounts(sp[0]).live; });
+      var any = LIVE_SPORTS.some(function(sp){ return liveCounts(sp[0]).live; }) || dLive;
       LIVE.timer = setTimeout(liveTick, any ? 30000 : 120000);
     });
   }
   document.addEventListener('visibilitychange', function(){ if(!document.hidden && !LIVE.busy) liveTick(); });
   function liveGo(el){
-    var id = el.getAttribute('data-lgo');
-    if(!document.getElementById(id)){ if(VIEW_PAST){ var b = document.getElementById('sdtoday'); if(b) b.click(); } }
-    setTimeout(function(){ var el = document.getElementById(id); if(!el) return;
+    var id = el.getAttribute('data-lgo'), d = el.getAttribute('data-ldt');
+    var jump = function(){ setTimeout(function(){ var el = document.getElementById(id); if(!el) return;
       var sec = el.closest('#slate > section[data-lg]'); if(sec && sec.hidden) sec.hidden = false;  // hidden by the Leagues filter: show it
-      jumpTo(id); }, 0);
+      jumpTo(id); }, 0); };
+    if(d && DATA.slate.date !== d){ showSlate(d, jump); return; }
+    if(!document.getElementById(id)){ if(VIEW_PAST){ var b = document.getElementById('sdtoday'); if(b) b.click(); } }
+    jump();
   }
   document.addEventListener('click', function(e){
     var t = e.target.closest('[data-ltab]');
-    if(t){ LIVE.tab = t.getAttribute('data-ltab'); try{ localStorage.setItem('dl-livetab', LIVE.tab); }catch(err){} liveRender(); if(!(LIVE.tab in LIVE.ev)) liveTick(); return; }
+    if(t){ LIVE.tab = t.getAttribute('data-ltab'); try{ localStorage.setItem('dl-livetab', LIVE.tab); }catch(err){} liveRender(); if(!LIVE.date && !(LIVE.tab in LIVE.ev)) liveTick(); return; }
     var sc = e.target.closest('[data-lscope]');
     if(sc && !sc.disabled){ LIVE.scope = sc.getAttribute('data-lscope'); try{ localStorage.setItem('dl-livescope', LIVE.scope); }catch(err){} liveRender(); return; }
     var ls = e.target.closest('[data-lst]');
@@ -4911,9 +4975,13 @@ footer b{color:var(--ink);}
     if(sh){ var sk = sh.getAttribute('data-lshut'); if(LIVE.shut[sk]) delete LIVE.shut[sk]; else LIVE.shut[sk] = 1;
       try{ localStorage.setItem('dl-liveshut', JSON.stringify(LIVE.shut)); }catch(err){} liveRender(); return; }
     if(e.target.closest('[data-lref]')){ liveTick(true); return; }
+    var ds = e.target.closest('[data-ldstep]');
+    if(ds){ liveSetDate(liveAddDays(LIVE.date || liveETDay(), +ds.getAttribute('data-ldstep'))); return; }
+    if(e.target.closest('[data-ldtoday]')){ liveSetDate(null); return; }
     var go = e.target.closest('[data-lgo]');
     if(go){ e.preventDefault(); liveGo(go); }
   });
+  document.addEventListener('change', function(e){ if(e.target.id === 'lvdate' && e.target.value) liveSetDate(e.target.value); });
   document.addEventListener('input', function(e){
     if(e.target.id !== 'lvq') return;
     LIVE.q = e.target.value;

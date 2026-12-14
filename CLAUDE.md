@@ -1215,6 +1215,15 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   chip), and a "Showing: <league> · <status> · <search>" line with "✕ Clear filters" (back to All /
   All competitions / no search; Our slate | All games is left as is) shows whenever a filter is on
   (2026-12-14, the user's ask).
+  Date picker (2026-12-14, the user's ask; today is the default and a picked date isn't saved): a
+  "Date ‹ [date] › Today" row tops the section (`liveDateBar`, `LIVE.date`, null = today's board).
+  Another day reads ESPN's `?dates=YYYYMMDD` board for every sport at once (`liveFetchDate`, kept in
+  `LIVE.dev[date]`; soccer and NCAAB keep their limit / groups params). CFB's bowl board ignores the
+  date and lists every bowl, so CFB reads `groups=80&limit=300` with seasontype 2 and 3 and keeps that
+  Eastern day's games. That day's slate (`slates/<date>.json`, else today's or the viewed one) is loaded
+  so "Our slate" and your pick notes work there, and tapping one of its games switches the slate view to
+  that date first (`showSlate(d, then)`). A chosen day is read again only on ↻ Refresh or while it has a
+  game on; today's board keeps polling for the cards' live lines either way.
   NCAAB conferences (2026-12-14, the user's ask): the NCAAB tab reads ESPN's whole Division I board
   (`?groups=50&limit=400`; the default board is only its featured games, 4 of 36 on 12-13). Chips:
   Top 25, then each conference (`NCAAB_CONF`, ESPN's 32 Division I conference ids from the core API's
