@@ -2,7 +2,7 @@
   "date": "2026-12-13",
   "weekday": "Sunday",
   "sport": "ncaab",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-13T16:20:00Z",
   "games": [
     {
@@ -77,14 +77,7 @@
         "AdjDE 109.5 (227th) vs 94.0 (11th) \u2014 Virginia's defense is far better, no def-veto",
         "Virginia is 10-1, blew out Bethune-Cookman 70-42 last time out (Dec 8); Western Carolina is 4-5/4-6, with 3 losses in its last 5 against real competition (Wake Forest, Butler, Charlotte)"
       ],
-      "time": "12:00 PM ET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "pickCover",
-        "pickSpreadReturn"
-      ]
+      "time": "12:00 PM ET"
     },
     {
       "altCategoryTally": "0-1",
@@ -158,12 +151,7 @@
         "AdjDE 93.6 (9th) vs 92.2 (5th)",
         "USC is 10-1 on a 3-game win streak; Texas Tech is 8-1, back from a 10-day layoff and blew out Omaha 79-38 last time out (Dec 8)"
       ],
-      "time": "2:00 PM ET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "time": "2:00 PM ET"
     },
     {
       "altCategoryTally": "0-1",
@@ -271,12 +259,7 @@
           "result": "miss"
         }
       ],
-      "time": "3:30 PM ET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "time": "3:30 PM ET"
     },
     {
       "altCategoryTally": "2-1",
@@ -301,7 +284,7 @@
       "awayMoneyline": -460,
       "awayPDpg": 22.9,
       "awayRank": 12,
-      "awayScore": null,
+      "awayScore": 91.0,
       "awaySpread": -9.5,
       "awaySpreadOdds": -106,
       "confidence": "skip",
@@ -313,7 +296,7 @@
       "homeMoneyline": 359,
       "homePDpg": 5.2,
       "homeRank": null,
-      "homeScore": null,
+      "homeScore": 78.0,
       "homeSpread": 9.5,
       "homeSpreadOdds": -115,
       "lineMove": {
@@ -364,7 +347,8 @@
           "leans": "Washington Huskies",
           "leanPct": 52.1,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -379,7 +363,8 @@
           "leans": "Washington Huskies",
           "leanPct": 54.2,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -394,7 +379,8 @@
           "leans": "Washington Huskies",
           "leanPct": 53.8,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -409,7 +395,8 @@
           "leans": "Washington Huskies",
           "leanPct": 57.1,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         },
         {
           "weight": 0.5,
@@ -424,10 +411,12 @@
           "leans": "UCLA Bruins",
           "leanPct": 54.0,
           "against": true,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         }
       ],
       "time": "8:00 PM ET"
     }
-  ]
+  ],
+  "scoredAt": "2026-12-14T03:48:20.378689+00:00"
 }
