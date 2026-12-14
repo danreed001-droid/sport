@@ -4696,31 +4696,37 @@ footer b{color:var(--ink);}
         g = {k: 'id'+(id||slug), n: nm.replace(/\bNcaa\b/, 'NCAA'), o: 100};
       }
       else g = {k: 'other', n: 'Other competitions', o: 999};
-    } else if(sport === 'ncaab'){
+    } else if(COLLEGE_CONF[sport]){
       var cg = ((e.competitions||[])[0]||{}).groups;  // a conference game carries its conference; the rest sit under Non-conference
       var ck = cg && cg.isConference !== false && cg.id ? String(cg.id) : null;
-      g = ck ? ncaabConf(ck, cg.shortName) : {k: 'nc', n: 'Non-conference games', o: 900};
-    } else if(sport === 'cfb'){
-      var rk = ((e.competitions||[])[0]||{competitors:[]}).competitors.some(function(t){ var r = (t.curatedRank||{}).current; return r && r <= 25; });
-      g = rk ? {k: 't25', n: 'Top 25 team playing', o: 0} : {k: 'nr', n: 'Unranked teams', o: 1};
+      g = ck ? collegeConf(sport, ck, cg.shortName) : ((e.season||{}).type === 3 ? {k: 'nc', n: sport === 'cfb' ? 'Bowls and playoff' : 'Postseason', o: 900} : {k: 'nc', n: 'Non-conference games', o: 900});
     }
     return e._grp = g;
   }
-  // ESPN's Division I men's basketball conferences (core API groups/50/children, 2026-27); the short names ESPN uses, a few spelled out
-  var NCAAB_CONF = {'1':'America East','62':'American','3':'Atlantic 10','2':'ACC','46':'ASUN','8':'Big 12','4':'Big East','5':'Big Sky','6':'Big South',
-    '7':'Big Ten','9':'Big West','10':'CAA','11':'C-USA','45':'Horizon','12':'Ivy','13':'MAAC','14':'MAC','16':'MEAC','18':'Missouri Valley','44':'Mountain West',
-    '19':'NEC','20':'OVC','21':'Pac-12','22':'Patriot','23':'SEC','24':'SoCon','25':'Southland','26':'SWAC','49':'Summit','27':'Sun Belt','30':'UAC','29':'WCC'};
-  var NCAAB_CONF_ORDER = ['23','7','8','2','4','62','29','44','3','21'];
-  function ncaabConf(id, nm){ var i = NCAAB_CONF_ORDER.indexOf(id); return {k: 'c'+id, n: NCAAB_CONF[id] || nm || 'Conference '+id, o: i >= 0 ? 10+i : 100}; }
-  // what a filter chip can pick a game by: its group, and for NCAAB also Top 25 and each team's conference
+  // ESPN's college conferences (core API: men's basketball groups/50/children, 2026-27; football FBS groups/80 and FCS 81, 2026);
+  // the short names ESPN uses, a few spelled out
+  var COLLEGE_CONF = {
+    ncaab: {'1':'America East','62':'American','3':'Atlantic 10','2':'ACC','46':'ASUN','8':'Big 12','4':'Big East','5':'Big Sky','6':'Big South',
+      '7':'Big Ten','9':'Big West','10':'CAA','11':'C-USA','45':'Horizon','12':'Ivy','13':'MAAC','14':'MAC','16':'MEAC','18':'Missouri Valley','44':'Mountain West',
+      '19':'NEC','20':'OVC','21':'Pac-12','22':'Patriot','23':'SEC','24':'SoCon','25':'Southland','26':'SWAC','49':'Summit','27':'Sun Belt','30':'UAC','29':'WCC'},
+    cfb: {'151':'American','1':'ACC','4':'Big 12','5':'Big Ten','12':'C-USA','18':'FBS independents','15':'MAC','17':'Mountain West','9':'Pac-12','8':'SEC','37':'Sun Belt',
+      '20':'Big Sky (FCS)','48':'CAA (FCS)','32':'FCS independents','22':'Ivy (FCS)','24':'MEAC (FCS)','21':'Missouri Valley (FCS)','25':'NEC (FCS)','179':'OVC (FCS)',
+      '27':'Patriot (FCS)','28':'Pioneer (FCS)','29':'SoCon (FCS)','30':'Southland (FCS)','31':'SWAC (FCS)','177':'UAC (FCS)'}};
+  var COLLEGE_CONF_ORDER = {ncaab: ['23','7','8','2','4','62','29','44','3','21'], cfb: ['8','5','4','1','151','17','37','15','12','9','18']};
+  var COLLEGE_FCS = {'20':1,'48':1,'32':1,'22':1,'24':1,'21':1,'25':1,'179':1,'27':1,'28':1,'29':1,'30':1,'31':1,'177':1};
+  function collegeConf(sport, id, nm){
+    var i = COLLEGE_CONF_ORDER[sport].indexOf(id);
+    return {k: 'c'+id, n: COLLEGE_CONF[sport][id] || nm || 'Conference '+id, o: i >= 0 ? 10+i : sport === 'cfb' && COLLEGE_FCS[id] ? 200 : 100};
+  }
+  // what a filter chip can pick a game by: its group, and for college also Top 25 and each team's conference
   // (so the SEC chip shows LSU's non-conference game too)
   function liveTags(sport, e){
     if(e._tags) return e._tags;
     var g = liveGroup(sport, e), t = g ? [g] : [];
-    if(sport === 'ncaab'){
+    if(COLLEGE_CONF[sport]){
       t = []; var cs = ((e.competitions||[])[0]||{competitors:[]}).competitors, seen = {};
       if(cs.some(function(c){ var r = (c.curatedRank||{}).current; return r && r <= 25; })) t.push({k: 't25', n: 'Top 25', o: 0});
-      cs.forEach(function(c){ var id = (c.team||{}).conferenceId; if(id && NCAAB_CONF[id] && !seen[id]){ seen[id] = 1; t.push(ncaabConf(String(id))); } });
+      cs.forEach(function(c){ var id = (c.team||{}).conferenceId; if(id && COLLEGE_CONF[sport][id] && !seen[id]){ seen[id] = 1; t.push(collegeConf(sport, String(id))); } });
     }
     return e._tags = t;
   }
@@ -4771,7 +4777,7 @@ footer b{color:var(--ink);}
     if(keys.length > 1){
       keys.sort(function(a, b){ return ((gs[b].g.k === 't25') - (gs[a].g.k === 't25')) || (!!gs[b].mine - !!gs[a].mine) || (!!gs[b].live - !!gs[a].live) || (gs[a].g.o - gs[b].g.o) || (gs[b].n - gs[a].n) || (gs[a].g.n < gs[b].g.n ? -1 : 1); });
       var cur = LIVE.grp[tab];
-      chips = '<div class="lvgchips" role="group" aria-label="'+(tab === 'soccer' ? 'Competition' : tab === 'ncaab' ? 'Conference' : 'Games')+'"><button type="button" data-lgrp=""'+(!cur ? ' class="on"' : '')+'>'+(tab === 'soccer' ? 'All competitions' : 'All')+' <span class="lvn">'+base.length+'</span></button>'
+      chips = '<div class="lvgchips" role="group" aria-label="'+(tab === 'soccer' ? 'Competition' : COLLEGE_CONF[tab] ? 'Conference' : 'Games')+'"><button type="button" data-lgrp=""'+(!cur ? ' class="on"' : '')+'>'+(tab === 'soccer' ? 'All competitions' : 'All')+' <span class="lvn">'+base.length+'</span></button>'
         + keys.map(function(k){ var G = gs[k], on = cur === k;
           return '<button type="button" data-lgrp="'+esc(k)+'"'+(on ? ' class="on"' : '')+'>'+esc(G.g.n)+' <span class="lvn">'+G.n+'</span>'+(G.live ? '<span class="lvn live">'+G.live+' live</span>' : '')+'</button>'; }).join('')+'</div>';
     }

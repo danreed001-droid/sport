@@ -1221,7 +1221,11 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   groups/50/children; power conferences first, `NCAAB_CONF_ORDER`); a chip takes every game with a
   team from that conference, non-conference games included (`liveTags` / `liveHasTag`; each team's
   `conferenceId`). With All shown, conference games sit under their conference
-  (`competitions[0].groups`) and the rest under "Non-conference games". CFB keeps Top 25 / Unranked.
+  (`competitions[0].groups`) and the rest under "Non-conference games".
+  CFB the same (2026-12-14, the user's ask): `COLLEGE_CONF` / `COLLEGE_CONF_ORDER` per sport (football:
+  ESPN's FBS conferences, core API groups/80/children, then FCS groups/81 tagged "(FCS)" and listed
+  last, `COLLEGE_FCS`); its board stays ESPN's default (all FBS games on a Saturday, 58 on 11-21; in
+  December it lists every bowl ahead). Postseason games (`season.type` 3) sit under "Bowls and playoff".
   Who has the ball and the drive (2026-12-13, the user's ask): football uses ESPN's
   `situation.possession`, basketball reads it off the last play (`liveBBPoss`: rebound /
   timeout -> that team; basket, last free throw, turnover, foul -> the other; a miss or
