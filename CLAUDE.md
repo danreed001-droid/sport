@@ -1325,6 +1325,19 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   less 10-17, 24:00 53-65, 25:00 94-109, 26:00 148-169 (46-47%, p 0.2-0.6; any win 49.8%);
   after a loss with 23:00 or less 207-195. Slightly fadeable, never significant; 2026 so far 1-1
   (25:00 or less 4-3). Nothing added.
+  Red zone luck (2026-12-14, the user's ask after the 2025 Falcons: won 22-6 at Minnesota with 1 TD
+  on 5 red-zone trips, +3 turnovers, 12-6 after three quarters, then lost 30-0 at Carolina as 5.5-point
+  favorites; scratchpad rzluck/; nflverse 2010-2025 without 2020, regular season, next game in the same
+  season, records for the FADE). The user's combination -- won, poor red zone, +2 turnovers, within 7
+  after Q3 and won by 10+ -- 15-20 (tiny, the wrong way); turnovers alone 618-627, the late pull-away
+  175-173, both added nothing. The red zone alone did: won with 3+ trips inside the 20 and TDs on a
+  third or fewer 344-270 (56.0%, p=0.003), 2010-17 207-162, 2018-25 137-108, 10 of 15 seasons
+  positive; TD rate 25% or less 55.5%, 40% 54.2%, 50% 51.9%; 5+ trips 76-49; weeks 9+ 176-124, 1-8
+  168-146; next game home / away / favored / underdog all 55.6-56.5%; the turnover battle and yards
+  don't change it. After a loss the same red zone is 357-357, so it's a win built on field goals that
+  the market overrates. A shuffle of the 12-cell threshold grid gives a cell this strong 2% of the
+  time (more cuts were tried around it). Not added; live it could read ESPN's box "Red Zone
+  (Made-Att)" (the Falcons game: 1-5).
   CFB possession test (2026-12-13, the user's ask: "test CFB possession trends with scenarios and
   combis"; scratchpad cfbposs/): cfbfastR play-by-play drives (sportsdataverse-data releases,
   `cfbfastR_cfb_pbp`; ESPN game ids) 2015-2025 without 2020, regular season, FBS vs FBS, the same
