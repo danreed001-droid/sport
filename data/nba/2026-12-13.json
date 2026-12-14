@@ -1395,11 +1395,11 @@
       "awayMoneyline": 196,
       "awayNetRtg": -6.04,
       "awayPDpg": -6,
-      "awayScore": null,
+      "awayScore": 106.0,
       "awaySpread": 6.5,
       "awaySpreadOdds": -105,
       "confidence": "solid",
-      "correct": null,
+      "correct": true,
       "gameTotal": 217.5,
       "gameTotalOverOdds": -114,
       "gameTotalUnderOdds": -106,
@@ -1407,7 +1407,7 @@
       "homeMoneyline": -237,
       "homeNetRtg": 10.87,
       "homePDpg": 9.9,
-      "homeScore": null,
+      "homeScore": 111.0,
       "homeSpread": -6.5,
       "homeSpreadOdds": -115,
       "injuries": {
@@ -1451,9 +1451,9 @@
       },
       "netRtgGap": 86.21,
       "pick": "San Antonio Spurs",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": false,
+      "pickReturn": 42.19,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -1649,7 +1649,8 @@
           "pct": 53.4,
           "leans": "LA Clippers",
           "leanPct": 53.4,
-          "against": false
+          "against": false,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -1663,11 +1664,21 @@
           "pct": 53.5,
           "leans": "San Antonio Spurs",
           "leanPct": 53.5,
-          "against": false
+          "against": false,
+          "result": "miss"
         }
       ],
       "time": "7:00 PM ET",
-      "totalsLine": 217.5
+      "totalsLine": 217.5,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickCover",
+        "pickReturn",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "1-0",
