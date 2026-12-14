@@ -585,8 +585,8 @@
       "confidence": "skip",
       "correct": null,
       "gameTotal": 210.5,
-      "gameTotalOverOdds": -110,
-      "gameTotalUnderOdds": -110,
+      "gameTotalOverOdds": -115,
+      "gameTotalUnderOdds": -105,
       "home": "Orlando Magic",
       "homeMoneyline": 114,
       "homeNetRtg": -0.8,
@@ -613,7 +613,7 @@
       "lineMove": {
         "spread": [
           2.5,
-          2.5
+          1.5
         ],
         "total": [
           210.5,
@@ -622,11 +622,11 @@
         "ml": {
           "home": [
             124.0,
-            112.0
+            105.0
           ],
           "away": [
             -147.0,
-            -133.0
+            -125.0
           ]
         },
         "public": {
@@ -634,7 +634,7 @@
           "moneyHome": 53,
           "rlm": null
         },
-        "checked": "2026-12-14T21:47:51+00:00"
+        "checked": "2026-12-14T22:14:12+00:00"
       },
       "netRtgGap": 6.9,
       "pick": null,
@@ -644,8 +644,19 @@
       "skipReason": "netrtg-gap",
       "skipped": true,
       "starterOut": {
+        "checked": "2026-12-14T22:14:11+00:00",
+        "line": {
+          "open": 2.5,
+          "now": 1.5
+        },
         "away": [
           {
+            "player": "Jaylen Brown",
+            "pos": "SG",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 7,
             "avg": [
               16,
               33.2,
@@ -715,15 +726,15 @@
                   0.3
                 ]
               }
-            ],
-            "lastGame": false,
-            "missed": 7,
-            "out": true,
-            "player": "Jaylen Brown",
-            "pos": "SG",
-            "status": "Out"
+            ]
           },
           {
+            "player": "Joel Embiid",
+            "pos": "C",
+            "status": "Day-To-Day",
+            "out": false,
+            "lastGame": true,
+            "missed": 0,
             "avg": [
               19,
               32.0,
@@ -793,15 +804,15 @@
                   2.0
                 ]
               }
-            ],
-            "lastGame": true,
-            "missed": 0,
-            "out": false,
-            "player": "Joel Embiid",
-            "pos": "C",
-            "status": "Day-To-Day"
+            ]
           },
           {
+            "player": "Dominick Barlow",
+            "pos": "PF",
+            "status": "Day-To-Day",
+            "out": false,
+            "lastGame": true,
+            "missed": 0,
             "avg": [
               8,
               19.1,
@@ -871,18 +882,17 @@
                   0.4
                 ]
               }
-            ],
-            "lastGame": true,
-            "missed": 0,
-            "out": false,
-            "player": "Dominick Barlow",
-            "pos": "PF",
-            "status": "Day-To-Day"
+            ]
           }
         ],
-        "checked": "2026-12-14T17:36:37+00:00",
         "home": [
           {
+            "player": "Franz Wagner",
+            "pos": "PF",
+            "status": "Out",
+            "out": true,
+            "lastGame": true,
+            "missed": 0,
             "avg": [
               23,
               35.6,
@@ -931,44 +941,34 @@
                 ],
                 "without": null
               }
-            ],
-            "lastGame": true,
-            "missed": 0,
-            "out": true,
-            "player": "Franz Wagner",
-            "pos": "PF",
-            "status": "Out"
+            ]
           }
-        ],
-        "line": {
-          "now": 2.5,
-          "open": 2.5
-        }
+        ]
       },
       "statLines": [
         "PD/g +0.2 vs -0.8 (2026-27 season to date)",
         "NetRtg +0.2 vs -0.8 (48.3th vs 41.4th pct of 30 teams \u2014 gap 6.9)",
         "Injuries: PHI missing Jaylen Brown (hamstring), Dean Wade; ORL missing BOTH Paolo Banchero and Franz Wagner plus 3 more"
       ],
-      "statsCheck": "Rule 65: Backing Orlando Magic: Philadelphia 76ers has given 65 minutes a game to players 6'4\" and under over its last five, 61 more than Orlando Magic (4), and the spread is +2.5 -- 70.2% ATS, 85-36 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay, spread within 2.5); unseen 2018-19 + 2021-22: 37-17; 2024-now 27-8; spreads of 3-3.5 (34-32) left out.",
+      "statsCheck": "Rule 65: Backing Orlando Magic: Philadelphia 76ers has given 65 minutes a game to players 6'4\" and under over its last five, 61 more than Orlando Magic (4), and the spread is +1.5 -- 70.2% ATS, 85-36 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay, spread within 2.5); unseen 2018-19 + 2021-22: 37-17; 2024-now 27-8; spreads of 3-3.5 (34-32) left out.",
       "statsFavors": "Orlando Magic",
       "statsLine": {
-        "homeSpread": 2.5,
-        "awaySpread": -2.5,
-        "homeSpreadOdds": -116,
-        "awaySpreadOdds": -104,
-        "homeMoneyline": 112,
-        "awayMoneyline": -133
+        "homeSpread": 1.5,
+        "awaySpread": -1.5,
+        "homeSpreadOdds": -106,
+        "awaySpreadOdds": -114,
+        "homeMoneyline": 105,
+        "awayMoneyline": -125
       },
       "statsRules": [
         {
           "rule": 65,
           "name": "Near pick'em (spread within 2.5): back the team facing an opponent that plays 60+ more minutes a game of players 6'4\" and under (on trial)",
           "backtest": "70.2% ATS, 85-36 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay, spread within 2.5); unseen 2018-19 + 2021-22: 37-17; 2024-now 27-8; spreads of 3-3.5 (34-32) left out",
-          "detail": "Backing Orlando Magic: Philadelphia 76ers has given 65 minutes a game to players 6'4\" and under over its last five, 61 more than Orlando Magic (4), and the spread is +2.5 -- 70.2% ATS, 85-36 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay, spread within 2.5); unseen 2018-19 + 2021-22: 37-17; 2024-now 27-8; spreads of 3-3.5 (34-32) left out."
+          "detail": "Backing Orlando Magic: Philadelphia 76ers has given 65 minutes a game to players 6'4\" and under over its last five, 61 more than Orlando Magic (4), and the spread is +1.5 -- 70.2% ATS, 85-36 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay, spread within 2.5); unseen 2018-19 + 2021-22: 37-17; 2024-now 27-8; spreads of 3-3.5 (34-32) left out."
         }
       ],
-      "statsSpread": 2.5,
+      "statsSpread": 1.5,
       "storylines": [
         {
           "against": false,
@@ -1081,11 +1081,11 @@
         "ml": {
           "home": [
             -444.0,
-            -296.0
+            -308.0
           ],
           "away": [
             345.0,
-            241.0
+            249.0
           ]
         },
         "public": {
@@ -1093,7 +1093,7 @@
           "moneyHome": 43,
           "rlm": null
         },
-        "checked": "2026-12-14T21:01:55+00:00"
+        "checked": "2026-12-14T22:14:12+00:00"
       },
       "netRtgGap": 86.3,
       "pick": "Boston Celtics",
@@ -1260,8 +1260,8 @@
         "awaySpread": 8.5,
         "homeSpreadOdds": -108,
         "awaySpreadOdds": -112,
-        "homeMoneyline": -296,
-        "awayMoneyline": 241
+        "homeMoneyline": -308,
+        "awayMoneyline": 249
       },
       "statsRules": [
         {
@@ -1399,7 +1399,7 @@
       "injuries": {
         "away": {},
         "home": {
-          "5044385": "day-to-day",
+          "5044385": "out",
           "5095151": "out"
         }
       },
@@ -2066,9 +2066,9 @@
       "awaySpreadOdds": -110,
       "confidence": "lean",
       "correct": null,
-      "gameTotal": 225.5,
-      "gameTotalOverOdds": -108,
-      "gameTotalUnderOdds": -111,
+      "gameTotal": 224.5,
+      "gameTotalOverOdds": -113,
+      "gameTotalUnderOdds": -107,
       "home": "Memphis Grizzlies",
       "homeMoneyline": 101,
       "homeNetRtg": 7.4,
@@ -2099,7 +2099,7 @@
         ],
         "total": [
           224.5,
-          225.5
+          224.5
         ],
         "ml": {
           "home": [
@@ -2116,7 +2116,7 @@
           "moneyHome": 67,
           "rlm": null
         },
-        "checked": "2026-12-14T21:47:51+00:00"
+        "checked": "2026-12-14T22:14:12+00:00"
       },
       "netRtgGap": 34.5,
       "pick": "Memphis Grizzlies",
@@ -2401,7 +2401,7 @@
         }
       ],
       "time": "8:00 PM ET",
-      "totalsLine": 225.5
+      "totalsLine": 224.5
     },
     {
       "altCategoryTally": "1-4",
@@ -2783,8 +2783,8 @@
       "confidence": "lean",
       "correct": null,
       "gameTotal": 222.5,
-      "gameTotalOverOdds": -115,
-      "gameTotalUnderOdds": -106,
+      "gameTotalOverOdds": -110,
+      "gameTotalUnderOdds": -110,
       "home": "Phoenix Suns",
       "homeMoneyline": -142,
       "homeNetRtg": -2.9,

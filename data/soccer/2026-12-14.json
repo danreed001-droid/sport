@@ -2,7 +2,7 @@
   "date": "2026-12-14",
   "weekday": "Monday",
   "sport": "soccer",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-14T13:00:15Z",
   "auditChanges": [
     "Soccer Juventus-Monza: homeStriker Randal Kolo Muani (suspended) -> Nick Woltemade (expected); no pick change."
@@ -25,12 +25,12 @@
       "awayGK": "Antonin Kinsky",
       "awayKeeperSavePct": null,
       "awayMoneyline": -108,
-      "awayScore": null,
+      "awayScore": 0.0,
       "awayStriker": "Dominic Solanke",
       "awayXGpg": 1.31,
       "competition": "Premier League",
       "confidence": "draw-lean",
-      "correct": null,
+      "correct": false,
       "drawMoneyline": 265,
       "gameTotal": 2.5,
       "gameTotalOverOdds": 105,
@@ -41,7 +41,7 @@
       "homeGK": "Jack Butland",
       "homeKeeperSavePct": null,
       "homeMoneyline": 325,
-      "homeScore": null,
+      "homeScore": 2.0,
       "homeStriker": "Oli McBurnie",
       "homeXGpg": 1.1,
       "lineMove": {
@@ -70,7 +70,7 @@
         "checked": "2026-12-14T19:27:37+00:00"
       },
       "pick": "Draw",
-      "pickReturn": null,
+      "pickReturn": -100.0,
       "result": null,
       "skipped": false,
       "statLines": [
@@ -96,12 +96,12 @@
       "awayGK": "Ionut Radu",
       "awayKeeperSavePct": null,
       "awayMoneyline": 185,
-      "awayScore": null,
+      "awayScore": 1.0,
       "awayStriker": "Iago Aspas",
       "awayXGpg": 1.16,
       "competition": "La Liga",
       "confidence": "draw-lean",
-      "correct": null,
+      "correct": true,
       "drawMoneyline": 220,
       "gameTotal": 2.5,
       "gameTotalOverOdds": 105,
@@ -112,7 +112,7 @@
       "homeGK": "Fernando Pacheco",
       "homeKeeperSavePct": null,
       "homeMoneyline": 157,
-      "homeScore": null,
+      "homeScore": 1.0,
       "homeStriker": "Javi Puado",
       "homeXGpg": 0.91,
       "lineMove": {
@@ -141,7 +141,7 @@
         "checked": "2026-12-14T19:27:37+00:00"
       },
       "pick": "Draw",
-      "pickReturn": null,
+      "pickReturn": 220.0,
       "result": null,
       "skipped": false,
       "statLines": [
@@ -220,14 +220,7 @@
         "xG/g (attack) 1.67 vs 1.00",
         "Season draw rate 28.6% vs 14.3%"
       ],
-      "time": "6:30 PM CET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ]
+      "time": "6:30 PM CET"
     },
     {
       "altCategoryTally": "Home 2 \u2013 Draw 0 \u2013 Away 0",
@@ -247,12 +240,12 @@
       "awayGK": "Demba Thiam",
       "awayKeeperSavePct": null,
       "awayMoneyline": 750,
-      "awayScore": null,
+      "awayScore": 2.0,
       "awayStriker": "Gustavo Varela",
       "awayXGpg": 1.53,
       "competition": "Serie A",
       "confidence": "lean",
-      "correct": null,
+      "correct": false,
       "drawMoneyline": 410,
       "gameTotal": 2.5,
       "gameTotalOverOdds": -155,
@@ -263,7 +256,7 @@
       "homeGK": "Guglielmo Vicario",
       "homeKeeperSavePct": null,
       "homeMoneyline": -250,
-      "homeScore": null,
+      "homeScore": 1.0,
       "homeStriker": "Nick Woltemade",
       "homeXGpg": 0.91,
       "lineMove": {
@@ -292,7 +285,7 @@
         "checked": "2026-12-14T19:27:37+00:00"
       },
       "pick": "Juventus",
-      "pickReturn": null,
+      "pickReturn": -100.0,
       "result": null,
       "skipped": false,
       "statLines": [
@@ -302,5 +295,6 @@
       ],
       "time": "8:45 PM CET"
     }
-  ]
+  ],
+  "scoredAt": "2026-12-14T22:14:03.486349+00:00"
 }

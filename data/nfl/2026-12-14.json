@@ -70,7 +70,7 @@
       "lineMove": {
         "spread": [
           -3.0,
-          -6.0
+          -5.5
         ],
         "total": [
           44.5,
@@ -79,14 +79,14 @@
         "ml": {
           "home": [
             -166.0,
-            -279.0
+            -253.0
           ],
           "away": [
             140.0,
-            229.0
+            208.0
           ]
         },
-        "checked": "2026-12-14T21:18:56+00:00"
+        "checked": "2026-12-14T22:14:13+00:00"
       },
       "offGap": 51.6,
       "pick": "Jacksonville Jaguars",
@@ -95,10 +95,20 @@
       "pickSpreadReturn": null,
       "skipped": false,
       "starterOut": {
+        "checked": "2026-12-14T22:14:11+00:00",
+        "line": {
+          "open": -3.0,
+          "now": -5.5
+        },
         "away": [],
-        "checked": "2026-12-14T05:40:23+00:00",
         "home": [
           {
+            "player": "Parker Washington",
+            "pos": "WR",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 2,
             "avg": [
               10,
               8.1,
@@ -155,15 +165,15 @@
                   0.0
                 ]
               }
-            ],
-            "lastGame": false,
-            "missed": 2,
-            "out": true,
-            "player": "Parker Washington",
-            "pos": "WR",
-            "status": "Out"
+            ]
           },
           {
+            "player": "Bhayshul Tuten",
+            "pos": "RB",
+            "status": "Questionable",
+            "out": false,
+            "lastGame": false,
+            "missed": 2,
             "avg": [
               10,
               15.8,
@@ -226,19 +236,9 @@
                   10.0
                 ]
               }
-            ],
-            "lastGame": false,
-            "missed": 2,
-            "out": false,
-            "player": "Bhayshul Tuten",
-            "pos": "RB",
-            "status": "Questionable"
+            ]
           }
-        ],
-        "line": {
-          "now": -6.0,
-          "open": -3.0
-        }
+        ]
       },
       "statLines": [
         "PD/g +1.9 vs +9.0",
