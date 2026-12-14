@@ -76,7 +76,7 @@ h1,h2,h3{font-family:'Big Shoulders Display','Arial Narrow',system-ui,sans-serif
 .lvfilt{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;margin-bottom:8px;}
 .lvstc button .lvn{margin-left:2px;} .lvstc button[disabled]{opacity:.45;cursor:default;}
 .lvq{font:inherit;font-size:13px;padding:5px 10px;border:1px solid var(--rule-2);border-radius:8px;background:var(--surface);color:var(--ink);min-width:0;flex:1 1 150px;max-width:240px;}
-.lvgchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding-bottom:4px;margin-bottom:8px;}
+.lvgchips{position:relative;display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding-bottom:4px;margin-bottom:8px;}
 .lvgchips button{flex:none;font:inherit;font-size:12px;font-weight:600;padding:4px 10px;border:1px solid var(--rule-2);border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;}
 .lvgchips button.on{background:var(--ink);color:var(--paper);border-color:var(--ink);}
 .lvgrp{margin-bottom:10px;} .lvgrp.shut{margin-bottom:4px;}
@@ -84,6 +84,8 @@ h1,h2,h3{font-family:'Big Shoulders Display','Arial Narrow',system-ui,sans-serif
 .lvgn{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:400;color:var(--muted);} .lvgn b{color:var(--loss);font-weight:700;}
 .lvcar{display:inline-block;font-size:11px;color:var(--muted);transition:transform .15s;} .lvgrp.shut .lvcar{transform:rotate(-90deg);}
 .lvqn{font-size:12px;}
+.lvact{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:-2px 0 10px;font-size:12.5px;color:var(--muted);} .lvact b{color:var(--ink);}
+.lvclr{font:inherit;font-size:12px;font-weight:600;padding:3px 10px;border:1px solid var(--rule-2);border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer;}
 @media (max-width:600px){.lvq{max-width:none;flex-basis:100%;}}
 .lvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:8px;}
 @media (max-width:600px){.lvgrid{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:6px;}}
@@ -4694,12 +4696,35 @@ footer b{color:var(--ink);}
         g = {k: 'id'+(id||slug), n: nm.replace(/\bNcaa\b/, 'NCAA'), o: 100};
       }
       else g = {k: 'other', n: 'Other competitions', o: 999};
-    } else if(sport === 'ncaab' || sport === 'cfb'){
+    } else if(sport === 'ncaab'){
+      var cg = ((e.competitions||[])[0]||{}).groups;  // a conference game carries its conference; the rest sit under Non-conference
+      var ck = cg && cg.isConference !== false && cg.id ? String(cg.id) : null;
+      g = ck ? ncaabConf(ck, cg.shortName) : {k: 'nc', n: 'Non-conference games', o: 900};
+    } else if(sport === 'cfb'){
       var rk = ((e.competitions||[])[0]||{competitors:[]}).competitors.some(function(t){ var r = (t.curatedRank||{}).current; return r && r <= 25; });
       g = rk ? {k: 't25', n: 'Top 25 team playing', o: 0} : {k: 'nr', n: 'Unranked teams', o: 1};
     }
     return e._grp = g;
   }
+  // ESPN's Division I men's basketball conferences (core API groups/50/children, 2026-27); the short names ESPN uses, a few spelled out
+  var NCAAB_CONF = {'1':'America East','62':'American','3':'Atlantic 10','2':'ACC','46':'ASUN','8':'Big 12','4':'Big East','5':'Big Sky','6':'Big South',
+    '7':'Big Ten','9':'Big West','10':'CAA','11':'C-USA','45':'Horizon','12':'Ivy','13':'MAAC','14':'MAC','16':'MEAC','18':'Missouri Valley','44':'Mountain West',
+    '19':'NEC','20':'OVC','21':'Pac-12','22':'Patriot','23':'SEC','24':'SoCon','25':'Southland','26':'SWAC','49':'Summit','27':'Sun Belt','30':'UAC','29':'WCC'};
+  var NCAAB_CONF_ORDER = ['23','7','8','2','4','62','29','44','3','21'];
+  function ncaabConf(id, nm){ var i = NCAAB_CONF_ORDER.indexOf(id); return {k: 'c'+id, n: NCAAB_CONF[id] || nm || 'Conference '+id, o: i >= 0 ? 10+i : 100}; }
+  // what a filter chip can pick a game by: its group, and for NCAAB also Top 25 and each team's conference
+  // (so the SEC chip shows LSU's non-conference game too)
+  function liveTags(sport, e){
+    if(e._tags) return e._tags;
+    var g = liveGroup(sport, e), t = g ? [g] : [];
+    if(sport === 'ncaab'){
+      t = []; var cs = ((e.competitions||[])[0]||{competitors:[]}).competitors, seen = {};
+      if(cs.some(function(c){ var r = (c.curatedRank||{}).current; return r && r <= 25; })) t.push({k: 't25', n: 'Top 25', o: 0});
+      cs.forEach(function(c){ var id = (c.team||{}).conferenceId; if(id && NCAAB_CONF[id] && !seen[id]){ seen[id] = 1; t.push(ncaabConf(String(id))); } });
+    }
+    return e._tags = t;
+  }
+  function liveHasTag(sport, e, k){ return liveTags(sport, e).some(function(x){ return x.k === k; }); }
   function liveMatchQ(e, q){
     var hay = ((e.competitions||[])[0]||{competitors:[]}).competitors.map(function(t){ var m = t.team || {};
       return [m.displayName, m.shortDisplayName, m.abbreviation, m.location, m.name].join(' '); }).join(' ');
@@ -4710,7 +4735,7 @@ footer b{color:var(--ink);}
     var q = liveNorm(LIVE.q), list = base, ord = {'in':0, 'pre':1, 'post':2}, note = '';
     if(q){ list = (LIVE.ev[tab] || []).filter(function(e){ return liveMatchQ(e, q); }); note = '<p class="lvnote lvqn">Teams matching “'+esc(LIVE.q)+'”, every game on the board ('+list.length+')</p>'; }
     else {
-      var gk = LIVE.grp[tab]; if(gk) list = list.filter(function(e){ var g = liveGroup(tab, e); return g && g.k === gk; });
+      var gk = LIVE.grp[tab]; if(gk) list = list.filter(function(e){ return liveHasTag(tab, e, gk); });
       if(LIVE.stEff !== 'all') list = list.filter(function(e){ return liveState(e) === LIVE.stEff; });
     }
     list = list.slice().sort(function(a, b){ var sa = ord[liveState(a)], sb = ord[liveState(b)]; if(sa !== sb) return sa - sb;
@@ -4741,16 +4766,21 @@ footer b{color:var(--ink);}
     }).join('')+'</span>';
     var srch = '<input type="search" id="lvq" class="lvq" placeholder="Find a team" aria-label="Find a team" value="'+esc(LIVE.q)+'" autocomplete="off" spellcheck="false">';
     var gs = {}, keys = [];
-    base.forEach(function(e){ var g = liveGroup(tab, e); if(!g) return; if(!gs[g.k]){ gs[g.k] = {g: g, n: 0, live: 0, mine: 0}; keys.push(g.k); } gs[g.k].n++; if(liveState(e) === 'in') gs[g.k].live++; if((LIVE.hits||{})[e.id]) gs[g.k].mine++; });
+    base.forEach(function(e){ liveTags(tab, e).forEach(function(g){ if(!gs[g.k]){ gs[g.k] = {g: g, n: 0, live: 0, mine: 0}; keys.push(g.k); } gs[g.k].n++; if(liveState(e) === 'in') gs[g.k].live++; if((LIVE.hits||{})[e.id]) gs[g.k].mine++; }); });
     var chips = '';
     if(keys.length > 1){
-      keys.sort(function(a, b){ return (!!gs[b].mine - !!gs[a].mine) || (!!gs[b].live - !!gs[a].live) || (gs[a].g.o - gs[b].g.o) || (gs[b].n - gs[a].n) || (gs[a].g.n < gs[b].g.n ? -1 : 1); });
+      keys.sort(function(a, b){ return ((gs[b].g.k === 't25') - (gs[a].g.k === 't25')) || (!!gs[b].mine - !!gs[a].mine) || (!!gs[b].live - !!gs[a].live) || (gs[a].g.o - gs[b].g.o) || (gs[b].n - gs[a].n) || (gs[a].g.n < gs[b].g.n ? -1 : 1); });
       var cur = LIVE.grp[tab];
-      chips = '<div class="lvgchips" role="group" aria-label="'+(tab === 'soccer' ? 'Competition' : 'Games')+'"><button type="button" data-lgrp=""'+(!cur ? ' class="on"' : '')+'>'+(tab === 'soccer' ? 'All competitions' : 'All')+' <span class="lvn">'+base.length+'</span></button>'
+      chips = '<div class="lvgchips" role="group" aria-label="'+(tab === 'soccer' ? 'Competition' : tab === 'ncaab' ? 'Conference' : 'Games')+'"><button type="button" data-lgrp=""'+(!cur ? ' class="on"' : '')+'>'+(tab === 'soccer' ? 'All competitions' : 'All')+' <span class="lvn">'+base.length+'</span></button>'
         + keys.map(function(k){ var G = gs[k], on = cur === k;
-          return '<button type="button" data-lgrp="'+esc(k)+'"'+(on ? ' class="on"' : '')+'>'+esc(G.g.n)+' <span class="lvn'+(G.live ? ' live' : '')+'">'+(G.live ? G.live+' live' : G.n)+'</span></button>'; }).join('')+'</div>';
+          return '<button type="button" data-lgrp="'+esc(k)+'"'+(on ? ' class="on"' : '')+'>'+esc(G.g.n)+' <span class="lvn">'+G.n+'</span>'+(G.live ? '<span class="lvn live">'+G.live+' live</span>' : '')+'</button>'; }).join('')+'</div>';
     }
-    return '<div class="lvfilt">'+st+srch+'</div>'+chips;
+    var act = [], gk = LIVE.grp[tab];
+    if(gk){ var gn = null; base.some(function(e){ return liveTags(tab, e).some(function(x){ if(x.k === gk){ gn = x.n; return true; } }); }); if(gn) act.push(esc(gn)); }
+    if(LIVE.stEff !== 'all') act.push({'in':'Live', pre:'Upcoming', post:'Final'}[LIVE.stEff]);
+    if(LIVE.q) act.push('\u201c'+esc(LIVE.q)+'\u201d');
+    var on = act.length ? '<div class="lvact"><span>Showing: <b>'+act.join(' · ')+'</b></span><button type="button" class="lvclr" data-lclr="1">✕ Clear filters</button></div>' : '';
+    return '<div class="lvfilt">'+st+srch+'</div>'+chips+on;
   }
   function liveInner(){
     var avail = LIVE_SPORTS.filter(function(x){ return (LIVE.ev[x[0]]||[]).length || liveSlateGames(x[0]).length; });
@@ -4771,7 +4801,7 @@ footer b{color:var(--ink);}
     slate.forEach(function(g){ var h = liveFind(tab, g); if(h) hits[h.e.id] = {g:g, sw:h.sw}; });
     var nSlate = Object.keys(hits).length, scope = LIVE.scope === 'all' || !nSlate ? 'all' : 'slate';
     var list = ev.filter(function(e){ return scope === 'all' || hits[e.id]; });
-    if(LIVE.grp[tab] && !list.some(function(e){ var g = liveGroup(tab, e); return g && g.k === LIVE.grp[tab]; })) delete LIVE.grp[tab];
+    if(LIVE.grp[tab] && !list.some(function(e){ return liveHasTag(tab, e, LIVE.grp[tab]); })) delete LIVE.grp[tab];
     LIVE.base = list; LIVE.hits = hits;
     LIVE.stEff = LIVE.st !== 'all' && list.some(function(e){ return liveState(e) === LIVE.st; }) ? LIVE.st : 'all';  // a saved status with no games shows all
     var ctl = '<div class="lvctl"><span class="segctl" role="group" aria-label="Which games">'
@@ -4811,7 +4841,14 @@ footer b{color:var(--ink);}
     var el = document.getElementById('liveinner'), qf = document.activeElement;
     if(el && qf && qf.id === 'lvq' && LIVE.cur && LIVE.base){  // typing in the search: redraw only the tiles so the box keeps focus
       var b = document.getElementById('lvbody'); if(b) b.innerHTML = liveBody(LIVE.cur, LIVE.base, LIVE.hits || {});
-    } else if(el) el.innerHTML = liveInner();
+    } else if(el){
+      var row0 = el.querySelector('.lvgchips'), sl = row0 ? row0.scrollLeft : 0;
+      el.innerHTML = liveInner();
+      var row = el.querySelector('.lvgchips'), onb = row && row.querySelector('button.on');
+      if(row){ row.scrollLeft = sl;  // keep where the row was, then make sure the chosen chip is in view
+        if(onb && (onb.offsetLeft < row.scrollLeft || onb.offsetLeft + onb.offsetWidth > row.scrollLeft + row.clientWidth))
+          row.scrollLeft = Math.max(0, onb.offsetLeft - 40); }
+    }
     var nl = 0; LIVE_SPORTS.forEach(function(x){ nl += liveCounts(x[0]).live; });
     var tb = document.getElementById('tolive'), tt = document.getElementById('tolivet');
     if(tb){ tb.classList.toggle('on', nl > 0); tt.textContent = nl ? nl+' live' : 'Live scores'; }
@@ -4819,7 +4856,8 @@ footer b{color:var(--ink);}
   }
   function liveFetch(sp){
     // soccer: ESPN's combined board stops at 100 matches unless asked for more (125 on 2026-12-13)
-    return fetch('https://site.api.espn.com/apis/site/v2/sports/'+sp[2]+'/scoreboard'+(sp[0] === 'soccer' ? '?limit=400' : ''), {cache:'no-store'})
+    // NCAAB: ESPN's default board is only its featured games (4 of 36 on 2026-12-13); groups=50 is all of Division I
+    return fetch('https://site.api.espn.com/apis/site/v2/sports/'+sp[2]+'/scoreboard'+(sp[0] === 'soccer' ? '?limit=400' : sp[0] === 'ncaab' ? '?groups=50&limit=400' : ''), {cache:'no-store'})
       .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
       .then(function(d){ LIVE.ev[sp[0]] = d.events || []; delete LIVE.err[sp[0]]; })
       .catch(function(){ LIVE.err[sp[0]] = true; });
@@ -4861,6 +4899,8 @@ footer b{color:var(--ink);}
     var lg = e.target.closest('[data-lgrp]');
     if(lg){ var k = lg.getAttribute('data-lgrp'); if(k) LIVE.grp[LIVE.cur] = k; else delete LIVE.grp[LIVE.cur];
       try{ localStorage.setItem('dl-livegrp', JSON.stringify(LIVE.grp)); }catch(err){} liveRender(); return; }
+    if(e.target.closest('[data-lclr]')){ delete LIVE.grp[LIVE.cur]; LIVE.st = 'all'; LIVE.q = '';
+      try{ localStorage.setItem('dl-livegrp', JSON.stringify(LIVE.grp)); localStorage.setItem('dl-livest', 'all'); }catch(err){} liveRender(); return; }
     var sh = e.target.closest('[data-lshut]');
     if(sh){ var sk = sh.getAttribute('data-lshut'); if(LIVE.shut[sk]) delete LIVE.shut[sk]; else LIVE.shut[sk] = 1;
       try{ localStorage.setItem('dl-liveshut', JSON.stringify(LIVE.shut)); }catch(err){} liveRender(); return; }

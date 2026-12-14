@@ -1210,6 +1210,18 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   scrollable chip row picks one group (`dl-livegrp`, per sport); with all shown the tiles sit under
   foldable headers (`dl-liveshut`), groups with our slate's games first, then ones with live games,
   then the big leagues (`SOC_LG_ORDER`), then by size.
+  The chosen chip stays in view (the redraw used to scroll the chip row back to the start, so a
+  picked league looked like the filter had reset; the row keeps its scroll and scrolls to the chosen
+  chip), and a "Showing: <league> · <status> · <search>" line with "✕ Clear filters" (back to All /
+  All competitions / no search; Our slate | All games is left as is) shows whenever a filter is on
+  (2026-12-14, the user's ask).
+  NCAAB conferences (2026-12-14, the user's ask): the NCAAB tab reads ESPN's whole Division I board
+  (`?groups=50&limit=400`; the default board is only its featured games, 4 of 36 on 12-13). Chips:
+  Top 25, then each conference (`NCAAB_CONF`, ESPN's 32 Division I conference ids from the core API's
+  groups/50/children; power conferences first, `NCAAB_CONF_ORDER`); a chip takes every game with a
+  team from that conference, non-conference games included (`liveTags` / `liveHasTag`; each team's
+  `conferenceId`). With All shown, conference games sit under their conference
+  (`competitions[0].groups`) and the rest under "Non-conference games". CFB keeps Top 25 / Unranked.
   Who has the ball and the drive (2026-12-13, the user's ask): football uses ESPN's
   `situation.possession`, basketball reads it off the last play (`liveBBPoss`: rebound /
   timeout -> that team; basket, last free throw, turnover, foul -> the other; a miss or
