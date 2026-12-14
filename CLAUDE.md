@@ -1197,6 +1197,9 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   nickname; `LIVE_ALIAS`). Every 30 s while a game is live and the page is in view, else every
   2 minutes; only due sports are fetched again (open tab, live or starting soon, today's slate
   sports), all every 10 minutes. Display only: grading still comes from the scoring run.
+  Soccer's combined board (`soccer/all`) stops at 100 matches unless asked for more, so the page
+  reads it with `?limit=400` (2026-12-14, the user saw "100" on the Soccer tab: 125 that day; slate
+  matches past the 100th were missing). The tab's number is the day's games on ESPN's board.
   Who has the ball and the drive (2026-12-13, the user's ask): football uses ESPN's
   `situation.possession`, basketball reads it off the last play (`liveBBPoss`: rebound /
   timeout -> that team; basket, last free throw, turnover, foul -> the other; a miss or
