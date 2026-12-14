@@ -1200,6 +1200,16 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   Soccer's combined board (`soccer/all`) stops at 100 matches unless asked for more, so the page
   reads it with `?limit=400` (2026-12-14, the user saw "100" on the Soccer tab: 125 that day; slate
   matches past the 100th were missing). The tab's number is the day's games on ESPN's board.
+  Finding games (2026-12-14, the user's ask: a way to find games without scrolling through 125):
+  under Our slate | All games, status chips All / Live / Upcoming / Final with counts (`dl-livest`;
+  a saved status with no games shows All), a "Find a team" box (searches every game on that sport's
+  board, ignoring the other filters; typing redraws only `#lvbody`), and groups: soccer by
+  competition (ESPN's league slug from the match links, e.g. `/league/eng.1`, named by `SOC_LG`, else
+  country + tier from `SOC_CC`; a few matches without the slug fall back to the uid's league id,
+  `SOC_LGID`, or the season slug), NCAAB/CFB by Top 25 team playing or not (`liveGroup`). A
+  scrollable chip row picks one group (`dl-livegrp`, per sport); with all shown the tiles sit under
+  foldable headers (`dl-liveshut`), groups with our slate's games first, then ones with live games,
+  then the big leagues (`SOC_LG_ORDER`), then by size.
   Who has the ball and the drive (2026-12-13, the user's ask): football uses ESPN's
   `situation.possession`, basketball reads it off the last play (`liveBBPoss`: rebound /
   timeout -> that team; basket, last free throw, turnover, foul -> the other; a miss or

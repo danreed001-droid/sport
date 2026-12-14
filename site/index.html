@@ -73,6 +73,18 @@ h1,h2,h3{font-family:'Big Shoulders Display','Arial Narrow',system-ui,sans-serif
 .lvref{font:inherit;font-size:12px;font-weight:600;background:var(--surface);color:var(--ink);border:1px solid var(--rule-2);border-radius:8px;padding:5px 10px;cursor:pointer;}
 .lvstamp{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);margin-left:auto;}
 .lvnote{color:var(--muted);margin:6px 0;} .lvnote .lvstamp{margin-left:8px;}
+.lvfilt{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;margin-bottom:8px;}
+.lvstc button .lvn{margin-left:2px;} .lvstc button[disabled]{opacity:.45;cursor:default;}
+.lvq{font:inherit;font-size:13px;padding:5px 10px;border:1px solid var(--rule-2);border-radius:8px;background:var(--surface);color:var(--ink);min-width:0;flex:1 1 150px;max-width:240px;}
+.lvgchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding-bottom:4px;margin-bottom:8px;}
+.lvgchips button{flex:none;font:inherit;font-size:12px;font-weight:600;padding:4px 10px;border:1px solid var(--rule-2);border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;}
+.lvgchips button.on{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.lvgrp{margin-bottom:10px;} .lvgrp.shut{margin-bottom:4px;}
+.lvgh{display:flex;align-items:baseline;gap:8px;width:100%;text-align:left;font:inherit;font-size:13.5px;font-weight:700;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--rule);padding:6px 2px 5px;margin-bottom:7px;cursor:pointer;}
+.lvgn{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:400;color:var(--muted);} .lvgn b{color:var(--loss);font-weight:700;}
+.lvcar{display:inline-block;font-size:11px;color:var(--muted);transition:transform .15s;} .lvgrp.shut .lvcar{transform:rotate(-90deg);}
+.lvqn{font-size:12px;}
+@media (max-width:600px){.lvq{max-width:none;flex-basis:100%;}}
 .lvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:8px;}
 @media (max-width:600px){.lvgrid{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:6px;}}
 .lvt{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:8px 10px 9px;display:flex;flex-direction:column;gap:3px;min-width:0;}
@@ -4186,8 +4198,10 @@ footer b{color:var(--ink);}
   // open tab and today's slate sports are fetched again. Slate games are matched
   // by team names; their cards get a live line, and your pick's cover status.
   var LIVE_SPORTS = [['nba','NBA','basketball/nba'],['nfl','NFL','football/nfl'],['ncaab','NCAAB','basketball/mens-college-basketball'],['cfb','CFB','football/college-football'],['mlb','MLB','baseball/mlb'],['soccer','Soccer','soccer/all']];
-  var LIVE = {ev:{}, err:{}, at:null, tab:null, scope:'slate', timer:0, busy:false, full:0};
-  try{ LIVE.tab = localStorage.getItem('dl-livetab'); LIVE.scope = localStorage.getItem('dl-livescope') || 'slate'; }catch(e){}
+  var LIVE = {ev:{}, err:{}, at:null, tab:null, scope:'slate', timer:0, busy:false, full:0, st:'all', grp:{}, q:'', shut:{}};
+  try{ LIVE.tab = localStorage.getItem('dl-livetab'); LIVE.scope = localStorage.getItem('dl-livescope') || 'slate';
+    LIVE.st = localStorage.getItem('dl-livest') || 'all'; LIVE.grp = JSON.parse(localStorage.getItem('dl-livegrp') || '{}') || {};
+    LIVE.shut = JSON.parse(localStorage.getItem('dl-liveshut') || '{}') || {}; }catch(e){}
   var LIVE_ALIAS = {'inter milan':'internazionale'};
   function liveNorm(s){ return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim(); }
   function liveFit(sport, name, t){
@@ -4635,6 +4649,109 @@ footer b{color:var(--ink);}
     ev.forEach(function(e){ if(liveState(e) === 'in') n.live++; });
     return n;
   }
+  // Finding games: soccer by competition (ESPN's league slug from the match links, e.g. eng.1),
+  // college by Top 25 or not; status chips and a team search for every sport.
+  var SOC_LG = {'eng.1':'Premier League','eng.2':'Championship','eng.3':'League One','eng.4':'League Two','eng.fa':'FA Cup','eng.league_cup':'Carabao Cup',
+    'eng.w.1':'Women\'s Super League','eng.w.fa':'Women\'s FA Cup','esp.1':'LaLiga','esp.2':'LaLiga 2','esp.w.1':'Liga F (women)','esp.copa_del_rey':'Copa del Rey',
+    'ita.1':'Serie A','ita.2':'Serie B','ita.coppa_italia':'Coppa Italia','ger.1':'Bundesliga','ger.2':'2. Bundesliga','ger.dfb_pokal':'DFB-Pokal',
+    'fra.1':'Ligue 1','fra.2':'Ligue 2','fra.coupe_de_france':'Coupe de France','ned.1':'Eredivisie','ned.2':'Eerste Divisie','ned.w.knvb_cup':'Dutch Women\'s Cup',
+    'por.1':'Primeira Liga','bel.1':'Belgian Pro League','tur.1':'Turkish Süper Lig','sco.1':'Scottish Premiership','sco.cis':'Scottish League Cup',
+    'aut.1':'Austrian Bundesliga','gre.1':'Greek Super League','nor.1':'Eliteserien (Norway)','den.1':'Danish Superliga','swe.1':'Allsvenskan (Sweden)',
+    'sui.1':'Swiss Super League','pol.1':'Ekstraklasa (Poland)','usa.1':'MLS','mex.1':'Liga MX','bra.1':'Brasileirão','arg.1':'Argentine Primera',
+    'arg.2':'Primera Nacional (Argentina)','jpn.1':'J1 League (Japan)','aus.1':'A-League','aus.w.1':'A-League Women','ind.1':'Indian Super League',
+    'ind.2':'I-League (India)','ecu.1':'LigaPro (Ecuador)','bol.1':'Bolivian Primera','col.1':'Primera A (Colombia)','per.1':'Liga 1 (Peru)',
+    'chi.1':'Chilean Primera','chi.copa_chi':'Copa Chile','sau.1':'Saudi Pro League','uefa.champions':'Champions League','uefa.europa':'Europa League',
+    'uefa.europa.conf':'Conference League','conmebol.libertadores':'Copa Libertadores','conmebol.sudamericana':'Copa Sudamericana',
+    'fifa.friendly':'International friendly','fifa.world.u17':'U-17 World Cup','fifa.cwc':'Club World Cup','concacaf.champions':'CONCACAF Champions Cup'};
+  var SOC_LG_ORDER = ['uefa.champions','eng.1','esp.1','ita.1','ger.1','fra.1','uefa.europa','uefa.europa.conf','usa.1','mex.1','eng.2','eng.fa','eng.league_cup',
+    'esp.copa_del_rey','ita.coppa_italia','ger.dfb_pokal','fra.coupe_de_france','ned.1','por.1','sco.1','bel.1','tur.1','sau.1','bra.1','arg.1',
+    'conmebol.libertadores','conmebol.sudamericana'];
+  var SOC_LGID = {'760':'mex.1'};  // ESPN league id -> slug, for matches whose links don't carry it (filled from the board too)
+  var SOC_CC = {eng:'England',esp:'Spain',ita:'Italy',ger:'Germany',fra:'France',ned:'Netherlands',por:'Portugal',bel:'Belgium',tur:'Turkey',sco:'Scotland',
+    aut:'Austria',gre:'Greece',nor:'Norway',den:'Denmark',swe:'Sweden',sui:'Switzerland',pol:'Poland',usa:'USA',mex:'Mexico',bra:'Brazil',arg:'Argentina',
+    jpn:'Japan',aus:'Australia',ind:'India',ecu:'Ecuador',bol:'Bolivia',col:'Colombia',per:'Peru',chi:'Chile',sau:'Saudi Arabia',uru:'Uruguay',par:'Paraguay',
+    ven:'Venezuela',crc:'Costa Rica',hon:'Honduras',gua:'Guatemala',slv:'El Salvador',cze:'Czechia',rus:'Russia',ukr:'Ukraine',rou:'Romania',cro:'Croatia',
+    srb:'Serbia',isr:'Israel',cyp:'Cyprus',irl:'Ireland',wal:'Wales',nir:'Northern Ireland',chn:'China',kor:'South Korea',fin:'Finland',isl:'Iceland',
+    hun:'Hungary',bul:'Bulgaria',svk:'Slovakia',svn:'Slovenia',egy:'Egypt',rsa:'South Africa',mar:'Morocco',qat:'Qatar',uae:'UAE',can:'Canada'};
+  function socLgName(s){
+    if(SOC_LG[s]) return SOC_LG[s];
+    var p = s.split('.'), c = SOC_CC[p[0]], w = p.indexOf('w') > 0, last = p[p.length-1];
+    if(!c) return s.toUpperCase();
+    return c + (w ? ' women' : '') + (/^\d+$/.test(last) ? (last === '1' ? ' league' : ' division '+last) : ' cup');
+  }
+  function liveGroup(sport, e){
+    if(e._grp) return e._grp;
+    var g = null;
+    if(sport === 'soccer'){
+      var s = null, id = (/~l:(\d+)/.exec(e.uid||'')||[])[1];
+      (e.links||[]).some(function(l){ var m = /\/league\/([a-z0-9_.]+)/.exec((l && l.href) || ''); if(m){ s = m[1]; return true; } });
+      if(s && id) SOC_LGID[id] = s;
+      s = s || (id && SOC_LGID[id]);
+      var slug = (e.season||{}).slug || '';
+      if(s){ var i = SOC_LG_ORDER.indexOf(s); g = {k: s, n: socLgName(s), o: i >= 0 ? i : 100}; }
+      else if(/\d{4}/.test(slug) && !/friendly/.test(slug)){
+        var nm = slug.replace(/^\d{4}(-\d{2})?-/, '').replace(/-+/g, ' ').replace(/\b\w/g, function(c){ return c.toUpperCase(); });
+        g = {k: 'id'+(id||slug), n: nm.replace(/\bNcaa\b/, 'NCAA'), o: 100};
+      }
+      else g = {k: 'other', n: 'Other competitions', o: 999};
+    } else if(sport === 'ncaab' || sport === 'cfb'){
+      var rk = ((e.competitions||[])[0]||{competitors:[]}).competitors.some(function(t){ var r = (t.curatedRank||{}).current; return r && r <= 25; });
+      g = rk ? {k: 't25', n: 'Top 25 team playing', o: 0} : {k: 'nr', n: 'Unranked teams', o: 1};
+    }
+    return e._grp = g;
+  }
+  function liveMatchQ(e, q){
+    var hay = ((e.competitions||[])[0]||{competitors:[]}).competitors.map(function(t){ var m = t.team || {};
+      return [m.displayName, m.shortDisplayName, m.abbreviation, m.location, m.name].join(' '); }).join(' ');
+    return liveNorm(hay).indexOf(q) >= 0;
+  }
+  // the tiles under the chips: status, group and search applied; soccer / college grouped under headers
+  function liveBody(tab, base, hits){
+    var q = liveNorm(LIVE.q), list = base, ord = {'in':0, 'pre':1, 'post':2}, note = '';
+    if(q){ list = (LIVE.ev[tab] || []).filter(function(e){ return liveMatchQ(e, q); }); note = '<p class="lvnote lvqn">Teams matching “'+esc(LIVE.q)+'”, every game on the board ('+list.length+')</p>'; }
+    else {
+      var gk = LIVE.grp[tab]; if(gk) list = list.filter(function(e){ var g = liveGroup(tab, e); return g && g.k === gk; });
+      if(LIVE.stEff !== 'all') list = list.filter(function(e){ return liveState(e) === LIVE.stEff; });
+    }
+    list = list.slice().sort(function(a, b){ var sa = ord[liveState(a)], sb = ord[liveState(b)]; if(sa !== sb) return sa - sb;
+      var da = new Date(a.date) - new Date(b.date); return sa === 2 ? -da : da; });
+    var stw = {'in':'live', 'pre':'upcoming', 'post':'finished'}[LIVE.stEff];
+    if(LIVE.err[tab] && !(LIVE.ev[tab]||[]).length) return '<p class="lvnote">Couldn\'t reach ESPN\'s '+esc(tab.toUpperCase())+' scoreboard. Trying again shortly.</p>';
+    if(!list.length) return note + '<p class="lvnote">'+(q ? 'No team on today\'s board matches that.' : stw ? 'No '+stw+' games here right now.' : 'No games on ESPN\'s scoreboard for this league right now.')+'</p>';
+    var tile = function(e){ return liveTile(tab, e, hits[e.id]); };
+    var grouped = !q && !LIVE.grp[tab] && list.some(function(e){ return liveGroup(tab, e); });
+    if(!grouped) return note + '<div class="lvgrid">'+list.map(tile).join('')+'</div>';
+    var gs = {}, keys = [];
+    list.forEach(function(e){ var g = liveGroup(tab, e); if(!gs[g.k]){ gs[g.k] = {g: g, ev: [], live: 0, mine: 0}; keys.push(g.k); }
+      gs[g.k].ev.push(e); if(liveState(e) === 'in') gs[g.k].live++; if(hits[e.id]) gs[g.k].mine++; });
+    keys.sort(function(a, b){ var A = gs[a], B = gs[b]; return (!!B.mine - !!A.mine) || (!!B.live - !!A.live) || (A.g.o - B.g.o) || (B.ev.length - A.ev.length) || (A.g.n < B.g.n ? -1 : 1); });
+    return keys.map(function(k){
+      var G = gs[k], sk = tab+'|'+k, shut = !!LIVE.shut[sk];
+      return '<div class="lvgrp'+(shut ? ' shut' : '')+'"><button type="button" class="lvgh" data-lshut="'+esc(sk)+'" aria-expanded="'+!shut+'">'
+        + '<span class="lvcar" aria-hidden="true">▾</span>'+esc(G.g.n)+'<span class="lvgn">'+G.ev.length+(G.live ? ' · <b>'+G.live+' live</b>' : '')+(G.mine ? ' · '+G.mine+' on our slate' : '')+'</span></button>'
+        + (shut ? '' : '<div class="lvgrid">'+G.ev.map(tile).join('')+'</div>')+'</div>';
+    }).join('');
+  }
+  function liveFilters(tab, base){
+    var n = {all: base.length, 'in': 0, pre: 0, post: 0};
+    base.forEach(function(e){ n[liveState(e)]++; });
+    var st = '<span class="segctl lvstc" role="group" aria-label="Game status">'+[['all','All'],['in','Live'],['pre','Upcoming'],['post','Final']].map(function(x){
+      var on = LIVE.stEff === x[0];
+      return '<button type="button" data-lst="'+x[0]+'" aria-pressed="'+on+'"'+(on ? ' class="on"' : '')+(x[0] !== 'all' && !n[x[0]] && !on ? ' disabled' : '')+'>'+x[1]+' <span class="lvn'+(x[0] === 'in' && n['in'] ? ' live' : '')+'">'+n[x[0]]+'</span></button>';
+    }).join('')+'</span>';
+    var srch = '<input type="search" id="lvq" class="lvq" placeholder="Find a team" aria-label="Find a team" value="'+esc(LIVE.q)+'" autocomplete="off" spellcheck="false">';
+    var gs = {}, keys = [];
+    base.forEach(function(e){ var g = liveGroup(tab, e); if(!g) return; if(!gs[g.k]){ gs[g.k] = {g: g, n: 0, live: 0, mine: 0}; keys.push(g.k); } gs[g.k].n++; if(liveState(e) === 'in') gs[g.k].live++; if((LIVE.hits||{})[e.id]) gs[g.k].mine++; });
+    var chips = '';
+    if(keys.length > 1){
+      keys.sort(function(a, b){ return (!!gs[b].mine - !!gs[a].mine) || (!!gs[b].live - !!gs[a].live) || (gs[a].g.o - gs[b].g.o) || (gs[b].n - gs[a].n) || (gs[a].g.n < gs[b].g.n ? -1 : 1); });
+      var cur = LIVE.grp[tab];
+      chips = '<div class="lvgchips" role="group" aria-label="'+(tab === 'soccer' ? 'Competition' : 'Games')+'"><button type="button" data-lgrp=""'+(!cur ? ' class="on"' : '')+'>'+(tab === 'soccer' ? 'All competitions' : 'All')+' <span class="lvn">'+base.length+'</span></button>'
+        + keys.map(function(k){ var G = gs[k], on = cur === k;
+          return '<button type="button" data-lgrp="'+esc(k)+'"'+(on ? ' class="on"' : '')+'>'+esc(G.g.n)+' <span class="lvn'+(G.live ? ' live' : '')+'">'+(G.live ? G.live+' live' : G.n)+'</span></button>'; }).join('')+'</div>';
+    }
+    return '<div class="lvfilt">'+st+srch+'</div>'+chips;
+  }
   function liveInner(){
     var avail = LIVE_SPORTS.filter(function(x){ return (LIVE.ev[x[0]]||[]).length || liveSlateGames(x[0]).length; });
     if(!LIVE.at && !Object.keys(LIVE.err).length) return '<p class="lvnote">Loading scores from ESPN…</p>';
@@ -4654,17 +4771,14 @@ footer b{color:var(--ink);}
     slate.forEach(function(g){ var h = liveFind(tab, g); if(h) hits[h.e.id] = {g:g, sw:h.sw}; });
     var nSlate = Object.keys(hits).length, scope = LIVE.scope === 'all' || !nSlate ? 'all' : 'slate';
     var list = ev.filter(function(e){ return scope === 'all' || hits[e.id]; });
-    var ord = {'in':0, 'pre':1, 'post':2};
-    list.sort(function(a, b){ var sa = ord[liveState(a)], sb = ord[liveState(b)]; if(sa !== sb) return sa - sb;
-      var da = new Date(a.date) - new Date(b.date); return sa === 2 ? -da : da; });
+    if(LIVE.grp[tab] && !list.some(function(e){ var g = liveGroup(tab, e); return g && g.k === LIVE.grp[tab]; })) delete LIVE.grp[tab];
+    LIVE.base = list; LIVE.hits = hits;
+    LIVE.stEff = LIVE.st !== 'all' && list.some(function(e){ return liveState(e) === LIVE.st; }) ? LIVE.st : 'all';  // a saved status with no games shows all
     var ctl = '<div class="lvctl"><span class="segctl" role="group" aria-label="Which games">'
       + '<button type="button" data-lscope="slate"'+(scope === 'slate' ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"')+(nSlate ? '' : ' disabled')+'>Our slate'+(nSlate ? ' ('+nSlate+')' : '')+'</button>'
       + '<button type="button" data-lscope="all"'+(scope === 'all' ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"')+'>All games ('+ev.length+')</button></span>'
       + '<button type="button" class="lvref" data-lref="1" title="Check ESPN again now">↻ Refresh</button>'+liveStamp()+'</div>';
-    var body = LIVE.err[tab] && !ev.length ? '<p class="lvnote">Couldn\'t reach ESPN\'s '+esc(tab.toUpperCase())+' scoreboard. Trying again shortly.</p>'
-      : !list.length ? '<p class="lvnote">No games on ESPN\'s scoreboard for this league right now.</p>'
-      : '<div class="lvgrid">'+list.map(function(e){ return liveTile(tab, e, hits[e.id]); }).join('')+'</div>';
-    return tabs + ctl + body;
+    return tabs + ctl + (ev.length ? liveFilters(tab, list) : '') + '<div id="lvbody">'+liveBody(tab, list, hits)+'</div>';
   }
   function liveStamp(){
     return LIVE.at ? '<span class="lvstamp">ESPN · '+LIVE.at.toLocaleTimeString('en-US', {hour:'numeric', minute:'2-digit', second:'2-digit'})+'</span>' : '';
@@ -4694,7 +4808,10 @@ footer b{color:var(--ink);}
     });
   }
   function liveRender(){
-    var el = document.getElementById('liveinner'); if(el) el.innerHTML = liveInner();
+    var el = document.getElementById('liveinner'), qf = document.activeElement;
+    if(el && qf && qf.id === 'lvq' && LIVE.cur && LIVE.base){  // typing in the search: redraw only the tiles so the box keeps focus
+      var b = document.getElementById('lvbody'); if(b) b.innerHTML = liveBody(LIVE.cur, LIVE.base, LIVE.hits || {});
+    } else if(el) el.innerHTML = liveInner();
     var nl = 0; LIVE_SPORTS.forEach(function(x){ nl += liveCounts(x[0]).live; });
     var tb = document.getElementById('tolive'), tt = document.getElementById('tolivet');
     if(tb){ tb.classList.toggle('on', nl > 0); tt.textContent = nl ? nl+' live' : 'Live scores'; }
@@ -4739,9 +4856,22 @@ footer b{color:var(--ink);}
     if(t){ LIVE.tab = t.getAttribute('data-ltab'); try{ localStorage.setItem('dl-livetab', LIVE.tab); }catch(err){} liveRender(); if(!(LIVE.tab in LIVE.ev)) liveTick(); return; }
     var sc = e.target.closest('[data-lscope]');
     if(sc && !sc.disabled){ LIVE.scope = sc.getAttribute('data-lscope'); try{ localStorage.setItem('dl-livescope', LIVE.scope); }catch(err){} liveRender(); return; }
+    var ls = e.target.closest('[data-lst]');
+    if(ls && !ls.disabled){ LIVE.st = ls.getAttribute('data-lst'); try{ localStorage.setItem('dl-livest', LIVE.st); }catch(err){} liveRender(); return; }
+    var lg = e.target.closest('[data-lgrp]');
+    if(lg){ var k = lg.getAttribute('data-lgrp'); if(k) LIVE.grp[LIVE.cur] = k; else delete LIVE.grp[LIVE.cur];
+      try{ localStorage.setItem('dl-livegrp', JSON.stringify(LIVE.grp)); }catch(err){} liveRender(); return; }
+    var sh = e.target.closest('[data-lshut]');
+    if(sh){ var sk = sh.getAttribute('data-lshut'); if(LIVE.shut[sk]) delete LIVE.shut[sk]; else LIVE.shut[sk] = 1;
+      try{ localStorage.setItem('dl-liveshut', JSON.stringify(LIVE.shut)); }catch(err){} liveRender(); return; }
     if(e.target.closest('[data-lref]')){ liveTick(true); return; }
     var go = e.target.closest('[data-lgo]');
     if(go){ e.preventDefault(); liveGo(go); }
+  });
+  document.addEventListener('input', function(e){
+    if(e.target.id !== 'lvq') return;
+    LIVE.q = e.target.value;
+    var b = document.getElementById('lvbody'); if(b && LIVE.cur && LIVE.base) b.innerHTML = liveBody(LIVE.cur, LIVE.base, LIVE.hits || {});
   });
   document.addEventListener('keydown', function(e){ var go = e.target.closest && e.target.closest('[data-lgo]'); if(go && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); liveGo(go); } });
   function liveHtml(){
