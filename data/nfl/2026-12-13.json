@@ -4,21 +4,2329 @@
   "sport": "nfl",
   "scored": false,
   "generatedAt": "2026-12-13T13:10:00-05:00",
-  "auditChanges": ["NFL NO@CAR: awayQB Derek Carr -> Spencer Rattler (rating 78.8 blend); Ledger skip(qb-veto) -> Carolina Panthers toss-up.", "NFL LAR@SF: homeQB Mac Jones -> Brock Purdy (rating 79.6 -> 120.6); Ledger Rams toss-up -> skip (qb-veto).", "NFL NYG@SEA: Injuries/Lineup x2 moved from Seattle to NY Giants (Lucas out, Nelson Q; Carter/Mauigoa no designation); Second Opinion pass 6-6 -> NY Giants lean 4-8."],
+  "auditChanges": [
+    "NFL NO@CAR: awayQB Derek Carr -> Spencer Rattler (rating 78.8 blend); Ledger skip(qb-veto) -> Carolina Panthers toss-up.",
+    "NFL LAR@SF: homeQB Mac Jones -> Brock Purdy (rating 79.6 -> 120.6); Ledger Rams toss-up -> skip (qb-veto).",
+    "NFL NYG@SEA: Injuries/Lineup x2 moved from Seattle to NY Giants (Lucas out, Nelson Q; Carter/Mauigoa no designation); Second Opinion pass 6-6 -> NY Giants lean 4-8."
+  ],
   "auditedAt": "2026-12-13T16:46:27Z",
   "games": [
-    {"altBlowoutCheck":"Chicago off a 27-9 win over Jacksonville (margin 18, qualifies): takeaway margin +4 (TRUE), favored -17.5 today (TRUE), Caleb Williams had a career-worst 4-INT game earlier this season (turnover-prone, TRUE); opponent-takeaway-rank and run-heavy-win sub-conditions unconfirmed. 3 of 5 sub-conditions confirmed, regression flag ON: +6 to Miami.","altBlowoutCover":true,"altBlowoutFavors":"Miami Dolphins","altBlowoutSpreadReturn":83.33,"altCategoryTally":"4-6","altConfidence":"pass","altCorrect":null,"altCover":null,"altPick":null,"altReasons":["Scoring margin: favors Chicago (PD/g +4.39 vs Miami -7.89; Miami's number also discounted, QB change to McCord)","Form: favors Chicago (7-game win streak under Williams; Miami's bad form stands under current starter McCord, doesn't offset)","Motivation/Spot: favors Chicago (chasing 8th straight win/NFC North lead; local coverage explicitly frames this as a 'no trap game')","Matchup splits: favors Chicago (takeaway-heavy defense, 4 takeaways last week, vs. Miami's McCord making just his 3rd-4th career start)"],"altReturn":null,"altSpreadReturn":null,"altTrendCheck":"Chicago's prior game (W 27-9 vs JAX, Dec 6): rush-attempt data unavailable from team recap, so Patterns C/D can't be confirmed; YPA 6.9 fails Pattern B. Miami's prior game (L 10-41 at DEN, Dec 6): 177 total yds, 125 pass/25 att (YPA 5.0), 18 rush att, lost by 31 — fails Pattern A's 426-yard threshold and Pattern B's YPA threshold. No pattern matched for either team.","altTrendFavors":null,"away":"Chicago Bears","awayMoneyline":-2500,"awayPDpg":4.39,"awayQB":"Caleb Williams","awayQBRating":98.2,"awayScore":29.0,"awaySpread":-17.5,"awaySpreadOdds":100,"awayYPP":58.06,"confidence":"solid","correct":null,"final":true,"gameTotal":39.5,"gameTotalOverOdds":-112,"gameTotalUnderOdds":-107,"gradedFields":["altBlowoutCover","altBlowoutSpreadReturn","awayScore","homeScore","nflStatsCover","nflStatsSpreadReturn","pickCover","pickSpreadReturn"],"home":"Miami Dolphins","homeMoneyline":1200,"homePDpg":-7.89,"homeQB":"Kyle McCord","homeQBRating":65.3,"homeScore":23.0,"homeSpread":17.5,"homeSpreadOdds":-120,"homeYPP":6.45,"injuries":{"away":{"15168":"out","4259545":"out","4360319":"out","4723086":"out","4911952":"out"},"home":{"4271632":"out","4362135":"out","4430681":"out","4711533":"out","4875079":"out"}},"lineMove":{"checked":"2026-12-13T17:54:45+00:00","ml":{"away":[-245.0,-1580.0],"home":[200.0,900.0]},"spread":[5.5,16.5],"total":[46.5,39.5]},"nflStatsCheck":"Rule 1: Backing Miami Dolphins: a 17.5-point home underdog (7+) -- home dogs this big covered 62.7% ATS in 2021-2025 but only 79-78 in 2010-2019 (on trial).","nflStatsCorrect":null,"nflStatsCover":true,"nflStatsFavors":"Miami Dolphins","nflStatsReturn":null,"nflStatsRules":[{"backtest":"55.4% ATS, 148-119 (2010-2025 without 2020); 2010-19 79-78, 2021-25 69-41 -- failed the seasons before it was found in the 2026-12-06 audit (on trial)","detail":"Backing Miami Dolphins: a 17.5-point home underdog (7+) -- home dogs this big covered 62.7% ATS in 2021-2025 but only 79-78 in 2010-2019 (on trial).","name":"Back a home underdog of 7+ points (fade a road favorite of 7+) (on trial)","rule":1}],"nflStatsSpreadReturn":83.33,"offGap":51.61,"pick":"Chicago Bears","pickCover":false,"pickReturn":null,"pickSpreadReturn":-100.0,"starterOut":{"away":[{"avg":[12,15.8,60.6,2.8,22.2],"gainers":[{"player":"Kyle Monangai","pos":"RB","with":[7,12.6,58.9,1.0,9.4],"without":null},{"player":"Roschon Johnson","pos":"RB","with":[5,5.8,20.6,1.8,17.2],"without":null},{"player":"Salvon Ahmed","pos":"RB","with":[3,4.7,36.0,0.7,5.7],"without":null}],"lastGame":true,"missed":0,"out":true,"player":"D'Andre Swift","pos":"RB","status":"Out"},{"avg":[11,5.5,3.7,36.1,0.3],"gainers":[{"player":"Stephen Carlson","pos":"TE","with":[1,4.0,2.0,30.0,0.0],"without":[1,4.0,2.0,10.0,0.0]},{"player":"Sam Roush","pos":"TE","with":[6,2.2,1.8,17.7,0.0],"without":[1,2.0,0.0,0.0,0.0]},{"player":"Cole Kmet","pos":"TE","with":[7,2.0,1.4,12.4,0.1],"without":null}],"lastGame":false,"missed":1,"out":true,"player":"Colston Loveland","pos":"TE","status":"Out"}],"checked":"2026-12-13T16:58:03+00:00","home":[{"avg":[11,14.6,64.1,2.0,10.2],"gainers":[{"player":"De'Von Achane","pos":"RB","with":[2,11.5,45.5,1.5,9.5],"without":[1,11.0,36.0,4.0,30.0]},{"player":"Jaylen Wright","pos":"RB","with":[9,3.9,5.7,0.6,2.3],"without":[1,1.0,-1.0,0.0,0.0]},{"player":"Kaytron Allen","pos":"RB","with":[3,2.0,6.3,1.0,14.3],"without":null}],"lastGame":true,"missed":0,"out":true,"player":"Ollie Gordon II","pos":"RB","status":"Out"}],"line":{"now":16.5,"open":5.5}},"statLines":["PD/g +4.39 vs -7.89","YPP pctile 58.1 vs 6.5 (51.6-pt gap)","QB rating 98.2 vs 65.3 (Williams vs McCord, 3rd-4th start)"],"storylines":[{"against":true,"fact":"Week 14: Miami Dolphins (1-11) hosts Chicago Bears (10-2).","key":"spoiler","leanPct":55.6,"leans":"Chicago Bears","live":"0-0","name":"Playing spoiler at home","pct":44.4,"record":"36-45","result":"hit","says":"back","team":"Miami Dolphins","unit":"ATS","weight":1},{"against":false,"fact":"Chicago Bears beat Jacksonville Jaguars 27-9 last game despite 9 penalties for 74 yards to their 5 for 34.","key":"beat_refs","leanPct":57.3,"leans":"Chicago Bears","live":"7-10","name":"Beat the refs too","pct":57.3,"record":"125-93","result":"miss","says":"back","team":"Chicago Bears","unit":"ATS","weight":1}],"thirdConfidence":"lean","thirdCorrect":null,"thirdCover":null,"thirdPick":"Chicago Bears","thirdProjectedMargin":-26,"thirdReasoning":"Chicago's defensive takeaway trend and Miami's rookie-adjacent QB (McCord, just his 3rd-4th start) are the deciding angles, backed by Chicago's own locker-room 'no trap game' discipline. Confidence stays at lean rather than strong given the inherent variance of laying 17.5 points.","thirdResearch":["Chicago has won 7 straight and is 10-2, chasing the NFC North and a potential bye; Miami is 1-11 with the league's worst point differential (-135) (CBS Sports, Dec 2026). Favors Chicago.","Miami's offense was held to a season-low 177 net yards by Denver last week; Chicago's defense (4 takeaways in its last game) projects to similarly stifle McCord. Favors Chicago.","[angle] Multiple Chicago staff/front-office members have past ties to the Dolphins organization; Chicago media (Fox32) explicitly framed this as a 'no trap game' storyline despite the lopsided record gap. Favors Chicago covering a large number.","[angle] Miami QB Kyle McCord is a rookie making only his 3rd-4th career start, 65.3 rating, thin margin for error against a playoff-caliber defense. Favors Chicago.","[angle] A recirculated wire recap claiming Miami is 'aiming for a 2nd 3-game win streak' doesn't reconcile with their 1-11 record and 31-point loss last week — flagging as a stale/conflicting narrative, not used.","Chicago's defense forced 4 takeaways (3 INT, 1 fumble recovery) last week, among the more opportunistic units in the NFL down the stretch. Favors Chicago.","Spread-specific: Chicago -17.5 is one of the largest lines of Week 14 — large favorite lines carry real backdoor-cover/garbage-time risk, tempering confidence despite the matchup edge.","Spread-specific: Miami has struggled badly against the spread through its 1-11 stretch; Chicago has generally covered through its 7-game win streak.","Spread-specific: the line held steady through the week with no material injury news shifting it, suggesting market confidence rather than a trap number.","Weather/Venue: no significant forecast issue reported for this game."],"thirdReturn":null,"thirdSpreadReturn":null,"time":"1:00 PM ET"},
-    {"altBlowoutCheck":"Cleveland's last game was a 27-10 win over Cincinnati (margin 17, qualifies): favored -4.5 today (TRUE, meets 3+ threshold), some turnover-history evidence for Sanders (TRUE); takeaway-margin/halftime-script and run-heavy-win sub-conditions were not confirmed (Cleveland led 14-0 early, suggesting not a come-from-behind script), and Atlanta's defensive ranking to satisfy 'opponent takes it away' is unconfirmed. Only 2 of 5 sub-conditions reasonably confirmed — flag OFF, no points awarded.","altBlowoutFavors":null,"altCategoryTally":"0-2","altConfidence":"pass","altCorrect":null,"altCover":null,"altPick":null,"altReasons":["Scoring margin: neutral (Atlanta's -4.70 PD/g built under Penix, not tonight's starter Dalton; Cleveland's own -3.69 built mostly under Watson, not tonight's starter Sanders — both tainted, neither independently strong)","Form: favors Cleveland (Sanders' own last-2-games record, won back-to-back including the Cincinnati upset, reflects the actual current starter and isn't discounted; Atlanta's losing streak was built under Penix and is neutralized)","Motivation/Spot: favors Cleveland (Atlanta 3-9 on a 5-game skid and eliminated from contention; Cleveland 7-5 still has flickering wild-card hopes)"],"altReturn":null,"altSpreadReturn":null,"altTrendCheck":"Atlanta's prior game (L 12-20 vs DET, Dec 6): 282 total yds, 253 pass/41 att (YPA 6.17), 20 rush att — fails Pattern A's margin threshold (lost by 8) and Pattern B's YPA threshold. Cleveland's prior game (W 27-10 vs CIN, Dec 6): passing/rushing split not confirmable to a precise team rush-attempt total from available sources. No pattern confirmed for either team (conservative read given data gaps).","altTrendFavors":null,"away":"Atlanta Falcons","awayMoneyline":190,"awayPDpg":-4.7,"awayQB":"Andy Dalton","awayQBRating":89.1,"awayScore":13.0,"awaySpread":4.5,"awaySpreadOdds":-105,"awayYPP":54.84,"confidence":"skip","correct":null,"final":true,"gameTotal":37.5,"gameTotalOverOdds":-103,"gameTotalUnderOdds":-117,"gradedFields":["awayScore","homeScore","nflStatsCorrect","nflStatsCover","nflStatsReturn","nflStatsSpreadReturn"],"home":"Cleveland Browns","homeMoneyline":-230,"homePDpg":-3.69,"homeQB":"Shedeur Sanders","homeQBRating":109.1,"homeScore":27.0,"homeSpread":-4.5,"homeSpreadOdds":-115,"homeYPP":41.94,"injuries":{"away":{"4376288":"out","4431210":"out","4575860":"out","4685590":"out","5344782":"out"},"home":{"4431325":"out","4685702":"out","4698598":"out","4808839":"out","5150249":"out"}},"lineMove":{"checked":"2026-12-13T17:54:45+00:00","ml":{"away":[-102.0,158.0],"home":[-118.0,-188.0]},"spread":[-1.5,-3.5],"total":[40.5,37.5]},"nflStatsCheck":"Rule 2: Fading Cleveland Browns: won last game (2026-12-06, vs. Cincinnati Bengals) as a 7.5-point underdog (7+) -- teams coming off an upset that big, 8 or fewer days earlier, were faded 54.4% of the time ATS in their next game, 2010-2025 without 2020 (93-78; on trial).","nflStatsCorrect":false,"nflStatsCover":false,"nflStatsFavors":"Atlanta Falcons","nflStatsReturn":-100.0,"nflStatsRules":[{"backtest":"54.4% ATS, 93-78 (2010-2025 without 2020, upset 8 or fewer days ago); 2010-16 41-42, 2017-25 52-36 -- failed the seasons before it was found in the 2026-12-06 audit (on trial)","detail":"Fading Cleveland Browns: won last game (2026-12-06, vs. Cincinnati Bengals) as a 7.5-point underdog (7+) -- teams coming off an upset that big, 8 or fewer days earlier, were faded 54.4% of the time ATS in their next game, 2010-2025 without 2020 (93-78; on trial).","name":"Fade a team that won its last game as a 7+ point underdog, 8 or fewer days ago (on trial)","rule":2}],"nflStatsSpreadReturn":-100.0,"offGap":12.9,"pick":null,"pickCover":null,"pickReturn":null,"pickSpreadReturn":null,"skipReason":"off-gap","skipped":true,"starterOut":{"away":[],"checked":"2026-12-13T17:54:41+00:00","home":[{"avg":[11,13.6,47.5,2.6,20.0],"gainers":[{"player":"Jaleel McLaughlin","pos":"RB","with":[3,0.7,10.3,0.0,0.0],"without":[1,9.0,41.0,4.0,14.0]},{"player":"Michael Burton","pos":"RB","with":[1,0.0,0.0,0.0,0.0],"without":[1,1.0,2.0,0.0,0.0]},{"player":"Dylan Sampson","pos":"RB","with":[6,4.3,19.2,3.3,29.7],"without":null}],"lastGame":true,"missed":0,"out":true,"player":"Quinshon Judkins","pos":"RB","status":"Out"}],"line":{"now":-3.5,"open":-1.5}},"statLines":["PD/g -4.70 vs -3.69 (both teams playing backup QBs)","YPP pctile 54.8 vs 41.9 (12.9-pt gap, screened out)","QB rating 89.1 vs 109.1 (Dalton 0 starts for ATL vs Sanders, 2 starts)"],"storylines":[{"against":true,"fact":"Cleveland Browns is 7-5 but has been outscored 228-246, and is a -4.5 favorite.","key":"smoke_mirrors","leanPct":54.8,"leans":"Cleveland Browns","live":"1-5","name":"Smoke and mirrors","pct":45.2,"record":"70-85","result":"miss","says":"fade","team":"Cleveland Browns","unit":"ATS","weight":1},{"against":false,"fact":"Cleveland Browns beat Cincinnati Bengals 27-10 last game while Cincinnati Bengals was penalized 9 times for 83 yards (to 6 for 35).","key":"flag_help","leanPct":55.0,"leans":"Atlanta Falcons","live":"13-8","name":"Help from the flags","pct":55.0,"record":"149-122","result":"miss","says":"fade","team":"Cleveland Browns","unit":"ATS","weight":0.5}],"thirdConfidence":"lean","thirdCorrect":null,"thirdCover":null,"thirdPick":"Cleveland Browns","thirdProjectedMargin":-6.5,"thirdReasoning":"Atlanta's QB downgrade to a zero-starts-for-the-team Dalton, against a Cleveland team playing meaningful December football, is the deciding factor, though Cleveland's own blowout-win letdown risk and an efficient market number keep this at lean rather than strong.","thirdResearch":["Michael Penix Jr. (shoulder) is OUT, forcing Atlanta to start Andy Dalton, who has zero starts for the team this season (AJC, Dec 2026). Favors Cleveland.","The line moved from Falcons -1.5 to Falcons +4.5 (a 6-point swing) purely on the Penix injury news (SI Betting, Dec 2026) — the market has already priced in the QB change fully.","[angle] Atlanta has lost 5 straight games and is eliminated from realistic playoff positioning; coverage frames this as a team playing out the string. Favors Cleveland.","[angle] A Falcons assistant/coach with reported prior ties to the Browns organization faces his old team for the first time since departing — an emotional subplot cutting both ways, no clear directional lean.","Dalton, an 89.1-rated game-manager a year ago with Carolina, projects Atlanta to lean run-heavy without Penix's mobility.","Spread-specific: Cleveland is 7-5 and has won back-to-back including an upset of Cincinnati; Atlanta is 3-9 on a 5-game skid — recent-form gap favors Cleveland covering a modest number.","Spread-specific: a 4.5-point home-favorite number for a healthy-QB team over an emergency-QB team is a fairly standard 'new starter tax' line, reducing exploitable edge either way.","Spread-specific: Cleveland's last win came by exactly 17 points, satisfying this model's own blowout-win regression criteria for a possible letdown spot, tempering confidence in a big Cleveland cover.","Weather/Venue: mid-December Cleveland outdoor game, typical cold conditions, nothing extreme reported.","Cleveland's QB Shedeur Sanders is 2-0 in his last 2 starts; Atlanta's Dalton is an emergency fill-in with 0 starts for this team this season."],"thirdReturn":null,"thirdSpreadReturn":null,"time":"1:00 PM ET"},
-    {"altBlowoutCheck":"Denver's last game was a 41-10 win over Miami (margin 31, qualifies): favored by only 3 today, at the literal 3+ threshold (TRUE), 40 rush attempts in that win (TRUE, run-heavy), Bo Nix has had recurring turnover/'sophomore slump' concerns this season (TRUE); takeaway-margin detail and the Jets' defensive ranking were not confirmed. 3 of 5 sub-conditions confirmed, regression flag ON: +6 to the NY Jets.","altBlowoutCorrect":false,"altBlowoutCover":true,"altBlowoutFavors":"New York Jets","altBlowoutReturn":-100.0,"altBlowoutSpreadReturn":87.72,"altCategoryTally":"2-8","altConfidence":"strong","altCorrect":false,"altCover":true,"altPick":"New York Jets","altReasons":["Scoring margin: favors Denver (PD/g +4.11 vs -7.89, no QB change either side)","Form: favors Denver (part of a 7-of-8 stretch under Nix, a clean recent signal)","Rest: favors NY Jets (coming off a Week 13 bye)","Market: favors NY Jets (Broncos -3 is a modest number for a 9-3 team over a 4-8 team, suggesting the market already respects the Jets' rest/recent form)"],"altReturn":-100.0,"altSpreadReturn":87.72,"altTrendCheck":"Denver's prior game (W 41-10 vs MIA, Dec 6): 397 total yds, 264 pass/29 att (YPA 9.1), 40 rush att → overall YPP 5.75, just above Pattern B's 5.15 ceiling — does not fire. NY Jets' prior game (W 23-12 vs MIA, Nov 29, before their Week 13 bye): 305 total yds, 230 pass/22 att (YPA 10.5), 29 rush att → overall YPP 5.98, also misses Pattern B's ceiling. No pattern matched for either team.","altTrendFavors":null,"away":"Denver Broncos","awayMoneyline":-161,"awayPDpg":4.11,"awayQB":"Bo Nix","awayQBRating":83.9,"awayScore":24.0,"awaySpread":-3,"awaySpreadOdds":-105,"awayYPP":12.9,"confidence":"skip","correct":null,"final":true,"gameTotal":43.5,"gameTotalOverOdds":-110,"gameTotalUnderOdds":-110,"gradedFields":["altBlowoutCorrect","altBlowoutCover","altBlowoutReturn","altBlowoutSpreadReturn","altCorrect","altCover","altReturn","altSpreadReturn","awayScore","homeScore"],"home":"New York Jets","homeMoneyline":136,"homePDpg":-7.89,"homeQB":"Geno Smith","homeQBRating":103.6,"homeScore":22.0,"homeSpread":3,"homeSpreadOdds":-114,"homeYPP":51.61,"injuries":{"away":{"4039007":"out","4241820":"out","4683535":"out","4868598":"out","5159802":"out"},"home":{"3134353":"out","4039485":"out","4241410":"out","4429636":"out","4683815":"out"}},"lineMove":{"checked":"2026-12-13T17:54:45+00:00","ml":{"away":[-245.0,-185.0],"home":[200.0,155.0]},"spread":[5.5,3.0],"total":[40.5,43.5]},"offGap":38.71,"pick":null,"pickCover":null,"pickReturn":null,"pickSpreadReturn":null,"skipReason":"qb-veto","skipped":true,"statLines":["PD/g +4.11 vs -7.89","YPP pctile 12.9 vs 51.6 (38.7-pt gap)","QB rating 83.9 vs 103.6 (Nix vs Smith)"],"storylines":[{"against":true,"fact":"Week 14: New York Jets (4-8) hosts Denver Broncos (9-3).","key":"spoiler","leanPct":55.6,"leans":"Denver Broncos","live":"0-0","name":"Playing spoiler at home","pct":44.4,"record":"36-45","result":"hit","says":"back","team":"New York Jets","unit":"ATS","weight":1},{"against":false,"fact":"Denver Broncos beat Miami Dolphins 41-10 last game while Miami Dolphins was penalized 7 times for 85 yards (to 6 for 41).","key":"flag_help","leanPct":55.0,"leans":"New York Jets","live":"13-8","name":"Help from the flags","pct":55.0,"record":"149-122","result":"hit","says":"fade","team":"Denver Broncos","unit":"ATS","weight":0.5}],"thirdConfidence":"lean","thirdCorrect":null,"thirdCover":null,"thirdPick":"New York Jets","thirdProjectedMargin":1.5,"thirdReasoning":"The Jets' rest advantage and recent form, combined with Denver's letdown risk off its biggest win of the season, are the deciding angles; this would flip back to Denver if Bo Nix avoids the turnover bug that has dogged him this season.","thirdResearch":["Denver has won 7 of its last 8 and is in the thick of the race for the AFC's #1 seed (CBS Sports, Dec 2026). Favors Denver.","The Jets are 'refreshed' off their Week 13 bye and carry a 2-game win streak into this one despite the 4-8 record (NY Jets official site, Dec 2026). Favors Jets.","[angle] Jets have a clear rest edge (bye week) against a Denver team on its normal weekly cadence. Favors Jets ATS.","[angle] Denver's 41-10 demolition of Miami last week was its biggest win of the season, raising letdown risk against a desperate, rested Jets team at home — classic trap-game shape. Favors Jets.","[angle] Bo Nix has faced recurring 'sophomore slump'/turnover questions despite the team's overall success; any uptick on the road would keep this game close. Favors Jets.","Geno Smith's production through 12 games has drawn comparisons to peak veteran QB play (ABC7NY, Dec 2026) — a legitimate starter for an underdog.","Spread-specific: a 3-point road-favorite number for a 9-3 team over a 4-8 team is unusually modest, suggesting the market already respects the Jets' recent form/rest.","Spread-specific: Denver's form this season has come mostly at altitude/home; as a true road favorite the sample is thinner.","Spread-specific: Jets as home underdogs off a bye have historical value in a vacuum — rest advantage narrows margins.","Weather/Venue: mid-December MetLife Stadium outdoor game, typical cold but nothing extreme flagged for kickoff."],"thirdReturn":null,"thirdSpreadReturn":null,"time":"1:00 PM ET"},
-    {"altBlowoutCheck":"Neither team's last game was a win of any margin (Houston lost by 3, Washington lost by 7) — check does not apply to either team this week.","altBlowoutFavors":null,"altCategoryTally":"1-1","altConfidence":"pass","altCorrect":null,"altCover":null,"altPick":null,"altReasons":["Scoring margin: favors Houston (PD/g +4.75, materially positive and no QB change, vs Washington's -3.71 which is also discounted given Daniels' missed/interrupted time this season)","Motivation/Spot: favors Washington ('How a disastrous Sunday all but ended the Texans' playoff hopes' vs. Washington building on a big win)"],"altReturn":null,"altSpreadReturn":null,"altTrendCheck":"Houston's prior game (L 10-13 at PIT, Dec 6): 238 pass yds/39 att (YPA 6.1), 19 rush att — fails Pattern A (lost by only 3) and Pattern B. Washington's prior game (L 20-27 vs TEN, Dec 6 — the game Daniels exited with the ankle injury): 333 total yds, 220 pass/28 att (YPA 7.9, meets Pattern B's floor) but overall YPP 6.66 (fails the 5.15 ceiling) — does not fire; 22 rush att fails Pattern C's 34-attempt floor. No pattern matched for either team.","altTrendFavors":null,"away":"Houston Texans","awayMoneyline":-142,"awayPDpg":4.75,"awayQB":"C.J. Stroud","awayQBRating":101.4,"awayScore":19.0,"awaySpread":-2.5,"awaySpreadOdds":-114,"awayYPP":61.29,"confidence":"skip","correct":null,"final":true,"gameTotal":44.5,"gameTotalOverOdds":-109,"gameTotalUnderOdds":-110,"gradedFields":["awayScore","homeScore"],"home":"Washington Commanders","homeMoneyline":120,"homePDpg":-3.71,"homeQB":"Jayden Daniels","homeQBRating":92,"homeScore":22.0,"homeSpread":2.5,"homeSpreadOdds":-106,"homeYPP":45.16,"injuries":{"away":{"3045474":"out","4033812":"out","4362504":"out","4429022":"out","4429693":"out"},"home":{"4432722":"out","4605488":"out","5081432":"out","5151317":"out","5153070":"out"}},"lineMove":{"checked":"2026-12-13T17:54:46+00:00","ml":{"away":[-130.0,-150.0],"home":[110.0,127.0]},"spread":[2.5,3.0],"total":[44.5,44.5]},"offGap":16.13,"pick":null,"pickCover":null,"pickReturn":null,"pickSpreadReturn":null,"skipReason":"off-gap","skipped":true,"statLines":["PD/g +4.75 vs -3.71","YPP pctile 61.3 vs 45.2 (16.1-pt gap, screened out)","QB rating 101.4 vs 92.0 (Daniels returning from ankle injury)"],"thirdConfidence":"lean","thirdCorrect":null,"thirdCover":null,"thirdPick":"Washington Commanders","thirdProjectedMargin":-2,"thirdReasoning":"Daniels' full-health return and Washington's positive-momentum framing against a Houston team with fading motivation tip this slightly to Washington, but Houston's floor with a healthy Stroud and Washington's own offensive-identity questions keep this at lean rather than strong.","thirdResearch":["Jayden Daniels practiced in full and 'won't be limited' vs. Houston after exiting last week with an ankle injury (CBS Sports, Dec 2026) — a confirmed full-health return. Favors Washington.","[angle] 'How a disastrous Sunday all but ended the Texans' playoff hopes' (ABC13, Dec 2026) — Houston may carry diminished urgency relative to a still-alive Washington. Favors Washington.","[angle] Houston DE Danielle Hunter is questionable; if he's limited or sits, Houston loses a key pass-rush disruptor against a healthy, mobile Daniels. Favors Washington if Hunter sits.","[angle] Washington is described as looking 'to build on a big win' heading into this game (Fox Sports, Dec 2026) — positive momentum contrasted with Houston's tight loss to Pittsburgh.","[angle] Washington's offensive identity has been publicly questioned this season even with Daniels back (wire, Dec 2026) — a real counterweight to the pro-Washington momentum.","C.J. Stroud (101.4 rating) has had a strong overall season for Houston, including multi-TD outings, and remains fully healthy. Favors Houston.","Spread-specific: a 2.5-point number with Houston on the road as favorites, despite Houston's fading playoff hopes and a struggling run game (19 att/58 yds last week), suggests a true coin-flip.","Spread-specific: Washington's run game (113 yards on 22 carries, 5.1 YPC last week even without Daniels for the full game) has been a strength; a full game of Daniels adds designed-run equity.","Spread-specific: Houston is 5-7 with no clear ATS trend strong enough to lean on; no reverse-line-movement confirmed.","Weather/Venue: mid-December Landover, MD outdoor game, typical late-season conditions, nothing extreme reported."],"thirdReturn":null,"thirdSpreadReturn":null,"time":"1:00 PM ET"},
-    {"altBlowoutCheck":"Both teams lost their last game (Indianapolis by 4, Philadelphia by 1) — check does not apply to either team.","altBlowoutFavors":null,"altCategoryTally":"3-1","altConfidence":"pass","altCorrect":null,"altCover":null,"altPick":null,"altReasons":["Rest: favors Indianapolis (coming off a Week 13 bye; Philadelphia is 0-3 this year vs. bye-week teams)","Injuries/Lineup (weighted x2 — multi-starter cluster): favors Indianapolis (Philadelphia's CB room in crisis — Woolen, Jonathan Jones, Kelee Ringo all missed practice, Jobe OUT, Maddox on IR)","Matchup splits: favors Philadelphia (Indianapolis's leaky secondary/40+-yard-play rate suits Milton; Philadelphia's rising pass rush vs. Indianapolis's shuffled O-line)","Scoring margin: neutral (both teams' PD/g built under since-departed/platooned starters — Daniel Jones for Indianapolis, a Hurts/McKee/Milton 5-3-4 split for Philadelphia — neither number independently strong)","Form: neutral (Indianapolis's recent record was built mostly under Daniel Jones, not Richardson; Philadelphia's own 2-2 run under Milton isn't clearly strong enough to carry the category alone)"],"altReturn":null,"altSpreadReturn":null,"altTrendCheck":"Indianapolis's prior game (L 30-34 vs NYG, Dec 6): YPA 7.92 but overall YPP 6.43 (fails Pattern B's 5.15 ceiling); rush/pass ratio 1.4 fails Pattern C. Philadelphia's prior game (L 38-39 at ARI, Dec 6): YPA 5.0, 24 rush att, 28 pass att — no pattern thresholds met. No pattern matched for either team.","altTrendFavors":null,"away":"Indianapolis Colts","awayMoneyline":118,"awayPDpg":-2.16,"awayQB":"Anthony Richardson Sr.","awayQBRating":62.9,"awayScore":27.0,"awaySpread":2.5,"awaySpreadOdds":-110,"awayYPP":3.23,"confidence":"skip","correct":null,"final":true,"gameTotal":41.5,"gameTotalOverOdds":-106,"gameTotalUnderOdds":-113,"gradedFields":["awayScore","homeScore"],"home":"Philadelphia Eagles","homeMoneyline":-140,"homePDpg":-1.33,"homeQB":"Joe Milton","homeQBRating":88.4,"homeScore":0.0,"homeSpread":-2.5,"homeSpreadOdds":-110,"homeYPP":0,"injuries":{"away":{"3843843":"out","4039034":"out","4362523":"out","4570577":"out","4696488":"out"},"home":{"2971027":"out","4245185":"out","4428992":"out","4432777":"out","4696203":"out"}},"lineMove":{"checked":"2026-12-13T17:54:46+00:00","ml":{"away":[200.0,132.0],"home":[-245.0,-157.0]},"spread":[-5.5,-3.0],"total":[46.5,41.5]},"offGap":3.23,"pick":null,"pickCover":null,"pickReturn":null,"pickSpreadReturn":null,"skipReason":"off-gap","skipped":true,"statLines":["PD/g -2.16 vs -1.33 (both teams QB-carousel affected)","YPP pctile 3.2 vs 0.0 (3.2-pt gap, screened out)","QB rating 62.9 vs 88.4 (Richardson's 2nd start vs Milton's 5th)"],"storylines":[{"against":false,"fact":"Philadelphia Eagles led by 8 after three quarters against Arizona Cardinals last game and lost 38-39.","key":"heartbreak","leanPct":57.3,"leans":"Indianapolis Colts","live":"2-5","name":"Heartbreak hangover","pct":57.3,"record":"125-93","result":"hit","says":"fade","team":"Philadelphia Eagles","unit":"ATS","weight":1}],"thirdConfidence":"lean","thirdCorrect":null,"thirdCover":null,"thirdPick":"Philadelphia Eagles","thirdProjectedMargin":-3.5,"thirdReasoning":"Philadelphia's healthier, more experienced quarterback situation (Milton's 2-2 run vs. Richardson's extreme rust) is the deciding angle, offset partly by Philadelphia's CB-corps collapse — keeping this at lean rather than strong.","thirdResearch":["Richardson is making just his 2nd start since Week 16 of 2024 (700+ days), after Daniel Jones started the large majority of Indianapolis's season before being released Nov 20. Favors Philadelphia.","[angle] Philadelphia's CB corps has collapsed into crisis mode — Woolen, Jonathan Jones, Ringo all limited/missed practice, Jobe OUT, Maddox on IR. Favors Indianapolis.","[angle] Jalen Hurts remains on IR with a serious health scare (bilateral pulmonary emboli/DVT) — a sobering backdrop to Philadelphia's season beyond just the QB change.","[angle] Indianapolis is 0-3 this year in games immediately following a bye for Philadelphia specifically — a documented situational trend, though the sample is specific to this matchup.","Joe Milton is 2-2 as a starter including a road win at Dallas (39-38), a credible game-manager level performance for Philadelphia.","Indianapolis RB Jonathan Taylor has 893+ rushing yards this season and remains the engine of their offense even amid the QB change.","Spread-specific: the line has held steady at Philadelphia -2.5 through the week with no material move.","Spread-specific: Indianapolis's shuffled O-line (Braden Smith questionable) against Philadelphia's pass rush is a specific unit matchup worth weighing against the public line.","Spread-specific: both teams are already eliminated from realistic playoff contention, reducing the motivation differential often seen in spread outcomes late in the season.","Weather/Venue: Philadelphia outdoor game in mid-December, no extreme forecast flagged."],"thirdReturn":null,"thirdSpreadReturn":null,"time":"1:00 PM ET"},
-    {"altBlowoutCheck":"Kansas City won its last game by only 7 points (not 17+) — check does not apply to either team.","altBlowoutFavors":null,"altCategoryTally":"4-0","altConfidence":"lean","altCorrect":false,"altCover":false,"altPick":"Kansas City Chiefs","altReasons":["Scoring margin: favors Kansas City (PD/g +5.67 vs +0.87, no QB change either side)","Injuries/Lineup: favors Kansas City (Tee Higgins is a game-time decision for Cincinnati; Burrow is playing through a new rib injury plus a lingering ankle issue)","Weather/Venue: favors Kansas City (rain forecast in Cincinnati; Cincinnati has struggled in similar wet conditions, including last week vs. Cleveland)","Matchup splits: favors Kansas City (Cincinnati's run game managed only 17 attempts for 61 yards last week, an exploitable weakness)"],"altReturn":-100.0,"altSpreadReturn":-100.0,"altTrendCheck":"Cincinnati's prior game (L 10-27 vs CLE, Dec 6): 358 total yds (fails Pattern A's 426-yd floor despite the 17-point margin), YPA 6.32 fails Pattern B, 17 rush att fails Pattern C/D. Kansas City's prior game (W 17-10 vs LAR, Dec 6): YPA 7.33 (just misses Pattern B's 7.5 floor), overall YPP 5.78 also fails; 26 rush att fails Pattern C/D. No pattern matched for either team.","altTrendFavors":null,"away":"Kansas City Chiefs","awayMoneyline":-143,"awayPDpg":5.67,"awayQB":"Patrick Mahomes","awayQBRating":105.5,"awayScore":20.0,"awaySpread":-2.5,"awaySpreadOdds":-110,"awayYPP":96.77,"confidence":"skip","correct":null,"final":true,"gameTotal":49.5,"gameTotalOverOdds":-106,"gameTotalUnderOdds":-113,"gradedFields":["altCorrect","altCover","altReturn","altSpreadReturn","awayScore","homeScore"],"home":"Cincinnati Bengals","homeMoneyline":120,"homePDpg":0.87,"homeQB":"Joe Burrow","homeQBRating":110.5,"homeScore":30.0,"homeSpread":2.5,"homeSpreadOdds":-110,"homeYPP":90.32,"injuries":{"away":{"3055899":"out","4361340":"out","4567747":"out","4591008":"out","4602984":"out"},"home":{"3125356":"out","4689117":"out","4690070":"out","4870866":"out","5081542":"out"}},"lineMove":{"checked":"2026-12-13T17:54:46+00:00","ml":{"away":[-105.0,-130.0],"home":[-115.0,110.0]},"spread":[-1.5,1.5],"total":[48.5,49.5]},"offGap":6.45,"pick":null,"pickCover":null,"pickReturn":null,"pickSpreadReturn":null,"skipReason":"off-gap","skipped":true,"statLines":["PD/g +5.67 vs +0.87","YPP pctile 96.8 vs 90.3 (6.5-pt gap, screened out)","QB rating 105.5 vs 110.5 (Mahomes vs Burrow, both full-season starters)"],"storylines":[{"against":false,"fact":"Kansas City Chiefs beat Los Angeles Rams 17-10 last game despite 7 penalties for 83 yards to their 5 for 35.","key":"beat_refs","leanPct":57.3,"leans":"Kansas City Chiefs","live":"7-10","name":"Beat the refs too","pct":57.3,"record":"125-93","result":"miss","says":"back","team":"Kansas City Chiefs","unit":"ATS","weight":1}],"thirdConfidence":"pass","thirdCorrect":null,"thirdCover":null,"thirdPick":null,"thirdProjectedMargin":3,"thirdReasoning":"The rain forecast and Cincinnati's banged-up receiving corps/QB lean toward Kansas City, but Cincinnati's own offensive firepower at home against a modest 2.5-point number keeps the projected margin too close to the spread to pick a side confidently.","thirdResearch":["Rain is forecast for kickoff in Cincinnati, and reporting explicitly ties Cincinnati's struggles in similar wet conditions (including last week vs. Cleveland) to this matchup. Favors Kansas City.","Tee Higgins (WR1) is a game-time decision after tightening up in warmups last week; Burrow is playing through a new rib injury on top of a lingering ankle issue. Favors Kansas City if Higgins sits.","[angle] This game carries real playoff-seeding stakes for both teams, with both coaching staffs publicly treating it as a measuring-stick game.","[angle] Kansas City's injury report is clean this week with Mahomes at full practice, a contrast to Cincinnati's walking-wounded status.","[angle] Cincinnati's run game was held to 17 attempts for 61 yards last week, a one-dimensional offensive profile vs. a good Kansas City front.","A tight -2.5 number despite Kansas City's better overall season (9-3 vs 8-4) suggests the market sees real value in Cincinnati's home-field and offensive firepower.","Spread-specific: no clear ATS trend or reverse-line-movement signal found for either team this week.","Spread-specific: total sits at 48.5, among the week's higher numbers, reflecting both offenses' explosive potential if weather cooperates.","Spread-specific: Kansas City's recent ball-control identity under Mahomes has helped it cover tighter spreads as a true road favorite.","Spread-specific: Cincinnati's home dome-adjacent/outdoor factor (actual outdoor stadium) means the rain forecast is a live, not theoretical, concern for this specific game."],"thirdReturn":null,"thirdSpreadReturn":null,"time":"1:00 PM ET"},
-    {"altBlowoutCheck":"Both teams lost their last game (New Orleans by 13, Carolina by 13) — check does not apply to either team.","altBlowoutFavors":null,"altCategoryTally":"0-3","altConfidence":"pass","altCorrect":null,"altCover":null,"altPick":null,"altReasons":["Injuries/Lineup (weighted x2 — multi-starter cluster): favors Carolina (New Orleans is missing both primary edge rushers — Isaiah Foskey OUT, Cam Jordan questionable)","Motivation/Spot: favors Carolina (holding a 2-game NFC South lead and real playoff positioning vs. New Orleans's non-contending 3-9 roster)","Scoring margin: neutral (New Orleans's -4.98 PD/g was built under the Rattler/Shough QB carousel, not tonight's starter Spencer Rattler (Shough out, shoulder); Carolina's own -2.45 isn't materially positive enough to independently carry the category)"],"altReturn":null,"altSpreadReturn":null,"altTrendCheck":"New Orleans's prior game (L 20-33 vs GB, Dec 6): 341 total yds (fails Pattern A's 426-yd floor despite the 13-point margin), YPA 4.75 fails Pattern B, rush/pass ratio 1.71 fails Pattern C. Carolina's prior game (L 17-30 at MIN, Dec 6): ~300 total yds (fails Pattern A), YPA 6.05 fails Pattern B, 13 rush att fails Pattern C/D. No pattern matched for either team.","altTrendFavors":null,"auditNote":"Saints QB corrected from Derek Carr to Spencer Rattler (Shough out); QB rating 101.0 -> 78.8 lifts the qb-veto, so the Ledger now picks Carolina (toss-up, PD/g gap 2.53).","away":"New Orleans Saints","awayMoneyline":212,"awayPDpg":-4.98,"awayQB":"Spencer Rattler","awayQBRating":78.8,"awayScore":35.0,"awaySpread":5.5,"awaySpreadOdds":-103,"awayYPP":16.13,"confidence":"toss-up","correct":true,"final":true,"gameTotal":45.5,"gameTotalOverOdds":-101,"gameTotalUnderOdds":-119,"gradedFields":["awayScore","correct","homeScore","pickCover","pickReturn","pickSpreadReturn"],"home":"Carolina Panthers","homeMoneyline":-257,"homePDpg":-2.45,"homeQB":"Bryce Young","homeQBRating":94.7,"homeScore":52.0,"homeSpread":-5.5,"homeSpreadOdds":-116,"homeYPP":74.19,"injuries":{"away":{"4076951":"out","4360689":"out","4429568":"out","4430379":"out","4879276":"out"},"home":{"2576925":"out","4036063":"out","4428993":"out","4431077":"out","4874515":"out"}},"lineMove":{"checked":"2026-12-13T17:54:46+00:00","ml":{"away":[120.0,228.0],"home":[-142.0,-278.0]},"spread":[-2.5,-6.0],"total":[43.5,45.5]},"offGap":58.06,"pick":"Carolina Panthers","pickCover":true,"pickReturn":38.91,"pickSpreadReturn":86.21,"skipReason":null,"skipped":false,"starterOut":{"away":[{"avg":[11,38.5,239.4,1.5,21.6],"gainers":[{"player":"Spencer Rattler","pos":"QB","with":[1,1.0,0.0,0.0,0.0],"without":[1,24.0,114.0,2.0,25.0]}],"lastGame":false,"missed":1,"out":true,"player":"Tyler Shough","pos":"QB","status":"Out"}],"checked":"2026-12-13T17:54:42+00:00","home":[{"avg":[12,4.0,2.7,34.2,0.4],"gainers":[{"player":"Tommy Tremble","pos":"TE","with":[12,3.6,2.6,24.2,0.2],"without":null},{"player":"Mitchell Evans","pos":"TE","with":[12,2.2,1.8,19.8,0.2],"without":null}],"lastGame":true,"missed":0,"out":true,"player":"Darren Waller","pos":"TE","status":"Out"}],"line":{"now":-6.0,"open":-2.5}},"statLines":["PD/g -4.98 vs -2.45 (New Orleans on its 4th different starting QB arrangement this season)","YPP pctile 16.1 vs 74.2 (58.1-pt gap)","QB rating 78.8 vs 94.7 (Rattler, 1 prior 2026 start: 0.5 x 71.1 (2026) + 0.5 x 86.5 (2025); Young full season)"],"thirdConfidence":"lean","thirdCorrect":null,"thirdCover":null,"thirdPick":"Carolina Panthers","thirdProjectedMargin":-7.5,"thirdReasoning":"Carolina's playoff-caliber motivation and New Orleans's edge-rusher cluster being out are the deciding angles, tempered by Carolina's own 2-game skid and Ekwonu's continued absence, which keep this at lean rather than strong.","thirdResearch":["[angle] New Orleans has cycled through a chaotic QB situation this season — Tyler Shough was the primary starter until a throwing-shoulder injury at Cincinnati (Nov 29); Spencer Rattler makes his second straight start (Heavy, Dec 12). Favors Carolina.","[angle] Carolina holds a 2-game NFC South lead with real playoff positioning on the line, vs. a non-contending 3-9 New Orleans roster. Favors Carolina.","[angle] New Orleans is without both primary edge rushers — Isaiah Foskey (OUT) and Cam Jordan (questionable) — a real pass-rush downgrade. Favors Carolina.","[angle] Carolina OT Ikem Ekwonu remains not activated (PUP), a counterweight that tempers how one-sided this is on the offensive-line matchup.","New Orleans's WR corps is further thinned by Olave (flu) and Shaheed/Johnson (thigh, questionable), on top of Taysom Hill (foot/hand) inactive.","Carolina is coming off a 2-game skid of its own (lost to Minnesota 17-30 last week), a real letdown-spot counter-angle against a soft opponent.","Spread-specific: Carolina -5.5/-257 is a real but not overwhelming favorite price, suggesting the market still respects some uncertainty in New Orleans's new-starter situation.","Spread-specific: Over/Under sits at 45.5, reflecting mutual offensive-efficiency concerns for both teams.","Spread-specific: no clear reverse-line-movement signal found for this game.","Spread-specific: Carolina's run-game battle with a depleted New Orleans front seven (both edges compromised) is a specific favorable matchup for covering the number."],"thirdReturn":null,"thirdSpreadReturn":null,"time":"1:00 PM ET"},
-    {"altBlowoutCheck":"Neither team's last game was a win by 17+ points (Tampa Bay won by 8, Baltimore lost in OT) — check does not apply to either team.","altBlowoutFavors":null,"altCategoryTally":"4-2","altConfidence":"pass","altCorrect":null,"altCover":null,"altPick":null,"altReasons":["Injuries/Lineup: favors Tampa Bay (Lamar Jackson, a premium-position starter, is OUT for Baltimore; thumb surgery, likely season-ending)","Form: favors Tampa Bay (Baltimore's 7-game losing streak reflects its actual current starter Brissett and is a valid signal, not discounted; Tampa Bay snapped its own 3-game skid last week)","Rest: favors Baltimore (coming off a bye)","Matchup splits: favors Baltimore (ranked 10th in opponent rush success rate against Tampa Bay's Bucky Irving-led run game)"],"altReturn":null,"altSpreadReturn":null,"altTrendCheck":"Tampa Bay's prior game (W 20-12 vs LAC, Dec 6): 330 total yds, 234 pass/28 att (YPA 8.36, meets Pattern B's floor), 39 rush att → overall YPP 330/67=4.93 (meets the 5.15 ceiling) — Pattern B fires, +2 Tampa Bay. Baltimore's prior game (L 23-26 OT vs HOU, Week 12): 379 total yds, 251 pass/27 att (YPA 9.3), 34 rush att → overall YPP 6.21 — no pattern fires.","altTrendCorrect":true,"altTrendCover":true,"altTrendFavors":"Tampa Bay Buccaneers","altTrendReturn":115.0,"altTrendSpreadReturn":86.96,"away":"Tampa Bay Buccaneers","awayMoneyline":115,"awayPDpg":-0.75,"awayQB":"Baker Mayfield","awayQBRating":80.1,"awayScore":33.0,"awaySpread":2.5,"awaySpreadOdds":-115,"awayYPP":25.81,"confidence":"skip","correct":null,"final":true,"gameTotal":43.5,"gameTotalOverOdds":-116,"gameTotalUnderOdds":-104,"gradedFields":["altTrendCorrect","altTrendCover","altTrendReturn","altTrendSpreadReturn","awayScore","homeScore"],"home":"Baltimore Ravens","homeMoneyline":-136,"homePDpg":-1.53,"homeQB":"Jacoby Brissett","homeQBRating":80.9,"homeScore":32.0,"homeSpread":-2.5,"homeSpreadOdds":-105,"homeYPP":77.42,"injuries":{"away":{"3116165":"out","3120590":"out","3915777":"out","4034790":"out","4429007":"out"},"home":{"3052743":"out","4360939":"out","4565311":"out","4685526":"out","4702918":"out"}},"lineMove":{"checked":"2026-12-13T16:58:06+00:00","ml":{"away":[215.0,114.0],"home":[-265.0,-135.0]},"spread":[-6.0,-2.5],"total":[48.5,43.5]},"offGap":51.61,"pick":null,"pickCover":null,"pickReturn":null,"pickSpreadReturn":null,"skipReason":"qb-close","skipped":true,"starterOut":{"away":[{"avg":[12,4.5,3.4,28.8,0.0],"gainers":[{"player":"Emeka Egbuka","pos":"WR","with":[10,7.5,4.5,42.7,0.3],"without":null},{"player":"Ted Hurst III","pos":"WR","with":[11,3.8,1.9,27.9,0.3],"without":null},{"player":"Tez Johnson","pos":"WR","with":[11,2.4,1.3,26.7,0.1],"without":null}],"lastGame":true,"missed":0,"out":true,"player":"Chris Godwin Jr.","pos":"WR","status":"Out"}],"checked":"2026-12-13T16:58:04+00:00","home":[],"line":{"now":-2.5,"open":-6.0}},"statLines":["PD/g -0.75 vs -1.53 (Baltimore on Brissett, its 3rd start replacing injured Lamar Jackson)","YPP pctile 25.8 vs 77.4 (51.6-pt gap)","QB rating 80.1 vs 80.9 (within 1.0, QB-close)"],"storylines":[{"against":false,"fact":"Baltimore Ravens led by 7 after three quarters against Houston Texans last game and lost 23-26.","key":"heartbreak","leanPct":57.3,"leans":"Tampa Bay Buccaneers","live":"2-5","name":"Heartbreak hangover","pct":57.3,"record":"125-93","result":"hit","says":"fade","team":"Baltimore Ravens","unit":"ATS","weight":1}],"thirdConfidence":"lean","thirdCorrect":null,"thirdCover":null,"thirdPick":"Tampa Bay Buccaneers","thirdProjectedMargin":1,"thirdReasoning":"Baltimore's rest edge off its bye is real, but a 7-game losing streak under a clearly downgraded QB situation and Tampa Bay's own improving recent form are the deciding factors; this would flip to Baltimore if Madubuike or other defensive starters are ruled out and weaken Tampa Bay's passing attack further.","thirdResearch":["[angle] Jacoby Brissett is 0-2 as Baltimore's starter since Lamar Jackson's thumb surgery (likely season-ending), making his 3rd start today (CBS Sports, Dec 2026). Favors Tampa Bay.","[angle] Baltimore's season is described as 'largely over' after 7 straight losses (SI.com, Dec 2026). Favors Tampa Bay.","[angle] Head coach Todd Bowles faces 'on his way out' chatter at 4-8 for Tampa Bay, a tense locker-room backdrop (SI.com, Dec 2026).","Baltimore is off a bye; Tampa Bay is on a normal week turnaround — a real rest edge for Baltimore.","Tampa Bay snapped a 3-game skid by beating the Chargers 20-12 in Week 13 (Buccaneers.com, Dec 7).","Baltimore's run defense ranks 10th in opponent rush success rate, a specific matchup concern against Tampa Bay's Bucky Irving-centered ground game (SI.com analysis, Dec 2026).","Spread-specific: Baltimore is 2-5 ATS in its last 6 games; Tampa Bay is 4-2 ATS in its last 6 (SI.com, Dec 2026).","Spread-specific: Baltimore's Over has hit in 4 straight games, relevant context for game-flow and garbage-time scoring (SI.com, Dec 2026).","Spread-specific: the modest ML gap (Baltimore -130/-136, Tampa Bay +110/+115) suggests the market hasn't fully priced in Brissett's downgrade from Jackson.","Spread-specific: the only confirmed Baltimore starter out is Jackson himself; no other premium-position absences were found."],"thirdReturn":null,"thirdSpreadReturn":null,"time":"1:00 PM ET"},
-    {"altBlowoutCheck":"Neither team won its last game by 17+ points (Tennessee by 7, Detroit by 8) — check does not apply to either team.","altBlowoutFavors":null,"altCategoryTally":"2-4","altConfidence":"pass","altCorrect":null,"altCover":null,"altPick":null,"altReasons":["Scoring margin: favors Detroit (PD/g +5.0 vs -10.0, no QB change either side)","Injuries/Lineup (weighted x2 — multi-starter cluster): favors Tennessee (Detroit is missing Aidan Hutchinson, done for the season, plus Penei Sewell doubtful/likely out for the rest of the season — two premium positions: top edge rusher and an O-line starter)","Motivation/Spot: favors Detroit (framed as a near must-win with a tougher December schedule ahead, vs. an eliminated Tennessee)","Matchup splits: favors Detroit (Tennessee thinned its own defense further by trading away DT Jeffery Simmons at the deadline)"],"altReturn":null,"altSpreadReturn":null,"altTrendCheck":"Tennessee's prior game (W 27-20 vs WAS, Dec 6): 391 total yds, 275 pass/25 att (YPA 11.0), 44 rush att → overall YPP 391/69=5.67, just missing Pattern B's 5.15 ceiling; rush/pass ratio 1.76 fails Pattern C. Detroit's prior game (W 20-12 vs ATL, Dec 6): 336 total yds, 246 pass/29 att (YPA 8.48), 33 rush att → overall YPP 336/62=5.42, also narrowly missing Pattern B. No pattern matched for either team.","altTrendFavors":null,"away":"Tennessee Titans","awayMoneyline":417,"awayPDpg":-10,"awayQB":"Cam Ward","awayQBRating":89.6,"awayScore":24.0,"awaySpread":10,"awaySpreadOdds":-112,"awayYPP":35.48,"confidence":"solid","correct":null,"final":true,"gameTotal":53.5,"gameTotalOverOdds":-111,"gameTotalUnderOdds":-108,"gradedFields":["awayScore","homeScore","pickCover","pickSpreadReturn"],"home":"Detroit Lions","homeMoneyline":-549,"homePDpg":5,"homeQB":"Jared Goff","homeQBRating":106.3,"homeScore":31.0,"homeSpread":-10,"homeSpreadOdds":-107,"homeYPP":93.55,"injuries":{"away":{"4240920":"out","4367828":"out","4431252":"out","4431426":"out","4685145":"out"},"home":{"2580216":"out","4361861":"out","4429187":"out","4566092":"out","5093004":"out"}},"lineMove":{"checked":"2026-12-13T17:54:46+00:00","ml":{"away":[280.0,403.0],"home":[-355.0,-531.0]},"spread":[-7.5,-9.5],"total":[47.5,53.5]},"offGap":58.06,"pick":"Detroit Lions","pickCover":false,"pickReturn":null,"pickSpreadReturn":-100.0,"statLines":["PD/g -10.0 vs +5.0","YPP pctile 35.5 vs 93.6 (58.1-pt gap)","QB rating 89.6 vs 106.3 (Ward vs Goff, both full-season starters)"],"thirdConfidence":"pass","thirdCorrect":null,"thirdCover":null,"thirdPick":null,"thirdProjectedMargin":-9.5,"thirdReasoning":"Detroit's offense should win comfortably, but a defense now missing Hutchinson, Sewell, and Campbell, against a Titans team that just hung 27 points on a good Washington defense, makes laying double digits too close to call confidently.","thirdResearch":["[angle] Aidan Hutchinson is done for the season, Jack Campbell is on IR, and Penei Sewell is doubtful and likely out for the rest of the season — a defense and O-line both missing key starters (NBC Sports, Dec 2026). Favors Tennessee.","[angle] Tennessee traded away DT Jeffery Simmons at the deadline, thinning its own defense further (NBC Sports, Dec 2026). Favors Detroit.","[angle] Tennessee just upset a surging Washington team 27-20, with Cam Ward throwing for 285 yards and 2 TDs (Titans.com, Dec 7) — not a team playing out the string quietly.","Detroit's look-ahead line moved from 12.5 down to 10 during the week (NBC Sports, Dec 2026), reflecting some market concern over the injury situation.","Jahmyr Gibbs is day-to-day with a low ankle sprain, clouding Detroit's rushing floor (NBC Sports, Dec 2026).","This game is framed as a 'must-win' for Detroit given a tougher December schedule ahead (NBC Sports, Dec 2026).","Spread-specific: the moneyline is among the week's most lopsided (Detroit -549 to -610 across books, Tennessee +417 to +452).","Spread-specific: the total sits at 53.5-54.5, one of the week's highest, reflecting Detroit's offensive upside even with injuries.","Spread-specific: Detroit is 9-3 and won its last game by 8+; Tennessee is 2-10 but just covered a double-digit spread last week, not an automatic blowout team when loose.","Spread-specific: CBS Sports and DraftKings/FanDuel agree on Detroit -10, despite the look-ahead line citing 10.5 at one point in the week."],"thirdReturn":null,"thirdSpreadReturn":null,"time":"1:00 PM ET"},
-    {"altBlowoutCheck":"Las Vegas won its last game by only 3 points (not 17+) — check does not apply to either team.","altBlowoutFavors":null,"altCategoryTally":"0-8","altConfidence":"strong","altCorrect":false,"altCover":false,"altPick":"Las Vegas Raiders","altReasons":["Scoring margin: neutral (Las Vegas's -7.66 PD/g was built mostly under traded Kirk Cousins, not tonight's starter Mendoza; LA Chargers' own -4.64 isn't materially positive enough to independently carry the category)","Injuries/Lineup (weighted x2 — multi-starter cluster): favors Las Vegas (LA Chargers have 2 premium positions affected — OL starter Logan Taylor and edge rusher Bud Dupree both questionable, plus Kimani Vidal doubtful)","Rest: favors Las Vegas (coming off a Week 13 bye)","Motivation/Spot: favors Las Vegas (clinging to playoff hopes at 5-7 vs. an eliminated, 1-11 LA Chargers team)","Matchup splits: favors Las Vegas (LA Chargers fired OC Mike McDaniel mid-week, offensive staff in flux)","Form: favors Las Vegas (won its last game under current starter Mendoza, no discount applies; LA Chargers are 1-9 ATS in their last 10 games)"],"altReturn":-100.0,"altSpreadReturn":-100.0,"altTrendCheck":"LA Chargers' prior game (L 12-20 at TB, Dec 6): 245 total yds, 179 pass/28 att (YPA 6.39), 22 rush att — no pattern fires. Las Vegas's prior game (W 16-13 vs CLE, Week 12, before its Week 13 bye): 223 total yds, 150 pass/15 att (YPA 10.0), 33 rush att → overall YPP 223/48=4.65 (meets Pattern B's ceiling) — Pattern B fires, +2 Las Vegas.","altTrendCorrect":false,"altTrendCover":false,"altTrendFavors":"Las Vegas Raiders","altTrendReturn":-100.0,"altTrendSpreadReturn":-100.0,"away":"Los Angeles Chargers","awayMoneyline":140,"awayPDpg":-4.64,"awayQB":"Justin Herbert","awayQBRating":73,"awayScore":41.0,"awaySpread":3,"awaySpreadOdds":-110,"awayYPP":9.68,"confidence":"skip","correct":null,"final":true,"gameTotal":43.5,"gameTotalOverOdds":-103,"gameTotalUnderOdds":-117,"gradedFields":["altCorrect","altCover","altReturn","altSpreadReturn","altTrendCorrect","altTrendCover","altTrendReturn","altTrendSpreadReturn","awayScore","homeScore"],"home":"Las Vegas Raiders","homeMoneyline":-166,"homePDpg":-7.66,"homeQB":"Fernando Mendoza","homeQBRating":90.7,"homeScore":18.0,"homeSpread":-3,"homeSpreadOdds":-110,"homeYPP":32.26,"injuries":{"away":{"2576702":"out","3886812":"out","4430968":"out","4686612":"out","4722893":"out"},"home":{"4430896":"out","4432775":"out","4682488":"out","4685978":"out","5155825":"out"}},"lineMove":{"checked":"2026-12-13T19:45:05+00:00","ml":{"away":[-245.0,139.0],"home":[200.0,-165.0]},"spread":[5.5,-3.0],"total":[43.5,43.5]},"offGap":22.58,"pick":null,"pickCover":null,"pickReturn":null,"pickSpreadReturn":null,"skipReason":"off-gap","skipped":true,"statLines":["PD/g -4.64 vs -7.66 (Las Vegas on rookie Mendoza, replacing traded Kirk Cousins)","YPP pctile 9.7 vs 32.3 (22.6-pt gap, screened out)","QB rating 73.0 vs 90.7 (Herbert vs Mendoza)"],"storylines":[{"against":false,"fact":"Las Vegas Raiders is coming off a bye (14 days since its last game) and is a -3 home favorite.","key":"bye_rust","leanPct":53.5,"leans":"Los Angeles Chargers","live":"5-6","name":"Bye-week rust","pct":53.5,"record":"69-60","result":"hit","says":"fade","team":"Las Vegas Raiders","unit":"ATS","weight":0.5}],"thirdConfidence":"lean","thirdCorrect":null,"thirdCover":null,"thirdPick":"Las Vegas Raiders","thirdProjectedMargin":-5,"thirdReasoning":"The OC firing, motivation gap, and rest edge tip this to Las Vegas covering a short number, but the series' own recent ATS history (LA Chargers 4-1 in the last 5 meetings) keeps this at lean rather than strong; this would flip back to the Chargers if Herbert bounces back clean and Las Vegas's DL questionables are all out together.","thirdResearch":["[angle] LA Chargers fired OC Mike McDaniel on Monday amid the team's 1-11 collapse (SI.com, Dec 2026). Favors Las Vegas.","[angle] Fernando Mendoza is 1-2 as starter after replacing traded Kirk Cousins, coming off his first career win and a bye week (CBS Sports, Dec 2026). Favors Las Vegas.","[angle] Justin Herbert threw 2 interceptions last week (17/28, 189 yds, 0 TD); his job security has been questioned by at least one outlet (SI.com, Dec 2026). Favors Las Vegas.","Las Vegas is 'clinging to playoff hopes' at 5-7 vs. an eliminated 1-11 LA Chargers team (ABC7, Dec 2026).","LA Chargers have an injury cluster on the O-line/edge (Logan Taylor, Bud Dupree questionable) plus Kimani Vidal doubtful (SI.com, Dec 2026).","Las Vegas's questionables are concentrated on the interior D-line and at TE (Bowers); no starter is listed as outright out (SI.com, Dec 2026).","Spread-specific: books disagree on the exact number (CBS: Las Vegas -3; FanDuel: Las Vegas -3.5), suggesting the market hasn't fully settled (CBS/SI, Dec 2026).","Spread-specific: LA Chargers are 1-9 ATS in their last 10 games, among the league's worst marks (SI.com, Dec 2026).","Spread-specific: Las Vegas is 2-4 ATS in its last 6 games but has gone Over in 8 of its last 10 (SI.com, Dec 2026).","Spread-specific: series history cuts the other way — LA Chargers are 4-1 ATS and 3-2 Under in the last 5 meetings between these two teams (SI.com, Dec 2026)."],"thirdReturn":null,"thirdSpreadReturn":null,"time":"4:05 PM ET"},
-    {"altBlowoutCheck":"Neither team's last game was a win by 17+ points (LA Rams lost, San Francisco won by 10) — check does not apply to either team.","altBlowoutFavors":null,"altCategoryTally":"1-4","altConfidence":"pass","altCorrect":null,"altCover":null,"altPick":null,"altReasons":["Scoring margin: favors LA Rams (PD/g +7.85 vs San Francisco's +7.07; no QB-change discount either side — Purdy has started the majority of San Francisco's games)","Injuries/Lineup (weighted x2 — multi-starter cluster): favors San Francisco (LA Rams are missing both Puka Nacua and Davante Adams, their top two receivers)","Motivation/Spot: favors San Francisco (can clinch the NFC West outright with a win; LA Rams risk real playoff danger with a loss)","Matchup splits: favors San Francisco (LA Rams' depleted WR corps pushes them toward the run against a 49ers run defense ranked 4th in opponent rush EPA)"],"altReturn":null,"altSpreadReturn":null,"altTrendCheck":"LA Rams' prior game (L 10-17 at KC, Dec 3): 238 total yds, 102 pass/22 att (YPA 4.6), 27 rush att — no pattern fires. San Francisco's prior game (W 33-23 vs NYG, Dec 6): 436 total yds, 297 pass/34 att (YPA 8.7, meets Pattern B's floor) but overall YPP 7.15 (fails the 5.15 ceiling) — does not fire; 27 rush att fails Pattern C's 34-attempt floor. No pattern matched for either team.","altTrendFavors":null,"auditNote":"49ers QB corrected from Mac Jones to Brock Purdy (started last week, 2026 rating 120.6); the Rams' Stafford (91.5) is now the lower-rated QB, so the Ledger's Rams toss-up becomes a qb-veto skip.","away":"Los Angeles Rams","awayMoneyline":220,"awayPDpg":7.85,"awayQB":"Matthew Stafford","awayQBRating":91.5,"awayScore":12.0,"awaySpread":5.5,"awaySpreadOdds":-110,"awayYPP":67.74,"confidence":"skip","correct":null,"final":true,"gameTotal":46.5,"gameTotalOverOdds":-106,"gameTotalUnderOdds":-113,"gradedFields":["awayScore","homeScore","nflStatsCorrect","nflStatsCover","nflStatsReturn","nflStatsSpreadReturn"],"home":"San Francisco 49ers","homeMoneyline":-269,"homePDpg":7.07,"homeQB":"Brock Purdy","homeQBRating":120.6,"homeScore":27.0,"homeSpread":-5.5,"homeSpreadOdds":-110,"homeYPP":100,"injuries":{"away":{"4428550":"out","4431342":"out","4572371":"out","4575003":"out","4685522":"out"},"home":{"16731":"out","4039029":"out","4430431":"out","4575665":"out","4685523":"out"}},"lineMove":{"checked":"2026-12-13T20:41:03+00:00","ml":{"away":[-120.0,197.0],"home":[100.0,-238.0]},"spread":[1.5,-4.5],"total":[49.5,46.5]},"nflStatsCheck":"Rule 4: Fading San Francisco 49ers: Brock Purdy threw for 308 yards in last game's win (300+), and San Francisco 49ers is home vs. a worse-record opponent -- teams in this spot were faded 57.1% of the time ATS, 2010-2025 without 2020 (125-94; 51-48 before 2017, on trial).","nflStatsCorrect":false,"nflStatsCover":false,"nflStatsFavors":"Los Angeles Rams","nflStatsReturn":-100.0,"nflStatsRules":[{"backtest":"57.1% ATS, 125-94 (2010-2025 without 2020); 2010-16 51-48, 2017-25 74-46 -- failed the seasons before it was found in the 2026-12-06 audit (on trial)","detail":"Fading San Francisco 49ers: Brock Purdy threw for 308 yards in last game's win (300+), and San Francisco 49ers is home vs. a worse-record opponent -- teams in this spot were faded 57.1% of the time ATS, 2010-2025 without 2020 (125-94; 51-48 before 2017, on trial).","name":"Fade a home team vs. a weaker team after its QB threw for 300+ yards in a win (on trial)","rule":4}],"nflStatsSpreadReturn":-100.0,"offGap":32.26,"pick":null,"pickCover":null,"pickReturn":null,"pickSpreadReturn":null,"skipReason":"qb-veto","skipped":true,"statLines":["PD/g +7.85 vs +7.07","YPP pctile 67.7 vs 100.0 (32.3-pt gap)","QB rating 91.5 vs 120.6 (Stafford vs Purdy)"],"thirdConfidence":"lean","thirdCorrect":null,"thirdCover":null,"thirdPick":"San Francisco 49ers","thirdProjectedMargin":-8,"thirdReasoning":"The double receiver absence for the Rams plus San Francisco's clinching stakes are the deciding angle, tempered by genuine uncertainty in who plays QB for San Francisco; this would flip if Purdy ends up playing after all, or if the Rams lean run-heavy and control the clock behind Kyren Williams.","thirdResearch":["[angle] San Francisco can clinch the NFC West outright with a win today (CBS Sports, Dec 11). Favors San Francisco.","[angle] LA Rams have lost both Puka Nacua and Davante Adams in the same window — their top two receivers both out (SI, Dec 12). Favors San Francisco.","[angle] Shanahan explicitly named Mac Jones the starter again on Dec 12 while Brock Purdy, who started and starred last week (308 yards, 4 TD), continues to deal with a recurring turf-toe issue — a fluid, genuinely uncertain QB situation for San Francisco.","[angle] Jones is 5-2 in relief of Purdy this season with a credible 261.7 YPG passing clip, 10 TD/5 INT — not a disaster scenario even with the downgrade.","Nick Bosa and San Francisco's defense, ranked 4th in opponent rush EPA, project as a bad matchup for a Rams team now pushed more toward the run.","[angle] Purdy is in the middle of an MVP-caliber push when healthy — the downgrade to Jones is a real drop in QB equity for San Francisco even if Jones wins.","Spread-specific: San Francisco is 5-0 ATS in its last 5 games (SI/Covers, Dec 12).","Spread-specific: LA Rams are 5-1 ATS in their last 6 games, live against a favorite despite the injuries (SI, Dec 12).","Spread-specific: the Over is 5-2 in the last 7 meetings of this rivalry, while the Under is 4-1 in the Rams' last 5 games individually — a tension worth noting for total/scoring pace.","Spread-specific: LA Rams have gone 5-2 ATS as an underdog this season in close divisional spots (Covers, Dec 12)."],"thirdReturn":null,"thirdSpreadReturn":null,"time":"4:25 PM ET"},
-    {"altBlowoutCheck":"Seattle's last game was a 36-10 win over Dallas (margin 26, qualifies): takeaway margin +3 (TRUE, padded win), favored -6.5 today (TRUE, market bought in), 41 rush attempts in that win (TRUE, run-heavy), and Seattle has a well-documented season-long turnover problem (TRUE, turnover-prone) — 4 of 5 sub-conditions confirmed, regression flag ON: +6 to the NY Giants.","altBlowoutFavors":"New York Giants","altCategoryTally":"4-8","altConfidence":"lean","altCorrect":null,"altCover":null,"altPick":"New York Giants","altReasons":["Scoring margin: favors Seattle (PD/g +8.58, materially positive with no QB change, vs. NY Giants' -1.46 which is discounted given their 3-QB carousel this season)","Travel: favors Seattle (NY Giants face an early-window West Coast kickoff after flying cross-country, a documented body-clock disadvantage)","Injuries/Lineup (weighted x2 — multi-starter cluster): favors NY Giants (Seattle has two offensive-line starters affected — OT Abraham Lucas OUT and G Quenton Nelson questionable; the Giants' Abdul Carter and Francis Mauigoa carry no game designation per the Dec 11 Giants.com report)","Form: favors Seattle (McCarthy's own recent starts, including last week's loss, are a valid current signal and still show a struggling offense; Darnold's Seahawks have won 2 straight under the same starter)","Market: favors Seattle (6-2 ATS in the last 8 meetings with the Giants, 3-1 ATS in its last 4; NY Giants are 1-3 ATS in their last 4)"],"altReturn":null,"altSpreadReturn":null,"altTrendCheck":"NY Giants' prior game (L 23-33 at SF, Dec 6): 287 total yds, 226 pass/34 att (YPA 6.6), 21 rush att — no pattern fires. Seattle's actual prior game (W 36-10 vs DAL, Dec 7 — not the Atlanta game some sources suggested): 336 total yds, 128 pass/14 att (YPA 9.1, meets Pattern B's floor) but overall YPP 336/55=6.11 (fails the 5.15 ceiling) — does not fire; rush/pass ratio 2.93 fails Pattern C. No pattern matched for either team.","altTrendFavors":null,"auditNote":"Injury cluster was on the wrong team: the Giants' Carter and Mauigoa have no game status while Seattle's Lucas (out) and Nelson (questionable) are both OL starters, so Injuries x2 flips to the Giants and the Second Opinion goes from pass (6-6) to NY Giants lean (4-8).","away":"New York Giants","awayMoneyline":253,"awayPDpg":-1.46,"awayQB":"J.J. McCarthy","awayQBRating":84,"awayScore":null,"awaySpread":6.5,"awaySpreadOdds":-110,"awayYPP":38.71,"confidence":"skip","correct":null,"gameTotal":39.5,"gameTotalOverOdds":-116,"gameTotalUnderOdds":-104,"home":"Seattle Seahawks","homeMoneyline":-312,"homePDpg":8.58,"homeQB":"Sam Darnold","homeQBRating":81.5,"homeScore":null,"homeSpread":-6.5,"homeSpreadOdds":-110,"homeYPP":48.39,"injuries":{"away":{"3049339":"out","4334405":"out","4429148":"out","5082353":"out","5144942":"out"},"home":{"3059989":"out","3115312":"out","4245171":"out","4427843":"out","4567222":"out"}},"lineMove":{"checked":"2026-12-13T20:41:03+00:00","ml":{"away":[280.0,363.0],"home":[-355.0,-469.0]},"spread":[-7.5,-9.5],"total":[45.5,39.5]},"offGap":9.68,"pick":null,"pickCover":null,"pickReturn":null,"pickSpreadReturn":null,"skipReason":"off-gap","skipped":true,"statLines":["PD/g -1.46 vs +8.58 (NY Giants on their 3rd different starting QB this season)","YPP pctile 38.7 vs 48.4 (9.7-pt gap, screened out)","QB rating 84.0 vs 81.5 (McCarthy vs Darnold)"],"storylines":[{"against":true,"fact":"New York Giants travels about 2,400 miles to play the Seattle Seahawks.","key":"cross_country","leanPct":53.5,"leans":"New York Giants","live":"9-9","name":"Cross-country trip","pct":46.5,"record":"182-209","says":"fade","team":"New York Giants","unit":"ATS","weight":1}],"thirdConfidence":"lean","thirdCorrect":null,"thirdCover":null,"thirdPick":"Seattle Seahawks","thirdProjectedMargin":-9.5,"thirdReasoning":"NY Giants' QB instability and the Carter/Mauigoa injury cluster are the deciding angle; this would flip toward the Giants plus the points if McCarthy avoids a repeat of his recent turnover issues and Seattle's offense again fails to separate, letting the Giants hang within the number as they have done recently as road underdogs.","thirdResearch":["[angle] NY Giants have started three different QBs this season (Dart injured, Winston benched mid-game, now McCarthy) — a roster still searching for stability at the sport's most important position.","[angle] McCarthy has thrown 3 interceptions over his last two games, a chief concern entering this one (SI, Dec 12).","[angle] Seattle's offense, despite a blowout score last week, has been criticized as 'still struggling' — a defense/special-teams-driven team more than an explosive offense right now (SI, Dec 12).","NY Giants are missing Abdul Carter (edge) and OT Francis Mauigoa as questionable together — a double hit to both pass rush and pass protection in the same game.","Seattle is 6-2 ATS in the last 8 meetings with the Giants specifically, a documented series trend (SI/Covers).","Spread-specific: NY Giants are just 1-3 ATS in their last 4 games, live underdogs but trending the wrong way (SI, Dec 12).","Spread-specific: the Under is 6-1 in Seattle's last 7 games overall and 4-1 in the last 5 meetings between these two teams, pointing to a lower-scoring script than the 40.5 total.","Spread-specific: Seattle is 3-1 ATS in its last 4 games, live and profitable laying points recently (SI).","Travel/body-clock: NY Giants face an early-window West Coast kickoff after flying cross-country, a recognized mild disadvantage for East Coast teams.","Seattle's need to hold playoff positioning (7-5, wildcard mix) gives extra motivation at home against a Giants team that's shown road fragility (1-3 ATS away recently)."],"thirdReturn":null,"thirdSpreadReturn":null,"time":"4:25 PM ET"},
-    {"altBlowoutCheck":"Neither team won its last game by 17+ points (Buffalo lost by 2, Green Bay won by 13) — check does not apply to either team.","altBlowoutFavors":null,"altCategoryTally":"4-1","altConfidence":"pass","altCorrect":null,"altCover":null,"altPick":null,"altReasons":["Scoring margin: favors Buffalo (PD/g +7.83 vs +1.12, no QB change either side)","Injuries/Lineup: favors Green Bay (Buffalo's top edge rusher Greg Rousseau is ruled OUT and won't travel)","Motivation/Spot: favors Buffalo (coming off an upset loss to New England as an 8.5-point favorite, a real incentive to respond in a measuring-stick primetime spot)","Market: favors Buffalo (8-3-1 ATS overall this season, 7-3-1 ATS specifically when favored, vs. Green Bay's 7-5 ATS overall)","Matchup splits: favors Buffalo (Green Bay's rushing offense ranks last in the NFL in EPA/rush, while Buffalo's ranks first — a clear documented unit mismatch)"],"altReturn":null,"altSpreadReturn":null,"altTrendCheck":"Buffalo's prior game (L 24-26 at NE, Dec 6): 353 total yds, 217 pass/31 att (YPA 7.0), 26 rush att — no pattern fires. Green Bay's prior game (W 33-20 vs NO, Dec 6): 415 total yds, 325 pass/31 att (YPA 10.5, meets Pattern B's floor) but overall YPP 7.28 (fails the 5.15 ceiling) — does not fire; 26 rush att fails Pattern C's 34-attempt floor. No pattern matched for either team.","altTrendFavors":null,"away":"Buffalo Bills","awayMoneyline":-143,"awayPDpg":7.83,"awayQB":"Josh Allen","awayQBRating":88.5,"awayScore":null,"awaySpread":-2.5,"awaySpreadOdds":-118,"awayYPP":87.1,"confidence":"skip","correct":null,"gameTotal":51.5,"gameTotalOverOdds":-108,"gameTotalUnderOdds":-111,"home":"Green Bay Packers","homeMoneyline":121,"homePDpg":1.12,"homeQB":"Jordan Love","homeQBRating":96.1,"homeScore":null,"homeSpread":2.5,"homeSpreadOdds":-101,"homeYPP":70.97,"injuries":{"away":{"4362506":"out","4432715":"out","4683153":"out","4869533":"out","5076951":"out"},"home":{"4242390":"out","4258206":"out","4360887":"out","4429023":"out","4430191":"out"}},"lineMove":{"checked":"2026-12-14T00:24:45+00:00","ml":{"away":[100.0,-153.0],"home":[-120.0,129.0]},"spread":[-1.5,2.5],"total":[49.5,51.5]},"offGap":16.13,"pick":null,"pickCover":null,"pickReturn":null,"pickSpreadReturn":null,"skipReason":"off-gap","skipped":true,"statLines":["PD/g +7.83 vs +1.12","YPP pctile 87.1 vs 71.0 (16.1-pt gap, screened out)","QB rating 88.5 vs 96.1 (Allen vs Love, both full-season starters)"],"thirdConfidence":"pass","thirdCorrect":null,"thirdCover":null,"thirdPick":null,"thirdProjectedMargin":3,"thirdReasoning":"Buffalo's rushing-matchup edge and measuring-stick motivation are real, but Allen's current six-game interception streak against a ball-hawking Green Bay defense and Rousseau's absence roughly cancel that out; this would tip to Buffalo if Rousseau's absence matters less than expected, or to Green Bay if Allen throws his 7th straight game with a pick.","thirdResearch":["[angle] Josh Allen has thrown an interception in each of his last six games (12 INTs total in that span), a real recent red flag for the league's reigning top-ranked QB (SI, Dec 12).","[angle] Green Bay is 2nd in the NFL in interceptions this season — a defense built to exploit exactly Allen's current weakness (SI, Dec 12).","[angle] Buffalo just lost as an 8.5-point favorite to New England last week — the #1 AFC seed looking distinctly catchable, with Denver and Kansas City gaining ground (SI, Dec 12).","[angle] A documented critique argues Buffalo's defensive numbers are inflated by a soft stretch of backup QBs faced since Week 7, with Mahomes the lone quality arm — Love is a step up in competition tonight (SI Onsi).","Greg Rousseau, Buffalo's top edge rusher, is ruled OUT and won't travel to Green Bay (Buffalo Bills official injury report, Dec 13) — removes Buffalo's best pass-rush disruptor against Love.","Green Bay's rushing offense ranks dead last in the NFL in EPA/rush, while Buffalo's ranks first — a clear unit mismatch favoring Buffalo if the game turns into a ground-control script (SI).","Spread-specific: Buffalo is 8-3-1 ATS overall this season and 7-3-1 ATS specifically when favored, a strong recent number-covering track record (SI/DraftKings trends).","Spread-specific: Green Bay is 4-2 ATS as an underdog this season, live in that role historically in 2026 (SI).","Spread-specific: the Under is 8-4 in Green Bay's 12 games this season, while Buffalo is 6-6 Over/Under, suggesting a tighter final margin than a blowout.","Primetime spotlight: this is Buffalo's nationally-televised SNF measuring-stick game right after a bad loss, a classic 'respond' spot for an elite, well-coached roster."],"thirdReturn":null,"thirdSpreadReturn":null,"time":"8:20 PM ET"}
+    {
+      "altBlowoutCheck": "Chicago off a 27-9 win over Jacksonville (margin 18, qualifies): takeaway margin +4 (TRUE), favored -17.5 today (TRUE), Caleb Williams had a career-worst 4-INT game earlier this season (turnover-prone, TRUE); opponent-takeaway-rank and run-heavy-win sub-conditions unconfirmed. 3 of 5 sub-conditions confirmed, regression flag ON: +6 to Miami.",
+      "altBlowoutCover": true,
+      "altBlowoutFavors": "Miami Dolphins",
+      "altBlowoutSpreadReturn": 83.33,
+      "altCategoryTally": "4-6",
+      "altConfidence": "pass",
+      "altCorrect": null,
+      "altCover": null,
+      "altPick": null,
+      "altReasons": [
+        "Scoring margin: favors Chicago (PD/g +4.39 vs Miami -7.89; Miami's number also discounted, QB change to McCord)",
+        "Form: favors Chicago (7-game win streak under Williams; Miami's bad form stands under current starter McCord, doesn't offset)",
+        "Motivation/Spot: favors Chicago (chasing 8th straight win/NFC North lead; local coverage explicitly frames this as a 'no trap game')",
+        "Matchup splits: favors Chicago (takeaway-heavy defense, 4 takeaways last week, vs. Miami's McCord making just his 3rd-4th career start)"
+      ],
+      "altReturn": null,
+      "altSpreadReturn": null,
+      "altTrendCheck": "Chicago's prior game (W 27-9 vs JAX, Dec 6): rush-attempt data unavailable from team recap, so Patterns C/D can't be confirmed; YPA 6.9 fails Pattern B. Miami's prior game (L 10-41 at DEN, Dec 6): 177 total yds, 125 pass/25 att (YPA 5.0), 18 rush att, lost by 31 \u2014 fails Pattern A's 426-yard threshold and Pattern B's YPA threshold. No pattern matched for either team.",
+      "altTrendFavors": null,
+      "away": "Chicago Bears",
+      "awayMoneyline": -2500,
+      "awayPDpg": 4.39,
+      "awayQB": "Caleb Williams",
+      "awayQBRating": 98.2,
+      "awayScore": 29.0,
+      "awaySpread": -17.5,
+      "awaySpreadOdds": 100,
+      "awayYPP": 58.06,
+      "confidence": "solid",
+      "correct": null,
+      "final": true,
+      "gameTotal": 39.5,
+      "gameTotalOverOdds": -112,
+      "gameTotalUnderOdds": -107,
+      "gradedFields": [
+        "altBlowoutCover",
+        "altBlowoutSpreadReturn",
+        "awayScore",
+        "homeScore",
+        "nflStatsCover",
+        "nflStatsSpreadReturn",
+        "pickCover",
+        "pickSpreadReturn"
+      ],
+      "home": "Miami Dolphins",
+      "homeMoneyline": 1200,
+      "homePDpg": -7.89,
+      "homeQB": "Kyle McCord",
+      "homeQBRating": 65.3,
+      "homeScore": 23.0,
+      "homeSpread": 17.5,
+      "homeSpreadOdds": -120,
+      "homeYPP": 6.45,
+      "injuries": {
+        "away": {
+          "15168": "out",
+          "4259545": "out",
+          "4360319": "out",
+          "4723086": "out",
+          "4911952": "out"
+        },
+        "home": {
+          "4271632": "out",
+          "4362135": "out",
+          "4430681": "out",
+          "4711533": "out",
+          "4875079": "out"
+        }
+      },
+      "lineMove": {
+        "checked": "2026-12-13T17:54:45+00:00",
+        "ml": {
+          "away": [
+            -245.0,
+            -1580.0
+          ],
+          "home": [
+            200.0,
+            900.0
+          ]
+        },
+        "spread": [
+          5.5,
+          16.5
+        ],
+        "total": [
+          46.5,
+          39.5
+        ]
+      },
+      "nflStatsCheck": "Rule 1: Backing Miami Dolphins: a 17.5-point home underdog (7+) -- home dogs this big covered 62.7% ATS in 2021-2025 but only 79-78 in 2010-2019 (on trial).",
+      "nflStatsCorrect": null,
+      "nflStatsCover": true,
+      "nflStatsFavors": "Miami Dolphins",
+      "nflStatsReturn": null,
+      "nflStatsRules": [
+        {
+          "backtest": "55.4% ATS, 148-119 (2010-2025 without 2020); 2010-19 79-78, 2021-25 69-41 -- failed the seasons before it was found in the 2026-12-06 audit (on trial)",
+          "detail": "Backing Miami Dolphins: a 17.5-point home underdog (7+) -- home dogs this big covered 62.7% ATS in 2021-2025 but only 79-78 in 2010-2019 (on trial).",
+          "name": "Back a home underdog of 7+ points (fade a road favorite of 7+) (on trial)",
+          "rule": 1
+        }
+      ],
+      "nflStatsSpreadReturn": 83.33,
+      "offGap": 51.61,
+      "pick": "Chicago Bears",
+      "pickCover": false,
+      "pickReturn": null,
+      "pickSpreadReturn": -100.0,
+      "starterOut": {
+        "away": [
+          {
+            "avg": [
+              12,
+              15.8,
+              60.6,
+              2.8,
+              22.2
+            ],
+            "gainers": [
+              {
+                "player": "Kyle Monangai",
+                "pos": "RB",
+                "with": [
+                  7,
+                  12.6,
+                  58.9,
+                  1.0,
+                  9.4
+                ],
+                "without": null
+              },
+              {
+                "player": "Roschon Johnson",
+                "pos": "RB",
+                "with": [
+                  5,
+                  5.8,
+                  20.6,
+                  1.8,
+                  17.2
+                ],
+                "without": null
+              },
+              {
+                "player": "Salvon Ahmed",
+                "pos": "RB",
+                "with": [
+                  3,
+                  4.7,
+                  36.0,
+                  0.7,
+                  5.7
+                ],
+                "without": null
+              }
+            ],
+            "lastGame": true,
+            "missed": 0,
+            "out": true,
+            "player": "D'Andre Swift",
+            "pos": "RB",
+            "status": "Out"
+          },
+          {
+            "avg": [
+              11,
+              5.5,
+              3.7,
+              36.1,
+              0.3
+            ],
+            "gainers": [
+              {
+                "player": "Stephen Carlson",
+                "pos": "TE",
+                "with": [
+                  1,
+                  4.0,
+                  2.0,
+                  30.0,
+                  0.0
+                ],
+                "without": [
+                  1,
+                  4.0,
+                  2.0,
+                  10.0,
+                  0.0
+                ]
+              },
+              {
+                "player": "Sam Roush",
+                "pos": "TE",
+                "with": [
+                  6,
+                  2.2,
+                  1.8,
+                  17.7,
+                  0.0
+                ],
+                "without": [
+                  1,
+                  2.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "player": "Cole Kmet",
+                "pos": "TE",
+                "with": [
+                  7,
+                  2.0,
+                  1.4,
+                  12.4,
+                  0.1
+                ],
+                "without": null
+              }
+            ],
+            "lastGame": false,
+            "missed": 1,
+            "out": true,
+            "player": "Colston Loveland",
+            "pos": "TE",
+            "status": "Out"
+          }
+        ],
+        "checked": "2026-12-13T16:58:03+00:00",
+        "home": [
+          {
+            "avg": [
+              11,
+              14.6,
+              64.1,
+              2.0,
+              10.2
+            ],
+            "gainers": [
+              {
+                "player": "De'Von Achane",
+                "pos": "RB",
+                "with": [
+                  2,
+                  11.5,
+                  45.5,
+                  1.5,
+                  9.5
+                ],
+                "without": [
+                  1,
+                  11.0,
+                  36.0,
+                  4.0,
+                  30.0
+                ]
+              },
+              {
+                "player": "Jaylen Wright",
+                "pos": "RB",
+                "with": [
+                  9,
+                  3.9,
+                  5.7,
+                  0.6,
+                  2.3
+                ],
+                "without": [
+                  1,
+                  1.0,
+                  -1.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "player": "Kaytron Allen",
+                "pos": "RB",
+                "with": [
+                  3,
+                  2.0,
+                  6.3,
+                  1.0,
+                  14.3
+                ],
+                "without": null
+              }
+            ],
+            "lastGame": true,
+            "missed": 0,
+            "out": true,
+            "player": "Ollie Gordon II",
+            "pos": "RB",
+            "status": "Out"
+          }
+        ],
+        "line": {
+          "now": 16.5,
+          "open": 5.5
+        }
+      },
+      "statLines": [
+        "PD/g +4.39 vs -7.89",
+        "YPP pctile 58.1 vs 6.5 (51.6-pt gap)",
+        "QB rating 98.2 vs 65.3 (Williams vs McCord, 3rd-4th start)"
+      ],
+      "storylines": [
+        {
+          "against": true,
+          "fact": "Week 14: Miami Dolphins (1-11) hosts Chicago Bears (10-2).",
+          "key": "spoiler",
+          "leanPct": 55.6,
+          "leans": "Chicago Bears",
+          "live": "0-0",
+          "name": "Playing spoiler at home",
+          "pct": 44.4,
+          "record": "36-45",
+          "result": "hit",
+          "says": "back",
+          "team": "Miami Dolphins",
+          "unit": "ATS",
+          "weight": 1
+        },
+        {
+          "against": false,
+          "fact": "Chicago Bears beat Jacksonville Jaguars 27-9 last game despite 9 penalties for 74 yards to their 5 for 34.",
+          "key": "beat_refs",
+          "leanPct": 57.3,
+          "leans": "Chicago Bears",
+          "live": "7-10",
+          "name": "Beat the refs too",
+          "pct": 57.3,
+          "record": "125-93",
+          "result": "miss",
+          "says": "back",
+          "team": "Chicago Bears",
+          "unit": "ATS",
+          "weight": 1
+        }
+      ],
+      "thirdConfidence": "lean",
+      "thirdCorrect": null,
+      "thirdCover": null,
+      "thirdPick": "Chicago Bears",
+      "thirdProjectedMargin": -26,
+      "thirdReasoning": "Chicago's defensive takeaway trend and Miami's rookie-adjacent QB (McCord, just his 3rd-4th start) are the deciding angles, backed by Chicago's own locker-room 'no trap game' discipline. Confidence stays at lean rather than strong given the inherent variance of laying 17.5 points.",
+      "thirdResearch": [
+        "Chicago has won 7 straight and is 10-2, chasing the NFC North and a potential bye; Miami is 1-11 with the league's worst point differential (-135) (CBS Sports, Dec 2026). Favors Chicago.",
+        "Miami's offense was held to a season-low 177 net yards by Denver last week; Chicago's defense (4 takeaways in its last game) projects to similarly stifle McCord. Favors Chicago.",
+        "[angle] Multiple Chicago staff/front-office members have past ties to the Dolphins organization; Chicago media (Fox32) explicitly framed this as a 'no trap game' storyline despite the lopsided record gap. Favors Chicago covering a large number.",
+        "[angle] Miami QB Kyle McCord is a rookie making only his 3rd-4th career start, 65.3 rating, thin margin for error against a playoff-caliber defense. Favors Chicago.",
+        "[angle] A recirculated wire recap claiming Miami is 'aiming for a 2nd 3-game win streak' doesn't reconcile with their 1-11 record and 31-point loss last week \u2014 flagging as a stale/conflicting narrative, not used.",
+        "Chicago's defense forced 4 takeaways (3 INT, 1 fumble recovery) last week, among the more opportunistic units in the NFL down the stretch. Favors Chicago.",
+        "Spread-specific: Chicago -17.5 is one of the largest lines of Week 14 \u2014 large favorite lines carry real backdoor-cover/garbage-time risk, tempering confidence despite the matchup edge.",
+        "Spread-specific: Miami has struggled badly against the spread through its 1-11 stretch; Chicago has generally covered through its 7-game win streak.",
+        "Spread-specific: the line held steady through the week with no material injury news shifting it, suggesting market confidence rather than a trap number.",
+        "Weather/Venue: no significant forecast issue reported for this game."
+      ],
+      "thirdReturn": null,
+      "thirdSpreadReturn": null,
+      "time": "1:00 PM ET",
+      "altTrendCorrect": null,
+      "altTrendReturn": null,
+      "altTrendCover": null,
+      "altTrendSpreadReturn": null,
+      "altBlowoutCorrect": null,
+      "altBlowoutReturn": null
+    },
+    {
+      "altBlowoutCheck": "Cleveland's last game was a 27-10 win over Cincinnati (margin 17, qualifies): favored -4.5 today (TRUE, meets 3+ threshold), some turnover-history evidence for Sanders (TRUE); takeaway-margin/halftime-script and run-heavy-win sub-conditions were not confirmed (Cleveland led 14-0 early, suggesting not a come-from-behind script), and Atlanta's defensive ranking to satisfy 'opponent takes it away' is unconfirmed. Only 2 of 5 sub-conditions reasonably confirmed \u2014 flag OFF, no points awarded.",
+      "altBlowoutFavors": null,
+      "altCategoryTally": "0-2",
+      "altConfidence": "pass",
+      "altCorrect": null,
+      "altCover": null,
+      "altPick": null,
+      "altReasons": [
+        "Scoring margin: neutral (Atlanta's -4.70 PD/g built under Penix, not tonight's starter Dalton; Cleveland's own -3.69 built mostly under Watson, not tonight's starter Sanders \u2014 both tainted, neither independently strong)",
+        "Form: favors Cleveland (Sanders' own last-2-games record, won back-to-back including the Cincinnati upset, reflects the actual current starter and isn't discounted; Atlanta's losing streak was built under Penix and is neutralized)",
+        "Motivation/Spot: favors Cleveland (Atlanta 3-9 on a 5-game skid and eliminated from contention; Cleveland 7-5 still has flickering wild-card hopes)"
+      ],
+      "altReturn": null,
+      "altSpreadReturn": null,
+      "altTrendCheck": "Atlanta's prior game (L 12-20 vs DET, Dec 6): 282 total yds, 253 pass/41 att (YPA 6.17), 20 rush att \u2014 fails Pattern A's margin threshold (lost by 8) and Pattern B's YPA threshold. Cleveland's prior game (W 27-10 vs CIN, Dec 6): passing/rushing split not confirmable to a precise team rush-attempt total from available sources. No pattern confirmed for either team (conservative read given data gaps).",
+      "altTrendFavors": null,
+      "away": "Atlanta Falcons",
+      "awayMoneyline": 190,
+      "awayPDpg": -4.7,
+      "awayQB": "Andy Dalton",
+      "awayQBRating": 89.1,
+      "awayScore": 13.0,
+      "awaySpread": 4.5,
+      "awaySpreadOdds": -105,
+      "awayYPP": 54.84,
+      "confidence": "skip",
+      "correct": null,
+      "final": true,
+      "gameTotal": 37.5,
+      "gameTotalOverOdds": -103,
+      "gameTotalUnderOdds": -117,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "nflStatsCorrect",
+        "nflStatsCover",
+        "nflStatsReturn",
+        "nflStatsSpreadReturn"
+      ],
+      "home": "Cleveland Browns",
+      "homeMoneyline": -230,
+      "homePDpg": -3.69,
+      "homeQB": "Shedeur Sanders",
+      "homeQBRating": 109.1,
+      "homeScore": 27.0,
+      "homeSpread": -4.5,
+      "homeSpreadOdds": -115,
+      "homeYPP": 41.94,
+      "injuries": {
+        "away": {
+          "4376288": "out",
+          "4431210": "out",
+          "4575860": "out",
+          "4685590": "out",
+          "5344782": "out"
+        },
+        "home": {
+          "4431325": "out",
+          "4685702": "out",
+          "4698598": "out",
+          "4808839": "out",
+          "5150249": "out"
+        }
+      },
+      "lineMove": {
+        "checked": "2026-12-13T17:54:45+00:00",
+        "ml": {
+          "away": [
+            -102.0,
+            158.0
+          ],
+          "home": [
+            -118.0,
+            -188.0
+          ]
+        },
+        "spread": [
+          -1.5,
+          -3.5
+        ],
+        "total": [
+          40.5,
+          37.5
+        ]
+      },
+      "nflStatsCheck": "Rule 2: Fading Cleveland Browns: won last game (2026-12-06, vs. Cincinnati Bengals) as a 7.5-point underdog (7+) -- teams coming off an upset that big, 8 or fewer days earlier, were faded 54.4% of the time ATS in their next game, 2010-2025 without 2020 (93-78; on trial).",
+      "nflStatsCorrect": false,
+      "nflStatsCover": false,
+      "nflStatsFavors": "Atlanta Falcons",
+      "nflStatsReturn": -100.0,
+      "nflStatsRules": [
+        {
+          "backtest": "54.4% ATS, 93-78 (2010-2025 without 2020, upset 8 or fewer days ago); 2010-16 41-42, 2017-25 52-36 -- failed the seasons before it was found in the 2026-12-06 audit (on trial)",
+          "detail": "Fading Cleveland Browns: won last game (2026-12-06, vs. Cincinnati Bengals) as a 7.5-point underdog (7+) -- teams coming off an upset that big, 8 or fewer days earlier, were faded 54.4% of the time ATS in their next game, 2010-2025 without 2020 (93-78; on trial).",
+          "name": "Fade a team that won its last game as a 7+ point underdog, 8 or fewer days ago (on trial)",
+          "rule": 2
+        }
+      ],
+      "nflStatsSpreadReturn": -100.0,
+      "offGap": 12.9,
+      "pick": null,
+      "pickCover": null,
+      "pickReturn": null,
+      "pickSpreadReturn": null,
+      "skipReason": "off-gap",
+      "skipped": true,
+      "starterOut": {
+        "away": [],
+        "checked": "2026-12-13T17:54:41+00:00",
+        "home": [
+          {
+            "avg": [
+              11,
+              13.6,
+              47.5,
+              2.6,
+              20.0
+            ],
+            "gainers": [
+              {
+                "player": "Jaleel McLaughlin",
+                "pos": "RB",
+                "with": [
+                  3,
+                  0.7,
+                  10.3,
+                  0.0,
+                  0.0
+                ],
+                "without": [
+                  1,
+                  9.0,
+                  41.0,
+                  4.0,
+                  14.0
+                ]
+              },
+              {
+                "player": "Michael Burton",
+                "pos": "RB",
+                "with": [
+                  1,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "without": [
+                  1,
+                  1.0,
+                  2.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "player": "Dylan Sampson",
+                "pos": "RB",
+                "with": [
+                  6,
+                  4.3,
+                  19.2,
+                  3.3,
+                  29.7
+                ],
+                "without": null
+              }
+            ],
+            "lastGame": true,
+            "missed": 0,
+            "out": true,
+            "player": "Quinshon Judkins",
+            "pos": "RB",
+            "status": "Out"
+          }
+        ],
+        "line": {
+          "now": -3.5,
+          "open": -1.5
+        }
+      },
+      "statLines": [
+        "PD/g -4.70 vs -3.69 (both teams playing backup QBs)",
+        "YPP pctile 54.8 vs 41.9 (12.9-pt gap, screened out)",
+        "QB rating 89.1 vs 109.1 (Dalton 0 starts for ATL vs Sanders, 2 starts)"
+      ],
+      "storylines": [
+        {
+          "against": true,
+          "fact": "Cleveland Browns is 7-5 but has been outscored 228-246, and is a -4.5 favorite.",
+          "key": "smoke_mirrors",
+          "leanPct": 54.8,
+          "leans": "Cleveland Browns",
+          "live": "1-5",
+          "name": "Smoke and mirrors",
+          "pct": 45.2,
+          "record": "70-85",
+          "result": "miss",
+          "says": "fade",
+          "team": "Cleveland Browns",
+          "unit": "ATS",
+          "weight": 1
+        },
+        {
+          "against": false,
+          "fact": "Cleveland Browns beat Cincinnati Bengals 27-10 last game while Cincinnati Bengals was penalized 9 times for 83 yards (to 6 for 35).",
+          "key": "flag_help",
+          "leanPct": 55.0,
+          "leans": "Atlanta Falcons",
+          "live": "13-8",
+          "name": "Help from the flags",
+          "pct": 55.0,
+          "record": "149-122",
+          "result": "miss",
+          "says": "fade",
+          "team": "Cleveland Browns",
+          "unit": "ATS",
+          "weight": 0.5
+        }
+      ],
+      "thirdConfidence": "lean",
+      "thirdCorrect": null,
+      "thirdCover": null,
+      "thirdPick": "Cleveland Browns",
+      "thirdProjectedMargin": -6.5,
+      "thirdReasoning": "Atlanta's QB downgrade to a zero-starts-for-the-team Dalton, against a Cleveland team playing meaningful December football, is the deciding factor, though Cleveland's own blowout-win letdown risk and an efficient market number keep this at lean rather than strong.",
+      "thirdResearch": [
+        "Michael Penix Jr. (shoulder) is OUT, forcing Atlanta to start Andy Dalton, who has zero starts for the team this season (AJC, Dec 2026). Favors Cleveland.",
+        "The line moved from Falcons -1.5 to Falcons +4.5 (a 6-point swing) purely on the Penix injury news (SI Betting, Dec 2026) \u2014 the market has already priced in the QB change fully.",
+        "[angle] Atlanta has lost 5 straight games and is eliminated from realistic playoff positioning; coverage frames this as a team playing out the string. Favors Cleveland.",
+        "[angle] A Falcons assistant/coach with reported prior ties to the Browns organization faces his old team for the first time since departing \u2014 an emotional subplot cutting both ways, no clear directional lean.",
+        "Dalton, an 89.1-rated game-manager a year ago with Carolina, projects Atlanta to lean run-heavy without Penix's mobility.",
+        "Spread-specific: Cleveland is 7-5 and has won back-to-back including an upset of Cincinnati; Atlanta is 3-9 on a 5-game skid \u2014 recent-form gap favors Cleveland covering a modest number.",
+        "Spread-specific: a 4.5-point home-favorite number for a healthy-QB team over an emergency-QB team is a fairly standard 'new starter tax' line, reducing exploitable edge either way.",
+        "Spread-specific: Cleveland's last win came by exactly 17 points, satisfying this model's own blowout-win regression criteria for a possible letdown spot, tempering confidence in a big Cleveland cover.",
+        "Weather/Venue: mid-December Cleveland outdoor game, typical cold conditions, nothing extreme reported.",
+        "Cleveland's QB Shedeur Sanders is 2-0 in his last 2 starts; Atlanta's Dalton is an emergency fill-in with 0 starts for this team this season."
+      ],
+      "thirdReturn": null,
+      "thirdSpreadReturn": null,
+      "time": "1:00 PM ET",
+      "altTrendCorrect": null,
+      "altTrendReturn": null,
+      "altTrendCover": null,
+      "altTrendSpreadReturn": null,
+      "altBlowoutCorrect": null,
+      "altBlowoutReturn": null,
+      "altBlowoutCover": null,
+      "altBlowoutSpreadReturn": null
+    },
+    {
+      "altBlowoutCheck": "Denver's last game was a 41-10 win over Miami (margin 31, qualifies): favored by only 3 today, at the literal 3+ threshold (TRUE), 40 rush attempts in that win (TRUE, run-heavy), Bo Nix has had recurring turnover/'sophomore slump' concerns this season (TRUE); takeaway-margin detail and the Jets' defensive ranking were not confirmed. 3 of 5 sub-conditions confirmed, regression flag ON: +6 to the NY Jets.",
+      "altBlowoutCorrect": false,
+      "altBlowoutCover": true,
+      "altBlowoutFavors": "New York Jets",
+      "altBlowoutReturn": -100.0,
+      "altBlowoutSpreadReturn": 87.72,
+      "altCategoryTally": "2-8",
+      "altConfidence": "strong",
+      "altCorrect": false,
+      "altCover": true,
+      "altPick": "New York Jets",
+      "altReasons": [
+        "Scoring margin: favors Denver (PD/g +4.11 vs -7.89, no QB change either side)",
+        "Form: favors Denver (part of a 7-of-8 stretch under Nix, a clean recent signal)",
+        "Rest: favors NY Jets (coming off a Week 13 bye)",
+        "Market: favors NY Jets (Broncos -3 is a modest number for a 9-3 team over a 4-8 team, suggesting the market already respects the Jets' rest/recent form)"
+      ],
+      "altReturn": -100.0,
+      "altSpreadReturn": 87.72,
+      "altTrendCheck": "Denver's prior game (W 41-10 vs MIA, Dec 6): 397 total yds, 264 pass/29 att (YPA 9.1), 40 rush att \u2192 overall YPP 5.75, just above Pattern B's 5.15 ceiling \u2014 does not fire. NY Jets' prior game (W 23-12 vs MIA, Nov 29, before their Week 13 bye): 305 total yds, 230 pass/22 att (YPA 10.5), 29 rush att \u2192 overall YPP 5.98, also misses Pattern B's ceiling. No pattern matched for either team.",
+      "altTrendFavors": null,
+      "away": "Denver Broncos",
+      "awayMoneyline": -161,
+      "awayPDpg": 4.11,
+      "awayQB": "Bo Nix",
+      "awayQBRating": 83.9,
+      "awayScore": 24.0,
+      "awaySpread": -3,
+      "awaySpreadOdds": -105,
+      "awayYPP": 12.9,
+      "confidence": "skip",
+      "correct": null,
+      "final": true,
+      "gameTotal": 43.5,
+      "gameTotalOverOdds": -110,
+      "gameTotalUnderOdds": -110,
+      "gradedFields": [
+        "altBlowoutCorrect",
+        "altBlowoutCover",
+        "altBlowoutReturn",
+        "altBlowoutSpreadReturn",
+        "altCorrect",
+        "altCover",
+        "altReturn",
+        "altSpreadReturn",
+        "awayScore",
+        "homeScore"
+      ],
+      "home": "New York Jets",
+      "homeMoneyline": 136,
+      "homePDpg": -7.89,
+      "homeQB": "Geno Smith",
+      "homeQBRating": 103.6,
+      "homeScore": 22.0,
+      "homeSpread": 3,
+      "homeSpreadOdds": -114,
+      "homeYPP": 51.61,
+      "injuries": {
+        "away": {
+          "4039007": "out",
+          "4241820": "out",
+          "4683535": "out",
+          "4868598": "out",
+          "5159802": "out"
+        },
+        "home": {
+          "3134353": "out",
+          "4039485": "out",
+          "4241410": "out",
+          "4429636": "out",
+          "4683815": "out"
+        }
+      },
+      "lineMove": {
+        "checked": "2026-12-13T17:54:45+00:00",
+        "ml": {
+          "away": [
+            -245.0,
+            -185.0
+          ],
+          "home": [
+            200.0,
+            155.0
+          ]
+        },
+        "spread": [
+          5.5,
+          3.0
+        ],
+        "total": [
+          40.5,
+          43.5
+        ]
+      },
+      "offGap": 38.71,
+      "pick": null,
+      "pickCover": null,
+      "pickReturn": null,
+      "pickSpreadReturn": null,
+      "skipReason": "qb-veto",
+      "skipped": true,
+      "statLines": [
+        "PD/g +4.11 vs -7.89",
+        "YPP pctile 12.9 vs 51.6 (38.7-pt gap)",
+        "QB rating 83.9 vs 103.6 (Nix vs Smith)"
+      ],
+      "storylines": [
+        {
+          "against": true,
+          "fact": "Week 14: New York Jets (4-8) hosts Denver Broncos (9-3).",
+          "key": "spoiler",
+          "leanPct": 55.6,
+          "leans": "Denver Broncos",
+          "live": "0-0",
+          "name": "Playing spoiler at home",
+          "pct": 44.4,
+          "record": "36-45",
+          "result": "hit",
+          "says": "back",
+          "team": "New York Jets",
+          "unit": "ATS",
+          "weight": 1
+        },
+        {
+          "against": false,
+          "fact": "Denver Broncos beat Miami Dolphins 41-10 last game while Miami Dolphins was penalized 7 times for 85 yards (to 6 for 41).",
+          "key": "flag_help",
+          "leanPct": 55.0,
+          "leans": "New York Jets",
+          "live": "13-8",
+          "name": "Help from the flags",
+          "pct": 55.0,
+          "record": "149-122",
+          "result": "hit",
+          "says": "fade",
+          "team": "Denver Broncos",
+          "unit": "ATS",
+          "weight": 0.5
+        }
+      ],
+      "thirdConfidence": "lean",
+      "thirdCorrect": null,
+      "thirdCover": null,
+      "thirdPick": "New York Jets",
+      "thirdProjectedMargin": 1.5,
+      "thirdReasoning": "The Jets' rest advantage and recent form, combined with Denver's letdown risk off its biggest win of the season, are the deciding angles; this would flip back to Denver if Bo Nix avoids the turnover bug that has dogged him this season.",
+      "thirdResearch": [
+        "Denver has won 7 of its last 8 and is in the thick of the race for the AFC's #1 seed (CBS Sports, Dec 2026). Favors Denver.",
+        "The Jets are 'refreshed' off their Week 13 bye and carry a 2-game win streak into this one despite the 4-8 record (NY Jets official site, Dec 2026). Favors Jets.",
+        "[angle] Jets have a clear rest edge (bye week) against a Denver team on its normal weekly cadence. Favors Jets ATS.",
+        "[angle] Denver's 41-10 demolition of Miami last week was its biggest win of the season, raising letdown risk against a desperate, rested Jets team at home \u2014 classic trap-game shape. Favors Jets.",
+        "[angle] Bo Nix has faced recurring 'sophomore slump'/turnover questions despite the team's overall success; any uptick on the road would keep this game close. Favors Jets.",
+        "Geno Smith's production through 12 games has drawn comparisons to peak veteran QB play (ABC7NY, Dec 2026) \u2014 a legitimate starter for an underdog.",
+        "Spread-specific: a 3-point road-favorite number for a 9-3 team over a 4-8 team is unusually modest, suggesting the market already respects the Jets' recent form/rest.",
+        "Spread-specific: Denver's form this season has come mostly at altitude/home; as a true road favorite the sample is thinner.",
+        "Spread-specific: Jets as home underdogs off a bye have historical value in a vacuum \u2014 rest advantage narrows margins.",
+        "Weather/Venue: mid-December MetLife Stadium outdoor game, typical cold but nothing extreme flagged for kickoff."
+      ],
+      "thirdReturn": null,
+      "thirdSpreadReturn": null,
+      "time": "1:00 PM ET",
+      "altTrendCorrect": null,
+      "altTrendReturn": null,
+      "altTrendCover": null,
+      "altTrendSpreadReturn": null
+    },
+    {
+      "altBlowoutCheck": "Neither team's last game was a win of any margin (Houston lost by 3, Washington lost by 7) \u2014 check does not apply to either team this week.",
+      "altBlowoutFavors": null,
+      "altCategoryTally": "1-1",
+      "altConfidence": "pass",
+      "altCorrect": null,
+      "altCover": null,
+      "altPick": null,
+      "altReasons": [
+        "Scoring margin: favors Houston (PD/g +4.75, materially positive and no QB change, vs Washington's -3.71 which is also discounted given Daniels' missed/interrupted time this season)",
+        "Motivation/Spot: favors Washington ('How a disastrous Sunday all but ended the Texans' playoff hopes' vs. Washington building on a big win)"
+      ],
+      "altReturn": null,
+      "altSpreadReturn": null,
+      "altTrendCheck": "Houston's prior game (L 10-13 at PIT, Dec 6): 238 pass yds/39 att (YPA 6.1), 19 rush att \u2014 fails Pattern A (lost by only 3) and Pattern B. Washington's prior game (L 20-27 vs TEN, Dec 6 \u2014 the game Daniels exited with the ankle injury): 333 total yds, 220 pass/28 att (YPA 7.9, meets Pattern B's floor) but overall YPP 6.66 (fails the 5.15 ceiling) \u2014 does not fire; 22 rush att fails Pattern C's 34-attempt floor. No pattern matched for either team.",
+      "altTrendFavors": null,
+      "away": "Houston Texans",
+      "awayMoneyline": -142,
+      "awayPDpg": 4.75,
+      "awayQB": "C.J. Stroud",
+      "awayQBRating": 101.4,
+      "awayScore": 19.0,
+      "awaySpread": -2.5,
+      "awaySpreadOdds": -114,
+      "awayYPP": 61.29,
+      "confidence": "skip",
+      "correct": null,
+      "final": true,
+      "gameTotal": 44.5,
+      "gameTotalOverOdds": -109,
+      "gameTotalUnderOdds": -110,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ],
+      "home": "Washington Commanders",
+      "homeMoneyline": 120,
+      "homePDpg": -3.71,
+      "homeQB": "Jayden Daniels",
+      "homeQBRating": 92,
+      "homeScore": 22.0,
+      "homeSpread": 2.5,
+      "homeSpreadOdds": -106,
+      "homeYPP": 45.16,
+      "injuries": {
+        "away": {
+          "3045474": "out",
+          "4033812": "out",
+          "4362504": "out",
+          "4429022": "out",
+          "4429693": "out"
+        },
+        "home": {
+          "4432722": "out",
+          "4605488": "out",
+          "5081432": "out",
+          "5151317": "out",
+          "5153070": "out"
+        }
+      },
+      "lineMove": {
+        "checked": "2026-12-13T17:54:46+00:00",
+        "ml": {
+          "away": [
+            -130.0,
+            -150.0
+          ],
+          "home": [
+            110.0,
+            127.0
+          ]
+        },
+        "spread": [
+          2.5,
+          3.0
+        ],
+        "total": [
+          44.5,
+          44.5
+        ]
+      },
+      "offGap": 16.13,
+      "pick": null,
+      "pickCover": null,
+      "pickReturn": null,
+      "pickSpreadReturn": null,
+      "skipReason": "off-gap",
+      "skipped": true,
+      "statLines": [
+        "PD/g +4.75 vs -3.71",
+        "YPP pctile 61.3 vs 45.2 (16.1-pt gap, screened out)",
+        "QB rating 101.4 vs 92.0 (Daniels returning from ankle injury)"
+      ],
+      "thirdConfidence": "lean",
+      "thirdCorrect": null,
+      "thirdCover": null,
+      "thirdPick": "Washington Commanders",
+      "thirdProjectedMargin": -2,
+      "thirdReasoning": "Daniels' full-health return and Washington's positive-momentum framing against a Houston team with fading motivation tip this slightly to Washington, but Houston's floor with a healthy Stroud and Washington's own offensive-identity questions keep this at lean rather than strong.",
+      "thirdResearch": [
+        "Jayden Daniels practiced in full and 'won't be limited' vs. Houston after exiting last week with an ankle injury (CBS Sports, Dec 2026) \u2014 a confirmed full-health return. Favors Washington.",
+        "[angle] 'How a disastrous Sunday all but ended the Texans' playoff hopes' (ABC13, Dec 2026) \u2014 Houston may carry diminished urgency relative to a still-alive Washington. Favors Washington.",
+        "[angle] Houston DE Danielle Hunter is questionable; if he's limited or sits, Houston loses a key pass-rush disruptor against a healthy, mobile Daniels. Favors Washington if Hunter sits.",
+        "[angle] Washington is described as looking 'to build on a big win' heading into this game (Fox Sports, Dec 2026) \u2014 positive momentum contrasted with Houston's tight loss to Pittsburgh.",
+        "[angle] Washington's offensive identity has been publicly questioned this season even with Daniels back (wire, Dec 2026) \u2014 a real counterweight to the pro-Washington momentum.",
+        "C.J. Stroud (101.4 rating) has had a strong overall season for Houston, including multi-TD outings, and remains fully healthy. Favors Houston.",
+        "Spread-specific: a 2.5-point number with Houston on the road as favorites, despite Houston's fading playoff hopes and a struggling run game (19 att/58 yds last week), suggests a true coin-flip.",
+        "Spread-specific: Washington's run game (113 yards on 22 carries, 5.1 YPC last week even without Daniels for the full game) has been a strength; a full game of Daniels adds designed-run equity.",
+        "Spread-specific: Houston is 5-7 with no clear ATS trend strong enough to lean on; no reverse-line-movement confirmed.",
+        "Weather/Venue: mid-December Landover, MD outdoor game, typical late-season conditions, nothing extreme reported."
+      ],
+      "thirdReturn": null,
+      "thirdSpreadReturn": null,
+      "time": "1:00 PM ET",
+      "altTrendCorrect": null,
+      "altTrendReturn": null,
+      "altTrendCover": null,
+      "altTrendSpreadReturn": null,
+      "altBlowoutCorrect": null,
+      "altBlowoutReturn": null,
+      "altBlowoutCover": null,
+      "altBlowoutSpreadReturn": null
+    },
+    {
+      "altBlowoutCheck": "Both teams lost their last game (Indianapolis by 4, Philadelphia by 1) \u2014 check does not apply to either team.",
+      "altBlowoutFavors": null,
+      "altCategoryTally": "3-1",
+      "altConfidence": "pass",
+      "altCorrect": null,
+      "altCover": null,
+      "altPick": null,
+      "altReasons": [
+        "Rest: favors Indianapolis (coming off a Week 13 bye; Philadelphia is 0-3 this year vs. bye-week teams)",
+        "Injuries/Lineup (weighted x2 \u2014 multi-starter cluster): favors Indianapolis (Philadelphia's CB room in crisis \u2014 Woolen, Jonathan Jones, Kelee Ringo all missed practice, Jobe OUT, Maddox on IR)",
+        "Matchup splits: favors Philadelphia (Indianapolis's leaky secondary/40+-yard-play rate suits Milton; Philadelphia's rising pass rush vs. Indianapolis's shuffled O-line)",
+        "Scoring margin: neutral (both teams' PD/g built under since-departed/platooned starters \u2014 Daniel Jones for Indianapolis, a Hurts/McKee/Milton 5-3-4 split for Philadelphia \u2014 neither number independently strong)",
+        "Form: neutral (Indianapolis's recent record was built mostly under Daniel Jones, not Richardson; Philadelphia's own 2-2 run under Milton isn't clearly strong enough to carry the category alone)"
+      ],
+      "altReturn": null,
+      "altSpreadReturn": null,
+      "altTrendCheck": "Indianapolis's prior game (L 30-34 vs NYG, Dec 6): YPA 7.92 but overall YPP 6.43 (fails Pattern B's 5.15 ceiling); rush/pass ratio 1.4 fails Pattern C. Philadelphia's prior game (L 38-39 at ARI, Dec 6): YPA 5.0, 24 rush att, 28 pass att \u2014 no pattern thresholds met. No pattern matched for either team.",
+      "altTrendFavors": null,
+      "away": "Indianapolis Colts",
+      "awayMoneyline": 118,
+      "awayPDpg": -2.16,
+      "awayQB": "Anthony Richardson Sr.",
+      "awayQBRating": 62.9,
+      "awayScore": 27.0,
+      "awaySpread": 2.5,
+      "awaySpreadOdds": -110,
+      "awayYPP": 3.23,
+      "confidence": "skip",
+      "correct": null,
+      "final": true,
+      "gameTotal": 41.5,
+      "gameTotalOverOdds": -106,
+      "gameTotalUnderOdds": -113,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ],
+      "home": "Philadelphia Eagles",
+      "homeMoneyline": -140,
+      "homePDpg": -1.33,
+      "homeQB": "Joe Milton",
+      "homeQBRating": 88.4,
+      "homeScore": 0.0,
+      "homeSpread": -2.5,
+      "homeSpreadOdds": -110,
+      "homeYPP": 0,
+      "injuries": {
+        "away": {
+          "3843843": "out",
+          "4039034": "out",
+          "4362523": "out",
+          "4570577": "out",
+          "4696488": "out"
+        },
+        "home": {
+          "2971027": "out",
+          "4245185": "out",
+          "4428992": "out",
+          "4432777": "out",
+          "4696203": "out"
+        }
+      },
+      "lineMove": {
+        "checked": "2026-12-13T17:54:46+00:00",
+        "ml": {
+          "away": [
+            200.0,
+            132.0
+          ],
+          "home": [
+            -245.0,
+            -157.0
+          ]
+        },
+        "spread": [
+          -5.5,
+          -3.0
+        ],
+        "total": [
+          46.5,
+          41.5
+        ]
+      },
+      "offGap": 3.23,
+      "pick": null,
+      "pickCover": null,
+      "pickReturn": null,
+      "pickSpreadReturn": null,
+      "skipReason": "off-gap",
+      "skipped": true,
+      "statLines": [
+        "PD/g -2.16 vs -1.33 (both teams QB-carousel affected)",
+        "YPP pctile 3.2 vs 0.0 (3.2-pt gap, screened out)",
+        "QB rating 62.9 vs 88.4 (Richardson's 2nd start vs Milton's 5th)"
+      ],
+      "storylines": [
+        {
+          "against": false,
+          "fact": "Philadelphia Eagles led by 8 after three quarters against Arizona Cardinals last game and lost 38-39.",
+          "key": "heartbreak",
+          "leanPct": 57.3,
+          "leans": "Indianapolis Colts",
+          "live": "2-5",
+          "name": "Heartbreak hangover",
+          "pct": 57.3,
+          "record": "125-93",
+          "result": "hit",
+          "says": "fade",
+          "team": "Philadelphia Eagles",
+          "unit": "ATS",
+          "weight": 1
+        }
+      ],
+      "thirdConfidence": "lean",
+      "thirdCorrect": null,
+      "thirdCover": null,
+      "thirdPick": "Philadelphia Eagles",
+      "thirdProjectedMargin": -3.5,
+      "thirdReasoning": "Philadelphia's healthier, more experienced quarterback situation (Milton's 2-2 run vs. Richardson's extreme rust) is the deciding angle, offset partly by Philadelphia's CB-corps collapse \u2014 keeping this at lean rather than strong.",
+      "thirdResearch": [
+        "Richardson is making just his 2nd start since Week 16 of 2024 (700+ days), after Daniel Jones started the large majority of Indianapolis's season before being released Nov 20. Favors Philadelphia.",
+        "[angle] Philadelphia's CB corps has collapsed into crisis mode \u2014 Woolen, Jonathan Jones, Ringo all limited/missed practice, Jobe OUT, Maddox on IR. Favors Indianapolis.",
+        "[angle] Jalen Hurts remains on IR with a serious health scare (bilateral pulmonary emboli/DVT) \u2014 a sobering backdrop to Philadelphia's season beyond just the QB change.",
+        "[angle] Indianapolis is 0-3 this year in games immediately following a bye for Philadelphia specifically \u2014 a documented situational trend, though the sample is specific to this matchup.",
+        "Joe Milton is 2-2 as a starter including a road win at Dallas (39-38), a credible game-manager level performance for Philadelphia.",
+        "Indianapolis RB Jonathan Taylor has 893+ rushing yards this season and remains the engine of their offense even amid the QB change.",
+        "Spread-specific: the line has held steady at Philadelphia -2.5 through the week with no material move.",
+        "Spread-specific: Indianapolis's shuffled O-line (Braden Smith questionable) against Philadelphia's pass rush is a specific unit matchup worth weighing against the public line.",
+        "Spread-specific: both teams are already eliminated from realistic playoff contention, reducing the motivation differential often seen in spread outcomes late in the season.",
+        "Weather/Venue: Philadelphia outdoor game in mid-December, no extreme forecast flagged."
+      ],
+      "thirdReturn": null,
+      "thirdSpreadReturn": null,
+      "time": "1:00 PM ET",
+      "altTrendCorrect": null,
+      "altTrendReturn": null,
+      "altTrendCover": null,
+      "altTrendSpreadReturn": null,
+      "altBlowoutCorrect": null,
+      "altBlowoutReturn": null,
+      "altBlowoutCover": null,
+      "altBlowoutSpreadReturn": null
+    },
+    {
+      "altBlowoutCheck": "Kansas City won its last game by only 7 points (not 17+) \u2014 check does not apply to either team.",
+      "altBlowoutFavors": null,
+      "altCategoryTally": "4-0",
+      "altConfidence": "lean",
+      "altCorrect": false,
+      "altCover": false,
+      "altPick": "Kansas City Chiefs",
+      "altReasons": [
+        "Scoring margin: favors Kansas City (PD/g +5.67 vs +0.87, no QB change either side)",
+        "Injuries/Lineup: favors Kansas City (Tee Higgins is a game-time decision for Cincinnati; Burrow is playing through a new rib injury plus a lingering ankle issue)",
+        "Weather/Venue: favors Kansas City (rain forecast in Cincinnati; Cincinnati has struggled in similar wet conditions, including last week vs. Cleveland)",
+        "Matchup splits: favors Kansas City (Cincinnati's run game managed only 17 attempts for 61 yards last week, an exploitable weakness)"
+      ],
+      "altReturn": -100.0,
+      "altSpreadReturn": -100.0,
+      "altTrendCheck": "Cincinnati's prior game (L 10-27 vs CLE, Dec 6): 358 total yds (fails Pattern A's 426-yd floor despite the 17-point margin), YPA 6.32 fails Pattern B, 17 rush att fails Pattern C/D. Kansas City's prior game (W 17-10 vs LAR, Dec 6): YPA 7.33 (just misses Pattern B's 7.5 floor), overall YPP 5.78 also fails; 26 rush att fails Pattern C/D. No pattern matched for either team.",
+      "altTrendFavors": null,
+      "away": "Kansas City Chiefs",
+      "awayMoneyline": -143,
+      "awayPDpg": 5.67,
+      "awayQB": "Patrick Mahomes",
+      "awayQBRating": 105.5,
+      "awayScore": 20.0,
+      "awaySpread": -2.5,
+      "awaySpreadOdds": -110,
+      "awayYPP": 96.77,
+      "confidence": "skip",
+      "correct": null,
+      "final": true,
+      "gameTotal": 49.5,
+      "gameTotalOverOdds": -106,
+      "gameTotalUnderOdds": -113,
+      "gradedFields": [
+        "altCorrect",
+        "altCover",
+        "altReturn",
+        "altSpreadReturn",
+        "awayScore",
+        "homeScore"
+      ],
+      "home": "Cincinnati Bengals",
+      "homeMoneyline": 120,
+      "homePDpg": 0.87,
+      "homeQB": "Joe Burrow",
+      "homeQBRating": 110.5,
+      "homeScore": 30.0,
+      "homeSpread": 2.5,
+      "homeSpreadOdds": -110,
+      "homeYPP": 90.32,
+      "injuries": {
+        "away": {
+          "3055899": "out",
+          "4361340": "out",
+          "4567747": "out",
+          "4591008": "out",
+          "4602984": "out"
+        },
+        "home": {
+          "3125356": "out",
+          "4689117": "out",
+          "4690070": "out",
+          "4870866": "out",
+          "5081542": "out"
+        }
+      },
+      "lineMove": {
+        "checked": "2026-12-13T17:54:46+00:00",
+        "ml": {
+          "away": [
+            -105.0,
+            -130.0
+          ],
+          "home": [
+            -115.0,
+            110.0
+          ]
+        },
+        "spread": [
+          -1.5,
+          1.5
+        ],
+        "total": [
+          48.5,
+          49.5
+        ]
+      },
+      "offGap": 6.45,
+      "pick": null,
+      "pickCover": null,
+      "pickReturn": null,
+      "pickSpreadReturn": null,
+      "skipReason": "off-gap",
+      "skipped": true,
+      "statLines": [
+        "PD/g +5.67 vs +0.87",
+        "YPP pctile 96.8 vs 90.3 (6.5-pt gap, screened out)",
+        "QB rating 105.5 vs 110.5 (Mahomes vs Burrow, both full-season starters)"
+      ],
+      "storylines": [
+        {
+          "against": false,
+          "fact": "Kansas City Chiefs beat Los Angeles Rams 17-10 last game despite 7 penalties for 83 yards to their 5 for 35.",
+          "key": "beat_refs",
+          "leanPct": 57.3,
+          "leans": "Kansas City Chiefs",
+          "live": "7-10",
+          "name": "Beat the refs too",
+          "pct": 57.3,
+          "record": "125-93",
+          "result": "miss",
+          "says": "back",
+          "team": "Kansas City Chiefs",
+          "unit": "ATS",
+          "weight": 1
+        }
+      ],
+      "thirdConfidence": "pass",
+      "thirdCorrect": null,
+      "thirdCover": null,
+      "thirdPick": null,
+      "thirdProjectedMargin": 3,
+      "thirdReasoning": "The rain forecast and Cincinnati's banged-up receiving corps/QB lean toward Kansas City, but Cincinnati's own offensive firepower at home against a modest 2.5-point number keeps the projected margin too close to the spread to pick a side confidently.",
+      "thirdResearch": [
+        "Rain is forecast for kickoff in Cincinnati, and reporting explicitly ties Cincinnati's struggles in similar wet conditions (including last week vs. Cleveland) to this matchup. Favors Kansas City.",
+        "Tee Higgins (WR1) is a game-time decision after tightening up in warmups last week; Burrow is playing through a new rib injury on top of a lingering ankle issue. Favors Kansas City if Higgins sits.",
+        "[angle] This game carries real playoff-seeding stakes for both teams, with both coaching staffs publicly treating it as a measuring-stick game.",
+        "[angle] Kansas City's injury report is clean this week with Mahomes at full practice, a contrast to Cincinnati's walking-wounded status.",
+        "[angle] Cincinnati's run game was held to 17 attempts for 61 yards last week, a one-dimensional offensive profile vs. a good Kansas City front.",
+        "A tight -2.5 number despite Kansas City's better overall season (9-3 vs 8-4) suggests the market sees real value in Cincinnati's home-field and offensive firepower.",
+        "Spread-specific: no clear ATS trend or reverse-line-movement signal found for either team this week.",
+        "Spread-specific: total sits at 48.5, among the week's higher numbers, reflecting both offenses' explosive potential if weather cooperates.",
+        "Spread-specific: Kansas City's recent ball-control identity under Mahomes has helped it cover tighter spreads as a true road favorite.",
+        "Spread-specific: Cincinnati's home dome-adjacent/outdoor factor (actual outdoor stadium) means the rain forecast is a live, not theoretical, concern for this specific game."
+      ],
+      "thirdReturn": null,
+      "thirdSpreadReturn": null,
+      "time": "1:00 PM ET",
+      "altTrendCorrect": null,
+      "altTrendReturn": null,
+      "altTrendCover": null,
+      "altTrendSpreadReturn": null,
+      "altBlowoutCorrect": null,
+      "altBlowoutReturn": null,
+      "altBlowoutCover": null,
+      "altBlowoutSpreadReturn": null
+    },
+    {
+      "altBlowoutCheck": "Both teams lost their last game (New Orleans by 13, Carolina by 13) \u2014 check does not apply to either team.",
+      "altBlowoutFavors": null,
+      "altCategoryTally": "0-3",
+      "altConfidence": "pass",
+      "altCorrect": null,
+      "altCover": null,
+      "altPick": null,
+      "altReasons": [
+        "Injuries/Lineup (weighted x2 \u2014 multi-starter cluster): favors Carolina (New Orleans is missing both primary edge rushers \u2014 Isaiah Foskey OUT, Cam Jordan questionable)",
+        "Motivation/Spot: favors Carolina (holding a 2-game NFC South lead and real playoff positioning vs. New Orleans's non-contending 3-9 roster)",
+        "Scoring margin: neutral (New Orleans's -4.98 PD/g was built under the Rattler/Shough QB carousel, not tonight's starter Spencer Rattler (Shough out, shoulder); Carolina's own -2.45 isn't materially positive enough to independently carry the category)"
+      ],
+      "altReturn": null,
+      "altSpreadReturn": null,
+      "altTrendCheck": "New Orleans's prior game (L 20-33 vs GB, Dec 6): 341 total yds (fails Pattern A's 426-yd floor despite the 13-point margin), YPA 4.75 fails Pattern B, rush/pass ratio 1.71 fails Pattern C. Carolina's prior game (L 17-30 at MIN, Dec 6): ~300 total yds (fails Pattern A), YPA 6.05 fails Pattern B, 13 rush att fails Pattern C/D. No pattern matched for either team.",
+      "altTrendFavors": null,
+      "auditNote": "Saints QB corrected from Derek Carr to Spencer Rattler (Shough out); QB rating 101.0 -> 78.8 lifts the qb-veto, so the Ledger now picks Carolina (toss-up, PD/g gap 2.53).",
+      "away": "New Orleans Saints",
+      "awayMoneyline": 212,
+      "awayPDpg": -4.98,
+      "awayQB": "Spencer Rattler",
+      "awayQBRating": 78.8,
+      "awayScore": 35.0,
+      "awaySpread": 5.5,
+      "awaySpreadOdds": -103,
+      "awayYPP": 16.13,
+      "confidence": "toss-up",
+      "correct": true,
+      "final": true,
+      "gameTotal": 45.5,
+      "gameTotalOverOdds": -101,
+      "gameTotalUnderOdds": -119,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickCover",
+        "pickReturn",
+        "pickSpreadReturn"
+      ],
+      "home": "Carolina Panthers",
+      "homeMoneyline": -257,
+      "homePDpg": -2.45,
+      "homeQB": "Bryce Young",
+      "homeQBRating": 94.7,
+      "homeScore": 52.0,
+      "homeSpread": -5.5,
+      "homeSpreadOdds": -116,
+      "homeYPP": 74.19,
+      "injuries": {
+        "away": {
+          "4076951": "out",
+          "4360689": "out",
+          "4429568": "out",
+          "4430379": "out",
+          "4879276": "out"
+        },
+        "home": {
+          "2576925": "out",
+          "4036063": "out",
+          "4428993": "out",
+          "4431077": "out",
+          "4874515": "out"
+        }
+      },
+      "lineMove": {
+        "checked": "2026-12-13T17:54:46+00:00",
+        "ml": {
+          "away": [
+            120.0,
+            228.0
+          ],
+          "home": [
+            -142.0,
+            -278.0
+          ]
+        },
+        "spread": [
+          -2.5,
+          -6.0
+        ],
+        "total": [
+          43.5,
+          45.5
+        ]
+      },
+      "offGap": 58.06,
+      "pick": "Carolina Panthers",
+      "pickCover": true,
+      "pickReturn": 38.91,
+      "pickSpreadReturn": 86.21,
+      "skipReason": null,
+      "skipped": false,
+      "starterOut": {
+        "away": [
+          {
+            "avg": [
+              11,
+              38.5,
+              239.4,
+              1.5,
+              21.6
+            ],
+            "gainers": [
+              {
+                "player": "Spencer Rattler",
+                "pos": "QB",
+                "with": [
+                  1,
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "without": [
+                  1,
+                  24.0,
+                  114.0,
+                  2.0,
+                  25.0
+                ]
+              }
+            ],
+            "lastGame": false,
+            "missed": 1,
+            "out": true,
+            "player": "Tyler Shough",
+            "pos": "QB",
+            "status": "Out"
+          }
+        ],
+        "checked": "2026-12-13T17:54:42+00:00",
+        "home": [
+          {
+            "avg": [
+              12,
+              4.0,
+              2.7,
+              34.2,
+              0.4
+            ],
+            "gainers": [
+              {
+                "player": "Tommy Tremble",
+                "pos": "TE",
+                "with": [
+                  12,
+                  3.6,
+                  2.6,
+                  24.2,
+                  0.2
+                ],
+                "without": null
+              },
+              {
+                "player": "Mitchell Evans",
+                "pos": "TE",
+                "with": [
+                  12,
+                  2.2,
+                  1.8,
+                  19.8,
+                  0.2
+                ],
+                "without": null
+              }
+            ],
+            "lastGame": true,
+            "missed": 0,
+            "out": true,
+            "player": "Darren Waller",
+            "pos": "TE",
+            "status": "Out"
+          }
+        ],
+        "line": {
+          "now": -6.0,
+          "open": -2.5
+        }
+      },
+      "statLines": [
+        "PD/g -4.98 vs -2.45 (New Orleans on its 4th different starting QB arrangement this season)",
+        "YPP pctile 16.1 vs 74.2 (58.1-pt gap)",
+        "QB rating 78.8 vs 94.7 (Rattler, 1 prior 2026 start: 0.5 x 71.1 (2026) + 0.5 x 86.5 (2025); Young full season)"
+      ],
+      "thirdConfidence": "lean",
+      "thirdCorrect": null,
+      "thirdCover": null,
+      "thirdPick": "Carolina Panthers",
+      "thirdProjectedMargin": -7.5,
+      "thirdReasoning": "Carolina's playoff-caliber motivation and New Orleans's edge-rusher cluster being out are the deciding angles, tempered by Carolina's own 2-game skid and Ekwonu's continued absence, which keep this at lean rather than strong.",
+      "thirdResearch": [
+        "[angle] New Orleans has cycled through a chaotic QB situation this season \u2014 Tyler Shough was the primary starter until a throwing-shoulder injury at Cincinnati (Nov 29); Spencer Rattler makes his second straight start (Heavy, Dec 12). Favors Carolina.",
+        "[angle] Carolina holds a 2-game NFC South lead with real playoff positioning on the line, vs. a non-contending 3-9 New Orleans roster. Favors Carolina.",
+        "[angle] New Orleans is without both primary edge rushers \u2014 Isaiah Foskey (OUT) and Cam Jordan (questionable) \u2014 a real pass-rush downgrade. Favors Carolina.",
+        "[angle] Carolina OT Ikem Ekwonu remains not activated (PUP), a counterweight that tempers how one-sided this is on the offensive-line matchup.",
+        "New Orleans's WR corps is further thinned by Olave (flu) and Shaheed/Johnson (thigh, questionable), on top of Taysom Hill (foot/hand) inactive.",
+        "Carolina is coming off a 2-game skid of its own (lost to Minnesota 17-30 last week), a real letdown-spot counter-angle against a soft opponent.",
+        "Spread-specific: Carolina -5.5/-257 is a real but not overwhelming favorite price, suggesting the market still respects some uncertainty in New Orleans's new-starter situation.",
+        "Spread-specific: Over/Under sits at 45.5, reflecting mutual offensive-efficiency concerns for both teams.",
+        "Spread-specific: no clear reverse-line-movement signal found for this game.",
+        "Spread-specific: Carolina's run-game battle with a depleted New Orleans front seven (both edges compromised) is a specific favorable matchup for covering the number."
+      ],
+      "thirdReturn": null,
+      "thirdSpreadReturn": null,
+      "time": "1:00 PM ET",
+      "altTrendCorrect": null,
+      "altTrendReturn": null,
+      "altTrendCover": null,
+      "altTrendSpreadReturn": null,
+      "altBlowoutCorrect": null,
+      "altBlowoutReturn": null,
+      "altBlowoutCover": null,
+      "altBlowoutSpreadReturn": null
+    },
+    {
+      "altBlowoutCheck": "Neither team's last game was a win by 17+ points (Tampa Bay won by 8, Baltimore lost in OT) \u2014 check does not apply to either team.",
+      "altBlowoutFavors": null,
+      "altCategoryTally": "4-2",
+      "altConfidence": "pass",
+      "altCorrect": null,
+      "altCover": null,
+      "altPick": null,
+      "altReasons": [
+        "Injuries/Lineup: favors Tampa Bay (Lamar Jackson, a premium-position starter, is OUT for Baltimore; thumb surgery, likely season-ending)",
+        "Form: favors Tampa Bay (Baltimore's 7-game losing streak reflects its actual current starter Brissett and is a valid signal, not discounted; Tampa Bay snapped its own 3-game skid last week)",
+        "Rest: favors Baltimore (coming off a bye)",
+        "Matchup splits: favors Baltimore (ranked 10th in opponent rush success rate against Tampa Bay's Bucky Irving-led run game)"
+      ],
+      "altReturn": null,
+      "altSpreadReturn": null,
+      "altTrendCheck": "Tampa Bay's prior game (W 20-12 vs LAC, Dec 6): 330 total yds, 234 pass/28 att (YPA 8.36, meets Pattern B's floor), 39 rush att \u2192 overall YPP 330/67=4.93 (meets the 5.15 ceiling) \u2014 Pattern B fires, +2 Tampa Bay. Baltimore's prior game (L 23-26 OT vs HOU, Week 12): 379 total yds, 251 pass/27 att (YPA 9.3), 34 rush att \u2192 overall YPP 6.21 \u2014 no pattern fires.",
+      "altTrendCorrect": true,
+      "altTrendCover": true,
+      "altTrendFavors": "Tampa Bay Buccaneers",
+      "altTrendReturn": 115.0,
+      "altTrendSpreadReturn": 86.96,
+      "away": "Tampa Bay Buccaneers",
+      "awayMoneyline": 115,
+      "awayPDpg": -0.75,
+      "awayQB": "Baker Mayfield",
+      "awayQBRating": 80.1,
+      "awayScore": 33.0,
+      "awaySpread": 2.5,
+      "awaySpreadOdds": -115,
+      "awayYPP": 25.81,
+      "confidence": "skip",
+      "correct": null,
+      "final": true,
+      "gameTotal": 43.5,
+      "gameTotalOverOdds": -116,
+      "gameTotalUnderOdds": -104,
+      "gradedFields": [
+        "altTrendCorrect",
+        "altTrendCover",
+        "altTrendReturn",
+        "altTrendSpreadReturn",
+        "awayScore",
+        "homeScore"
+      ],
+      "home": "Baltimore Ravens",
+      "homeMoneyline": -136,
+      "homePDpg": -1.53,
+      "homeQB": "Jacoby Brissett",
+      "homeQBRating": 80.9,
+      "homeScore": 32.0,
+      "homeSpread": -2.5,
+      "homeSpreadOdds": -105,
+      "homeYPP": 77.42,
+      "injuries": {
+        "away": {
+          "3116165": "out",
+          "3120590": "out",
+          "3915777": "out",
+          "4034790": "out",
+          "4429007": "out"
+        },
+        "home": {
+          "3052743": "out",
+          "4360939": "out",
+          "4565311": "out",
+          "4685526": "out",
+          "4702918": "out"
+        }
+      },
+      "lineMove": {
+        "checked": "2026-12-13T16:58:06+00:00",
+        "ml": {
+          "away": [
+            215.0,
+            114.0
+          ],
+          "home": [
+            -265.0,
+            -135.0
+          ]
+        },
+        "spread": [
+          -6.0,
+          -2.5
+        ],
+        "total": [
+          48.5,
+          43.5
+        ]
+      },
+      "offGap": 51.61,
+      "pick": null,
+      "pickCover": null,
+      "pickReturn": null,
+      "pickSpreadReturn": null,
+      "skipReason": "qb-close",
+      "skipped": true,
+      "starterOut": {
+        "away": [
+          {
+            "avg": [
+              12,
+              4.5,
+              3.4,
+              28.8,
+              0.0
+            ],
+            "gainers": [
+              {
+                "player": "Emeka Egbuka",
+                "pos": "WR",
+                "with": [
+                  10,
+                  7.5,
+                  4.5,
+                  42.7,
+                  0.3
+                ],
+                "without": null
+              },
+              {
+                "player": "Ted Hurst III",
+                "pos": "WR",
+                "with": [
+                  11,
+                  3.8,
+                  1.9,
+                  27.9,
+                  0.3
+                ],
+                "without": null
+              },
+              {
+                "player": "Tez Johnson",
+                "pos": "WR",
+                "with": [
+                  11,
+                  2.4,
+                  1.3,
+                  26.7,
+                  0.1
+                ],
+                "without": null
+              }
+            ],
+            "lastGame": true,
+            "missed": 0,
+            "out": true,
+            "player": "Chris Godwin Jr.",
+            "pos": "WR",
+            "status": "Out"
+          }
+        ],
+        "checked": "2026-12-13T16:58:04+00:00",
+        "home": [],
+        "line": {
+          "now": -2.5,
+          "open": -6.0
+        }
+      },
+      "statLines": [
+        "PD/g -0.75 vs -1.53 (Baltimore on Brissett, its 3rd start replacing injured Lamar Jackson)",
+        "YPP pctile 25.8 vs 77.4 (51.6-pt gap)",
+        "QB rating 80.1 vs 80.9 (within 1.0, QB-close)"
+      ],
+      "storylines": [
+        {
+          "against": false,
+          "fact": "Baltimore Ravens led by 7 after three quarters against Houston Texans last game and lost 23-26.",
+          "key": "heartbreak",
+          "leanPct": 57.3,
+          "leans": "Tampa Bay Buccaneers",
+          "live": "2-5",
+          "name": "Heartbreak hangover",
+          "pct": 57.3,
+          "record": "125-93",
+          "result": "hit",
+          "says": "fade",
+          "team": "Baltimore Ravens",
+          "unit": "ATS",
+          "weight": 1
+        }
+      ],
+      "thirdConfidence": "lean",
+      "thirdCorrect": null,
+      "thirdCover": null,
+      "thirdPick": "Tampa Bay Buccaneers",
+      "thirdProjectedMargin": 1,
+      "thirdReasoning": "Baltimore's rest edge off its bye is real, but a 7-game losing streak under a clearly downgraded QB situation and Tampa Bay's own improving recent form are the deciding factors; this would flip to Baltimore if Madubuike or other defensive starters are ruled out and weaken Tampa Bay's passing attack further.",
+      "thirdResearch": [
+        "[angle] Jacoby Brissett is 0-2 as Baltimore's starter since Lamar Jackson's thumb surgery (likely season-ending), making his 3rd start today (CBS Sports, Dec 2026). Favors Tampa Bay.",
+        "[angle] Baltimore's season is described as 'largely over' after 7 straight losses (SI.com, Dec 2026). Favors Tampa Bay.",
+        "[angle] Head coach Todd Bowles faces 'on his way out' chatter at 4-8 for Tampa Bay, a tense locker-room backdrop (SI.com, Dec 2026).",
+        "Baltimore is off a bye; Tampa Bay is on a normal week turnaround \u2014 a real rest edge for Baltimore.",
+        "Tampa Bay snapped a 3-game skid by beating the Chargers 20-12 in Week 13 (Buccaneers.com, Dec 7).",
+        "Baltimore's run defense ranks 10th in opponent rush success rate, a specific matchup concern against Tampa Bay's Bucky Irving-centered ground game (SI.com analysis, Dec 2026).",
+        "Spread-specific: Baltimore is 2-5 ATS in its last 6 games; Tampa Bay is 4-2 ATS in its last 6 (SI.com, Dec 2026).",
+        "Spread-specific: Baltimore's Over has hit in 4 straight games, relevant context for game-flow and garbage-time scoring (SI.com, Dec 2026).",
+        "Spread-specific: the modest ML gap (Baltimore -130/-136, Tampa Bay +110/+115) suggests the market hasn't fully priced in Brissett's downgrade from Jackson.",
+        "Spread-specific: the only confirmed Baltimore starter out is Jackson himself; no other premium-position absences were found."
+      ],
+      "thirdReturn": null,
+      "thirdSpreadReturn": null,
+      "time": "1:00 PM ET",
+      "altBlowoutCorrect": null,
+      "altBlowoutReturn": null,
+      "altBlowoutCover": null,
+      "altBlowoutSpreadReturn": null
+    },
+    {
+      "altBlowoutCheck": "Neither team won its last game by 17+ points (Tennessee by 7, Detroit by 8) \u2014 check does not apply to either team.",
+      "altBlowoutFavors": null,
+      "altCategoryTally": "2-4",
+      "altConfidence": "pass",
+      "altCorrect": null,
+      "altCover": null,
+      "altPick": null,
+      "altReasons": [
+        "Scoring margin: favors Detroit (PD/g +5.0 vs -10.0, no QB change either side)",
+        "Injuries/Lineup (weighted x2 \u2014 multi-starter cluster): favors Tennessee (Detroit is missing Aidan Hutchinson, done for the season, plus Penei Sewell doubtful/likely out for the rest of the season \u2014 two premium positions: top edge rusher and an O-line starter)",
+        "Motivation/Spot: favors Detroit (framed as a near must-win with a tougher December schedule ahead, vs. an eliminated Tennessee)",
+        "Matchup splits: favors Detroit (Tennessee thinned its own defense further by trading away DT Jeffery Simmons at the deadline)"
+      ],
+      "altReturn": null,
+      "altSpreadReturn": null,
+      "altTrendCheck": "Tennessee's prior game (W 27-20 vs WAS, Dec 6): 391 total yds, 275 pass/25 att (YPA 11.0), 44 rush att \u2192 overall YPP 391/69=5.67, just missing Pattern B's 5.15 ceiling; rush/pass ratio 1.76 fails Pattern C. Detroit's prior game (W 20-12 vs ATL, Dec 6): 336 total yds, 246 pass/29 att (YPA 8.48), 33 rush att \u2192 overall YPP 336/62=5.42, also narrowly missing Pattern B. No pattern matched for either team.",
+      "altTrendFavors": null,
+      "away": "Tennessee Titans",
+      "awayMoneyline": 417,
+      "awayPDpg": -10,
+      "awayQB": "Cam Ward",
+      "awayQBRating": 89.6,
+      "awayScore": 24.0,
+      "awaySpread": 10,
+      "awaySpreadOdds": -112,
+      "awayYPP": 35.48,
+      "confidence": "solid",
+      "correct": null,
+      "final": true,
+      "gameTotal": 53.5,
+      "gameTotalOverOdds": -111,
+      "gameTotalUnderOdds": -108,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn"
+      ],
+      "home": "Detroit Lions",
+      "homeMoneyline": -549,
+      "homePDpg": 5,
+      "homeQB": "Jared Goff",
+      "homeQBRating": 106.3,
+      "homeScore": 31.0,
+      "homeSpread": -10,
+      "homeSpreadOdds": -107,
+      "homeYPP": 93.55,
+      "injuries": {
+        "away": {
+          "4240920": "out",
+          "4367828": "out",
+          "4431252": "out",
+          "4431426": "out",
+          "4685145": "out"
+        },
+        "home": {
+          "2580216": "out",
+          "4361861": "out",
+          "4429187": "out",
+          "4566092": "out",
+          "5093004": "out"
+        }
+      },
+      "lineMove": {
+        "checked": "2026-12-13T17:54:46+00:00",
+        "ml": {
+          "away": [
+            280.0,
+            403.0
+          ],
+          "home": [
+            -355.0,
+            -531.0
+          ]
+        },
+        "spread": [
+          -7.5,
+          -9.5
+        ],
+        "total": [
+          47.5,
+          53.5
+        ]
+      },
+      "offGap": 58.06,
+      "pick": "Detroit Lions",
+      "pickCover": false,
+      "pickReturn": null,
+      "pickSpreadReturn": -100.0,
+      "statLines": [
+        "PD/g -10.0 vs +5.0",
+        "YPP pctile 35.5 vs 93.6 (58.1-pt gap)",
+        "QB rating 89.6 vs 106.3 (Ward vs Goff, both full-season starters)"
+      ],
+      "thirdConfidence": "pass",
+      "thirdCorrect": null,
+      "thirdCover": null,
+      "thirdPick": null,
+      "thirdProjectedMargin": -9.5,
+      "thirdReasoning": "Detroit's offense should win comfortably, but a defense now missing Hutchinson, Sewell, and Campbell, against a Titans team that just hung 27 points on a good Washington defense, makes laying double digits too close to call confidently.",
+      "thirdResearch": [
+        "[angle] Aidan Hutchinson is done for the season, Jack Campbell is on IR, and Penei Sewell is doubtful and likely out for the rest of the season \u2014 a defense and O-line both missing key starters (NBC Sports, Dec 2026). Favors Tennessee.",
+        "[angle] Tennessee traded away DT Jeffery Simmons at the deadline, thinning its own defense further (NBC Sports, Dec 2026). Favors Detroit.",
+        "[angle] Tennessee just upset a surging Washington team 27-20, with Cam Ward throwing for 285 yards and 2 TDs (Titans.com, Dec 7) \u2014 not a team playing out the string quietly.",
+        "Detroit's look-ahead line moved from 12.5 down to 10 during the week (NBC Sports, Dec 2026), reflecting some market concern over the injury situation.",
+        "Jahmyr Gibbs is day-to-day with a low ankle sprain, clouding Detroit's rushing floor (NBC Sports, Dec 2026).",
+        "This game is framed as a 'must-win' for Detroit given a tougher December schedule ahead (NBC Sports, Dec 2026).",
+        "Spread-specific: the moneyline is among the week's most lopsided (Detroit -549 to -610 across books, Tennessee +417 to +452).",
+        "Spread-specific: the total sits at 53.5-54.5, one of the week's highest, reflecting Detroit's offensive upside even with injuries.",
+        "Spread-specific: Detroit is 9-3 and won its last game by 8+; Tennessee is 2-10 but just covered a double-digit spread last week, not an automatic blowout team when loose.",
+        "Spread-specific: CBS Sports and DraftKings/FanDuel agree on Detroit -10, despite the look-ahead line citing 10.5 at one point in the week."
+      ],
+      "thirdReturn": null,
+      "thirdSpreadReturn": null,
+      "time": "1:00 PM ET",
+      "altTrendCorrect": null,
+      "altTrendReturn": null,
+      "altTrendCover": null,
+      "altTrendSpreadReturn": null,
+      "altBlowoutCorrect": null,
+      "altBlowoutReturn": null,
+      "altBlowoutCover": null,
+      "altBlowoutSpreadReturn": null
+    },
+    {
+      "altBlowoutCheck": "Las Vegas won its last game by only 3 points (not 17+) \u2014 check does not apply to either team.",
+      "altBlowoutFavors": null,
+      "altCategoryTally": "0-8",
+      "altConfidence": "strong",
+      "altCorrect": false,
+      "altCover": false,
+      "altPick": "Las Vegas Raiders",
+      "altReasons": [
+        "Scoring margin: neutral (Las Vegas's -7.66 PD/g was built mostly under traded Kirk Cousins, not tonight's starter Mendoza; LA Chargers' own -4.64 isn't materially positive enough to independently carry the category)",
+        "Injuries/Lineup (weighted x2 \u2014 multi-starter cluster): favors Las Vegas (LA Chargers have 2 premium positions affected \u2014 OL starter Logan Taylor and edge rusher Bud Dupree both questionable, plus Kimani Vidal doubtful)",
+        "Rest: favors Las Vegas (coming off a Week 13 bye)",
+        "Motivation/Spot: favors Las Vegas (clinging to playoff hopes at 5-7 vs. an eliminated, 1-11 LA Chargers team)",
+        "Matchup splits: favors Las Vegas (LA Chargers fired OC Mike McDaniel mid-week, offensive staff in flux)",
+        "Form: favors Las Vegas (won its last game under current starter Mendoza, no discount applies; LA Chargers are 1-9 ATS in their last 10 games)"
+      ],
+      "altReturn": -100.0,
+      "altSpreadReturn": -100.0,
+      "altTrendCheck": "LA Chargers' prior game (L 12-20 at TB, Dec 6): 245 total yds, 179 pass/28 att (YPA 6.39), 22 rush att \u2014 no pattern fires. Las Vegas's prior game (W 16-13 vs CLE, Week 12, before its Week 13 bye): 223 total yds, 150 pass/15 att (YPA 10.0), 33 rush att \u2192 overall YPP 223/48=4.65 (meets Pattern B's ceiling) \u2014 Pattern B fires, +2 Las Vegas.",
+      "altTrendCorrect": false,
+      "altTrendCover": false,
+      "altTrendFavors": "Las Vegas Raiders",
+      "altTrendReturn": -100.0,
+      "altTrendSpreadReturn": -100.0,
+      "away": "Los Angeles Chargers",
+      "awayMoneyline": 140,
+      "awayPDpg": -4.64,
+      "awayQB": "Justin Herbert",
+      "awayQBRating": 73,
+      "awayScore": 41.0,
+      "awaySpread": 3,
+      "awaySpreadOdds": -110,
+      "awayYPP": 9.68,
+      "confidence": "skip",
+      "correct": null,
+      "final": true,
+      "gameTotal": 43.5,
+      "gameTotalOverOdds": -103,
+      "gameTotalUnderOdds": -117,
+      "gradedFields": [
+        "altCorrect",
+        "altCover",
+        "altReturn",
+        "altSpreadReturn",
+        "altTrendCorrect",
+        "altTrendCover",
+        "altTrendReturn",
+        "altTrendSpreadReturn",
+        "awayScore",
+        "homeScore"
+      ],
+      "home": "Las Vegas Raiders",
+      "homeMoneyline": -166,
+      "homePDpg": -7.66,
+      "homeQB": "Fernando Mendoza",
+      "homeQBRating": 90.7,
+      "homeScore": 18.0,
+      "homeSpread": -3,
+      "homeSpreadOdds": -110,
+      "homeYPP": 32.26,
+      "injuries": {
+        "away": {
+          "2576702": "out",
+          "3886812": "out",
+          "4430968": "out",
+          "4686612": "out",
+          "4722893": "out"
+        },
+        "home": {
+          "4430896": "out",
+          "4432775": "out",
+          "4682488": "out",
+          "4685978": "out",
+          "5155825": "out"
+        }
+      },
+      "lineMove": {
+        "checked": "2026-12-13T19:45:05+00:00",
+        "ml": {
+          "away": [
+            -245.0,
+            139.0
+          ],
+          "home": [
+            200.0,
+            -165.0
+          ]
+        },
+        "spread": [
+          5.5,
+          -3.0
+        ],
+        "total": [
+          43.5,
+          43.5
+        ]
+      },
+      "offGap": 22.58,
+      "pick": null,
+      "pickCover": null,
+      "pickReturn": null,
+      "pickSpreadReturn": null,
+      "skipReason": "off-gap",
+      "skipped": true,
+      "statLines": [
+        "PD/g -4.64 vs -7.66 (Las Vegas on rookie Mendoza, replacing traded Kirk Cousins)",
+        "YPP pctile 9.7 vs 32.3 (22.6-pt gap, screened out)",
+        "QB rating 73.0 vs 90.7 (Herbert vs Mendoza)"
+      ],
+      "storylines": [
+        {
+          "against": false,
+          "fact": "Las Vegas Raiders is coming off a bye (14 days since its last game) and is a -3 home favorite.",
+          "key": "bye_rust",
+          "leanPct": 53.5,
+          "leans": "Los Angeles Chargers",
+          "live": "5-6",
+          "name": "Bye-week rust",
+          "pct": 53.5,
+          "record": "69-60",
+          "result": "hit",
+          "says": "fade",
+          "team": "Las Vegas Raiders",
+          "unit": "ATS",
+          "weight": 0.5
+        }
+      ],
+      "thirdConfidence": "lean",
+      "thirdCorrect": null,
+      "thirdCover": null,
+      "thirdPick": "Las Vegas Raiders",
+      "thirdProjectedMargin": -5,
+      "thirdReasoning": "The OC firing, motivation gap, and rest edge tip this to Las Vegas covering a short number, but the series' own recent ATS history (LA Chargers 4-1 in the last 5 meetings) keeps this at lean rather than strong; this would flip back to the Chargers if Herbert bounces back clean and Las Vegas's DL questionables are all out together.",
+      "thirdResearch": [
+        "[angle] LA Chargers fired OC Mike McDaniel on Monday amid the team's 1-11 collapse (SI.com, Dec 2026). Favors Las Vegas.",
+        "[angle] Fernando Mendoza is 1-2 as starter after replacing traded Kirk Cousins, coming off his first career win and a bye week (CBS Sports, Dec 2026). Favors Las Vegas.",
+        "[angle] Justin Herbert threw 2 interceptions last week (17/28, 189 yds, 0 TD); his job security has been questioned by at least one outlet (SI.com, Dec 2026). Favors Las Vegas.",
+        "Las Vegas is 'clinging to playoff hopes' at 5-7 vs. an eliminated 1-11 LA Chargers team (ABC7, Dec 2026).",
+        "LA Chargers have an injury cluster on the O-line/edge (Logan Taylor, Bud Dupree questionable) plus Kimani Vidal doubtful (SI.com, Dec 2026).",
+        "Las Vegas's questionables are concentrated on the interior D-line and at TE (Bowers); no starter is listed as outright out (SI.com, Dec 2026).",
+        "Spread-specific: books disagree on the exact number (CBS: Las Vegas -3; FanDuel: Las Vegas -3.5), suggesting the market hasn't fully settled (CBS/SI, Dec 2026).",
+        "Spread-specific: LA Chargers are 1-9 ATS in their last 10 games, among the league's worst marks (SI.com, Dec 2026).",
+        "Spread-specific: Las Vegas is 2-4 ATS in its last 6 games but has gone Over in 8 of its last 10 (SI.com, Dec 2026).",
+        "Spread-specific: series history cuts the other way \u2014 LA Chargers are 4-1 ATS and 3-2 Under in the last 5 meetings between these two teams (SI.com, Dec 2026)."
+      ],
+      "thirdReturn": null,
+      "thirdSpreadReturn": null,
+      "time": "4:05 PM ET",
+      "altBlowoutCorrect": null,
+      "altBlowoutReturn": null,
+      "altBlowoutCover": null,
+      "altBlowoutSpreadReturn": null
+    },
+    {
+      "altBlowoutCheck": "Neither team's last game was a win by 17+ points (LA Rams lost, San Francisco won by 10) \u2014 check does not apply to either team.",
+      "altBlowoutFavors": null,
+      "altCategoryTally": "1-4",
+      "altConfidence": "pass",
+      "altCorrect": null,
+      "altCover": null,
+      "altPick": null,
+      "altReasons": [
+        "Scoring margin: favors LA Rams (PD/g +7.85 vs San Francisco's +7.07; no QB-change discount either side \u2014 Purdy has started the majority of San Francisco's games)",
+        "Injuries/Lineup (weighted x2 \u2014 multi-starter cluster): favors San Francisco (LA Rams are missing both Puka Nacua and Davante Adams, their top two receivers)",
+        "Motivation/Spot: favors San Francisco (can clinch the NFC West outright with a win; LA Rams risk real playoff danger with a loss)",
+        "Matchup splits: favors San Francisco (LA Rams' depleted WR corps pushes them toward the run against a 49ers run defense ranked 4th in opponent rush EPA)"
+      ],
+      "altReturn": null,
+      "altSpreadReturn": null,
+      "altTrendCheck": "LA Rams' prior game (L 10-17 at KC, Dec 3): 238 total yds, 102 pass/22 att (YPA 4.6), 27 rush att \u2014 no pattern fires. San Francisco's prior game (W 33-23 vs NYG, Dec 6): 436 total yds, 297 pass/34 att (YPA 8.7, meets Pattern B's floor) but overall YPP 7.15 (fails the 5.15 ceiling) \u2014 does not fire; 27 rush att fails Pattern C's 34-attempt floor. No pattern matched for either team.",
+      "altTrendFavors": null,
+      "auditNote": "49ers QB corrected from Mac Jones to Brock Purdy (started last week, 2026 rating 120.6); the Rams' Stafford (91.5) is now the lower-rated QB, so the Ledger's Rams toss-up becomes a qb-veto skip.",
+      "away": "Los Angeles Rams",
+      "awayMoneyline": 220,
+      "awayPDpg": 7.85,
+      "awayQB": "Matthew Stafford",
+      "awayQBRating": 91.5,
+      "awayScore": 12.0,
+      "awaySpread": 5.5,
+      "awaySpreadOdds": -110,
+      "awayYPP": 67.74,
+      "confidence": "skip",
+      "correct": null,
+      "final": true,
+      "gameTotal": 46.5,
+      "gameTotalOverOdds": -106,
+      "gameTotalUnderOdds": -113,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "nflStatsCorrect",
+        "nflStatsCover",
+        "nflStatsReturn",
+        "nflStatsSpreadReturn"
+      ],
+      "home": "San Francisco 49ers",
+      "homeMoneyline": -269,
+      "homePDpg": 7.07,
+      "homeQB": "Brock Purdy",
+      "homeQBRating": 120.6,
+      "homeScore": 27.0,
+      "homeSpread": -5.5,
+      "homeSpreadOdds": -110,
+      "homeYPP": 100,
+      "injuries": {
+        "away": {
+          "4428550": "out",
+          "4431342": "out",
+          "4572371": "out",
+          "4575003": "out",
+          "4685522": "out"
+        },
+        "home": {
+          "16731": "out",
+          "4039029": "out",
+          "4430431": "out",
+          "4575665": "out",
+          "4685523": "out"
+        }
+      },
+      "lineMove": {
+        "checked": "2026-12-13T20:41:03+00:00",
+        "ml": {
+          "away": [
+            -120.0,
+            197.0
+          ],
+          "home": [
+            100.0,
+            -238.0
+          ]
+        },
+        "spread": [
+          1.5,
+          -4.5
+        ],
+        "total": [
+          49.5,
+          46.5
+        ]
+      },
+      "nflStatsCheck": "Rule 4: Fading San Francisco 49ers: Brock Purdy threw for 308 yards in last game's win (300+), and San Francisco 49ers is home vs. a worse-record opponent -- teams in this spot were faded 57.1% of the time ATS, 2010-2025 without 2020 (125-94; 51-48 before 2017, on trial).",
+      "nflStatsCorrect": false,
+      "nflStatsCover": false,
+      "nflStatsFavors": "Los Angeles Rams",
+      "nflStatsReturn": -100.0,
+      "nflStatsRules": [
+        {
+          "backtest": "57.1% ATS, 125-94 (2010-2025 without 2020); 2010-16 51-48, 2017-25 74-46 -- failed the seasons before it was found in the 2026-12-06 audit (on trial)",
+          "detail": "Fading San Francisco 49ers: Brock Purdy threw for 308 yards in last game's win (300+), and San Francisco 49ers is home vs. a worse-record opponent -- teams in this spot were faded 57.1% of the time ATS, 2010-2025 without 2020 (125-94; 51-48 before 2017, on trial).",
+          "name": "Fade a home team vs. a weaker team after its QB threw for 300+ yards in a win (on trial)",
+          "rule": 4
+        }
+      ],
+      "nflStatsSpreadReturn": -100.0,
+      "offGap": 32.26,
+      "pick": null,
+      "pickCover": null,
+      "pickReturn": null,
+      "pickSpreadReturn": null,
+      "skipReason": "qb-veto",
+      "skipped": true,
+      "statLines": [
+        "PD/g +7.85 vs +7.07",
+        "YPP pctile 67.7 vs 100.0 (32.3-pt gap)",
+        "QB rating 91.5 vs 120.6 (Stafford vs Purdy)"
+      ],
+      "thirdConfidence": "lean",
+      "thirdCorrect": null,
+      "thirdCover": null,
+      "thirdPick": "San Francisco 49ers",
+      "thirdProjectedMargin": -8,
+      "thirdReasoning": "The double receiver absence for the Rams plus San Francisco's clinching stakes are the deciding angle, tempered by genuine uncertainty in who plays QB for San Francisco; this would flip if Purdy ends up playing after all, or if the Rams lean run-heavy and control the clock behind Kyren Williams.",
+      "thirdResearch": [
+        "[angle] San Francisco can clinch the NFC West outright with a win today (CBS Sports, Dec 11). Favors San Francisco.",
+        "[angle] LA Rams have lost both Puka Nacua and Davante Adams in the same window \u2014 their top two receivers both out (SI, Dec 12). Favors San Francisco.",
+        "[angle] Shanahan explicitly named Mac Jones the starter again on Dec 12 while Brock Purdy, who started and starred last week (308 yards, 4 TD), continues to deal with a recurring turf-toe issue \u2014 a fluid, genuinely uncertain QB situation for San Francisco.",
+        "[angle] Jones is 5-2 in relief of Purdy this season with a credible 261.7 YPG passing clip, 10 TD/5 INT \u2014 not a disaster scenario even with the downgrade.",
+        "Nick Bosa and San Francisco's defense, ranked 4th in opponent rush EPA, project as a bad matchup for a Rams team now pushed more toward the run.",
+        "[angle] Purdy is in the middle of an MVP-caliber push when healthy \u2014 the downgrade to Jones is a real drop in QB equity for San Francisco even if Jones wins.",
+        "Spread-specific: San Francisco is 5-0 ATS in its last 5 games (SI/Covers, Dec 12).",
+        "Spread-specific: LA Rams are 5-1 ATS in their last 6 games, live against a favorite despite the injuries (SI, Dec 12).",
+        "Spread-specific: the Over is 5-2 in the last 7 meetings of this rivalry, while the Under is 4-1 in the Rams' last 5 games individually \u2014 a tension worth noting for total/scoring pace.",
+        "Spread-specific: LA Rams have gone 5-2 ATS as an underdog this season in close divisional spots (Covers, Dec 12)."
+      ],
+      "thirdReturn": null,
+      "thirdSpreadReturn": null,
+      "time": "4:25 PM ET",
+      "altTrendCorrect": null,
+      "altTrendReturn": null,
+      "altTrendCover": null,
+      "altTrendSpreadReturn": null,
+      "altBlowoutCorrect": null,
+      "altBlowoutReturn": null,
+      "altBlowoutCover": null,
+      "altBlowoutSpreadReturn": null
+    },
+    {
+      "altBlowoutCheck": "Seattle's last game was a 36-10 win over Dallas (margin 26, qualifies): takeaway margin +3 (TRUE, padded win), favored -6.5 today (TRUE, market bought in), 41 rush attempts in that win (TRUE, run-heavy), and Seattle has a well-documented season-long turnover problem (TRUE, turnover-prone) \u2014 4 of 5 sub-conditions confirmed, regression flag ON: +6 to the NY Giants.",
+      "altBlowoutFavors": "New York Giants",
+      "altCategoryTally": "4-8",
+      "altConfidence": "lean",
+      "altCorrect": false,
+      "altCover": false,
+      "altPick": "New York Giants",
+      "altReasons": [
+        "Scoring margin: favors Seattle (PD/g +8.58, materially positive with no QB change, vs. NY Giants' -1.46 which is discounted given their 3-QB carousel this season)",
+        "Travel: favors Seattle (NY Giants face an early-window West Coast kickoff after flying cross-country, a documented body-clock disadvantage)",
+        "Injuries/Lineup (weighted x2 \u2014 multi-starter cluster): favors NY Giants (Seattle has two offensive-line starters affected \u2014 OT Abraham Lucas OUT and G Quenton Nelson questionable; the Giants' Abdul Carter and Francis Mauigoa carry no game designation per the Dec 11 Giants.com report)",
+        "Form: favors Seattle (McCarthy's own recent starts, including last week's loss, are a valid current signal and still show a struggling offense; Darnold's Seahawks have won 2 straight under the same starter)",
+        "Market: favors Seattle (6-2 ATS in the last 8 meetings with the Giants, 3-1 ATS in its last 4; NY Giants are 1-3 ATS in their last 4)"
+      ],
+      "altReturn": -100.0,
+      "altSpreadReturn": -100.0,
+      "altTrendCheck": "NY Giants' prior game (L 23-33 at SF, Dec 6): 287 total yds, 226 pass/34 att (YPA 6.6), 21 rush att \u2014 no pattern fires. Seattle's actual prior game (W 36-10 vs DAL, Dec 7 \u2014 not the Atlanta game some sources suggested): 336 total yds, 128 pass/14 att (YPA 9.1, meets Pattern B's floor) but overall YPP 336/55=6.11 (fails the 5.15 ceiling) \u2014 does not fire; rush/pass ratio 2.93 fails Pattern C. No pattern matched for either team.",
+      "altTrendFavors": null,
+      "auditNote": "Injury cluster was on the wrong team: the Giants' Carter and Mauigoa have no game status while Seattle's Lucas (out) and Nelson (questionable) are both OL starters, so Injuries x2 flips to the Giants and the Second Opinion goes from pass (6-6) to NY Giants lean (4-8).",
+      "away": "New York Giants",
+      "awayMoneyline": 253,
+      "awayPDpg": -1.46,
+      "awayQB": "J.J. McCarthy",
+      "awayQBRating": 84,
+      "awayScore": 10.0,
+      "awaySpread": 6.5,
+      "awaySpreadOdds": -110,
+      "awayYPP": 38.71,
+      "confidence": "skip",
+      "correct": null,
+      "gameTotal": 39.5,
+      "gameTotalOverOdds": -116,
+      "gameTotalUnderOdds": -104,
+      "home": "Seattle Seahawks",
+      "homeMoneyline": -312,
+      "homePDpg": 8.58,
+      "homeQB": "Sam Darnold",
+      "homeQBRating": 81.5,
+      "homeScore": 38.0,
+      "homeSpread": -6.5,
+      "homeSpreadOdds": -110,
+      "homeYPP": 48.39,
+      "injuries": {
+        "away": {
+          "3049339": "out",
+          "4334405": "out",
+          "4429148": "out",
+          "5082353": "out",
+          "5144942": "out"
+        },
+        "home": {
+          "3059989": "out",
+          "3115312": "out",
+          "4245171": "out",
+          "4427843": "out",
+          "4567222": "out"
+        }
+      },
+      "lineMove": {
+        "checked": "2026-12-13T20:41:03+00:00",
+        "ml": {
+          "away": [
+            280.0,
+            363.0
+          ],
+          "home": [
+            -355.0,
+            -469.0
+          ]
+        },
+        "spread": [
+          -7.5,
+          -9.5
+        ],
+        "total": [
+          45.5,
+          39.5
+        ]
+      },
+      "offGap": 9.68,
+      "pick": null,
+      "pickCover": null,
+      "pickReturn": null,
+      "pickSpreadReturn": null,
+      "skipReason": "off-gap",
+      "skipped": true,
+      "statLines": [
+        "PD/g -1.46 vs +8.58 (NY Giants on their 3rd different starting QB this season)",
+        "YPP pctile 38.7 vs 48.4 (9.7-pt gap, screened out)",
+        "QB rating 84.0 vs 81.5 (McCarthy vs Darnold)"
+      ],
+      "storylines": [
+        {
+          "against": true,
+          "fact": "New York Giants travels about 2,400 miles to play the Seattle Seahawks.",
+          "key": "cross_country",
+          "leanPct": 53.5,
+          "leans": "New York Giants",
+          "live": "9-9",
+          "name": "Cross-country trip",
+          "pct": 46.5,
+          "record": "182-209",
+          "says": "fade",
+          "team": "New York Giants",
+          "unit": "ATS",
+          "weight": 1,
+          "result": "hit"
+        }
+      ],
+      "thirdConfidence": "lean",
+      "thirdCorrect": null,
+      "thirdCover": null,
+      "thirdPick": "Seattle Seahawks",
+      "thirdProjectedMargin": -9.5,
+      "thirdReasoning": "NY Giants' QB instability and the Carter/Mauigoa injury cluster are the deciding angle; this would flip toward the Giants plus the points if McCarthy avoids a repeat of his recent turnover issues and Seattle's offense again fails to separate, letting the Giants hang within the number as they have done recently as road underdogs.",
+      "thirdResearch": [
+        "[angle] NY Giants have started three different QBs this season (Dart injured, Winston benched mid-game, now McCarthy) \u2014 a roster still searching for stability at the sport's most important position.",
+        "[angle] McCarthy has thrown 3 interceptions over his last two games, a chief concern entering this one (SI, Dec 12).",
+        "[angle] Seattle's offense, despite a blowout score last week, has been criticized as 'still struggling' \u2014 a defense/special-teams-driven team more than an explosive offense right now (SI, Dec 12).",
+        "NY Giants are missing Abdul Carter (edge) and OT Francis Mauigoa as questionable together \u2014 a double hit to both pass rush and pass protection in the same game.",
+        "Seattle is 6-2 ATS in the last 8 meetings with the Giants specifically, a documented series trend (SI/Covers).",
+        "Spread-specific: NY Giants are just 1-3 ATS in their last 4 games, live underdogs but trending the wrong way (SI, Dec 12).",
+        "Spread-specific: the Under is 6-1 in Seattle's last 7 games overall and 4-1 in the last 5 meetings between these two teams, pointing to a lower-scoring script than the 40.5 total.",
+        "Spread-specific: Seattle is 3-1 ATS in its last 4 games, live and profitable laying points recently (SI).",
+        "Travel/body-clock: NY Giants face an early-window West Coast kickoff after flying cross-country, a recognized mild disadvantage for East Coast teams.",
+        "Seattle's need to hold playoff positioning (7-5, wildcard mix) gives extra motivation at home against a Giants team that's shown road fragility (1-3 ATS away recently)."
+      ],
+      "thirdReturn": null,
+      "thirdSpreadReturn": null,
+      "time": "4:25 PM ET",
+      "altTrendCorrect": null,
+      "altTrendReturn": null,
+      "altTrendCover": null,
+      "altTrendSpreadReturn": null,
+      "altBlowoutCorrect": false,
+      "altBlowoutReturn": -100.0,
+      "altBlowoutCover": false,
+      "altBlowoutSpreadReturn": -100.0,
+      "final": true,
+      "gradedFields": [
+        "altBlowoutCorrect",
+        "altBlowoutCover",
+        "altBlowoutReturn",
+        "altBlowoutSpreadReturn",
+        "altCorrect",
+        "altCover",
+        "altReturn",
+        "altSpreadReturn",
+        "awayScore",
+        "homeScore"
+      ]
+    },
+    {
+      "altBlowoutCheck": "Neither team won its last game by 17+ points (Buffalo lost by 2, Green Bay won by 13) \u2014 check does not apply to either team.",
+      "altBlowoutFavors": null,
+      "altCategoryTally": "4-1",
+      "altConfidence": "pass",
+      "altCorrect": null,
+      "altCover": null,
+      "altPick": null,
+      "altReasons": [
+        "Scoring margin: favors Buffalo (PD/g +7.83 vs +1.12, no QB change either side)",
+        "Injuries/Lineup: favors Green Bay (Buffalo's top edge rusher Greg Rousseau is ruled OUT and won't travel)",
+        "Motivation/Spot: favors Buffalo (coming off an upset loss to New England as an 8.5-point favorite, a real incentive to respond in a measuring-stick primetime spot)",
+        "Market: favors Buffalo (8-3-1 ATS overall this season, 7-3-1 ATS specifically when favored, vs. Green Bay's 7-5 ATS overall)",
+        "Matchup splits: favors Buffalo (Green Bay's rushing offense ranks last in the NFL in EPA/rush, while Buffalo's ranks first \u2014 a clear documented unit mismatch)"
+      ],
+      "altReturn": null,
+      "altSpreadReturn": null,
+      "altTrendCheck": "Buffalo's prior game (L 24-26 at NE, Dec 6): 353 total yds, 217 pass/31 att (YPA 7.0), 26 rush att \u2014 no pattern fires. Green Bay's prior game (W 33-20 vs NO, Dec 6): 415 total yds, 325 pass/31 att (YPA 10.5, meets Pattern B's floor) but overall YPP 7.28 (fails the 5.15 ceiling) \u2014 does not fire; 26 rush att fails Pattern C's 34-attempt floor. No pattern matched for either team.",
+      "altTrendFavors": null,
+      "away": "Buffalo Bills",
+      "awayMoneyline": -143,
+      "awayPDpg": 7.83,
+      "awayQB": "Josh Allen",
+      "awayQBRating": 88.5,
+      "awayScore": null,
+      "awaySpread": -2.5,
+      "awaySpreadOdds": -118,
+      "awayYPP": 87.1,
+      "confidence": "skip",
+      "correct": null,
+      "gameTotal": 51.5,
+      "gameTotalOverOdds": -114,
+      "gameTotalUnderOdds": -105,
+      "home": "Green Bay Packers",
+      "homeMoneyline": 121,
+      "homePDpg": 1.12,
+      "homeQB": "Jordan Love",
+      "homeQBRating": 96.1,
+      "homeScore": null,
+      "homeSpread": 2.5,
+      "homeSpreadOdds": -101,
+      "homeYPP": 70.97,
+      "injuries": {
+        "away": {
+          "4362506": "out",
+          "4432715": "out",
+          "4683153": "out",
+          "4869533": "out",
+          "5076951": "out"
+        },
+        "home": {
+          "4242390": "out",
+          "4258206": "out",
+          "4360887": "out",
+          "4429023": "out",
+          "4430191": "out"
+        }
+      },
+      "lineMove": {
+        "spread": [
+          -1.5,
+          2.5
+        ],
+        "total": [
+          49.5,
+          51.5
+        ],
+        "ml": {
+          "home": [
+            -120.0,
+            127.0
+          ],
+          "away": [
+            100.0,
+            -150.0
+          ]
+        },
+        "checked": "2026-12-14T00:58:49+00:00"
+      },
+      "offGap": 16.13,
+      "pick": null,
+      "pickCover": null,
+      "pickReturn": null,
+      "pickSpreadReturn": null,
+      "skipReason": "off-gap",
+      "skipped": true,
+      "statLines": [
+        "PD/g +7.83 vs +1.12",
+        "YPP pctile 87.1 vs 71.0 (16.1-pt gap, screened out)",
+        "QB rating 88.5 vs 96.1 (Allen vs Love, both full-season starters)"
+      ],
+      "thirdConfidence": "pass",
+      "thirdCorrect": null,
+      "thirdCover": null,
+      "thirdPick": null,
+      "thirdProjectedMargin": 3,
+      "thirdReasoning": "Buffalo's rushing-matchup edge and measuring-stick motivation are real, but Allen's current six-game interception streak against a ball-hawking Green Bay defense and Rousseau's absence roughly cancel that out; this would tip to Buffalo if Rousseau's absence matters less than expected, or to Green Bay if Allen throws his 7th straight game with a pick.",
+      "thirdResearch": [
+        "[angle] Josh Allen has thrown an interception in each of his last six games (12 INTs total in that span), a real recent red flag for the league's reigning top-ranked QB (SI, Dec 12).",
+        "[angle] Green Bay is 2nd in the NFL in interceptions this season \u2014 a defense built to exploit exactly Allen's current weakness (SI, Dec 12).",
+        "[angle] Buffalo just lost as an 8.5-point favorite to New England last week \u2014 the #1 AFC seed looking distinctly catchable, with Denver and Kansas City gaining ground (SI, Dec 12).",
+        "[angle] A documented critique argues Buffalo's defensive numbers are inflated by a soft stretch of backup QBs faced since Week 7, with Mahomes the lone quality arm \u2014 Love is a step up in competition tonight (SI Onsi).",
+        "Greg Rousseau, Buffalo's top edge rusher, is ruled OUT and won't travel to Green Bay (Buffalo Bills official injury report, Dec 13) \u2014 removes Buffalo's best pass-rush disruptor against Love.",
+        "Green Bay's rushing offense ranks dead last in the NFL in EPA/rush, while Buffalo's ranks first \u2014 a clear unit mismatch favoring Buffalo if the game turns into a ground-control script (SI).",
+        "Spread-specific: Buffalo is 8-3-1 ATS overall this season and 7-3-1 ATS specifically when favored, a strong recent number-covering track record (SI/DraftKings trends).",
+        "Spread-specific: Green Bay is 4-2 ATS as an underdog this season, live in that role historically in 2026 (SI).",
+        "Spread-specific: the Under is 8-4 in Green Bay's 12 games this season, while Buffalo is 6-6 Over/Under, suggesting a tighter final margin than a blowout.",
+        "Primetime spotlight: this is Buffalo's nationally-televised SNF measuring-stick game right after a bad loss, a classic 'respond' spot for an elite, well-coached roster."
+      ],
+      "thirdReturn": null,
+      "thirdSpreadReturn": null,
+      "time": "8:20 PM ET"
+    }
   ]
 }

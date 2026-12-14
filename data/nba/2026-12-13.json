@@ -800,11 +800,11 @@
       "awayMoneyline": -104,
       "awayNetRtg": 5.6,
       "awayPDpg": 5.5,
-      "awayScore": null,
+      "awayScore": 108.0,
       "awaySpread": 1.5,
       "awaySpreadOdds": -111,
       "confidence": "lean",
-      "correct": null,
+      "correct": false,
       "gameTotal": 215.5,
       "gameTotalOverOdds": -115,
       "gameTotalUnderOdds": -105,
@@ -812,7 +812,7 @@
       "homeMoneyline": -114,
       "homeNetRtg": -1.35,
       "homePDpg": -1.4,
-      "homeScore": null,
+      "homeScore": 122.0,
       "homeSpread": -1.5,
       "homeSpreadOdds": -109,
       "injuries": {
@@ -858,9 +858,9 @@
       },
       "netRtgGap": 37.93,
       "pick": "Detroit Pistons",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": false,
+      "pickReturn": -100.0,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -1045,7 +1045,16 @@
       },
       "statsSpread": 1.5,
       "time": "5:00 PM ET",
-      "totalsLine": 215.5
+      "totalsLine": 215.5,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickCover",
+        "pickReturn",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "3-0",
