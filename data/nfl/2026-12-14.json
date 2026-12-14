@@ -1,0 +1,237 @@
+{
+  "date": "2026-12-14",
+  "weekday": "Monday",
+  "sport": "nfl",
+  "scored": false,
+  "autoSlate": true,
+  "generatedAt": "2026-12-14T05:38:20Z",
+  "games": [
+    {
+      "espnId": "401873123",
+      "away": "Pittsburgh Steelers",
+      "home": "Jacksonville Jaguars",
+      "time": "8:15 PM ET",
+      "homeSpread": -6.0,
+      "awaySpread": 6.0,
+      "homeSpreadOdds": -112.0,
+      "awaySpreadOdds": -107.0,
+      "homeMoneyline": -273.0,
+      "awayMoneyline": 224.0,
+      "storylines": [
+        {
+          "weight": 1,
+          "live": "7-12",
+          "key": "beat_refs",
+          "name": "Beat the refs too",
+          "team": "Pittsburgh Steelers",
+          "says": "back",
+          "fact": "Pittsburgh Steelers beat Houston Texans 13-10 last game despite 10 penalties for 68 yards to their 4 for 25.",
+          "record": "125-95",
+          "pct": 56.8,
+          "leans": "Pittsburgh Steelers",
+          "leanPct": 56.8,
+          "against": false,
+          "unit": "ATS"
+        },
+        {
+          "weight": 1,
+          "live": "12-8",
+          "key": "fg_win",
+          "name": "Won on field goals",
+          "team": "Pittsburgh Steelers",
+          "says": "fade",
+          "fact": "won its last game 13-10 vs Houston Texans (12-06) with 1 touchdown on 5 red-zone trips",
+          "record": "356-278",
+          "pct": 56.2,
+          "leans": "Jacksonville Jaguars",
+          "leanPct": 56.2,
+          "against": false,
+          "unit": "ATS"
+        }
+      ],
+      "injuries": {
+        "away": {
+          "4608004": "out",
+          "4431590": "out",
+          "4567979": "out",
+          "4038815": "questionable",
+          "4368304": "injured reserve"
+        },
+        "home": {
+          "4882093": "questionable",
+          "4432620": "out",
+          "3134316": "injured reserve",
+          "4683347": "questionable",
+          "4576129": "questionable"
+        }
+      },
+      "starterOut": {
+        "checked": "2026-12-14T05:40:23+00:00",
+        "line": {
+          "open": -3.0,
+          "now": -6.0
+        },
+        "away": [],
+        "home": [
+          {
+            "player": "Parker Washington",
+            "pos": "WR",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 2,
+            "avg": [
+              10,
+              8.1,
+              4.4,
+              74.8,
+              0.6
+            ],
+            "gainers": [
+              {
+                "player": "Jakobi Meyers",
+                "pos": "WR",
+                "with": [
+                  10,
+                  5.3,
+                  3.3,
+                  49.3,
+                  0.2
+                ],
+                "without": [
+                  2,
+                  11.5,
+                  7.5,
+                  71.5,
+                  0.0
+                ]
+              },
+              {
+                "player": "Josh Cameron",
+                "pos": "WR",
+                "with": [
+                  8,
+                  3.0,
+                  1.9,
+                  29.2,
+                  0.4
+                ],
+                "without": [
+                  2,
+                  6.0,
+                  3.5,
+                  36.5,
+                  0.0
+                ]
+              },
+              {
+                "player": "CJ Williams",
+                "pos": "WR",
+                "with": null,
+                "without": [
+                  2,
+                  1.0,
+                  0.5,
+                  5.5,
+                  0.0
+                ]
+              }
+            ]
+          },
+          {
+            "player": "Bhayshul Tuten",
+            "pos": "RB",
+            "status": "Questionable",
+            "out": false,
+            "lastGame": false,
+            "missed": 2,
+            "avg": [
+              10,
+              15.8,
+              64.2,
+              2.1,
+              22.6
+            ],
+            "gainers": [
+              {
+                "player": "Ameer Abdullah",
+                "pos": "RB",
+                "with": [
+                  5,
+                  4.6,
+                  17.6,
+                  0.4,
+                  0.4
+                ],
+                "without": [
+                  2,
+                  10.0,
+                  47.0,
+                  2.0,
+                  20.0
+                ]
+              },
+              {
+                "player": "Chris Rodriguez Jr.",
+                "pos": "RB",
+                "with": [
+                  10,
+                  6.3,
+                  26.1,
+                  0.5,
+                  4.9
+                ],
+                "without": [
+                  2,
+                  9.5,
+                  27.5,
+                  0.5,
+                  2.5
+                ]
+              },
+              {
+                "player": "LeQuint Allen Jr.",
+                "pos": "RB",
+                "with": [
+                  7,
+                  0.1,
+                  0.1,
+                  0.4,
+                  1.1
+                ],
+                "without": [
+                  1,
+                  1.0,
+                  1.0,
+                  2.0,
+                  10.0
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "lineMove": {
+        "spread": [
+          -3.0,
+          -6.0
+        ],
+        "total": [
+          44.5,
+          37.5
+        ],
+        "ml": {
+          "home": [
+            -166.0,
+            -273.0
+          ],
+          "away": [
+            140.0,
+            224.0
+          ]
+        },
+        "checked": "2026-12-14T05:40:25+00:00"
+      }
+    }
+  ]
+}
