@@ -33,8 +33,8 @@
       "correct": null,
       "drawMoneyline": 265,
       "gameTotal": 2.5,
-      "gameTotalOverOdds": -105,
-      "gameTotalUnderOdds": -115,
+      "gameTotalOverOdds": 105,
+      "gameTotalUnderOdds": -130,
       "home": "Hull City",
       "homeDrawRate": 0.429,
       "homeGDpg": 0.222,
@@ -45,21 +45,6 @@
       "homeStriker": "Oli McBurnie",
       "homeXGpg": 1.1,
       "lineMove": {
-        "checked": "2026-12-14T16:40:39+00:00",
-        "ml": {
-          "away": [
-            -170.0,
-            -115.0
-          ],
-          "draw": [
-            310.0,
-            255.0
-          ],
-          "home": [
-            400.0,
-            340.0
-          ]
-        },
         "spread": [
           0.5,
           0.5
@@ -67,7 +52,22 @@
         "total": [
           2.5,
           2.5
-        ]
+        ],
+        "ml": {
+          "home": [
+            400.0,
+            360.0
+          ],
+          "away": [
+            -170.0,
+            -120.0
+          ],
+          "draw": [
+            310.0,
+            255.0
+          ]
+        },
+        "checked": "2026-12-14T19:27:37+00:00"
       },
       "pick": "Draw",
       "pickReturn": null,
@@ -116,29 +116,29 @@
       "homeStriker": "Javi Puado",
       "homeXGpg": 0.91,
       "lineMove": {
-        "checked": "2026-12-14T16:40:39+00:00",
-        "ml": {
-          "away": [
-            165.0,
-            185.0
-          ],
-          "draw": [
-            220.0,
-            215.0
-          ],
-          "home": [
-            165.0,
-            165.0
-          ]
-        },
         "spread": [
           -0.5,
-          -0.5
+          0.5
         ],
         "total": [
           2.5,
           2.5
-        ]
+        ],
+        "ml": {
+          "home": [
+            165.0,
+            185.0
+          ],
+          "away": [
+            165.0,
+            165.0
+          ],
+          "draw": [
+            220.0,
+            215.0
+          ]
+        },
+        "checked": "2026-12-14T19:27:37+00:00"
       },
       "pick": "Draw",
       "pickReturn": null,
@@ -167,12 +167,12 @@
       "awayGK": "Nicola Leali",
       "awayKeeperSavePct": null,
       "awayMoneyline": 320,
-      "awayScore": null,
+      "awayScore": 0.0,
       "awayStriker": "Lorenzo Colombo",
       "awayXGpg": 1,
       "competition": "Serie A",
       "confidence": "lean",
-      "correct": null,
+      "correct": true,
       "drawMoneyline": 300,
       "gameTotal": 2.5,
       "gameTotalOverOdds": -155,
@@ -183,7 +183,7 @@
       "homeGK": "Marco Carnesecchi",
       "homeKeeperSavePct": null,
       "homeMoneyline": -115,
-      "homeScore": null,
+      "homeScore": 3.0,
       "homeStriker": "Nikola Krstovic",
       "homeXGpg": 1.67,
       "lineMove": {
@@ -212,7 +212,7 @@
         ]
       },
       "pick": "Atalanta",
-      "pickReturn": null,
+      "pickReturn": 86.96,
       "result": null,
       "skipped": false,
       "statLines": [
@@ -220,7 +220,14 @@
         "xG/g (attack) 1.67 vs 1.00",
         "Season draw rate 28.6% vs 14.3%"
       ],
-      "time": "6:30 PM CET"
+      "time": "6:30 PM CET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickReturn"
+      ]
     },
     {
       "altCategoryTally": "Home 2 \u2013 Draw 0 \u2013 Away 0",
@@ -248,8 +255,8 @@
       "correct": null,
       "drawMoneyline": 410,
       "gameTotal": 2.5,
-      "gameTotalOverOdds": -165,
-      "gameTotalUnderOdds": 130,
+      "gameTotalOverOdds": -155,
+      "gameTotalUnderOdds": 120,
       "home": "Juventus",
       "homeDrawRate": 0.214,
       "homeGDpg": 0.641,
@@ -260,21 +267,6 @@
       "homeStriker": "Nick Woltemade",
       "homeXGpg": 0.91,
       "lineMove": {
-        "checked": "2026-12-14T16:40:39+00:00",
-        "ml": {
-          "away": [
-            650.0,
-            650.0
-          ],
-          "draw": [
-            390.0,
-            360.0
-          ],
-          "home": [
-            -330.0,
-            -270.0
-          ]
-        },
         "spread": [
           -1.5,
           -1.5
@@ -282,7 +274,22 @@
         "total": [
           2.5,
           2.5
-        ]
+        ],
+        "ml": {
+          "home": [
+            -330.0,
+            -265.0
+          ],
+          "away": [
+            650.0,
+            600.0
+          ],
+          "draw": [
+            390.0,
+            360.0
+          ]
+        },
+        "checked": "2026-12-14T19:27:37+00:00"
       },
       "pick": "Juventus",
       "pickReturn": null,
