@@ -74,9 +74,9 @@ h1,h2,h3{font-family:'Big Shoulders Display','Arial Narrow',system-ui,sans-serif
 .lvstamp{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);margin-left:auto;}
 .lvnote{color:var(--muted);margin:6px 0;} .lvnote .lvstamp{margin-left:8px;}
 .lvdbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:2px 0 10px;}
-.lvdbar input[type=date]{font:inherit;font-size:13px;padding:4px 6px;border:1px solid var(--rule-2);border-radius:8px;background:var(--surface);color:var(--ink);color-scheme:light dark;}
-.lvdbar .lvdtd{font:inherit;font-size:12px;font-weight:600;background:var(--surface);color:var(--ink);border:1px solid var(--rule-2);border-radius:8px;padding:5px 10px;cursor:pointer;}
-.lvdbar .lvdtd[disabled]{opacity:.45;cursor:default;} .lvdlbl{font-size:13px;font-weight:600;color:var(--muted);}
+.lvdbar input[type=date],.slatedate input[type=date]{font:inherit;font-size:13px;padding:4px 6px;border:1px solid var(--rule-2);border-radius:8px;background:var(--surface);color:var(--ink);color-scheme:light dark;}
+.lvdtd{font:inherit;font-size:12px;font-weight:600;background:var(--surface);color:var(--ink);border:1px solid var(--rule-2);border-radius:8px;padding:5px 10px;cursor:pointer;}
+.lvdtd[disabled]{opacity:.45;cursor:default;} .lvdlbl{font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap;}
 .lvfilt{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;margin-bottom:8px;}
 .lvstc button .lvn{margin-left:2px;} .lvstc button[disabled]{opacity:.45;cursor:default;}
 .lvq{font:inherit;font-size:13px;padding:5px 10px;border:1px solid var(--rule-2);border-radius:8px;background:var(--surface);color:var(--ink);min-width:0;flex:1 1 150px;max-width:240px;}
@@ -4027,12 +4027,28 @@ footer b{color:var(--ink);}
   var LATEST = null, VIEW_PAST = false;
   var SLATE_KEYS = ['slate','myPicks','myTotals','myCalls','myProps','myScores','atsTrend','ouTrend','atsNext','pdCandles','h2h','news','rosters','dvp','dvpNfl','dvpNcaab','dvpCfb','teamStr','succ','gaps'];
   function slateDateLabel(d){ return new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric',timeZone:'UTC'}); }
+  // The slate's date: the same calendar control as Live scores (2026-12-14, the user's ask). Any day can be
+  // typed; a day without a slate shows the nearest earlier one (the first slate if it's before the season).
+  function slateAllDates(){ return [LATEST ? LATEST.slate.date : DATA.slate.date].concat(DATA.slateDates||[]); }  // newest first
   function slatePicker(){
-    var cur = DATA.slate.date, latest = LATEST ? LATEST.slate.date : cur, short = function(d){ return new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'}); };
-    return '<span class="flbl">Date</span><span class="slatedate"><button type="button" class="stepbtn" id="sdprev" aria-label="Earlier slate">\u2039</button><select id="slatedate" aria-label="Slate date">'
-      + '<option value="'+esc(latest)+'"'+(cur===latest?' selected':'')+'>Today \u00b7 '+esc(short(latest))+'</option>'
-      + (DATA.slateDates||[]).map(function(d){ return '<option value="'+esc(d)+'"'+(cur===d?' selected':'')+'>'+esc(short(d))+'</option>'; }).join('')
-      + '</select><button type="button" class="stepbtn" id="sdnext" aria-label="Later slate">\u203a</button></span>';
+    var cur = DATA.slate.date, all = slateAllDates(), latest = all[0], i = all.indexOf(cur);
+    var lbl = new Date(cur+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'});
+    return '<span class="flbl">Date</span><span class="slatedate"><button type="button" class="stepbtn" id="sdprev" aria-label="Earlier slate"'+(i >= all.length-1 ? ' disabled' : '')+'>\u2039</button>'
+      + '<input type="date" id="slatedate" value="'+esc(cur)+'" min="'+esc(all[all.length-1])+'" max="'+esc(latest)+'" aria-label="Slate date">'
+      + '<button type="button" class="stepbtn" id="sdnext" aria-label="Later slate"'+(i <= 0 ? ' disabled' : '')+'>\u203a</button></span>'
+      + '<span class="lvdlbl">'+esc((cur === latest ? 'Today · ' : '')+lbl)+'</span>'
+      + '<button type="button" class="lvdtd" id="sdlatest"'+(cur === latest ? ' disabled' : '')+'>Today</button>';
+  }
+  function slateGo(d){
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(d||'') || d < '2000' || d > '2100') return;  // half-typed years
+    var all = slateAllDates(), pick = d, msg = '';
+    if(all.indexOf(d) < 0){
+      pick = d > all[0] ? all[0] : (all.filter(function(x){ return x < d; })[0] || all[all.length-1]);
+      msg = 'No slate on '+slateDateLabel(d)+'; showing '+slateDateLabel(pick)+'.';
+    }
+    var note = function(){ var h = document.getElementById('slatehint'); if(h && msg) h.textContent = msg; };
+    if(pick === DATA.slate.date){ var inp = document.getElementById('slatedate'); if(inp) inp.value = pick; note(); return; }
+    showSlate(pick, note);
   }
   function showSlate(d, then){
     var latest = LATEST.slate.date;
@@ -5051,7 +5067,9 @@ footer b{color:var(--ink);}
     if(po){ po.parentNode.querySelectorAll('.pf-ou').forEach(function(x){ x.setAttribute('aria-pressed', String(x===po)); }); }
     if(e.target.closest('#sdtoday')){ showSlate(LATEST.slate.date); return; }
     var sdb = e.target.closest('#sdprev, #sdnext');
-    if(sdb){ var sl = document.getElementById('slatedate'); if(sl){ var i = sl.selectedIndex + (sdb.id==='sdprev' ? 1 : -1); if(i >= 0 && i < sl.options.length) showSlate(sl.options[i].value); } return; }
+    if(sdb){ if(sdb.disabled) return; var all = slateAllDates(), i = all.indexOf(DATA.slate.date) + (sdb.id==='sdprev' ? 1 : -1);
+      if(i >= 0 && i < all.length) slateGo(all[i]); return; }
+    if(e.target.closest('#sdlatest')){ slateGo(slateAllDates()[0]); return; }
     var abt = e.target.closest('.abtog button');
     if(abt){ var m = abt.getAttribute('data-ab'); try { localStorage.setItem('dl-abmode', m); } catch(err){}
       document.documentElement.classList.toggle('abwin', m === 'win');
@@ -5217,7 +5235,7 @@ footer b{color:var(--ink);}
     }).then(function(){ btn.disabled = false; btn.textContent = '\u21bb Refresh'; });
   }
   document.getElementById('refreshbtn').addEventListener('click', refreshData);
-  document.addEventListener('change', function(e){ if(e.target && e.target.id === 'slatedate') showSlate(e.target.value); });
+  document.addEventListener('change', function(e){ if(e.target && e.target.id === 'slatedate' && e.target.value) slateGo(e.target.value); });
 
   var PAGE_VERSION = '__PAGE_VERSION__';
   fetch('data.json', {cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(d){

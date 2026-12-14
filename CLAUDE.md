@@ -892,8 +892,10 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   running charts (`o.cum`) hold flat across a slot the team didn't play, x
   labels are dates instead of G1, G2, and the tap panel is per slot (only the
   teams that played). Rows without dates fall back to game order.
-- Slate date picker (2026-11-19, the user's call): the slate bar's "Date" select
-  and ‹ › show any past slate as it stood -- games, results, model and your
+- Slate date picker (2026-11-19, the user's call; since 2026-12-14 the same calendar control as
+  Live scores, the user's ask: `slatePicker` ‹ [date] › label Today, `slateGo`; a day without a
+  slate shows the nearest earlier one, or the first / latest outside the season, with a note in
+  `#slatehint`): the slate bar's "Date" control and ‹ › show any past slate as it stood -- games, results, model and your
   picks, props, storylines, trend charts going into that day -- view only
   (`.pastview`: pick buttons off, prop forms and the submit bar hidden; a note
   with "Back to today"). `slate_payload` in build_site.py makes the slate part
