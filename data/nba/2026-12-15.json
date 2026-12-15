@@ -1,0 +1,467 @@
+{
+  "date": "2026-12-15",
+  "weekday": "Tuesday",
+  "sport": "nba",
+  "scored": false,
+  "autoSlate": true,
+  "generatedAt": "2026-12-15T05:38:56Z",
+  "games": [
+    {
+      "espnId": "401910115",
+      "away": "San Antonio Spurs",
+      "home": "Cleveland Cavaliers",
+      "time": "8:00 PM ET",
+      "homeSpread": 4.5,
+      "awaySpread": -4.5,
+      "homeSpreadOdds": -105.0,
+      "awaySpreadOdds": -115.0,
+      "homeMoneyline": 162.0,
+      "awayMoneyline": -194.0,
+      "statsSpread": 4.5,
+      "statsLine": {
+        "homeSpread": 4.5,
+        "awaySpread": -4.5,
+        "homeSpreadOdds": -105,
+        "awaySpreadOdds": -115,
+        "homeMoneyline": 162,
+        "awayMoneyline": -194
+      },
+      "statsFavors": "Cleveland Cavaliers",
+      "statsRules": [
+        {
+          "rule": 66,
+          "name": "Back a team that has missed the spread by 6+ a game over its last five when the opponent's last game went to overtime (on trial)",
+          "backtest": "63.0% ATS, 85-50 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 32-17; 2024-now 23-15",
+          "detail": "Backing Cleveland Cavaliers: has missed the spread by 17.3 a game over its last five, and San Antonio Spurs's last game (111-106 vs LA Clippers) went to overtime -- 63.0% ATS, 85-50 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 32-17; 2024-now 23-15."
+        }
+      ],
+      "statsCheck": "Rule 66: Backing Cleveland Cavaliers: has missed the spread by 17.3 a game over its last five, and San Antonio Spurs's last game (111-106 vs LA Clippers) went to overtime -- 63.0% ATS, 85-50 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 32-17; 2024-now 23-15.",
+      "totalsLine": 225.5,
+      "storylines": [
+        {
+          "weight": 1,
+          "live": "6-3",
+          "key": "ot_win",
+          "name": "Overtime hangover",
+          "team": "San Antonio Spurs",
+          "says": "fade",
+          "fact": "San Antonio Spurs beat LA Clippers 111-106 in overtime last time out.",
+          "record": "181-119",
+          "pct": 60.3,
+          "leans": "Cleveland Cavaliers",
+          "leanPct": 60.3,
+          "against": false
+        }
+      ],
+      "injuries": {
+        "away": {
+          "5037871": "day-to-day",
+          "3064560": "out",
+          "5101845": "out",
+          "4066259": "out",
+          "4395723": "out"
+        },
+        "home": {
+          "5106268": "out"
+        }
+      },
+      "starterOut": {
+        "checked": "2026-12-15T05:39:30+00:00",
+        "line": {
+          "open": 4.5,
+          "now": 4.5
+        },
+        "away": [
+          {
+            "player": "De'Aaron Fox",
+            "pos": "PG",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 1,
+            "avg": [
+              23,
+              29.3,
+              12.3,
+              4.1,
+              5.7,
+              0.9
+            ],
+            "gainers": [
+              {
+                "player": "Ja'Kobi Gillespie",
+                "pos": "SG",
+                "with": [
+                  3,
+                  2.3,
+                  1.7,
+                  0.0,
+                  0.0,
+                  0.3
+                ],
+                "without": [
+                  3,
+                  15.3,
+                  6.7,
+                  1.3,
+                  2.0,
+                  2.0
+                ]
+              },
+              {
+                "player": "Jordan McLaughlin",
+                "pos": "SG",
+                "with": [
+                  15,
+                  9.1,
+                  1.9,
+                  1.5,
+                  1.3,
+                  0.2
+                ],
+                "without": [
+                  4,
+                  15.8,
+                  5.2,
+                  1.8,
+                  1.2,
+                  0.5
+                ]
+              },
+              {
+                "player": "Stephon Castle",
+                "pos": "PG",
+                "with": [
+                  22,
+                  30.5,
+                  16.8,
+                  5.5,
+                  5.9,
+                  2.6
+                ],
+                "without": [
+                  4,
+                  36.5,
+                  21.2,
+                  6.0,
+                  8.8,
+                  1.8
+                ]
+              }
+            ]
+          },
+          {
+            "player": "Dylan Harper",
+            "pos": "PG",
+            "status": "Day-To-Day",
+            "out": false,
+            "lastGame": false,
+            "missed": 1,
+            "avg": [
+              21,
+              30.1,
+              18.5,
+              4.9,
+              4.4,
+              1.0
+            ],
+            "gainers": [
+              {
+                "player": "Ja'Kobi Gillespie",
+                "pos": "SG",
+                "with": [
+                  2,
+                  2.0,
+                  2.5,
+                  0.0,
+                  0.0,
+                  0.5
+                ],
+                "without": [
+                  4,
+                  12.2,
+                  5.0,
+                  1.0,
+                  1.5,
+                  1.5
+                ]
+              },
+              {
+                "player": "Jordan McLaughlin",
+                "pos": "SG",
+                "with": [
+                  13,
+                  9.1,
+                  3.0,
+                  1.4,
+                  1.2,
+                  0.4
+                ],
+                "without": [
+                  6,
+                  13.5,
+                  1.8,
+                  1.8,
+                  1.7,
+                  0.0
+                ]
+              },
+              {
+                "player": "Stephon Castle",
+                "pos": "PG",
+                "with": [
+                  20,
+                  30.4,
+                  16.1,
+                  5.2,
+                  5.7,
+                  2.2
+                ],
+                "without": [
+                  6,
+                  34.8,
+                  22.0,
+                  6.7,
+                  8.7,
+                  3.2
+                ]
+              }
+            ]
+          }
+        ],
+        "home": []
+      },
+      "lineMove": {
+        "spread": [
+          4.5,
+          4.5
+        ],
+        "total": [
+          227.5,
+          225.5
+        ],
+        "ml": {
+          "home": [
+            162.0,
+            162.0
+          ],
+          "away": [
+            -194.0,
+            -194.0
+          ]
+        },
+        "public": {
+          "betsHome": 24,
+          "moneyHome": 21,
+          "rlm": null
+        },
+        "checked": "2026-12-15T05:39:30+00:00"
+      }
+    },
+    {
+      "espnId": "401910116",
+      "away": "Denver Nuggets",
+      "home": "Portland Trail Blazers",
+      "time": "11:00 PM ET",
+      "homeSpread": 1.5,
+      "awaySpread": -1.5,
+      "homeSpreadOdds": -113.0,
+      "awaySpreadOdds": -107.0,
+      "homeMoneyline": 102.0,
+      "awayMoneyline": -121.0,
+      "statsSpread": 1.5,
+      "statsLine": {
+        "homeSpread": 1.5,
+        "awaySpread": -1.5,
+        "homeSpreadOdds": -113,
+        "awaySpreadOdds": -107,
+        "homeMoneyline": 102,
+        "awayMoneyline": -121
+      },
+      "totalsLine": 231.5,
+      "injuries": {
+        "away": {
+          "4592427": "out"
+        },
+        "home": {
+          "3995": "out",
+          "6606": "out",
+          "4431736": "day-to-day",
+          "4578893": "out",
+          "4914336": "out"
+        }
+      },
+      "starterOut": {
+        "checked": "2026-12-15T05:39:30+00:00",
+        "line": {
+          "open": 1.5,
+          "now": 1.5
+        },
+        "away": [],
+        "home": [
+          {
+            "player": "Damian Lillard",
+            "pos": "PG",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 7,
+            "avg": [
+              18,
+              30.0,
+              20.9,
+              3.2,
+              4.2,
+              3.1
+            ],
+            "gainers": [
+              {
+                "player": "Scoot Henderson",
+                "pos": "SG",
+                "with": [
+                  18,
+                  23.2,
+                  9.9,
+                  2.3,
+                  1.5,
+                  1.2
+                ],
+                "without": [
+                  7,
+                  29.4,
+                  16.9,
+                  3.7,
+                  3.3,
+                  2.4
+                ]
+              },
+              {
+                "player": "Ja Morant",
+                "pos": "PG",
+                "with": [
+                  4,
+                  26.0,
+                  15.8,
+                  2.5,
+                  5.5,
+                  1.5
+                ],
+                "without": [
+                  6,
+                  31.2,
+                  18.0,
+                  2.5,
+                  4.2,
+                  1.8
+                ]
+              },
+              {
+                "player": "Sidy Cissoko",
+                "pos": "SG",
+                "with": [
+                  18,
+                  24.8,
+                  8.3,
+                  3.7,
+                  1.8,
+                  1.6
+                ],
+                "without": [
+                  7,
+                  28.0,
+                  6.7,
+                  4.1,
+                  2.3,
+                  0.9
+                ]
+              }
+            ]
+          },
+          {
+            "player": "Toumani Camara",
+            "pos": "SF",
+            "status": "Day-To-Day",
+            "out": false,
+            "lastGame": true,
+            "missed": 0,
+            "avg": [
+              25,
+              31.3,
+              12.8,
+              4.3,
+              1.6,
+              2.6
+            ],
+            "gainers": [
+              {
+                "player": "Deni Avdija",
+                "pos": "SF",
+                "with": [
+                  23,
+                  32.7,
+                  24.0,
+                  7.3,
+                  6.2,
+                  2.3
+                ],
+                "without": null
+              },
+              {
+                "player": "Sidy Cissoko",
+                "pos": "SG",
+                "with": [
+                  25,
+                  25.7,
+                  7.9,
+                  3.8,
+                  2.0,
+                  1.4
+                ],
+                "without": null
+              },
+              {
+                "player": "Scoot Henderson",
+                "pos": "SG",
+                "with": [
+                  25,
+                  25.0,
+                  11.9,
+                  2.7,
+                  2.0,
+                  1.5
+                ],
+                "without": null
+              }
+            ]
+          }
+        ]
+      },
+      "lineMove": {
+        "spread": [
+          1.5,
+          1.5
+        ],
+        "total": [
+          230.5,
+          231.5
+        ],
+        "ml": {
+          "home": [
+            106.0,
+            102.0
+          ],
+          "away": [
+            -125.0,
+            -121.0
+          ]
+        },
+        "public": {
+          "betsHome": 36,
+          "moneyHome": 20,
+          "rlm": null
+        },
+        "checked": "2026-12-15T05:39:30+00:00"
+      }
+    }
+  ]
+}
