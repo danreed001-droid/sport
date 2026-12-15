@@ -511,6 +511,14 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   book's last line. `news_speed.py --report` grades flags by points the line moved our way
   to the close. Purpose: test whether books lag ESPN's injury news (and recalibrate `value`)
   once a month or two is logged. Written only when a status or line changes.
+  Replay (2026-12-15, the user's ask; scratchpad newsspeed/replay.py): the same logic on Dec 6-14 (52
+  games), statuses from the git history of the slates' `injuries` (ESPN game page, 5 a team, as each
+  run saw them), lines from the market timeline: 106 status changes, 28 worth 1+ point, 26 flagged
+  (87 book flags). At the close the flags gained -0.09 points on average (13 beat it, 17 lost, 57 no
+  change); the 8 real status changes (day-to-day <-> out) -0.37 (5-11). The consensus had already
+  moved +0.23 points toward the news by our look, then -0.14 to the close: the books were not behind
+  at our hourly / 15-minute looks. Most "changes" were players dropping on or off the game page's
+  5-a-team list, not news (the live log reads the uncapped league feed instead).
   NBA Stats rules that read tonight's spread use `statsSpread`: ESPN
   pickcenter's (DraftKings) line, refreshed until tip-off and then kept,
   because a slate's line can be stale (2026-11-05 Heat @ Warriors: slate
