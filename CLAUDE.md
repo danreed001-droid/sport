@@ -1198,9 +1198,14 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   data): `data/research/<sport>/<date>.json` ({"games": {"<away>|<home>|<n>": {at, summary, points:
   [{k, t}], sources: [{t, u}]}}}, keyed like the news archive) -> `game_research` in build_site.py ->
   `research` in slate payloads (SLATE_KEYS) -> the card's collapsed "🔎 Pregame research" box
-  (`researchBlock`, under Headlines): summary, a row per topic, sources linked. Written by hand in a
-  session so far (2026-12-15: 2 NBA, 5 NCAAB). Not in the slate files, so sync_ledger.py is untouched.
-  Context, not a pick.
+  (`researchBlock`, under Headlines): summary, a row per topic, sources linked. Not in the slate
+  files, so sync_ledger.py is untouched. Context, not a pick. Written by the scheduled task "Diamond
+  Ledger — pregame research" (2026-12-15, the user's ask: "set up daily research for all sports"; a
+  fresh session at 12:17 PM and 4:17 PM ET): every game on today's NBA/NFL/NCAAB/CFB/MLB/soccer slate
+  files not yet started (the user's picked games first), from previews, injury reports, quotes,
+  weather and published picks; the 4:17 run updates games still to come and leaves started ones as
+  they were; it commits only data/research/. Games before 12:17 PM ET (early soccer) get none.
+  The first file (2026-12-15: 2 NBA, 5 NCAAB) was written by hand in a session.
 - **Neutral sites** (2026-11-26, the user's ask after UCLA-Saint Mary's at San
   Diego showed UCLA at home; ESPN had Saint Mary's as the nominal home team):
   archive_schedule.py saves every game ESPN flags `neutralSite` to
