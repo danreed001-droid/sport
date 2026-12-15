@@ -493,6 +493,24 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   totals, all saved and the month; a monthly scheduled task ("Diamond Ledger
   -- market timeline report", the 1st of each month) runs it, commits
   `data/reports/market/<YYYY-MM>.md` and sends the user a plain-words summary.
+  **News-speed log** (2026-12-15, the user's call: "build the news-speed model to log
+  quietly"; not on the site, not a pick): `scripts/news_speed.py` (scoring run and NBA
+  game-time run, after line_moves.py, so the timeline is fresh) reads ESPN's league injury
+  feed (`.../basketball/nba/injuries`: every team's full list, no 5-a-team cap, Out /
+  Day-To-Day, with ESPN's update time) refined by each game page's status (questionable,
+  doubtful, probable), gives each player a chance of sitting (`P_OUT`) and a value in spread
+  points (`value`: 0.07 a point a game + 0.10 a point over 15; points a game from this
+  season's box file, 3+ games, else last season's scout file; fitted on 2024-25 to 2026-27
+  closes: a lone 20+ ppg regular newly out moved the close ~2.7-2.9, n=38, a 10-20 one ~1),
+  and logs to `data/raw/market/news_speed/nba/<date>.json` (committed with data/raw/market/).
+  First look at a game: statuses and each book's home spread (timeline folded, books 4+ off
+  the consensus dropped). Later, a player's chance of sitting moving 0.2+ is an event:
+  changes, `expected` (home-spread points, + = home weaker), lines at the previous saved look
+  and now, and `flags` (|expected| >= 1 and a book still 1+ point short of its old line plus
+  expected; `bet` = the side that gains at that book's line). Once started, `close` = each
+  book's last line. `news_speed.py --report` grades flags by points the line moved our way
+  to the close. Purpose: test whether books lag ESPN's injury news (and recalibrate `value`)
+  once a month or two is logged. Written only when a status or line changes.
   NBA Stats rules that read tonight's spread use `statsSpread`: ESPN
   pickcenter's (DraftKings) line, refreshed until tip-off and then kept,
   because a slate's line can be stale (2026-11-05 Heat @ Warriors: slate
