@@ -24,6 +24,15 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   section); `sync_ledger.py` keeps the field out of the slate file and joins
   the sections into `data/audits/<date>.md`.
   Nothing else changes a pick after it's generated.
+  Injury check (2026-12-15, the user's ask, after the 12-14 NBA slate said Boston was
+  "resting Paul George, Payton Pritchard, Neemias Queta": ESPN had listed them out overnight, eased
+  George and Queta to day-to-day by 10:42 AM ET and cleared them by 1:30 PM, when Jayson Tatum was
+  ruled out; the Routine wrote its slate at 11:05 AM and the note was never updated): the research
+  check now compares every injury claim on NBA, NFL and MLB slates with ESPN's injury report (and
+  ESPN's Out starters the slate misses), writes unsettled statuses as day-to-day / questionable, re-runs
+  the weighting rules, and always writes data/audits/<date>.md when there was a slate. It still runs
+  once (11:40 AM ET), so later changes are only on the card's ESPN-based sections (starter-out alert,
+  matchup injuries), not in the Routine's "Ledger inputs" text.
 - **Grading:** `.github/workflows/diamond-ledger.yml` grades NFL, CFB, MLB,
   NBA, NCAAB and soccer every hour from ESPN (`fetch_scores.py` then
   `score_slate.py`), after patching on the NBA Stats and NFL Stats picks. The
