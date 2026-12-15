@@ -1554,6 +1554,20 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   `neutral`, ESPN's scoreboard `neutralSite` (`tonight_games`) or data/raw/neutral_sites.json.
   The 12-11 Spurs @ Celtics entries were removed (lockdown hit, road_weary miss, friday hit);
   11-07 Nuggets @ Pacers (Mexico City) had none.
+  Contested vs open shots (2026-12-15, the user's ask; scratchpad contested/):
+  `scripts/archive_nba_contested.py` saves NBA.com's shooting by closest defender (very tight 0-2 ft,
+  tight 2-4, open 4-6, wide open 6+; FGM/FGA/3PM/3PA) per team per game day to
+  `data/raw/nba_contested/<season>.json` (stats.nba.com `leaguedashteamptshot`, one day at a time,
+  browser headers via curl_cffi, no robots.txt; a few games have almost no tracking and are skipped
+  under 50 shots). Backfilled 2018-19 and 2021-22 to 2026-12-14; not in any workflow yet. Test on
+  15,158 team-games: shot-making luck (FG points minus the league's % for each shot's range and type)
+  decides covers in the game (net +10 covered 86%, -10 14%) but doesn't carry over (next game r 0.07;
+  wide-open 3P% r 0.02), while shot quality and open-shot share do (r 0.8 / 0.4). ATS 10 of 125
+  fifths at p<0.05 vs 4 by a game shuffle (95th 9), nearly all one effect: the shot-quality /
+  open-shot matchup (season expected points per shot of a team's offense plus what the opponent's
+  defense allows, minus the reverse; ranked within season): top 5% 383-294 (56.6%), top 10% 743-609,
+  every season 2018-19 to 2024-25 positive, but 2025-26 108-112 and 2026-27 19-22 (top 10%). Totals
+  3 of 60 vs 3 (overs 50.7%): nothing. Context; nothing added.
   Missing bigs + rebounding gap (2026-12-13, the user's ask after the Cup final: the
   Spurs without Kornet / Quaintance gave up 17 offensive rebounds to Boston's 5; scratchpad
   bigs/; 13,482 team-games, 2018-19 and 2021-22 to 2026-12-06, both teams 8+ games, neutral
