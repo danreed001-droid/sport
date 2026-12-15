@@ -33,6 +33,18 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   the weighting rules, and always writes data/audits/<date>.md when there was a slate. It still runs
   once (11:40 AM ET), so later changes are only on the card's ESPN-based sections (starter-out alert,
   matchup injuries), not in the Routine's "Ledger inputs" text.
+  Card warning (2026-12-15, the user's ask): `injury_check` in build_site.py (NBA/NFL/MLB, `injCheck`
+  on payload games) reads the injury claims in the Ledger's statLines and the Second Opinion's
+  Injuries reason (full names, or last names after a team mark; a bare list takes the next name's
+  status) and compares each with the game's saved ESPN `injuries` and `starterOut`: a claimed out
+  ESPN doesn't list (or lists questionable / day-to-day), a claimed questionable ESPN has out or
+  doesn't list, a claimed "plays" ESPN has out, and an ESPN Out starter the notes don't mention.
+  "Not listed" is skipped when ESPN lists 5 for that team (its game page caps at 5). Finished games
+  add whether he played (box score). The card shows "⚠ Ledger injury notes vs ESPN's report"
+  (`injCheckBox`, under the starter-out alert) and the Ledger inputs summary is tagged "injury notes
+  out of date". Display only; picks unchanged. NBA Nov-Dec check: notes questionable / ESPN out sat
+  66 of 72; questionable / not listed played 46 of 48; a starter missing from the notes, ESPN out,
+  sat 82 of 83; notes out / ESPN not listed played 29 of 43.
 - **Grading:** `.github/workflows/diamond-ledger.yml` grades NFL, CFB, MLB,
   NBA, NCAAB and soccer every hour from ESPN (`fetch_scores.py` then
   `score_slate.py`), after patching on the NBA Stats and NFL Stats picks. The

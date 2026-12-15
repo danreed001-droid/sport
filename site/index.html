@@ -539,6 +539,10 @@ details.why{font-size:12px;color:var(--muted);}
 .lmrow .lmh{font-weight:800;} .lmrow .lmi{white-space:nowrap;} .lmrow .lma{color:var(--muted);} .lmrow .lmz{color:var(--muted);}
 .lmrow .lmtag{display:inline-block;font-size:10.5px;font-weight:700;border-radius:4px;padding:0 5px;margin-left:4px;background:#e07b00;color:#fff;vertical-align:1px;}
 .lmrow .lmtag.sh{background:color-mix(in oklab, var(--ledger) 75%, #000);} .lmrow small{color:var(--muted);font-size:11px;width:100%;}
+.icbox{margin:8px 0 2px;border:1px solid color-mix(in oklab, var(--warn) 55%, transparent);border-left:4px solid var(--warn);border-radius:10px;background:color-mix(in oklab, var(--warn) 7%, var(--surface-2));padding:8px 12px;font-size:13px;}
+.icbox .ich{font-weight:800;color:var(--warn);margin-bottom:4px;} .icbox .icr{padding:3px 0;border-top:1px dashed var(--rule-2);line-height:1.45;} .icbox .icr:first-of-type{border-top:0;}
+.icbox .icl{color:var(--muted);} .icbox .ice{font-weight:700;} .icbox .icp{display:inline-block;font-size:11px;font-weight:700;border-radius:4px;padding:0 5px;margin-left:4px;background:var(--grid);color:var(--ink);}
+.icbox .icn{font-size:11.5px;color:var(--muted);margin:5px 0 0;} .icflag{font-size:11px;font-weight:700;color:var(--warn);margin-left:6px;}
 .soalert{margin:8px 0 2px;border:1px solid color-mix(in oklab, var(--warn) 55%, transparent);border-radius:10px;background:color-mix(in oklab, var(--warn) 9%, var(--surface-2));}
 .soalert > summary{list-style:none;cursor:pointer;padding:8px 12px;font-size:13px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;}
 .soalert > summary::-webkit-details-marker{display:none;} .soalert > summary::after{content:'\25be';margin-left:auto;color:var(--muted);}
@@ -2116,6 +2120,23 @@ footer b{color:var(--ink);}
     }).join('');
     return '<details class="soalert"><summary><span class="sot">⚠ Starter'+((S.away||[]).length + (S.home||[]).length > 1 ? 's' : '')+' out</span>'+sum+ln+'</summary><div class="sobody">'+body
       + '<p class="dvnote">Regular starters on ESPN\'s injury report for this game'+(g.final ? ', as it stood before the start' : '')+'. <b>NEW</b> = he played the team\'s last game, so the line may still be catching up; "out Ng" = he has missed N straight games and the line has had time to price it. Under each, the teammates at his position: their averages a game with him and in this season\'s games without him (green = more without him). Context, not a pick.</p></div></details>';
+  }
+  // Ledger injury notes vs ESPN's injury report (injCheck from build_site.py's injury_check,
+  // 2026-12-15, the user's ask): players the morning research run's notes name with a status
+  // ESPN's report doesn't have, and starters ESPN has out that the notes don't mention.
+  function injCheckBox(g){
+    var C = g.injCheck; if(!C || !(C.rows||[]).length) return '';
+    var CL = {out:'out / resting', plays:'playing', 'not mentioned':'not mentioned'};
+    var ES = function(v){ return v === 'not listed' ? 'not on the report' : v; };
+    var at = '';
+    try { if(C.at) at = new Date(C.at).toLocaleTimeString('en-US', {hour:'numeric', minute:'2-digit', timeZone:'America/New_York'})+' ET'; } catch(e){}
+    var rows = C.rows.map(function(r){
+      var team = teamAbbr(g[r[0]] || ''), pl = r[5] ? '<span class="icp">'+esc(r[5])+'</span>' : '';
+      if(r[4] === 'missing') return '<div class="icr"><b>'+esc(team)+'</b> '+esc(r[1])+' — <span class="icl">ESPN:</span> <span class="ice">'+esc(r[3])+'</span> · <span class="icl">not in the Ledger\'s notes</span>'+pl+'</div>';
+      return '<div class="icr"><b>'+esc(team)+'</b> '+esc(r[1])+' — <span class="icl">Ledger:</span> '+esc(CL[r[2]] || r[2])+' · <span class="icl">ESPN:</span> <span class="ice">'+esc(ES(r[3]))+'</span>'+pl+'</div>';
+    }).join('');
+    return '<div class="icbox"><div class="ich">⚠ Ledger injury notes vs ESPN\'s report</div>'+rows
+      + '<p class="icn">The Ledger\'s notes (and the Second Opinion\'s Injuries/Lineup reason) were written by the morning research run and aren\'t updated after it; ESPN\'s report is read every hour (NBA every 15 minutes in the evening) until the start'+(at ? (g.final ? ', last read before it at ' : ', last read ')+at : '')+'. ESPN\'s game page lists at most 5 players a team. The models\' picks aren\'t changed.</p></div>';
   }
   function injuryWatch(g){
     var rows = (g.statsWatch||[]).concat(g.totalsWatch||[]);
@@ -3957,7 +3978,7 @@ footer b{color:var(--ink);}
       : g.competition ? '<div class="sub">'+esc(g.competition)+'</div>' : '';
     var score = g.final ? '<span class="sc">'+g.awayScore+'–'+g.homeScore+' F</span>' : '';
     var reasons = (g.altReasons&&g.altReasons.length) ? '<details class="score" id="sc-'+esc(g.id)+'"></details>' : '';
-    var stat = (g.statLines&&g.statLines.length) ? '<details class="why"><summary style="color:var(--ledger-ink)">Ledger inputs</summary><ul>'+g.statLines.map(function(r){return '<li>'+esc(r)+'</li>';}).join('')+'</ul></details>' : '';
+    var stat = (g.statLines&&g.statLines.length) ? '<details class="why"><summary style="color:var(--ledger-ink)">Ledger inputs'+(g.injCheck ? '<span class="icflag">⚠ injury notes out of date</span>' : '')+'</summary><ul>'+g.statLines.map(function(r){return '<li>'+esc(r)+'</li>';}).join('')+'</ul></details>' : '';
     var football = sport==='nfl' || sport==='cfb';
     // A model sitting out (storyline veto) shows no pick in its badge.
     var sit = vetoed(g);
@@ -4004,6 +4025,7 @@ footer b{color:var(--ink);}
       + gapBlock(sport, g)
       + newsBlock(sport, g)
       + starterAlert(sport, g)
+      + injCheckBox(g)
       + '<div class="models">'+models+'</div>'+pieRow(sport, g)+dvpBlock(sport, g)+dvpNflBlock(sport, g)+tsBlock(sport, g)+atsTrend(sport, g)+injuryWatch(g)+vetoLine(g)+storyBlock(g, sport)
       + stat + checks + reasons
       + '<div class="pickrow" id="pr-'+esc(g.id)+'"></div>'

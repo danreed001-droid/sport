@@ -1354,6 +1354,188 @@ def rematch_back(slate_date, slate_sports):
     return out
 
 
+# Injury check (2026-12-15, the user's ask after 12-14 Wizards @ Celtics: the Ledger's
+# notes said Boston was "resting Paul George, Payton Pritchard, Neemias Queta" all day,
+# while ESPN's report had cleared George and Queta by 1:30 PM ET and ruled Jayson Tatum
+# out): compare the players the Routine's injury text names (statLines / altReasons
+# lines about injuries) with ESPN's injury report on the game (`injuries`, refreshed
+# by starter_out.py until the start) and its starter-out alert. Display only.
+INJ_CHECK_SPORTS = ("nba", "nfl", "mlb")
+_TEAM_NAMES = {}
+_INJ_Q = (("questionable", "questionable"), ("doubtful", "doubtful"), ("day-to-day", "day-to-day"),
+          ("day to day", "day-to-day"), ("dtd", "day-to-day"), ("gtd", "game-time decision"),
+          ("game-time", "game-time decision"), ("game time", "game-time decision"), ("probable", "probable"))
+_INJ_PLAYS = ("returns", "returning", "return", "back from", "is back", "available", "cleared", "active", "upgraded", "healthy")
+_INJ_OUT = {"out", "injured reserve", "ir", "suspended", "doubtful"}
+_INJ_SOFT = {"day-to-day", "questionable", "probable", "game-time decision"}
+_NAME_SUFFIX = {"jr", "jr.", "sr", "sr.", "ii", "iii", "iv", "v"}
+
+
+def _team_names(sport):
+    """{team: {athlete id: name}} from this season's saved box scores plus the saved rosters."""
+    if sport not in _TEAM_NAMES:
+        m = {}
+        keys = ("bat", "pit") if sport == "mlb" else ("players",)
+        for b in _box(sport).values():
+            for k in keys:
+                for team, rows in ((b or {}).get(k) or {}).items():
+                    for p in rows:
+                        m.setdefault(team, {})[str(p[0])] = p[1]
+        try:
+            with open(os.path.join(store.REPO_ROOT, "data", "raw", "rosters", f"{sport}.json"), encoding="utf-8") as f:
+                for _d, v in sorted(json.load(f).items()):
+                    for team, rows in ((v or {}).get("teams") or {}).items():
+                        for p in rows:
+                            m.setdefault(team, {}).setdefault(str(p[0]), p[1])
+        except (OSError, ValueError):
+            pass
+        _TEAM_NAMES[sport] = m
+    return _TEAM_NAMES[sport]
+
+
+def _team_marks(name):
+    """Words the Routine uses for a team: full name, nickname, city, 3-letter abbreviations."""
+    words = (name or "").split()
+    if not words:
+        return []
+    nick_n = 2 if len(words) > 2 and words[-2] in ("Trail", "Red", "White", "Blue") else 1
+    nick, loc = " ".join(words[-nick_n:]), " ".join(words[:-nick_n])
+    marks = [name, nick] + ([loc] if loc else [])
+    if loc:
+        lw = loc.split()
+        marks.append(loc[:3].upper())
+        if len(lw) > 1:
+            marks.append("".join(w[0] for w in lw).upper() + nick[0].upper())
+    if loc == "Washington":
+        marks.append("WSH")
+    return [m for m in marks if m]
+
+
+def _last_name(n):
+    parts = [w for w in n.split() if w.lower().strip(",") not in _NAME_SUFFIX]
+    return parts[-1] if parts else n
+
+
+def injury_check(sport, date_str, g):
+    """{"at": when ESPN's report was last read, "rows": [[side, player, ledger said, ESPN says, kind]]}
+    for the Routine's injury notes that disagree with ESPN's report, or None. kind "claim" = the
+    notes name him with a status ESPN doesn't have; "missing" = a starter ESPN has out that the
+    notes don't name (NBA/NFL starter-out alert)."""
+    if sport not in INJ_CHECK_SPORTS or "injuries" not in g:
+        return None
+    texts = [t for t in (g.get("statLines") or []) + (g.get("altReasons") or [])
+             if isinstance(t, str) and re.search(r"injur", t[:30], re.I)]
+    inj = g.get("injuries") or {}
+    A, H = resolve_teams(sport, date_str, g.get("away"), g.get("home"))
+    names = _team_names(sport)
+    roster = {"away": names.get(A) or names.get(g.get("away")) or {},
+              "home": names.get(H) or names.get(g.get("home")) or {}}
+    rows, seen = [], set()
+    for text in texts:
+        low = text.lower()
+        # where each team is named, so a bare last name goes with the team named before it
+        taken, hits = [], []
+        for side in ("away", "home"):
+            for pid, nm in roster[side].items():
+                for m in re.finditer(r"(?<![\w'])" + re.escape(nm) + r"(?![\w'])", text, re.I):
+                    hits.append((m.start(), m.end(), side, pid, nm))
+                    taken.append((m.start(), m.end()))
+        marks = []
+        for side, team in (("away", g.get("away")), ("home", g.get("home"))):
+            for mk in set(_team_marks(team) + _team_marks(A if side == "away" else H)):
+                flags = 0 if mk.isupper() and len(mk) <= 3 else re.I
+                for m in re.finditer(r"(?<![\w'])" + re.escape(mk) + r"(?![\w'])", text, flags):
+                    if not any(a <= m.start() < b for a, b in taken):
+                        marks.append((m.start(), side))
+        marks.sort()
+        last = {}
+        for side in ("away", "home"):
+            for pid, nm in roster[side].items():
+                last.setdefault(_last_name(nm).lower(), []).append((side, pid, nm))
+        for m in re.finditer(r"(?<![\w'])([A-Z][a-zA-Z'\-\.]+)(?![\w'])", text):
+            if any(a <= m.start() < b for a, b in taken):
+                continue
+            cands = last.get(m.group(1).lower()) or []
+            if not cands:
+                continue
+            before = [s for p, s in marks if p < m.start()]
+            if before:
+                cands = [c for c in cands if c[0] == before[-1]]
+            if len(cands) != 1:
+                continue
+            side, pid, nm = cands[0]
+            hits.append((m.start(), m.end(), side, pid, nm))
+        hits = sorted(set(hits))
+        delim = re.compile(r"[,;:—]|\s-\s")
+
+        def status_in(w):
+            s = next((v for k, v in _INJ_Q if k in w), None)
+            return s or ("plays" if any(k in w for k in _INJ_PLAYS) else None)
+
+        own, link = [], []
+        for i, (a, b, side, pid, nm) in enumerate(hits):
+            nxt = hits[i + 1][0] if i + 1 < len(hits) else len(text)
+            m = delim.search(low, b, nxt)
+            end = m.start() if m else nxt
+            after = low[b:end]
+            # "X and Y questionable", "X, Y, Z out": a bare list carries the status of the
+            # name after it; "(torn ACL) plus ..." doesn't
+            link.append(i + 1 < len(hits) and re.fullmatch(r"\s*(,|and|&|or)?\s*", low[b:nxt]) is not None)
+            pm = None
+            for pm in delim.finditer(low, hits[i - 1][1] if i else 0, a):
+                pass
+            start = max(pm.end() if pm else 0, hits[i - 1][1] if i else 0)
+            before = " ".join(low[start:a].split()[-3:])
+            own.append(status_in(after) or status_in(before))
+        claims = [None] * len(hits)
+        for i in range(len(hits) - 1, -1, -1):
+            claims[i] = own[i] or (claims[i + 1] if link[i] else None) or "out"
+        for (a, b, side, pid, nm), claim in zip(hits, claims):
+            if (side, pid) in seen:
+                continue
+            seen.add((side, pid))
+            listed = inj.get(side) or {}
+            espn = str(listed.get(pid) or "").lower()
+            capped = len(listed) >= 5   # ESPN's game page lists at most 5 a team
+            if claim == "plays":
+                bad = espn in _INJ_OUT
+            elif claim == "out":
+                bad = espn in _INJ_SOFT or (not espn and not capped)
+            else:
+                bad = espn in _INJ_OUT or (not espn and not capped)
+            if bad:
+                rows.append([side, nm, claim, espn or "not listed", "claim"])
+    so = g.get("starterOut") or {}
+    for side in ("away", "home"):
+        for e in so.get(side) or []:
+            if not e.get("out") or not texts:
+                continue
+            if any(roster[side].get(p) == e.get("player") for s, p in seen if s == side):
+                continue
+            rows.append([side, e.get("player"), "not mentioned",
+                             (e.get("status") or "out").lower() + (" (NEW)" if e.get("lastGame") else ""), "missing"])
+    if not rows:
+        return None
+    # a finished game: did he play? (from the saved box score)
+    if sport in BACK_FILES:
+        sched = [r for d, rs in _sched_rows(sport) if d == date_str for r in rs if {r[0], r[1]} == {A, H}]
+        bx = _box(sport).get(str(sched[0][4])) if sched and len(sched[0]) > 4 else None
+        if bx:
+            for row in rows:
+                pl = _box_players(sport, bx, A if row[0] == "away" else H)
+                if pl is None:
+                    continue
+                p = next((p for p in pl.values() if p[1] == row[1]), None)
+                if sport == "nba":
+                    row.append(f"played {int(round(p[4]))} min" if p and p[4] else "didn't play")
+                elif p:
+                    row.append("played")
+                elif sport == "mlb" or row[2] == "plays":
+                    row.append("didn't play")
+    at = so.get("checked") or (g.get("lineMove") or {}).get("checked")
+    return {"at": at, "rows": rows}
+
+
 def backtest_wl(text):
     """(wins, losses) from a rule's backtest text ("66.0% ATS, 97-50 (...)" or
     "60.0% ATS, n=100 (...)"), or (None, None) when it can't be read."""
@@ -1589,6 +1771,9 @@ def slate_payload(all_docs, mypicks, slate_date, with_rosters=True):
                 if venue is not None or g.get("neutral"):
                     row["neutral"] = True
                     row["venue"] = venue or None
+                ic = injury_check(sport, date_str, g)
+                if ic:
+                    row["injCheck"] = ic
                 if sport in POSS_FILES and row["final"]:
                     pz = soccer_poss(date_str, g.get("away"), g.get("home"), sport)
                     if pz:
