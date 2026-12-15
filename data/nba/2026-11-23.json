@@ -3082,7 +3082,7 @@
         "L10: Jazz 2-8 (L2) vs Lakers 9-1 (W1)",
         "Injuries - Utah Jazz: Lauri Markkanen (Out), Jusuf Nurkic (Out), Jaren Jackson Jr. (Out). Los Angeles Lakers: Austin Reaves (Out)."
       ],
-      "statsCheck": "Rule 53: Fading Utah Jazz: 3-15 on the season, a +13.5 underdog on the road on the second night of a back-to-back (played vs Dallas Mavericks last night) -- 66.7% ATS, 76-38 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 23-14; 2024-now 31-10.",
+      "statsCheck": "Rule 53: Fading Utah Jazz: 3-15 on the season, a +13.5 underdog on the road on the second night of a back-to-back (played vs Dallas Mavericks last night) -- 66.7% ATS, 76-38 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 23-14; 2024-now 31-10. Rule 73: Backing Los Angeles Lakers: Los Angeles Lakers' offense gets the 5th-worst looks of 30 teams this season (1.073 expected points a shot by defender distance, league 1.078), and Utah Jazz's defense allows the 3rd-worst (1.083); Los Angeles Lakers is favored by 13.5 -- 60.7% ATS, 136-88 (2018-19 and 2021-22 to 2025-26, closing spreads; shot quality from NBA.com's closest-defender splits); unseen 2018-19 + 2021-22: 42-35; 2024-25 and 2025-26 39-26; 2021-22 15-16 the losing season; as the underdog 66-80 (left out); below the 61% bar, found in a search after looking.",
       "statsFavors": "Los Angeles Lakers",
       "statsLine": {
         "homeSpread": -13.5,
@@ -3098,6 +3098,13 @@
           "name": "Back a home favorite of 10+ vs. a team at .300 or worse on the second night of a back-to-back (on trial)",
           "backtest": "66.7% ATS, 76-38 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 23-14; 2024-now 31-10",
           "detail": "Fading Utah Jazz: 3-15 on the season, a +13.5 underdog on the road on the second night of a back-to-back (played vs Dallas Mavericks last night) -- 66.7% ATS, 76-38 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 23-14; 2024-now 31-10."
+        },
+        {
+          "rule": 73,
+          "name": "Back a favored team whose offense gets bottom-5 shot quality this season vs. an opponent whose defense allows bottom-5 shot quality (on trial)",
+          "backtest": "60.7% ATS, 136-88 (2018-19 and 2021-22 to 2025-26, closing spreads; shot quality from NBA.com's closest-defender splits); unseen 2018-19 + 2021-22: 42-35; 2024-25 and 2025-26 39-26; 2021-22 15-16 the losing season; as the underdog 66-80 (left out); below the 61% bar, found in a search after looking",
+          "detail": "Backing Los Angeles Lakers: Los Angeles Lakers' offense gets the 5th-worst looks of 30 teams this season (1.073 expected points a shot by defender distance, league 1.078), and Utah Jazz's defense allows the 3rd-worst (1.083); Los Angeles Lakers is favored by 13.5 -- 60.7% ATS, 136-88 (2018-19 and 2021-22 to 2025-26, closing spreads; shot quality from NBA.com's closest-defender splits); unseen 2018-19 + 2021-22: 42-35; 2024-25 and 2025-26 39-26; 2021-22 15-16 the losing season; as the underdog 66-80 (left out); below the 61% bar, found in a search after looking.",
+          "backfill": true
         }
       ],
       "statsSpread": -13.5,

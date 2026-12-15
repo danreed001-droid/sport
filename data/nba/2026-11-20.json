@@ -1723,7 +1723,7 @@
         "WAS: Beekman, Vukcevic, Champagnie, Watkins (ACL) all out",
         "CHI: C.Wilson out (hand, 4-6 wks); Bulls 3-2 last 5 with wins at Atlanta (OT) and Brooklyn (+30)"
       ],
-      "statsCheck": "Rule 58: Fading Washington Wizards: won its last game by 4 (103-99 at Toronto Raptors), and Chicago Bulls scored 137 in its last game -- 63.6% ATS, 119-68 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 30-18; 2024-now 58-22.",
+      "statsCheck": "Rule 58: Fading Washington Wizards: won its last game by 4 (103-99 at Toronto Raptors), and Chicago Bulls scored 137 in its last game -- 63.6% ATS, 119-68 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 30-18; 2024-now 58-22. Rule 73: Backing Chicago Bulls: Chicago Bulls' offense gets the 5th-worst looks of 30 teams this season (1.073 expected points a shot by defender distance, league 1.078), and Washington Wizards' defense allows the worst (1.088); Chicago Bulls is favored by 2.5 -- 60.7% ATS, 136-88 (2018-19 and 2021-22 to 2025-26, closing spreads; shot quality from NBA.com's closest-defender splits); unseen 2018-19 + 2021-22: 42-35; 2024-25 and 2025-26 39-26; 2021-22 15-16 the losing season; as the underdog 66-80 (left out); below the 61% bar, found in a search after looking.",
       "statsFavors": "Chicago Bulls",
       "statsLine": {
         "homeSpread": -2.5,
@@ -1739,6 +1739,13 @@
           "name": "Fade a team that won its last game by 1-5 when tonight's opponent scored 130+ in its last game (on trial)",
           "backtest": "63.6% ATS, 119-68 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 30-18; 2024-now 58-22",
           "detail": "Fading Washington Wizards: won its last game by 4 (103-99 at Toronto Raptors), and Chicago Bulls scored 137 in its last game -- 63.6% ATS, 119-68 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 30-18; 2024-now 58-22."
+        },
+        {
+          "rule": 73,
+          "name": "Back a favored team whose offense gets bottom-5 shot quality this season vs. an opponent whose defense allows bottom-5 shot quality (on trial)",
+          "backtest": "60.7% ATS, 136-88 (2018-19 and 2021-22 to 2025-26, closing spreads; shot quality from NBA.com's closest-defender splits); unseen 2018-19 + 2021-22: 42-35; 2024-25 and 2025-26 39-26; 2021-22 15-16 the losing season; as the underdog 66-80 (left out); below the 61% bar, found in a search after looking",
+          "detail": "Backing Chicago Bulls: Chicago Bulls' offense gets the 5th-worst looks of 30 teams this season (1.073 expected points a shot by defender distance, league 1.078), and Washington Wizards' defense allows the worst (1.088); Chicago Bulls is favored by 2.5 -- 60.7% ATS, 136-88 (2018-19 and 2021-22 to 2025-26, closing spreads; shot quality from NBA.com's closest-defender splits); unseen 2018-19 + 2021-22: 42-35; 2024-25 and 2025-26 39-26; 2021-22 15-16 the losing season; as the underdog 66-80 (left out); below the 61% bar, found in a search after looking.",
+          "backfill": true
         }
       ],
       "statsSpread": -2.5,

@@ -107,6 +107,7 @@ from lib import action_network, espn, manual, store  # noqa: E402
 from lib.nba_absence import big_scorers, injury_status, watch_entries  # noqa: E402
 from lib.nba_revenge import revenge_facts  # noqa: E402
 from lib import nba_star_back  # noqa: E402
+from lib import nba_shot_quality  # noqa: E402
 from lib.nba_arenas import miles_between, time_zone  # noqa: E402
 from lib import nba_heights  # noqa: E402
 from score_slate import _same_team  # noqa: E402
@@ -254,6 +255,7 @@ ALLOWED_REST = {
     70: {"b2b", "1", "2+"},
     71: {"b2b", "1", "2+"},  # 0-2 days off is checked in the rule itself
     72: {"b2b", "1", "2+"},
+    73: {"b2b", "1", "2+"},
 }
 STATS_LINE_KEYS = ("homeSpread", "awaySpread", "homeSpreadOdds", "awaySpreadOdds", "homeMoneyline", "awayMoneyline")
 LATE_COMEBACK = 5
@@ -916,6 +918,23 @@ def evaluate_game(session, points, by_team, q_cache, date_str, home, away, tonig
                                                  "rule": 72, "missed": star["missed"],
                                                  "ifPlays": f"NBA Stats rule 72 would back {slate_name.get(team, team)}"})
 
+        # Rule 73 (2026-12-15, the user's call; lib/nba_shot_quality.py): back a FAVORED
+        # team whose offense gets bottom-5 shot quality this season (expected points a
+        # shot by closest-defender distance, NBA.com) when the opponent's defense allows
+        # bottom-5 shot quality. Both teams 10+ games. Checked until tip-off (tonight's
+        # spread), then frozen. No pick when the contested archive is behind.
+        prev73 = next((r for r in (tonight or {}).get("prior") or []
+                       if r.get("rule") == 73 and str(r.get("detail", "")).startswith(f"Backing {team}:")), None)
+        if tonight is not None and tonight.get("state") != "pre":
+            if prev73:
+                picks.append((team, 73, prev73.get("detail", "")))
+        else:
+            my73 = None if home_spread is None else (home_spread if is_home else -home_spread)
+            f73 = nba_shot_quality.check(nba_shot_quality.table(by_team, date_str, season0, _same_team), team, opp, my73)
+            if f73:
+                picks.append((team, 73, f"Backing {team}: {nba_shot_quality.fact(team, opp, f73, my73)} "
+                                        f"-- {RULE_BACKTEST.get(73, '')}."))
+
         # Rules 69-70: the team's last game had a spread within 3 and it covered
         # or missed by 20+ (closing line, data/raw/nba_lines.csv). Records within
         # .050 count as even. Both teams 8+ games played, as backtested.
@@ -1311,7 +1330,7 @@ def backfill(session, points, by_team, q_cache, rules, dates):
                 continue
             mk = action_network.lookup(action_network.market(date_str), g["away"], g["home"], _same_team) if 50 in rules else None
             r = evaluate_game(session, points, by_team, q_cache, date_str, g["home"], g["away"], None, set(rules),
-                              home_spread=g.get("homeSpread"), market=mk)
+                              home_spread=g.get("statsSpread", g.get("homeSpread")), market=mk)  # as live
             if not r:
                 continue
             pick, new = r

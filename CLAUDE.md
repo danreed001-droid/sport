@@ -112,7 +112,7 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   2019-20 bubble and 2020-21 empty-arena seasons left out; 2018-19 and
   2021-22 were never seen by the rules found on 2022-26), and 55%+ on those two
   unseen seasons alone. Active: NBA Stats 2, 9, 16, 17, 20, 21, 24, 28, 36,
-  37, 39, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 68, 69, 70, 71, 72; NBA Totals 3, 6, 9, 10, 14, 16, 20, 21, 22, 23, 24. Retired rules are listed in `RETIRED` in each rules file;
+  37, 39, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 68, 69, 70, 71, 72, 73; NBA Totals 3, 6, 9, 10, 14, 16, 20, 21, 22, 23, 24. Retired rules are listed in `RETIRED` in each rules file;
   their code stays but the scripts drop them, and numbers aren't reused.
   `data/raw/nba_lines.csv` dates for 2025-26 are the UTC date (a day late for
   evening games; 2026-27 rows are Eastern): backtests date games by ESPN's
@@ -1596,6 +1596,28 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   defense allows, minus the reverse; ranked within season): top 5% 383-294 (56.6%), top 10% 743-609,
   every season 2018-19 to 2024-25 positive, but 2025-26 108-112 and 2026-27 19-22 (top 10%). Totals
   3 of 60 vs 3 (overs 50.7%): nothing. Context; nothing added.
+  Top 5 vs bottom 5 (the user's follow-up): each team's season-to-date open-shot share and shot quality
+  (expected points a shot), offense and defense ranked among the 30 that day: the top-5 offense vs a bottom-5
+  defense 184-148 open-shot share (188-174 shot quality); top 5 either end vs bottom 5 either end 631-529 /
+  604-539; home vs away no different; as a favorite open-shot top 5 either end 417-333. Standout: a FAVORED
+  team whose offense is bottom 5 in shot quality vs a defense bottom 5 (allows the best looks) 145-89, as an
+  underdog 66-80 (about 80 cuts, found after looking).
+  **NBA Stats rule 73** (2026-12-15, the user's call: "Nba stat"; `lib/nba_shot_quality.py`): back that
+  favored team (tonight's statsSpread; both teams 10+ games). xpps = each shot at the league's % for its
+  closest-defender range and 2/3 this season to the day before (live code; the test used the full season's),
+  over FGA, games under 50 FGA skipped; a team's figure is its games' average this season (5+ with data, 8+
+  played to be ranked; offense = its shots, defense = its opponent's shots that night); 28+ teams ranked.
+  Replay of the live code at closing spreads: 136-88 (60.7%) on 2018-19 and 2021-22 to 2025-26, unseen
+  2018-19 + 2021-22 42-35 (54.5%), 2024-25 and 2025-26 39-26, 2021-22 15-16; below both bars, on trial at
+  the user's call (like NBA Totals 25). Checked until tip-off, then frozen (the game's existing statsRules);
+  no pick when the archive is missing or behind (it must have the last night with 3+ games: Cup semifinal
+  and final nights aren't regular season on NBA.com and are saved empty). `archive_nba_contested.py` now
+  runs in each scoring run (4-minute cap, not counted as a failed step; stats.nba.com may not answer GitHub's
+  machines), reads last night's games from 5 AM ET and re-reads a day saved empty in the last 3 days (12-14
+  had been saved empty before NBA.com posted it). Backfilled 2026-27 (`--backfill 73`, which now passes
+  statsSpread like the live run): 8 games, 2-6. Added to existing picks: 11-12 Pistons (lost), 11-20 Bulls
+  (lost), 11-23 Lakers (won). New picks, 1-4: 11-30 Pistons won; 11-18 and 11-21 Celtics, 12-10 Lakers,
+  12-13 Pistons lost. 11-24 and 12-14 Celtics left alone (NBA Stats had Washington).
   Missing bigs + rebounding gap (2026-12-13, the user's ask after the Cup final: the
   Spurs without Kornet / Quaintance gave up 17 offensive rebounds to Boston's 5; scratchpad
   bigs/; 13,482 team-games, 2018-19 and 2021-22 to 2026-12-06, both teams 8+ games, neutral

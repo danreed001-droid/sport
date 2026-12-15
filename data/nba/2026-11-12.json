@@ -175,7 +175,7 @@
         "NetRtg +8.10 this szn blended w/ last season final +8.23 = +8.165 (5th of 30) vs -5.92 (24th) -- 86.2nd vs 20.7th pct, gap 65.52",
         "Detroit: Jalen Duren (hamstring) OUT, Isaiah Joe (hip) OUT; Washington: Tristan Vukcevic, Reece Beekman, Justin Champagnie, Jamir Watkins all OUT"
       ],
-      "statsCheck": "Rule 49: Fading Washington Wizards: only 8 players played 10+ minutes in last night's game (vs Indiana Pacers), now a +10.5 underdog on the second night of a back-to-back -- 69.5% ATS, 82-36 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 20-7; 2024-now 28-13.",
+      "statsCheck": "Rule 49: Fading Washington Wizards: only 8 players played 10+ minutes in last night's game (vs Indiana Pacers), now a +10.5 underdog on the second night of a back-to-back -- 69.5% ATS, 82-36 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 20-7; 2024-now 28-13. Rule 73: Backing Detroit Pistons: Detroit Pistons' offense gets the 3rd-worst looks of 30 teams this season (1.063 expected points a shot by defender distance, league 1.071), and Washington Wizards' defense allows the worst (1.080); Detroit Pistons is favored by 10.5 -- 60.7% ATS, 136-88 (2018-19 and 2021-22 to 2025-26, closing spreads; shot quality from NBA.com's closest-defender splits); unseen 2018-19 + 2021-22: 42-35; 2024-25 and 2025-26 39-26; 2021-22 15-16 the losing season; as the underdog 66-80 (left out); below the 61% bar, found in a search after looking.",
       "statsFavors": "Detroit Pistons",
       "statsLine": {
         "homeSpread": 10.5,
@@ -191,6 +191,13 @@
           "name": "Fade a 7+ point underdog on a back-to-back that used 8 or fewer players (10+ min) last game (on trial)",
           "backtest": "69.5% ATS, 82-36 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 20-7; 2024-now 28-13",
           "detail": "Fading Washington Wizards: only 8 players played 10+ minutes in last night's game (vs Indiana Pacers), now a +10.5 underdog on the second night of a back-to-back -- 69.5% ATS, 82-36 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 20-7; 2024-now 28-13."
+        },
+        {
+          "rule": 73,
+          "name": "Back a favored team whose offense gets bottom-5 shot quality this season vs. an opponent whose defense allows bottom-5 shot quality (on trial)",
+          "backtest": "60.7% ATS, 136-88 (2018-19 and 2021-22 to 2025-26, closing spreads; shot quality from NBA.com's closest-defender splits); unseen 2018-19 + 2021-22: 42-35; 2024-25 and 2025-26 39-26; 2021-22 15-16 the losing season; as the underdog 66-80 (left out); below the 61% bar, found in a search after looking",
+          "detail": "Backing Detroit Pistons: Detroit Pistons' offense gets the 3rd-worst looks of 30 teams this season (1.063 expected points a shot by defender distance, league 1.071), and Washington Wizards' defense allows the worst (1.080); Detroit Pistons is favored by 10.5 -- 60.7% ATS, 136-88 (2018-19 and 2021-22 to 2025-26, closing spreads; shot quality from NBA.com's closest-defender splits); unseen 2018-19 + 2021-22: 42-35; 2024-25 and 2025-26 39-26; 2021-22 15-16 the losing season; as the underdog 66-80 (left out); below the 61% bar, found in a search after looking.",
+          "backfill": true
         }
       ],
       "statsSpread": 10.5,

@@ -7,7 +7,9 @@ A team plays once a day, so what a defense allowed is its opponent's row that da
 
 data/raw/nba_contested/<season>.json:
   {"dates": {"YYYY-MM-DD": {"<team name>": {"vt": [FGM, FGA, 3PM, 3PA], "t": [...], "o": [...], "wo": [...]}}}}
-A date with no regular-season games is saved as {} so it isn't read again.
+A date with no regular-season games is saved as {} so it isn't read again (one in the last
+3 days is read again: NBA.com may not have posted it yet). NBA Cup semifinals and the final
+aren't regular-season games there, so those days are {} too.
 
   python scripts/archive_nba_contested.py                  # today's season, days not yet saved (to yesterday)
   python scripts/archive_nba_contested.py --season 2025-26  # backfill a season
@@ -42,6 +44,8 @@ SEASONS = {
 }
 ALIAS = {"LA Clippers": "Los Angeles Clippers"}
 PAUSE = 0.7
+RECHECK_DAYS = 3   # empty days this recent are read again
+READY_HOUR = 5     # last night's games are read from 5 AM ET (late West games end ~1 AM)
 
 
 def season_of(d):
@@ -92,7 +96,8 @@ def run(season, until):
     d, n = a, 0
     while d <= min(b, until):
         ds = d.isoformat()
-        if ds not in data["dates"]:
+        # A recent day saved empty may have been read before NBA.com posted it: read it again.
+        if ds not in data["dates"] or (not data["dates"][ds] and d >= until - timedelta(days=RECHECK_DAYS)):
             data["dates"][ds] = day(season, d)
             n += 1
             if n % 10 == 0:
@@ -107,8 +112,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--season", nargs="*")
     a = ap.parse_args()
-    today = datetime.now(ZoneInfo("America/New_York")).date()
-    yday = today - timedelta(days=1)
+    now = datetime.now(ZoneInfo("America/New_York"))
+    today = now.date()
+    yday = today - timedelta(days=1 if now.hour >= READY_HOUR else 2)
     for s in (a.season or [season_of(today)]):
         run(s, yday)
 
