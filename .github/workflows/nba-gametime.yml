@@ -75,10 +75,6 @@ jobs:
         continue-on-error: true
         run: python scripts/line_moves.py nba
 
-      - name: News-speed log (injury news vs the books, logged only)
-        continue-on-error: true
-        run: python scripts/news_speed.py
-
       - name: Pregame headlines (NBA)
         continue-on-error: true
         run: python scripts/archive_news.py nba

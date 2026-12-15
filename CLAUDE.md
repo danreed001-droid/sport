@@ -519,6 +519,8 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   moved +0.23 points toward the news by our look, then -0.14 to the close: the books were not behind
   at our hourly / 15-minute looks. Most "changes" were players dropping on or off the game page's
   5-a-team list, not news (the live log reads the uncapped league feed instead).
+  Stopped the same day (the user's call: "if nothing came out then don't do it"): the workflow steps
+  were removed; the script and the two days it logged stay, unused.
   NBA Stats rules that read tonight's spread use `statsSpread`: ESPN
   pickcenter's (DraftKings) line, refreshed until tip-off and then kept,
   because a slate's line can be stale (2026-11-05 Heat @ Warriors: slate

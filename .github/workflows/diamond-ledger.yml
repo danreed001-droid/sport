@@ -190,10 +190,6 @@ jobs:
         continue-on-error: true
         run: python scripts/line_moves.py
 
-      - name: News-speed log (NBA injury news vs the books, logged only)
-        continue-on-error: true
-        run: python scripts/news_speed.py
-
       - name: Pregame headlines (each team's ESPN news, every sport)
         continue-on-error: true
         run: python scripts/archive_news.py
