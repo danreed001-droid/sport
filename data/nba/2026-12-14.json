@@ -34,11 +34,11 @@
       "awayMoneyline": -121,
       "awayNetRtg": 1.3,
       "awayPDpg": 1.6,
-      "awayScore": null,
+      "awayScore": 99.0,
       "awaySpread": -1.5,
       "awaySpreadOdds": -108,
       "confidence": "solid",
-      "correct": null,
+      "correct": false,
       "gameTotal": 211.5,
       "gameTotalOverOdds": -112,
       "gameTotalUnderOdds": -108,
@@ -46,7 +46,7 @@
       "homeMoneyline": 102,
       "homeNetRtg": -8,
       "homePDpg": -7.5,
-      "homeScore": null,
+      "homeScore": 110.0,
       "homeSpread": 1.5,
       "homeSpreadOdds": -112,
       "injuries": {
@@ -87,9 +87,9 @@
       },
       "netRtgGap": 51.7,
       "pick": "Toronto Raptors",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": false,
+      "pickReturn": -100.0,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "statLines": [
@@ -147,7 +147,8 @@
           "record": "220-190",
           "says": "back",
           "team": "Charlotte Hornets",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         },
         {
           "against": false,
@@ -161,7 +162,8 @@
           "record": "813-708",
           "says": "back",
           "team": "Charlotte Hornets",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         }
       ],
       "time": "7:00 PM ET",
@@ -253,7 +255,24 @@
           }
         ],
         "home": []
-      }
+      },
+      "statsCorrect": false,
+      "statsReturn": -100.0,
+      "statsCover": false,
+      "statsSpreadReturn": -100.0,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickCover",
+        "pickReturn",
+        "pickSpreadReturn",
+        "statsCorrect",
+        "statsCover",
+        "statsReturn",
+        "statsSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "2-0",
@@ -278,11 +297,11 @@
       "awayMoneyline": 262,
       "awayNetRtg": -5.9,
       "awayPDpg": -5.6,
-      "awayScore": null,
+      "awayScore": 108.0,
       "awaySpread": 8.5,
       "awaySpreadOdds": -110,
       "confidence": "solid",
-      "correct": null,
+      "correct": false,
       "gameTotal": 211.5,
       "gameTotalOverOdds": -115,
       "gameTotalUnderOdds": -105,
@@ -290,7 +309,7 @@
       "homeMoneyline": -325,
       "homeNetRtg": 4.8,
       "homePDpg": 5.5,
-      "homeScore": null,
+      "homeScore": 106.0,
       "homeSpread": -8.5,
       "homeSpreadOdds": -110,
       "injuries": {
@@ -335,9 +354,9 @@
       },
       "netRtgGap": 65.5,
       "pick": "Detroit Pistons",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": false,
+      "pickReturn": -100.0,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -554,6 +573,27 @@
           "name": "Poisson model 6+ points off the opening total, not when both teams have 2+ days off: bet its side, locked at the line when it first shows (on trial, below the 61% bar)",
           "backtest": "57.0% at the opening total, overs and unders, 346-261 (2023-24 to 2025-26, ESPN openers), both teams on 2+ days off left out (audit 2026-12-06: 13-26 there, losing every season); 2023-24 154-124, 2024-25 98-71, 2025-26 94-66; at the close about 50%"
         }
+      ],
+      "statsCorrect": false,
+      "statsReturn": -100.0,
+      "statsCover": false,
+      "statsSpreadReturn": -100.0,
+      "totalsCorrect": true,
+      "totalsReturn": 90.91,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickCover",
+        "pickReturn",
+        "pickSpreadReturn",
+        "statsCorrect",
+        "statsCover",
+        "statsReturn",
+        "statsSpreadReturn",
+        "totalsCorrect",
+        "totalsReturn"
       ]
     },
     {
@@ -579,7 +619,7 @@
       "awayMoneyline": -135,
       "awayNetRtg": 0.2,
       "awayPDpg": 0.2,
-      "awayScore": null,
+      "awayScore": 101.0,
       "awaySpread": -2.5,
       "awaySpreadOdds": -106,
       "confidence": "skip",
@@ -591,7 +631,7 @@
       "homeMoneyline": 114,
       "homeNetRtg": -0.8,
       "homePDpg": -0.8,
-      "homeScore": null,
+      "homeScore": 133.0,
       "homeSpread": 2.5,
       "homeSpreadOdds": -114,
       "injuries": {
@@ -824,7 +864,8 @@
           "record": "813-708",
           "says": "back",
           "team": "Orlando Magic",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         },
         {
           "against": false,
@@ -838,7 +879,8 @@
           "record": "163-146",
           "says": "back",
           "team": "Philadelphia 76ers",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         }
       ],
       "time": "7:30 PM ET",
@@ -858,6 +900,23 @@
           "name": "Poisson model 6+ points off the opening total, not when both teams have 2+ days off: bet its side, locked at the line when it first shows (on trial, below the 61% bar)",
           "backtest": "57.0% at the opening total, overs and unders, 346-261 (2023-24 to 2025-26, ESPN openers), both teams on 2+ days off left out (audit 2026-12-06: 13-26 there, losing every season); 2023-24 154-124, 2024-25 98-71, 2025-26 94-66; at the close about 50%"
         }
+      ],
+      "statsCorrect": true,
+      "statsReturn": 109.0,
+      "statsCover": true,
+      "statsSpreadReturn": 89.29,
+      "totalsCorrect": true,
+      "totalsReturn": 90.91,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "statsCorrect",
+        "statsCover",
+        "statsReturn",
+        "statsSpreadReturn",
+        "totalsCorrect",
+        "totalsReturn"
       ]
     },
     {
