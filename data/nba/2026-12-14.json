@@ -2262,7 +2262,7 @@
       "awayMoneyline": 150,
       "awayNetRtg": 3,
       "awayPDpg": 3,
-      "awayScore": null,
+      "awayScore": 113.0,
       "awaySpread": 4.5,
       "awaySpreadOdds": -109,
       "confidence": "skip",
@@ -2274,7 +2274,7 @@
       "homeMoneyline": -179,
       "homeNetRtg": 9,
       "homePDpg": 9.5,
-      "homeScore": null,
+      "homeScore": 107.0,
       "homeSpread": -4.5,
       "homeSpreadOdds": -111,
       "injuries": {
@@ -2513,21 +2513,35 @@
       "storylines": [
         {
           "weight": 1,
-          "live": "5-3",
+          "live": "5-4",
           "key": "road_fresh_dog",
           "name": "Fresh underdog on the road",
           "team": "New York Knicks",
           "says": "back",
           "fact": "New York Knicks is a +1.5 road underdog on 2 days' rest; Houston Rockets played last night (2026-12-13).",
-          "record": "162-123",
-          "pct": 56.8,
+          "record": "162-124",
+          "pct": 56.6,
           "leans": "New York Knicks",
-          "leanPct": 56.8,
-          "against": false
+          "leanPct": 56.6,
+          "against": false,
+          "result": "hit"
         }
       ],
       "time": "8:30 PM ET",
-      "totalsLine": 214.5
+      "totalsLine": 214.5,
+      "statsCorrect": true,
+      "statsReturn": 98.04,
+      "statsCover": true,
+      "statsSpreadReturn": 86.96,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "statsCorrect",
+        "statsCover",
+        "statsReturn",
+        "statsSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "0-3",
@@ -2553,11 +2567,11 @@
       "awayMoneyline": 120,
       "awayNetRtg": 2.8,
       "awayPDpg": 2.8,
-      "awayScore": null,
+      "awayScore": 106.0,
       "awaySpread": 2.5,
       "awaySpreadOdds": -110,
       "confidence": "lean",
-      "correct": null,
+      "correct": false,
       "gameTotal": 222.5,
       "gameTotalOverOdds": -108,
       "gameTotalUnderOdds": -112,
@@ -2565,7 +2579,7 @@
       "homeMoneyline": -142,
       "homeNetRtg": -2.9,
       "homePDpg": -2.9,
-      "homeScore": null,
+      "homeScore": 124.0,
       "homeSpread": -2.5,
       "homeSpreadOdds": -110,
       "injuries": {
@@ -2610,9 +2624,9 @@
       },
       "netRtgGap": 34.5,
       "pick": "Atlanta Hawks",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": false,
+      "pickReturn": -100.0,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -2818,7 +2832,8 @@
           "record": "241-160",
           "says": "back",
           "team": "Phoenix Suns",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         }
       ],
       "time": "9:00 PM ET",
@@ -2838,6 +2853,27 @@
           "name": "Poisson model 6+ points off the opening total, not when both teams have 2+ days off: bet its side, locked at the line when it first shows (on trial, below the 61% bar)",
           "backtest": "57.0% at the opening total, overs and unders, 346-261 (2023-24 to 2025-26, ESPN openers), both teams on 2+ days off left out (audit 2026-12-06: 13-26 there, losing every season); 2023-24 154-124, 2024-25 98-71, 2025-26 94-66; at the close about 50%"
         }
+      ],
+      "statsCorrect": true,
+      "statsReturn": 87.72,
+      "statsCover": true,
+      "statsSpreadReturn": 92.59,
+      "totalsCorrect": true,
+      "totalsReturn": 90.91,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickCover",
+        "pickReturn",
+        "pickSpreadReturn",
+        "statsCorrect",
+        "statsCover",
+        "statsReturn",
+        "statsSpreadReturn",
+        "totalsCorrect",
+        "totalsReturn"
       ]
     },
     {
@@ -2864,11 +2900,11 @@
       "awayMoneyline": -217,
       "awayNetRtg": 8.9,
       "awayPDpg": 8.9,
-      "awayScore": null,
+      "awayScore": 119.0,
       "awaySpread": -4.5,
       "awaySpreadOdds": -117,
       "confidence": "solid",
-      "correct": null,
+      "correct": true,
       "gameTotal": 228.5,
       "gameTotalOverOdds": -112,
       "gameTotalUnderOdds": -108,
@@ -2876,7 +2912,7 @@
       "homeMoneyline": 180,
       "homeNetRtg": -5.3,
       "homePDpg": -5.4,
-      "homeScore": null,
+      "homeScore": 115.0,
       "homeSpread": 4.5,
       "homeSpreadOdds": -103,
       "injuries": {
@@ -2918,9 +2954,9 @@
       },
       "netRtgGap": 62.1,
       "pick": "Minnesota Timberwolves",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": false,
+      "pickReturn": 46.08,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -3183,7 +3219,16 @@
       },
       "statsSpread": 5.5,
       "time": "9:00 PM ET",
-      "totalsLine": 228.5
+      "totalsLine": 228.5,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickCover",
+        "pickReturn",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "1-2",

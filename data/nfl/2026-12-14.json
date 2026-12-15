@@ -2,7 +2,7 @@
   "date": "2026-12-14",
   "weekday": "Monday",
   "sport": "nfl",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-14T13:19:15Z",
   "games": [
     {
@@ -33,12 +33,12 @@
       "awayPDpg": 1.88,
       "awayQB": "Mason Rudolph",
       "awayQBRating": 96.7,
-      "awayScore": null,
+      "awayScore": 9.0,
       "awaySpread": 6.5,
       "awaySpreadOdds": -110,
       "awayYPP": 5,
       "confidence": "solid",
-      "correct": null,
+      "correct": true,
       "gameTotal": 37.5,
       "gameTotalOverOdds": -107,
       "gameTotalUnderOdds": -112,
@@ -47,7 +47,7 @@
       "homePDpg": 9.02,
       "homeQB": "Trevor Lawrence",
       "homeQBRating": 112.6,
-      "homeScore": null,
+      "homeScore": 27.0,
       "homeSpread": -6.5,
       "homeSpreadOdds": -110,
       "homeYPP": 5.7,
@@ -90,9 +90,9 @@
       },
       "offGap": 51.6,
       "pick": "Jacksonville Jaguars",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": true,
+      "pickReturn": 32.68,
+      "pickSpreadReturn": 90.91,
       "skipped": false,
       "starterOut": {
         "checked": "2026-12-15T00:06:31+00:00",
@@ -194,7 +194,8 @@
           "says": "back",
           "team": "Pittsburgh Steelers",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         },
         {
           "against": false,
@@ -209,7 +210,8 @@
           "says": "fade",
           "team": "Pittsburgh Steelers",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         }
       ],
       "thirdConfidence": "lean",
@@ -235,7 +237,16 @@
       ],
       "thirdReturn": null,
       "thirdSpreadReturn": null,
-      "time": "8:15 PM ET"
+      "time": "8:15 PM ET",
+      "altTrendCorrect": null,
+      "altTrendReturn": null,
+      "altTrendCover": null,
+      "altTrendSpreadReturn": null,
+      "altBlowoutCorrect": null,
+      "altBlowoutReturn": null,
+      "altBlowoutCover": null,
+      "altBlowoutSpreadReturn": null
     }
-  ]
+  ],
+  "scoredAt": "2026-12-15T04:44:22.372505+00:00"
 }
