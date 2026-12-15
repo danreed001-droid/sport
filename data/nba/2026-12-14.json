@@ -942,7 +942,7 @@
       "awayMoneyline": 350,
       "awayNetRtg": -6.1,
       "awayPDpg": -6,
-      "awayScore": null,
+      "awayScore": 103.0,
       "awaySpread": 10.5,
       "awaySpreadOdds": -104,
       "confidence": "solid",
@@ -954,7 +954,7 @@
       "homeMoneyline": -452,
       "homeNetRtg": 9,
       "homePDpg": 8.6,
-      "homeScore": null,
+      "homeScore": 134.0,
       "homeSpread": -10.5,
       "homeSpreadOdds": -117,
       "injuries": {
@@ -997,9 +997,9 @@
       },
       "netRtgGap": 86.3,
       "pick": "Boston Celtics",
-      "pickCover": null,
+      "pickCover": true,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": 85.47,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -1127,7 +1127,8 @@
           "pct": 53.1,
           "leans": "Washington Wizards",
           "leanPct": 53.1,
-          "against": false
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 0.5,
@@ -1141,7 +1142,8 @@
           "pct": 53.2,
           "leans": "Boston Celtics",
           "leanPct": 53.2,
-          "against": false
+          "against": false,
+          "result": "hit"
         },
         {
           "weight": 0.5,
@@ -1155,21 +1157,23 @@
           "pct": 52.8,
           "leans": "Washington Wizards",
           "leanPct": 52.8,
-          "against": false
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 1,
-          "live": "22-37",
+          "live": "24-37",
           "key": "lockdown",
           "name": "Lockdown at home",
           "team": "Boston Celtics",
           "says": "back",
           "fact": "Boston Celtics held Brooklyn Nets to 105 and San Antonio Spurs to 84, 18.1 under the league's 112.6 a game, and is at home.",
-          "record": "813-708",
+          "record": "815-708",
           "pct": 53.5,
           "leans": "Boston Celtics",
           "leanPct": 53.5,
-          "against": false
+          "against": false,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -1183,7 +1187,8 @@
           "pct": 56.8,
           "leans": "Washington Wizards",
           "leanPct": 56.8,
-          "against": false
+          "against": false,
+          "result": "miss"
         }
       ],
       "time": "7:30 PM ET",
@@ -1197,13 +1202,32 @@
           "name": "Under when a team lost at home to a worse-record team and now plays on the road vs. a better-record team (on trial)",
           "backtest": "62.2% unders, 107-65 (2018-19 and 2021-22 to now; 2019-20 and 2020-21 left out); unseen when found, 2018-19 + 2021-22: 38-30"
         }
+      ],
+      "statsCorrect": false,
+      "statsReturn": -100.0,
+      "statsCover": false,
+      "statsSpreadReturn": -100.0,
+      "totalsCorrect": false,
+      "totalsReturn": -100.0,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn",
+        "statsCorrect",
+        "statsCover",
+        "statsReturn",
+        "statsSpreadReturn",
+        "totalsCorrect",
+        "totalsReturn"
       ]
     },
     {
       "altCategoryTally": "5-0",
       "altConfidence": "strong",
-      "altCorrect": null,
-      "altCover": null,
+      "altCorrect": true,
+      "altCover": false,
       "altPick": "Miami Heat",
       "altReasons": [
         "Scoring margin: Miami +2.4 PD/g vs Chicago -6.0 PD/g \u2014 favors Miami Heat",
@@ -1216,18 +1240,18 @@
         "Market: consensus spread unmoved (7.5 to 7.5), 37% of bets and 35% of money on Chicago \u2014 no reverse line movement, neutral",
         "Matchup splits: no specific unit-vs-unit mismatch confirmed \u2014 neutral"
       ],
-      "altReturn": null,
-      "altSpreadReturn": null,
+      "altReturn": 33.56,
+      "altSpreadReturn": -100.0,
       "auditNote": "Tally recounted: Injuries/Lineup x2 was counted once; Miami leads 5-0 (scoring, rest, injuries x2, form), so Second Opinion is strong, not lean.",
       "away": "Miami Heat",
       "awayMoneyline": -298,
       "awayNetRtg": 2.4,
       "awayPDpg": 2.4,
-      "awayScore": null,
+      "awayScore": 125.0,
       "awaySpread": -7.5,
       "awaySpreadOdds": -112,
       "confidence": "solid",
-      "correct": null,
+      "correct": true,
       "gameTotal": 234.5,
       "gameTotalOverOdds": -107,
       "gameTotalUnderOdds": -113,
@@ -1235,7 +1259,7 @@
       "homeMoneyline": 242,
       "homeNetRtg": -5.4,
       "homePDpg": -6,
-      "homeScore": null,
+      "homeScore": 120.0,
       "homeSpread": 7.5,
       "homeSpreadOdds": -108,
       "injuries": {
@@ -1273,9 +1297,9 @@
       },
       "netRtgGap": 38,
       "pick": "Miami Heat",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": false,
+      "pickReturn": 33.56,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -1382,32 +1406,34 @@
       "statsSpread": 8.5,
       "storylines": [
         {
-          "against": false,
-          "fact": "Chicago Bulls held Houston Rockets to 107 and Orlando Magic to 101, 8.6 under the league's 112.6 a game, and is at home.",
+          "weight": 1,
+          "live": "24-37",
           "key": "lockdown",
-          "leanPct": 53.5,
-          "leans": "Chicago Bulls",
-          "live": "22-37",
           "name": "Lockdown at home",
-          "pct": 53.5,
-          "record": "813-708",
-          "says": "back",
           "team": "Chicago Bulls",
-          "weight": 1
+          "says": "back",
+          "fact": "Chicago Bulls held Houston Rockets to 107 and Orlando Magic to 101, 8.6 under the league's 112.6 a game, and is at home.",
+          "record": "815-708",
+          "pct": 53.5,
+          "leans": "Chicago Bulls",
+          "leanPct": 53.5,
+          "against": false,
+          "result": "hit"
         },
         {
-          "against": false,
-          "fact": "Miami Heat beat New York Knicks 104-98 on national TV and is a -8.5 favorite tonight off national TV.",
-          "key": "spotlight",
-          "leanPct": 57.5,
-          "leans": "Chicago Bulls",
+          "weight": 1,
           "live": "6-1",
+          "key": "spotlight",
           "name": "Spotlight letdown",
-          "pct": 57.5,
-          "record": "146-108",
-          "says": "fade",
           "team": "Miami Heat",
-          "weight": 1
+          "says": "fade",
+          "fact": "Miami Heat beat New York Knicks 104-98 on national TV and is a -8.5 favorite tonight off national TV.",
+          "record": "146-108",
+          "pct": 57.5,
+          "leans": "Chicago Bulls",
+          "leanPct": 57.5,
+          "against": false,
+          "result": "hit"
         }
       ],
       "time": "8:00 PM ET",
@@ -1427,13 +1453,30 @@
           "name": "Poisson model 6+ points off the opening total, not when both teams have 2+ days off: bet its side, locked at the line when it first shows (on trial, below the 61% bar)",
           "backtest": "57.0% at the opening total, overs and unders, 346-261 (2023-24 to 2025-26, ESPN openers), both teams on 2+ days off left out (audit 2026-12-06: 13-26 there, losing every season); 2023-24 154-124, 2024-25 98-71, 2025-26 94-66; at the close about 50%"
         }
+      ],
+      "totalsCorrect": true,
+      "totalsReturn": 90.91,
+      "final": true,
+      "gradedFields": [
+        "altCorrect",
+        "altCover",
+        "altReturn",
+        "altSpreadReturn",
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickCover",
+        "pickReturn",
+        "pickSpreadReturn",
+        "totalsCorrect",
+        "totalsReturn"
       ]
     },
     {
       "altCategoryTally": "0-6",
       "altConfidence": "strong",
-      "altCorrect": null,
-      "altCover": null,
+      "altCorrect": true,
+      "altCover": true,
       "altPick": "Dallas Mavericks",
       "altReasons": [
         "Scoring margin: Dallas +0.7 PD/g vs Milwaukee -10.5 PD/g \u2014 favors Dallas Mavericks",
@@ -1446,17 +1489,17 @@
         "Market: consensus spread unmoved (-7.5 to -7.5), 76% of bets and 71% of money on Dallas (the favorite) \u2014 not a qualifying reverse-line-movement situation, neutral",
         "Matchup splits: no specific unit-vs-unit mismatch confirmed \u2014 neutral"
       ],
-      "altReturn": null,
-      "altSpreadReturn": null,
+      "altReturn": 35.34,
+      "altSpreadReturn": 88.5,
       "away": "Milwaukee Bucks",
       "awayMoneyline": 231,
       "awayNetRtg": -10.6,
       "awayPDpg": -10.5,
-      "awayScore": null,
+      "awayScore": 104.0,
       "awaySpread": 7.5,
       "awaySpreadOdds": -107,
       "confidence": "solid",
-      "correct": null,
+      "correct": true,
       "gameTotal": 232.5,
       "gameTotalOverOdds": -107,
       "gameTotalUnderOdds": -113,
@@ -1464,7 +1507,7 @@
       "homeMoneyline": -283,
       "homeNetRtg": 0.8,
       "homePDpg": 0.7,
-      "homeScore": null,
+      "homeScore": 119.0,
       "homeSpread": -7.5,
       "homeSpreadOdds": -113,
       "injuries": {
@@ -1509,9 +1552,9 @@
       },
       "netRtgGap": 51.8,
       "pick": "Dallas Mavericks",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": true,
+      "pickReturn": 35.34,
+      "pickSpreadReturn": 88.5,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -1874,11 +1917,33 @@
           "pct": 52.8,
           "leans": "Milwaukee Bucks",
           "leanPct": 52.8,
-          "against": false
+          "against": false,
+          "result": "miss"
         }
       ],
       "time": "8:00 PM ET",
-      "totalsLine": 232.5
+      "totalsLine": 232.5,
+      "statsCorrect": true,
+      "statsReturn": 32.79,
+      "statsCover": true,
+      "statsSpreadReturn": 90.91,
+      "final": true,
+      "gradedFields": [
+        "altCorrect",
+        "altCover",
+        "altReturn",
+        "altSpreadReturn",
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickCover",
+        "pickReturn",
+        "pickSpreadReturn",
+        "statsCorrect",
+        "statsCover",
+        "statsReturn",
+        "statsSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "1-4",
@@ -1903,11 +1968,11 @@
       "awayMoneyline": -119,
       "awayNetRtg": 0.7,
       "awayPDpg": 0.7,
-      "awayScore": null,
+      "awayScore": 129.0,
       "awaySpread": -1.5,
       "awaySpreadOdds": -110,
       "confidence": "lean",
-      "correct": null,
+      "correct": true,
       "gameTotal": 223.5,
       "gameTotalOverOdds": -113,
       "gameTotalUnderOdds": -107,
@@ -1915,7 +1980,7 @@
       "homeMoneyline": 101,
       "homeNetRtg": 7.4,
       "homePDpg": 7.3,
-      "homeScore": null,
+      "homeScore": 135.0,
       "homeSpread": 1.5,
       "homeSpreadOdds": -110,
       "injuries": {
@@ -1960,9 +2025,9 @@
       },
       "netRtgGap": 34.5,
       "pick": "Memphis Grizzlies",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": true,
+      "pickReturn": 101.0,
+      "pickSpreadReturn": 90.91,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -2148,21 +2213,31 @@
       "storylines": [
         {
           "weight": 1,
-          "live": "7-7",
+          "live": "7-8",
           "key": "sleeping_giant",
           "name": "The sleeping giant",
           "team": "Memphis Grizzlies",
           "says": "back",
           "fact": "Memphis Grizzlies (17-9) is 2-3 in its last five; Golden State Warriors is 4-1.",
-          "record": "163-146",
-          "pct": 52.8,
+          "record": "163-147",
+          "pct": 52.6,
           "leans": "Memphis Grizzlies",
-          "leanPct": 52.8,
-          "against": false
+          "leanPct": 52.6,
+          "against": false,
+          "result": "hit"
         }
       ],
       "time": "8:00 PM ET",
-      "totalsLine": 223.5
+      "totalsLine": 223.5,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickCover",
+        "pickReturn",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "1-4",
