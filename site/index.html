@@ -518,6 +518,10 @@ details.why{font-size:12px;color:var(--muted);}
 .nwh a{color:inherit;text-decoration:none;font-weight:650;} .nwh a:hover{text-decoration:underline;} .nwh{font-weight:650;line-height:1.3;}
 .nwd{color:var(--muted);font-size:12px;line-height:1.35;} .nwr .nwh{font-weight:500;} .nwboth .nwteam{margin-top:6px;}
 .nwnote{color:var(--muted);font-size:11px;margin:8px 0 2px;}
+.rsbox .rssum{margin:6px 0 4px;font-size:13px;line-height:1.4;} .rsbox[open] .nwtop{display:none;}
+.rspts{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:6px 0;} .rspts dt{font-weight:600;color:var(--muted);font-size:12px;white-space:nowrap;} .rspts dd{margin:0;line-height:1.4;}
+@media (max-width:560px){ .rspts{grid-template-columns:1fr;gap:1px;} .rspts dd{margin-bottom:5px;} }
+.rssrc{font-size:12px;} .rssrc ul{margin:2px 0 0;padding-left:18px;} .rssrc li{margin:1px 0;}
 .gpbox{margin:8px 0 2px;padding:8px 12px;border:1px solid var(--rule-2);border-radius:10px;background:var(--surface-2);font-size:12.5px;}
 .gpbox > summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;} .gpbox > summary b{font-weight:800;} .gpn{color:var(--muted);}
 .gpl{padding:6px 0;border-top:1px solid var(--rule-2);} .gpl:first-of-type{margin-top:6px;} .gph{margin-bottom:2px;} .gps{color:var(--ink-2, var(--ink));font-size:12px;padding-left:10px;}
@@ -2034,6 +2038,22 @@ footer b{color:var(--ink);}
       + (both.length ? '<div class="nwcol nwboth"><div class="nwteam"><b>Both teams</b></div><ul>'+both.map(item).join('')+'</ul></div>' : '')
       + '<div class="nwcols">'+col(g.away, a)+col(g.home, h)+'</div>'
       + '<p class="nwnote">From each team\'s ESPN news feed in the days before the game, as it stood at the last look before tip-off (league-wide pieces, previews and video left out). Context, not a pick.</p>'
+      + '</details>';
+  }
+  // Pregame research (data/research/<sport>/<date>.json): outside previews, quotes,
+  // injuries and picks gathered before the game. Display only.
+  function researchBlock(g){
+    var R = (DATA.research || {})[g.id]; if(!R) return '';
+    var P = R.points || [], S = R.sources || [];
+    var when = '';
+    if(R.at){ var d = new Date(R.at); if(!isNaN(d)){ var hr = d.getHours(), mi = d.getMinutes(); when = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]+' '+d.getDate()+' · '+((hr % 12) || 12)+(mi ? ':'+(mi < 10 ? '0' : '')+mi : '')+(hr < 12 ? 'a' : 'p'); } }
+    var src = S.map(function(x){ return '<li>'+(x.u ? '<a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.t)+'</a>' : esc(x.t))+'</li>'; }).join('');
+    return '<details class="nwbox rsbox"><summary><b>🔎 Pregame research</b><span class="nwn">'+(P.length ? P.length+' note'+(P.length === 1 ? '' : 's') : 'little found')+(when ? ' · '+esc(when) : '')+'</span>'
+      + (R.summary ? '<span class="nwtop">'+esc(R.summary)+'</span>' : '')+'</summary>'
+      + (R.summary ? '<p class="rssum">'+esc(R.summary)+'</p>' : '')
+      + (P.length ? '<dl class="rspts">'+P.map(function(x){ return '<dt>'+esc(x.k)+'</dt><dd>'+esc(x.t)+'</dd>'; }).join('')+'</dl>' : '')
+      + (src ? '<div class="rssrc"><b>Sources</b><ul>'+src+'</ul></div>' : '')
+      + '<p class="nwnote">Gathered from previews, reports and picks published before the game (not our data). Context, not a pick.</p>'
       + '</details>';
   }
   // Line-move check (scripts/line_moves.py): the spread, total and moneyline as
@@ -4024,6 +4044,7 @@ footer b{color:var(--ink);}
       + h2hBlock(sport, g)
       + gapBlock(sport, g)
       + newsBlock(sport, g)
+      + researchBlock(g)
       + starterAlert(sport, g)
       + injCheckBox(g)
       + '<div class="models">'+models+'</div>'+pieRow(sport, g)+dvpBlock(sport, g)+dvpNflBlock(sport, g)+tsBlock(sport, g)+atsTrend(sport, g)+injuryWatch(g)+vetoLine(g)+storyBlock(g, sport)
@@ -4068,7 +4089,7 @@ footer b{color:var(--ink);}
   }
   // ---- slate date picker: past slates (slates/<date>.json) shown view-only ----
   var LATEST = null, VIEW_PAST = false;
-  var SLATE_KEYS = ['slate','myPicks','myTotals','myCalls','myProps','myScores','atsTrend','ouTrend','atsNext','pdCandles','h2h','back','news','rosters','dvp','dvpNfl','dvpNcaab','dvpCfb','teamStr','succ','gaps'];
+  var SLATE_KEYS = ['slate','myPicks','myTotals','myCalls','myProps','myScores','atsTrend','ouTrend','atsNext','pdCandles','h2h','back','news','research','rosters','dvp','dvpNfl','dvpNcaab','dvpCfb','teamStr','succ','gaps'];
   function slateDateLabel(d){ return new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric',timeZone:'UTC'}); }
   // The slate's date: the same calendar control as Live scores (2026-12-14, the user's ask). Any day can be
   // typed; a day without a slate shows the nearest earlier one (the first slate if it's before the season).

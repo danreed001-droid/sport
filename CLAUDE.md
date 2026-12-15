@@ -1193,6 +1193,14 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   head-to-head) lists both-team stories first, then each team's. Not in the slate
   files, so sync_ledger.py is untouched. Context, not a pick. ESPN's game summary
   `news` is the league-wide feed (same on every game), so it isn't used.
+- **Pregame research** (2026-12-15, the user's ask: "can the research go in the slate?", after
+  outside-source research on tonight's games: previews, quotes, injuries, last games, picks; not our
+  data): `data/research/<sport>/<date>.json` ({"games": {"<away>|<home>|<n>": {at, summary, points:
+  [{k, t}], sources: [{t, u}]}}}, keyed like the news archive) -> `game_research` in build_site.py ->
+  `research` in slate payloads (SLATE_KEYS) -> the card's collapsed "🔎 Pregame research" box
+  (`researchBlock`, under Headlines): summary, a row per topic, sources linked. Written by hand in a
+  session so far (2026-12-15: 2 NBA, 5 NCAAB). Not in the slate files, so sync_ledger.py is untouched.
+  Context, not a pick.
 - **Neutral sites** (2026-11-26, the user's ask after UCLA-Saint Mary's at San
   Diego showed UCLA at home; ESPN had Saint Mary's as the nominal home team):
   archive_schedule.py saves every game ESPN flags `neutralSite` to
@@ -1774,6 +1782,14 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   195-128, rested 281-198. Unseen 2018-19 + 2021-22 82-62 (56.9%). Story: late-season teams spreading
   minutes (resting, developing, tanking). Below the 61% rule bar; found in a scenario search. Not added
   (the user's call).
+  Collapses (2026-12-15, the user's ask after Washington blew a 23-point lead to Charlotte and then
+  lost by a lot at Boston; scratchpad collapse/): next game ATS for a team that led by 10+ at a quarter
+  break and lost 380-399 (48.8%), 15+ 100-112, 20+ 20-14, 15+ at the half 53-68, 10+ after three
+  quarters 81-95 (any loss 50.4%); blew 15+ at home, next on the road 23-26. 31 scenarios (where the
+  collapse happened, next game's venue / line / rest / opponent / record / season stage): no single
+  one at p<0.05; pairs 22 pass vs 27.7 by chance, triples 247 vs 244 (15+: 17 vs 15.5, 77 vs 51,
+  p=0.12). Best looking: blew 15+, next on the road vs a team that won its last 18-37, but 12+ is
+  57-80 and 18+ 9-9 (a cliff). Nothing added.
   "The numbers say under" (CFB, key `model_under`, 2026-12-06, the user's ask
   after the Poisson study): the first TOTALS storyline. A points-based Poisson
   model of this season's FBS scoring (`poisson_total` in cfb_storylines.py,
