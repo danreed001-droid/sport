@@ -36,7 +36,7 @@
       "awayMoneyline": 2200,
       "awayPDpg": -2.4,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 69.0,
       "awaySpread": 31.5,
       "awaySpreadOdds": -108,
       "confidence": "skip",
@@ -48,7 +48,7 @@
       "homeMoneyline": -10000,
       "homePDpg": 18.3,
       "homeRank": 6,
-      "homeScore": null,
+      "homeScore": 80.0,
       "homeSpread": -31.5,
       "homeSpreadOdds": -112,
       "lineMove": {
@@ -75,7 +75,12 @@
         "AdjOE/AdjDE: Campbell 110.0/113.9 (ranks 119/324 of 365) vs Duke 118.7/90.4 (ranks 29/1) \u2014 offense pctile gap 24.7",
         "Records: Campbell 5-6, Duke 8-2 (AP No. 6)"
       ],
-      "time": "7:00 PM ET"
+      "time": "7:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "0-2",
@@ -101,11 +106,11 @@
       "awayMoneyline": null,
       "awayPDpg": -3.3,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 54.0,
       "awaySpread": 41.5,
       "awaySpreadOdds": -105,
       "confidence": "solid",
-      "correct": null,
+      "correct": true,
       "gameTotal": 139.5,
       "gameTotalOverOdds": -105,
       "gameTotalUnderOdds": -115,
@@ -113,7 +118,7 @@
       "homeMoneyline": null,
       "homePDpg": 16.1,
       "homeRank": 16,
-      "homeScore": null,
+      "homeScore": 97.0,
       "homeSpread": -41.5,
       "homeSpreadOdds": -116,
       "lineMove": {
@@ -130,9 +135,9 @@
       },
       "offGap": 85.71,
       "pick": "UConn Huskies",
-      "pickCover": null,
+      "pickCover": true,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": 86.21,
       "skipReason": null,
       "skipped": false,
       "statLines": [
@@ -154,7 +159,8 @@
           "says": "fade",
           "team": "UConn Huskies",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         },
         {
           "against": false,
@@ -169,10 +175,19 @@
           "says": "fade",
           "team": "UConn Huskies",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         }
       ],
-      "time": "7:00 PM ET"
+      "time": "7:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "0-2",
@@ -197,7 +212,7 @@
       "awayMoneyline": 2600,
       "awayPDpg": -6,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 64.0,
       "awaySpread": 27.5,
       "awaySpreadOdds": -105,
       "confidence": "solid",
@@ -209,7 +224,7 @@
       "homeMoneyline": -7300,
       "homePDpg": 22.1,
       "homeRank": 20,
-      "homeScore": null,
+      "homeScore": 94.0,
       "homeSpread": -27.5,
       "homeSpreadOdds": -115,
       "lineMove": {
@@ -235,9 +250,9 @@
       },
       "offGap": 58.79,
       "pick": "Ole Miss Rebels",
-      "pickCover": null,
+      "pickCover": true,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": 86.96,
       "skipReason": null,
       "skipped": false,
       "statLines": [
@@ -245,7 +260,14 @@
         "AdjOE/AdjDE: Youngstown State 101.2/108.4 (ranks 274/200 of 365) vs Ole Miss 115.1/93.0 (ranks 60/7) \u2014 offense pctile gap 58.8",
         "Records: Youngstown State 6-5, Ole Miss 9-1 (AP No. 20)"
       ],
-      "time": "7:00 PM ET"
+      "time": "7:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "1-2",
@@ -271,7 +293,7 @@
       "awayMoneyline": 3300,
       "awayPDpg": -17.3,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 35.0,
       "awaySpread": 34.5,
       "awaySpreadOdds": -109,
       "confidence": "solid",
@@ -283,7 +305,7 @@
       "homeMoneyline": -10000,
       "homePDpg": 18.7,
       "homeRank": 17,
-      "homeScore": null,
+      "homeScore": 79.0,
       "homeSpread": -34.5,
       "homeSpreadOdds": -111,
       "lineMove": {
@@ -300,9 +322,9 @@
       },
       "offGap": 79.4,
       "pick": "Texas Tech Red Raiders",
-      "pickCover": null,
+      "pickCover": true,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": 90.09,
       "skipReason": null,
       "skipped": false,
       "statLines": [
@@ -311,7 +333,14 @@
         "Records: Incarnate Word 1-10, Texas Tech 8-2 (AP No. 17)",
         "Texas Tech's J.T. Toppin (2025 Big 12 Player of the Year) is still out rehabbing a torn ACL, no return timeline (expected back at some point this season)"
       ],
-      "time": "7:30 PM ET"
+      "time": "7:30 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "1-2",
