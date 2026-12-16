@@ -462,9 +462,9 @@
       "awaySpreadOdds": -108,
       "confidence": "lean",
       "correct": null,
-      "gameTotal": 214.5,
-      "gameTotalOverOdds": -108,
-      "gameTotalUnderOdds": -112,
+      "gameTotal": 213.5,
+      "gameTotalOverOdds": -111,
+      "gameTotalUnderOdds": -109,
       "home": "Detroit Pistons",
       "homeMoneyline": -203,
       "homeNetRtg": 4.4,
@@ -480,11 +480,11 @@
           "4701232": "out"
         },
         "home": {
-          "4395702": "day-to-day",
+          "4395702": "out",
           "4278562": "out",
           "2596112": "out",
-          "4433621": "out",
-          "4432166": "out"
+          "4432166": "out",
+          "2990962": "out"
         }
       },
       "lineMove": {
@@ -494,16 +494,16 @@
         ],
         "total": [
           216.5,
-          214.5
+          213.5
         ],
         "ml": {
           "home": [
             -192.0,
-            -202.0
+            -204.0
           ],
           "away": [
             160.0,
-            168.0
+            170.0
           ]
         },
         "public": {
@@ -511,7 +511,7 @@
           "moneyHome": 48,
           "rlm": null
         },
-        "checked": "2026-12-16T22:36:34+00:00"
+        "checked": "2026-12-16T23:22:19+00:00"
       },
       "netRtgGap": 44.8,
       "pick": "Detroit Pistons",
@@ -521,7 +521,7 @@
       "skipReason": null,
       "skipped": false,
       "starterOut": {
-        "checked": "2026-12-16T19:03:00+00:00",
+        "checked": "2026-12-16T23:22:18+00:00",
         "line": {
           "open": -5.5,
           "now": -5.5
@@ -587,88 +587,10 @@
         ],
         "home": [
           {
-            "player": "Cade Cunningham",
-            "pos": "PG",
-            "status": "Out",
-            "out": true,
-            "lastGame": false,
-            "missed": 9,
-            "avg": [
-              15,
-              34.9,
-              24.2,
-              5.1,
-              8.3,
-              1.9
-            ],
-            "gainers": [
-              {
-                "player": "Isaiah Joe",
-                "pos": "SG",
-                "with": [
-                  5,
-                  17.0,
-                  10.0,
-                  1.6,
-                  1.2,
-                  1.4
-                ],
-                "without": [
-                  10,
-                  30.3,
-                  16.3,
-                  3.0,
-                  3.9,
-                  3.6
-                ]
-              },
-              {
-                "player": "Elijah Harkless",
-                "pos": "PG",
-                "with": [
-                  3,
-                  3.0,
-                  0.7,
-                  0.3,
-                  0.3,
-                  0.0
-                ],
-                "without": [
-                  7,
-                  15.7,
-                  5.1,
-                  2.0,
-                  4.1,
-                  0.9
-                ]
-              },
-              {
-                "player": "Ebuka Okorie",
-                "pos": "SG",
-                "with": [
-                  5,
-                  4.2,
-                  2.2,
-                  0.4,
-                  0.6,
-                  0.0
-                ],
-                "without": [
-                  3,
-                  16.7,
-                  9.3,
-                  0.7,
-                  1.0,
-                  0.0
-                ]
-              }
-            ]
-          },
-          {
             "player": "Isaiah Joe",
             "pos": "SG",
-            "status": "Day-To-Day",
-            "out": false,
+            "status": "Out",
+            "out": true,
             "lastGame": true,
             "missed": 0,
             "avg": [
@@ -741,6 +663,84 @@
                 ]
               }
             ]
+          },
+          {
+            "player": "Cade Cunningham",
+            "pos": "PG",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 9,
+            "avg": [
+              15,
+              34.9,
+              24.2,
+              5.1,
+              8.3,
+              1.9
+            ],
+            "gainers": [
+              {
+                "player": "Elijah Harkless",
+                "pos": "PG",
+                "with": [
+                  3,
+                  3.0,
+                  0.7,
+                  0.3,
+                  0.3,
+                  0.0
+                ],
+                "without": [
+                  7,
+                  15.7,
+                  5.1,
+                  2.0,
+                  4.1,
+                  0.9
+                ]
+              },
+              {
+                "player": "Ebuka Okorie",
+                "pos": "SG",
+                "with": [
+                  5,
+                  4.2,
+                  2.2,
+                  0.4,
+                  0.6,
+                  0.0
+                ],
+                "without": [
+                  3,
+                  16.7,
+                  9.3,
+                  0.7,
+                  1.0,
+                  0.0
+                ]
+              },
+              {
+                "player": "Daniss Jenkins",
+                "pos": "SG",
+                "with": [
+                  15,
+                  30.1,
+                  13.9,
+                  3.8,
+                  4.1,
+                  2.1
+                ],
+                "without": [
+                  10,
+                  33.4,
+                  16.8,
+                  2.8,
+                  4.8,
+                  2.8
+                ]
+              }
+            ]
           }
         ]
       },
@@ -752,10 +752,10 @@
       "statsLine": {
         "homeSpread": -5.5,
         "awaySpread": 5.5,
-        "homeSpreadOdds": -107,
-        "awaySpreadOdds": -113,
-        "homeMoneyline": -202,
-        "awayMoneyline": 168
+        "homeSpreadOdds": -105,
+        "awaySpreadOdds": -115,
+        "homeMoneyline": -204,
+        "awayMoneyline": 170
       },
       "statsSpread": -5.5,
       "storylines": [
@@ -775,18 +775,18 @@
         }
       ],
       "time": "7:00 PM ET",
-      "totalsLine": 214.5,
+      "totalsLine": 213.5,
       "liveLine": {
         "awaySpread": 5.5,
         "homeSpread": -5.5,
-        "awaySpreadOdds": -113,
-        "homeSpreadOdds": -107,
-        "awayMoneyline": 168,
-        "homeMoneyline": -202,
-        "total": 214.5,
-        "overOdds": -108,
-        "underOdds": -112,
-        "at": "2026-12-16T22:34:04+00:00"
+        "awaySpreadOdds": -115,
+        "homeSpreadOdds": -105,
+        "awayMoneyline": 170,
+        "homeMoneyline": -204,
+        "total": 213.5,
+        "overOdds": -111,
+        "underOdds": -109,
+        "at": "2026-12-16T23:22:19+00:00"
       }
     },
     {
@@ -830,15 +830,15 @@
       "homeSpreadOdds": -110,
       "injuries": {
         "away": {
+          "4066436": "day-to-day",
           "3975": "out",
           "6589": "day-to-day",
           "4432171": "out",
-          "6430": "out",
-          "3102531": "out"
+          "6430": "out"
         },
         "home": {
-          "5157066": "out",
           "4396993": "day-to-day",
+          "5157066": "out",
           "4592829": "out",
           "4433076": "out"
         }
@@ -877,7 +877,7 @@
       "skipReason": "netrtg-gap",
       "skipped": true,
       "starterOut": {
-        "checked": "2026-12-16T22:36:34+00:00",
+        "checked": "2026-12-16T23:22:18+00:00",
         "line": {
           "open": -1.5,
           "now": -6.5
@@ -1035,6 +1035,84 @@
                   3.8,
                   4.0,
                   3.2
+                ]
+              }
+            ]
+          },
+          {
+            "player": "De'Anthony Melton",
+            "pos": "SG",
+            "status": "Day-To-Day",
+            "out": false,
+            "lastGame": true,
+            "missed": 0,
+            "avg": [
+              24,
+              23.2,
+              10.0,
+              3.8,
+              3.2,
+              2.2
+            ],
+            "gainers": [
+              {
+                "player": "Georges Niang",
+                "pos": "SF",
+                "with": [
+                  24,
+                  18.2,
+                  6.5,
+                  2.6,
+                  1.2,
+                  1.2
+                ],
+                "without": [
+                  1,
+                  24.0,
+                  9.0,
+                  3.0,
+                  4.0,
+                  1.0
+                ]
+              },
+              {
+                "player": "Gui Santos",
+                "pos": "SF",
+                "with": [
+                  21,
+                  19.6,
+                  7.6,
+                  3.9,
+                  1.9,
+                  0.7
+                ],
+                "without": [
+                  1,
+                  24.0,
+                  16.0,
+                  1.0,
+                  6.0,
+                  4.0
+                ]
+              },
+              {
+                "player": "Brandon Williams",
+                "pos": "SG",
+                "with": [
+                  17,
+                  15.5,
+                  10.9,
+                  2.0,
+                  2.1,
+                  0.8
+                ],
+                "without": [
+                  1,
+                  18.0,
+                  12.0,
+                  3.0,
+                  2.0,
+                  1.0
                 ]
               }
             ]
@@ -1763,9 +1841,9 @@
       "awaySpreadOdds": -114,
       "confidence": "solid",
       "correct": null,
-      "gameTotal": 217.5,
-      "gameTotalOverOdds": -114,
-      "gameTotalUnderOdds": -106,
+      "gameTotal": 218.5,
+      "gameTotalOverOdds": -109,
+      "gameTotalUnderOdds": -111,
       "home": "Toronto Raptors",
       "homeMoneyline": 104,
       "homeNetRtg": 0.7,
@@ -1791,20 +1869,20 @@
       "lineMove": {
         "spread": [
           1.5,
-          -4.5
+          -1.5
         ],
         "total": [
           219.5,
-          217.5
+          218.5
         ],
         "ml": {
           "home": [
             104.0,
-            -173.0
+            -110.0
           ],
           "away": [
             -123.0,
-            145.0
+            -107.0
           ]
         },
         "public": {
@@ -1812,7 +1890,7 @@
           "moneyHome": 40,
           "rlm": null
         },
-        "checked": "2026-12-16T22:51:48+00:00"
+        "checked": "2026-12-16T23:22:19+00:00"
       },
       "netRtgGap": 41.4,
       "pick": "San Antonio Spurs",
@@ -1822,10 +1900,10 @@
       "skipReason": null,
       "skipped": false,
       "starterOut": {
-        "checked": "2026-12-16T21:35:22+00:00",
+        "checked": "2026-12-16T23:22:18+00:00",
         "line": {
           "open": 1.5,
-          "now": -4.5
+          "now": -1.5
         },
         "away": [
           {
@@ -1993,14 +2071,14 @@
         "Injuries: Spurs missing Fox/K. Johnson/Quaintance (Harper, Kornet day-to-day; Castle not listed) vs Raptors missing Kawhi Leonard/Jackson-Davis (Murray-Boyles day-to-day)."
       ],
       "statsLine": {
-        "homeSpread": -4.5,
-        "awaySpread": 4.5,
-        "homeSpreadOdds": -106,
-        "awaySpreadOdds": -114,
-        "homeMoneyline": -173,
-        "awayMoneyline": 145
+        "homeSpread": -1.5,
+        "awaySpread": 1.5,
+        "homeSpreadOdds": -101,
+        "awaySpreadOdds": -120,
+        "homeMoneyline": -110,
+        "awayMoneyline": -107
       },
-      "statsSpread": -4.5,
+      "statsSpread": -1.5,
       "storylines": [
         {
           "against": false,
@@ -2018,19 +2096,29 @@
         }
       ],
       "time": "7:30 PM ET",
-      "totalsLine": 217.5,
+      "totalsLine": 218.5,
       "liveLine": {
-        "awaySpread": 4.5,
-        "homeSpread": -4.5,
-        "awaySpreadOdds": -114,
-        "homeSpreadOdds": -106,
-        "awayMoneyline": 145,
-        "homeMoneyline": -173,
-        "total": 217.5,
-        "overOdds": -114,
-        "underOdds": -106,
-        "at": "2026-12-16T22:34:04+00:00"
-      }
+        "awaySpread": 1.5,
+        "homeSpread": -1.5,
+        "awaySpreadOdds": -120,
+        "homeSpreadOdds": -101,
+        "awayMoneyline": -107,
+        "homeMoneyline": -110,
+        "total": 218.5,
+        "overOdds": -109,
+        "underOdds": -111,
+        "at": "2026-12-16T23:22:19+00:00"
+      },
+      "statsFavors": "San Antonio Spurs",
+      "statsRules": [
+        {
+          "rule": 65,
+          "name": "Near pick'em (spread within 2.5): back the team facing an opponent that plays 60+ more minutes a game of players 6'4\" and under (on trial)",
+          "backtest": "70.2% ATS, 85-36 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay, spread within 2.5); unseen 2018-19 + 2021-22: 37-17; 2024-now 27-8; spreads of 3-3.5 (34-32) left out",
+          "detail": "Backing San Antonio Spurs: Toronto Raptors has given 108 minutes a game to players 6'4\" and under over its last five, 74 more than San Antonio Spurs (34), and the spread is +1.5 -- 70.2% ATS, 85-36 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay, spread within 2.5); unseen 2018-19 + 2021-22: 37-17; 2024-now 27-8; spreads of 3-3.5 (34-32) left out."
+        }
+      ],
+      "statsCheck": "Rule 65: Backing San Antonio Spurs: Toronto Raptors has given 108 minutes a game to players 6'4\" and under over its last five, 74 more than San Antonio Spurs (34), and the spread is +1.5 -- 70.2% ATS, 85-36 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay, spread within 2.5); unseen 2018-19 + 2021-22: 37-17; 2024-now 27-8; spreads of 3-3.5 (34-32) left out."
     },
     {
       "altCategoryTally": "2-1",
@@ -2060,9 +2148,9 @@
       "awaySpreadOdds": -110,
       "confidence": null,
       "correct": null,
-      "gameTotal": 237.5,
-      "gameTotalOverOdds": -107,
-      "gameTotalUnderOdds": -113,
+      "gameTotal": 236.5,
+      "gameTotalOverOdds": -114,
+      "gameTotalUnderOdds": -106,
       "home": "Chicago Bulls",
       "homeMoneyline": -114,
       "homeNetRtg": -5.2,
@@ -2082,20 +2170,20 @@
       "lineMove": {
         "spread": [
           -1.5,
-          -1.5
+          1.5
         ],
         "total": [
           236.5,
-          237.5
+          236.5
         ],
         "ml": {
           "home": [
             -116.0,
-            -108.0
+            -109.0
           ],
           "away": [
             -102.0,
-            -110.0
+            -109.0
           ]
         },
         "public": {
@@ -2103,7 +2191,7 @@
           "moneyHome": 54,
           "rlm": null
         },
-        "checked": "2026-12-16T23:06:55+00:00"
+        "checked": "2026-12-16T23:22:19+00:00"
       },
       "netRtgGap": 3.5,
       "pick": null,
@@ -2113,10 +2201,10 @@
       "skipReason": "netrtg-gap",
       "skipped": true,
       "starterOut": {
-        "checked": "2026-12-16T22:36:34+00:00",
+        "checked": "2026-12-16T23:22:18+00:00",
         "line": {
           "open": -1.5,
-          "now": -1.5
+          "now": 1.5
         },
         "away": [
           {
@@ -2342,38 +2430,54 @@
         "Injuries: Utah missing Peterson/Green vs Chicago missing Miller/Wilson \u2014 no clear star-out on either side."
       ],
       "statsLine": {
-        "homeSpread": -1.5,
-        "awaySpread": 1.5,
-        "homeSpreadOdds": 100,
-        "awaySpreadOdds": -121,
-        "homeMoneyline": -108,
-        "awayMoneyline": -110
+        "homeSpread": 1.5,
+        "awaySpread": -1.5,
+        "homeSpreadOdds": -121,
+        "awaySpreadOdds": 100,
+        "homeMoneyline": -109,
+        "awayMoneyline": -109
       },
-      "statsSpread": -1.5,
+      "statsSpread": 1.5,
       "time": "8:00 PM ET",
-      "totalsCheck": "Rule 22: Spread Chicago Bulls -1.5 (2 or less); the total 237.5 is 7.1 above the 230.4 the two teams' season scoring averages give; Utah Jazz's last five went over by 11.9 a game.",
+      "totalsCheck": "Rule 22: Spread Chicago Bulls +1.5 (2 or less); the total 236.5 is 6.1 above the 230.4 the two teams' season scoring averages give; Utah Jazz's last five went over by 11.9 a game.",
       "totalsFavors": "Under",
-      "totalsLine": 237.5,
+      "totalsLine": 236.5,
       "totalsRules": [
         {
           "rule": 22,
-          "detail": "Spread Chicago Bulls -1.5 (2 or less); the total 237.5 is 7.1 above the 230.4 the two teams' season scoring averages give; Utah Jazz's last five went over by 11.9 a game.",
+          "detail": "Spread Chicago Bulls +1.5 (2 or less); the total 236.5 is 6.1 above the 230.4 the two teams' season scoring averages give; Utah Jazz's last five went over by 11.9 a game.",
           "name": "Under in a near pick'em (spread 2 or less) when the total is 3+ above the teams' season scoring averages and a team's last five went over by 6+ a game (on trial, below the 61% bar in the 2026-12-06 audit)",
           "backtest": "57.7% unders, 97-71 (2018-19 and 2021-22 to 2025-26; audit 2026-12-06 replay, below the 61% bar; claimed 108-66 when found); unseen 2018-19 + 2021-22: 44-37; 2024-25 to 2026-27 so far 14-15"
         }
       ],
       "liveLine": {
-        "awaySpread": 1.5,
-        "homeSpread": -1.5,
-        "awaySpreadOdds": -121,
-        "homeSpreadOdds": 100,
-        "awayMoneyline": -110,
-        "homeMoneyline": -108,
-        "total": 237.5,
-        "overOdds": -107,
-        "underOdds": -113,
-        "at": "2026-12-16T23:06:55+00:00"
-      }
+        "awaySpread": -1.5,
+        "homeSpread": 1.5,
+        "awaySpreadOdds": 100,
+        "homeSpreadOdds": -121,
+        "awayMoneyline": -109,
+        "homeMoneyline": -109,
+        "total": 236.5,
+        "overOdds": -114,
+        "underOdds": -106,
+        "at": "2026-12-16T23:22:19+00:00"
+      },
+      "storylines": [
+        {
+          "weight": 0.5,
+          "live": "12-3",
+          "key": "prodigal",
+          "name": "The prodigal star",
+          "team": "Chicago Bulls",
+          "says": "back",
+          "fact": "Chicago Bulls' top scorer Norman Powell (21.3 a game) returned last game after missing the one before; Chicago Bulls is a +1.5 underdog.",
+          "record": "197-205",
+          "pct": 49.0,
+          "leans": "Utah Jazz",
+          "leanPct": 51.0,
+          "against": true
+        }
+      ]
     },
     {
       "altCategoryTally": "3-1",
@@ -2435,11 +2539,11 @@
         "ml": {
           "home": [
             106.0,
-            -102.0
+            101.0
           ],
           "away": [
             -126.0,
-            -116.0
+            -120.0
           ]
         },
         "public": {
@@ -2447,7 +2551,7 @@
           "moneyHome": 26,
           "rlm": null
         },
-        "checked": "2026-12-16T22:46:39+00:00"
+        "checked": "2026-12-16T23:22:19+00:00"
       },
       "netRtgGap": 20.7,
       "pick": null,
@@ -2632,10 +2736,10 @@
       "statsLine": {
         "homeSpread": 1.5,
         "awaySpread": -1.5,
-        "homeSpreadOdds": -111,
-        "awaySpreadOdds": -108,
-        "homeMoneyline": -102,
-        "awayMoneyline": -116
+        "homeSpreadOdds": -108,
+        "awaySpreadOdds": -112,
+        "homeMoneyline": 101,
+        "awayMoneyline": -120
       },
       "statsRules": [
         {
@@ -2667,14 +2771,14 @@
       "liveLine": {
         "awaySpread": -1.5,
         "homeSpread": 1.5,
-        "awaySpreadOdds": -108,
-        "homeSpreadOdds": -111,
-        "awayMoneyline": -116,
-        "homeMoneyline": -102,
+        "awaySpreadOdds": -112,
+        "homeSpreadOdds": -108,
+        "awayMoneyline": -120,
+        "homeMoneyline": 101,
         "total": 228.5,
         "overOdds": -113,
         "underOdds": -107,
-        "at": "2026-12-16T22:34:04+00:00"
+        "at": "2026-12-16T23:22:19+00:00"
       }
     },
     {
@@ -2707,8 +2811,8 @@
       "confidence": "solid",
       "correct": null,
       "gameTotal": 225.5,
-      "gameTotalOverOdds": -105,
-      "gameTotalUnderOdds": -115,
+      "gameTotalOverOdds": -107,
+      "gameTotalUnderOdds": -113,
       "home": "New Orleans Pelicans",
       "homeMoneyline": 199,
       "homeNetRtg": -5.4,
@@ -2795,9 +2899,9 @@
         "awayMoneyline": -254,
         "homeMoneyline": 209,
         "total": 225.5,
-        "overOdds": -105,
-        "underOdds": -115,
-        "at": "2026-12-16T23:06:55+00:00"
+        "overOdds": -107,
+        "underOdds": -113,
+        "at": "2026-12-16T23:22:19+00:00"
       }
     },
     {
@@ -2829,8 +2933,8 @@
       "confidence": "solid",
       "correct": null,
       "gameTotal": 224.5,
-      "gameTotalOverOdds": -112,
-      "gameTotalUnderOdds": -108,
+      "gameTotalOverOdds": -113,
+      "gameTotalUnderOdds": -107,
       "home": "Oklahoma City Thunder",
       "homeMoneyline": -840,
       "homeNetRtg": 2.5,
@@ -2853,7 +2957,7 @@
       "lineMove": {
         "spread": [
           -14.5,
-          -14.5
+          -15.5
         ],
         "total": [
           225.5,
@@ -2862,11 +2966,11 @@
         "ml": {
           "home": [
             -970.0,
-            -700.0
+            -790.0
           ],
           "away": [
             640.0,
-            503.0
+            554.0
           ]
         },
         "public": {
@@ -2874,7 +2978,7 @@
           "moneyHome": 50,
           "rlm": null
         },
-        "checked": "2026-12-16T22:46:39+00:00"
+        "checked": "2026-12-16T23:22:19+00:00"
       },
       "netRtgGap": 69,
       "pick": "Oklahoma City Thunder",
@@ -2884,10 +2988,10 @@
       "skipReason": null,
       "skipped": false,
       "starterOut": {
-        "checked": "2026-12-16T21:04:54+00:00",
+        "checked": "2026-12-16T23:22:18+00:00",
         "line": {
           "open": -14.5,
-          "now": -14.5
+          "now": -15.5
         },
         "away": [],
         "home": [
@@ -3113,27 +3217,27 @@
         "Injuries: Oklahoma City missing Jalen Williams/Holmgren/Sorber/Wallace (Hartenstein day-to-day) vs Sacramento missing Simmons (Murray day-to-day)."
       ],
       "statsLine": {
-        "homeSpread": -14.5,
-        "awaySpread": 14.5,
-        "homeSpreadOdds": -109,
-        "awaySpreadOdds": -111,
-        "homeMoneyline": -700,
-        "awayMoneyline": 503
+        "homeSpread": -15.5,
+        "awaySpread": 15.5,
+        "homeSpreadOdds": -108,
+        "awaySpreadOdds": -112,
+        "homeMoneyline": -790,
+        "awayMoneyline": 554
       },
-      "statsSpread": -14.5,
+      "statsSpread": -15.5,
       "time": "8:00 PM ET",
       "totalsLine": 224.5,
       "liveLine": {
-        "awaySpread": 14.5,
-        "homeSpread": -14.5,
-        "awaySpreadOdds": -111,
-        "homeSpreadOdds": -109,
-        "awayMoneyline": 503,
-        "homeMoneyline": -700,
+        "awaySpread": 15.5,
+        "homeSpread": -15.5,
+        "awaySpreadOdds": -112,
+        "homeSpreadOdds": -108,
+        "awayMoneyline": 554,
+        "homeMoneyline": -790,
         "total": 224.5,
-        "overOdds": -112,
-        "underOdds": -108,
-        "at": "2026-12-16T23:06:55+00:00"
+        "overOdds": -113,
+        "underOdds": -107,
+        "at": "2026-12-16T23:22:19+00:00"
       }
     },
     {
