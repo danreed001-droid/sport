@@ -34,11 +34,11 @@
       "awayMoneyline": -194,
       "awayNetRtg": 10.6,
       "awayPDpg": 10.5,
-      "awayScore": null,
+      "awayScore": 117.0,
       "awaySpread": -4.5,
       "awaySpreadOdds": -115,
       "confidence": "solid",
-      "correct": null,
+      "correct": true,
       "gameTotal": 223.5,
       "gameTotalOverOdds": -112,
       "gameTotalUnderOdds": -108,
@@ -46,7 +46,7 @@
       "homeMoneyline": 162,
       "homeNetRtg": -3.3,
       "homePDpg": -3,
-      "homeScore": null,
+      "homeScore": 113.0,
       "homeSpread": 4.5,
       "homeSpreadOdds": -105,
       "injuries": {
@@ -89,9 +89,9 @@
       },
       "netRtgGap": 68.97,
       "pick": "San Antonio Spurs",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": false,
+      "pickReturn": 51.55,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -298,11 +298,29 @@
           "pct": 60.3,
           "leans": "Cleveland Cavaliers",
           "leanPct": 60.3,
-          "against": false
+          "against": false,
+          "result": "miss"
         }
       ],
       "time": "8:00 PM ET",
-      "totalsLine": 223.5
+      "totalsLine": 223.5,
+      "statsCorrect": false,
+      "statsReturn": -100.0,
+      "statsCover": false,
+      "statsSpreadReturn": -100.0,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickCover",
+        "pickReturn",
+        "pickSpreadReturn",
+        "statsCorrect",
+        "statsCover",
+        "statsReturn",
+        "statsSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "3-2",

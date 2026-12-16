@@ -2,7 +2,7 @@
   "date": "2026-12-15",
   "weekday": "Tuesday",
   "sport": "ncaab",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-15T16:30:00Z",
   "auditChanges": [
     "Campbell @ Duke: Campbell AdjOE rank 117\u2192119, off-gap 24.2\u219224.7; still an off-gap skip.",
@@ -75,12 +75,7 @@
         "AdjOE/AdjDE: Campbell 110.0/113.9 (ranks 119/324 of 365) vs Duke 118.7/90.4 (ranks 29/1) \u2014 offense pctile gap 24.7",
         "Records: Campbell 5-6, Duke 8-2 (AP No. 6)"
       ],
-      "time": "7:00 PM ET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "time": "7:00 PM ET"
     },
     {
       "altCategoryTally": "0-2",
@@ -179,15 +174,7 @@
           "result": "miss"
         }
       ],
-      "time": "7:00 PM ET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickCover",
-        "pickSpreadReturn"
-      ]
+      "time": "7:00 PM ET"
     },
     {
       "altCategoryTally": "0-2",
@@ -260,14 +247,7 @@
         "AdjOE/AdjDE: Youngstown State 101.2/108.4 (ranks 274/200 of 365) vs Ole Miss 115.1/93.0 (ranks 60/7) \u2014 offense pctile gap 58.8",
         "Records: Youngstown State 6-5, Ole Miss 9-1 (AP No. 20)"
       ],
-      "time": "7:00 PM ET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "pickCover",
-        "pickSpreadReturn"
-      ]
+      "time": "7:00 PM ET"
     },
     {
       "altCategoryTally": "1-2",
@@ -333,14 +313,7 @@
         "Records: Incarnate Word 1-10, Texas Tech 8-2 (AP No. 17)",
         "Texas Tech's J.T. Toppin (2025 Big 12 Player of the Year) is still out rehabbing a torn ACL, no return timeline (expected back at some point this season)"
       ],
-      "time": "7:30 PM ET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "pickCover",
-        "pickSpreadReturn"
-      ]
+      "time": "7:30 PM ET"
     },
     {
       "altCategoryTally": "1-2",
@@ -366,11 +339,11 @@
       "awayMoneyline": null,
       "awayPDpg": -13.3,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 57.0,
       "awaySpread": 33.5,
       "awaySpreadOdds": -105,
       "confidence": "solid",
-      "correct": null,
+      "correct": true,
       "gameTotal": 172.5,
       "gameTotalOverOdds": -108,
       "gameTotalUnderOdds": -112,
@@ -378,7 +351,7 @@
       "homeMoneyline": null,
       "homePDpg": 17.1,
       "homeRank": 24,
-      "homeScore": null,
+      "homeScore": 106.0,
       "homeSpread": -33.5,
       "homeSpreadOdds": -115,
       "lineMove": {
@@ -395,9 +368,9 @@
       },
       "offGap": 70.05,
       "pick": "BYU Cougars",
-      "pickCover": null,
+      "pickCover": true,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": 86.96,
       "skipReason": null,
       "skipped": false,
       "statLines": [
@@ -420,10 +393,12 @@
           "says": "fade",
           "team": "Weber State Wildcats",
           "unit": "ATS",
-          "weight": 0.5
+          "weight": 0.5,
+          "result": "hit"
         }
       ],
       "time": "9:00 PM ET"
     }
-  ]
+  ],
+  "scoredAt": "2026-12-16T04:34:22.115380+00:00"
 }
