@@ -41,7 +41,7 @@ SLATE_FIELDS = [
     "competition", "awayMoneyline", "homeMoneyline", "drawMoneyline", "awaySpread", "homeSpread", "awaySpreadOdds", "homeSpreadOdds",
     "awayScore", "homeScore", "manualFields",
     "totalsLine", "totalsFavors", "totalsCheck", "totalsRules", "statsWatch", "statsLine", "totalsWatch",
-    "gameTotal", "gameTotalOverOdds", "gameTotalUnderOdds", "storylines", "starterOut", "lineMove", "injuries", "probables",
+    "gameTotal", "gameTotalOverOdds", "gameTotalUnderOdds", "storylines", "starterOut", "lineMove", "liveLine", "injuries", "probables",
 ]
 
 

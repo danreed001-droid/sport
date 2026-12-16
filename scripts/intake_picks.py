@@ -15,6 +15,7 @@ from datetime import datetime, timezone
 sys.path.insert(0, os.path.dirname(__file__))
 from lib import sports, store  # noqa: E402
 from lib.altlines import MAX_STEP, alt_price  # noqa: E402
+from lib import live_line  # noqa: E402
 from lib.picks import UNIT_MAX, UNIT_MIN, clean_units, game_id, game_total_line, is_final, line_for, stake, team_for  # noqa: E402
 from lib.results import start_et  # noqa: E402
 
@@ -122,6 +123,60 @@ def _started(date_str, g):
     return start is not None and datetime.now(timezone.utc) >= start
 
 
+SPREAD_FIELDS = ("awaySpread", "homeSpread", "awaySpreadOdds", "homeSpreadOdds",
+                 "awayMoneyline", "homeMoneyline", "drawMoneyline")
+
+
+def priced_game(sport, date_str, g, cache):
+    """(game with the latest line in the slate's fields, where it came from, when).
+
+    Your pick is locked at the line as it stands when you submit (2026-12-16, the
+    user's ask): a fresh read of ESPN's pickcenter (DraftKings) for a game that
+    hasn't started, else the game's saved `liveLine` (line_moves.py, hourly; NBA
+    every 15 minutes; frozen at the last pre-game look, about the close), else NBA's
+    statsLine, else the slate's own line (written by the morning Routine and never
+    moved). Field by field, so a missing moneyline still comes from the slate."""
+    key = (sport, g.get("away"), g.get("home"), g.get("time"))
+    if key in cache:
+        return cache[key]
+    src, at, line = "slate", None, {}
+    fresh = None
+    if os.environ.get("INTAKE_NO_FETCH") != "1":
+        if "session" not in cache:
+            try:
+                from lib import espn
+                cache["session"] = espn.make_session()
+            except Exception:  # noqa: BLE001
+                cache["session"] = None
+        if cache["session"] is not None:
+            try:
+                fresh = live_line.fetch(cache["session"], sport, date_str, g)
+            except Exception:  # noqa: BLE001
+                fresh = None
+    if fresh:
+        src, line = "live", fresh
+    elif g.get("liveLine"):
+        src, line = "saved", g["liveLine"]
+    elif g.get("statsLine"):
+        src, line = "saved", g["statsLine"]
+    at = line.get("at") if isinstance(line, dict) else None
+    view = dict(g)
+    for k in SPREAD_FIELDS:
+        if line.get(k) is not None:
+            view[k] = line[k]
+    if line.get("total") is not None:
+        view["gameTotal"] = line["total"]
+        view["gameTotalOverOdds"] = line.get("overOdds")
+        view["gameTotalUnderOdds"] = line.get("underOdds")
+    cache[key] = (view, src, at)
+    return cache[key]
+
+
+def _base(bases, gid, fallback):
+    b = bases.get(gid) if isinstance(bases, dict) else None
+    return b if isinstance(b, (int, float)) and not isinstance(b, bool) else fallback
+
+
 def process(issue):
     m = BLOCK.search(issue.get("body") or "")
     if not m:
@@ -140,6 +195,11 @@ def process(issue):
     reasons = payload.get("reasons") if isinstance(payload.get("reasons"), dict) else {}
     total_reasons = payload.get("totalReasons") if isinstance(payload.get("totalReasons"), dict) else {}
     total_alts = payload.get("totalAlts") or {}  # game id -> your alternate total
+    # game id -> the line the page showed when you set the alternate: the alternate
+    # is kept as that many points off the line now (the line may have moved since)
+    bases = payload.get("bases") if isinstance(payload.get("bases"), dict) else {}
+    total_bases = payload.get("totalBases") if isinstance(payload.get("totalBases"), dict) else {}
+    lines_cache = {}
     # game id -> your stake in units (1 unit = $100); a pick not listed keeps the
     # stake it had (a new pick: 1). Props carry their own "units".
     units_in = payload.get("units") if isinstance(payload.get("units"), dict) else {}
@@ -203,14 +263,32 @@ def process(issue):
             if current["picks"].pop(gid, None):
                 cleared.append(label)
             continue
-        ln = line_for(g, side)
-        entry = {
-            "sport": sport, "away": g["away"], "home": g["home"], "time": g.get("time"),
-            "side": side, "team": team_for(g, side), "spread": ln["spread"], "spreadOdds": ln["spreadOdds"],
-            "moneyline": ln["moneyline"], "submittedAt": now, "issue": issue.get("number"),
-        }
+        old = current["picks"].get(gid) or {}
         alt = alts.get(gid)
+        if old.get("side") == side and "spread" in old and (alt is None or alt == old.get("spread")):
+            # the same pick sent again: it keeps the line it was locked at
+            entry = dict(old)
+            entry.pop("reason", None)
+            entry.pop("units", None)
+            alt = None
+        else:
+            pg, src, at = priced_game(sport, date_str, g, lines_cache)
+            ln = line_for(pg, side)
+            entry = {
+                "sport": sport, "away": g["away"], "home": g["home"], "time": g.get("time"),
+                "side": side, "team": team_for(g, side), "spread": ln["spread"], "spreadOdds": ln["spreadOdds"],
+                "moneyline": ln["moneyline"], "submittedAt": now, "issue": issue.get("number"), "lineFrom": src,
+            }
+            if at:
+                entry["lineAt"] = at
+            if src != "slate" and line_for(g, side)["spread"] != ln["spread"]:
+                entry["slateSpread"] = line_for(g, side)["spread"]
         if alt is not None and side in ("away", "home"):
+            # the alternate as points off the line the page showed, applied to the line now
+            if isinstance(alt, (int, float)) and ln["spread"] is not None:
+                shown = _base(bases, gid, line_for(g, side)["spread"])
+                if isinstance(shown, (int, float)):
+                    alt = ln["spread"] + (alt - shown)
             ok = isinstance(alt, (int, float)) and ln["spread"] is not None and float(alt * 2).is_integer() \
                 and abs(alt - ln["spread"]) <= MAX_STEP
             price = alt_price(sport, "spread", ln["spread"], ln["spreadOdds"], alt) if ok else None
@@ -228,6 +306,8 @@ def process(issue):
         current["picks"][gid] = entry
         spread = entry["spread"]
         alt_note = f" (alternate line, est. {entry['spreadOdds']:+g})" if entry.get("alt") else ""
+        if entry.get("slateSpread") is not None and not entry.get("alt"):
+            alt_note += f" (line now; the slate had {entry['slateSpread']:+g})"
         saved.append(f"{team_for(g, side)} {'' if spread is None else ('+' if spread > 0 else '') + f'{spread:g}'}{alt_note}{_utext(u)} ({label})".replace("  ", " "))
 
     # Over/under picks: locked at the slate's line (and its odds) when submitted.
@@ -247,15 +327,31 @@ def process(issue):
             if current["totals"].pop(gid, None):
                 cleared.append(f"{label} total")
             continue
-        line, over_odds, under_odds = game_total_line(g)
-        if line is None:
-            rejected.append(f"{label} — no over/under line on the slate yet")
-            continue
-        odds = over_odds if ou == "over" else under_odds
-        tentry = {"sport": sport, "away": g["away"], "home": g["home"], "time": g.get("time"),
-                  "side": ou, "line": line, "odds": odds, "submittedAt": now, "issue": issue.get("number")}
+        told = current["totals"].get(gid) or {}
         talt = total_alts.get(gid)
+        if told.get("side") == ou and "line" in told and (talt is None or talt == told.get("line")):
+            tentry = dict(told)       # the same over/under sent again keeps its line
+            tentry.pop("reason", None)
+            tentry.pop("units", None)
+            line, odds = tentry.get("posted", {}).get("line", tentry["line"]), tentry.get("posted", {}).get("odds", tentry["odds"])
+            talt = None
+        else:
+            pg, src, at = priced_game(sport, date_str, g, lines_cache)
+            line, over_odds, under_odds = game_total_line(pg)
+            if line is None:
+                rejected.append(f"{label} — no over/under line on the slate yet")
+                continue
+            odds = over_odds if ou == "over" else under_odds
+            tentry = {"sport": sport, "away": g["away"], "home": g["home"], "time": g.get("time"),
+                      "side": ou, "line": line, "odds": odds, "submittedAt": now, "issue": issue.get("number"),
+                      "lineFrom": src}
+            if at:
+                tentry["lineAt"] = at
         if talt is not None:
+            if isinstance(talt, (int, float)):
+                shown = _base(total_bases, gid, game_total_line(g)[0])
+                if isinstance(shown, (int, float)):
+                    talt = line + (talt - shown)
             ok = isinstance(talt, (int, float)) and float(talt * 2).is_integer() and abs(talt - line) <= MAX_STEP
             price = alt_price(sport, ou, line, odds, talt) if ok else None
             if price is None:

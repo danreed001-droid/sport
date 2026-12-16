@@ -2118,6 +2118,22 @@ kept out of the ATS/moneyline figures.
 Your picks are graded at the line you took, never the slate's current one:
 `lib/picks.mine_view` puts the spread, its odds and the moneyline saved with
 the pick in place of the slate's (the dashboard, pick log and the card).
+Latest line (2026-12-16, the user's ask: "the line for your pick should be the latest...
+looks like they don't update"): a slate's spread and moneylines are written once by the morning
+Routine and never move (12-16 Spurs @ Raptors: slate Spurs -1.5, market +4.5 by evening), and picks
+were locked at them. Now `line_moves.py` also writes `liveLine` on each game not yet started
+(`lib/live_line.from_pickcenter`: ESPN pickcenter / DraftKings in the slate's field names, awaySpread
+... drawMoneyline, total, overOdds, underOdds, `at` = last change; repo-owned in sync_ledger.py,
+passed through build_site.py; frozen at the last pre-game look). `intake_picks.py` locks a new pick
+or over/under at a fresh read when you submit (`priced_game`: `live_line.fetch`, else `liveLine`,
+else NBA `statsLine`, else the slate's; field by field) and saves `lineFrom` (live / saved / slate),
+`lineAt` and `slateSpread` when it differs; the same pick sent again keeps the line it was locked
+at. An alternate line is kept as that many points off the line the page showed (`bases` /
+`totalBases` in the payload; no base = the slate's spread / gameTotal) and applied to the line now.
+The page (`lineG` / `liveOn` in site/index.html) shows the line now on the pick buttons, alternate
+stepper, totals and the card header (the slate's line under it, "slate -1.5", when they differ), with
+a note under the pick when it has moved. The models are still graded at the slate's line. Picks made
+before 2026-12-16 keep their slate lines.
 Alternate lines: a picked side or total gets a − / + stepper (half points, up
 to 10 either way, not soccer) with an estimated price. `lib/altlines.alt_price`
 estimates it from the posted line and price (normal margin/total model with

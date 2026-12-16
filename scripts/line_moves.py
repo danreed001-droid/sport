@@ -11,6 +11,11 @@ Writes `lineMove` on each game (repo-owned in sync_ledger.py):
    "public": {"betsHome": %, "moneyHome": %, "rlm": team or None} (NBA)}
 Left as it was once the game starts, so a finished game keeps its last
 pre-game numbers (about the close). Context only, never a pick.
+
+Also writes `liveLine` (2026-12-16, the user's ask: your pick should get the
+latest line): the whole line now in the slate's field names (lib/live_line.py:
+awaySpread, homeSpread, their odds, moneylines, total, over/under odds, "at"),
+which the pick sheet offers and intake_picks.py falls back to.
 Usage: line_moves.py [sport ...]   (default all)
 """
 import json
@@ -21,6 +26,7 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib import espn, props, store  # noqa: E402
+from lib.live_line import from_pickcenter  # noqa: E402
 from lib.picks import is_final  # noqa: E402
 from score_slate import _same_team  # noqa: E402
 
@@ -101,6 +107,12 @@ def run(sport, session):
                 pub = market_row(date_str, g)
                 if pub:
                     new["public"] = pub
+            live = from_pickcenter(pc)
+            if live:
+                old_live = {k: v for k, v in (g.get("liveLine") or {}).items() if k != "at"}
+                if old_live != live:
+                    g["liveLine"] = dict(live, at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
+                    dirty = True
             if not new["spread"] and not new["total"] and not new["ml"]:
                 continue
             old = {k: v for k, v in (g.get("lineMove") or {}).items() if k != "checked"}
