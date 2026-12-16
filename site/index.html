@@ -434,6 +434,8 @@ details.tv table{min-width:0;}
 .mu-line{font-family:'IBM Plex Mono',monospace;font-size:12px;text-align:right;white-space:nowrap;display:flex;gap:6px;justify-content:flex-end;}
 .mu-line .sp{background:var(--surface-2);border:1px solid var(--rule);border-radius:6px;padding:2px 7px;font-weight:600;color:var(--ink);}
 .mu-line .ml{color:var(--muted);padding:2px 0;}
+.mu-line:has(.was){flex-wrap:wrap;row-gap:1px;}
+.mu-line .was{color:var(--muted);font-size:10px;flex-basis:100%;text-align:right;order:2;}
 .mu-meta{display:flex;flex-direction:column;align-items:flex-end;gap:5px;}
 .mu-status{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;background:var(--surface-2);border:1px solid var(--rule-2);white-space:nowrap;}
 .mu-status.final{background:var(--ink);color:var(--surface);border-color:var(--ink);}
@@ -848,8 +850,27 @@ footer b{color:var(--ink);}
     return odds === null ? null : Math.max(-2000, Math.min(2000, odds));
   }
   function winsOn100(odds){ return num(odds) ? (odds > 0 ? odds : 10000/Math.abs(odds)) : null; }
-  function slateSpread(g, side){ return side==='away' ? g.awaySpread : side==='home' ? g.homeSpread : null; }
-  function slateSpreadOdds(g, side){ return side==='away' ? g.awaySpreadOdds : side==='home' ? g.homeSpreadOdds : null; }
+  // The line now (2026-12-16, the user's ask: "the line for your pick should be the latest"): a slate's
+  // spread and moneylines are written once by the morning Routine; liveLine (line_moves.py, ESPN
+  // pickcenter / DraftKings, hourly, NBA every 15 minutes) is the market until the game starts. Your
+  // pick buttons, alternate lines and the card's header use it; intake_picks.py reads it again when you
+  // submit. The models are still graded at the slate's line.
+  var LIVE_FIELDS = ['awaySpread','homeSpread','awaySpreadOdds','homeSpreadOdds','awayMoneyline','homeMoneyline','drawMoneyline'];
+  function liveOn(g){ return g && g.liveLine && !g.final && !(num(g.awayScore) && num(g.homeScore)) ? g.liveLine : null; }
+  function lineG(g){
+    var L = liveOn(g); if(!L) return g;
+    var o = Object.assign({}, g); LIVE_FIELDS.forEach(function(k){ if(num(L[k])) o[k] = L[k]; }); return o;
+  }
+  function slateSpread(g, side){ g = lineG(g); return side==='away' ? g.awaySpread : side==='home' ? g.homeSpread : null; }
+  function slateSpreadOdds(g, side){ g = lineG(g); return side==='away' ? g.awaySpreadOdds : side==='home' ? g.homeSpreadOdds : null; }
+  function lineMovedNote(g0, side){
+    var g = lineG(g0), L = liveOn(g0);
+    if(!L || (side !== 'away' && side !== 'home')) return '';
+    var was = side==='away' ? g0.awaySpread : g0.homeSpread, now = side==='away' ? g.awaySpread : g.homeSpread;
+    if(!num(was) || !num(now) || was === now) return '';
+    return '<span class="note">The line has moved since the morning slate: '+esc(g0[side])+' '+sgn(was)+' → <b>'+sgn(now)+'</b>'
+      + ' (DraftKings). A new pick locks at the line when you submit.</span>';
+  }
   function committedPick(id){ return DATA.myPicks[id] || null; }
   function effectiveLine(id, side){
     if(pendingAlt.hasOwnProperty(id)) return pendingAlt[id];
@@ -883,6 +904,16 @@ footer b{color:var(--ink);}
     else { pendingTotAlt[id] = next; pendingTotals[id] = ou; }
     savePending(); renderPickRow(id); renderSubmitBar();
   }
+  // the line each alternate was set against, so intake keeps it that many points off the line at submission
+  function altBases(kind){
+    var out = {}, m = kind === 'side' ? pendingAlt : pendingTotAlt;
+    Object.keys(m).forEach(function(id){
+      if(!GAMES[id]) return;
+      var b = kind === 'side' ? slateSpread(GAMES[id].game, pending[id]) : (gameTotalLine(GAMES[id].game)||{}).t;
+      if(num(b)) out[id] = b;
+    });
+    return out;
+  }
   function altRow(kind, id, line, base, price, isAlt){
     return '<div class="altrow"><span class="lbl">'+(kind==='total'?'Total':'Line')+'</span>'
       + '<button type="button" class="altbtn" data-id="'+esc(id)+'" data-kind="'+kind+'" data-dir="-1" aria-label="Lower line">−</button>'
@@ -896,7 +927,7 @@ footer b{color:var(--ink);}
   // ---- your over/under picks: locked at the slate's line when submitted ----
   function committedTotal(id){ var t = (DATA.myTotals||{})[id]; return t ? t.side : null; }
   function effectiveTotal(id){ return pendingTotals.hasOwnProperty(id) ? (pendingTotals[id]==='none'?null:pendingTotals[id]) : committedTotal(id); }
-  function gameTotalLine(g){ return num(g.gameTotal) ? {t:g.gameTotal, o:g.gameTotalOverOdds, u:g.gameTotalUnderOdds} : num(g.totalsLine) ? {t:g.totalsLine, o:null, u:null} : null; }
+  function gameTotalLine(g){ var L = liveOn(g); if(L && num(L.total)) return {t:L.total, o:L.overOdds, u:L.underOdds}; return num(g.gameTotal) ? {t:g.gameTotal, o:g.gameTotalOverOdds, u:g.gameTotalUnderOdds} : num(g.totalsLine) ? {t:g.totalsLine, o:null, u:null} : null; }
   function chooseTotal(id, ou){
     delete pendingTotAlt[id];
     var next = effectiveTotal(id)===ou ? null : ou, c = committedTotal(id);
@@ -2316,14 +2347,15 @@ footer b{color:var(--ink);}
     };
     var row = function(side){
       var team = side==='away' ? g.away : g.home;
-      var sp = side==='away' ? g.awaySpread : g.homeSpread, ml = side==='away' ? g.awayMoneyline : g.homeMoneyline;
+      var gl = lineG(g), sp = side==='away' ? gl.awaySpread : gl.homeSpread, ml = side==='away' ? gl.awayMoneyline : gl.homeMoneyline;
+      var sp0 = side==='away' ? g.awaySpread : g.homeSpread, moved = liveOn(g) && num(sp0) && num(sp) && sp0 !== sp;
       var sc = side==='away' ? g.awayScore : g.homeScore, other = side==='away' ? g.homeScore : g.awayScore;
       var lost = g.final && hasScore && sc < other;
       return '<div class="mu-row'+(lost?' lost':'')+'">'+teamBadge(team)
         + '<div class="mu-name"><span class="ha'+(g.neutral && sport !== 'soccer' ? ' neu' : '')+'">'+(g.neutral && sport !== 'soccer' ? 'Neutral' : side==='away'?'Away':'Home')+'</span>'+esc(team)
         + recOdds(side)+'</div>'
         + (hasScore ? '<div class="mu-score">'+sc+'</div>'
-          : '<div class="mu-line">'+(num(sp) ? '<span class="sp">'+sgn(sp)+'</span>' : '')+(num(ml) ? '<span class="ml">'+sgn(ml)+'</span>' : '')+'</div>')
+          : '<div class="mu-line">'+(moved ? '<span class="was" title="The morning slate\'s line (the models are graded at it)">slate '+sgn(sp0)+'</span>' : '')+(num(sp) ? '<span class="sp"'+(liveOn(g) ? ' title="The line now (DraftKings via ESPN, checked hourly; NBA every 15 minutes)"' : '')+'>'+sgn(sp)+'</span>' : '')+(num(ml) ? '<span class="ml">'+sgn(ml)+'</span>' : '')+'</div>')
         + '</div>';
     };
     var lines = hasScore ? '<div class="lines">'+lineText(g)+'</div>' : '';
@@ -3743,7 +3775,7 @@ footer b{color:var(--ink);}
 
   var GAMES = {};
   function pickRowInner(id){
-    var e = GAMES[id], g = e.game, sport = e.sport;
+    var e = GAMES[id], g = lineG(e.game), sport = e.sport;
     var side = effectiveSide(id), c = committedSide(id);
     var changed = pending.hasOwnProperty(id);
     var state = changed ? '<span class="state local">not submitted</span>' : (c ? '<span class="state repo">in repo</span>' : '');
@@ -3766,6 +3798,11 @@ footer b{color:var(--ink);}
     if(!changed && committed && committed.result) notes += '<span class="val">'+resultChips(committed.result)+'</span>';
     else if(!changed && c && !g.final) notes += '<span class="note">Grades automatically once the game is final.</span>';
     if(g.final && !c) notes += '<span class="note">Game is final — picks are locked.</span>';
+    var cpk = DATA.myPicks[id];
+    if(cpk && !changed && !g.final && side === cpk.side && (side==='away'||side==='home') && num(cpk.spread) && !cpk.alt){
+      var nowSp = side==='away' ? g.awaySpread : g.homeSpread;
+      if(num(nowSp) && nowSp !== cpk.spread) notes += '<span class="note">Your pick is locked at '+sgn(cpk.spread)+' (the line when you submitted); the line now is '+sgn(nowSp)+'.</span>';
+    } else if(side) notes += lineMovedNote(e.game, side);
     var dis = g.final ? ' disabled' : '';
     return '<div class="pickhead"><span class="lbl">Your pick</span>'+state+'</div>'
       + '<div class="pickbtns">'
@@ -4057,7 +4094,7 @@ footer b{color:var(--ink);}
   // ---- submit bar ----
   function issueUrl(){
     var body = 'Picks submitted from the pick sheet. Leave the block below as-is — the Pick intake workflow reads it, commits the picks to data/mypicks/, and closes this issue.\n\n```json\n'
-      + JSON.stringify({date:DATA.slate.date, picks:pending, scores:pendingScores, totals:pendingTotals, alts:pendingAlt, totalAlts:pendingTotAlt, props:pendingProps, reasons:pendingWhy, totalReasons:pendingTotWhy, units:pendingUnits, totalUnits:pendingTotUnits, calls:pendingCalls}) + '\n```\n';
+      + JSON.stringify({date:DATA.slate.date, picks:pending, scores:pendingScores, totals:pendingTotals, alts:pendingAlt, totalAlts:pendingTotAlt, bases:altBases('side'), totalBases:altBases('total'), props:pendingProps, reasons:pendingWhy, totalReasons:pendingTotWhy, units:pendingUnits, totalUnits:pendingTotUnits, calls:pendingCalls}) + '\n```\n';
     return 'https://github.com/'+DATA.repo+'/issues/new?title='+encodeURIComponent('picks '+DATA.slate.date)+'&body='+encodeURIComponent(body);
   }
   function renderSubmitBar(){
