@@ -1795,6 +1795,18 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   one at p<0.05; pairs 22 pass vs 27.7 by chance, triples 247 vs 244 (15+: 17 vs 15.5, 77 vs 51,
   p=0.12). Best looking: blew 15+, next on the road vs a team that won its last 18-37, but 12+ is
   57-80 and 18+ 9-9 (a cliff). Nothing added.
+  In-game momentum (2026-12-16, the user's ask: what happens at the shift after a timeout, half or
+  hard foul; scratchpad momentum/, ESPN play-by-play 2024-25 to 2026-12-15, 2,824 games; margins
+  over 3:00 of game clock, adjusted for the closing spread). Runs don't carry on: a team facing a
+  6+ point unanswered run outscores the opponent +0.6 over the next 3:00 without a timeout, +0.3
+  with one (timeout -0.39 after run size, lead and quarter, z -6; it scores next 55% vs 60%: the
+  gap is all in the first minute, likely lost transition chances and coaches calling it when things
+  look worse than the score). Inside a quarter a hot 3:00 reverses a little (slope -0.05; won the
+  stretch by 8+ -> next 3:00 -0.48); across a quarter break or halftime it's flat (+0.00; 8+ ->
+  +0.21, halftime +0.03). A team that lost a quarter by 10+ wins the next by +1.1 to +1.8 (Q2 -> Q3
+  the smallest: no special halftime adjustment). Flagrants and technicals (1,822) come from the team
+  losing the stretch (the other side +1.7 in the 3:00 before) and the next 3:00 is even (-0.16 for
+  the wronged team after the free throws). No in-game lines saved, so no betting test. Nothing added.
   "The numbers say under" (CFB, key `model_under`, 2026-12-06, the user's ask
   after the Poisson study): the first TOTALS storyline. A points-based Poisson
   model of this season's FBS scoring (`poisson_total` in cfb_storylines.py,
