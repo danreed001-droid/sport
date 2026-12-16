@@ -2,7 +2,7 @@
   "date": "2026-12-15",
   "weekday": "Tuesday",
   "sport": "nba",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-15T16:30:00Z",
   "auditChanges": [
     "Spurs @ Cavaliers: facts corrected (Spurs PD/g 9.7\u219210.5, 21-5; Fox hamstring not adductor; Cup final in Indianapolis; added Keldon Johnson/Kornet/Quaintance out and Cavs' Tomlin out per ESPN). Picks unchanged.",
@@ -307,20 +307,7 @@
       "statsCorrect": false,
       "statsReturn": -100.0,
       "statsCover": false,
-      "statsSpreadReturn": -100.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickCover",
-        "pickReturn",
-        "pickSpreadReturn",
-        "statsCorrect",
-        "statsCover",
-        "statsReturn",
-        "statsSpreadReturn"
-      ]
+      "statsSpreadReturn": -100.0
     },
     {
       "altCategoryTally": "3-2",
@@ -346,11 +333,11 @@
       "awayMoneyline": -124,
       "awayNetRtg": -1,
       "awayPDpg": -0.8,
-      "awayScore": null,
+      "awayScore": 120.0,
       "awaySpread": -1.5,
       "awaySpreadOdds": -107,
       "confidence": "lean",
-      "correct": null,
+      "correct": false,
       "gameTotal": 234.5,
       "gameTotalOverOdds": -112,
       "gameTotalUnderOdds": -108,
@@ -358,7 +345,7 @@
       "homeMoneyline": 105,
       "homeNetRtg": 3.5,
       "homePDpg": 3.4,
-      "homeScore": null,
+      "homeScore": 111.0,
       "homeSpread": 1.5,
       "homeSpreadOdds": -113,
       "injuries": {
@@ -401,9 +388,9 @@
       },
       "netRtgGap": 34.48,
       "pick": "Portland Trail Blazers",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": false,
+      "pickReturn": -100.0,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -512,5 +499,6 @@
       "time": "11:00 PM ET",
       "totalsLine": 234.5
     }
-  ]
+  ],
+  "scoredAt": "2026-12-16T07:36:06.079210+00:00"
 }
