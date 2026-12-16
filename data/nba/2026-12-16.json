@@ -48,9 +48,9 @@
       "awaySpreadOdds": -105,
       "confidence": "solid",
       "correct": null,
-      "gameTotal": 218.5,
-      "gameTotalOverOdds": -110,
-      "gameTotalUnderOdds": -110,
+      "gameTotal": 217.5,
+      "gameTotalOverOdds": -107,
+      "gameTotalUnderOdds": -113,
       "home": "Boston Celtics",
       "homeMoneyline": -630,
       "homeNetRtg": 9.6,
@@ -65,26 +65,27 @@
           "4606840": "out"
         },
         "home": {
+          "4251": "out",
           "3078576": "out"
         }
       },
       "lineMove": {
         "spread": [
           -11.5,
-          -11.5
+          -10.5
         ],
         "total": [
           215.5,
-          218.5
+          217.5
         ],
         "ml": {
           "home": [
             -559.0,
-            -543.0
+            -446.0
           ],
           "away": [
             419.0,
-            409.0
+            347.0
           ]
         },
         "public": {
@@ -92,7 +93,7 @@
           "moneyHome": 53,
           "rlm": null
         },
-        "checked": "2026-12-16T23:42:18+00:00"
+        "checked": "2026-12-16T23:53:10+00:00"
       },
       "netRtgGap": 89.7,
       "pick": "Boston Celtics",
@@ -102,13 +103,91 @@
       "skipReason": null,
       "skipped": false,
       "starterOut": {
-        "checked": "2026-12-16T18:03:24+00:00",
+        "checked": "2026-12-16T23:53:09+00:00",
         "line": {
           "open": -11.5,
-          "now": -11.5
+          "now": -10.5
         },
         "away": [],
         "home": [
+          {
+            "player": "Paul George",
+            "pos": "SF",
+            "status": "Out",
+            "out": true,
+            "lastGame": true,
+            "missed": 0,
+            "avg": [
+              22,
+              30.6,
+              18.4,
+              5.2,
+              4.0,
+              3.0
+            ],
+            "gainers": [
+              {
+                "player": "Baylor Scheierman",
+                "pos": "SG",
+                "with": [
+                  22,
+                  18.5,
+                  6.2,
+                  4.0,
+                  1.5,
+                  1.2
+                ],
+                "without": [
+                  5,
+                  24.4,
+                  10.8,
+                  5.4,
+                  2.4,
+                  2.8
+                ]
+              },
+              {
+                "player": "Hugo Gonzalez",
+                "pos": "SG",
+                "with": [
+                  21,
+                  13.6,
+                  4.1,
+                  2.7,
+                  0.8,
+                  0.6
+                ],
+                "without": [
+                  5,
+                  18.6,
+                  4.2,
+                  3.8,
+                  0.8,
+                  0.6
+                ]
+              },
+              {
+                "player": "Sam Hauser",
+                "pos": "SF",
+                "with": [
+                  22,
+                  20.4,
+                  8.2,
+                  2.7,
+                  1.2,
+                  2.3
+                ],
+                "without": [
+                  5,
+                  21.8,
+                  7.0,
+                  3.6,
+                  1.6,
+                  1.8
+                ]
+              }
+            ]
+          },
           {
             "player": "Derrick White",
             "pos": "PG",
@@ -195,96 +274,96 @@
         "Injuries: Washington missing Vukcevic/Champagnie/Watkins (Sarr day-to-day) vs Boston with Pritchard/White day-to-day."
       ],
       "statsLine": {
-        "homeSpread": -11.5,
-        "awaySpread": 11.5,
-        "homeSpreadOdds": -111,
-        "awaySpreadOdds": -108,
-        "homeMoneyline": -543,
-        "awayMoneyline": 409
+        "homeSpread": -10.5,
+        "awaySpread": 10.5,
+        "homeSpreadOdds": -108,
+        "awaySpreadOdds": -112,
+        "homeMoneyline": -446,
+        "awayMoneyline": 347
       },
-      "statsSpread": -11.5,
+      "statsSpread": -10.5,
       "storylines": [
         {
-          "against": false,
-          "fact": "Boston Celtics has won 7 straight and is a -11.5 favorite.",
-          "key": "fat_happy",
-          "leanPct": 52.9,
-          "leans": "Washington Wizards",
+          "weight": 0.5,
           "live": "12-8",
+          "key": "fat_happy",
           "name": "Fat and happy",
-          "pct": 52.9,
+          "team": "Boston Celtics",
+          "says": "fade",
+          "fact": "Boston Celtics has won 7 straight and is a -10.5 favorite.",
           "record": "163-145",
-          "says": "fade",
-          "team": "Boston Celtics",
-          "weight": 0.5
+          "pct": 52.9,
+          "leans": "Washington Wizards",
+          "leanPct": 52.9,
+          "against": false
         },
         {
-          "against": false,
-          "fact": "Boston Celtics is a -11.5 favorite vs Washington Wizards (9-17): it's playing its 3rd game in 4 nights and Washington Wizards is rested.",
-          "key": "letdown",
-          "leanPct": 52.6,
-          "leans": "Washington Wizards",
+          "weight": 0.5,
           "live": "14-9",
+          "key": "letdown",
           "name": "Letdown spot",
-          "pct": 52.6,
-          "record": "266-240",
+          "team": "Boston Celtics",
           "says": "fade",
-          "team": "Boston Celtics",
-          "weight": 0.5
-        },
-        {
-          "against": false,
-          "fact": "Boston Celtics held Washington Wizards to 103 and Brooklyn Nets to 105, 8.7 under the league's 112.7 a game, and is at home.",
-          "key": "lockdown",
-          "leanPct": 53.6,
-          "leans": "Boston Celtics",
-          "live": "26-37",
-          "name": "Lockdown at home",
-          "pct": 53.6,
-          "record": "817-708",
-          "says": "back",
-          "team": "Boston Celtics",
-          "weight": 1
-        },
-        {
-          "against": true,
-          "fact": "Washington Wizards lost its last game (103-134 at Boston Celtics), and Boston Celtics' top scorer Jayson Tatum (26.2 a game) is back tonight after missing 1 game.",
-          "key": "star_back",
-          "leanPct": 61.5,
+          "fact": "Boston Celtics is a -10.5 favorite vs Washington Wizards (9-17): it's playing its 3rd game in 4 nights and Washington Wizards is rested.",
+          "record": "266-240",
+          "pct": 52.6,
           "leans": "Washington Wizards",
-          "live": "5-12",
-          "name": "The star is back",
-          "pct": 38.5,
-          "record": "158-252",
-          "says": "back",
-          "team": "Boston Celtics",
-          "weight": 1
+          "leanPct": 52.6,
+          "against": false
         },
         {
-          "against": false,
-          "breakEven": 29.3,
-          "fact": "Washington Wizards at its spread sold 7 points, the same spot as The star is back.",
-          "key": "star_back_sell7",
-          "leanPct": null,
-          "leans": null,
-          "line": 4.5,
-          "live": "6-11",
-          "name": "The star is back: sold 7",
-          "pct": 35.4,
-          "price": 241,
-          "record": "150-274",
-          "roi": 20.6,
+          "weight": 1,
+          "live": "26-37",
+          "key": "lockdown",
+          "name": "Lockdown at home",
+          "team": "Boston Celtics",
           "says": "back",
-          "sell": 7,
+          "fact": "Boston Celtics held Washington Wizards to 103 and Brooklyn Nets to 105, 8.7 under the league's 112.7 a game, and is at home.",
+          "record": "817-708",
+          "pct": 53.6,
+          "leans": "Boston Celtics",
+          "leanPct": 53.6,
+          "against": false
+        },
+        {
+          "weight": 1,
+          "live": "5-12",
+          "key": "star_back",
+          "name": "The star is back",
+          "team": "Boston Celtics",
+          "says": "back",
+          "fact": "Washington Wizards lost its last game (103-134 at Boston Celtics), and Boston Celtics' top scorer Jayson Tatum (26.2 a game) is back tonight after missing 1 game.",
+          "record": "158-252",
+          "pct": 38.5,
+          "leans": "Washington Wizards",
+          "leanPct": 61.5,
+          "against": true
+        },
+        {
+          "weight": 0,
+          "live": "6-11",
+          "key": "star_back_sell7",
+          "name": "The star is back: sold 7",
           "team": "Washington Wizards",
+          "says": "back",
           "unit": "sell 7",
-          "weight": 0
+          "sell": 7,
+          "line": 3.5,
+          "price": 241,
+          "fact": "Washington Wizards at its spread sold 7 points, the same spot as The star is back.",
+          "record": "150-274",
+          "pct": 35.4,
+          "breakEven": 29.3,
+          "roi": 20.6,
+          "leans": null,
+          "leanPct": null,
+          "against": false
         }
       ],
       "time": "7:00 PM ET",
       "totalsCheck": "Rule 23: Boston Celtics's last game (134-103 on 2026-12-14) went over its total of 211.5 by 25.5, and Washington Wizards allowed 134 in its last game.",
       "totalsFavors": "Over",
-      "totalsLine": 218.5,
+      "totalsLine": 217.5,
       "totalsRules": [
         {
           "rule": 23,
@@ -294,16 +373,16 @@
         }
       ],
       "liveLine": {
-        "awaySpread": 11.5,
-        "homeSpread": -11.5,
-        "awaySpreadOdds": -108,
-        "homeSpreadOdds": -111,
-        "awayMoneyline": 409,
-        "homeMoneyline": -543,
-        "total": 218.5,
-        "overOdds": -110,
-        "underOdds": -110,
-        "at": "2026-12-16T23:06:55+00:00"
+        "awaySpread": 10.5,
+        "homeSpread": -10.5,
+        "awaySpreadOdds": -112,
+        "homeSpreadOdds": -108,
+        "awayMoneyline": 347,
+        "homeMoneyline": -446,
+        "total": 217.5,
+        "overOdds": -107,
+        "underOdds": -113,
+        "at": "2026-12-16T23:53:10+00:00"
       }
     },
     {
@@ -336,8 +415,8 @@
       "confidence": null,
       "correct": null,
       "gameTotal": 210.5,
-      "gameTotalOverOdds": -112,
-      "gameTotalUnderOdds": -108,
+      "gameTotalOverOdds": -105,
+      "gameTotalUnderOdds": -115,
       "home": "Charlotte Hornets",
       "homeMoneyline": -154,
       "homeNetRtg": -6.9,
@@ -367,19 +446,19 @@
         "ml": {
           "home": [
             -139.0,
-            -166.0
+            -173.0
           ],
           "away": [
             118.0,
-            139.0
+            145.0
           ]
         },
         "public": {
-          "betsHome": 51,
-          "moneyHome": 43,
+          "betsHome": 50,
+          "moneyHome": 47,
           "rlm": null
         },
-        "checked": "2026-12-16T23:06:55+00:00"
+        "checked": "2026-12-16T23:53:10+00:00"
       },
       "netRtgGap": 6.9,
       "pick": null,
@@ -396,10 +475,10 @@
       "statsLine": {
         "homeSpread": -4.5,
         "awaySpread": 4.5,
-        "homeSpreadOdds": -105,
-        "awaySpreadOdds": -115,
-        "homeMoneyline": -166,
-        "awayMoneyline": 139
+        "homeSpreadOdds": -110,
+        "awaySpreadOdds": -110,
+        "homeMoneyline": -173,
+        "awayMoneyline": 145
       },
       "statsSpread": -4.5,
       "storylines": [
@@ -423,14 +502,14 @@
       "liveLine": {
         "awaySpread": 4.5,
         "homeSpread": -4.5,
-        "awaySpreadOdds": -115,
-        "homeSpreadOdds": -105,
-        "awayMoneyline": 139,
-        "homeMoneyline": -166,
+        "awaySpreadOdds": -110,
+        "homeSpreadOdds": -110,
+        "awayMoneyline": 145,
+        "homeMoneyline": -173,
         "total": 210.5,
-        "overOdds": -112,
-        "underOdds": -108,
-        "at": "2026-12-16T23:06:55+00:00"
+        "overOdds": -105,
+        "underOdds": -115,
+        "at": "2026-12-16T23:53:10+00:00"
       }
     },
     {
@@ -507,11 +586,11 @@
           ]
         },
         "public": {
-          "betsHome": 53,
-          "moneyHome": 48,
+          "betsHome": 52,
+          "moneyHome": 46,
           "rlm": null
         },
-        "checked": "2026-12-16T23:42:18+00:00"
+        "checked": "2026-12-16T23:53:10+00:00"
       },
       "netRtgGap": 44.8,
       "pick": "Detroit Pistons",
@@ -818,9 +897,9 @@
       "awaySpreadOdds": -110,
       "confidence": null,
       "correct": null,
-      "gameTotal": 226.5,
-      "gameTotalOverOdds": -113,
-      "gameTotalUnderOdds": -107,
+      "gameTotal": 225.5,
+      "gameTotalOverOdds": -112,
+      "gameTotalUnderOdds": -108,
       "home": "Indiana Pacers",
       "homeMoneyline": -121,
       "homeNetRtg": -0.7,
@@ -830,11 +909,11 @@
       "homeSpreadOdds": -110,
       "injuries": {
         "away": {
-          "4066436": "day-to-day",
+          "4066436": "out",
           "3975": "out",
-          "6589": "day-to-day",
           "4432171": "out",
-          "6430": "out"
+          "6430": "out",
+          "3102531": "out"
         },
         "home": {
           "4396993": "day-to-day",
@@ -877,7 +956,7 @@
       "skipReason": "netrtg-gap",
       "skipped": true,
       "starterOut": {
-        "checked": "2026-12-16T23:42:18+00:00",
+        "checked": "2026-12-16T23:53:09+00:00",
         "line": {
           "open": -1.5,
           "now": -7.5
@@ -962,88 +1041,10 @@
             ]
           },
           {
-            "player": "Draymond Green",
-            "pos": "SF",
-            "status": "Day-To-Day",
-            "out": false,
-            "lastGame": true,
-            "missed": 0,
-            "avg": [
-              20,
-              26.1,
-              4.3,
-              4.8,
-              6.0,
-              0.7
-            ],
-            "gainers": [
-              {
-                "player": "Will Richard",
-                "pos": "SG",
-                "with": [
-                  18,
-                  16.8,
-                  5.3,
-                  2.3,
-                  1.2,
-                  0.8
-                ],
-                "without": [
-                  4,
-                  24.5,
-                  7.8,
-                  2.2,
-                  1.0,
-                  1.2
-                ]
-              },
-              {
-                "player": "Brandon Williams",
-                "pos": "SG",
-                "with": [
-                  14,
-                  14.4,
-                  10.4,
-                  2.0,
-                  2.0,
-                  0.6
-                ],
-                "without": [
-                  4,
-                  20.0,
-                  12.8,
-                  2.2,
-                  2.5,
-                  1.2
-                ]
-              },
-              {
-                "player": "De'Anthony Melton",
-                "pos": "SG",
-                "with": [
-                  20,
-                  22.7,
-                  8.8,
-                  3.8,
-                  3.0,
-                  2.0
-                ],
-                "without": [
-                  4,
-                  26.0,
-                  16.2,
-                  3.8,
-                  4.0,
-                  3.2
-                ]
-              }
-            ]
-          },
-          {
             "player": "De'Anthony Melton",
             "pos": "SG",
-            "status": "Day-To-Day",
-            "out": false,
+            "status": "Out",
+            "out": true,
             "lastGame": true,
             "missed": 0,
             "avg": [
@@ -1207,10 +1208,10 @@
       "statsCheck": "Rule 57: Backing Indiana Pacers: beat the spread by 13.1 a game over its last five, and Golden State Warriors had no double-digit rebounder in its last two games (top: 7 and 8) -- 61.9% ATS, 135-83 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 36-24; 2024-now 60-38.",
       "statsFavors": "Indiana Pacers",
       "statsLine": {
-        "homeSpread": -6.5,
-        "awaySpread": 6.5,
-        "homeSpreadOdds": -115,
-        "awaySpreadOdds": -105,
+        "homeSpread": -7.5,
+        "awaySpread": 7.5,
+        "homeSpreadOdds": -103,
+        "awaySpreadOdds": -117,
         "homeMoneyline": -249,
         "awayMoneyline": 205
       },
@@ -1222,9 +1223,9 @@
           "detail": "Backing Indiana Pacers: beat the spread by 13.1 a game over its last five, and Golden State Warriors had no double-digit rebounder in its last two games (top: 7 and 8) -- 61.9% ATS, 135-83 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 36-24; 2024-now 60-38."
         }
       ],
-      "statsSpread": -6.5,
+      "statsSpread": -7.5,
       "time": "7:00 PM ET",
-      "totalsLine": 226.5,
+      "totalsLine": 225.5,
       "liveLine": {
         "awaySpread": 7.5,
         "homeSpread": -7.5,
@@ -1301,11 +1302,11 @@
         "ml": {
           "home": [
             -161.0,
-            -136.0
+            -130.0
           ],
           "away": [
             135.0,
-            115.0
+            110.0
           ]
         },
         "public": {
@@ -1313,7 +1314,7 @@
           "moneyHome": 42,
           "rlm": null
         },
-        "checked": "2026-12-16T23:42:18+00:00"
+        "checked": "2026-12-16T23:53:10+00:00"
       },
       "netRtgGap": 20.7,
       "pick": null,
@@ -1420,10 +1421,10 @@
       "statsLine": {
         "homeSpread": -2.5,
         "awaySpread": 2.5,
-        "homeSpreadOdds": -113,
-        "awaySpreadOdds": -107,
-        "homeMoneyline": -136,
-        "awayMoneyline": 115
+        "homeSpreadOdds": -105,
+        "awaySpreadOdds": -115,
+        "homeMoneyline": -130,
+        "awayMoneyline": 110
       },
       "statsRules": [
         {
@@ -1477,14 +1478,14 @@
       "liveLine": {
         "awaySpread": 2.5,
         "homeSpread": -2.5,
-        "awaySpreadOdds": -107,
-        "homeSpreadOdds": -113,
-        "awayMoneyline": 115,
-        "homeMoneyline": -136,
+        "awaySpreadOdds": -115,
+        "homeSpreadOdds": -105,
+        "awayMoneyline": 110,
+        "homeMoneyline": -130,
         "total": 220.5,
         "overOdds": -112,
         "underOdds": -108,
-        "at": "2026-12-16T23:42:18+00:00"
+        "at": "2026-12-16T23:53:10+00:00"
       }
     },
     {
@@ -1559,11 +1560,11 @@
           ]
         },
         "public": {
-          "betsHome": 24,
+          "betsHome": 25,
           "moneyHome": 20,
           "rlm": null
         },
-        "checked": "2026-12-16T23:42:18+00:00"
+        "checked": "2026-12-16T23:53:10+00:00"
       },
       "netRtgGap": 37.9,
       "pick": "Dallas Mavericks",
@@ -1841,9 +1842,9 @@
       "awaySpreadOdds": -114,
       "confidence": "solid",
       "correct": null,
-      "gameTotal": 218.5,
+      "gameTotal": 217.5,
       "gameTotalOverOdds": -109,
-      "gameTotalUnderOdds": -110,
+      "gameTotalUnderOdds": -111,
       "home": "Toronto Raptors",
       "homeMoneyline": 104,
       "homeNetRtg": 0.7,
@@ -1869,20 +1870,20 @@
       "lineMove": {
         "spread": [
           1.5,
-          1.5
+          2.5
         ],
         "total": [
           219.5,
-          218.5
+          217.5
         ],
         "ml": {
           "home": [
             104.0,
-            -109.0
+            119.0
           ],
           "away": [
             -123.0,
-            -108.0
+            -141.0
           ]
         },
         "public": {
@@ -1890,7 +1891,7 @@
           "moneyHome": 35,
           "rlm": null
         },
-        "checked": "2026-12-16T23:42:18+00:00"
+        "checked": "2026-12-16T23:53:10+00:00"
       },
       "netRtgGap": 41.4,
       "pick": "San Antonio Spurs",
@@ -1900,10 +1901,10 @@
       "skipReason": null,
       "skipped": false,
       "starterOut": {
-        "checked": "2026-12-16T23:42:18+00:00",
+        "checked": "2026-12-16T23:53:09+00:00",
         "line": {
           "open": 1.5,
-          "now": 1.5
+          "now": 2.5
         },
         "away": [
           {
@@ -2071,14 +2072,14 @@
         "Injuries: Spurs missing Fox/K. Johnson/Quaintance (Harper, Kornet day-to-day; Castle not listed) vs Raptors missing Kawhi Leonard/Jackson-Davis (Murray-Boyles day-to-day)."
       ],
       "statsLine": {
-        "homeSpread": 1.5,
-        "awaySpread": -1.5,
-        "homeSpreadOdds": -121,
-        "awaySpreadOdds": 100,
-        "homeMoneyline": -109,
-        "awayMoneyline": -108
+        "homeSpread": 2.5,
+        "awaySpread": -2.5,
+        "homeSpreadOdds": -106,
+        "awaySpreadOdds": -114,
+        "homeMoneyline": 119,
+        "awayMoneyline": -141
       },
-      "statsSpread": 1.5,
+      "statsSpread": 2.5,
       "storylines": [
         {
           "against": false,
@@ -2096,18 +2097,18 @@
         }
       ],
       "time": "7:30 PM ET",
-      "totalsLine": 218.5,
+      "totalsLine": 217.5,
       "liveLine": {
-        "awaySpread": -1.5,
-        "homeSpread": 1.5,
-        "awaySpreadOdds": 100,
-        "homeSpreadOdds": -121,
-        "awayMoneyline": -108,
-        "homeMoneyline": -109,
-        "total": 218.5,
+        "awaySpread": -2.5,
+        "homeSpread": 2.5,
+        "awaySpreadOdds": -114,
+        "homeSpreadOdds": -106,
+        "awayMoneyline": -141,
+        "homeMoneyline": 119,
+        "total": 217.5,
         "overOdds": -109,
-        "underOdds": -110,
-        "at": "2026-12-16T23:42:18+00:00"
+        "underOdds": -111,
+        "at": "2026-12-16T23:53:10+00:00"
       },
       "statsFavors": "San Antonio Spurs",
       "statsRules": [
@@ -2115,10 +2116,10 @@
           "rule": 65,
           "name": "Near pick'em (spread within 2.5): back the team facing an opponent that plays 60+ more minutes a game of players 6'4\" and under (on trial)",
           "backtest": "70.2% ATS, 85-36 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay, spread within 2.5); unseen 2018-19 + 2021-22: 37-17; 2024-now 27-8; spreads of 3-3.5 (34-32) left out",
-          "detail": "Backing San Antonio Spurs: Toronto Raptors has given 108 minutes a game to players 6'4\" and under over its last five, 74 more than San Antonio Spurs (34), and the spread is -1.5 -- 70.2% ATS, 85-36 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay, spread within 2.5); unseen 2018-19 + 2021-22: 37-17; 2024-now 27-8; spreads of 3-3.5 (34-32) left out."
+          "detail": "Backing San Antonio Spurs: Toronto Raptors has given 108 minutes a game to players 6'4\" and under over its last five, 74 more than San Antonio Spurs (34), and the spread is -2.5 -- 70.2% ATS, 85-36 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay, spread within 2.5); unseen 2018-19 + 2021-22: 37-17; 2024-now 27-8; spreads of 3-3.5 (34-32) left out."
         }
       ],
-      "statsCheck": "Rule 65: Backing San Antonio Spurs: Toronto Raptors has given 108 minutes a game to players 6'4\" and under over its last five, 74 more than San Antonio Spurs (34), and the spread is -1.5 -- 70.2% ATS, 85-36 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay, spread within 2.5); unseen 2018-19 + 2021-22: 37-17; 2024-now 27-8; spreads of 3-3.5 (34-32) left out."
+      "statsCheck": "Rule 65: Backing San Antonio Spurs: Toronto Raptors has given 108 minutes a game to players 6'4\" and under over its last five, 74 more than San Antonio Spurs (34), and the spread is -2.5 -- 70.2% ATS, 85-36 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay, spread within 2.5); unseen 2018-19 + 2021-22: 37-17; 2024-now 27-8; spreads of 3-3.5 (34-32) left out."
     },
     {
       "altCategoryTally": "2-1",
@@ -2547,11 +2548,11 @@
           ]
         },
         "public": {
-          "betsHome": 20,
+          "betsHome": 21,
           "moneyHome": 26,
           "rlm": null
         },
-        "checked": "2026-12-16T23:22:19+00:00"
+        "checked": "2026-12-16T23:53:10+00:00"
       },
       "netRtgGap": 20.7,
       "pick": null,
@@ -2810,9 +2811,9 @@
       "awaySpreadOdds": -103,
       "confidence": "solid",
       "correct": null,
-      "gameTotal": 225.5,
-      "gameTotalOverOdds": -107,
-      "gameTotalUnderOdds": -113,
+      "gameTotal": 224.5,
+      "gameTotalOverOdds": -116,
+      "gameTotalUnderOdds": -105,
       "home": "New Orleans Pelicans",
       "homeMoneyline": 199,
       "homeNetRtg": -5.4,
@@ -2839,7 +2840,7 @@
         ],
         "total": [
           220.5,
-          225.5
+          224.5
         ],
         "ml": {
           "home": [
@@ -2853,10 +2854,10 @@
         },
         "public": {
           "betsHome": 37,
-          "moneyHome": 41,
+          "moneyHome": 46,
           "rlm": null
         },
-        "checked": "2026-12-16T23:06:55+00:00"
+        "checked": "2026-12-16T23:53:10+00:00"
       },
       "netRtgGap": 58.7,
       "pick": "New York Knicks",
@@ -2890,7 +2891,7 @@
       ],
       "statsSpread": 6.5,
       "time": "8:00 PM ET",
-      "totalsLine": 225.5,
+      "totalsLine": 224.5,
       "liveLine": {
         "awaySpread": -6.5,
         "homeSpread": 6.5,
@@ -2898,10 +2899,10 @@
         "homeSpreadOdds": -112,
         "awayMoneyline": -254,
         "homeMoneyline": 209,
-        "total": 225.5,
-        "overOdds": -107,
-        "underOdds": -113,
-        "at": "2026-12-16T23:22:19+00:00"
+        "total": 224.5,
+        "overOdds": -116,
+        "underOdds": -105,
+        "at": "2026-12-16T23:53:10+00:00"
       }
     },
     {
@@ -3799,7 +3800,7 @@
       "lineMove": {
         "spread": [
           -2.5,
-          -3.5
+          -2.5
         ],
         "total": [
           223.5,
@@ -3808,19 +3809,19 @@
         "ml": {
           "home": [
             -127.0,
-            -148.0
+            -141.0
           ],
           "away": [
             108.0,
-            125.0
+            119.0
           ]
         },
         "public": {
-          "betsHome": 51,
+          "betsHome": 50,
           "moneyHome": 45,
           "rlm": null
         },
-        "checked": "2026-12-16T23:42:18+00:00"
+        "checked": "2026-12-16T23:53:10+00:00"
       },
       "netRtgGap": 10.3,
       "pick": null,
@@ -3830,10 +3831,10 @@
       "skipReason": "netrtg-gap",
       "skipped": true,
       "starterOut": {
-        "checked": "2026-12-16T19:58:30+00:00",
+        "checked": "2026-12-16T23:53:09+00:00",
         "line": {
           "open": -2.5,
-          "now": -3.5
+          "now": -2.5
         },
         "away": [
           {
@@ -4004,12 +4005,12 @@
       "statsCheck": "Rule 44: Backing Minnesota Timberwolves: Minnesota Timberwolves lost the last meeting by 14 (Minnesota Timberwolves 106 @ Los Angeles Lakers 120, 2026-03-11) as the favorite, its 3 straight loss to them; tonight home, favored, with the worse record -- 70.5% ATS, 55-23 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay, revenge team not on a back-to-back); unseen 2018-19 + 2021-22: 19-5; 2024-now 17-14; on a back-to-back (4-7) left out. Rule 45: Backing Minnesota Timberwolves: Minnesota Timberwolves lost the last meeting by 14 (Minnesota Timberwolves 106 @ Los Angeles Lakers 120, 2026-03-11) as the favorite, its 3 straight loss to them; tonight home, favored, with the worse record -- 66.7% ATS, 58-29 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay, revenge team not on a back-to-back); unseen 2018-19 + 2021-22: 18-8; 2024-now 18-9; on a back-to-back (6-15) left out, all was 64-44. Rule 46: Backing Minnesota Timberwolves: Minnesota Timberwolves lost the last meeting by 14 (Minnesota Timberwolves 106 @ Los Angeles Lakers 120, 2026-03-11) as the favorite, its 3 straight loss to them; tonight home, favored, with the worse record -- 62.2% ATS, 74-45 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 25-12; 2024-now 19-17.",
       "statsFavors": "Minnesota Timberwolves",
       "statsLine": {
-        "homeSpread": -3.5,
-        "awaySpread": 3.5,
-        "homeSpreadOdds": -105,
-        "awaySpreadOdds": -116,
-        "homeMoneyline": -148,
-        "awayMoneyline": 125
+        "homeSpread": -2.5,
+        "awaySpread": 2.5,
+        "homeSpreadOdds": -114,
+        "awaySpreadOdds": -106,
+        "homeMoneyline": -141,
+        "awayMoneyline": 119
       },
       "statsRules": [
         {
@@ -4031,36 +4032,36 @@
           "detail": "Backing Minnesota Timberwolves: Minnesota Timberwolves lost the last meeting by 14 (Minnesota Timberwolves 106 @ Los Angeles Lakers 120, 2026-03-11) as the favorite, its 3 straight loss to them; tonight home, favored, with the worse record -- 62.2% ATS, 74-45 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 25-12; 2024-now 19-17."
         }
       ],
-      "statsSpread": -3.5,
+      "statsSpread": -2.5,
       "storylines": [
         {
-          "against": false,
-          "fact": "Los Angeles Lakers' top scorer Luka Doncic (35.9 a game) missed its last two games; Los Angeles Lakers is a +3.5 underdog.",
-          "key": "ghost_town",
-          "leanPct": 54.8,
-          "leans": "Minnesota Timberwolves",
+          "weight": 1,
           "live": "5-5",
+          "key": "ghost_town",
           "name": "Ghost town",
-          "pct": 54.8,
-          "record": "236-195",
-          "says": "fade",
           "team": "Los Angeles Lakers",
-          "weight": 1
+          "says": "fade",
+          "fact": "Los Angeles Lakers' top scorer Luka Doncic (35.9 a game) missed its last two games; Los Angeles Lakers is a +2.5 underdog.",
+          "record": "236-195",
+          "pct": 54.8,
+          "leans": "Minnesota Timberwolves",
+          "leanPct": 54.8,
+          "against": false
         }
       ],
       "time": "9:30 PM ET",
       "totalsLine": 223.5,
       "liveLine": {
-        "awaySpread": 3.5,
-        "homeSpread": -3.5,
-        "awaySpreadOdds": -116,
-        "homeSpreadOdds": -105,
-        "awayMoneyline": 125,
-        "homeMoneyline": -148,
+        "awaySpread": 2.5,
+        "homeSpread": -2.5,
+        "awaySpreadOdds": -106,
+        "homeSpreadOdds": -114,
+        "awayMoneyline": 119,
+        "homeMoneyline": -141,
         "total": 223.5,
         "overOdds": -112,
         "underOdds": -108,
-        "at": "2026-12-16T23:42:18+00:00"
+        "at": "2026-12-16T23:53:10+00:00"
       }
     }
   ]
