@@ -1098,6 +1098,22 @@ footer b{color:var(--ink);}
   DASH.market = 'ats';  // always open on Against the spread; a Moneyline switch lasts until the page reloads
   if(['7','30','year','all','custom'].indexOf(DASH.range) < 0) DASH.range = 'all';
   DASH.mlCutoff = !!DASH.mlCutoff;
+  // Your stakes (2026-12-17, the user's call: "keep both, add a toggle"): "1 unit" counts every
+  // one of your picks, over/unders and props at $100 (testing the models, the default); "With
+  // stakes" scales each by the units you put on it. Plays and slate entries come staked from
+  // build_site.py; applyStakes() rescales DATA.plays in place, stkMul() the card chips.
+  if(DASH.stakes !== 'units') DASH.stakes = 'flat';
+  function stakeFlat(){ return DASH.stakes !== 'units'; }
+  function stkMul(entry){ return stakeFlat() ? 1 : pickUnits(entry); }
+  function applyStakes(){
+    (DATA && DATA.plays || []).forEach(function(p){
+      if(!p.hasOwnProperty('_u')){ p._u = num(p.u) && p.u > 0 ? p.u : 1; p._ap = p.ap; p._mp = p.mp; p._tp = p.tp; }
+      if(p._u === 1) return;
+      var k = stakeFlat() ? 1/p._u : 1;
+      function sc(v){ return num(v) ? Math.round(v*k*100)/100 : v; }
+      p.ap = sc(p._ap); p.mp = sc(p._mp); p.tp = sc(p._tp); p.u = stakeFlat() ? 1 : p._u;
+    });
+  }
   // Sport filter is multi-select: an empty list means every sport. (Older
   // saved filters held a single 'sport'; carry it over.)
   if(!Array.isArray(DASH.sports)) DASH.sports = [];
@@ -1414,7 +1430,7 @@ footer b{color:var(--ink);}
     DASH.sports = DASH.sports.filter(function(k){ return sp.indexOf(k) >= 0; });
     if(DASH.sports.length === sp.length) DASH.sports = [];  // every sport picked = all
     return '<section id="dashboard"'+foldCls('dashboard')+'>'+foldHead('dashboard', 'Scorecard', 'How everyone is doing')
-      + '<p class="sec-p">Every graded play, flat $100 a bet at the lines stored on pick day. The filters apply to everything below them, including today\'s slate; tap more than one league or model to combine them.</p>'
+      + '<p class="sec-p">Every graded play, flat $100 a bet at the lines stored on pick day (your own picks too, unless you switch Your stakes to With stakes). The filters apply to everything below them, including today\'s slate; tap more than one league or model to combine them.</p>'
       + (DATA.storyVetoFrom ? '<div class="vetonote"><b>Big change, '+esc(fmtLong(DATA.storyVetoFrom))+':</b> from this slate on, a model\'s pick on a game whose storylines lean the other way (the card\'s weighted tally at the start) <b>sits out</b>. It isn\'t counted for or against that model anywhere here: tiles, charts, tables, rule records. The pick log still shows it as "Sat out" with what it would have done. Why: this season, model picks with the storylines went 35-17 (67%) and against them 31-40 (44%). Your own picks always count. Earlier picks are unchanged.</div>' : '')
       + '<div class="filters">'
         + '<span class="fgroup"><span class="flbl">Range</span>'+seg('range',[['7','7 days'],['30','30 days'],['year','This year'],['all','All time'],['custom','Custom']])
@@ -1423,6 +1439,7 @@ footer b{color:var(--ink);}
         + '<span class="fgroup"><span class="flbl">Models</span>'+modelChips()+'</span>'
         + '<span class="fgroup"><span class="flbl">Market</span>'+seg('market',[['ats','Against the spread'],['ml','Moneyline']])
           + '<label class="checklbl" title="When checked, leaves out −400-or-shorter favorites and 7+ point NFL/college/NCAAB dogs from the moneyline record and profit, for every predictor. Unchecked, every graded pick counts on the moneyline regardless of price."><input type="checkbox" id="mlcutoff"'+(DASH.mlCutoff?' checked':'')+'> Apply −400 fav / 7+ dog cutoff</label></span>'
+        + '<span class="fgroup"><span class="flbl">Your stakes</span>'+seg('stakes',[['flat','1 unit ($100) each'],['units','With stakes']])+'</span>'
       + '</div>'
       + '<p class="rangelbl" id="rangelbl"></p>'
       + '<div class="kpis" id="kpis"></div>'
@@ -3898,7 +3915,7 @@ footer b{color:var(--ink);}
     var rows = '';
     propsOf(id).forEach(function(p){
       var k = id+'|'+p.playerId+'|'+p.stat, gone = pendingProps[k] === 'none';
-      var chip = p.result ? '<span class="chip '+(p.result==='W'?'w':p.result==='L'?'l':'p')+'">'+(p.result==='void'?'void':p.result==='P'?'push':(p.result==='W'?'✓ ':'✕ ')+money(num(p.profit) ? p.profit*pickUnits(p) : p.profit))+(num(p.actual)?' · '+p.actual:'')+'</span>' : '';
+      var chip = p.result ? '<span class="chip '+(p.result==='W'?'w':p.result==='L'?'l':'p')+'">'+(p.result==='void'?'void':p.result==='P'?'push':(p.result==='W'?'✓ ':'✕ ')+money(num(p.profit) ? p.profit*stkMul(p) : p.profit))+(num(p.actual)?' · '+p.actual:'')+'</span>' : '';
       rows += '<div class="proprow'+(gone?' gone':'')+'"><span>'+propLine(p)+'</span>'+(gone?'<span class="state local">removing — not submitted</span>':'<span class="state repo">in repo</span>')+chip
         + (!g.final && !p.result ? '<button type="button" class="propx" data-k="'+esc(k)+'" data-c="1" title="'+(gone?'Keep it':'Remove it')+'">'+(gone?'↺':'✕')+'</button>' : '')
         + (p.reason ? '<div class="propwhy">'+esc(p.reason)+'</div>' : '') + '</div>';
@@ -4022,10 +4039,10 @@ footer b{color:var(--ink);}
       if(bits) picks.push('<span class="rp"><b>'+esc(w.short)+'</b> '+bits+'</span>');
     });
     var mp = (DATA.myPicks||{})[g.id];
-    if(mp && mp.result){ var mb = (mp.result.ats && mp.result.ats.result ? chip(mp.result.ats.result, 'ATS '+(num(mp.result.ats.profit)?money(mp.result.ats.profit):'')) : '') + (mp.result.ml && mp.result.ml.result && mp.result.ml.counted !== false ? chip(mp.result.ml.result, 'ML') : ''); if(mb) picks.push('<span class="rp"><b>You</b> '+ab(mp.team || (mp.side==='home'?g.home:g.away))+' '+mb+uTag({u:pickUnits(mp)})+'</span>'); }
+    if(mp && mp.result){ var mb = (mp.result.ats && mp.result.ats.result ? chip(mp.result.ats.result, 'ATS '+(num(mp.result.ats.profit)?money(mp.result.ats.profit/pickUnits(mp)*stkMul(mp)):'')) : '') + (mp.result.ml && mp.result.ml.result && mp.result.ml.counted !== false ? chip(mp.result.ml.result, 'ML') : ''); if(mb) picks.push('<span class="rp"><b>You</b> '+ab(mp.team || (mp.side==='home'?g.home:g.away))+' '+mb+uTag({u:stkMul(mp)})+'</span>'); }
     var mt = (DATA.myTotals||{})[g.id];
-    if(mt && mt.result && mt.result.result) picks.push('<span class="rp"><b>Your O/U</b> '+chip(mt.result.result, (mt.side==='over'?'Over ':'Under ')+mt.line+' '+(num(mt.result.profit)?money(mt.result.profit):''))+uTag({u:pickUnits(mt)})+'</span>');
-    propsOf(g.id).forEach(function(p){ if(p.result && p.result !== 'void') picks.push('<span class="rp"><b>Your prop</b> '+chip(p.result, esc(p.player)+' '+(p.side==='over'?'O':'U')+' '+p.line+' '+esc(propStat(p.stat, p.sport))+(num(p.actual)?' (had '+p.actual+')':''))+uTag({u:pickUnits(p)})+'</span>'); });
+    if(mt && mt.result && mt.result.result) picks.push('<span class="rp"><b>Your O/U</b> '+chip(mt.result.result, (mt.side==='over'?'Over ':'Under ')+mt.line+' '+(num(mt.result.profit)?money(mt.result.profit/pickUnits(mt)*stkMul(mt)):''))+uTag({u:stkMul(mt)})+'</span>');
+    propsOf(g.id).forEach(function(p){ if(p.result && p.result !== 'void') picks.push('<span class="rp"><b>Your prop</b> '+chip(p.result, esc(p.player)+' '+(p.side==='over'?'O':'U')+' '+p.line+' '+esc(propStat(p.stat, p.sport))+(num(p.actual)?' (had '+p.actual+')':''))+uTag({u:stkMul(p)})+'</span>'); });
     return '<div class="rstrip"><div class="rs-tag">Final \u00b7 result</div><div class="rtiles">'+tiles.join('')+'</div>'
       + (picks.length ? '<div class="rs-p">'+picks.join('')+'</div>' : '<div class="rs-p muted">No picks on this game.</div>') + '</div>';
   }
@@ -5259,6 +5276,7 @@ footer b{color:var(--ink);}
     }
     DASH[f.getAttribute('data-f')] = f.getAttribute('data-v'); saveDash();
     document.querySelectorAll('.segctl button[data-f="'+f.getAttribute('data-f')+'"]').forEach(function(b){ b.setAttribute('aria-pressed', String(b===f)); });
+    if(f.getAttribute('data-f') === 'stakes'){ applyStakes(); rerenderSlate(); }
     LOG.shown = 50; renderDash(); renderLog();
   });
   document.addEventListener('change', function(e){
@@ -5327,7 +5345,7 @@ footer b{color:var(--ink);}
     btn.disabled = true; btn.textContent = '\u21bb Refreshing\u2026';
     fetch('data.json?t='+Date.now(), {cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(d){
       var fresh = d.generatedAt !== before;
-      DATA = d; VIEW_PAST = false; render(); reconcile(); Object.keys(GAMES).forEach(renderPickRow); renderSubmitBar();
+      DATA = d; VIEW_PAST = false; applyStakes(); render(); reconcile(); Object.keys(GAMES).forEach(renderPickRow); renderSubmitBar();
       showRefreshNote((fresh ? 'Loaded newer data.' : 'You already have the latest published data.')
         + ' To grade games that are already final and pull fresh scores, lines and injury news right now, <a href="'+refreshIssueUrl()+'" target="_blank" rel="noopener" id="runwf">run the workflows</a>'
         + ' (GitHub opens: click <b>Submit new issue</b>; the sheet is rebuilt about 5\u201310 minutes later, then tap Refresh again).');
@@ -5350,7 +5368,7 @@ footer b{color:var(--ink);}
         return;
       }
     }
-    DATA = d; var lp = loadPending(); pending = lp.sides; pendingScores = lp.scores; pendingTotals = lp.totals; pendingAlt = lp.alts; pendingTotAlt = lp.totAlts; pendingProps = lp.props; pendingWhy = lp.why; pendingTotWhy = lp.totWhy; pendingUnits = lp.units; pendingTotUnits = lp.totUnits; pendingCalls = lp.calls; render(); reconcile(); Object.keys(GAMES).forEach(renderPickRow); renderSubmitBar();
+    DATA = d; applyStakes(); var lp = loadPending(); pending = lp.sides; pendingScores = lp.scores; pendingTotals = lp.totals; pendingAlt = lp.alts; pendingTotAlt = lp.totAlts; pendingProps = lp.props; pendingWhy = lp.why; pendingTotWhy = lp.totWhy; pendingUnits = lp.units; pendingTotUnits = lp.totUnits; pendingCalls = lp.calls; render(); reconcile(); Object.keys(GAMES).forEach(renderPickRow); renderSubmitBar();
   }).catch(function(){
     document.getElementById('app').innerHTML = '<p class="loading">Couldn\'t load data.json. If you opened this file directly, run <span class="mono">python scripts/build_site.py</span> and open <span class="mono">_site/index.html</span> through a local server instead.</p>';
   });

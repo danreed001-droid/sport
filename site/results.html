@@ -86,8 +86,24 @@ a{color:var(--accent-ink);}
 </div>
 <script>
 (function(){
-  var DATA = null, ROWS = [];
+  var DATA = null, ROWS = [], RAW = [];
   var F = {sport:'all', kind:'all', result:'all'};
+  // Stakes (2026-12-17, the user's call): "1 unit each" (the default) counts every pick at $100;
+  // "With stakes" scales each by the units put on it (results.json rows come staked).
+  var STAKES = 'flat';
+  try{ if(localStorage.getItem('results.stakes') === 'units') STAKES = 'units'; }catch(e){}
+  function viewRows(){
+    if(STAKES === 'units') return RAW;
+    return RAW.map(function(r){
+      var u = isNum(r.stake) && r.stake > 0 ? r.stake : 1;
+      if(u === 1) return r;
+      var o = Object.assign({}, r);
+      if(isNum(o.units)) o.units = Math.round(o.units/u*100)/100;
+      if(isNum(o.mlUnits)) o.mlUnits = Math.round(o.mlUnits/u*100)/100;
+      o.stake = 1;
+      return o;
+    });
+  }
   function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function isNum(v){ return typeof v==='number' && isFinite(v); }
   function sgn(v){ return isNum(v) ? (v>0?'+':'')+v : ''; }
@@ -128,6 +144,7 @@ a{color:var(--accent-ink);}
       + '<text x="'+(W-R)+'" y="'+(H-6)+'" text-anchor="end" font-size="16" fill="var(--muted)">'+esc(g[g.length-1].d)+'</text></svg>';
   }
   function render(){
+    ROWS = viewRows();
     var all = ROWS, base = all;
     var side = base.filter(function(r){ return r.kind==='side'; }), tot = base.filter(function(r){ return r.kind==='total'; }), prp = base.filter(function(r){ return r.kind==='prop'; });
     var ts = tally(side), tt = tally(tot), tc = tally(side.concat(tot));
@@ -136,7 +153,7 @@ a{color:var(--accent-ink);}
     var mu = mlRows.reduce(function(a,r){ return a + (r.mlUnits||0); }, 0);
     var ci = wilson(ts.w, ts.w+ts.l), n = ts.w+ts.l;
     var roi = tc.st ? tc.u/tc.st : null;   // per unit staked (a 2-unit pick risks 2)
-    var h = '';
+    var h = '<div class="filters"><label>Stakes<select id="fu"><option value="flat"'+(STAKES==='flat'?' selected':'')+'>1 unit ($100) each</option><option value="units"'+(STAKES==='units'?' selected':'')+'>With my stakes</option></select></label></div>';
     h += '<div class="tiles">'
       + '<div class="tile"><div class="k">Spread picks</div><div class="v">'+rec(ts)+'</div><div class="s">'+pct(ts.w, n)+' &middot; '+n+' graded</div></div>'
       + '<div class="tile"><div class="k">Units (spread + over/under)</div><div class="v '+cls(tc.u)+'">'+units(tc.u)+'</div><div class="s">'+(roi===null?'':'ROI '+(roi>=0?'+':'−')+Math.abs(roi*100).toFixed(1)+'% on '+tc.n+' bets'+(Math.abs(tc.st - tc.n) > 0.01 ? ' ('+(Math.round(tc.st*10)/10)+' units staked)' : ''))+'</div></div>'
@@ -157,7 +174,7 @@ a{color:var(--accent-ink);}
     } else h += '<p style="margin:0">No graded spread picks yet.</p>';
     h += '</div>';
     var sports = Object.keys(all.reduce(function(a,r){ a[r.sport]=1; return a; }, {})).sort();
-    h += '<div class="card"><h2>Every pick</h2><p class="sub">Units: 1 unit = $100; a pick marked <b>2u</b> was a 2-unit bet, so its units won or lost are doubled (the W-L record counts each pick once). Line shown is the line I took (an alternate line is marked, with the posted line it was moved from). <b>vs close</b>: points better (+) or worse (−) than the closing line (an alternate is measured from its posted line). Beating the close over many picks is the best early sign of a real edge.</p>'
+    h += '<div class="card"><h2>Every pick</h2><p class="sub">Units: 1 unit = $100. With <b>Stakes: 1 unit each</b> every pick counts $100; with <b>With my stakes</b> a pick marked <b>2u</b> was a 2-unit bet, so its units won or lost are doubled (the W-L record counts each pick once). Line shown is the line I took (an alternate line is marked, with the posted line it was moved from). <b>vs close</b>: points better (+) or worse (−) than the closing line (an alternate is measured from its posted line). Beating the close over many picks is the best early sign of a real edge.</p>'
       + '<div class="filters"><label>Sport<select id="fs"><option value="all">All</option>'+sports.map(function(s){ return '<option value="'+s+'"'+(F.sport===s?' selected':'')+'>'+esc(SPORT[s]||s)+'</option>'; }).join('')+'</select></label>'
       + '<label>Type<select id="fk"><option value="all">All</option><option value="side"'+(F.kind==='side'?' selected':'')+'>Spread</option><option value="total"'+(F.kind==='total'?' selected':'')+'>Over/under</option><option value="prop"'+(F.kind==='prop'?' selected':'')+'>Props (player &amp; team)</option></select></label>'
       + '<label>Result<select id="fr"><option value="all">All</option><option value="W"'+(F.result==='W'?' selected':'')+'>Won</option><option value="L"'+(F.result==='L'?' selected':'')+'>Lost</option><option value="pending"'+(F.result==='pending'?' selected':'')+'>Pending</option></select></label></div>';
@@ -192,9 +209,10 @@ a{color:var(--accent-ink);}
     document.getElementById('fs').onchange = function(e){ F.sport = e.target.value; render(); };
     document.getElementById('fk').onchange = function(e){ F.kind = e.target.value; render(); };
     document.getElementById('fr').onchange = function(e){ F.result = e.target.value; render(); };
+    document.getElementById('fu').onchange = function(e){ STAKES = e.target.value; try{ localStorage.setItem('results.stakes', STAKES); }catch(x){} render(); };
   }
   fetch('results.json', {cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(d){
-    DATA = d; ROWS = d.rows || []; render();
+    DATA = d; RAW = d.rows || []; render();
   }).catch(function(){ document.getElementById('app').innerHTML = '<p class="sub">Results are unavailable right now. Try again in a minute.</p>'; });
 })();
 </script>

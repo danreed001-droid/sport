@@ -2165,6 +2165,12 @@ then locked; an invalid stake is rejected). W-L stays a count of picks; every pr
 stake), plays carry `u`, ROI is profit over units staked (`roi`/`summarize.staked`), and the pick log,
 cards and results page tag a non-1 stake ("2u"; results CSV `stake` column). The Ledger and the other
 models stay $100 flat.
+Flat / staked switch (2026-12-17, the user's call: "we are testing models", then "keep both ... a toggle
+where 1 is all are 1 unit and the other is with units"): the scorecard's filters have "Your stakes: 1 unit
+($100) each | With stakes" (`DASH.stakes`, default flat, saved with the other filters): `applyStakes()` in
+site/index.html rescales DATA.plays in place (profit / u, `u` 1) for the tiles, charts, pick log and slate
+results; the card chips use `stkMul`. The results page has a Stakes select (`viewRows`, localStorage
+`results.stakes`, default flat). The data and build stay staked; the stake buttons stay on the pick sheet.
 
 Your notes on a pick (2026-11-23, the user's ask): a "Why this pick?" box under
 your side pick and a "Why this over/under?" box under your total (`whyBox` in
