@@ -40,9 +40,9 @@
       "awaySpreadOdds": -104,
       "confidence": "skip",
       "correct": null,
-      "gameTotal": 228.5,
-      "gameTotalOverOdds": -109,
-      "gameTotalUnderOdds": -111,
+      "gameTotal": 227.5,
+      "gameTotalOverOdds": -110,
+      "gameTotalUnderOdds": -110,
       "home": "Indiana Pacers",
       "homeMoneyline": -106,
       "homeNetRtg": 0.2,
@@ -52,17 +52,18 @@
       "homeSpreadOdds": -116,
       "injuries": {
         "away": {
-          "3995": "out",
-          "4578893": "out",
-          "4914336": "out",
           "5217746": "out",
-          "6606": "out"
+          "3995": "out",
+          "6606": "out",
+          "4578893": "out",
+          "4914336": "out"
         },
         "home": {
-          "4396993": "day-to-day",
-          "4433076": "out",
+          "4396993": "out",
+          "2530530": "day-to-day",
+          "5157066": "out",
           "4592829": "out",
-          "5157066": "out"
+          "4433076": "out"
         }
       },
       "lineMove": {
@@ -72,16 +73,16 @@
         ],
         "total": [
           225.5,
-          228.5
+          227.5
         ],
         "ml": {
           "home": [
             -106.0,
-            113.0
+            119.0
           ],
           "away": [
             -112.0,
-            -134.0
+            -141.0
           ]
         },
         "public": {
@@ -89,19 +90,19 @@
           "moneyHome": 57,
           "rlm": null
         },
-        "checked": "2026-12-17T17:54:48+00:00"
+        "checked": "2026-12-17T18:33:09+00:00"
       },
       "liveLine": {
         "awaySpread": -2.5,
         "homeSpread": 2.5,
-        "awaySpreadOdds": -108,
-        "homeSpreadOdds": -112,
-        "awayMoneyline": -134,
-        "homeMoneyline": 113,
-        "total": 228.5,
-        "overOdds": -109,
-        "underOdds": -111,
-        "at": "2026-12-17T17:54:48+00:00"
+        "awaySpreadOdds": -107,
+        "homeSpreadOdds": -113,
+        "awayMoneyline": -141,
+        "homeMoneyline": 119,
+        "total": 227.5,
+        "overOdds": -110,
+        "underOdds": -110,
+        "at": "2026-12-17T18:33:09+00:00"
       },
       "netRtgGap": 17.24,
       "pick": null,
@@ -111,8 +112,19 @@
       "skipReason": "netrtg-gap",
       "skipped": true,
       "starterOut": {
+        "checked": "2026-12-17T18:33:09+00:00",
+        "line": {
+          "open": 1.5,
+          "now": 2.5
+        },
         "away": [
           {
+            "player": "Damian Lillard",
+            "pos": "PG",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 8,
             "avg": [
               18,
               30.0,
@@ -182,18 +194,17 @@
                   0.9
                 ]
               }
-            ],
-            "lastGame": false,
-            "missed": 8,
-            "out": true,
-            "player": "Damian Lillard",
-            "pos": "PG",
-            "status": "Out"
+            ]
           }
         ],
-        "checked": "2026-12-17T11:36:11+00:00",
         "home": [
           {
+            "player": "Tyrese Haliburton",
+            "pos": "PG",
+            "status": "Out",
+            "out": true,
+            "lastGame": true,
+            "missed": 0,
             "avg": [
               8,
               26.8,
@@ -263,19 +274,9 @@
                   2.3
                 ]
               }
-            ],
-            "lastGame": true,
-            "missed": 0,
-            "out": false,
-            "player": "Tyrese Haliburton",
-            "pos": "PG",
-            "status": "Day-To-Day"
+            ]
           }
-        ],
-        "line": {
-          "now": 2.5,
-          "open": 1.5
-        }
+        ]
       },
       "statLines": [
         "PD/g +2.9 vs +0.2 (2026-27 season, incl. IND's 129-106 win over GSW on Dec 16)",
@@ -287,10 +288,10 @@
       "statsLine": {
         "homeSpread": 2.5,
         "awaySpread": -2.5,
-        "homeSpreadOdds": -112,
-        "awaySpreadOdds": -108,
-        "homeMoneyline": 113,
-        "awayMoneyline": -134
+        "homeSpreadOdds": -113,
+        "awaySpreadOdds": -107,
+        "homeMoneyline": 119,
+        "awayMoneyline": -141
       },
       "statsRules": [
         {
@@ -318,7 +319,7 @@
         }
       ],
       "time": "7:00 PM ET",
-      "totalsLine": 228.5
+      "totalsLine": 227.5
     },
     {
       "altCategoryTally": "1-1",
@@ -349,9 +350,9 @@
       "awaySpreadOdds": -110,
       "confidence": "skip",
       "correct": null,
-      "gameTotal": 225.5,
-      "gameTotalOverOdds": -107,
-      "gameTotalUnderOdds": -113,
+      "gameTotal": 224.5,
+      "gameTotalOverOdds": -114,
+      "gameTotalUnderOdds": -106,
       "home": "Philadelphia 76ers",
       "homeMoneyline": -280,
       "homeNetRtg": -1.33,
@@ -361,16 +362,16 @@
       "homeSpreadOdds": -110,
       "injuries": {
         "away": {
+          "6442": "out",
           "5105806": "day-to-day",
           "5106040": "day-to-day",
-          "6442": "day-to-day",
           "4278078": "out",
           "5279129": "out"
         },
         "home": {
+          "4873090": "day-to-day",
           "4432446": "day-to-day",
           "3917376": "out",
-          "4873090": "day-to-day",
           "3912848": "out",
           "4871141": "out"
         }
@@ -382,16 +383,16 @@
         ],
         "total": [
           224.5,
-          225.5
+          224.5
         ],
         "ml": {
           "home": [
             -223.0,
-            -324.0
+            -336.0
           ],
           "away": [
             185.0,
-            261.0
+            270.0
           ]
         },
         "public": {
@@ -399,19 +400,19 @@
           "moneyHome": 47,
           "rlm": null
         },
-        "checked": "2026-12-17T17:54:48+00:00"
+        "checked": "2026-12-17T18:33:10+00:00"
       },
       "liveLine": {
-        "at": "2026-12-17T16:59:08+00:00",
-        "awayMoneyline": 261,
         "awaySpread": 8.5,
-        "awaySpreadOdds": -112,
-        "homeMoneyline": -324,
         "homeSpread": -8.5,
-        "homeSpreadOdds": -108,
-        "overOdds": -107,
-        "total": 225.5,
-        "underOdds": -113
+        "awaySpreadOdds": -104,
+        "homeSpreadOdds": -116,
+        "awayMoneyline": 270,
+        "homeMoneyline": -336,
+        "total": 224.5,
+        "overOdds": -114,
+        "underOdds": -106,
+        "at": "2026-12-17T18:33:10+00:00"
       },
       "netRtgGap": 20.69,
       "pick": null,
@@ -421,86 +422,19 @@
       "skipReason": "netrtg-gap",
       "skipped": true,
       "starterOut": {
+        "checked": "2026-12-17T18:33:09+00:00",
+        "line": {
+          "open": -5.5,
+          "now": -8.5
+        },
         "away": [
           {
-            "avg": [
-              22,
-              30.6,
-              14.0,
-              6.7,
-              1.2,
-              2.3
-            ],
-            "gainers": [
-              {
-                "player": "Caleb Martin",
-                "pos": "SF",
-                "with": [
-                  15,
-                  21.7,
-                  6.4,
-                  3.2,
-                  2.6,
-                  1.2
-                ],
-                "without": [
-                  3,
-                  28.3,
-                  8.0,
-                  4.7,
-                  3.0,
-                  1.7
-                ]
-              },
-              {
-                "player": "Daniel Gafford",
-                "pos": "PF",
-                "with": [
-                  22,
-                  23.2,
-                  10.3,
-                  6.0,
-                  1.9,
-                  0.4
-                ],
-                "without": [
-                  3,
-                  29.7,
-                  9.7,
-                  7.0,
-                  3.3,
-                  0.0
-                ]
-              },
-              {
-                "player": "Morez Johnson Jr.",
-                "pos": "PF",
-                "with": [
-                  21,
-                  18.0,
-                  6.2,
-                  4.5,
-                  1.4,
-                  0.1
-                ],
-                "without": [
-                  3,
-                  22.3,
-                  9.3,
-                  7.3,
-                  1.7,
-                  0.7
-                ]
-              }
-            ],
-            "lastGame": false,
-            "missed": 1,
+            "player": "Kyrie Irving",
+            "pos": "PG",
+            "status": "Out",
             "out": true,
-            "player": "P.J. Washington",
-            "pos": "SF",
-            "status": "Out"
-          },
-          {
+            "lastGame": true,
+            "missed": 0,
             "avg": [
               20,
               30.8,
@@ -570,18 +504,95 @@
                   0.3
                 ]
               }
+            ]
+          },
+          {
+            "player": "P.J. Washington",
+            "pos": "SF",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 1,
+            "avg": [
+              22,
+              30.6,
+              14.0,
+              6.7,
+              1.2,
+              2.3
             ],
-            "lastGame": true,
-            "missed": 0,
-            "out": false,
-            "player": "Kyrie Irving",
-            "pos": "PG",
-            "status": "Day-To-Day"
+            "gainers": [
+              {
+                "player": "Caleb Martin",
+                "pos": "SF",
+                "with": [
+                  15,
+                  21.7,
+                  6.4,
+                  3.2,
+                  2.6,
+                  1.2
+                ],
+                "without": [
+                  3,
+                  28.3,
+                  8.0,
+                  4.7,
+                  3.0,
+                  1.7
+                ]
+              },
+              {
+                "player": "Daniel Gafford",
+                "pos": "PF",
+                "with": [
+                  22,
+                  23.2,
+                  10.3,
+                  6.0,
+                  1.9,
+                  0.4
+                ],
+                "without": [
+                  3,
+                  29.7,
+                  9.7,
+                  7.0,
+                  3.3,
+                  0.0
+                ]
+              },
+              {
+                "player": "Morez Johnson Jr.",
+                "pos": "PF",
+                "with": [
+                  21,
+                  18.0,
+                  6.2,
+                  4.5,
+                  1.4,
+                  0.1
+                ],
+                "without": [
+                  3,
+                  22.3,
+                  9.3,
+                  7.3,
+                  1.7,
+                  0.7
+                ]
+              }
+            ]
           }
         ],
-        "checked": "2026-12-17T16:59:08+00:00",
         "home": [
           {
+            "player": "Jaylen Brown",
+            "pos": "SG",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 8,
             "avg": [
               16,
               33.2,
@@ -651,19 +662,9 @@
                   0.2
                 ]
               }
-            ],
-            "lastGame": false,
-            "missed": 8,
-            "out": true,
-            "player": "Jaylen Brown",
-            "pos": "SG",
-            "status": "Out"
+            ]
           }
-        ],
-        "line": {
-          "now": -8.5,
-          "open": -5.5
-        }
+        ]
       },
       "statLines": [
         "PD/g +1.5 vs -1.0 (2026-27 season)",
@@ -675,10 +676,10 @@
       "statsLine": {
         "homeSpread": -8.5,
         "awaySpread": 8.5,
-        "homeSpreadOdds": -108,
-        "awaySpreadOdds": -112,
-        "homeMoneyline": -324,
-        "awayMoneyline": 261
+        "homeSpreadOdds": -116,
+        "awaySpreadOdds": -104,
+        "homeMoneyline": -336,
+        "awayMoneyline": 270
       },
       "statsRules": [
         {
@@ -734,13 +735,13 @@
       "time": "7:00 PM ET",
       "totalsCheck": "Rule 16: Philadelphia 76ers lost by 32 on the road at Orlando Magic on 2026-12-14; now home vs. worse-record Dallas Mavericks.",
       "totalsFavors": "Over",
-      "totalsLine": 225.5,
+      "totalsLine": 224.5,
       "totalsRules": [
         {
-          "backtest": "72.5% overs, 29-11 (2018-19 and 2021-22 to now; 2019-20 and 2020-21 left out), spread 3.5+ (audit 2026-12-06: 10-10 in near pick'ems, now left out); unseen 2018-19 + 2021-22: 6-5",
+          "rule": 16,
           "detail": "Philadelphia 76ers lost by 32 on the road at Orlando Magic on 2026-12-14; now home vs. worse-record Dallas Mavericks.",
           "name": "Over when a team lost by 30+ on the road last game and now faces a weaker team, spread 3.5+ (on trial)",
-          "rule": 16
+          "backtest": "72.5% overs, 29-11 (2018-19 and 2021-22 to now; 2019-20 and 2020-21 left out), spread 3.5+ (audit 2026-12-06: 10-10 in near pick'ems, now left out); unseen 2018-19 + 2021-22: 6-5"
         }
       ]
     },
@@ -773,9 +774,9 @@
       "awaySpreadOdds": -112,
       "confidence": "skip",
       "correct": null,
-      "gameTotal": 233.5,
-      "gameTotalOverOdds": -108,
-      "gameTotalUnderOdds": -112,
+      "gameTotal": 234.5,
+      "gameTotalOverOdds": -106,
+      "gameTotalUnderOdds": -114,
       "home": "Denver Nuggets",
       "homeMoneyline": -183,
       "homeNetRtg": -0.59,
@@ -805,7 +806,7 @@
         ],
         "total": [
           232.5,
-          233.5
+          234.5
         ],
         "ml": {
           "home": [
@@ -822,19 +823,19 @@
           "moneyHome": 68,
           "rlm": null
         },
-        "checked": "2026-12-17T17:54:48+00:00"
+        "checked": "2026-12-17T18:33:10+00:00"
       },
       "liveLine": {
-        "at": "2026-12-17T13:15:25+00:00",
-        "awayMoneyline": 149,
         "awaySpread": 4.5,
-        "awaySpreadOdds": -112,
-        "homeMoneyline": -178,
         "homeSpread": -4.5,
+        "awaySpreadOdds": -112,
         "homeSpreadOdds": -108,
-        "overOdds": -108,
-        "total": 233.5,
-        "underOdds": -112
+        "awayMoneyline": 149,
+        "homeMoneyline": -178,
+        "total": 234.5,
+        "overOdds": -106,
+        "underOdds": -114,
+        "at": "2026-12-17T18:33:10+00:00"
       },
       "netRtgGap": 17.24,
       "pick": null,
@@ -1074,7 +1075,7 @@
         }
       ],
       "time": "9:00 PM ET",
-      "totalsLine": 233.5
+      "totalsLine": 234.5
     }
   ]
 }
