@@ -1258,7 +1258,18 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   jumps back up to the slate bar); picking a game from the Game list opens it. Each
   league's rules and storyline tables sit in one closed "Rules and records"
   box (`rulesBox`, `details.rulesbox`; open/shut in `dl-fold` as `r-<sport>`),
-  each table inside still opening on its own. The sticky jump strip has a second row,
+  each table inside still opening on its own. Card tabs (2026-12-17, the user's ask: "UX friendly and
+  easy to navigate ... don't cut anything"; they picked tabs over a slate list, a bottom tab bar or moving
+  the slate up): under the result tiles each card's details sit in tabs, one shown at a time
+  (`cardTabs` / `gtabShow` in site/index.html, `.gtabs` / `.gtp`): Overview (lean meter, models, mix
+  donut, the models' "why", line move, earlier meetings), Your pick (Second Opinion reasons and the pick
+  row), Charts (possession, ATS bars, running lines, net points, totals trend), Matchup (by position, team
+  strength, stat gaps), Injuries & news (starter-out alert, injury-notes check, injury watch, headlines,
+  pregame research; a ⚠ on the tab when one of the first three is there), Storylines (count on the tab).
+  An empty tab isn't shown; Your pick gets a ✓ when you have a side or total on the game. The chosen tab
+  is kept per game (localStorage `dl-gtab`, latest 300; Overview is the default). Phone page height went
+  from about 105,000 px to 35,000 (an open card ~6,100 -> 1,300-1,900).
+  The sticky jump strip has a second row,
   "Sports" (`#sportrow`, a copy of `leagueChips()`), the same filter as the
   Leagues chips below.
 - **Live scores** (2026-12-13, the user's ask: "a live scoreline for each sport ... maybe a

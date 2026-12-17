@@ -478,6 +478,15 @@ details.tv table{min-width:0;}
 .sidesline .side{display:block;}
 .meter-lbl > span{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;}
 .game{background:var(--surface);border:1px solid var(--rule);border-radius:12px;box-shadow:var(--shadow);padding:14px 16px 15px;display:flex;flex-direction:column;gap:11px;}
+.gtabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:3px;padding:3px;border:1px solid var(--rule);border-radius:10px;background:var(--surface-2, transparent);}
+.gtab{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:38px;padding:6px 8px;font:inherit;font-size:13px;font-weight:600;line-height:1.15;text-align:center;color:var(--muted);background:transparent;border:0;border-radius:7px;cursor:pointer;}
+.gtab:hover{color:var(--ink);}
+.gtab[aria-selected="true"]{background:var(--ink);color:var(--surface);}
+.gtab .gtn{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;opacity:.8;}
+.gtab .gtw{color:var(--loss, #d9534f);}
+.gtab[aria-selected="true"] .gtw{color:inherit;}
+.gtp{display:contents;}
+.gtp[hidden]{display:none;}
 .game-top{display:flex;justify-content:space-between;align-items:flex-start;gap:6px 14px;flex-wrap:wrap;}
 .teams{font-family:'Big Shoulders Display',sans-serif;font-size:21px;font-weight:700;line-height:1.1;}
 @media (max-width:520px){.mu{grid-template-columns:1fr;}.mu-meta{flex-direction:row;align-items:center;justify-content:space-between;}.mu-name{font-size:18px;}}
@@ -3990,6 +3999,8 @@ footer b{color:var(--ink);}
   function renderPickRow(id){
     var el = document.getElementById('pr-'+id);
     if(el) el.innerHTML = pickRowInner(id);
+    var tb = document.querySelector('#g-'+(window.CSS && CSS.escape ? CSS.escape(id) : id)+' .gtab[data-gt="pk"]');
+    if(tb) tb.innerHTML = 'Your pick' + gtabMark(id, 'pk');
   }
   // A finished game's result, scored on its card: who won and by how much, who
   // covered, the total against its line, then every pick on the game graded
@@ -4046,6 +4057,41 @@ footer b{color:var(--ink);}
     return '<div class="rstrip"><div class="rs-tag">Final \u00b7 result</div><div class="rtiles">'+tiles.join('')+'</div>'
       + (picks.length ? '<div class="rs-p">'+picks.join('')+'</div>' : '<div class="rs-p muted">No picks on this game.</div>') + '</div>';
   }
+  // Tabs inside each game card (2026-12-17, the user's ask: "UX friendly and easy to navigate ... don't
+  // cut anything"): Overview | Your pick | Charts | Matchup | Injuries & news | Storylines, one shown at a
+  // time. A tab with nothing in it isn't shown. The choice is kept per game (localStorage dl-gtab).
+  var GTAB = {};
+  try{ GTAB = JSON.parse(localStorage.getItem('dl-gtab') || '{}') || {}; }catch(e){ GTAB = {}; }
+  function gtabSave(){ try{ var k = Object.keys(GTAB); if(k.length > 300) k.slice(0, k.length - 300).forEach(function(x){ delete GTAB[x]; }); localStorage.setItem('dl-gtab', JSON.stringify(GTAB)); }catch(e){} }
+  function gtabMark(id, key){
+    if(key === 'pk') return effectiveSide(id) || effectiveTotal(id) ? ' <span class="gtn" title="You have a pick on this game">✓</span>' : '';
+    return '';
+  }
+  function cardTabs(id, tabs){
+    tabs = tabs.filter(function(t){ return t[0] === 'ov' || t[0] === 'pk' || String(t[2] || '').replace(/\s+/g, '') !== ''; });
+    var cur = GTAB[id];
+    if(!tabs.some(function(t){ return t[0] === cur; })) cur = 'ov';
+    return '<div class="gtabs" role="tablist" aria-label="Game sections">'
+      + tabs.map(function(t){
+          var extra = gtabMark(id, t[0]);
+          if(t[0] === 'nw' && /class="(soalert|icbox|injwatch)/.test(t[2])) extra = ' <span class="gtn gtw" title="Starters out, injury notes out of date or an injury watch">⚠</span>';
+          if(t[0] === 'st'){ var n = /Storylines \((\d+)\)/.exec(t[2]); if(n) extra = ' <span class="gtn">'+n[1]+'</span>'; }
+          return '<button type="button" role="tab" class="gtab" data-gt="'+t[0]+'" data-gid="'+esc(id)+'" aria-selected="'+(t[0] === cur)+'">'+t[1]+extra+'</button>';
+        }).join('')
+      + '</div>'
+      + tabs.map(function(t){ return '<div class="gtp" role="tabpanel" data-gt="'+t[0]+'"'+(t[0] === cur ? '' : ' hidden')+'>'+t[2]+'</div>'; }).join('');
+  }
+  function gtabShow(id, key){
+    var art = document.getElementById('g-'+id); if(!art) return;
+    art.querySelectorAll('.gtab').forEach(function(b){ b.setAttribute('aria-selected', String(b.getAttribute('data-gt') === key)); });
+    art.querySelectorAll('.gtp').forEach(function(p){ p.hidden = p.getAttribute('data-gt') !== key; });
+    if(key === 'ov') delete GTAB[id]; else GTAB[id] = key;
+    gtabSave();
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('.gtab');
+    if(b) gtabShow(b.getAttribute('data-gid'), b.getAttribute('data-gt'));
+  });
   function card(sport, g){
     GAMES[g.id] = {sport:sport, game:g};
     var who = sport==='mlb' && (g.awayPitcher||g.homePitcher) ? '<div class="sub">'+esc(g.awayPitcher||'TBD')+' vs '+esc(g.homePitcher||'TBD')+'</div>'
@@ -4092,18 +4138,14 @@ footer b{color:var(--ink);}
       + resultStrip(sport, g)
       + '<button type="button" class="gfold" data-gfold="'+esc(g.id)+'" aria-expanded="'+!gShut(g.id)+'">'+(gShut(g.id) ? 'Show details' : 'Hide details')+'</button>'
       + '<div class="gbody">'
-      + ((sport === 'soccer' || sport === 'nfl' || sport === 'cfb') && g.final ? possSaved(sport, g) : '')
-      + leanMeter(sport, g)
-      + lineMoveRow(sport, g)
-      + h2hBlock(sport, g)
-      + gapBlock(sport, g)
-      + newsBlock(sport, g)
-      + researchBlock(g)
-      + starterAlert(sport, g)
-      + injCheckBox(g)
-      + '<div class="models">'+models+'</div>'+pieRow(sport, g)+dvpBlock(sport, g)+dvpNflBlock(sport, g)+tsBlock(sport, g)+atsTrend(sport, g)+injuryWatch(g)+vetoLine(g)+storyBlock(g, sport)
-      + stat + checks + reasons
-      + '<div class="pickrow" id="pr-'+esc(g.id)+'"></div>'
+      + cardTabs(g.id, [
+          ['ov', 'Overview', leanMeter(sport, g) + '<div class="models">'+models+'</div>' + pieRow(sport, g) + vetoLine(g) + stat + checks + lineMoveRow(sport, g) + h2hBlock(sport, g)],
+          ['pk', 'Your pick', reasons + '<div class="pickrow" id="pr-'+esc(g.id)+'"></div>'],
+          ['ch', 'Charts', ((sport === 'soccer' || sport === 'nfl' || sport === 'cfb') && g.final ? possSaved(sport, g) : '') + atsTrend(sport, g)],
+          ['mu', 'Matchup', dvpBlock(sport, g) + dvpNflBlock(sport, g) + tsBlock(sport, g) + gapBlock(sport, g)],
+          ['nw', 'Injuries & news', starterAlert(sport, g) + injCheckBox(g) + injuryWatch(g) + newsBlock(sport, g) + researchBlock(g)],
+          ['st', 'Storylines', storyBlock(g, sport)]
+        ])
       + '<button type="button" class="gfold bot" data-gfold="'+esc(g.id)+'" data-bot="1">Hide details</button>'
       + '</div></article>';
   }
