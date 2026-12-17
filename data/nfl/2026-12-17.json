@@ -1,0 +1,251 @@
+{
+  "date": "2026-12-17",
+  "weekday": "Thursday",
+  "sport": "nfl",
+  "scored": false,
+  "autoSlate": true,
+  "generatedAt": "2026-12-17T05:47:25Z",
+  "games": [
+    {
+      "espnId": "401873124",
+      "away": "San Francisco 49ers",
+      "home": "Los Angeles Chargers",
+      "time": "8:15 PM ET",
+      "homeSpread": 10.5,
+      "awaySpread": -10.5,
+      "homeSpreadOdds": -110.0,
+      "awaySpreadOdds": -109.0,
+      "homeMoneyline": 470.0,
+      "awayMoneyline": -640.0,
+      "nflStatsFavors": "Los Angeles Chargers",
+      "nflStatsRules": [
+        {
+          "rule": 1,
+          "name": "Back a home underdog of 7+ points (fade a road favorite of 7+) (on trial)",
+          "backtest": "55.4% ATS, 148-119 (2010-2025 without 2020); 2010-19 79-78, 2021-25 69-41 -- failed the seasons before it was found in the 2026-12-06 audit (on trial)",
+          "detail": "Backing Los Angeles Chargers: a 10.5-point home underdog (7+) -- home dogs this big covered 62.7% ATS in 2021-2025 but only 79-78 in 2010-2019 (on trial)."
+        }
+      ],
+      "nflStatsCheck": "Rule 1: Backing Los Angeles Chargers: a 10.5-point home underdog (7+) -- home dogs this big covered 62.7% ATS in 2021-2025 but only 79-78 in 2010-2019 (on trial).",
+      "storylines": [
+        {
+          "weight": 1,
+          "live": "2-0",
+          "key": "spoiler",
+          "name": "Playing spoiler at home",
+          "team": "Los Angeles Chargers",
+          "says": "back",
+          "fact": "Week 15: Los Angeles Chargers (2-11) hosts San Francisco 49ers (12-1).",
+          "record": "38-45",
+          "pct": 45.8,
+          "leans": "San Francisco 49ers",
+          "leanPct": 54.2,
+          "against": true,
+          "unit": "ATS"
+        }
+      ],
+      "injuries": {
+        "away": {
+          "5092959": "questionable",
+          "3916903": "questionable",
+          "4242488": "out",
+          "3126486": "questionable",
+          "16737": "questionable"
+        },
+        "home": {
+          "4241597": "out",
+          "4430968": "out",
+          "4686612": "questionable",
+          "4242283": "injured reserve",
+          "3691739": "injured reserve"
+        }
+      },
+      "starterOut": {
+        "checked": "2026-12-17T05:48:30+00:00",
+        "line": {
+          "open": -2.5,
+          "now": 10.5
+        },
+        "away": [
+          {
+            "player": "Mike Evans",
+            "pos": "WR",
+            "status": "Questionable",
+            "out": false,
+            "lastGame": true,
+            "missed": 0,
+            "avg": [
+              10,
+              6.3,
+              4.0,
+              64.0,
+              0.4
+            ],
+            "gainers": [
+              {
+                "player": "Keenan Allen",
+                "pos": "WR",
+                "with": [
+                  4,
+                  4.2,
+                  3.8,
+                  44.8,
+                  0.2
+                ],
+                "without": [
+                  1,
+                  7.0,
+                  5.0,
+                  61.0,
+                  0.0
+                ]
+              },
+              {
+                "player": "Jordan Watkins",
+                "pos": "WR",
+                "with": [
+                  4,
+                  1.8,
+                  1.8,
+                  32.8,
+                  0.0
+                ],
+                "without": [
+                  3,
+                  4.3,
+                  3.0,
+                  63.7,
+                  0.3
+                ]
+              },
+              {
+                "player": "Demarcus Robinson",
+                "pos": "WR",
+                "with": [
+                  3,
+                  2.3,
+                  2.0,
+                  33.3,
+                  0.3
+                ],
+                "without": [
+                  1,
+                  4.0,
+                  3.0,
+                  22.0,
+                  0.0
+                ]
+              }
+            ]
+          }
+        ],
+        "home": [
+          {
+            "player": "Tre' Harris",
+            "pos": "WR",
+            "status": "Questionable",
+            "out": false,
+            "lastGame": false,
+            "missed": 1,
+            "avg": [
+              11,
+              4.8,
+              3.3,
+              40.2,
+              0.0
+            ],
+            "gainers": [
+              {
+                "player": "Theo Wease Jr.",
+                "pos": "WR",
+                "with": [
+                  2,
+                  1.0,
+                  0.5,
+                  8.0,
+                  0.0
+                ],
+                "without": [
+                  1,
+                  3.0,
+                  2.0,
+                  21.0,
+                  0.0
+                ]
+              },
+              {
+                "player": "Quentin Johnston",
+                "pos": "WR",
+                "with": [
+                  10,
+                  3.7,
+                  1.7,
+                  25.9,
+                  0.1
+                ],
+                "without": [
+                  2,
+                  5.5,
+                  3.0,
+                  96.5,
+                  0.5
+                ]
+              },
+              {
+                "player": "KeAndre Lambert-Smith",
+                "pos": "WR",
+                "with": [
+                  2,
+                  3.5,
+                  1.0,
+                  37.0,
+                  0.0
+                ],
+                "without": [
+                  2,
+                  5.0,
+                  2.5,
+                  16.0,
+                  0.0
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "liveLine": {
+        "awaySpread": -10.5,
+        "homeSpread": 10.5,
+        "awaySpreadOdds": -109,
+        "homeSpreadOdds": -110,
+        "awayMoneyline": -640,
+        "homeMoneyline": 470,
+        "total": 50.5,
+        "overOdds": -114,
+        "underOdds": -106,
+        "at": "2026-12-17T05:48:31+00:00"
+      },
+      "lineMove": {
+        "spread": [
+          -2.5,
+          10.5
+        ],
+        "total": [
+          47.5,
+          50.5
+        ],
+        "ml": {
+          "home": [
+            -142.0,
+            470.0
+          ],
+          "away": [
+            120.0,
+            -640.0
+          ]
+        },
+        "checked": "2026-12-17T05:48:31+00:00"
+      }
+    }
+  ]
+}
