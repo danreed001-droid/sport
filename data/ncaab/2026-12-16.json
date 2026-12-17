@@ -2,7 +2,7 @@
   "date": "2026-12-16",
   "weekday": "Wednesday",
   "sport": "ncaab",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-16T16:27:31Z",
   "auditChanges": [
     "MOR@TENN: Morehead State PD/g -12.4 -> -10.1 (Dec 15 win over North Alabama added); Tennessee still solid."
@@ -121,15 +121,7 @@
         "overOdds": -106,
         "underOdds": -114,
         "at": "2026-12-16T23:42:19+00:00"
-      },
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickCover",
-        "pickSpreadReturn"
-      ]
+      }
     },
     {
       "altCategoryTally": "0-3",
@@ -214,15 +206,7 @@
         "overOdds": -114,
         "underOdds": -106,
         "at": "2026-12-16T23:42:19+00:00"
-      },
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickCover",
-        "pickSpreadReturn"
-      ]
+      }
     },
     {
       "altCategoryTally": "0-2",
@@ -304,15 +288,7 @@
         "overOdds": -106,
         "underOdds": -114,
         "at": "2026-12-16T22:46:39+00:00"
-      },
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickCover",
-        "pickSpreadReturn"
-      ]
+      }
     },
     {
       "altCategoryTally": "0-3",
@@ -337,7 +313,7 @@
       "awayMoneyline": 920,
       "awayPDpg": 3.2,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 76.0,
       "awaySpread": 15.5,
       "awaySpreadOdds": -107,
       "confidence": null,
@@ -349,7 +325,7 @@
       "homeMoneyline": -1400,
       "homePDpg": 24,
       "homeRank": 2,
-      "homeScore": null,
+      "homeScore": 88.0,
       "homeSpread": -15.5,
       "homeSpreadOdds": -113,
       "lineMove": {
@@ -400,7 +376,8 @@
           "leans": "Memphis Tigers",
           "leanPct": 57.0,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -415,7 +392,8 @@
           "leans": "Memphis Tigers",
           "leanPct": 56.3,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "hit"
         }
       ],
       "time": "9:00 PM ET",
@@ -432,5 +410,6 @@
         "at": "2026-12-17T02:04:58+00:00"
       }
     }
-  ]
+  ],
+  "scoredAt": "2026-12-17T04:51:25.422608+00:00"
 }

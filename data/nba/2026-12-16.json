@@ -3250,7 +3250,7 @@
       "awayMoneyline": 680,
       "awayNetRtg": -10.4,
       "awayPDpg": -10.6,
-      "awayScore": null,
+      "awayScore": 111.0,
       "awaySpread": 14.5,
       "awaySpreadOdds": -105,
       "confidence": "solid",
@@ -3262,7 +3262,7 @@
       "homeMoneyline": -1060,
       "homeNetRtg": 8.1,
       "homePDpg": 8.2,
-      "homeScore": null,
+      "homeScore": 122.0,
       "homeSpread": -14.5,
       "homeSpreadOdds": -115,
       "injuries": {
@@ -3303,9 +3303,9 @@
       },
       "netRtgGap": 86.3,
       "pick": "Houston Rockets",
-      "pickCover": null,
+      "pickCover": false,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -3579,7 +3579,8 @@
           "pct": 54.5,
           "leans": "Houston Rockets",
           "leanPct": 54.5,
-          "against": false
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 0.5,
@@ -3593,21 +3594,23 @@
           "pct": 52.8,
           "leans": "Milwaukee Bucks",
           "leanPct": 52.8,
-          "against": false
+          "against": false,
+          "result": "hit"
         },
         {
           "weight": 1,
-          "live": "1-0",
+          "live": "1-1",
           "key": "payback",
           "name": "Payback with interest",
           "team": "Milwaukee Bucks",
           "says": "back",
           "fact": "Milwaukee Bucks lost the last meeting 100-132 (2026-10-28).",
-          "record": "122-162",
-          "pct": 43.0,
+          "record": "122-163",
+          "pct": 42.8,
           "leans": "Houston Rockets",
-          "leanPct": 57.0,
-          "against": true
+          "leanPct": 57.2,
+          "against": true,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -3621,7 +3624,8 @@
           "pct": 60.2,
           "leans": "Milwaukee Bucks",
           "leanPct": 60.2,
-          "against": false
+          "against": false,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -3635,7 +3639,8 @@
           "pct": 38.5,
           "leans": "Milwaukee Bucks",
           "leanPct": 61.5,
-          "against": true
+          "against": true,
+          "result": "miss"
         },
         {
           "weight": 0,
@@ -3655,7 +3660,8 @@
           "roi": 20.6,
           "leans": null,
           "leanPct": null,
-          "against": false
+          "against": false,
+          "result": "miss"
         }
       ],
       "time": "8:30 PM ET",
@@ -3681,7 +3687,20 @@
           "detail": "Backing Milwaukee Bucks: lost its last game (104-119 at Dallas Mavericks), and Houston Rockets' top scorer Alperen Sengun (22.4 a game) is back tonight after missing 1 game -- 61.1% ATS, 240-153 (2018-19 and 2021-22 to 2025-26, who actually played); unseen 2018-19 + 2021-22: 73-44; 2024-now 78-52; every season positive; after the backed team's win 212-227 (left out)."
         }
       ],
-      "statsCheck": "Rule 72: Backing Milwaukee Bucks: lost its last game (104-119 at Dallas Mavericks), and Houston Rockets' top scorer Alperen Sengun (22.4 a game) is back tonight after missing 1 game -- 61.1% ATS, 240-153 (2018-19 and 2021-22 to 2025-26, who actually played); unseen 2018-19 + 2021-22: 73-44; 2024-now 78-52; every season positive; after the backed team's win 212-227 (left out)."
+      "statsCheck": "Rule 72: Backing Milwaukee Bucks: lost its last game (104-119 at Dallas Mavericks), and Houston Rockets' top scorer Alperen Sengun (22.4 a game) is back tonight after missing 1 game -- 61.1% ATS, 240-153 (2018-19 and 2021-22 to 2025-26, who actually played); unseen 2018-19 + 2021-22: 73-44; 2024-now 78-52; every season positive; after the backed team's win 212-227 (left out).",
+      "statsCorrect": null,
+      "statsReturn": null,
+      "statsCover": true,
+      "statsSpreadReturn": 90.09,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn",
+        "statsCover",
+        "statsSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "2-0",
