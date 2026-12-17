@@ -23,7 +23,7 @@
       "altCategoryTally": "0-4",
       "altConfidence": "lean",
       "altCorrect": null,
-      "altCover": null,
+      "altCover": false,
       "altPick": "Boston Celtics",
       "altReasons": [
         "Scoring margin: Boston +9.5 PD/g vs Washington -6.9 PD/g this season \u2014 favors Boston Celtics.",
@@ -37,13 +37,13 @@
         "Matchup splits: No specific checkable style/unit mismatch found \u2014 neutral."
       ],
       "altReturn": null,
-      "altSpreadReturn": null,
+      "altSpreadReturn": -100.0,
       "auditNote": "Injury text corrected to ESPN (Pritchard/White day-to-day; George, Queta and Kyshawn George not listed; Sarr day-to-day); tally and picks unchanged.",
       "away": "Washington Wizards",
       "awayMoneyline": 464,
       "awayNetRtg": -6.8,
       "awayPDpg": -6.9,
-      "awayScore": null,
+      "awayScore": 114.0,
       "awaySpread": 11.5,
       "awaySpreadOdds": -105,
       "confidence": "solid",
@@ -55,7 +55,7 @@
       "homeMoneyline": -630,
       "homeNetRtg": 9.6,
       "homePDpg": 9.5,
-      "homeScore": null,
+      "homeScore": 119.0,
       "homeSpread": -11.5,
       "homeSpreadOdds": -116,
       "injuries": {
@@ -97,9 +97,9 @@
       },
       "netRtgGap": 89.7,
       "pick": "Boston Celtics",
-      "pickCover": null,
+      "pickCover": false,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -295,7 +295,8 @@
           "pct": 52.9,
           "leans": "Washington Wizards",
           "leanPct": 52.9,
-          "against": false
+          "against": false,
+          "result": "hit"
         },
         {
           "weight": 0.5,
@@ -309,7 +310,8 @@
           "pct": 52.6,
           "leans": "Washington Wizards",
           "leanPct": 52.6,
-          "against": false
+          "against": false,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -323,7 +325,8 @@
           "pct": 53.6,
           "leans": "Boston Celtics",
           "leanPct": 53.6,
-          "against": false
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -337,7 +340,8 @@
           "pct": 38.5,
           "leans": "Washington Wizards",
           "leanPct": 61.5,
-          "against": true
+          "against": true,
+          "result": "miss"
         },
         {
           "weight": 0,
@@ -357,7 +361,8 @@
           "roi": 20.6,
           "leans": null,
           "leanPct": null,
-          "against": false
+          "against": false,
+          "result": "miss"
         }
       ],
       "time": "7:00 PM ET",
@@ -393,7 +398,26 @@
           "detail": "Backing Boston Celtics: won its last two by 10+, and Washington Wizards's last game (103-134 at Boston Celtics) went over its total of 211.5 by 25.5 -- 61.7% ATS, 108-67 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 42-18; 2024-now 42-28."
         }
       ],
-      "statsCheck": "Rule 60: Backing Boston Celtics: won its last two by 10+, and Washington Wizards's last game (103-134 at Boston Celtics) went over its total of 211.5 by 25.5 -- 61.7% ATS, 108-67 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 42-18; 2024-now 42-28."
+      "statsCheck": "Rule 60: Backing Boston Celtics: won its last two by 10+, and Washington Wizards's last game (103-134 at Boston Celtics) went over its total of 211.5 by 25.5 -- 61.7% ATS, 108-67 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 42-18; 2024-now 42-28.",
+      "statsCorrect": null,
+      "statsReturn": null,
+      "statsCover": false,
+      "statsSpreadReturn": -100.0,
+      "totalsCorrect": true,
+      "totalsReturn": 90.91,
+      "final": true,
+      "gradedFields": [
+        "altCover",
+        "altSpreadReturn",
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn",
+        "statsCover",
+        "statsSpreadReturn",
+        "totalsCorrect",
+        "totalsReturn"
+      ]
     },
     {
       "altCategoryTally": "1-4",
@@ -419,7 +443,7 @@
       "awayMoneyline": 130,
       "awayNetRtg": -5.8,
       "awayPDpg": -5.9,
-      "awayScore": null,
+      "awayScore": 86.0,
       "awaySpread": 3.5,
       "awaySpreadOdds": -115,
       "confidence": null,
@@ -431,7 +455,7 @@
       "homeMoneyline": -154,
       "homeNetRtg": -6.9,
       "homePDpg": -6.8,
-      "homeScore": null,
+      "homeScore": 109.0,
       "homeSpread": -3.5,
       "homeSpreadOdds": -105,
       "injuries": {
@@ -504,7 +528,8 @@
           "record": "817-708",
           "says": "back",
           "team": "Charlotte Hornets",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         }
       ],
       "time": "7:00 PM ET",
@@ -520,7 +545,12 @@
         "overOdds": -113,
         "underOdds": -107,
         "at": "2026-12-17T00:08:12+00:00"
-      }
+      },
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "2-3",
@@ -546,11 +576,11 @@
       "awayMoneyline": 168,
       "awayNetRtg": -2,
       "awayPDpg": -2,
-      "awayScore": null,
+      "awayScore": 120.0,
       "awaySpread": 4.5,
       "awaySpreadOdds": -108,
       "confidence": "lean",
-      "correct": null,
+      "correct": false,
       "gameTotal": 213.5,
       "gameTotalOverOdds": -111,
       "gameTotalUnderOdds": -109,
@@ -558,7 +588,7 @@
       "homeMoneyline": -203,
       "homeNetRtg": 4.4,
       "homePDpg": 4.4,
-      "homeScore": null,
+      "homeScore": 108.0,
       "homeSpread": -4.5,
       "homeSpreadOdds": -112,
       "injuries": {
@@ -604,9 +634,9 @@
       },
       "netRtgGap": 44.8,
       "pick": "Detroit Pistons",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": false,
+      "pickReturn": -100.0,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -860,7 +890,8 @@
           "record": "266-240",
           "says": "fade",
           "team": "Detroit Pistons",
-          "weight": 0.5
+          "weight": 0.5,
+          "result": "hit"
         }
       ],
       "time": "7:00 PM ET",
@@ -876,7 +907,16 @@
         "overOdds": -111,
         "underOdds": -109,
         "at": "2026-12-16T23:42:18+00:00"
-      }
+      },
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickCover",
+        "pickReturn",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "0-3",
@@ -902,7 +942,7 @@
       "awayMoneyline": 102,
       "awayNetRtg": 0.4,
       "awayPDpg": 0.4,
-      "awayScore": null,
+      "awayScore": 106.0,
       "awaySpread": 1.5,
       "awaySpreadOdds": -110,
       "confidence": null,
@@ -914,7 +954,7 @@
       "homeMoneyline": -121,
       "homeNetRtg": -0.7,
       "homePDpg": -0.8,
-      "homeScore": null,
+      "homeScore": 129.0,
       "homeSpread": -1.5,
       "homeSpreadOdds": -110,
       "injuries": {
@@ -1167,7 +1207,20 @@
         "overOdds": -112,
         "underOdds": -108,
         "at": "2026-12-16T23:42:18+00:00"
-      }
+      },
+      "statsCorrect": true,
+      "statsReturn": 40.16,
+      "statsCover": true,
+      "statsSpreadReturn": 97.09,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "statsCorrect",
+        "statsCover",
+        "statsReturn",
+        "statsSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "2-1",
@@ -1193,7 +1246,7 @@
       "awayMoneyline": 135,
       "awayNetRtg": -3,
       "awayPDpg": -3,
-      "awayScore": null,
+      "awayScore": 130.0,
       "awaySpread": 3.5,
       "awaySpreadOdds": -116,
       "confidence": null,
@@ -1205,7 +1258,7 @@
       "homeMoneyline": -161,
       "homeNetRtg": 0.6,
       "homePDpg": 0.6,
-      "homeScore": null,
+      "homeScore": 112.0,
       "homeSpread": -3.5,
       "homeSpreadOdds": -104,
       "injuries": {
@@ -1384,7 +1437,8 @@
           "record": "817-708",
           "says": "back",
           "team": "Orlando Magic",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         }
       ],
       "time": "7:00 PM ET",
@@ -1416,7 +1470,24 @@
         "overOdds": -108,
         "underOdds": -112,
         "at": "2026-12-17T00:08:12+00:00"
-      }
+      },
+      "statsCorrect": false,
+      "statsReturn": -100.0,
+      "statsCover": false,
+      "statsSpreadReturn": -100.0,
+      "totalsCorrect": true,
+      "totalsReturn": 90.91,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "statsCorrect",
+        "statsCover",
+        "statsReturn",
+        "statsSpreadReturn",
+        "totalsCorrect",
+        "totalsReturn"
+      ]
     },
     {
       "altCategoryTally": "2-2",
@@ -1767,11 +1838,11 @@
       "awayMoneyline": -123,
       "awayNetRtg": 9.4,
       "awayPDpg": 9.7,
-      "awayScore": null,
+      "awayScore": 106.0,
       "awaySpread": -1.5,
       "awaySpreadOdds": -114,
       "confidence": "solid",
-      "correct": null,
+      "correct": true,
       "gameTotal": 216.5,
       "gameTotalOverOdds": -112,
       "gameTotalUnderOdds": -108,
@@ -1779,7 +1850,7 @@
       "homeMoneyline": 104,
       "homeNetRtg": 0.7,
       "homePDpg": 0.8,
-      "homeScore": null,
+      "homeScore": 93.0,
       "homeSpread": 1.5,
       "homeSpreadOdds": -106,
       "injuries": {
@@ -1825,9 +1896,9 @@
       },
       "netRtgGap": 41.4,
       "pick": "San Antonio Spurs",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": true,
+      "pickReturn": 81.3,
+      "pickSpreadReturn": 87.72,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -1945,7 +2016,8 @@
           "record": "882-781",
           "says": "fade",
           "team": "San Antonio Spurs",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         }
       ],
       "time": "7:30 PM ET",
@@ -1971,7 +2043,24 @@
           "detail": "Backing San Antonio Spurs: Toronto Raptors has given 108 minutes a game to players 6'4\" and under over its last five, 74 more than San Antonio Spurs (34), and the spread is -2.5 -- 70.2% ATS, 85-36 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay, spread within 2.5); unseen 2018-19 + 2021-22: 37-17; 2024-now 27-8; spreads of 3-3.5 (34-32) left out."
         }
       ],
-      "statsCheck": "Rule 65: Backing San Antonio Spurs: Toronto Raptors has given 108 minutes a game to players 6'4\" and under over its last five, 74 more than San Antonio Spurs (34), and the spread is -2.5 -- 70.2% ATS, 85-36 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay, spread within 2.5); unseen 2018-19 + 2021-22: 37-17; 2024-now 27-8; spreads of 3-3.5 (34-32) left out."
+      "statsCheck": "Rule 65: Backing San Antonio Spurs: Toronto Raptors has given 108 minutes a game to players 6'4\" and under over its last five, 74 more than San Antonio Spurs (34), and the spread is -2.5 -- 70.2% ATS, 85-36 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay, spread within 2.5); unseen 2018-19 + 2021-22: 37-17; 2024-now 27-8; spreads of 3-3.5 (34-32) left out.",
+      "statsCorrect": true,
+      "statsReturn": 70.42,
+      "statsCover": true,
+      "statsSpreadReturn": 86.21,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickCover",
+        "pickReturn",
+        "pickSpreadReturn",
+        "statsCorrect",
+        "statsCover",
+        "statsReturn",
+        "statsSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "2-1",
