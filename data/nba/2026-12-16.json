@@ -383,7 +383,17 @@
         "overOdds": -107,
         "underOdds": -113,
         "at": "2026-12-16T23:53:10+00:00"
-      }
+      },
+      "statsFavors": "Boston Celtics",
+      "statsRules": [
+        {
+          "rule": 60,
+          "name": "Back a team that won its last two by 10+ vs. an opponent whose last game went over its total by 20+ (on trial)",
+          "backtest": "61.7% ATS, 108-67 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 42-18; 2024-now 42-28",
+          "detail": "Backing Boston Celtics: won its last two by 10+, and Washington Wizards's last game (103-134 at Boston Celtics) went over its total of 211.5 by 25.5 -- 61.7% ATS, 108-67 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 42-18; 2024-now 42-28."
+        }
+      ],
+      "statsCheck": "Rule 60: Backing Boston Celtics: won its last two by 10+, and Washington Wizards's last game (103-134 at Boston Celtics) went over its total of 211.5 by 25.5 -- 61.7% ATS, 108-67 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 42-18; 2024-now 42-28."
     },
     {
       "altCategoryTally": "1-4",
@@ -1763,8 +1773,8 @@
       "confidence": "solid",
       "correct": null,
       "gameTotal": 217.5,
-      "gameTotalOverOdds": -115,
-      "gameTotalUnderOdds": -105,
+      "gameTotalOverOdds": -108,
+      "gameTotalUnderOdds": -112,
       "home": "Toronto Raptors",
       "homeMoneyline": 104,
       "homeNetRtg": 0.7,
@@ -1948,9 +1958,9 @@
         "awayMoneyline": -142,
         "homeMoneyline": 120,
         "total": 217.5,
-        "overOdds": -115,
-        "underOdds": -105,
-        "at": "2026-12-17T00:12:55+00:00"
+        "overOdds": -108,
+        "underOdds": -112,
+        "at": "2026-12-17T00:23:29+00:00"
       },
       "statsFavors": "San Antonio Spurs",
       "statsRules": [
@@ -2350,9 +2360,9 @@
       "awaySpreadOdds": -106,
       "confidence": null,
       "correct": null,
-      "gameTotal": 228.5,
-      "gameTotalOverOdds": -113,
-      "gameTotalUnderOdds": -107,
+      "gameTotal": 229.5,
+      "gameTotalOverOdds": -105,
+      "gameTotalUnderOdds": -115,
       "home": "Memphis Grizzlies",
       "homeMoneyline": 109,
       "homeNetRtg": 7.1,
@@ -2377,7 +2387,7 @@
         ],
         "total": [
           230.5,
-          228.5
+          229.5
         ],
         "ml": {
           "home": [
@@ -2394,7 +2404,7 @@
           "moneyHome": 26,
           "rlm": null
         },
-        "checked": "2026-12-16T23:53:10+00:00"
+        "checked": "2026-12-17T00:23:30+00:00"
       },
       "netRtgGap": 20.7,
       "pick": null,
@@ -2610,7 +2620,7 @@
         }
       ],
       "time": "8:00 PM ET",
-      "totalsLine": 228.5,
+      "totalsLine": 229.5,
       "liveLine": {
         "awaySpread": -1.5,
         "homeSpread": 1.5,
@@ -2618,10 +2628,10 @@
         "homeSpreadOdds": -108,
         "awayMoneyline": -120,
         "homeMoneyline": 101,
-        "total": 228.5,
-        "overOdds": -113,
-        "underOdds": -107,
-        "at": "2026-12-16T23:22:19+00:00"
+        "total": 229.5,
+        "overOdds": -105,
+        "underOdds": -115,
+        "at": "2026-12-17T00:23:30+00:00"
       }
     },
     {
@@ -2653,9 +2663,9 @@
       "awaySpreadOdds": -103,
       "confidence": "solid",
       "correct": null,
-      "gameTotal": 224.5,
-      "gameTotalOverOdds": -116,
-      "gameTotalUnderOdds": -105,
+      "gameTotal": 225.5,
+      "gameTotalOverOdds": -107,
+      "gameTotalUnderOdds": -113,
       "home": "New Orleans Pelicans",
       "homeMoneyline": 199,
       "homeNetRtg": -5.4,
@@ -2682,7 +2692,7 @@
         ],
         "total": [
           220.5,
-          224.5
+          225.5
         ],
         "ml": {
           "home": [
@@ -2699,7 +2709,7 @@
           "moneyHome": 46,
           "rlm": null
         },
-        "checked": "2026-12-16T23:53:10+00:00"
+        "checked": "2026-12-17T00:23:30+00:00"
       },
       "netRtgGap": 58.7,
       "pick": "New York Knicks",
@@ -2733,7 +2743,7 @@
       ],
       "statsSpread": 6.5,
       "time": "8:00 PM ET",
-      "totalsLine": 224.5,
+      "totalsLine": 225.5,
       "liveLine": {
         "awaySpread": -6.5,
         "homeSpread": 6.5,
@@ -2741,10 +2751,10 @@
         "homeSpreadOdds": -112,
         "awayMoneyline": -254,
         "homeMoneyline": 209,
-        "total": 224.5,
-        "overOdds": -116,
-        "underOdds": -105,
-        "at": "2026-12-16T23:53:10+00:00"
+        "total": 225.5,
+        "overOdds": -107,
+        "underOdds": -113,
+        "at": "2026-12-17T00:23:30+00:00"
       }
     },
     {
@@ -2790,7 +2800,7 @@
           "3907387": "out"
         },
         "home": {
-          "4222252": "day-to-day",
+          "4222252": "out",
           "4593803": "out",
           "5061603": "out",
           "4683692": "out",
@@ -2831,7 +2841,7 @@
       "skipReason": null,
       "skipped": false,
       "starterOut": {
-        "checked": "2026-12-16T23:22:18+00:00",
+        "checked": "2026-12-17T00:23:29+00:00",
         "line": {
           "open": -14.5,
           "now": -15.5
@@ -2971,34 +2981,14 @@
                   1.4,
                   0.7
                 ]
-              },
-              {
-                "player": "Isaiah Hartenstein",
-                "pos": "C",
-                "with": [
-                  3,
-                  22.3,
-                  7.3,
-                  7.0,
-                  2.0,
-                  0.0
-                ],
-                "without": [
-                  21,
-                  27.1,
-                  7.9,
-                  11.7,
-                  3.8,
-                  0.0
-                ]
               }
             ]
           },
           {
             "player": "Isaiah Hartenstein",
             "pos": "C",
-            "status": "Day-To-Day",
-            "out": false,
+            "status": "Out",
+            "out": true,
             "lastGame": false,
             "missed": 1,
             "avg": [
@@ -3113,8 +3103,8 @@
       "confidence": "solid",
       "correct": null,
       "gameTotal": 230.5,
-      "gameTotalOverOdds": -115,
-      "gameTotalUnderOdds": -105,
+      "gameTotalOverOdds": -105,
+      "gameTotalUnderOdds": -115,
       "home": "Houston Rockets",
       "homeMoneyline": -1060,
       "homeNetRtg": 8.1,
@@ -3582,9 +3572,9 @@
         "awayMoneyline": 620,
         "homeMoneyline": -920,
         "total": 230.5,
-        "overOdds": -115,
-        "underOdds": -105,
-        "at": "2026-12-16T22:46:39+00:00"
+        "overOdds": -105,
+        "underOdds": -115,
+        "at": "2026-12-17T00:23:30+00:00"
       }
     },
     {
@@ -3616,9 +3606,9 @@
       "awaySpreadOdds": -110,
       "confidence": null,
       "correct": null,
-      "gameTotal": 223.5,
-      "gameTotalOverOdds": -112,
-      "gameTotalUnderOdds": -108,
+      "gameTotal": 224.5,
+      "gameTotalOverOdds": -108,
+      "gameTotalUnderOdds": -112,
       "home": "Minnesota Timberwolves",
       "homeMoneyline": -149,
       "homeNetRtg": 8.4,
