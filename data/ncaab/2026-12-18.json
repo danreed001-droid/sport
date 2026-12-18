@@ -18,19 +18,19 @@
       "awayMoneyline": 10000,
       "total": 150.5,
       "liveLine": {
-        "awaySpread": 38.5,
-        "homeSpread": -38.5,
-        "awaySpreadOdds": -104,
-        "homeSpreadOdds": -116,
+        "awaySpread": 39.5,
+        "homeSpread": -39.5,
+        "awaySpreadOdds": -116,
+        "homeSpreadOdds": -104,
         "total": 150.5,
         "overOdds": -107,
         "underOdds": -113,
-        "at": "2026-12-18T05:13:16+00:00"
+        "at": "2026-12-18T06:09:12+00:00"
       },
       "lineMove": {
         "spread": [
           -38.5,
-          -38.5
+          -39.5
         ],
         "total": [
           148.5,
@@ -42,8 +42,11 @@
             10000.0
           ]
         },
-        "checked": "2026-12-18T05:13:16+00:00"
-      }
+        "checked": "2026-12-18T06:09:12+00:00"
+      },
+      "gameTotal": 150.5,
+      "gameTotalOverOdds": -107,
+      "gameTotalUnderOdds": -113
     },
     {
       "espnId": "401916294",
@@ -89,7 +92,57 @@
           ]
         },
         "checked": "2026-12-18T05:13:17+00:00"
-      }
+      },
+      "gameTotal": 149.5,
+      "gameTotalOverOdds": -114,
+      "gameTotalUnderOdds": -106,
+      "storylines": [
+        {
+          "weight": 1,
+          "live": "8-8",
+          "key": "close_call",
+          "name": "Close call",
+          "team": "Indiana Hoosiers",
+          "says": "fade",
+          "fact": "Indiana beat UCF 82-80 last time out.",
+          "record": "383-289",
+          "pct": 57.0,
+          "leans": "Missouri Tigers",
+          "leanPct": 57.0,
+          "against": false,
+          "unit": "ATS"
+        },
+        {
+          "weight": 1,
+          "live": "5-1",
+          "key": "ot_loser",
+          "name": "Overtime heartbreak",
+          "team": "Missouri Tigers",
+          "says": "back",
+          "fact": "Missouri lost to Nebraska 75-83 in overtime last time out.",
+          "record": "148-114",
+          "pct": 56.5,
+          "leans": "Missouri Tigers",
+          "leanPct": 56.5,
+          "against": false,
+          "unit": "ATS"
+        },
+        {
+          "weight": 0.5,
+          "live": "9-8",
+          "key": "mte_hangover",
+          "name": "Tournament-trip hangover",
+          "team": "Missouri Tigers",
+          "says": "fade",
+          "fact": "Missouri's first game back from neutral-site games (Bad Boy Mowers Series).",
+          "record": "133-117",
+          "pct": 53.2,
+          "leans": "Indiana Hoosiers",
+          "leanPct": 53.2,
+          "against": false,
+          "unit": "ATS"
+        }
+      ]
     },
     {
       "espnId": "401911353",
@@ -136,7 +189,10 @@
           ]
         },
         "checked": "2026-12-18T05:13:17+00:00"
-      }
+      },
+      "gameTotal": 149.5,
+      "gameTotalOverOdds": -108,
+      "gameTotalUnderOdds": -112
     },
     {
       "espnId": "401920419",
@@ -153,14 +209,14 @@
       "liveLine": {
         "awaySpread": 8.5,
         "homeSpread": -8.5,
-        "awaySpreadOdds": -114,
-        "homeSpreadOdds": -106,
+        "awaySpreadOdds": -116,
+        "homeSpreadOdds": -104,
         "awayMoneyline": 325,
         "homeMoneyline": -413,
         "total": 154.5,
         "overOdds": -110,
         "underOdds": -110,
-        "at": "2026-12-18T05:13:17+00:00"
+        "at": "2026-12-18T06:09:12+00:00"
       },
       "lineMove": {
         "spread": [
@@ -182,7 +238,57 @@
           ]
         },
         "checked": "2026-12-18T05:13:17+00:00"
-      }
+      },
+      "gameTotal": 154.5,
+      "gameTotalOverOdds": -110,
+      "gameTotalUnderOdds": -110,
+      "storylines": [
+        {
+          "weight": 1,
+          "live": "7-9",
+          "key": "big_stage",
+          "name": "Down from the big stage",
+          "team": "LSU Tigers",
+          "says": "fade",
+          "fact": "LSU played #1 Houston last time out (won 76-63).",
+          "record": "279-243",
+          "pct": 53.4,
+          "leans": "High Point Panthers",
+          "leanPct": 53.4,
+          "against": false,
+          "unit": "ATS"
+        },
+        {
+          "weight": 0.5,
+          "live": "11-8",
+          "key": "poll_riser",
+          "name": "Poll riser",
+          "team": "LSU Tigers",
+          "says": "fade",
+          "fact": "LSU moved up from #14 to #5 in this week's AP poll.",
+          "record": "246-273",
+          "pct": 47.4,
+          "leans": "LSU Tigers",
+          "leanPct": 52.6,
+          "against": true,
+          "unit": "ATS"
+        },
+        {
+          "weight": 1,
+          "live": "12-9",
+          "key": "rolling_dog",
+          "name": "Rolling underdog",
+          "team": "High Point Panthers",
+          "says": "back",
+          "fact": "High Point has won 13 straight and is a +8.5 underdog.",
+          "record": "276-311",
+          "pct": 47.0,
+          "leans": "LSU Tigers",
+          "leanPct": 53.0,
+          "against": true,
+          "unit": "ATS"
+        }
+      ]
     }
   ]
 }
