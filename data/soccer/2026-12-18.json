@@ -2,7 +2,7 @@
   "date": "2026-12-18",
   "weekday": "Friday",
   "sport": "soccer",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-18T13:01:27Z",
   "scopeNote": "Scope limited per user instruction to EPL, La Liga, Bundesliga, Serie A, Ligue 1 only. No EPL, La Liga or Ligue 1 (men's) matches fell on this date; a French women's Premi\u00e8re Ligue fixture (Marseille vs Montpellier) was excluded as out of scope.",
   "games": [
@@ -26,12 +26,12 @@
       "awayGK": "Karl Hein",
       "awayKeeperSavePct": 66.7,
       "awayMoneyline": 660,
-      "awayScore": null,
+      "awayScore": 0.0,
       "awayStriker": "Niclas Fullkrug",
       "awayXGpg": -0.3,
       "competition": "Bundesliga",
       "confidence": "solid",
-      "correct": null,
+      "correct": true,
       "drawMoneyline": 470,
       "home": "Bayern Munich",
       "homeDrawRate": 0.385,
@@ -39,11 +39,11 @@
       "homeGK": "Sven Ulreich",
       "homeKeeperSavePct": null,
       "homeMoneyline": -286,
-      "homeScore": null,
+      "homeScore": 2.0,
       "homeStriker": "Lennart Karl",
       "homeXGpg": 1.5,
       "pick": "Bayern Munich",
-      "pickReturn": null,
+      "pickReturn": 34.97,
       "result": null,
       "skipped": false,
       "statLines": [
@@ -179,12 +179,7 @@
           ]
         },
         "checked": "2026-12-18T17:20:59+00:00"
-      },
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      }
     },
     {
       "altCategoryTally": "Home 2 - Draw 0 - Away 0",
@@ -204,12 +199,12 @@
       "awayGK": "Ivan Provedel",
       "awayKeeperSavePct": 74,
       "awayMoneyline": -323,
-      "awayScore": null,
+      "awayScore": 5.0,
       "awayStriker": "Lautaro Martinez",
       "awayXGpg": 1.42,
       "competition": "Serie A",
       "confidence": "solid",
-      "correct": null,
+      "correct": true,
       "drawMoneyline": 470,
       "home": "Lecce",
       "homeDrawRate": 0.067,
@@ -217,11 +212,11 @@
       "homeGK": "Wladimiro Falcone",
       "homeKeeperSavePct": 67.6,
       "homeMoneyline": 800,
-      "homeScore": null,
+      "homeScore": 1.0,
       "homeStriker": "Willem Geubbels",
       "homeXGpg": -0.62,
       "pick": "Internazionale",
-      "pickReturn": null,
+      "pickReturn": 30.96,
       "result": null,
       "skipped": false,
       "statLines": [
@@ -272,5 +267,6 @@
         "checked": "2026-12-18T19:13:18+00:00"
       }
     }
-  ]
+  ],
+  "scoredAt": "2026-12-18T21:39:03.254603+00:00"
 }
