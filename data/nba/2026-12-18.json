@@ -679,8 +679,8 @@
       "confidence": "skip",
       "correct": null,
       "gameTotal": 225.5,
-      "gameTotalOverOdds": -107,
-      "gameTotalUnderOdds": -113,
+      "gameTotalOverOdds": -112,
+      "gameTotalUnderOdds": -108,
       "home": "Toronto Raptors",
       "homeMoneyline": -112,
       "homeNetRtg": 0.3,
@@ -690,24 +690,24 @@
       "homeSpreadOdds": -109,
       "injuries": {
         "away": {
+          "4066436": "out",
           "6589": "out",
-          "4066436": "day-to-day",
           "3975": "day-to-day",
           "4432171": "out",
           "6430": "out"
         },
         "home": {
-          "5093267": "out",
-          "4431893": "day-to-day",
+          "4431893": "out",
           "4433134": "out",
           "6450": "out",
-          "4411057": "day-to-day"
+          "4411057": "day-to-day",
+          "4431684": "out"
         }
       },
       "lineMove": {
         "spread": [
           -1.5,
-          2.5
+          3.5
         ],
         "total": [
           222.5,
@@ -728,19 +728,19 @@
           "moneyHome": 29,
           "rlm": null
         },
-        "checked": "2026-12-18T21:49:27+00:00"
+        "checked": "2026-12-18T22:34:33+00:00"
       },
       "liveLine": {
-        "awaySpread": -2.5,
-        "homeSpread": 2.5,
-        "awaySpreadOdds": -117,
-        "homeSpreadOdds": -103,
+        "awaySpread": -3.5,
+        "homeSpread": 3.5,
+        "awaySpreadOdds": -103,
+        "homeSpreadOdds": -117,
         "awayMoneyline": -147,
         "homeMoneyline": 124,
         "total": 225.5,
-        "overOdds": -107,
-        "underOdds": -113,
-        "at": "2026-12-18T21:18:59+00:00"
+        "overOdds": -112,
+        "underOdds": -108,
+        "at": "2026-12-18T22:34:33+00:00"
       },
       "netRtgGap": 10.34,
       "pick": null,
@@ -750,10 +750,10 @@
       "skipReason": "netrtg-gap",
       "skipped": true,
       "starterOut": {
-        "checked": "2026-12-18T18:16:57+00:00",
+        "checked": "2026-12-18T22:34:32+00:00",
         "line": {
           "open": -1.5,
-          "now": 2.5
+          "now": 3.5
         },
         "away": [
           {
@@ -813,23 +813,101 @@
                 ]
               },
               {
-                "player": "De'Anthony Melton",
-                "pos": "SG",
+                "player": "Yaxel Lendeborg",
+                "pos": "PF",
                 "with": [
-                  20,
-                  22.7,
-                  8.8,
-                  3.8,
-                  3.0,
-                  2.0
+                  21,
+                  31.3,
+                  17.6,
+                  7.5,
+                  3.2,
+                  1.5
                 ],
                 "without": [
-                  4,
-                  26.0,
-                  16.2,
-                  3.8,
-                  4.0,
+                  5,
+                  34.4,
+                  25.2,
+                  7.4,
+                  7.0,
                   3.2
+                ]
+              }
+            ]
+          },
+          {
+            "player": "De'Anthony Melton",
+            "pos": "SG",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 1,
+            "avg": [
+              24,
+              23.2,
+              10.0,
+              3.8,
+              3.2,
+              2.2
+            ],
+            "gainers": [
+              {
+                "player": "Gui Santos",
+                "pos": "SF",
+                "with": [
+                  21,
+                  19.6,
+                  7.6,
+                  3.9,
+                  1.9,
+                  0.7
+                ],
+                "without": [
+                  2,
+                  24.5,
+                  16.0,
+                  1.5,
+                  4.0,
+                  3.0
+                ]
+              },
+              {
+                "player": "Brandon Williams",
+                "pos": "SG",
+                "with": [
+                  17,
+                  15.5,
+                  10.9,
+                  2.0,
+                  2.1,
+                  0.8
+                ],
+                "without": [
+                  2,
+                  17.5,
+                  11.5,
+                  3.0,
+                  1.5,
+                  1.0
+                ]
+              },
+              {
+                "player": "Gary Payton II",
+                "pos": "SG",
+                "with": [
+                  21,
+                  13.9,
+                  4.8,
+                  2.0,
+                  0.8,
+                  0.4
+                ],
+                "without": [
+                  2,
+                  15.5,
+                  2.0,
+                  3.5,
+                  1.0,
+                  0.0
                 ]
               }
             ]
@@ -911,84 +989,6 @@
                 ]
               }
             ]
-          },
-          {
-            "player": "De'Anthony Melton",
-            "pos": "SG",
-            "status": "Day-To-Day",
-            "out": false,
-            "lastGame": false,
-            "missed": 1,
-            "avg": [
-              24,
-              23.2,
-              10.0,
-              3.8,
-              3.2,
-              2.2
-            ],
-            "gainers": [
-              {
-                "player": "Gui Santos",
-                "pos": "SF",
-                "with": [
-                  21,
-                  19.6,
-                  7.6,
-                  3.9,
-                  1.9,
-                  0.7
-                ],
-                "without": [
-                  2,
-                  24.5,
-                  16.0,
-                  1.5,
-                  4.0,
-                  3.0
-                ]
-              },
-              {
-                "player": "Brandon Williams",
-                "pos": "SG",
-                "with": [
-                  17,
-                  15.5,
-                  10.9,
-                  2.0,
-                  2.1,
-                  0.8
-                ],
-                "without": [
-                  2,
-                  17.5,
-                  11.5,
-                  3.0,
-                  1.5,
-                  1.0
-                ]
-              },
-              {
-                "player": "Gary Payton II",
-                "pos": "SG",
-                "with": [
-                  21,
-                  13.9,
-                  4.8,
-                  2.0,
-                  0.8,
-                  0.4
-                ],
-                "without": [
-                  2,
-                  15.5,
-                  2.0,
-                  3.5,
-                  1.0,
-                  0.0
-                ]
-              }
-            ]
           }
         ],
         "home": [
@@ -1029,43 +1029,43 @@
                 ]
               },
               {
-                "player": "Jamison Battle",
+                "player": "Kyle Anderson",
                 "pos": "SF",
                 "with": [
-                  19,
-                  18.0,
-                  8.7,
-                  2.9,
-                  0.5,
-                  1.8
+                  8,
+                  5.5,
+                  1.0,
+                  1.0,
+                  1.0,
+                  0.0
                 ],
                 "without": [
-                  6,
-                  27.3,
-                  13.0,
-                  3.0,
-                  0.5,
-                  3.0
+                  5,
+                  9.2,
+                  2.0,
+                  1.6,
+                  2.0,
+                  0.0
                 ]
               },
               {
-                "player": "Trayce Jackson-Davis",
-                "pos": "PF",
+                "player": "RJ Barrett",
+                "pos": "SF",
                 "with": [
-                  12,
-                  7.9,
-                  3.5,
-                  2.3,
-                  0.5,
-                  0.0
+                  13,
+                  32.4,
+                  19.5,
+                  5.2,
+                  4.0,
+                  1.7
                 ],
                 "without": [
-                  3,
-                  12.0,
-                  2.3,
-                  5.3,
-                  0.7,
-                  0.0
+                  4,
+                  35.2,
+                  22.2,
+                  8.0,
+                  4.5,
+                  1.2
                 ]
               }
             ]
@@ -1078,14 +1078,14 @@
         "Golden State on the final leg of a 4-city road trip, with Moody and Butler III OUT and Curry, Green, Melton day-to-day; Toronto has Scottie Barnes, Kawhi Leonard and Murray-Boyles OUT plus Battle and McCullar Jr. day-to-day (ESPN, 11:45 AM ET)"
       ],
       "statsLine": {
-        "homeSpread": 2.5,
-        "awaySpread": -2.5,
-        "homeSpreadOdds": -103,
-        "awaySpreadOdds": -117,
+        "homeSpread": 3.5,
+        "awaySpread": -3.5,
+        "homeSpreadOdds": -117,
+        "awaySpreadOdds": -103,
         "homeMoneyline": 124,
         "awayMoneyline": -147
       },
-      "statsSpread": 2.5,
+      "statsSpread": 3.5,
       "statsWatch": [
         {
           "player": "Stephen Curry",
@@ -1098,18 +1098,18 @@
       ],
       "storylines": [
         {
-          "against": true,
-          "fact": "Golden State Warriors is a -2.5 road favorite on a Friday.",
-          "key": "friday",
-          "leanPct": 54.2,
-          "leans": "Golden State Warriors",
+          "weight": 1,
           "live": "9-9",
+          "key": "friday",
           "name": "Friday night lights",
-          "pct": 45.8,
-          "record": "208-246",
-          "says": "fade",
           "team": "Golden State Warriors",
-          "weight": 1
+          "says": "fade",
+          "fact": "Golden State Warriors is a -3.5 road favorite on a Friday.",
+          "record": "208-246",
+          "pct": 45.8,
+          "leans": "Golden State Warriors",
+          "leanPct": 54.2,
+          "against": true
         }
       ],
       "time": "7:00 PM ET",
@@ -2083,7 +2083,7 @@
       "lineMove": {
         "spread": [
           -11.5,
-          -9.5
+          -10.5
         ],
         "total": [
           228.5,
@@ -2104,19 +2104,19 @@
           "moneyHome": 77,
           "rlm": null
         },
-        "checked": "2026-12-18T22:19:51+00:00"
+        "checked": "2026-12-18T22:34:33+00:00"
       },
       "liveLine": {
-        "awaySpread": 9.5,
-        "homeSpread": -9.5,
-        "awaySpreadOdds": -104,
-        "homeSpreadOdds": -117,
+        "awaySpread": 10.5,
+        "homeSpread": -10.5,
+        "awaySpreadOdds": -117,
+        "homeSpreadOdds": -104,
         "awayMoneyline": 329,
         "homeMoneyline": -420,
         "total": 230.5,
         "overOdds": -113,
         "underOdds": -107,
-        "at": "2026-12-18T22:19:51+00:00"
+        "at": "2026-12-18T22:34:33+00:00"
       },
       "netRtgGap": 55.17,
       "pick": "Miami Heat",
@@ -2133,10 +2133,10 @@
       "statsCheck": "Rule 39: Backing LA Clippers: lost by 23 on the road last game (86-109 vs Charlotte Hornets) as a +4.5; now on the road vs. a better-record team, rested -- 60.3% ATS, 41-27 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 12-9; 2024-now 12-8; just under the bar in the 2026-12-06 audit.",
       "statsFavors": "LA Clippers",
       "statsLine": {
-        "homeSpread": -9.5,
-        "awaySpread": 9.5,
-        "homeSpreadOdds": -117,
-        "awaySpreadOdds": -104,
+        "homeSpread": -10.5,
+        "awaySpread": 10.5,
+        "homeSpreadOdds": -104,
+        "awaySpreadOdds": -117,
         "homeMoneyline": -420,
         "awayMoneyline": 329
       },
@@ -2148,14 +2148,14 @@
           "detail": "Backing LA Clippers: lost by 23 on the road last game (86-109 vs Charlotte Hornets) as a +4.5; now on the road vs. a better-record team, rested -- 60.3% ATS, 41-27 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 12-9; 2024-now 12-8; just under the bar in the 2026-12-06 audit."
         }
       ],
-      "statsSpread": -9.5,
+      "statsSpread": -10.5,
       "time": "8:00 PM ET",
       "totalsLine": 230.5,
       "starterOut": {
-        "checked": "2026-12-18T22:19:50+00:00",
+        "checked": "2026-12-18T22:34:32+00:00",
         "line": {
           "open": -11.5,
-          "now": -9.5
+          "now": -10.5
         },
         "away": [],
         "home": [
@@ -3677,7 +3677,7 @@
         ],
         "total": [
           225.5,
-          223.5
+          224.5
         ],
         "ml": {
           "home": [
@@ -3694,7 +3694,7 @@
           "moneyHome": 38,
           "rlm": null
         },
-        "checked": "2026-12-18T21:03:53+00:00"
+        "checked": "2026-12-18T22:34:33+00:00"
       },
       "liveLine": {
         "awaySpread": 12.5,
@@ -3703,10 +3703,10 @@
         "homeSpreadOdds": -112,
         "awayMoneyline": 444,
         "homeMoneyline": -599,
-        "total": 223.5,
-        "overOdds": -113,
-        "underOdds": -107,
-        "at": "2026-12-18T21:03:53+00:00"
+        "total": 224.5,
+        "overOdds": -107,
+        "underOdds": -113,
+        "at": "2026-12-18T22:34:33+00:00"
       },
       "netRtgGap": 72.41,
       "pick": "San Antonio Spurs",
@@ -3951,7 +3951,7 @@
         }
       ],
       "time": "8:00 PM ET",
-      "totalsLine": 223.5
+      "totalsLine": 224.5
     }
   ]
 }
