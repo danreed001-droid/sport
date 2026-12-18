@@ -1770,6 +1770,51 @@ MODEL_SIDES = (("ledger", ledger_side), ("alt", alt_side), ("trend", trend_side)
                ("blowout", blowout_side), ("stats", stats_side), ("nflstats", nflstats_side), ("ncaabstats", ncaabstats_side))
 
 
+_TEAM_GAMES = {}
+
+
+def _team_games(sport):
+    """{ESPN team name: [(date, schedule row)]} this season (from H2H_START), in date order."""
+    if sport not in _TEAM_GAMES:
+        idx, start = {}, H2H_START.get(sport, "")
+        for day, rows in _sched_rows(sport):
+            if day < start:
+                continue
+            for r in rows:
+                for t in (r[0], r[1]):
+                    idx.setdefault(t, []).append((day, r))
+        _TEAM_GAMES[sport] = idx
+    return _TEAM_GAMES[sport]
+
+
+def rest_context(sport, date_str, team, opp):
+    """A team's schedule spot around its game vs opp on date_str (ESPN names), for the game notes
+    (2026-12-18, the user's ask: days since the last game, and back-to-back games vs the same team):
+    rest = days off before the game (0 = played the day before), prevSame = the date of its previous
+    game when that was against this opponent too, nextSame = the date of its next game when that is."""
+    from datetime import date as _date
+    games = _team_games(sport).get(team) or []
+    try:
+        d0 = _date.fromisoformat(date_str)
+    except (TypeError, ValueError):
+        return {}
+    at = next((i for i, (d, r) in enumerate(games)
+               if opp in (r[0], r[1]) and abs((_date.fromisoformat(d) - d0).days) <= 1), None)
+    if at is None:
+        return {}
+    out, day = {}, _date.fromisoformat(games[at][0])
+    if at > 0:
+        pd, pr = games[at - 1]
+        out["rest"] = max(0, (day - _date.fromisoformat(pd)).days - 1)
+        if opp in (pr[0], pr[1]):
+            out["prevSame"] = pd
+    if at + 1 < len(games):
+        nd, nr = games[at + 1]
+        if opp in (nr[0], nr[1]):
+            out["nextSame"] = nd
+    return out
+
+
 def note_rows(all_docs, mypicks):
     """Your notes on finished games (data/mypicks `notes`, 2026-12-18), every date, for the pick
     sheet's "Game notes" section: the game, its score and spread, your text and tags, and each
@@ -1807,6 +1852,11 @@ def note_rows(all_docs, mypicks):
                     sp = slate_spread(sport, day, r[0], r[1])
                 if sp is not None:
                     out["sp"] = sp if home else -sp
+                try:
+                    from datetime import date as _date
+                    out["rest"] = max(0, (_date.fromisoformat(day) - _date.fromisoformat(date_str)).days - 1)
+                except ValueError:
+                    pass
                 return out
         return None
 
@@ -1825,6 +1875,10 @@ def note_rows(all_docs, mypicks):
                 row["sp"] = sp
             fa, fh = resolve_teams(sport, date_str, g.get("away"), g.get("home"))
             row["nx"] = {side: nx for side, nx in (("away", next_game(sport, date_str, fa)), ("home", next_game(sport, date_str, fh))) if nx}
+            for side, opp in (("away", fh), ("home", fa)):   # the next game is against the same team again
+                if side in row["nx"] and row["nx"][side]["o"] == opp:
+                    row["nx"][side]["same"] = 1
+            row["rs"] = {"away": rest_context(sport, date_str, fa, fh), "home": rest_context(sport, date_str, fh, fa)}
             rows.append(row)
     return rows
 
@@ -1849,6 +1903,10 @@ def slate_payload(all_docs, mypicks, slate_date, with_rosters=True):
                 # Each team's record going into the game (the card's team rows; the user's ask).
                 fa, fh = _record_names(sport, date_str, g.get("away"), g.get("home"))
                 row["awayRec"], row["homeRec"] = season_record(sport, date_str, fa), season_record(sport, date_str, fh)
+                if row["final"]:   # the Notes tab's schedule line: days off, straight games vs the same team
+                    rc = {"away": rest_context(sport, date_str, fa, fh), "home": rest_context(sport, date_str, fh, fa)}
+                    if rc["away"] or rc["home"]:
+                        row["restCtx"] = rc
                 venue = neutral_of(sport, date_str, g.get("away"), g.get("home"))
                 if venue is not None or g.get("neutral"):
                     row["neutral"] = True

@@ -2121,6 +2121,13 @@ notes with a Save link, a table per tag (times used, the tagged team's W-L and r
 that game and in its next game), tag filter chips, and every note newest first with "Open card" (switches
 the slate to that date and opens the card's Notes tab). The user's own record of what they saw: never a
 pick, not in any record, not an input to any model. Don't write notes on the user's behalf unless they ask.
+Schedule spot on each note (the same day, the user's ask: "how many days since last game ... if a game is
+back to back vs same team"): `rest_context` in build_site.py (ESPN names, data/raw/schedule from H2H_START)
+gives each team's days off going in (`rest`, 0 = played the day before) and the date of its previous / next
+game when that is against the same opponent (`prevSame` / `nextSame`). It goes on every finished payload
+game as `restCtx` (the Notes tab's "Going in" line, `noteCtx`) and on each `noteRows` row as `rs`; a row's
+next games (`nx`) carry `rest` and `same`. The card and the list say "2nd straight game between these
+teams" / "They play each other again next", and the next-game line adds the days off and "same team again".
 
 A **Models** filter (multi-select chips, like Leagues; `DASH.models`, empty = all,
 saved in localStorage) sits in the scorecard's filters and the pick log: it limits

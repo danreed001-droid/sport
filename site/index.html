@@ -511,6 +511,7 @@ details.tv table{min-width:0;}
 .gnteam{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;font-size:12.5px;}
 .gntag{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;border:1px solid var(--rule-2);}
 .gnnext{color:var(--muted);font-size:12px;flex-basis:100%;}
+.gnctx{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--muted);} .gnctx b{color:var(--ink);font-weight:600;} .gnsame{color:var(--warn);font-weight:600;}
 .game-top{display:flex;justify-content:space-between;align-items:flex-start;gap:6px 14px;flex-wrap:wrap;}
 .teams{font-family:'Big Shoulders Display',sans-serif;font-size:21px;font-weight:700;line-height:1.1;}
 @media (max-width:520px){.mu{grid-template-columns:1fr;}.mu-meta{flex-direction:row;align-items:center;justify-content:space-between;}.mu-name{font-size:18px;}}
@@ -4153,6 +4154,24 @@ footer b{color:var(--ink);}
   }
   function noteTagLabel(k){ var t = (DATA.noteTags || []).filter(function(x){ return x[0] === k; })[0]; return t ? t[1] : k; }
   function notePoss(n){ return n + (/s$/i.test(n) ? '\u2019' : '\u2019s'); }
+  // Schedule spot for a note (the user's ask, 2026-12-18): each team's days off going in, and whether the two
+  // teams' previous or next game is against each other too. rc = {away:{rest,prevSame,nextSame}, home:{...}}.
+  function noteRestTxt(n){ return !num(n) ? '' : n === 0 ? 'no day off (played the day before)' : n === 1 ? '1 day off' : n+' days off'; }
+  function noteCtx(rc, away, home, sport){
+    if(!rc) return '';
+    var A = rc.away || {}, H = rc.home || {}, na = esc(nick(away, sport)), nh = esc(nick(home, sport));
+    var rest = [[na, A], [nh, H]].filter(function(x){ return num(x[1].rest); }).map(function(x){ return '<b>'+x[0]+'</b> '+noteRestTxt(x[1].rest); });
+    var same = [];
+    if(A.prevSame && H.prevSame) same.push('2nd straight game between these teams (they also played '+esc(fmtDay(A.prevSame))+')');
+    else if(A.prevSame) same.push(na+'\u2019 last game was against '+nh+' too ('+esc(fmtDay(A.prevSame))+')');
+    else if(H.prevSame) same.push(nh+'\u2019 last game was against '+na+' too ('+esc(fmtDay(H.prevSame))+')');
+    if(A.nextSame && H.nextSame) same.push('They play each other again next ('+esc(fmtDay(A.nextSame))+')');
+    else if(A.nextSame) same.push(na+'\u2019 next game is against '+nh+' again ('+esc(fmtDay(A.nextSame))+')');
+    else if(H.nextSame) same.push(nh+'\u2019 next game is against '+na+' again ('+esc(fmtDay(H.nextSame))+')');
+    if(!rest.length && !same.length) return '';
+    return '<div class="gnctx">'+(rest.length ? '<span>Going in: '+rest.join(' \u00b7 ')+'</span>' : '')
+      + same.map(function(t){ return '<span class="gnsame">\u21bb '+t+'</span>'; }).join('')+'</div>';
+  }
   function noteTagSum(on){ return on.length ? esc(on.map(noteTagLabel).join(' \u00b7 ')) : 'tap to tag (optional)'; }
   function noteStatus(id){
     var d = DATA.slate.date, n = Object.keys(NPEND[d] || {}).length, mine = !!notePending(id), saved = noteHas(noteSaved(id));
@@ -4173,6 +4192,7 @@ footer b{color:var(--ink);}
         + '</div></details>';
     };
     return '<div class="gnote" id="gn-'+esc(id)+'"><div class="gnh"><b>What happened</b><span>Your own notes on this game, saved with your picks in the repo. Not a pick and not in any record.</span></div>'
+      + noteCtx(g.restCtx, g.away, g.home, e.sport)
       + '<textarea class="gntext" data-id="'+esc(id)+'" rows="4" maxlength="'+NOTE_MAX+'" aria-label="What happened in this game" placeholder="What decided it? e.g. led by 19 and lost, 18 turnovers, beaten on the boards, short-handed after a trade">'+esc(n.text)+'</textarea>'
       + tagRow('away') + tagRow('home')
       + '<div class="gnstat" data-id="'+esc(id)+'">'+noteStatus(id)+'</div></div>';
@@ -4235,9 +4255,9 @@ footer b{color:var(--ink);}
           var sc = r.sc ? esc(nick(r.a, r.s))+' '+r.sc[0]+', '+esc(nick(r.h, r.s))+' '+r.sc[1] : esc(r.a)+' @ '+esc(r.h);
           var team = function(side){ var tags = (r.g || {})[side] || [], nx = (r.nx || {})[side]; if(!tags.length) return '';
             return '<div class="gnteam"><b>'+esc(nick(side === 'away' ? r.a : r.h, r.s))+'</b> '+tags.map(function(k){ return '<span class="gntag">'+esc(noteTagLabel(k))+'</span>'; }).join('')
-              + (nx ? '<span class="gnnext">Next game: '+esc(fmtDay(nx.d))+' '+(nx.h ? 'vs' : 'at')+' '+esc(nick(nx.o, r.s))+' \u2014 '+noteResText(nx)+'</span>' : '')+'</div>'; };
+              + (nx ? '<span class="gnnext">Next game: '+esc(fmtDay(nx.d))+' '+(nx.h ? 'vs' : 'at')+' '+esc(nick(nx.o, r.s))+(num(nx.rest) ? ', '+noteRestTxt(nx.rest) : '')+(nx.same ? ', <b>same team again</b>' : '')+' \u2014 '+noteResText(nx)+'</span>' : '')+'</div>'; };
           return '<article class="gnitem"><div class="gnitemh"><span><b>'+esc(fmtDay(r.d))+'</b> \u00b7 '+esc(DATA.sportLabels[r.s] || r.s)+' \u00b7 '+sc+'</span><button type="button" class="gngo" data-notego="'+esc(r.id)+'" data-noted="'+esc(r.d)+'">Open card</button></div>'
-            + (r.t ? '<p class="gntxt">'+esc(r.t)+'</p>' : '') + team('away') + team('home') + '</article>';
+            + noteCtx(r.rs, r.a, r.h, r.s) + (r.t ? '<p class="gntxt">'+esc(r.t)+'</p>' : '') + team('away') + team('home') + '</article>';
         }).join('')+'</div>';
     el.innerHTML = html;
   }
