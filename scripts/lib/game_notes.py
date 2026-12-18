@@ -19,6 +19,8 @@ TAGS = [
     ("hot", "Shot hot"),
     ("cold", "Shot cold"),
     ("short", "Short-handed"),
+    ("bigout", "Big player did not play"),
+    ("lostbig", "Lost a big player in the game"),
     ("star", "Star carried them"),
     ("nohelp", "Star got no help"),
     ("bench", "Bench won it"),

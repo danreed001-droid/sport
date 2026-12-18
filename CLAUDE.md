@@ -2105,7 +2105,8 @@ happened ... hopefully these notes will show a pattern down the line"; all sport
 game's card has a **Notes** tab (`noteBox` in site/index.html, last in `cardTabs`; today's finished
 games and any past slate through the Date control): a text box (1,000 characters) and, per team, a
 foldable row of tags for that team's night (`TAGS` in scripts/lib/game_notes.py: blew a lead, came from
-behind, turnover trouble, beaten on the boards, shot hot / cold, short-handed, star carried them, star
+behind, turnover trouble, beaten on the boards, shot hot / cold, short-handed, big player did not play, lost a big player in the game
+(`bigout` / `lostbig`, the user's ask the same day), star carried them, star
 got no help, bench, defense, tired, flat, fouls, trade or roster change, lucky win, garbage-time points,
 never in doubt; 8 a team; keys are stored, so add new ones at the end and don't rename). Notes wait in
 the browser (localStorage `dl-notes`, {date: {game id: {text, tags: {away, home}}}}; tab mark ● unsaved,
