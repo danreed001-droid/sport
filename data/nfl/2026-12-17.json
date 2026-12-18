@@ -58,24 +58,24 @@
       "homeYPP": 4.8,
       "injuries": {
         "away": {
-          "5092959": "questionable",
-          "3916903": "questionable",
-          "4242488": "out",
-          "3126486": "questionable",
-          "16737": "questionable"
+          "4575665": "out",
+          "16731": "out",
+          "4430431": "out",
+          "4039029": "out",
+          "4691556": "out"
         },
         "home": {
-          "3691739": "questionable",
-          "4686612": "questionable",
-          "4241597": "out",
+          "3886812": "out",
+          "4686612": "out",
           "4430968": "out",
-          "4242283": "injured reserve"
+          "4574105": "out",
+          "4427695": "out"
         }
       },
       "lineMove": {
         "spread": [
           -2.5,
-          10.0
+          9.5
         ],
         "total": [
           47.5,
@@ -84,26 +84,26 @@
         "ml": {
           "home": [
             -142.0,
-            424.0
+            387.0
           ],
           "away": [
             120.0,
-            -563.0
+            -505.0
           ]
         },
-        "checked": "2026-12-17T23:54:32+00:00"
+        "checked": "2026-12-18T00:51:02+00:00"
       },
       "liveLine": {
-        "awaySpread": -10,
-        "homeSpread": 10,
-        "awaySpreadOdds": -105,
-        "homeSpreadOdds": -115,
-        "awayMoneyline": -563,
-        "homeMoneyline": 424,
+        "awaySpread": -9.5,
+        "homeSpread": 9.5,
+        "awaySpreadOdds": -111,
+        "homeSpreadOdds": -108,
+        "awayMoneyline": -505,
+        "homeMoneyline": 387,
         "total": 50.5,
         "overOdds": -117,
         "underOdds": -102,
-        "at": "2026-12-17T23:54:32+00:00"
+        "at": "2026-12-18T00:51:02+00:00"
       },
       "nflStatsCheck": "Rule 1: Backing Los Angeles Chargers: a 10.5-point home underdog (7+) -- home dogs this big covered 62.7% ATS in 2021-2025 but only 79-78 in 2010-2019 (on trial).",
       "nflStatsFavors": "Los Angeles Chargers",
@@ -123,90 +123,18 @@
       "skipReason": null,
       "skipped": false,
       "starterOut": {
-        "checked": "2026-12-17T17:54:48+00:00",
+        "checked": "2026-12-18T00:51:01+00:00",
         "line": {
           "open": -2.5,
-          "now": 10.0
+          "now": 9.5
         },
-        "away": [
-          {
-            "player": "Mike Evans",
-            "pos": "WR",
-            "status": "Questionable",
-            "out": false,
-            "lastGame": true,
-            "missed": 0,
-            "avg": [
-              10,
-              6.3,
-              4.0,
-              64.0,
-              0.4
-            ],
-            "gainers": [
-              {
-                "player": "Keenan Allen",
-                "pos": "WR",
-                "with": [
-                  4,
-                  4.2,
-                  3.8,
-                  44.8,
-                  0.2
-                ],
-                "without": [
-                  1,
-                  7.0,
-                  5.0,
-                  61.0,
-                  0.0
-                ]
-              },
-              {
-                "player": "Jordan Watkins",
-                "pos": "WR",
-                "with": [
-                  4,
-                  1.8,
-                  1.8,
-                  32.8,
-                  0.0
-                ],
-                "without": [
-                  3,
-                  4.3,
-                  3.0,
-                  63.7,
-                  0.3
-                ]
-              },
-              {
-                "player": "Demarcus Robinson",
-                "pos": "WR",
-                "with": [
-                  3,
-                  2.3,
-                  2.0,
-                  33.3,
-                  0.3
-                ],
-                "without": [
-                  1,
-                  4.0,
-                  3.0,
-                  22.0,
-                  0.0
-                ]
-              }
-            ]
-          }
-        ],
+        "away": [],
         "home": [
           {
             "player": "Tre' Harris",
             "pos": "WR",
-            "status": "Questionable",
-            "out": false,
+            "status": "Out",
+            "out": true,
             "lastGame": false,
             "missed": 1,
             "avg": [
