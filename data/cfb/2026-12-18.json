@@ -15,7 +15,7 @@
       "altCategoryTally": "6-0",
       "altConfidence": "strong",
       "altCorrect": null,
-      "altCover": null,
+      "altCover": false,
       "altPick": "Alabama",
       "altReasons": [
         "Scoring margin: Alabama +14.7 PD/g vs Cincinnati -6.6 PD/g favors Alabama",
@@ -26,7 +26,7 @@
         "Matchup splits: Alabama ranks 11th nationally allowing only 95.8 rush yds/g against Cincinnati's run-centric attack led by Cole Tabb (8.22 YPC, 1,225 yards), favors Alabama"
       ],
       "altReturn": null,
-      "altSpreadReturn": null,
+      "altSpreadReturn": -100.0,
       "altTrendCheck": "Alabama's last game (L 23-30 to Auburn): lost by 7, not 11+, so pattern A can't fire; pass yds/att 216/32=6.75 (<7.5), pattern B doesn't fire; rush/pass ratio 39/32=1.22 (not \u22641.0), no fade. Cincinnati's last game (L 10-42 to BYU): lost by 32 (11+) but only 321 total net yards (<426), so pattern A doesn't fire; pass yds/att 100/23=4.35 (<7.5), pattern B doesn't fire; rush/pass ratio 40/23=1.74 (not \u22641.0), no fade; pass att 23 (<41), pattern D doesn't fire. No patterns fired for either team; net swing zero.",
       "altTrendCorrect": null,
       "altTrendCover": null,
@@ -39,7 +39,7 @@
       "awayQB": "JC French IV",
       "awayQBEff": 149.6,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 27.0,
       "awaySpread": 14.5,
       "awaySpreadOdds": -104,
       "awayYPP": 6,
@@ -51,7 +51,7 @@
       "homeQB": "Keelon Russell",
       "homeQBEff": 159.43,
       "homeRank": 13,
-      "homeScore": null,
+      "homeScore": 37.0,
       "homeSpread": -14.5,
       "homeSpreadOdds": -116,
       "homeYPP": 5.9,
@@ -104,7 +104,14 @@
           ]
         },
         "checked": "2026-12-18T17:20:59+00:00"
-      }
+      },
+      "final": true,
+      "gradedFields": [
+        "altCover",
+        "altSpreadReturn",
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altBlowoutCheck": "BYU's last game was a 42-10 (32-point) win over Cincinnati, so it's eligible. Of the 5 sub-conditions: (1) reports say BYU pulled away in the second half, suggesting a closer first half \u2014 plausible hit; (2) the market is split on whether BYU is favored at all today, and the better-supported reads (DraftKings/VegasInsider) have Indiana favored, so BYU is not favored by 3+ \u2014 miss; (3) Indiana ranks 44th in takeaways forced, 7th in points allowed (not top 5), and 51st in pass defense \u2014 none clears the top-10/top-5 bar \u2014 miss; (4) BYU ran only 30 times in the win, under the 33-attempt bar \u2014 miss; (5) Bachmeier's 18 turnover-worthy plays against 17 TD passes suggest some turnover risk \u2014 plausible hit. At most 2 of 5 sub-conditions hit, short of the 3-of-5 threshold, so the check does not fire. Cincinnati was also a clearly fading, interim-staff opponent, arguing further against treating this as a meaningful 'padded' win.",
@@ -178,12 +185,12 @@
         "homeSpread": -1.5,
         "awaySpreadOdds": -112,
         "homeSpreadOdds": -108,
-        "awayMoneyline": -110,
-        "homeMoneyline": -110,
+        "awayMoneyline": -105,
+        "homeMoneyline": -115,
         "total": 43.5,
-        "overOdds": -110,
-        "underOdds": -110,
-        "at": "2026-12-18T21:39:17+00:00"
+        "overOdds": -105,
+        "underOdds": -115,
+        "at": "2026-12-18T23:30:57+00:00"
       },
       "lineMove": {
         "spread": [
@@ -197,14 +204,14 @@
         "ml": {
           "home": [
             120.0,
-            -110.0
+            -115.0
           ],
           "away": [
             -142.0,
-            -110.0
+            -105.0
           ]
         },
-        "checked": "2026-12-18T21:39:17+00:00"
+        "checked": "2026-12-18T23:30:57+00:00"
       }
     }
   ]
