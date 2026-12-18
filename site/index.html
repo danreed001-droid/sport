@@ -318,6 +318,10 @@ table.dvt{width:100%;min-width:0;border-collapse:collapse;font-size:12px;} .dvt 
 .rp{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;}
 .rchip{display:inline-block;padding:1px 6px;border-radius:6px;font-size:11.5px;font-weight:700;}
 .rchip.w{background:rgba(46,158,79,.16);color:var(--win);} .rchip.l{background:var(--loss-soft);color:var(--loss);} .rchip.p{background:var(--surface);color:var(--push);border:1px solid var(--rule);}
+.daynote{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;justify-content:space-between;margin:8px 0 10px;padding:8px 12px;border:1px solid var(--rule-2);border-left:4px solid var(--warn);border-radius:8px;background:var(--surface);font-size:13px;}
+.daynote .daynb{display:inline-flex;gap:14px;}
+.daychip[hidden]{display:none;}
+.daychip{flex:none;font:inherit;font-size:12.5px;font-weight:600;padding:4px 10px;border:1px solid var(--warn);border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer;white-space:nowrap;}
 .pastnote{margin:10px 0 6px;padding:10px 12px;border:1px solid var(--rule-2);border-left:4px solid var(--warn);border-radius:8px;background:var(--surface);font-size:13.5px;}
 .linkbtn{border:0;background:none;color:var(--ledger);font:inherit;font-weight:700;cursor:pointer;padding:0 0 0 6px;text-decoration:underline;}
 .pastview .pickrow button,.pastview .pickrow select,.pastview .pickrow input,.pastview .pickrow textarea,.pastview .scorebtn,.pastview details.score button{pointer-events:none;}
@@ -823,7 +827,7 @@ footer b{color:var(--ink);}
   <div class="stamp" id="stamp"></div>
   <button type="button" class="themebtn" id="themebtn" aria-label="Switch to light mode"></button>
 </div></div>
-<div class="jumpstrip"><div class="wrap jumpwrap"><nav class="jumpbar" id="jumpbar" aria-label="Jump to a section"></nav><select class="jumpgame" id="jumpgame" aria-label="Jump to a game" hidden></select></div><div class="wrap sportrow" id="sportrow"></div></div>
+<div class="jumpstrip"><div class="wrap jumpwrap"><button type="button" class="daychip" id="dayback" hidden></button><nav class="jumpbar" id="jumpbar" aria-label="Jump to a section"></nav><select class="jumpgame" id="jumpgame" aria-label="Jump to a game" hidden></select></div><div class="wrap sportrow" id="sportrow"></div></div>
 <button type="button" class="tolive" id="tolive" aria-label="Back to live scores"><span class="lvdot"></span><span id="tolivet">Live</span></button>
 <button type="button" class="totop" id="totop" aria-label="Back to top">↑</button>
 
@@ -1235,6 +1239,7 @@ footer b{color:var(--ink);}
   function dataBounds(){ var ps = DATA.plays; return ps.length ? [ps[0].d, ps[ps.length-1].d] : [todayStr(), todayStr()]; }
   // [from, to] inclusive YYYY-MM-DD, or null for all time
   function rangeBounds(){
+    var dd = dayOn(); if(dd) return [dd, dd];
     if(DASH.range==='7') return [daysAgo(6), todayStr()];
     if(DASH.range==='30') return [daysAgo(29), todayStr()];
     if(DASH.range==='year') return [new Date().getFullYear()+'-01-01', todayStr()];
@@ -1493,6 +1498,7 @@ footer b{color:var(--ink);}
     return '<section id="dashboard"'+foldCls('dashboard')+'>'+foldHead('dashboard', 'Scorecard', 'How everyone is doing')
       + '<p class="sec-p">Every graded play, flat $100 a bet at the lines stored on pick day (your own picks too, unless you switch Your stakes to With stakes). The filters apply to everything below them, including today\'s slate; tap more than one league or model to combine them.</p>'
       + (DATA.storyVetoFrom ? '<div class="vetonote"><b>Big change, '+esc(fmtLong(DATA.storyVetoFrom))+':</b> from this slate on, a model\'s pick on a game whose storylines lean the other way (the card\'s weighted tally at the start) <b>sits out</b>. It isn\'t counted for or against that model anywhere here: tiles, charts, tables, rule records. The pick log still shows it as "Sat out" with what it would have done. Why: this season, model picks with the storylines went 35-17 (67%) and against them 31-40 (44%). Your own picks always count. Earlier picks are unchanged.</div>' : '')
+      + '<div id="dashday"></div>'
       + '<div class="filters">'
         + '<span class="fgroup"><span class="flbl">Range</span>'+seg('range',[['7','7 days'],['30','30 days'],['year','This year'],['all','All time'],['custom','Custom']])
           + '<span class="daterange" id="rcustom"'+(DASH.range==='custom'?'':' hidden')+'><label for="rfrom" class="sr">From</label><input type="date" id="rfrom"> <span class="to">to</span> <label for="rto" class="sr">To</label><input type="date" id="rto"></span></span>'
@@ -1524,12 +1530,14 @@ footer b{color:var(--ink);}
     var el = document.getElementById('callbody'); if(!el) return;
     if(!CALL_KINDS.some(function(c){ return c[0] === CALLV; })) CALLV = 'under';
     var rows = (DATA.callRows || []).filter(function(r){ return sportOn(r.s); });
-    var ctl = '<div class="segctl callv" role="group" aria-label="Which call">'+CALL_KINDS.map(function(c){
+    var cDay = dayOn(), cAll = rows.length;
+    if(cDay) rows = rows.filter(function(r){ return r.d === cDay; });
+    var ctl = dayNote('your calls on that day\'s games', 'dn-calls') + '<div class="segctl callv" role="group" aria-label="Which call">'+CALL_KINDS.map(function(c){
         var n = rows.filter(function(r){ return r.k === c[0]; }).length;
         return '<button type="button" data-cv="'+c[0]+'" aria-pressed="'+(c[0] === CALLV)+'">'+c[3]+(n ? ' <small>'+n+'</small>' : '')+'</button>'; }).join('')+'</div>';
     var all = rows.filter(function(r){ return r.k === CALLV; });
     var K = CALL_KINDS.filter(function(c){ return c[0] === CALLV; })[0];
-    if(!all.length){ el.innerHTML = ctl + '<p class="sec-p">No calls yet. Tap a team under <b>'+K[1]+'</b> on a game card, then Submit.</p>'; return; }
+    if(!all.length){ el.innerHTML = ctl + (cDay && cAll ? '<p class="sec-p">No calls on that day.</p>' : '<p class="sec-p">No calls yet. Tap a team under <b>'+K[1]+'</b> on a game card, then Submit.</p>'); return; }
     var done = all.filter(function(r){ return r.r; }), pend = all.length - done.length;
     var agg = function(R){ var o = {h:0, m:0, w:0, l:0, d:0, c:0, x:0, p:0}; R.forEach(function(r){ var x = r.r; if(!x) return;
       if(x.hit === true) o.h++; else if(x.hit === false) o.m++;
@@ -1562,6 +1570,53 @@ footer b{color:var(--ink);}
     el.innerHTML = html;
   }
   var LOG = {result:'all', shown:50, mode:'day', day:null, from:null, to:null};
+  // One day for the whole page (2026-12-18, the user's ask: every date selector works across all
+  // sections). DAY is the day picked in Live scores, the slate bar or the pick log (null = today):
+  // all three move together, and while it's an earlier day the Scorecard, Your calls and the Game
+  // notes list show that day only, until "Show all dates" (DAYWIDE) or Back to today.
+  var DAY = null, DAYWIDE = false, USERMOVE = 0;
+  ['wheel', 'touchmove', 'keydown'].forEach(function(ev){ window.addEventListener(ev, function(){ USERMOVE++; }, {passive:true}); });
+  function dayLatest(){ return LATEST ? LATEST.slate.date : (DATA.slate || {}).date; }
+  function dayOn(){ return DAY && !DAYWIDE && DAY < dayLatest() ? DAY : null; }
+  function dayLong(d){ return new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'}); }
+  function dayNote(what, id){
+    var d = dayOn(); if(!d) return '';
+    return '<div class="daynote" id="'+id+'" role="status"><span><b>'+esc(dayLong(d))+'</b> only \u00b7 '+what+'</span>'
+      + '<span class="daynb"><button type="button" class="linkbtn" data-daywide="'+id+'">Show all dates</button><button type="button" class="linkbtn" data-dayback="'+id+'">Back to today</button></span></div>';
+  }
+  // Keep the control that was tapped where it is while the sections above it are redrawn
+  // (Safari has no scroll anchoring); stops as soon as the reader scrolls.
+  function holdPlace(id){
+    var el = id && document.getElementById(id); if(!el) return function(){};
+    var top = el.getBoundingClientRect().top, um = USERMOVE;
+    return function(){
+      var n = document.getElementById(id); if(!n || um !== USERMOVE) return;
+      var dy = n.getBoundingClientRect().top - top;
+      if(Math.abs(dy) > 1) window.scrollBy(0, dy);
+    };
+  }
+  function logRangeFromDash(){   // the scorecard's range is the pick log's too
+    var rb = rangeBounds() || dataBounds();
+    LOG.mode = 'range'; LOG.from = rb[0]; LOG.to = rb[1]; LOG.shown = 50;
+  }
+  function logDayTo(d){
+    var days = logDays(), last = days[days.length-1];
+    if(d) LOG.mode = 'day';
+    LOG.day = !d ? null : (last && d > last ? last : d); LOG.shown = 50;
+  }
+  // d: YYYY-MM-DD or null (today); src: live | slate | log | null; hold: id of the control to keep in place
+  function dayAll(d, src, hold){
+    if(d && (!/^\d{4}-\d{2}-\d{2}$/.test(d) || d < '2000' || d > '2100')) return;  // half-typed years
+    var fix = holdPlace(hold), asked = d, latest = dayLatest(), today = liveETDay();
+    if(src === 'slate' && d) d = slateResolve(d).pick;        // a day with no slate: the one it lands on
+    if(d && (d === today || (src !== 'live' && d === latest))) d = null;
+    DAY = d || null; DAYWIDE = false;
+    liveSetDate(DAY, fix);
+    logDayTo(DAY);
+    renderDash(); renderLog(); renderJump();
+    slateGo(src === 'slate' && asked ? asked : (DAY || latest), fix);
+    fix();
+  }
   function logSportPlays(){ return DATA.plays.filter(function(p){ return sportOn(p.s); }); }
   function logDays(){ var seen = {}; logSportPlays().forEach(function(p){ seen[p.d] = 1; }); return Object.keys(seen).sort(); }
   function logHtml(){
@@ -1623,6 +1678,7 @@ footer b{color:var(--ink);}
     if(!LOG.from) LOG.from = days.length > 6 ? days[days.length-7] : (days[0] || last);
     if(!LOG.to) LOG.to = last;
     var lo = LOG.mode==='day' ? LOG.day : (LOG.from <= LOG.to ? LOG.from : LOG.to), hi = LOG.mode==='day' ? LOG.day : (LOG.from <= LOG.to ? LOG.to : LOG.from);
+    document.querySelectorAll('.segctl button[data-lf="mode"]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === LOG.mode)); });
     document.getElementById('lday').hidden = LOG.mode !== 'day';
     document.getElementById('lrange').hidden = LOG.mode !== 'range';
     var ld = document.getElementById('ldate'), lf = document.getElementById('lfrom'), lt = document.getElementById('lto');
@@ -1718,8 +1774,11 @@ footer b{color:var(--ink);}
     if(!document.getElementById('dashboard')) return;
     var list = filteredPlays(), mk = DASH.market==='ats' ? 'against the spread' : 'on the moneyline';
     var rc = document.getElementById('rcustom'), rf = document.getElementById('rfrom'), rt = document.getElementById('rto'), db = dataBounds();
-    rc.hidden = DASH.range !== 'custom';
-    if(DASH.range === 'custom'){ var cb = rangeBounds(); rf.value = cb[0]; rt.value = cb[1]; }
+    var dOn = dayOn(), dn = document.getElementById('dashday');
+    if(dn) dn.innerHTML = dayNote('the scorecard shows that day\'s plays, like the other sections', 'dn-dash');
+    document.querySelectorAll('.segctl button[data-f="range"]').forEach(function(b){ b.setAttribute('aria-pressed', String(!dOn && b.getAttribute('data-v') === DASH.range)); });
+    rc.hidden = DASH.range !== 'custom' || !!dOn;
+    if(DASH.range === 'custom' && !dOn){ var cb = rangeBounds(); rf.value = cb[0]; rt.value = cb[1]; }
     rf.min = rt.min = db[0]; rf.max = rt.max = todayStr();
     document.getElementById('rangelbl').textContent = rangeLabel() + ' · ' + list.filter(function(p){ if(!playModelOn(p)) return false; if(p.tr!==undefined) return true; return DASH.market==='ats' ? p.a : (p.m && !(DASH.mlCutoff && p.x)); }).length + ' graded plays';
     var SH = shownWho();
@@ -4414,13 +4473,15 @@ footer b{color:var(--ink);}
     el.innerHTML = html;
   }
   function noteListHtml(rows){
-    var q = NOTEQ.trim().toLowerCase();
+    var q = NOTEQ.trim().toLowerCase(), nDay = dayOn(), nNote = dayNote('your notes on that day\'s games (the by-tag table below is every date)', 'dn-notes');
+    if(nDay) rows = rows.filter(function(r){ return r.d === nDay; });
+    if(nDay && !rows.length) return nNote + '<p class="sec-p">No notes on that day\'s games yet. Open a finished game\'s card below and use its Notes tab.</p>';
     var list = rows.filter(function(r){ return NOTEF === 'all' || noteRowHas(r, NOTEF); }).filter(function(r){
       return !q || [r.a, r.h, r.t, r.lz, JSON.stringify(r.w || {})].join(' ').toLowerCase().indexOf(q) >= 0; }).slice().reverse();
     var head = NOTEF === 'all' ? 'Newest first' : (NOTEF === 'sn:no' ? 'Surprises' : NOTEF === 'sn:yes' ? 'Saw it coming' : esc(noteTagLabel(NOTEF)))+', newest first';
-    if(!list.length) return '<p class="sec-p">No notes match'+(q ? ' \u201c'+esc(NOTEQ.trim())+'\u201d' : '')+'.</p>';
+    if(!list.length) return nNote + '<p class="sec-p">No notes match'+(q ? ' \u201c'+esc(NOTEQ.trim())+'\u201d' : '')+'.</p>';
     var n = Math.min(NOTEN, list.length), left = list.length - n;
-    return '<p class="gncount">'+head+(q ? ', matching \u201c'+esc(NOTEQ.trim())+'\u201d' : '')+' \u00b7 showing '+(n < list.length ? n+' of '+list.length : list.length === 1 ? 'your 1 note' : 'all '+list.length)+'</p><div class="gnlist">'
+    return nNote + '<p class="gncount">'+head+(q ? ', matching \u201c'+esc(NOTEQ.trim())+'\u201d' : '')+' \u00b7 showing '+(n < list.length ? n+' of '+list.length : list.length === 1 ? 'your 1 note' : 'all '+list.length)+'</p><div class="gnlist">'
       + list.slice(0, n).map(function(r){
           var sc = r.sc ? esc(nick(r.a, r.s))+' '+r.sc[0]+', '+esc(nick(r.h, r.s))+' '+r.sc[1] : esc(r.a)+' @ '+esc(r.h);
           var team = function(side){ var tags = (r.g || {})[side] || [], nx = (r.nx || {})[side]; if(!tags.length) return '';
@@ -4593,14 +4654,19 @@ footer b{color:var(--ink);}
       + '<span class="lvdlbl">'+esc((cur === latest ? 'Today · ' : '')+lbl)+'</span>'
       + '<button type="button" class="lvdtd" id="sdlatest"'+(cur === latest ? ' disabled' : '')+'>Today</button>';
   }
-  function slateGo(d){
-    if(!/^\d{4}-\d{2}-\d{2}$/.test(d||'') || d < '2000' || d > '2100') return;  // half-typed years
+  function slateResolve(d){
     var all = slateAllDates(), pick = d, msg = '';
     if(all.indexOf(d) < 0){
       pick = d > all[0] ? all[0] : (all.filter(function(x){ return x < d; })[0] || all[all.length-1]);
       msg = 'No slate on '+slateDateLabel(d)+'; showing '+slateDateLabel(pick)+'.';
     }
-    var note = function(){ var h = document.getElementById('slatehint'); if(h && msg) h.textContent = msg; };
+    return {pick:pick, msg:msg};
+  }
+  // The slate alone; the date controls go through dayAll, which moves every section.
+  function slateGo(d, after){
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(d||'') || d < '2000' || d > '2100') return;  // half-typed years
+    var rs = slateResolve(d), pick = rs.pick, msg = rs.msg;
+    var note = function(){ var h = document.getElementById('slatehint'); if(h && msg) h.textContent = msg; else if(h && /^No slate on/.test(h.textContent)) applySlateFilter(); if(after) after(); };
     if(pick === DATA.slate.date){ var inp = document.getElementById('slatedate'); if(inp) inp.value = pick; note(); return; }
     showSlate(pick, note);
   }
@@ -4688,6 +4754,9 @@ footer b{color:var(--ink);}
     var sports = (DATA.slate && DATA.slate.sports) || {}, items = [['live', 'Live'], ['dashboard', 'Scorecard'], ['picklog', 'Pick log'], ['calls', 'Your calls'], ['gnotes', 'Game notes'], ['slatetop', VIEW_PAST ? 'Slate' : 'Today']];
     var lg = Array.prototype.map.call(document.querySelectorAll('#slate > section[data-lg]'), function(s){ return s.getAttribute('data-lg'); })
       .filter(function(k){ return sports[k] && (sports[k].games || []).length; });
+    var dc = document.getElementById('dayback');
+    if(dc){ dc.hidden = !DAY; dc.title = DAY ? 'Every section is on '+dayLong(DAY)+'. Tap to go back to today.' : '';
+      dc.innerHTML = DAY ? esc(fmtDay(DAY))+' <span aria-hidden="true">\u2715</span><span class="sr"> Back to today</span>' : ''; }
     bar.innerHTML = items.map(function(x){ return '<a href="#'+x[0]+'" data-j="'+x[0]+'">'+x[1]+'</a>'; }).join('')
       + (lg.length ? '<span class="sep"></span>' : '')
       + lg.map(function(k){ return '<a href="#'+k+'" data-j="'+k+'">'+esc(sports[k].label || k)+'<span class="n">'+sports[k].games.length+'</span></a>'; }).join('');
@@ -4823,11 +4892,11 @@ footer b{color:var(--ink);}
         .then(function(p){ LIVE.pays[d] = p; }).catch(function(){}));
     return Promise.all(jobs).then(function(){ LIVE.dat[d] = new Date(); });
   }
-  function liveSetDate(d){
+  function liveSetDate(d, after){
     if(d && (!/^\d{4}-\d{2}-\d{2}$/.test(d) || d < '2000' || d > '2100')) return;  // half-typed years
     LIVE.date = !d || d === liveETDay() ? null : d;
     liveRender();
-    if(LIVE.date && !LIVE.dat[LIVE.date]){ var want = LIVE.date; liveFetchDate(want).then(function(){ if(LIVE.date === want) liveRender(); }); }
+    if(LIVE.date && !LIVE.dat[LIVE.date]){ var want = LIVE.date; liveFetchDate(want).then(function(){ if(LIVE.date === want){ liveRender(); if(after) after(); } }); }
   }
   function liveDateBar(){
     var today = liveETDay(), d = LIVE.date || today;
@@ -5546,12 +5615,12 @@ footer b{color:var(--ink);}
       try{ localStorage.setItem('dl-liveshut', JSON.stringify(LIVE.shut)); }catch(err){} liveRender(); return; }
     if(e.target.closest('[data-lref]')){ liveTick(true); return; }
     var ds = e.target.closest('[data-ldstep]');
-    if(ds){ liveSetDate(liveAddDays(LIVE.date || liveETDay(), +ds.getAttribute('data-ldstep'))); return; }
-    if(e.target.closest('[data-ldtoday]')){ liveSetDate(null); return; }
+    if(ds){ dayAll(liveAddDays(LIVE.date || liveETDay(), +ds.getAttribute('data-ldstep')), 'live', 'live'); return; }
+    if(e.target.closest('[data-ldtoday]')){ dayAll(null, 'live', 'live'); return; }
     var go = e.target.closest('[data-lgo]');
     if(go){ e.preventDefault(); liveGo(go); }
   });
-  document.addEventListener('change', function(e){ if(e.target.id === 'lvdate' && e.target.value) liveSetDate(e.target.value); });
+  document.addEventListener('change', function(e){ if(e.target.id === 'lvdate' && e.target.value) dayAll(e.target.value, 'live', 'live'); });
   document.addEventListener('input', function(e){
     if(e.target.id !== 'lvq') return;
     LIVE.q = e.target.value;
@@ -5620,11 +5689,15 @@ footer b{color:var(--ink);}
     }
     var po = e.target.closest('.pf-ou');
     if(po){ po.parentNode.querySelectorAll('.pf-ou').forEach(function(x){ x.setAttribute('aria-pressed', String(x===po)); }); }
-    if(e.target.closest('#sdtoday')){ showSlate(LATEST.slate.date); return; }
+    if(e.target.closest('#sdtoday')){ dayAll(null, 'slate', 'slatetop'); return; }
+    var dwb = e.target.closest('[data-daywide]');
+    if(dwb){ var fxw = holdPlace((dwb.closest('section') || {}).id); DAYWIDE = true; renderDash(); renderLog(); renderJump(); fxw(); return; }
+    var dbb = e.target.closest('[data-dayback], #dayback');
+    if(dbb){ var hb = dbb.id === 'dayback' ? null : (dbb.closest('section') || {}).id; dayAll(null, null, hb); return; }
     var sdb = e.target.closest('#sdprev, #sdnext');
     if(sdb){ if(sdb.disabled) return; var all = slateAllDates(), i = all.indexOf(DATA.slate.date) + (sdb.id==='sdprev' ? 1 : -1);
-      if(i >= 0 && i < all.length) slateGo(all[i]); return; }
-    if(e.target.closest('#sdlatest')){ slateGo(slateAllDates()[0]); return; }
+      if(i >= 0 && i < all.length) dayAll(all[i], 'slate', 'slatetop'); return; }
+    if(e.target.closest('#sdlatest')){ dayAll(null, 'slate', 'slatetop'); return; }
     var abt = e.target.closest('.abtog button');
     if(abt){ var m = abt.getAttribute('data-ab'); try { localStorage.setItem('dl-abmode', m); } catch(err){}
       document.documentElement.classList.toggle('abwin', m === 'win');
@@ -5679,7 +5752,7 @@ footer b{color:var(--ink);}
     if(e.target.id === 'lprev' || e.target.id === 'lnext'){
       var ds = logDays(), cur = LOG.day;
       var nxt = e.target.id === 'lprev' ? ds.filter(function(d){ return d < cur; }).pop() : ds.filter(function(d){ return d > cur; })[0];
-      if(nxt){ LOG.day = nxt; LOG.shown = 50; renderLog(); }
+      if(nxt) dayAll(nxt, 'log', 'ldate');
       return;
     }
     var mdb = e.target.closest('.segctl button[data-md]');
@@ -5711,18 +5784,26 @@ footer b{color:var(--ink);}
     if(f.getAttribute('data-f')==='range' && f.getAttribute('data-v')==='custom' && DASH.range!=='custom'){
       var prev = rangeBounds() || dataBounds(); DASH.from = prev[0]; DASH.to = prev[1];
     }
+    if(f.getAttribute('data-f') === 'range' && dayOn()) DAYWIDE = true;   // a range was asked for: leave the one-day view here
     DASH[f.getAttribute('data-f')] = f.getAttribute('data-v'); saveDash();
     document.querySelectorAll('.segctl button[data-f="'+f.getAttribute('data-f')+'"]').forEach(function(b){ b.setAttribute('aria-pressed', String(b===f)); });
+    if(f.getAttribute('data-f') === 'range') logRangeFromDash();
     if(f.getAttribute('data-f') === 'stakes'){ applyStakes(); rerenderSlate(); }
     LOG.shown = 50; renderDash(); renderLog();
   });
   document.addEventListener('change', function(e){
     if(e.target.id === 'mlcutoff'){ DASH.mlCutoff = e.target.checked; saveDash(); renderDash(); return; }
     var lk = {ldate:'day', lfrom:'from', lto:'to'}[e.target.id];
-    if(lk){ if(e.target.value){ LOG[lk] = e.target.value; LOG.shown = 50; renderLog(); } return; }
+    if(lk === 'day'){ if(e.target.value) dayAll(e.target.value, 'log', 'ldate'); return; }
+    if(lk){ if(e.target.value){   // the log's range is the scorecard's too
+        var fxl = holdPlace(e.target.id);
+        LOG[lk] = e.target.value; LOG.shown = 50;
+        DASH.range = 'custom'; DASH.from = LOG.from <= LOG.to ? LOG.from : LOG.to; DASH.to = LOG.from <= LOG.to ? LOG.to : LOG.from; saveDash();
+        if(dayOn()) DAYWIDE = true;
+        renderDash(); renderLog(); fxl(); } return; }
     if(e.target.id !== 'rfrom' && e.target.id !== 'rto') return;
     if(!e.target.value) return;
-    DASH[e.target.id === 'rfrom' ? 'from' : 'to'] = e.target.value; saveDash(); renderDash(); renderLog();
+    DASH[e.target.id === 'rfrom' ? 'from' : 'to'] = e.target.value; saveDash(); logRangeFromDash(); renderDash(); renderLog();
   });
   var rt = null;
   window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ if(DATA) renderDash(); }, 150); });
@@ -5782,7 +5863,7 @@ footer b{color:var(--ink);}
     btn.disabled = true; btn.textContent = '\u21bb Refreshing\u2026';
     fetch('data.json?t='+Date.now(), {cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(d){
       var fresh = d.generatedAt !== before;
-      DATA = d; VIEW_PAST = false; applyStakes(); render(); reconcile(); Object.keys(GAMES).forEach(renderPickRow); renderSubmitBar();
+      DATA = d; VIEW_PAST = false; DAY = null; DAYWIDE = false; LIVE.date = null; LOG.day = null; applyStakes(); render(); reconcile(); Object.keys(GAMES).forEach(renderPickRow); renderSubmitBar();
       showRefreshNote((fresh ? 'Loaded newer data.' : 'You already have the latest published data.')
         + ' To grade games that are already final and pull fresh scores, lines and injury news right now, <a href="'+refreshIssueUrl()+'" target="_blank" rel="noopener" id="runwf">run the workflows</a>'
         + ' (GitHub opens: click <b>Submit new issue</b>; the sheet is rebuilt about 5\u201310 minutes later, then tap Refresh again).');
@@ -5791,7 +5872,7 @@ footer b{color:var(--ink);}
     }).then(function(){ btn.disabled = false; btn.textContent = '\u21bb Refresh'; });
   }
   document.getElementById('refreshbtn').addEventListener('click', refreshData);
-  document.addEventListener('change', function(e){ if(e.target && e.target.id === 'slatedate' && e.target.value) slateGo(e.target.value); });
+  document.addEventListener('change', function(e){ if(e.target && e.target.id === 'slatedate' && e.target.value) dayAll(e.target.value, 'slate', 'slatetop'); });
 
   var PAGE_VERSION = '__PAGE_VERSION__';
   fetch('data.json', {cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(d){

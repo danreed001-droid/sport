@@ -2173,6 +2173,21 @@ jump bar's instant offset scroll), and the order is: still to note, your notes (
 `score_slate._norm_team` is memoized (`functools.lru_cache`): a site build called it 19 million times; the
 build went from about 81 s to 58 s.
 
+One day for the whole page (2026-12-18, the user's ask: "make every date selector work across all
+sections"): `DAY` in site/index.html (null = today, never saved: a reload starts on today) is set by
+`dayAll(d, src, hold)`, which every day control calls -- Live scores (`#lvdate`, its ‹ ›, Today), the slate
+bar (`#slatedate`, ‹ ›, Today, the past-slate note's "Back to today") and the pick log's Day (`#ldate`, ‹ ›).
+It moves all three (`liveSetDate`, `slateGo`, `logDayTo`; a day without a slate shows the nearest earlier
+one with the usual hint, and the slate's own pick takes the date it lands on), and while the day is earlier
+than the latest slate (`dayOn()`) the Scorecard (`rangeBounds` returns that day), Your calls and the Game
+notes list (not its by-tag table) show that day only, each under a `dayNote` line with "Show all dates"
+(`DAYWIDE`, until the day changes) and "Back to today". A chip in the sticky jump strip (`#dayback`, outside
+the scrolling bar) shows the day and goes back to today. Ranges: picking a Scorecard range (or its custom
+dates) puts the pick log on Range with the same dates (`logRangeFromDash`) and leaves the one-day view;
+the pick log's range dates set the Scorecard to Custom. `holdPlace(id)` keeps the tapped control where it
+is while sections above it redraw (Safari has no scroll anchoring; it stops once the reader scrolls).
+Refresh goes back to today.
+
 A **Models** filter (multi-select chips, like Leagues; `DASH.models`, empty = all,
 saved in localStorage) sits in the scorecard's filters and the pick log: it limits
 the tiles, charts, legends, by-sport bars, chart tables, the pick log rows and the
