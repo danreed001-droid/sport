@@ -2,7 +2,7 @@
 """Reads a "notes YYYY-MM-DD" GitHub issue (opened from a game card's Notes tab
 on the pick sheet) and saves your notes on that date's games under `notes` in
 data/mypicks/<date>.json. Run by .github/workflows/pick-intake.yml through
-intake_picks.py. A note with no text and no tags removes the saved one.
+intake_picks.py. A note with no text, tags, "saw it coming" mark or "next time" line removes the saved one.
 
 process(issue) -> (changed, markdown summary)
 """
@@ -17,7 +17,7 @@ from lib import game_notes, store  # noqa: E402
 
 BLOCK = re.compile(r"```json\s*(\{.*?\})\s*```", re.S)
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-LABEL = dict(game_notes.TAGS)
+LABEL = game_notes.LABEL
 
 
 def process(issue, games_for):
@@ -50,21 +50,38 @@ def process(issue, games_for):
         label = f"{g['away']} @ {g['home']}"
         n = n if isinstance(n, dict) else {}
         text, tags = game_notes.clean_text(n.get("text")), game_notes.clean_tags(n.get("tags"))
-        if not text and not tags:
+        who = game_notes.clean_who(n.get("who"), tags)                  # the player named on a big-player tag
+        seen = game_notes.clean_seen(n.get("seen"))                     # saw it coming: yes / no
+        nxt = game_notes.clean_text(n.get("next"), game_notes.MAX_NEXT)  # "next time" line
+        if not text and not tags and not seen and not nxt:
             if gid in have:
                 del have[gid]
                 cleared.append(label)
             continue
         old = have.get(gid) or {}
-        if old.get("text", "") == text and (old.get("tags") or {}) == tags:
+        if (old.get("text", "") == text and (old.get("tags") or {}) == tags and (old.get("who") or {}) == who
+                and (old.get("seen") or "") == seen and (old.get("next") or "") == nxt):
             continue
         entry = {"sport": sport, "away": g["away"], "home": g["home"], "text": text}
         if tags:
             entry["tags"] = tags
+        if who:
+            entry["who"] = who
+        if seen:
+            entry["seen"] = seen
+        if nxt:
+            entry["next"] = nxt
         entry["at"] = now
         entry["issue"] = issue.get("number")
         have[gid] = entry
-        bits = [f"{g[s]}: {', '.join(LABEL[k] for k in tags[s])}" for s in ("away", "home") if tags.get(s)]
+        def tag_text(s, k):
+            name = (who.get(s) or {}).get(k)
+            return LABEL[k] + (f" ({name})" if name else "")
+        bits = [f"{g[s]}: {', '.join(tag_text(s, k) for k in tags[s])}" for s in ("away", "home") if tags.get(s)]
+        if seen:
+            bits.append("saw it coming" if seen == "yes" else "a surprise")
+        if nxt:
+            bits.append(f"next time: {nxt}")
         saved.append(label + (" — " + "; ".join(bits) if bits else "") + (f" — \u201c{text[:120]}{'…' if len(text) > 120 else ''}\u201d" if text else ""))
 
     changed = bool(saved or cleared)

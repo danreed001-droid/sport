@@ -1815,6 +1815,337 @@ def rest_context(sport, date_str, team, opp):
     return out
 
 
+# Tag suggestions for the game notes (2026-12-18, the user's ask: "add all of them"): what the
+# saved numbers support for each team's night, shown on a finished game's Notes tab for you to
+# confirm with a tap. Never saved by itself.
+NOTE_REG = {"nba": 4, "ncaab": 2, "nfl": 4, "cfb": 4, "mlb": 9}
+NOTE_LEAD = {"nba": 10, "ncaab": 10, "nfl": 10, "cfb": 10, "mlb": 3}        # a lead at a break that counts
+NOTE_BLOWOUT = {"nba": 20, "ncaab": 20, "nfl": 21, "cfb": 21, "mlb": 7, "soccer": 3}
+NOTE_PERIOD = {"nba": "quarter", "ncaab": "half", "nfl": "quarter", "cfb": "quarter", "mlb": "inning"}
+NOTE_BIG_PPG = {"nba": 15, "ncaab": 12}
+_PLAYER_GAMES = {}
+_REDZONE = {}
+
+
+def _ordinal(n):
+    return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+
+
+def _player_games(sport, team):
+    """[(date, event id, {athlete id: row})] for a team's saved box scores this season, oldest first."""
+    key = (sport, team)
+    if key not in _PLAYER_GAMES:
+        box, out = _box(sport) if sport in BACK_FILES else {}, []
+        for d, r in _team_games(sport).get(team) or []:
+            if len(r) > 6 and r[5] is not None:
+                rows = _box_players(sport, box.get(str(r[4])), team)
+                if rows is not None:
+                    out.append((d, str(r[4]), rows))
+        _PLAYER_GAMES[key] = out
+    return _PLAYER_GAMES[key]
+
+
+def _sched_game(sport, date_str, team, opp):
+    """The schedule row of team's game vs opp on date_str (+/- a day), ESPN names, else None."""
+    from datetime import date as _date
+    try:
+        d0 = _date.fromisoformat(date_str)
+    except (TypeError, ValueError):
+        return None
+    for d, r in _team_games(sport).get(team) or []:
+        if opp in (r[0], r[1]) and abs((_date.fromisoformat(d) - d0).days) <= 1:
+            return r
+    return None
+
+
+def note_suggest(sport, date_str, g, fa, fh, poss=None):
+    """{"away": [[tag, reason, player or None], ...], "home": [...], "names": {"away": [...], "home": [...]}}
+    for a finished game: tags the saved numbers support (period scores from the schedule file, the
+    team box score, the player box scores, NFL red-zone trips, soccer's saved goals and cards) and
+    each team's regulars' names for the big-player tags' name box. fa / fh = ESPN names of the
+    slate's away / home team; poss = the game's saved possession chart (soccer cards and penalties)."""
+    out = {"away": [], "home": []}
+    names = {}
+    sa, sh = g.get("awayScore"), g.get("homeScore")
+    if sa is None or sh is None:
+        return None
+    r = _sched_game(sport, date_str, fa, fh)
+    eid = str(r[4]) if r and len(r) > 4 else None
+    per = {}
+    if r and len(r) > 8 and r[7] and r[8]:
+        per = {r[0]: r[7], r[1]: r[8]}
+    reg, lead_min, pname = NOTE_REG.get(sport), NOTE_LEAD.get(sport), NOTE_PERIOD.get(sport, "period")
+    _yards_turnovers(sport, eid, fa, fh)            # loads _TEAM_BOX[sport]
+    tbox = _TEAM_BOX.get(sport, {}).get(eid) or {}
+    if sport == "nfl" and "nfl" not in _REDZONE:
+        try:
+            with open(os.path.join(store.REPO_ROOT, "data", "raw", "nfl_redzone.json"), encoding="utf-8") as f:
+                _REDZONE["nfl"] = json.load(f)
+        except (OSError, ValueError):
+            _REDZONE["nfl"] = {}
+    for side, me, opp, mine, theirs in (("away", fa, fh, sa, sh), ("home", fh, fa, sh, sa)):
+        S = out[side]
+        add = lambda k, why, who=None: S.append([k, why, who])   # noqa: E731
+        won, lost, margin = mine > theirs, mine < theirs, mine - theirs
+        pm, po = per.get(me), per.get(opp)
+        cum = []
+        if pm and po and reg and len(pm) >= reg and len(po) >= reg:
+            t = 0
+            for a, b in zip(pm[:reg], po[:reg]):
+                t += a - b
+                cum.append(t)
+            breaks = cum[:-1]                       # the margin after each period but the last
+            if len(pm) > reg or len(po) > reg:
+                add("ot", "extra innings" if sport == "mlb" else "went to overtime")
+            if breaks:
+                hi, lo = max(breaks), min(breaks)
+                if lost and hi >= lead_min:
+                    add("blew", f"led by {hi:.0f} after the {_ordinal(breaks.index(hi) + 1)} {pname}")
+                if won and lo <= -lead_min:
+                    add("comeback", f"trailed by {-lo:.0f} after the {_ordinal(breaks.index(lo) + 1)} {pname}")
+                if sport != "mlb" and cum[0] <= -10:
+                    add("slow", f"lost the 1st {pname} by {-cum[0]:.0f}")
+                if lost and sport in ("nba", "nfl", "cfb") and breaks[-1] > 0:
+                    add("late", f"led by {breaks[-1]:.0f} going into the 4th quarter")
+                if lost and sport == "mlb" and len(cum) >= 6 and cum[5] > 0:
+                    add("bullpen", f"led by {cum[5]:.0f} after six innings")
+                if won and margin >= NOTE_BLOWOUT.get(sport, 99) and lo > 0:
+                    add("blowout", f"won by {margin:.0f}, ahead at every break")
+        elif won and margin >= NOTE_BLOWOUT.get(sport, 99):
+            add("blowout", f"won by {margin:.0f}")
+        a, b = tbox.get(me), tbox.get(opp)
+        if sport in ("nba", "ncaab") and isinstance(a, list) and isinstance(b, list):
+            if a[1] is not None and b[1] is not None and a[1] - b[1] >= 5:
+                add("tov", f"{a[1]:.0f} turnovers to {b[1]:.0f}")
+            if a[0] is not None and b[0] is not None and a[0] - b[0] <= -10:
+                add("boards", f"out-rebounded {a[0]:.0f}-{b[0]:.0f}")
+            if len(a) > 6 and a[6] and len(b) > 6 and b[6] and None not in list(a[6][:4]) + list(b[6][:4]):
+                tpm, tpa = a[6][2], a[6][3]
+                if tpa >= 20 and tpm / tpa >= 0.42:
+                    add("hot", f"{tpm:.0f} of {tpa:.0f} on 3s ({100 * tpm / tpa:.0f}%)")
+                if tpa >= 20 and tpm / tpa <= 0.27:
+                    add("cold", f"{tpm:.0f} of {tpa:.0f} on 3s ({100 * tpm / tpa:.0f}%)")
+                if b[6][1] - a[6][1] >= 12:
+                    add("fouls", f"{b[6][1]:.0f} free throws for the other side to {a[6][1]:.0f}")
+        if sport in ("nfl", "cfb") and isinstance(a, list) and isinstance(b, list):
+            if a[1] is not None and b[1] is not None and a[1] - b[1] >= 2:
+                add("tov", f"{a[1]:.0f} turnovers to {b[1]:.0f}")
+        if sport == "nfl" and r:
+            rz = (_REDZONE.get("nfl", {}).get(eid) or {}).get("a" if r[0] == me else "h")
+            if rz and rz[1] >= 3 and 3 * rz[0] <= rz[1]:
+                add("redzone", f"{rz[0]} touchdown{'s' if rz[0] != 1 else ''} on {rz[1]} red-zone trips")
+        if sport == "soccer" and poss:
+            evs = [ev for ev in poss.get("g") or [] if len(ev) > 4]   # [window, a|h, minute, player, g|pen|og|r]
+            for ev in evs:
+                if ev[1] == side[0]:
+                    if ev[4] == "r":
+                        add("redcard", f"{ev[3]} sent off ({ev[2]})", None)
+                    elif ev[4] == "pen":
+                        add("pen", f"{ev[3]} scored from the spot ({ev[2]})")
+            goals = [ev for ev in evs if ev[4] != "r"]
+            if goals and sum(1 for ev in goals if ev[1] == side[0]) == mine and len(goals) == mine + theirs:
+                f = a_ = 0                               # the score as each goal went in
+                best = worst = 0
+                at_best = at_worst = ""
+                late = None
+                for ev in goals:
+                    was = f - a_
+                    if ev[1] == side[0]:
+                        f += 1
+                    else:
+                        a_ += 1
+                        m_ = re.match(r"(\d+)", str(ev[2]))
+                        if m_ and int(m_.group(1)) >= 85 and was >= 0:
+                            late = ev
+                    if f - a_ > best:
+                        best, at_best = f - a_, f"{f}-{a_}"
+                    if f - a_ < worst:
+                        worst, at_worst = f - a_, f"{a_}-{f}"
+                if best > 0 and not won:
+                    add("blew", f"led {at_best}, finished {mine:.0f}-{theirs:.0f}")
+                if worst < 0 and not lost:
+                    add("comeback", f"trailed {at_worst}, finished {mine:.0f}-{theirs:.0f}")
+                if late and not won:
+                    add("late", f"conceded in the {late[2]} minute ({late[3]})".replace("' minute", "th minute").replace("'+", "+").replace("'", ""))
+        if sport == "mlb" and eid:
+            mb = _box("mlb").get(eid) or {}
+            pit = (mb.get("pit") or {}).get(me) or []     # [id, name, starter, outs, H, R, ER, BB, K]
+            bat = (mb.get("bat") or {}).get(me) or []     # [id, name, pos, starter, AB, R, H, RBI, HR, BB, K]
+            sp_ = next((x for x in pit if x[2]), None)
+            inn = lambda o: f"{int(o // 3)}{'.' + str(int(o % 3)) if o % 3 else ''}"   # noqa: E731
+            if sp_ and sp_[3] <= 9 and sp_[5] >= 3:
+                add("spout", f"{sp_[1]} gone after {inn(sp_[3])} innings, {sp_[5]:.0f} runs")
+            pen_runs = sum(x[5] or 0 for x in pit if not x[2])
+            if lost and pen_runs >= 4:
+                add("bullpen", f"relievers gave up {pen_runs:.0f} runs")
+            if won and sp_ and sp_[3] >= 21 and sp_[5] <= 1:
+                add("star", f"{sp_[1]}: {inn(sp_[3])} innings, {sp_[5]:.0f} run{'s' if sp_[5] != 1 else ''}")
+            elif won:
+                big = max(bat, key=lambda x: (x[8] or 0) * 2 + (x[7] or 0), default=None)
+                if big and ((big[8] or 0) >= 2 or (big[7] or 0) >= 4):
+                    add("star", f"{big[1]}: {big[8] or 0:.0f} HR, {big[7] or 0:.0f} RBI")
+            names[side] = ([sp_[1]] if sp_ else []) + [x[1] for x in bat if x[3]][:10]
+        if sport in ("nba", "ncaab", "nfl", "cfb"):
+            games = _player_games(sport, me)
+            before = [(d, rows) for d, _e, rows in games if d < date_str and _e != eid]
+            now = next((rows for d, e, rows in games if e == eid), None)
+            regs = sorted(_regulars(sport, before), key=lambda x: -x[0]) if len(before) >= 3 else []
+            recent = {pid for _d, rows in before[-15:] for pid in rows}
+            regs = [x for x in regs if x[1] in recent]
+            names[side] = [x[2] for x in regs][:14] or ([p[1] for p in now.values()][:14] if now else [])
+            if now is not None and regs:
+                missing = [x for x in regs if x[1] not in now]
+                if sport in ("nba", "ncaab"):
+                    big = [x for x in missing if x[0] >= NOTE_BIG_PPG[sport] and x in regs[:3]]
+                    if big:
+                        add("bigout", f"{big[0][2]} ({big[0][0]:.1f} points a game) did not play", big[0][2])
+                    if len(missing) >= 2:
+                        add("short", f"{len(missing)} regulars out: " + ", ".join(x[2] for x in missing[:4]))
+                    if abs(margin) < 20:
+                        for x in regs:
+                            pid = x[1]
+                            row = now.get(pid)
+                            avg = sum((rows[pid][4] or 0) for _d, rows in before if pid in rows) / max(1, sum(1 for _d, rows in before if pid in rows))
+                            if row and avg >= 28 and (row[4] or 0) <= 15:
+                                add("lostbig", f"{x[2]} played {row[4] or 0:.0f} minutes (averages {avg:.0f})", x[2])
+                                break
+                else:
+                    qb = [x for x in missing if x[3].startswith("QB") and x[0] >= 120]   # a real starter: 120+ pass yds a game
+                    if qb:
+                        add("backupqb", f"{qb[0][2]} ({qb[0][3]}) did not play", None)
+                        add("bigout", f"{qb[0][2]} did not play", qb[0][2])
+                    else:
+                        rb = [x for x in missing if x[3].startswith("RB") and x[0] >= 50]
+                        if rb:
+                            add("bigout", f"{rb[0][2]} ({rb[0][3]}) did not play", rb[0][2])
+            if now is not None and sport in ("nba", "ncaab"):
+                top = max(now.values(), key=lambda p: p[5] or 0, default=None)
+                if top and (top[5] or 0) >= (35 if sport == "nba" else 30):
+                    add("star" if won else "nohelp", f"{top[1]} scored {top[5]:.0f}")
+                onow = next((rows for d, e, rows in _player_games(sport, opp) if e == eid), None)
+                if won and onow is not None:
+                    bench = sum(p[5] or 0 for p in now.values() if not p[3])
+                    obench = sum(p[5] or 0 for p in onow.values() if not p[3])
+                    if bench - obench >= 20:
+                        add("bench", f"bench points {bench:.0f} to {obench:.0f}")
+    names = {k: v for k, v in names.items() if v}
+    for side in ("away", "home"):                    # one suggestion a tag
+        seen = set()
+        out[side] = [x for x in out[side] if not (x[0] in seen or seen.add(x[0]))]
+    if not out["away"] and not out["home"] and not names:
+        return None
+    if names:
+        out["names"] = names
+    return out
+
+
+_NOTE_IDX = {}
+
+
+def last_notes(all_docs, mypicks, sport, date_str, g, fa, fh):
+    """{"away": {...}, "home": {...}}: your latest saved note on each team from a game before
+    date_str (the user's ask, 2026-12-18: your last note on tonight's card): d date, o opponent,
+    hm 1 when it was at home, sc [its score, the opponent's], t text, g its tags, og the
+    opponent's tags, w the players named on its tags, sn seen-it-coming, lz the next-time line,
+    ago = games the team has played since (0 = it was its last game), n = notes saved on it."""
+    key = id(mypicks)
+    if _NOTE_IDX.get("key") != key:
+        games = {}
+        for sp, docs in all_docs.items():
+            for d, doc in docs:
+                for x in doc.get("games", []):
+                    games[game_id(sp, d, x)] = x
+        idx = {}
+        for d, doc in sorted(mypicks.items()):
+            for gid, n in (doc.get("notes") or {}).items():
+                x = games.get(gid)
+                if not x:
+                    continue
+                for side, other in (("away", "home"), ("home", "away")):
+                    e = {"d": d, "id": gid, "o": x.get(other), "hm": int(side == "home"), "t": n.get("text") or "",
+                         "g": (n.get("tags") or {}).get(side) or [], "og": (n.get("tags") or {}).get(other) or [],
+                         "w": (n.get("who") or {}).get(side) or {}, "sn": n.get("seen") or "", "lz": n.get("next") or ""}
+                    if x.get("awayScore") is not None and x.get("homeScore") is not None:
+                        e["sc"] = [x[f"{side}Score"], x[f"{other}Score"]]
+                    idx.setdefault((n.get("sport"), x.get(side)), []).append(e)
+        _NOTE_IDX.clear()
+        _NOTE_IDX.update({"key": key, "idx": idx})
+    out = {}
+    for side, team, full in (("away", g.get("away"), fa), ("home", g.get("home"), fh)):
+        rows = [e for e in _NOTE_IDX["idx"].get((sport, team), []) if e["d"] < date_str]
+        if not rows:
+            continue
+        e = dict(rows[-1])
+        e["n"] = len(rows)
+        e["ago"] = sum(1 for d, r in _team_games(sport).get(full) or [] if e["d"] < d < date_str)
+        out[side] = e
+    return out
+
+
+def note_pick(sport, mine, date_str, gid, g):
+    """Your side pick and over/under on a game, graded at the line you took, for its note:
+    {"s": {"side", "team", "sp", "r": W/L/P}, "o": {"side", "line", "r"}} (r missing until final)."""
+    out = {}
+    final = g.get("awayScore") is not None and g.get("homeScore") is not None
+    p = (mine.get("picks") or {}).get(gid)
+    if p and p.get("side") in ("away", "home", "draw"):
+        e = {"side": p["side"], "team": "Draw" if p["side"] == "draw" else g.get(p["side"])}
+        if isinstance(p.get("spread"), (int, float)):
+            e["sp"] = p["spread"]
+        if final:
+            res = grade(sport, mine_view(g, p), p["side"])
+            ats = (res.get("ats") or {}).get("result")
+            r = {"cover": "W", "miss": "L", "push": "P"}.get(ats) or (res.get("ml") or {}).get("result")
+            if r:
+                e["r"] = r
+        out["s"] = e
+    t = (mine.get("totals") or {}).get(gid)
+    if t and t.get("side") in ("over", "under") and isinstance(t.get("line"), (int, float)):
+        e = {"side": t["side"], "line": t["line"]}
+        if final:
+            e["r"] = grade_total(g, t["side"], t["line"], t.get("odds"))["result"]
+        out["o"] = e
+    return out
+
+
+NOTE_TODO_DAYS = 21
+NOTE_TODO_MAX = 40
+
+
+def note_todo(all_docs, mypicks):
+    """Finished games you had a pick, over/under or prop on in the last NOTE_TODO_DAYS days that
+    have no note yet, newest first, for the Game notes section's "still to note" list:
+    [{d, s, id, a, h, sc, mp}]."""
+    from datetime import date as _date, timedelta as _td
+    by_game = {}
+    for sport, docs in all_docs.items():
+        for date_str, doc in docs:
+            for g in doc.get("games", []):
+                if is_final(doc, g) and g.get("awayScore") is not None and g.get("homeScore") is not None:
+                    by_game[game_id(sport, date_str, g)] = (sport, g)
+    dates = sorted(mypicks)
+    if not dates:
+        return []
+    floor = (_date.fromisoformat(max(max(dates), max((d for docs in all_docs.values() for d, _ in docs), default=dates[-1]))) - _td(days=NOTE_TODO_DAYS)).isoformat()
+    out = []
+    for d in reversed(dates):
+        if d < floor:
+            break
+        doc = mypicks[d]
+        ids = list(doc.get("picks") or {}) + list(doc.get("totals") or {})
+        ids += [p.get("gameId") for p in (doc.get("props") or {}).values() if isinstance(p, dict)]
+        for gid in dict.fromkeys(i for i in ids if i):
+            if gid in (doc.get("notes") or {}) or gid not in by_game:
+                continue
+            sport, g = by_game[gid]
+            row = {"d": d, "s": sport, "id": gid, "a": g.get("away"), "h": g.get("home"), "sc": [g["awayScore"], g["homeScore"]]}
+            mp = note_pick(sport, doc, d, gid, g)
+            if mp:
+                row["mp"] = mp
+            out.append(row)
+    return out[:NOTE_TODO_MAX]
+
+
 def note_rows(all_docs, mypicks):
     """Your notes on finished games (data/mypicks `notes`, 2026-12-18), every date, for the pick
     sheet's "Game notes" section: the game, its score and spread, your text and tags, and each
@@ -1873,6 +2204,12 @@ def note_rows(all_docs, mypicks):
             sp = g.get("statsSpread") if sport == "nba" and g.get("statsSpread") is not None else g.get("homeSpread")
             if isinstance(sp, (int, float)):
                 row["sp"] = sp
+            for k, v in (("w", n.get("who")), ("sn", n.get("seen")), ("lz", n.get("next"))):
+                if v:
+                    row[k] = v
+            mp = note_pick(sport, doc, date_str, gid, g)
+            if mp:
+                row["mp"] = mp
             fa, fh = resolve_teams(sport, date_str, g.get("away"), g.get("home"))
             row["nx"] = {side: nx for side, nx in (("away", next_game(sport, date_str, fa)), ("home", next_game(sport, date_str, fh))) if nx}
             for side, opp in (("away", fh), ("home", fa)):   # the next game is against the same team again
@@ -1907,6 +2244,9 @@ def slate_payload(all_docs, mypicks, slate_date, with_rosters=True):
                     rc = {"away": rest_context(sport, date_str, fa, fh), "home": rest_context(sport, date_str, fh, fa)}
                     if rc["away"] or rc["home"]:
                         row["restCtx"] = rc
+                ln = last_notes(all_docs, mypicks, sport, date_str, g, fa, fh)   # your last note on each team
+                if ln:
+                    row["lastNote"] = ln
                 venue = neutral_of(sport, date_str, g.get("away"), g.get("home"))
                 if venue is not None or g.get("neutral"):
                     row["neutral"] = True
@@ -1918,6 +2258,10 @@ def slate_payload(all_docs, mypicks, slate_date, with_rosters=True):
                     pz = soccer_poss(date_str, g.get("away"), g.get("home"), sport)
                     if pz:
                         row["poss"] = pz
+                if row["final"]:   # tags the box score supports, for the Notes tab to offer
+                    sg = note_suggest(sport, date_str, g, fa, fh, row.get("poss"))
+                    if sg:
+                        row["noteSug"] = sg
                 if row["final"]:
                     row["results"] = {
                         who: ({"sx": 1} if story_vetoed(date_str, g, side) else grade(sport, stats_view(g) if who == "stats" else g, side))
@@ -2226,7 +2570,9 @@ def build():
         "myProps": cur["myProps"],
         "myNotes": cur["myNotes"],
         "noteRows": note_rows(all_docs, mypicks),
-        "noteTags": [[k, label] for k, label in game_notes.TAGS],
+        "noteTags": [[k, label, list(sp) if sp else None, grp] for k, label, sp, grp in game_notes.TAGS],
+        "noteGroups": [list(x) for x in game_notes.GROUPS],
+        "noteTodo": note_todo(all_docs, mypicks),
         "rosters": cur["rosters"],
         "propStats": {k: [[x[0], x[1], x[2]] for x in v] for k, v in props_lib.STATS.items()},
         "teamPropStats": {k: [[x[0], x[1], x[2]] for x in v] for k, v in props_lib.TEAM_STATS.items()},

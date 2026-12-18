@@ -9,6 +9,7 @@ dispatch to that sport's own 3-way grading function instead.
 """
 import csv
 import difflib
+import functools
 import importlib
 import os
 import re
@@ -120,6 +121,7 @@ _FILLER = {"fc", "cf", "sc", "afc", "cd", "club", "de", "the", "ac", "ssc", "as"
 _CITY_WORDS = {"koln": "cologne", "munchen": "munich"}
 
 
+@functools.lru_cache(maxsize=None)   # same names over and over (19 million calls in one site build)
 def _norm_team(name):
     s = (name or "").replace("ø", "o").replace("Ø", "O").replace(".", "")
     s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()

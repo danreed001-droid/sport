@@ -2130,6 +2130,42 @@ game as `restCtx` (the Notes tab's "Going in" line, `noteCtx`) and on each `note
 next games (`nx`) carry `rest` and `same`. The card and the list say "2nd straight game between these
 teams" / "They play each other again next", and the next-game line adds the days off and "same team again".
 
+More on notes (2026-12-18, the user's calls the same day: "add all of them then push", "all sports", "make it
+UX friendly so easy to navigate"). Tags are now `TAGS` 4-tuples (key, label, sports or None, group) in
+lib/game_notes.py, 35 of them in four groups (`GROUPS`: how the game went / in the numbers / players / effort,
+spot and luck; new: slow start, late collapse, overtime, looked ahead, revenge game, referees, plus sport ones
+such as backup QB, red zone, bullpen, starter knocked out early, red card, penalty); `noteTags` in data.json is
+[key, label, sports|null, group] with `noteGroups`. A note also holds `who` ({side: {bigout|lostbig: name}},
+`WHO_TAGS`, 60 characters: who did not play / who they lost), `seen` ("yes" / "no": did you see it coming) and
+`next` (a "next time" line, 200 characters); intake_notes.py cleans and saves them. No notes were saved before
+this, so keys could still change; from here add at the end and don't rename.
+Box-score suggestions (`note_suggest` in build_site.py -> `noteSug` on final payload games: {away / home:
+[[tag, reason, player or None]], names: {side: regulars}}): dashed chips "The box score suggests -- tap the
+ones you agree with" above each team's tags; nothing is tagged until the user taps. Rules: period scores ->
+overtime, blew a lead / came from behind (`NOTE_LEAD`), slow start (lost the 1st period by 10+, not MLB), late
+collapse (led going into the 4th and lost), blowout; basketball team box -> turnovers (5+ more than the
+opponent), boards (-10), shot hot (42%+ on 20+ threes) / cold (27% or less), fouls (opponent 12+ more free
+throws); football -> turnovers (2+ more), NFL red zone (3+ trips, TDs on a third or fewer, nfl_redzone.json);
+soccer -> red card, penalty, lead changes from the goal list (only when the goals add up to the score); MLB ->
+bullpen (led after six and lost, or relievers gave up 4+ in a loss), starter out early (9 outs or fewer and 3+
+runs), star (starter 21+ outs and a run or less, or a hitter with 2+ HR / 4+ RBI in a win); NBA / NCAAB player
+box -> big player did not play (a top-3 regular at 15+ / 12+ points a game, named), short-handed (2+ regulars
+missing), lost a big player (28+ minutes a game, played 15 or fewer, margin under 20), star carried / no help
+(35+ / 30+ points), bench (+20 in a win); NFL / CFB -> backup QB (QB1 at 120+ pass yards a game missing), RB1
+at 50+ rush yards missing. One suggestion per tag per side. About 0.5 MB over all past slates.
+Your last note on tonight's card (`last_notes` -> `lastNote` on every payload game: each team's most recent
+noted game before this date, with the text, its tags, named players, seen and next-time line): a box at the top
+of the Your pick tab (`lastNoteBox`), and that tab gets a ✎. Notes carry your pick on the game (`note_pick`,
+`mp`: side, total and result), shown on the Notes tab and in the list, and the tag table adds "You on them" /
+"You against" (your side picks on games with that tag) and a sub-row per named player.
+Finding your way: every finished card has a "✎ Add a note on this game" / "✎ Your note" button under the result
+tiles (`noteQuick`, opens the card on its Notes tab); the Game notes section starts with "Still to note:
+finished games you had a pick on" (`note_todo` -> `noteTodo`, the last 21 days, 40 at most, "✎ Add note" jumps
+to that date's card), then the tag table, filter chips (tags, Surprises, Saw it coming) and a search box
+(`#gnq`: team or any word, redraws only the list). "All tags" on the card is grouped under the four headings.
+`score_slate._norm_team` is memoized (`functools.lru_cache`): a site build called it 19 million times; the
+build went from about 81 s to 58 s.
+
 A **Models** filter (multi-select chips, like Leagues; `DASH.models`, empty = all,
 saved in localStorage) sits in the scorecard's filters and the pick log: it limits
 the tiles, charts, legends, by-sport bars, chart tables, the pick log rows and the
