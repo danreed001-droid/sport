@@ -553,7 +553,11 @@ def main():
     summary_path = sys.argv[sys.argv.index("--summary") + 1] if "--summary" in sys.argv else None
     with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as f:
         issue = json.load(f)["issue"]
-    changed, summary = process(issue)
+    if str(issue.get("title") or "").startswith("notes "):   # your notes on finished games (2026-12-18)
+        import intake_notes
+        changed, summary = intake_notes.process(issue, games_for)
+    else:
+        changed, summary = process(issue)
     print(summary)
     if summary_path:
         with open(summary_path, "w", encoding="utf-8") as f:

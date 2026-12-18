@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""Reads a "notes YYYY-MM-DD" GitHub issue (opened from a game card's Notes tab
+on the pick sheet) and saves your notes on that date's games under `notes` in
+data/mypicks/<date>.json. Run by .github/workflows/pick-intake.yml through
+intake_picks.py. A note with no text and no tags removes the saved one.
+
+process(issue) -> (changed, markdown summary)
+"""
+import json
+import os
+import re
+import sys
+from datetime import datetime, timezone
+
+sys.path.insert(0, os.path.dirname(__file__))
+from lib import game_notes, store  # noqa: E402
+
+BLOCK = re.compile(r"```json\s*(\{.*?\})\s*```", re.S)
+DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+LABEL = dict(game_notes.TAGS)
+
+
+def process(issue, games_for):
+    m = BLOCK.search(issue.get("body") or "")
+    if not m:
+        return False, "No notes block found in this issue. Save notes from a game card's **Notes** tab on the pick sheet."
+    try:
+        payload = json.loads(m.group(1))
+    except json.JSONDecodeError as e:
+        return False, f"Couldn't read the notes block ({e}). Save again from the pick sheet."
+    date_str = payload.get("date")
+    notes = payload.get("notes")
+    if not isinstance(date_str, str) or not DATE.match(date_str) or not isinstance(notes, dict):
+        return False, "The notes block has no date or no notes. Save again from the pick sheet."
+    games = games_for(date_str)
+    path = os.path.join(store.REPO_ROOT, "data", "mypicks", f"{date_str}.json")
+    try:
+        with open(path, encoding="utf-8") as f:
+            current = json.load(f)
+    except (OSError, ValueError):
+        current = {"date": date_str, "picks": {}, "scores": {}, "totals": {}}
+    have = current.get("notes") if isinstance(current.get("notes"), dict) else {}
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    saved, cleared, rejected = [], [], []
+    for gid, n in notes.items():
+        if gid not in games:
+            rejected.append(f"`{gid}` isn't a game on the {date_str} slate")
+            continue
+        sport, _doc, g = games[gid]
+        label = f"{g['away']} @ {g['home']}"
+        n = n if isinstance(n, dict) else {}
+        text, tags = game_notes.clean_text(n.get("text")), game_notes.clean_tags(n.get("tags"))
+        if not text and not tags:
+            if gid in have:
+                del have[gid]
+                cleared.append(label)
+            continue
+        old = have.get(gid) or {}
+        if old.get("text", "") == text and (old.get("tags") or {}) == tags:
+            continue
+        entry = {"sport": sport, "away": g["away"], "home": g["home"], "text": text}
+        if tags:
+            entry["tags"] = tags
+        entry["at"] = now
+        entry["issue"] = issue.get("number")
+        have[gid] = entry
+        bits = [f"{g[s]}: {', '.join(LABEL[k] for k in tags[s])}" for s in ("away", "home") if tags.get(s)]
+        saved.append(label + (" — " + "; ".join(bits) if bits else "") + (f" — \u201c{text[:120]}{'…' if len(text) > 120 else ''}\u201d" if text else ""))
+
+    changed = bool(saved or cleared)
+    if changed:
+        if have:
+            current["notes"] = dict(sorted(have.items()))
+        else:
+            current.pop("notes", None)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(current, f, indent=2, ensure_ascii=False)
+            f.write("\n")
+    lines = [f"**Game notes for {date_str}**", ""]
+    if saved:
+        lines += ["Saved:"] + [f"- {s}" for s in saved] + [""]
+    if cleared:
+        lines += ["Removed:"] + [f"- {s}" for s in cleared] + [""]
+    if rejected:
+        lines += ["Not saved:"] + [f"- {s}" for s in rejected] + [""]
+    if changed:
+        lines.append(f"Committed to `data/mypicks/{date_str}.json`. The pick sheet updates in a minute or two.")
+    elif not rejected:
+        lines.append("Nothing changed.")
+    return changed, "\n".join(lines)

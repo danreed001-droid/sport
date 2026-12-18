@@ -2100,6 +2100,28 @@ in data.json; the "Your calls" section (`callsHtml`/`renderCalls`, after the Pic
 jump-bar chip) switches between the two kinds and shows called-it W-L, the named
 team's W-L and ATS, by sport / favorite-underdog / home-road, and every call.
 
+Game notes (2026-12-18, the user's ask: "a section to older games where I can add notes of what
+happened ... hopefully these notes will show a pattern down the line"; all sports): every finished
+game's card has a **Notes** tab (`noteBox` in site/index.html, last in `cardTabs`; today's finished
+games and any past slate through the Date control): a text box (1,000 characters) and, per team, a
+foldable row of tags for that team's night (`TAGS` in scripts/lib/game_notes.py: blew a lead, came from
+behind, turnover trouble, beaten on the boards, shot hot / cold, short-handed, star carried them, star
+got no help, bench, defense, tired, flat, fouls, trade or roster change, lucky win, garbage-time points,
+never in doubt; 8 a team; keys are stored, so add new ones at the end and don't rename). Notes wait in
+the browser (localStorage `dl-notes`, {date: {game id: {text, tags: {away, home}}}}; tab mark ● unsaved,
+✎ saved) until "Save" opens a `notes YYYY-MM-DD` issue with that date's unsaved notes; pick-intake.yml
+takes `notes ` titles too and intake_picks.py hands them to `scripts/intake_notes.py`, which saves them
+under `notes` in `data/mypicks/<date>.json` ({game id: {sport, away, home, text, tags, at, issue}}; a
+note with no text and no tags removes the saved one; the commit reads "My game notes from issue #N").
+build_site.py: `myNotes` in slate payloads (SLATE_KEYS), `noteRows` (every date, `note_rows`: the game's
+score and home spread -- NBA statsSpread -- and each team's next game from data/raw/schedule: date,
+opponent, margin once played, its closing spread from the lines file, else our slate's) and `noteTags`
+in data.json. The "Game notes" section (`notesHtml` / `renderNotes`, after Your calls, jump chip): unsaved
+notes with a Save link, a table per tag (times used, the tagged team's W-L and record vs the spread in
+that game and in its next game), tag filter chips, and every note newest first with "Open card" (switches
+the slate to that date and opens the card's Notes tab). The user's own record of what they saw: never a
+pick, not in any record, not an input to any model. Don't write notes on the user's behalf unless they ask.
+
 A **Models** filter (multi-select chips, like Leagues; `DASH.models`, empty = all,
 saved in localStorage) sits in the scorecard's filters and the pick log: it limits
 the tiles, charts, legends, by-sport bars, chart tables, the pick log rows and the

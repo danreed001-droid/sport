@@ -2,7 +2,8 @@ name: Pick intake
 
 # The Pages pick sheet's Submit button opens a "picks YYYY-MM-DD" issue.
 # This commits those picks into data/mypicks/<date>.json, replies on the
-# issue, and closes it. Only the repo owner's issues are processed: the repo
+# issue, and closes it. A game card's Notes tab opens a "notes YYYY-MM-DD"
+# issue the same way (your notes on finished games, saved under `notes`). Only the repo owner's issues are processed: the repo
 # is public, so anyone else's issue is ignored.
 
 on:
@@ -19,7 +20,7 @@ concurrency:
 
 jobs:
   intake:
-    if: startsWith(github.event.issue.title, 'picks ') && github.event.issue.user.login == github.repository_owner
+    if: (startsWith(github.event.issue.title, 'picks ') || startsWith(github.event.issue.title, 'notes ')) && github.event.issue.user.login == github.repository_owner
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -41,11 +42,13 @@ jobs:
         if: steps.intake.outputs.changed == 'true'
         env:
           ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
         run: |
           git config user.name "diamond-ledger-bot"
           git config user.email "actions@users.noreply.github.com"
           git add data/mypicks/
-          git commit -m "My picks from issue #${ISSUE_NUMBER}"
+          case "$ISSUE_TITLE" in notes\ *) WHAT="My game notes";; *) WHAT="My picks";; esac
+          git commit -m "${WHAT} from issue #${ISSUE_NUMBER}"
           # JSON data files merge field by field on a rebase (scripts/json_merge.py).
           git config merge.jsonmerge.driver "python scripts/json_merge.py %O %A %B"
           for i in 1 2 3; do
@@ -62,7 +65,7 @@ jobs:
           JOB_STATUS: ${{ job.status }}
         run: |
           if [ "$JOB_STATUS" != "success" ] || [ ! -f "$RUNNER_TEMP/summary.md" ]; then
-            echo "These picks were **not** saved — something failed in the Actions run. Open the run log for details, then submit again from the pick sheet." > "$RUNNER_TEMP/summary.md"
+            echo "These were **not** saved — something failed in the Actions run. Open the run log for details, then submit again from the pick sheet." > "$RUNNER_TEMP/summary.md"
             gh issue comment "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/summary.md"
             exit 0
           fi

@@ -28,6 +28,7 @@ from lib import props as props_lib
 from lib import nba_dvp  # noqa: E402
 from lib import nfl_dvp  # noqa: E402
 from lib import team_strength  # noqa: E402
+from lib import game_notes  # noqa: E402
 from lib.picks import game_id, grade, grade_total, grade_under, is_final, line_for, mine_view, ml_skip, side_of, stake, staked, stats_view, team_for  # noqa: E402
 
 REPO = os.environ.get("GITHUB_REPOSITORY", "danreed001-droid/sport")
@@ -1769,6 +1770,65 @@ MODEL_SIDES = (("ledger", ledger_side), ("alt", alt_side), ("trend", trend_side)
                ("blowout", blowout_side), ("stats", stats_side), ("nflstats", nflstats_side), ("ncaabstats", ncaabstats_side))
 
 
+def note_rows(all_docs, mypicks):
+    """Your notes on finished games (data/mypicks `notes`, 2026-12-18), every date, for the pick
+    sheet's "Game notes" section: the game, its score and spread, your text and tags, and each
+    team's next game (date, opponent, margin once played, its closing spread) so a tag can be
+    read against what the team did next."""
+    by_game = {}
+    for sport, docs in all_docs.items():
+        for date_str, doc in docs:
+            for g in doc.get("games", []):
+                by_game[game_id(sport, date_str, g)] = (sport, date_str, g)
+
+    def slate_spread(sport, day, fa, fh):
+        for d, doc in all_docs.get(sport, []):
+            if d != day:
+                continue
+            for g in doc.get("games", []):
+                if _name_fit(fa, g.get("away") or "") and _name_fit(fh, g.get("home") or ""):
+                    v = g.get("statsSpread") if sport == "nba" and g.get("statsSpread") is not None else g.get("homeSpread")
+                    return v if isinstance(v, (int, float)) else None
+        return None
+
+    def next_game(sport, date_str, team):
+        for day, rows in _sched_rows(sport):
+            if day <= date_str:
+                continue
+            for r in rows:
+                if team not in (r[0], r[1]):
+                    continue
+                home = r[1] == team
+                out = {"d": day, "o": r[0] if home else r[1], "h": int(home)}
+                if len(r) >= 7 and r[5] is not None and r[6] is not None:
+                    out["m"] = (r[6] - r[5]) if home else (r[5] - r[6])
+                sp = _closing(sport, r[4])[0] if len(r) > 4 else None
+                if sp is None:
+                    sp = slate_spread(sport, day, r[0], r[1])
+                if sp is not None:
+                    out["sp"] = sp if home else -sp
+                return out
+        return None
+
+    rows = []
+    for date_str, doc in sorted(mypicks.items()):
+        for gid, n in (doc.get("notes") or {}).items():
+            if gid not in by_game:
+                continue
+            sport, _d, g = by_game[gid]
+            row = {"d": date_str, "s": sport, "id": gid, "a": g.get("away"), "h": g.get("home"),
+                   "t": n.get("text") or "", "g": n.get("tags") or {}, "at": n.get("at")}
+            if g.get("awayScore") is not None and g.get("homeScore") is not None:
+                row["sc"] = [g["awayScore"], g["homeScore"]]
+            sp = g.get("statsSpread") if sport == "nba" and g.get("statsSpread") is not None else g.get("homeSpread")
+            if isinstance(sp, (int, float)):
+                row["sp"] = sp
+            fa, fh = resolve_teams(sport, date_str, g.get("away"), g.get("home"))
+            row["nx"] = {side: nx for side, nx in (("away", next_game(sport, date_str, fa)), ("home", next_game(sport, date_str, fh))) if nx}
+            rows.append(row)
+    return rows
+
+
 def slate_payload(all_docs, mypicks, slate_date, with_rosters=True):
     """Everything the slate section of the pick sheet shows for one date: its
     games (with results once final), your picks, over/unders and props on it,
@@ -1849,6 +1909,7 @@ def slate_payload(all_docs, mypicks, slate_date, with_rosters=True):
         "myTotals": my_totals,
         "myCalls": my_calls,
         "myProps": mypicks.get(slate_date, {}).get("props", {}),
+        "myNotes": mypicks.get(slate_date, {}).get("notes") or {},
         "myScores": mypicks.get(slate_date, {}).get("scores", {}),
         "rosters": prop_rosters(slate) if with_rosters else {},
         "atsTrend": ats_trends(all_docs, slate.get("date"), slate.get("sports") or {}),
@@ -2105,6 +2166,9 @@ def build():
         "myCalls": cur["myCalls"],
         "callRows": sorted(call_rows, key=lambda r: r["d"]),
         "myProps": cur["myProps"],
+        "myNotes": cur["myNotes"],
+        "noteRows": note_rows(all_docs, mypicks),
+        "noteTags": [[k, label] for k, label in game_notes.TAGS],
         "rosters": cur["rosters"],
         "propStats": {k: [[x[0], x[1], x[2]] for x in v] for k, v in props_lib.STATS.items()},
         "teamPropStats": {k: [[x[0], x[1], x[2]] for x in v] for k, v in props_lib.TEAM_STATS.items()},
