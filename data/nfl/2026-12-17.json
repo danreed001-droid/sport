@@ -2,7 +2,7 @@
   "date": "2026-12-17",
   "weekday": "Thursday",
   "sport": "nfl",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-17T13:17:47Z",
   "auditChanges": [
     "SF@LAC: injury text corrected to ESPN (James IR, Burke not listed); alt tally 4-1 -> 4-3 (still pass)."
@@ -38,7 +38,7 @@
       "awayPDpg": 7.25,
       "awayQB": "Brock Purdy",
       "awayQBRating": 120.3,
-      "awayScore": null,
+      "awayScore": 31.0,
       "awaySpread": -10.5,
       "awaySpreadOdds": -109,
       "awayYPP": 6.5,
@@ -52,7 +52,7 @@
       "homePDpg": -3.33,
       "homeQB": "Justin Herbert",
       "homeQBRating": 77.2,
-      "homeScore": null,
+      "homeScore": 21.0,
       "homeSpread": 10.5,
       "homeSpreadOdds": -105,
       "homeYPP": 4.8,
@@ -117,9 +117,9 @@
       ],
       "offGap": 83.87,
       "pick": "San Francisco 49ers",
-      "pickCover": null,
+      "pickCover": false,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -222,7 +222,8 @@
           "says": "back",
           "team": "Los Angeles Chargers",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         }
       ],
       "thirdConfidence": "lean",
@@ -247,7 +248,20 @@
       ],
       "thirdReturn": null,
       "thirdSpreadReturn": null,
-      "time": "8:15 PM ET"
+      "time": "8:15 PM ET",
+      "altTrendCorrect": null,
+      "altTrendReturn": null,
+      "altTrendCover": null,
+      "altTrendSpreadReturn": null,
+      "altBlowoutCorrect": null,
+      "altBlowoutReturn": null,
+      "altBlowoutCover": null,
+      "altBlowoutSpreadReturn": null,
+      "nflStatsCorrect": null,
+      "nflStatsReturn": null,
+      "nflStatsCover": true,
+      "nflStatsSpreadReturn": 95.24
     }
-  ]
+  ],
+  "scoredAt": "2026-12-18T05:12:49.679943+00:00"
 }

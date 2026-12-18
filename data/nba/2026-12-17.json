@@ -2,7 +2,7 @@
   "date": "2026-12-17",
   "weekday": "Thursday",
   "sport": "nba",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-17T16:21:10Z",
   "auditChanges": [
     "POR@IND: Ledger Portland lean -> skip (netrtg-gap 17.24 after Indiana's Dec 16 win); injury text corrected to ESPN; alt tally 2-3 pass.",
@@ -323,16 +323,7 @@
       "statsCorrect": true,
       "statsReturn": 78.74,
       "statsCover": true,
-      "statsSpreadReturn": 87.72,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "statsCorrect",
-        "statsCover",
-        "statsReturn",
-        "statsSpreadReturn"
-      ]
+      "statsSpreadReturn": 87.72
     },
     {
       "altCategoryTally": "1-1",
@@ -682,18 +673,7 @@
       "statsCover": false,
       "statsSpreadReturn": -100.0,
       "totalsCorrect": false,
-      "totalsReturn": -100.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "statsCorrect",
-        "statsCover",
-        "statsReturn",
-        "statsSpreadReturn",
-        "totalsCorrect",
-        "totalsReturn"
-      ]
+      "totalsReturn": -100.0
     },
     {
       "altCategoryTally": "1-4",
@@ -719,7 +699,7 @@
       "awayMoneyline": 153,
       "awayNetRtg": 2.1,
       "awayPDpg": 2,
-      "awayScore": null,
+      "awayScore": 122.0,
       "awaySpread": 4.5,
       "awaySpreadOdds": -112,
       "confidence": "skip",
@@ -731,7 +711,7 @@
       "homeMoneyline": -183,
       "homeNetRtg": -0.59,
       "homePDpg": -0.4,
-      "homeScore": null,
+      "homeScore": 115.0,
       "homeSpread": -4.5,
       "homeSpreadOdds": -108,
       "injuries": {
@@ -1021,11 +1001,17 @@
           "record": "132-92",
           "says": "fade",
           "team": "Denver Nuggets",
-          "weight": 0.5
+          "weight": 0.5,
+          "result": "hit"
         }
       ],
       "time": "9:00 PM ET",
-      "totalsLine": 234.5
+      "totalsLine": 234.5,
+      "statsCorrect": true,
+      "statsReturn": 145.0,
+      "statsCover": true,
+      "statsSpreadReturn": 96.15
     }
-  ]
+  ],
+  "scoredAt": "2026-12-18T05:12:51.735660+00:00"
 }
