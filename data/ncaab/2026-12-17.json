@@ -115,7 +115,7 @@
       "altCategoryTally": "0-4",
       "altConfidence": "lean",
       "altCorrect": null,
-      "altCover": null,
+      "altCover": false,
       "altPick": "Texas A&M Aggies",
       "altReasons": [
         "Scoring margin: Texas A&M +22.5 PD/g vs Holy Cross -15.2 \u2014 favors Texas A&M Aggies",
@@ -129,12 +129,12 @@
         "Matchup splits: Texas A&M's size and overall roster talent overwhelm Holy Cross at every position \u2014 favors Texas A&M Aggies"
       ],
       "altReturn": null,
-      "altSpreadReturn": null,
+      "altSpreadReturn": -100.0,
       "away": "Holy Cross Crusaders",
       "awayMoneyline": 3300,
       "awayPDpg": -15.2,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 70.0,
       "awaySpread": 41.5,
       "awaySpreadOdds": -104,
       "confidence": "solid",
@@ -146,7 +146,7 @@
       "homeMoneyline": -10000,
       "homePDpg": 22.5,
       "homeRank": 23,
-      "homeScore": null,
+      "homeScore": 86.0,
       "homeSpread": -41.5,
       "homeSpreadOdds": -116,
       "lineMove": {
@@ -178,9 +178,9 @@
       },
       "offGap": 88.43,
       "pick": "Texas A&M Aggies",
-      "pickCover": null,
+      "pickCover": false,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "statLines": [
@@ -188,7 +188,16 @@
         "AdjOE 90.6 (rank 362) vs 117.4 (rank 41) \u2014 offense pct 0.55 vs 88.98, gap 88.43",
         "AdjDE 112.1 vs 96.6 (def-veto check: Texas A&M's defense far better, no veto)"
       ],
-      "time": "7:00 PM ET"
+      "time": "7:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "altCover",
+        "altSpreadReturn",
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "0-5",
