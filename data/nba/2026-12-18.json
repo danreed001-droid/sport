@@ -447,8 +447,8 @@
       "confidence": "solid",
       "correct": null,
       "gameTotal": 219.5,
-      "gameTotalOverOdds": -114,
-      "gameTotalUnderOdds": -106,
+      "gameTotalOverOdds": -110,
+      "gameTotalUnderOdds": -110,
       "home": "Washington Wizards",
       "homeMoneyline": 218,
       "homeNetRtg": -7,
@@ -458,12 +458,13 @@
       "homeSpreadOdds": -105,
       "injuries": {
         "away": {
-          "3914044": "out",
           "5289900": "out",
+          "3914044": "out",
           "4431823": "out",
           "2528426": "out"
         },
         "home": {
+          "6583": "out",
           "4997537": "out",
           "4432907": "out",
           "4606840": "out"
@@ -472,7 +473,7 @@
       "lineMove": {
         "spread": [
           7.5,
-          8.5
+          9.5
         ],
         "total": [
           219.5,
@@ -481,11 +482,11 @@
         "ml": {
           "home": [
             219.0,
-            276.0
+            298.0
           ],
           "away": [
             -268.0,
-            -345.0
+            -375.0
           ]
         },
         "public": {
@@ -493,19 +494,19 @@
           "moneyHome": 55,
           "rlm": null
         },
-        "checked": "2026-12-18T23:05:27+00:00"
+        "checked": "2026-12-18T23:20:36+00:00"
       },
       "liveLine": {
-        "awaySpread": -8.5,
-        "homeSpread": 8.5,
-        "awaySpreadOdds": -110,
-        "homeSpreadOdds": -110,
-        "awayMoneyline": -345,
-        "homeMoneyline": 276,
+        "awaySpread": -9.5,
+        "homeSpread": 9.5,
+        "awaySpreadOdds": -106,
+        "homeSpreadOdds": -114,
+        "awayMoneyline": -375,
+        "homeMoneyline": 298,
         "total": 219.5,
-        "overOdds": -114,
-        "underOdds": -106,
-        "at": "2026-12-18T23:05:27+00:00"
+        "overOdds": -110,
+        "underOdds": -110,
+        "at": "2026-12-18T23:20:36+00:00"
       },
       "netRtgGap": 65.51,
       "pick": "New York Knicks",
@@ -520,14 +521,14 @@
         "Washington missing 3 rotation players (Vukcevic, Champagnie, Watkins, all OUT); Knicks have Diawara, McBride and Jordan Clarkson all OUT (ESPN, 11:45 AM ET)"
       ],
       "statsLine": {
-        "homeSpread": 8.5,
-        "awaySpread": -8.5,
-        "homeSpreadOdds": -110,
-        "awaySpreadOdds": -110,
-        "homeMoneyline": 276,
-        "awayMoneyline": -345
+        "homeSpread": 9.5,
+        "awaySpread": -9.5,
+        "homeSpreadOdds": -114,
+        "awaySpreadOdds": -106,
+        "homeMoneyline": 298,
+        "awayMoneyline": -375
       },
-      "statsSpread": 8.5,
+      "statsSpread": 9.5,
       "storylines": [
         {
           "weight": 1,
@@ -550,7 +551,7 @@
           "name": "Friday night lights",
           "team": "New York Knicks",
           "says": "fade",
-          "fact": "New York Knicks is a -8.5 road favorite on a Friday.",
+          "fact": "New York Knicks is a -9.5 road favorite on a Friday.",
           "record": "208-246",
           "pct": 45.8,
           "leans": "New York Knicks",
@@ -561,10 +562,10 @@
       "time": "7:00 PM ET",
       "totalsLine": 219.5,
       "starterOut": {
-        "checked": "2026-12-18T23:05:26+00:00",
+        "checked": "2026-12-18T23:20:35+00:00",
         "line": {
           "open": 7.5,
-          "now": 8.5
+          "now": 9.5
         },
         "away": [
           {
@@ -625,7 +626,86 @@
             ]
           }
         ],
-        "home": []
+        "home": [
+          {
+            "player": "Anthony Davis",
+            "pos": "PF",
+            "status": "Out",
+            "out": true,
+            "lastGame": true,
+            "missed": 0,
+            "avg": [
+              24,
+              34.7,
+              24.8,
+              11.2,
+              2.6,
+              0.6
+            ],
+            "gainers": [
+              {
+                "player": "Deandre Ayton",
+                "pos": "C",
+                "with": [
+                  19,
+                  11.6,
+                  3.3,
+                  3.5,
+                  0.6,
+                  0.0
+                ],
+                "without": [
+                  3,
+                  17.0,
+                  4.7,
+                  6.3,
+                  1.0,
+                  0.0
+                ]
+              },
+              {
+                "player": "Anthony Gill",
+                "pos": "SF",
+                "with": [
+                  5,
+                  2.8,
+                  1.4,
+                  1.0,
+                  0.2,
+                  0.0
+                ],
+                "without": [
+                  2,
+                  6.5,
+                  0.5,
+                  0.5,
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "player": "Alex Sarr",
+                "pos": "C",
+                "with": [
+                  23,
+                  25.8,
+                  9.8,
+                  5.8,
+                  1.6,
+                  1.1
+                ],
+                "without": [
+                  3,
+                  29.0,
+                  12.3,
+                  8.7,
+                  1.7,
+                  1.0
+                ]
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -1123,9 +1203,9 @@
       "awaySpreadOdds": -114,
       "confidence": "solid",
       "correct": null,
-      "gameTotal": 223.5,
-      "gameTotalOverOdds": -115,
-      "gameTotalUnderOdds": -105,
+      "gameTotal": 224.5,
+      "gameTotalOverOdds": -105,
+      "gameTotalUnderOdds": -115,
       "home": "Boston Celtics",
       "homeMoneyline": -650,
       "homeNetRtg": 9.7,
@@ -1150,7 +1230,7 @@
         ],
         "total": [
           221.5,
-          223.5
+          224.5
         ],
         "ml": {
           "home": [
@@ -1167,7 +1247,7 @@
           "moneyHome": 59,
           "rlm": null
         },
-        "checked": "2026-12-18T22:50:11+00:00"
+        "checked": "2026-12-18T23:20:36+00:00"
       },
       "liveLine": {
         "awaySpread": 12.5,
@@ -1176,10 +1256,10 @@
         "homeSpreadOdds": -108,
         "awayMoneyline": 449,
         "homeMoneyline": -610,
-        "total": 223.5,
-        "overOdds": -115,
-        "underOdds": -105,
-        "at": "2026-12-18T23:05:27+00:00"
+        "total": 224.5,
+        "overOdds": -105,
+        "underOdds": -115,
+        "at": "2026-12-18T23:20:36+00:00"
       },
       "netRtgGap": 82.76,
       "pick": "Boston Celtics",
@@ -1333,7 +1413,7 @@
       "time": "7:30 PM ET",
       "totalsCheck": "Rule 23: Boston Celtics's last game (119-114 on 2026-12-16) went over its total of 215.5 by 17.5, and Utah Jazz allowed 131 in its last game.",
       "totalsFavors": "Over",
-      "totalsLine": 223.5,
+      "totalsLine": 224.5,
       "totalsRules": [
         {
           "rule": 23,
@@ -1384,7 +1464,7 @@
       "homeSpreadOdds": -108,
       "injuries": {
         "away": {
-          "4277847": "day-to-day",
+          "4277847": "out",
           "5214637": "out",
           "4065654": "out",
           "4432573": "out",
@@ -1441,12 +1521,69 @@
       "skipReason": "netrtg-gap",
       "skipped": true,
       "starterOut": {
-        "checked": "2026-12-18T21:39:15+00:00",
+        "checked": "2026-12-18T23:20:35+00:00",
         "line": {
           "open": 2.5,
           "now": 3.5
         },
         "away": [
+          {
+            "player": "Wendell Carter Jr.",
+            "pos": "C",
+            "status": "Out",
+            "out": true,
+            "lastGame": true,
+            "missed": 0,
+            "avg": [
+              25,
+              31.5,
+              12.1,
+              8.8,
+              1.4,
+              1.0
+            ],
+            "gainers": [
+              {
+                "player": "Goga Bitadze",
+                "pos": "C",
+                "with": [
+                  23,
+                  18.1,
+                  5.5,
+                  5.5,
+                  0.9,
+                  0.0
+                ],
+                "without": null
+              },
+              {
+                "player": "Nikola Vucevic",
+                "pos": "C",
+                "with": [
+                  22,
+                  12.5,
+                  4.2,
+                  3.7,
+                  1.1,
+                  0.5
+                ],
+                "without": null
+              },
+              {
+                "player": "Colin Castleton",
+                "pos": "C",
+                "with": [
+                  6,
+                  3.5,
+                  2.0,
+                  1.0,
+                  0.3,
+                  0.0
+                ],
+                "without": null
+              }
+            ]
+          },
           {
             "player": "Franz Wagner",
             "pos": "PF",
@@ -1522,63 +1659,6 @@
                   0.0,
                   0.0
                 ]
-              }
-            ]
-          },
-          {
-            "player": "Wendell Carter Jr.",
-            "pos": "C",
-            "status": "Day-To-Day",
-            "out": false,
-            "lastGame": true,
-            "missed": 0,
-            "avg": [
-              25,
-              31.5,
-              12.1,
-              8.8,
-              1.4,
-              1.0
-            ],
-            "gainers": [
-              {
-                "player": "Goga Bitadze",
-                "pos": "C",
-                "with": [
-                  23,
-                  18.1,
-                  5.5,
-                  5.5,
-                  0.9,
-                  0.0
-                ],
-                "without": null
-              },
-              {
-                "player": "Nikola Vucevic",
-                "pos": "C",
-                "with": [
-                  22,
-                  12.5,
-                  4.2,
-                  3.7,
-                  1.1,
-                  0.5
-                ],
-                "without": null
-              },
-              {
-                "player": "Colin Castleton",
-                "pos": "C",
-                "with": [
-                  6,
-                  3.5,
-                  2.0,
-                  1.0,
-                  0.3,
-                  0.0
-                ],
-                "without": null
               }
             ]
           }
@@ -2088,14 +2168,14 @@
       "liveLine": {
         "awaySpread": 10.5,
         "homeSpread": -10.5,
-        "awaySpreadOdds": -117,
-        "homeSpreadOdds": -104,
+        "awaySpreadOdds": -112,
+        "homeSpreadOdds": -108,
         "awayMoneyline": 329,
         "homeMoneyline": -420,
         "total": 230.5,
         "overOdds": -113,
         "underOdds": -107,
-        "at": "2026-12-18T22:34:33+00:00"
+        "at": "2026-12-18T23:20:36+00:00"
       },
       "netRtgGap": 55.17,
       "pick": "Miami Heat",
@@ -2114,8 +2194,8 @@
       "statsLine": {
         "homeSpread": -10.5,
         "awaySpread": 10.5,
-        "homeSpreadOdds": -104,
-        "awaySpreadOdds": -117,
+        "homeSpreadOdds": -108,
+        "awaySpreadOdds": -112,
         "homeMoneyline": -420,
         "awayMoneyline": 329
       },
