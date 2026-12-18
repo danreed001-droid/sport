@@ -531,6 +531,11 @@ details.tv table{min-width:0;}
 .gntodo1{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--rule);font-size:13px;} .gntodo1 .gnmine{font-size:12px;color:var(--muted);margin-top:2px;}
 .gnmore summary{cursor:pointer;font-size:12.5px;font-weight:600;padding:8px 0 2px;}
 .gnq{width:100%;box-sizing:border-box;margin:14px 0 0;flex:none;max-width:420px;min-height:36px;}
+.gnjump{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;} .gnjmp{border-style:dashed;}
+.gncount{font-size:12.5px;color:var(--muted);margin:12px 0 0;}
+.gnpager{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 0;font-size:12.5px;color:var(--muted);} .gnpager .gngo{min-height:34px;}
+.gnmoreb{border-style:dashed;color:var(--muted);}
+#gn-tags{margin-top:22px;}
 @media (max-width:600px){.gntext,.gnwhoin,.gnnextin,.gnq{font-size:16px;} .gnq{max-width:none;}}
 tr.gnsub td{color:var(--muted);font-size:12px;} tr.gnsub td:first-child{padding-left:16px;} .gnkey{font-size:12px;margin-top:6px;}
 .gnctx{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--muted);} .gnctx b{color:var(--ink);font-weight:600;} .gnsame{color:var(--warn);font-weight:600;}
@@ -4147,7 +4152,7 @@ footer b{color:var(--ink);}
   // date) until saved through a "notes <date>" issue; scripts/intake_notes.py puts them under `notes` in
   // data/mypicks/<date>.json. DATA.myNotes = the viewed slate's saved notes, DATA.noteRows = every saved note
   // with each team's next game, DATA.noteTags = the tag list (scripts/lib/game_notes.py).
-  var NPEND = {}, NOTE_MAX = 1000, NOTE_NEXT_MAX = 200, NOTE_WHO_MAX = 60, NOTE_TAGS_MAX = 8, NOTEF = 'all', NOTEQ = '', NOPEN = {};
+  var NPEND = {}, NOTE_MAX = 1000, NOTE_NEXT_MAX = 200, NOTE_WHO_MAX = 60, NOTE_TAGS_MAX = 8, NOTEF = 'all', NOTEQ = '', NOPEN = {}, NOTE_PAGE = 5, NOTEN = 5, NOTEMORE = false, NOTETB = false;
   var NOTE_WHO = ['bigout', 'lostbig'];   // tags that can name the player
   try{ NPEND = JSON.parse(localStorage.getItem('dl-notes') || '{}') || {}; }catch(e){ NPEND = {}; }
   function npSave(){ try{ localStorage.setItem('dl-notes', JSON.stringify(NPEND)); }catch(e){} }
@@ -4360,7 +4365,7 @@ footer b{color:var(--ink);}
     if(todo.length){
       var trow = function(r){ return '<div class="gntodo1"><span><b>'+esc(fmtDay(r.d))+'</b> \u00b7 '+esc(DATA.sportLabels[r.s] || r.s)+' \u00b7 '+esc(nick(r.a, r.s))+' '+r.sc[0]+', '+esc(nick(r.h, r.s))+' '+r.sc[1]
         + notePickTxt(r.mp, r.s)+'</span><button type="button" class="gngo" data-notego="'+esc(r.id)+'" data-noted="'+esc(r.d)+'">\u270e Add note</button></div>'; };
-      html += '<div class="gntodo"><h3 class="uch">Still to note: finished games you had a pick on ('+todo.length+')</h3>'+todo.slice(0, 5).map(trow).join('')
+      html += '<div class="gntodo" id="gn-todo"><h3 class="uch">Still to note: finished games you had a pick on ('+todo.length+')</h3>'+todo.slice(0, 5).map(trow).join('')
         + (todo.length > 5 ? '<details class="gnmore"><summary>Show '+(todo.length - 5)+' more</summary>'+todo.slice(5).map(trow).join('')+'</details>' : '')+'</div>';
     }
     if(!rows.length){ el.innerHTML = html + '<p class="sec-p">No saved notes yet. Any finished game works, not only the ones above: use the slate\u2019s <b>Date</b> control and tap <b>\u270e Add a note</b> on a card.</p>'; return; }
@@ -4373,33 +4378,50 @@ footer b{color:var(--ink);}
     if(NOTEF !== 'all' && !(NOTEF.indexOf('sn:') === 0 ? seenN[NOTEF.slice(3)] : uses[NOTEF])) NOTEF = 'all';
     var tr = function(label, U, sub){ var a = noteAgg(U.map(function(u){ return u.that; })), b = noteAgg(U.map(function(u){ return u.next; }));
       return '<tr'+(sub ? ' class="gnsub"' : '')+'><td>'+(sub ? '\u21b3 ' : '')+esc(label)+'</td><td>'+U.length+'</td><td>'+noteRec(a)+'</td><td>'+noteAts(a)+'</td><td>'+noteRec(b)+'</td><td>'+noteAts(b)+'</td><td>'+noteMineRec(U, true)+'</td><td>'+noteMineRec(U, false)+'</td></tr>'; };
-    if(used.length){
-      html += '<h3 class="uch">By tag: how the tagged team did in that game and in its next one</h3><div class="scroller"><table class="lnqt uctb"><thead><tr><th>Tag</th><th>Times</th><th>That game</th><th>vs spread</th><th>Next game</th><th>vs spread</th><th>You on them</th><th>You against</th></tr></thead><tbody>'
-        + used.map(function(t){ var U = uses[t[0]], by = {}, out = tr(t[1], U);
-            if(NOTE_WHO.indexOf(t[0]) >= 0){ U.forEach(function(u){ if(u.who) (by[u.who.toLowerCase()] = by[u.who.toLowerCase()] || {n:u.who, U:[]}).U.push(u); });
-              Object.keys(by).sort().forEach(function(k){ out += tr(by[k].n, by[k].U, true); }); }
-            return out; }).join('')
-        + '</tbody></table></div><p class="sec-p gnkey">\u201cYou on them\u201d / \u201cYou against\u201d: your side picks on those games, when you had the tagged team or its opponent.</p>';
-    }
+    // Most-used tags first, so the short versions of the chip row and the table show the ones that matter.
+    var byUse = used.map(function(t, i){ return [t, i]; }).sort(function(a, b){ return uses[b[0][0]].length - uses[a[0][0]].length || a[1] - b[1]; }).map(function(x){ return x[0]; });
+    var jump = [];
+    if(todo.length) jump.push(['gn-todo', 'To note', todo.length]);
+    jump.push(['gn-list', 'Your notes', rows.length]);
+    if(used.length) jump.push(['gn-tags', 'By tag', used.length]);
+    if(jump.length > 1) html = '<div class="gnjump" role="group" aria-label="Jump within Game notes">'+jump.map(function(j){
+      return '<button type="button" class="gnchip gnjmp" data-njump="'+j[0]+'">'+j[1]+' <small>'+j[2]+'</small></button>'; }).join('')+'</div>' + html;
+    html += '<div id="gn-list"><h3 class="uch">Your notes</h3>';
     if(used.length || seenN.yes || seenN.no){
-      html += '<div class="gnfilter" role="group" aria-label="Show notes with a tag"><button type="button" class="gnchip" data-nf="all" aria-pressed="'+(NOTEF === 'all')+'">All <small>'+rows.length+'</small></button>'
-        + [['sn:no', 'Surprises', seenN.no], ['sn:yes', 'Saw it coming', seenN.yes]].filter(function(x){ return x[2]; }).map(function(x){
-            return '<button type="button" class="gnchip" data-nf="'+x[0]+'" aria-pressed="'+(NOTEF === x[0])+'">'+x[1]+' <small>'+x[2]+'</small></button>'; }).join('')
-        + used.map(function(t){ var n = rows.filter(function(r){ return noteRowHas(r, t[0]); }).length;
-            return '<button type="button" class="gnchip" data-nf="'+t[0]+'" aria-pressed="'+(NOTEF === t[0])+'">'+esc(t[1])+' <small>'+n+'</small></button>'; }).join('')+'</div>';
+      var chip = function(k, label, n){ return '<button type="button" class="gnchip" data-nf="'+k+'" aria-pressed="'+(NOTEF === k)+'">'+label+' <small>'+n+'</small></button>'; };
+      var tagChip = function(t){ return chip(t[0], esc(t[1]), rows.filter(function(r){ return noteRowHas(r, t[0]); }).length); };
+      var top = byUse.slice(0, NOTE_PAGE), rest = byUse.slice(NOTE_PAGE);
+      var picked = rest.filter(function(t){ return t[0] === NOTEF; });   // a chosen tag never hides
+      html += '<div class="gnfilter" role="group" aria-label="Show notes with a tag">'+chip('all', 'All', rows.length)
+        + [['sn:no', 'Surprises', seenN.no], ['sn:yes', 'Saw it coming', seenN.yes]].filter(function(x){ return x[2]; }).map(function(x){ return chip(x[0], x[1], x[2]); }).join('')
+        + top.map(tagChip).join('') + (NOTEMORE ? rest : picked).map(tagChip).join('')
+        + (rest.length ? '<button type="button" class="gnchip gnmoreb" data-nmoretags="1" aria-expanded="'+NOTEMORE+'">'+(NOTEMORE ? 'Fewer tags' : '+ '+(rest.length - picked.length)+' more tags')+'</button>' : '')+'</div>';
     }
     html += '<input type="search" id="gnq" class="lvq gnq" placeholder="Find a team or a word in your notes" aria-label="Find a team or a word in your notes" value="'+esc(NOTEQ)+'" autocomplete="off" spellcheck="false">'
-      + '<div id="gnlistwrap">'+noteListHtml(rows)+'</div>';
+      + '<div id="gnlistwrap">'+noteListHtml(rows)+'</div></div>';
+    if(used.length){
+      var trTag = function(t){ var U = uses[t[0]], by = {}, out = tr(t[1], U);
+        if(NOTE_WHO.indexOf(t[0]) >= 0){ U.forEach(function(u){ if(u.who) (by[u.who.toLowerCase()] = by[u.who.toLowerCase()] || {n:u.who, U:[]}).U.push(u); });
+          Object.keys(by).sort().forEach(function(k){ out += tr(by[k].n, by[k].U, true); }); }
+        return out; };
+      var shown = NOTETB ? byUse : byUse.slice(0, NOTE_PAGE);
+      html += '<div id="gn-tags"><h3 class="uch">By tag: how the tagged team did in that game and in its next one</h3><div class="scroller"><table class="lnqt uctb"><thead><tr><th>Tag</th><th>Times</th><th>That game</th><th>vs spread</th><th>Next game</th><th>vs spread</th><th>You on them</th><th>You against</th></tr></thead><tbody>'
+        + shown.map(trTag).join('')
+        + '</tbody></table></div>'
+        + (byUse.length > NOTE_PAGE ? '<div class="gnpager"><span>'+(NOTETB ? 'All '+byUse.length+' tags' : 'The '+NOTE_PAGE+' you use most, of '+byUse.length)+'</span><button type="button" class="gngo" data-ntable="1">'+(NOTETB ? 'Show only '+NOTE_PAGE : 'Show all '+byUse.length+' tags')+'</button></div>' : '')
+        + '<p class="sec-p gnkey">\u201cYou on them\u201d / \u201cYou against\u201d: your side picks on those games, when you had the tagged team or its opponent.</p></div>';
+    }
     el.innerHTML = html;
   }
   function noteListHtml(rows){
     var q = NOTEQ.trim().toLowerCase();
     var list = rows.filter(function(r){ return NOTEF === 'all' || noteRowHas(r, NOTEF); }).filter(function(r){
       return !q || [r.a, r.h, r.t, r.lz, JSON.stringify(r.w || {})].join(' ').toLowerCase().indexOf(q) >= 0; }).slice().reverse();
-    var head = NOTEF === 'all' ? 'Every note' : NOTEF === 'sn:no' ? 'Surprises' : NOTEF === 'sn:yes' ? 'Saw it coming' : esc(noteTagLabel(NOTEF));
+    var head = NOTEF === 'all' ? 'Newest first' : (NOTEF === 'sn:no' ? 'Surprises' : NOTEF === 'sn:yes' ? 'Saw it coming' : esc(noteTagLabel(NOTEF)))+', newest first';
     if(!list.length) return '<p class="sec-p">No notes match'+(q ? ' \u201c'+esc(NOTEQ.trim())+'\u201d' : '')+'.</p>';
-    return '<h3 class="uch">'+head+(q ? ' matching \u201c'+esc(NOTEQ.trim())+'\u201d' : '')+', newest first ('+list.length+')</h3><div class="gnlist">'
-      + list.slice(0, 200).map(function(r){
+    var n = Math.min(NOTEN, list.length), left = list.length - n;
+    return '<p class="gncount">'+head+(q ? ', matching \u201c'+esc(NOTEQ.trim())+'\u201d' : '')+' \u00b7 showing '+(n < list.length ? n+' of '+list.length : list.length === 1 ? 'your 1 note' : 'all '+list.length)+'</p><div class="gnlist">'
+      + list.slice(0, n).map(function(r){
           var sc = r.sc ? esc(nick(r.a, r.s))+' '+r.sc[0]+', '+esc(nick(r.h, r.s))+' '+r.sc[1] : esc(r.a)+' @ '+esc(r.h);
           var team = function(side){ var tags = (r.g || {})[side] || [], nx = (r.nx || {})[side]; if(!tags.length) return '';
             return '<div class="gnteam"><b>'+esc(nick(side === 'away' ? r.a : r.h, r.s))+'</b> '+tags.map(function(k){ return '<span class="gntag">'+esc(noteTagWho(k, (r.w || {})[side]))+'</span>'; }).join('')
@@ -4407,12 +4429,21 @@ footer b{color:var(--ink);}
           return '<article class="gnitem"><div class="gnitemh"><span><b>'+esc(fmtDay(r.d))+'</b> \u00b7 '+esc(DATA.sportLabels[r.s] || r.s)+' \u00b7 '+sc+'</span><button type="button" class="gngo" data-notego="'+esc(r.id)+'" data-noted="'+esc(r.d)+'">Open card</button></div>'
             + noteCtx(r.rs, r.a, r.h, r.s) + notePickTxt(r.mp, r.s) + (r.t ? '<p class="gntxt">'+esc(r.t)+'</p>' : '') + team('away') + team('home')
             + (r.sn ? '<div class="gnopp">'+noteSeenTxt(r.sn)+'</div>' : '') + (r.lz ? '<p class="gnlz"><b>Next time:</b> '+esc(r.lz)+'</p>' : '') + '</article>';
-        }).join('')+'</div>';
+        }).join('')+'</div>'
+      + (list.length > NOTE_PAGE ? '<div class="gnpager"><span>'+n+' of '+list.length+'</span>'
+          + (left ? '<button type="button" class="gngo" data-nmore="page">Show '+Math.min(NOTE_PAGE, left)+' more</button>'+(left > NOTE_PAGE ? '<button type="button" class="gngo" data-nmore="all">Show all '+list.length+'</button>' : '') : '')
+          + (n > NOTE_PAGE ? '<button type="button" class="gngo" data-nmore="less">Back to the latest '+NOTE_PAGE+'</button>' : '')+'</div>' : '');
   }
+  function noteJumpTo(id){   // same instant, offset scroll as the jump bar
+    var el = document.getElementById(id); if(!el) return;
+    var off = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tbh')) || 0;
+    window.scrollTo({top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - off - 8), behavior: 'auto'});
+  }
+  function noteListRedraw(){ var w = document.getElementById('gnlistwrap');
+    if(w) w.innerHTML = noteListHtml((DATA.noteRows || []).filter(function(r){ return sportOn(r.s); })); }
   document.addEventListener('input', function(e){
     if(e.target && e.target.id === 'gnq'){   // search redraws only the list, so the box keeps its focus
-      NOTEQ = e.target.value; var w = document.getElementById('gnlistwrap');
-      if(w) w.innerHTML = noteListHtml((DATA.noteRows || []).filter(function(r){ return sportOn(r.s); })); return; }
+      NOTEQ = e.target.value; NOTEN = NOTE_PAGE; noteListRedraw(); return; }
     var t = e.target && e.target.closest && e.target.closest('textarea.gntext, input.gnnextin, input.gnwhoin'); if(!t) return;
     var id = t.getAttribute('data-id'), box = t.closest('.gnote'); if(!box) return;
     noteSet(id, noteRead(box, noteNow(id))); noteRefresh(id);
@@ -4432,7 +4463,17 @@ footer b{color:var(--ink);}
       m.seen = m.seen === v ? '' : v; noteSet(sid, m); noteRedraw(sid); return;
     }
     var f = e.target.closest && e.target.closest('.gnchip[data-nf]');
-    if(f){ NOTEF = f.getAttribute('data-nf'); renderNotes(); return; }
+    if(f){ NOTEF = f.getAttribute('data-nf'); NOTEN = NOTE_PAGE; renderNotes(); return; }
+    var nm = e.target.closest && e.target.closest('[data-nmore]');
+    if(nm){ var how = nm.getAttribute('data-nmore');
+      NOTEN = how === 'all' ? 1e9 : how === 'less' ? NOTE_PAGE : NOTEN + NOTE_PAGE; noteListRedraw();
+      if(how === 'less') noteJumpTo('gn-list');
+      return; }
+    if(e.target.closest && e.target.closest('[data-nmoretags]')){ NOTEMORE = !NOTEMORE; renderNotes(); return; }
+    if(e.target.closest && e.target.closest('[data-ntable]')){ NOTETB = !NOTETB; renderNotes();
+      if(!NOTETB) noteJumpTo('gn-tags'); return; }
+    var nj = e.target.closest && e.target.closest('[data-njump]');
+    if(nj){ noteJumpTo(nj.getAttribute('data-njump')); return; }
     var go = e.target.closest && e.target.closest('[data-notego]');
     if(go){
       var gid = go.getAttribute('data-notego'), d = go.getAttribute('data-noted');

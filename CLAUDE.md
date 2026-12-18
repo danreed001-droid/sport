@@ -2163,6 +2163,13 @@ tiles (`noteQuick`, opens the card on its Notes tab); the Game notes section sta
 finished games you had a pick on" (`note_todo` -> `noteTodo`, the last 21 days, 40 at most, "✎ Add note" jumps
 to that date's card), then the tag table, filter chips (tags, Surprises, Saw it coming) and a search box
 (`#gnq`: team or any word, redraws only the list). "All tags" on the card is grouped under the four headings.
+Short lists (2026-12-18, the user's ask after saving their first note: "is this going to keep adding on the
+page ... show only 5"): the notes list shows the latest 5 (`NOTE_PAGE`, `NOTEN`) with "Show 5 more" / "Show all
+N" / "Back to the latest 5" (`data-nmore`, redraws only `#gnlistwrap`; a filter or search starts again at 5);
+the filter chips show All, Surprises, Saw it coming and the 5 most-used tags, the rest behind "+ N more tags"
+(`NOTEMORE`; a chosen tag never hides); the by-tag table shows the 5 most-used tags with "Show all N tags"
+(`NOTETB`). A row of jump chips tops the section (To note / Your notes / By tag with counts, `noteJumpTo`, the
+jump bar's instant offset scroll), and the order is: still to note, your notes (chips, search, list), by tag.
 `score_slate._norm_team` is memoized (`functools.lru_cache`): a site build called it 19 million times; the
 build went from about 81 s to 58 s.
 
