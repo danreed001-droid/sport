@@ -9,7 +9,7 @@
       "altCategoryTally": "0-4",
       "altConfidence": "lean",
       "altCorrect": null,
-      "altCover": null,
+      "altCover": true,
       "altPick": "Nebraska Cornhuskers",
       "altReasons": [
         "Scoring margin: Nebraska +18.3 PD/g vs Mount St. Mary's -12.9 \u2014 favors Nebraska Cornhuskers",
@@ -23,12 +23,12 @@
         "Matchup splits: Nebraska's size and overall roster talent overwhelm Mount St. Mary's at every position \u2014 favors Nebraska Cornhuskers"
       ],
       "altReturn": null,
-      "altSpreadReturn": null,
+      "altSpreadReturn": 91.74,
       "away": "Mount St. Mary's Mountaineers",
       "awayMoneyline": 3000,
       "awayPDpg": -12.9,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 47.0,
       "awaySpread": 34.5,
       "awaySpreadOdds": -111,
       "confidence": "solid",
@@ -40,7 +40,7 @@
       "homeMoneyline": -8000,
       "homePDpg": 18.3,
       "homeRank": 21,
-      "homeScore": null,
+      "homeScore": 105.0,
       "homeSpread": -34.5,
       "homeSpreadOdds": -109,
       "lineMove": {
@@ -72,9 +72,9 @@
       },
       "offGap": 88.7,
       "pick": "Nebraska Cornhuskers",
-      "pickCover": null,
+      "pickCover": true,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": 91.74,
       "skipReason": null,
       "skipped": false,
       "statLines": [
@@ -96,10 +96,20 @@
           "says": "fade",
           "team": "Nebraska Cornhuskers",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         }
       ],
-      "time": "7:00 PM ET"
+      "time": "7:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "altCover",
+        "altSpreadReturn",
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "0-4",
