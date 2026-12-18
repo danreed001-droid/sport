@@ -35,7 +35,7 @@
       "awayMoneyline": -112,
       "awayNetRtg": 3.03,
       "awayPDpg": 2.9,
-      "awayScore": null,
+      "awayScore": 108.0,
       "awaySpread": -1.5,
       "awaySpreadOdds": -104,
       "confidence": "skip",
@@ -47,7 +47,7 @@
       "homeMoneyline": -106,
       "homeNetRtg": 0.2,
       "homePDpg": 0.15,
-      "homeScore": null,
+      "homeScore": 100.0,
       "homeSpread": 1.5,
       "homeSpreadOdds": -116,
       "injuries": {
@@ -314,11 +314,25 @@
           "record": "165-147",
           "says": "back",
           "team": "Portland Trail Blazers",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         }
       ],
       "time": "7:00 PM ET",
-      "totalsLine": 227.5
+      "totalsLine": 227.5,
+      "statsCorrect": true,
+      "statsReturn": 78.74,
+      "statsCover": true,
+      "statsSpreadReturn": 87.72,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "statsCorrect",
+        "statsCover",
+        "statsReturn",
+        "statsSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "1-1",
@@ -344,7 +358,7 @@
       "awayMoneyline": 229,
       "awayNetRtg": 1.62,
       "awayPDpg": 1.5,
-      "awayScore": null,
+      "awayScore": 108.0,
       "awaySpread": 7.5,
       "awaySpreadOdds": -110,
       "confidence": "skip",
@@ -356,7 +370,7 @@
       "homeMoneyline": -280,
       "homeNetRtg": -1.33,
       "homePDpg": -1,
-      "homeScore": null,
+      "homeScore": 111.0,
       "homeSpread": -7.5,
       "homeSpreadOdds": -110,
       "injuries": {
@@ -632,7 +646,8 @@
           "record": "118-91",
           "says": "back",
           "team": "Philadelphia 76ers",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         },
         {
           "against": false,
@@ -646,7 +661,8 @@
           "record": "243-160",
           "says": "back",
           "team": "Philadelphia 76ers",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         }
       ],
       "time": "7:00 PM ET",
@@ -660,6 +676,23 @@
           "name": "Over when a team lost by 30+ on the road last game and now faces a weaker team, spread 3.5+ (on trial)",
           "backtest": "72.5% overs, 29-11 (2018-19 and 2021-22 to now; 2019-20 and 2020-21 left out), spread 3.5+ (audit 2026-12-06: 10-10 in near pick'ems, now left out); unseen 2018-19 + 2021-22: 6-5"
         }
+      ],
+      "statsCorrect": true,
+      "statsReturn": 32.47,
+      "statsCover": false,
+      "statsSpreadReturn": -100.0,
+      "totalsCorrect": false,
+      "totalsReturn": -100.0,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "statsCorrect",
+        "statsCover",
+        "statsReturn",
+        "statsSpreadReturn",
+        "totalsCorrect",
+        "totalsReturn"
       ]
     },
     {

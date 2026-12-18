@@ -2,7 +2,7 @@
   "date": "2026-12-17",
   "weekday": "Thursday",
   "sport": "ncaab",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-17T16:21:10Z",
   "games": [
     {
@@ -100,16 +100,7 @@
           "result": "miss"
         }
       ],
-      "time": "7:00 PM ET",
-      "final": true,
-      "gradedFields": [
-        "altCover",
-        "altSpreadReturn",
-        "awayScore",
-        "homeScore",
-        "pickCover",
-        "pickSpreadReturn"
-      ]
+      "time": "7:00 PM ET"
     },
     {
       "altCategoryTally": "0-4",
@@ -188,22 +179,13 @@
         "AdjOE 90.6 (rank 362) vs 117.4 (rank 41) \u2014 offense pct 0.55 vs 88.98, gap 88.43",
         "AdjDE 112.1 vs 96.6 (def-veto check: Texas A&M's defense far better, no veto)"
       ],
-      "time": "7:00 PM ET",
-      "final": true,
-      "gradedFields": [
-        "altCover",
-        "altSpreadReturn",
-        "awayScore",
-        "homeScore",
-        "pickCover",
-        "pickSpreadReturn"
-      ]
+      "time": "7:00 PM ET"
     },
     {
       "altCategoryTally": "0-5",
       "altConfidence": "strong",
       "altCorrect": null,
-      "altCover": null,
+      "altCover": false,
       "altPick": "Duke Blue Devils",
       "altReasons": [
         "Scoring margin: Duke +17.6 PD/g vs Grambling State -7.3 \u2014 favors Duke Blue Devils",
@@ -217,12 +199,12 @@
         "Matchup splits: Duke's size and overall roster talent overwhelm Grambling State at every position \u2014 favors Duke Blue Devils"
       ],
       "altReturn": null,
-      "altSpreadReturn": null,
+      "altSpreadReturn": -100.0,
       "away": "Grambling State Tigers",
       "awayMoneyline": 2500,
       "awayPDpg": -7.3,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 64.0,
       "awaySpread": 35.5,
       "awaySpreadOdds": -112,
       "confidence": "solid",
@@ -231,14 +213,14 @@
       "homeMoneyline": -10000,
       "homePDpg": 17.6,
       "homeRank": 6,
-      "homeScore": null,
+      "homeScore": 99.0,
       "homeSpread": -35.5,
       "homeSpreadOdds": -108,
       "offGap": 76.31,
       "pick": "Duke Blue Devils",
-      "pickCover": null,
+      "pickCover": false,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "statLines": [
@@ -278,5 +260,6 @@
         "checked": "2026-12-17T16:59:08+00:00"
       }
     }
-  ]
+  ],
+  "scoredAt": "2026-12-18T03:22:01.067332+00:00"
 }
