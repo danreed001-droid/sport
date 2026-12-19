@@ -355,7 +355,7 @@
     {
       "altCategoryTally": "Home 6 \u2013 Draw 0 \u2013 Away 1",
       "altConfidence": "strong",
-      "altCorrect": null,
+      "altCorrect": true,
       "altPick": "Liverpool",
       "altReasons": [
         "Scoring margin: Home (Liverpool blended GD/g +0.33 vs Tottenham -0.09)",
@@ -365,7 +365,7 @@
         "Motivation/Spot: Home (Liverpool) \u2014 active top-4/Champions League push across 3 competitions vs Spurs' low-stakes mid-table week",
         "Matchup splits: Home (Liverpool) \u2014 won 18 of the last 27 meetings and Spurs have won only 1 of their last 32 league away games at Anfield"
       ],
-      "altReturn": null,
+      "altReturn": 81.97,
       "attackGap": 0.32,
       "auditNote": "Research check: Liverpool's form line was wrong (W-D-L-L-W vs Spurs' 8 pts from 5), so Form is neutral; tally Home 6 \u2013 Away 1, still strong.",
       "away": "Tottenham Hotspur",
@@ -374,12 +374,12 @@
       "awayGK": "Anton\u00edn Kinsk\u00fd",
       "awayKeeperSavePct": 71.2,
       "awayMoneyline": 275,
-      "awayScore": null,
+      "awayScore": 1.0,
       "awayStriker": "Omar Marmoush",
       "awayXGpg": 0.23,
       "competition": "Premier League",
       "confidence": "draw-lean",
-      "correct": null,
+      "correct": false,
       "drawMoneyline": 290,
       "gameTotal": 3.5,
       "gameTotalOverOdds": 105,
@@ -390,7 +390,7 @@
       "homeGK": "Alisson Becker",
       "homeKeeperSavePct": 72,
       "homeMoneyline": -122,
-      "homeScore": null,
+      "homeScore": 2.0,
       "homeStriker": "Alexander Isak",
       "homeXGpg": 0.55,
       "lineMove": {
@@ -432,14 +432,23 @@
         "underOdds": -130
       },
       "pick": "Draw",
-      "pickReturn": null,
+      "pickReturn": -100.0,
       "result": null,
       "statLines": [
         "GD/g (blended) +0.33 vs -0.09",
         "xG/g (net) +0.55 vs +0.23",
         "Draw rate 33.3% vs 33.3% (both high)"
       ],
-      "time": "5:30 PM GMT"
+      "time": "5:30 PM GMT",
+      "final": true,
+      "gradedFields": [
+        "altCorrect",
+        "altReturn",
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickReturn"
+      ]
     },
     {
       "altCategoryTally": "Home 5 \u2013 Draw 0 \u2013 Away 0",
@@ -613,7 +622,7 @@
     {
       "altCategoryTally": "Home 1 \u2013 Draw 1 \u2013 Away 5",
       "altConfidence": "lean",
-      "altCorrect": null,
+      "altCorrect": true,
       "altPick": "Villarreal",
       "altReasons": [
         "Scoring margin: Away (Villarreal blended GD/g +0.53 vs Osasuna -0.49)",
@@ -624,7 +633,7 @@
         "Weather/Venue: Draw \u2014 forecast ~85% precipitation and gusty conditions at El Sadar could blunt Villarreal's technical/attacking edge (best net xG in this slate)",
         "Matchup splits: Away (Villarreal) \u2014 Osasuna haven't beaten Villarreal in the league since March 2022"
       ],
-      "altReturn": null,
+      "altReturn": 120.0,
       "attackGap": 0.96,
       "away": "Villarreal",
       "awayDrawRate": 0.1875,
@@ -632,12 +641,12 @@
       "awayGK": "P\u00e9ter Gul\u00e1csi",
       "awayKeeperSavePct": null,
       "awayMoneyline": 120,
-      "awayScore": null,
+      "awayScore": 3.0,
       "awayStriker": "Georges Mikautadze",
       "awayXGpg": 0.65,
       "competition": "La Liga",
       "confidence": "solid",
-      "correct": null,
+      "correct": true,
       "drawMoneyline": 260,
       "gameTotal": 2.5,
       "gameTotalOverOdds": -150,
@@ -648,7 +657,7 @@
       "homeGK": "Sergio Herrera",
       "homeKeeperSavePct": 75.83,
       "homeMoneyline": 220,
-      "homeScore": null,
+      "homeScore": 1.0,
       "homeStriker": "Ante Budimir",
       "homeXGpg": -0.31,
       "lineMove": {
@@ -690,7 +699,7 @@
         "underOdds": 120
       },
       "pick": "Villarreal",
-      "pickReturn": null,
+      "pickReturn": 120.0,
       "result": null,
       "statLines": [
         "GD/g (blended) -0.49 vs +0.53",
@@ -713,10 +722,20 @@
           "says": "fade",
           "team": "Villarreal",
           "unit": "to win",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         }
       ],
-      "time": "6:30 PM CET"
+      "time": "6:30 PM CET",
+      "final": true,
+      "gradedFields": [
+        "altCorrect",
+        "altReturn",
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickReturn"
+      ]
     },
     {
       "altCategoryTally": "Home 3 \u2013 Draw 0 \u2013 Away 3",
@@ -760,21 +779,6 @@
       "homeStriker": "No fixed #9 (false-nine rotation: Raphinha/Dani Olmo)",
       "homeXGpg": 2.23,
       "lineMove": {
-        "checked": "2026-12-19T17:44:32+00:00",
-        "ml": {
-          "away": [
-            1300.0,
-            1300.0
-          ],
-          "draw": [
-            900.0,
-            850.0
-          ],
-          "home": [
-            -900.0,
-            -700.0
-          ]
-        },
         "spread": [
           -2.5,
           -2.5
@@ -782,20 +786,35 @@
         "total": [
           4.5,
           4.5
-        ]
+        ],
+        "ml": {
+          "home": [
+            -900.0,
+            -750.0
+          ],
+          "away": [
+            1300.0,
+            1400.0
+          ],
+          "draw": [
+            900.0,
+            900.0
+          ]
+        },
+        "checked": "2026-12-19T19:39:43+00:00"
       },
       "liveLine": {
         "awaySpread": 2.5,
         "homeSpread": -2.5,
         "awaySpreadOdds": -120,
-        "homeSpreadOdds": -115,
-        "awayMoneyline": 1300,
-        "homeMoneyline": -700,
-        "drawMoneyline": 850,
+        "homeSpreadOdds": -120,
+        "awayMoneyline": 1400,
+        "homeMoneyline": -750,
+        "drawMoneyline": 900,
         "total": 4.5,
         "overOdds": -105,
         "underOdds": -120,
-        "at": "2026-12-19T18:42:17+00:00"
+        "at": "2026-12-19T19:39:43+00:00"
       },
       "pick": "Barcelona",
       "pickReturn": null,
@@ -1140,7 +1159,7 @@
     {
       "altCategoryTally": "Home 4 \u2013 Draw 0 \u2013 Away 0",
       "altConfidence": "lean",
-      "altCorrect": null,
+      "altCorrect": true,
       "altPick": "RB Leipzig",
       "altReasons": [
         "Scoring margin: Home (Leipzig) \u2014 Dortmund's GD/g edge was built mostly with starting keeper Gregor Kobel (out after knee arthroscopy for the rest of 2026; Alexander Meyer starts); with that discounted, Leipzig's own strong GD/g (+0.78) carries the category instead",
@@ -1149,7 +1168,7 @@
         "Motivation/Spot: Home (Leipzig) \u2014 explicitly framed as a statement match for Leipzig to arrest a recent slide and defend their top-four hopes",
         "Matchup splits: Home (Leipzig) \u2014 won 3 of the last 4 meetings with Dortmund at the Leipzig Arena"
       ],
-      "altReturn": null,
+      "altReturn": 80.0,
       "attackGap": 0.56,
       "auditNote": "Research check: Schlotterbeck is in Dortmund's confirmed XI (not out), so Injuries/Lineup is 1 vote; Second Opinion Leipzig strong -> lean. Odds corrected to DraftKings.",
       "away": "Borussia Dortmund",
@@ -1158,12 +1177,12 @@
       "awayGK": "Alexander Meyer",
       "awayKeeperSavePct": null,
       "awayMoneyline": 245,
-      "awayScore": null,
+      "awayScore": 0.0,
       "awayStriker": "Serhou Guirassy",
       "awayXGpg": 0.15,
       "competition": "Bundesliga",
       "confidence": "toss-up",
-      "correct": null,
+      "correct": false,
       "drawMoneyline": 320,
       "gameTotal": 3.5,
       "gameTotalOverOdds": -155,
@@ -1174,7 +1193,7 @@
       "homeGK": "Maarten Vandevoordt",
       "homeKeeperSavePct": null,
       "homeMoneyline": -125,
-      "homeScore": null,
+      "homeScore": 2.0,
       "homeStriker": "Antonio Nusa",
       "homeXGpg": 0.71,
       "lineMove": {
@@ -1216,14 +1235,23 @@
         "underOdds": 120
       },
       "pick": "Borussia Dortmund",
-      "pickReturn": null,
+      "pickReturn": -100.0,
       "result": null,
       "statLines": [
         "GD/g (blended) +0.78 vs +0.99",
         "xG/g (net) +0.71 vs +0.15",
         "Dortmund missing starting GK Kobel (knee arthroscopy, out for rest of 2026); Meyer starts. Schlotterbeck starts"
       ],
-      "time": "6:30 PM CET"
+      "time": "6:30 PM CET",
+      "final": true,
+      "gradedFields": [
+        "altCorrect",
+        "altReturn",
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickReturn"
+      ]
     },
     {
       "altCategoryTally": "Home 1 \u2013 Draw 2 \u2013 Away 1",
@@ -1298,7 +1326,7 @@
       "awayGK": "Jean Butez",
       "awayKeeperSavePct": 71.4,
       "awayMoneyline": 171,
-      "awayScore": null,
+      "awayScore": 1.0,
       "awayStriker": "Konstantinos Douvikas",
       "awayXGpg": 0.27,
       "competition": "Serie A",
@@ -1314,7 +1342,7 @@
       "homeGK": "Mike Maignan",
       "homeKeeperSavePct": 76.6,
       "homeMoneyline": 169,
-      "homeScore": null,
+      "homeScore": 1.0,
       "homeStriker": "Christopher Nkunku",
       "homeXGpg": 0.31,
       "lineMove": {
@@ -1365,7 +1393,12 @@
         "xG/g (net) +0.31 vs +0.27 (near-identical)",
         "Como have not beaten Milan in over 40 years"
       ],
-      "time": "6:00 PM CET"
+      "time": "6:00 PM CET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "Home 3 \u2013 Draw 0 \u2013 Away 4",
@@ -1397,8 +1430,8 @@
       "correct": null,
       "drawMoneyline": 235,
       "gameTotal": 2.5,
-      "gameTotalOverOdds": -155,
-      "gameTotalUnderOdds": 125,
+      "gameTotalOverOdds": -150,
+      "gameTotalUnderOdds": 120,
       "home": "AS Roma",
       "homeDrawRate": 0.2,
       "homeGDpg": 1.2685,
@@ -1420,7 +1453,7 @@
         "ml": {
           "home": [
             -110.0,
-            105.0
+            110.0
           ],
           "away": [
             270.0,
@@ -1428,23 +1461,23 @@
           ],
           "draw": [
             225.0,
-            235.0
+            220.0
           ]
         },
-        "checked": "2026-12-19T18:42:17+00:00"
+        "checked": "2026-12-19T19:39:43+00:00"
       },
       "liveLine": {
         "awaySpread": 0.5,
         "homeSpread": -0.5,
-        "awaySpreadOdds": -135,
-        "homeSpreadOdds": 100,
+        "awaySpreadOdds": -145,
+        "homeSpreadOdds": 105,
         "awayMoneyline": 245,
-        "homeMoneyline": 105,
-        "drawMoneyline": 235,
+        "homeMoneyline": 110,
+        "drawMoneyline": 220,
         "total": 2.5,
-        "overOdds": -155,
-        "underOdds": 125,
-        "at": "2026-12-19T18:42:17+00:00"
+        "overOdds": -140,
+        "underOdds": 110,
+        "at": "2026-12-19T19:39:43+00:00"
       },
       "pick": "AS Roma",
       "pickReturn": null,
