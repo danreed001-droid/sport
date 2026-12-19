@@ -2,7 +2,7 @@
   "date": "2026-12-18",
   "weekday": "Friday",
   "sport": "nba",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-18T16:27:27Z",
   "auditChanges": [
     "NBA GSW@TOR: Second Opinion Toronto lean -> pass (ESPN: Barnes, Leonard Out; Curry day-to-day; tally 2-2)",
@@ -421,20 +421,7 @@
       "statsCorrect": true,
       "statsReturn": 139.0,
       "statsCover": true,
-      "statsSpreadReturn": 93.46,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickCover",
-        "pickReturn",
-        "pickSpreadReturn",
-        "statsCorrect",
-        "statsCover",
-        "statsReturn",
-        "statsSpreadReturn"
-      ]
+      "statsSpreadReturn": 93.46
     },
     {
       "altCategoryTally": "5-1",
@@ -727,20 +714,7 @@
             ]
           }
         ]
-      },
-      "final": true,
-      "gradedFields": [
-        "altCorrect",
-        "altCover",
-        "altReturn",
-        "altSpreadReturn",
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickCover",
-        "pickReturn",
-        "pickSpreadReturn"
-      ]
+      }
     },
     {
       "altCategoryTally": "2-2",
@@ -1169,16 +1143,7 @@
       "statsCorrect": true,
       "statsReturn": 124.0,
       "statsCover": true,
-      "statsSpreadReturn": 96.15,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "statsCorrect",
-        "statsCover",
-        "statsReturn",
-        "statsSpreadReturn"
-      ]
+      "statsSpreadReturn": 96.15
     },
     {
       "altCategoryTally": "0-7",
@@ -1434,20 +1399,7 @@
       "statsCover": false,
       "statsSpreadReturn": -100.0,
       "totalsCorrect": true,
-      "totalsReturn": 90.91,
-      "final": true,
-      "gradedFields": [
-        "altCover",
-        "altSpreadReturn",
-        "awayScore",
-        "homeScore",
-        "pickCover",
-        "pickSpreadReturn",
-        "statsCover",
-        "statsSpreadReturn",
-        "totalsCorrect",
-        "totalsReturn"
-      ]
+      "totalsReturn": 90.91
     },
     {
       "altCategoryTally": "2-2",
@@ -1826,14 +1778,7 @@
         }
       ],
       "totalsCorrect": false,
-      "totalsReturn": -100.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "totalsCorrect",
-        "totalsReturn"
-      ]
+      "totalsReturn": -100.0
     },
     {
       "altCategoryTally": "2-4",
@@ -2064,26 +2009,13 @@
       "statsCorrect": true,
       "statsReturn": 93.46,
       "statsCover": true,
-      "statsSpreadReturn": 84.75,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickCover",
-        "pickReturn",
-        "pickSpreadReturn",
-        "statsCorrect",
-        "statsCover",
-        "statsReturn",
-        "statsSpreadReturn"
-      ]
+      "statsSpreadReturn": 84.75
     },
     {
       "altCategoryTally": "0-8",
       "altConfidence": "strong",
       "altCorrect": null,
-      "altCover": null,
+      "altCover": false,
       "altPick": "Miami Heat",
       "altReasons": [
         "Scoring margin: Miami +2.2 PD/g vs LA Clippers -6.6 \u2014 favors Miami Heat",
@@ -2097,13 +2029,13 @@
         "Matchup splits: Miami's offense (118.5 PPG) faces a Clippers defense allowing 115.0 PPG while LA is without Beal, Gordon and Nnaji \u2014 favors Miami Heat"
       ],
       "altReturn": null,
-      "altSpreadReturn": null,
+      "altSpreadReturn": -100.0,
       "auditNote": "Clippers' injury list corrected to ESPN (Beal, Gordon, Nnaji, Miller Out; Jones Jr. not listed, no day-to-day); picks unchanged.",
       "away": "LA Clippers",
       "awayMoneyline": 395,
       "awayNetRtg": -6.7,
       "awayPDpg": -6.6,
-      "awayScore": null,
+      "awayScore": 106.0,
       "awaySpread": 11.5,
       "awaySpreadOdds": -107,
       "confidence": "solid",
@@ -2115,7 +2047,7 @@
       "homeMoneyline": -542,
       "homeNetRtg": 2.2,
       "homePDpg": 2.2,
-      "homeScore": null,
+      "homeScore": 117.0,
       "homeSpread": -11.5,
       "homeSpreadOdds": -113,
       "injuries": {
@@ -2170,9 +2102,9 @@
       },
       "netRtgGap": 55.17,
       "pick": "Miami Heat",
-      "pickCover": null,
+      "pickCover": false,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "statLines": [
@@ -2267,7 +2199,11 @@
             ]
           }
         ]
-      }
+      },
+      "statsCorrect": false,
+      "statsReturn": -100.0,
+      "statsCover": false,
+      "statsSpreadReturn": -100.0
     },
     {
       "altCategoryTally": "6-0",
@@ -2578,22 +2514,13 @@
         }
       ],
       "time": "8:00 PM ET",
-      "totalsLine": 222.5,
-      "final": true,
-      "gradedFields": [
-        "altCorrect",
-        "altCover",
-        "altReturn",
-        "altSpreadReturn",
-        "awayScore",
-        "homeScore"
-      ]
+      "totalsLine": 222.5
     },
     {
       "altCategoryTally": "5-1",
       "altConfidence": "lean",
-      "altCorrect": null,
-      "altCover": null,
+      "altCorrect": true,
+      "altCover": false,
       "altPick": "Phoenix Suns",
       "altReasons": [
         "Scoring margin: Phoenix -1.5 PD/g vs Milwaukee -10.6 \u2014 favors Phoenix Suns",
@@ -2606,18 +2533,18 @@
         "Market: Home spread has been flat (6.5 at open and now), 78% of spread bets on Phoenix, no reverse line movement confirmed \u2014 neutral",
         "Matchup splits: No specific, concrete style/unit mismatch could be verified for this matchup \u2014 neutral"
       ],
-      "altReturn": null,
-      "altSpreadReturn": null,
+      "altReturn": 40.82,
+      "altSpreadReturn": -100.0,
       "auditNote": "Injury text corrected to ESPN (Jaquez Jr. Out, Herro day-to-day; Phoenix's Peat and Gillespie Out, not day-to-day); picks unchanged.",
       "away": "Phoenix Suns",
       "awayMoneyline": -245,
       "awayNetRtg": -1.5,
       "awayPDpg": -1.5,
-      "awayScore": null,
+      "awayScore": 119.0,
       "awaySpread": -6.5,
       "awaySpreadOdds": -105,
       "confidence": "solid",
-      "correct": null,
+      "correct": true,
       "gameTotal": 223.5,
       "gameTotalOverOdds": -110,
       "gameTotalUnderOdds": -110,
@@ -2625,7 +2552,7 @@
       "homeMoneyline": 198,
       "homeNetRtg": -10.7,
       "homePDpg": -10.6,
-      "homeScore": null,
+      "homeScore": 113.0,
       "homeSpread": 6.5,
       "homeSpreadOdds": -115,
       "injuries": {
@@ -2683,9 +2610,9 @@
       },
       "netRtgGap": 31.03,
       "pick": "Phoenix Suns",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": false,
+      "pickReturn": 40.82,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -3038,17 +2965,18 @@
       "storylines": [
         {
           "weight": 1,
-          "live": "11-9",
+          "live": "13-11",
           "key": "friday",
           "name": "Friday night lights",
           "team": "Phoenix Suns",
           "says": "fade",
           "fact": "Phoenix Suns is a -7.5 road favorite on a Friday.",
-          "record": "210-246",
+          "record": "212-248",
           "pct": 46.1,
           "leans": "Phoenix Suns",
           "leanPct": 53.9,
-          "against": true
+          "against": true,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -3062,11 +2990,16 @@
           "pct": 53.6,
           "leans": "Milwaukee Bucks",
           "leanPct": 53.6,
-          "against": false
+          "against": false,
+          "result": "hit"
         }
       ],
       "time": "8:00 PM ET",
-      "totalsLine": 223.5
+      "totalsLine": 223.5,
+      "statsCorrect": true,
+      "statsReturn": 37.04,
+      "statsCover": false,
+      "statsSpreadReturn": -100.0
     },
     {
       "altCategoryTally": "2-0",
@@ -3092,7 +3025,7 @@
       "awayMoneyline": 117,
       "awayNetRtg": 5.4,
       "awayPDpg": 5.4,
-      "awayScore": null,
+      "awayScore": 131.0,
       "awaySpread": 2.5,
       "awaySpreadOdds": -115,
       "confidence": "skip",
@@ -3104,7 +3037,7 @@
       "homeMoneyline": -140,
       "homeNetRtg": 8.3,
       "homePDpg": 8.3,
-      "homeScore": null,
+      "homeScore": 116.0,
       "homeSpread": -2.5,
       "homeSpreadOdds": -105,
       "injuries": {
@@ -3356,7 +3289,8 @@
           "pct": 53.8,
           "leans": "Minnesota Timberwolves",
           "leanPct": 53.8,
-          "against": false
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -3370,7 +3304,8 @@
           "pct": 54.1,
           "leans": "Minnesota Timberwolves",
           "leanPct": 54.1,
-          "against": false
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 0.5,
@@ -3384,7 +3319,8 @@
           "pct": 49.1,
           "leans": "Minnesota Timberwolves",
           "leanPct": 50.9,
-          "against": true
+          "against": true,
+          "result": "hit"
         }
       ],
       "time": "8:00 PM ET",
@@ -3398,7 +3334,11 @@
           "detail": "Fading Minnesota Timberwolves: Minnesota Timberwolves lost the last meeting by 3 (Los Angeles Lakers 121 @ Minnesota Timberwolves 118, 2026-12-16) as the underdog, its 4 straight loss to them; tonight home, favored, with the worse record -- 62.9% ATS, 90-53 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 24-12; 2024-now 34-27."
         }
       ],
-      "statsCheck": "Rule 48: Fading Minnesota Timberwolves: Minnesota Timberwolves lost the last meeting by 3 (Los Angeles Lakers 121 @ Minnesota Timberwolves 118, 2026-12-16) as the underdog, its 4 straight loss to them; tonight home, favored, with the worse record -- 62.9% ATS, 90-53 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 24-12; 2024-now 34-27."
+      "statsCheck": "Rule 48: Fading Minnesota Timberwolves: Minnesota Timberwolves lost the last meeting by 3 (Los Angeles Lakers 121 @ Minnesota Timberwolves 118, 2026-12-16) as the underdog, its 4 straight loss to them; tonight home, favored, with the worse record -- 62.9% ATS, 90-53 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 24-12; 2024-now 34-27.",
+      "statsCorrect": true,
+      "statsReturn": 96.15,
+      "statsCover": true,
+      "statsSpreadReturn": 86.21
     },
     {
       "altCategoryTally": "2-3",
@@ -3424,7 +3364,7 @@
       "awayMoneyline": 262,
       "awayNetRtg": -12.3,
       "awayPDpg": -12.2,
-      "awayScore": null,
+      "awayScore": 123.0,
       "awaySpread": 8.5,
       "awaySpreadOdds": -105,
       "confidence": "skip",
@@ -3436,7 +3376,7 @@
       "homeMoneyline": -325,
       "homeNetRtg": -5.5,
       "homePDpg": -5.5,
-      "homeScore": null,
+      "homeScore": 112.0,
       "homeSpread": -8.5,
       "homeSpreadOdds": -115,
       "injuries": {
@@ -3625,7 +3565,7 @@
       "awayMoneyline": 446,
       "awayNetRtg": -3.8,
       "awayPDpg": -3.8,
-      "awayScore": null,
+      "awayScore": 111.0,
       "awaySpread": 12.5,
       "awaySpreadOdds": -104,
       "confidence": "solid",
@@ -3637,7 +3577,7 @@
       "homeMoneyline": -598,
       "homeNetRtg": 10.4,
       "homePDpg": 10.3,
-      "homeScore": null,
+      "homeScore": 107.0,
       "homeSpread": -12.5,
       "homeSpreadOdds": -117,
       "injuries": {
@@ -3691,9 +3631,9 @@
       },
       "netRtgGap": 72.41,
       "pick": "San Antonio Spurs",
-      "pickCover": null,
+      "pickCover": false,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -3900,7 +3840,8 @@
           "pct": 52.8,
           "leans": "Chicago Bulls",
           "leanPct": 52.8,
-          "against": false
+          "against": false,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -3914,25 +3855,32 @@
           "pct": 53.6,
           "leans": "San Antonio Spurs",
           "leanPct": 53.6,
-          "against": false
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 1,
-          "live": "20-22",
+          "live": "20-23",
           "key": "schedule_loss",
           "name": "The schedule loss",
           "team": "Chicago Bulls",
           "says": "fade",
           "fact": "Chicago Bulls' 4th game in 6 nights, on the road; San Antonio Spurs has had 1 day off.",
-          "record": "882-782",
+          "record": "882-783",
           "pct": 53.0,
           "leans": "San Antonio Spurs",
           "leanPct": 53.0,
-          "against": false
+          "against": false,
+          "result": "miss"
         }
       ],
       "time": "8:00 PM ET",
-      "totalsLine": 225.5
+      "totalsLine": 225.5,
+      "statsCorrect": null,
+      "statsReturn": null,
+      "statsCover": false,
+      "statsSpreadReturn": -100.0
     }
-  ]
+  ],
+  "scoredAt": "2026-12-19T04:22:58.993600+00:00"
 }
