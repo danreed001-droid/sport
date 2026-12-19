@@ -1915,6 +1915,13 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   below its own season average -> fade 221-163 (57.6%; 2+ below 521-431, 8+ 71-47; next game on the road 119-71; 2024-25
   34-37 the one losing season; after a LOSS the same dip is 50.7%), the lucky-win fade again (Close call / Escape artists
   family). 73 cuts: 5 at p<0.05 vs 3.3 by a game-level shuffle (as many in 25% of shuffles). Nothing added.
+  By rest and the next opponent's record (the user's follow-up; efgtest/next.py; records for that team's next game): won
+  while out-shot and now on a back-to-back 89-135 (39.7%, halves 38/41; every team on a back-to-back 48.3%; the hard-win
+  family, rules 2/9/56/63), 1 day off 381-391, 2 days 81-99; the opponent's rest does nothing (46-49%); vs an opponent with
+  the worse record by .100+ 235-290, the better record 139-124. Won with the number 5+ below its average: 40-45% at every
+  rest, vs an opponent under .350 42-41 (no fade there), .350-.499 34-58, .500-.649 59-85, .650+ 28-37; road 71-119 whatever
+  the opponent's record. Lost while out-shooting: 47-54% in every rest and record cut (2+ more days off than the opponent
+  36-21, the same rest edge every team has, 373-299). About 115 cuts inside sets already chosen for leaning. Nothing added.
   "The numbers say under" (CFB, key `model_under`, 2026-12-06, the user's ask
   after the Poisson study): the first TOTALS storyline. A points-based Poisson
   model of this season's FBS scoring (`poisson_total` in cfb_storylines.py,
