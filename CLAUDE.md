@@ -112,7 +112,7 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   2019-20 bubble and 2020-21 empty-arena seasons left out; 2018-19 and
   2021-22 were never seen by the rules found on 2022-26), and 55%+ on those two
   unseen seasons alone. Active: NBA Stats 2, 9, 16, 17, 20, 21, 24, 28, 36,
-  37, 39, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 68, 69, 70, 71, 72, 73, 74; NBA Totals 3, 6, 9, 10, 14, 16, 20, 21, 22, 23, 24. Retired rules are listed in `RETIRED` in each rules file;
+  37, 39, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 68, 69, 70, 71, 72, 73, 74, 75; NBA Totals 3, 6, 9, 10, 14, 16, 20, 21, 22, 23, 24. Retired rules are listed in `RETIRED` in each rules file;
   their code stays but the scripts drop them, and numbers aren't reused.
   `data/raw/nba_lines.csv` dates for 2025-26 are the UTC date (a day late for
   evening games; 2026-27 rows are Eastern): backtests date games by ESPN's
@@ -2040,6 +2040,18 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   94-85, 5-9.5 85-36, 10+ 15-12; F won that game by 10+ 100-55, by 1-9 94-78; T just lost a top-3 scorer 64-32 (10+ cover 41%), top
   3 all play 85-72; T favored 202-176. A grid of 4 underdog-form x 12 favorite-last-game cells has one this strong in 2.5% of
   shuffles, but the sign was picked from 24 and the form cut from 62 pieces, so optimistic; under the 61% rule bar. Nothing added.
+  **NBA Stats rule 75** (2026-12-19, the user's call: "Nba stats add"; "big-win letdown", its own family): back an
+  underdog of 1+ (tonight's statsSpread) that won 3+ of its last 5 games when the favorite's last game was a win over a
+  team at .600+ going into it (8+ games played then, `season_record` to that date); both teams 8+ games, any rest. Record
+  194-133 (59.3%) on 2018-19 and 2021-22 to 2025-26 at closing spreads (the study above, not a replay of the live code),
+  unseen 2018-19 + 2021-22 62-48 (56.4%), 2024-25 and 2025-26 67-47, 2021-22 25-26 the one losing season; below the 61%
+  bar (it clears 55% unseen), on trial at the user's call like 73, 74 and NBA Totals 25. Depends only on past results and
+  statsSpread (frozen at tip-off), so nothing special is kept after the start. Backfilled 2026-27 (`--backfill 75`): 14
+  games qualified, 4-5 on the nine it went on. Added to existing picks, 3-1: 11-17 Trail Blazers, 11-22 Bulls and 12-01
+  Raptors won, 12-07 Heat lost. New picks, 1-4: 12-11 Celtics won (the Cup final at a neutral site, which ESPN counts as
+  regular season, so it would have fired live); 11-11 Warriors and Thunder, 12-02 Grizzlies, 12-08 Hawks lost. Left alone
+  (NBA Stats had the other side; rule 75's side went 2-3): 11-06 Pelicans, 11-30 Lakers, 12-13 Nets and Pacers, 12-16
+  Warriors. The slates were put back in their layouts with only the stats fields changed.
   "The numbers say under" (CFB, key `model_under`, 2026-12-06, the user's ask
   after the Poisson study): the first TOTALS storyline. A points-based Poisson
   model of this season's FBS scoring (`poisson_total` in cfb_storylines.py,

@@ -52,6 +52,7 @@ RULE_NAMES = {
     72: "Back a team that lost its last game when the opponent's top scorer is back tonight after missing its last game(s) (on trial)",
     73: "Back a favored team whose offense gets bottom-5 shot quality this season vs. an opponent whose defense allows bottom-5 shot quality (on trial)",
     74: "Fade a team on a back-to-back that won last night while out-shot (lower blended shooting %, a made three counting 1.5) (on trial)",
+    75: "Back an underdog that won 3+ of its last 5 when the favorite's last game was a win over a .600+ team (on trial)",
     67: "Fade an Eastern home team in its first game back from a road game on the Pacific coast (3 time zones west) (on trial)",
     65: "Near pick'em (spread within 2.5): back the team facing an opponent that plays 60+ more minutes a game of players 6'4\" and under (on trial)",
 }
@@ -97,6 +98,7 @@ RULE_BACKTEST = {
     73: "60.7% ATS, 136-88 (2018-19 and 2021-22 to 2025-26, closing spreads; shot quality from NBA.com's closest-defender splits); unseen 2018-19 + 2021-22: 42-35; 2024-25 and 2025-26 39-26; 2021-22 15-16 the losing season; as the underdog 66-80 (left out); below the 61% bar, found in a search after looking",
     74: "60.4% ATS, 131-86 (2018-19 and 2021-22 to 2025-26, closing spreads; shots from NBA.com's tracking totals, within a point of the box score on 81% of games); unseen 2018-19 + 2021-22: 38-29; 2024-now 46-34 (2024-25 20-21 the losing season); with a day off 381-391 (left out); below both bars, on trial at the user's call",
     68: "60.6% ATS, 109-71 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 40-33; 2024-now 31-16: below the bar in the 2026-12-06 audit, on trial",
+    75: "59.3% ATS, 194-133 (2018-19 and 2021-22 to 2025-26, closing spreads); unseen 2018-19 + 2021-22: 62-48; 2024-now 67-47 (2021-22 25-26 the losing season); climbs with the team the favorite beat (.500+ 54.4%, .650+ 61.1%); the same underdogs vs any other favorite 980-1,065; found in a combination search, below the 61% bar, on trial at the user's call",
     67: "67.9% ATS, 38-18 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 12-3; 2024-now 16-7; 2022-23 4-7",
     65: "70.2% ATS, 85-36 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay, spread within 2.5); unseen 2018-19 + 2021-22: 37-17; 2024-now 27-8; spreads of 3-3.5 (34-32) left out",
 }

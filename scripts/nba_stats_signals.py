@@ -74,6 +74,9 @@ scripts/lib/nba_stats_rules.py and ALLOWED_REST below.
   74 (on trial, 2026-12-19, the user's call): fade a team on the second night
   of a back-to-back that won last night while out-shot (blended shooting %,
   a made three = 1.5, under the opponent's; family with 2, 9, 56, 63, 66).
+  75 (on trial, 2026-12-19, the user's call): back an underdog (tonight's
+  statsSpread, 1+) that won 3+ of its last 5 when the favorite's last game was
+  a win over a team at .600+ ("big-win letdown"; both teams 8+ games).
   Retired: rule 4 (never cleared 62%); rules 1, 3, 6, 7, 8, 10, 11, 12 and
   15, which went under 60% ATS when replayed on 2023-24 and 2024-25 --
   seasons none of the rules were found on (ESPN's core odds feed has their
@@ -260,6 +263,7 @@ ALLOWED_REST = {
     72: {"b2b", "1", "2+"},
     73: {"b2b", "1", "2+"},
     74: {"b2b"},
+    75: {"b2b", "1", "2+"},
 }
 STATS_LINE_KEYS = ("homeSpread", "awaySpread", "homeSpreadOdds", "awaySpreadOdds", "homeMoneyline", "awayMoneyline")
 LATE_COMEBACK = 5
@@ -892,6 +896,22 @@ def evaluate_game(session, points, by_team, q_cache, date_str, home, away, tonig
                                         f"{', at home' if is_home else ''}"
                                         f"{', as a ' + format(my_spread, '+g') + ' underdog' if my_spread is not None and my_spread > 0 else ''}"
                                         f" -- {RULE_BACKTEST.get(68, '')}."))
+
+        # Rule 75 (2026-12-19, the user's call: "Nba stats add"; "big-win letdown"):
+        # back an underdog of 1+ (tonight's statsSpread) that won 3+ of its last 5
+        # when the favorite's last game was a win over a team at .600+ going in
+        # (8+ games played then). Both teams 8+ games played, as tested. The same
+        # underdogs vs any other favorite were 980-1,065, so it needs both parts.
+        if (my_spread is not None and my_spread >= 1 and len(prior) >= 8 and len(opp_prior) >= 8
+                and sum(1 for g in prior[-5:] if g["won"]) >= 3 and opp_prior[-1]["won"]):
+            ol = opp_prior[-1]
+            bw, bl = season_record([g for g in by_team.get(ol["opp"], []) if g["date"] >= season0], ol["date"])
+            if bw + bl >= 8 and bw / (bw + bl) >= 0.6:
+                w5 = sum(1 for g in prior[-5:] if g["won"])
+                picks.append((team, 75, f"Backing {team}: won {w5} of its last 5 and is a {my_spread:+g} underdog, and {opp} "
+                                        f"just beat {ol['opp']} {ol['team_score']:g}-{ol['opp_score']:g} "
+                                        f"{'at home' if ol['is_home'] else 'on the road'} ({ol['date']}), a team that was "
+                                        f"{bw}-{bl} going in -- {RULE_BACKTEST.get(75, '')}."))
 
         # Rule 71: fade a home team in its first game back from a 3+ game road
         # trip that ended 2+ time zones west (lib/nba_arenas.time_zone), with
