@@ -1887,6 +1887,20 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   seasons 48.2%, 48.2%, 39-38); last 3 within 5 -> 96 / 3 / 1 / 0. Each team matched on its own to past teams
   in the same seat (3+ each, pick the team whose matches covered more): last 2 within 3 135-125, + home/road
   103-139, + back-to-backs 84-109, + sitting 28-29; last 3 within 5 126-117, 64-68, 18-33. Nothing added.
+  Who takes the threes tonight (2026-12-18, the user's ask: does a team's 3-point night shift when its shooters
+  are out or back, more than the line assumes; scratchpad shooters/; 13,634 team-games, 2018-19 and 2021-22 to
+  2026-12-06, both teams 8+ games, who plays from the box score; the box file's player rows hold 3PM and 3PA in
+  items 5 and 6; regulars = 5+ games, 12+ minutes, played one of the last 15). A night's team 3PM swings 3.7
+  around its average and its 3P% 8.3 points. Shooters sitting move it a little: each 3PM a game sitting costs
+  the team 0.43 3PM (1.0 fewer attempts; the 3P% drops 0.17 points); the top shooter (3+ made a game) newly out
+  -1.1 3PM, -1.8 3PA, -1.35 points of 3P%; the worst tenth of lineup shooting mix (attempts-weighted, shrunk 3P%
+  of tonight's players vs the roster) -0.3 3PM. All of it priced: points vs the implied team total and the
+  cover margin don't move with 3PM sitting (t 0.0); team ATS by 3PM sitting, newly out, lineup mix, share of
+  attempts playing, edge over the opponent 48-52% (49 cells, 5 at p<0.05 vs 2.5 by luck, 4 of them one effect).
+  That effect is shooters BACK: top shooter back after missing 324-387 (45.6%), 3+ a game 144-183, a top-2
+  scorer 218-272, not a top-2 scorer 106-115 -- the star-back fade (rule 72) again, not shooting. Totals: a team
+  with 3+ 3PM a game newly out -> over 506-428 (54.2%; 4+ 261-211), but 2021-22 is 97-63 of it, 2018-19 34-47,
+  the rest 52.8%; 15+ points newly out with few threes 138-137. Nothing added.
   "The numbers say under" (CFB, key `model_under`, 2026-12-06, the user's ask
   after the Poisson study): the first TOTALS storyline. A points-based Poisson
   model of this season's FBS scoring (`poisson_total` in cfb_storylines.py,
