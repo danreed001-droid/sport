@@ -1901,6 +1901,20 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   scorer 218-272, not a top-2 scorer 106-115 -- the star-back fade (rule 72) again, not shooting. Totals: a team
   with 3+ 3PM a game newly out -> over 506-428 (54.2%; 4+ 261-211), but 2021-22 is 97-63 of it, 2018-19 34-47,
   the rest 52.8%; 15+ points newly out with few threes 138-137. Nothing added.
+  Offense + defense shooting number (2026-12-18, the user's idea: own blended shooting % -- eFG, a made 3 counts 1.5 --
+  plus 100 minus the opponent's that night, so 100 = even; charts drawn in chat for three games, then "test this number vs
+  the spread across past seasons" and "win even though the number is lower than average, and vice versa"; scratchpad
+  efgtest/; shots from data/raw/nba_contested summed over defender ranges, within a point of the box score's eFG on 81% of
+  team-games; 13,482 team-games, 2018-19 and 2021-22 to 2026-12-05, both teams 8+ games, neutral sites out). In the game it
+  is the result: r 0.82 with the margin (about 1.4 points per point), out-shot the opponent -> won 82%, covered 76%. It
+  barely carries over (season number vs tonight's r 0.21, last game's 0.08) and the line has it (season edge vs the spread r
+  0.66, vs the cover margin -0.004). Back the team with the higher number: season 3,366-3,375 (49.9%; 2026-27 95-109), by gap
+  0-2 50.3% / 2-4 51.5% / 4-6 48.8% / 6+ 47.4%; last 10 49.8%, last 5 49.5%, last game 49.6%; hot or cold last 5 vs its own
+  season 49-51%. Won the last game while out-shot (number under 100): next game 580-650 (47.2%, every season under 50%);
+  lost while out-shooting 595-627 (no bounce back; over 103 256-298). Best looking: won its last game with the number 5+
+  below its own season average -> fade 221-163 (57.6%; 2+ below 521-431, 8+ 71-47; next game on the road 119-71; 2024-25
+  34-37 the one losing season; after a LOSS the same dip is 50.7%), the lucky-win fade again (Close call / Escape artists
+  family). 73 cuts: 5 at p<0.05 vs 3.3 by a game-level shuffle (as many in 25% of shuffles). Nothing added.
   "The numbers say under" (CFB, key `model_under`, 2026-12-06, the user's ask
   after the Poisson study): the first TOTALS storyline. A points-based Poisson
   model of this season's FBS scoring (`poisson_total` in cfb_storylines.py,
