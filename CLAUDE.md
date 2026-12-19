@@ -2056,6 +2056,15 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   a win, was taken back off). Left alone (NBA Stats had the other side; rule 75's side went 2-3): 11-06 Pelicans, 11-30
   Lakers, 12-13 Nets and Pacers, 12-16 Warriors. The slates were put back in their layouts with only the stats fields
   changed.
+  Losing-record underdogs only (the user's call the same day, after asking why the winning Celtics were a pick: "this
+  should apply to teams with losing records"; `team_w < team_l` going in; scratchpad dog10/losing.py): 64-42 (60.4%) on
+  2018-19 and 2021-22 to 2025-26, halves 31-21 / 33-21, unseen 21-16, 2024-now 24-17, 2021-22 8-10 and 2025-26 9-12 the
+  losing seasons; about a third of the games at the same rate (a .500+ underdog in the spot was 130-91, 58.8%). Inside it
+  .400-.499 48-24 and under .400 16-18 (not cut: small). It needs the form part: a losing-record underdog that won 0-2
+  of its last 5 vs the same favorites 197-191. Rule 75 was taken off this season's .500+ underdogs (the files put back
+  as before the backfill): 11-11 Warriors and Thunder, 12-02 Grizzlies, 12-08 Hawks (all lost; no NBA Stats pick again),
+  11-17 Trail Blazers (won; stays on rule 74), 12-07 Heat (lost; stays on 20/21/24/28). Left: 11-22 Bulls (4-11) and
+  12-01 Raptors (8-11), both won, both on games that already had a pick: 2-0.
   "The numbers say under" (CFB, key `model_under`, 2026-12-06, the user's ask
   after the Poisson study): the first TOTALS storyline. A points-based Poisson
   model of this season's FBS scoring (`poisson_total` in cfb_storylines.py,
