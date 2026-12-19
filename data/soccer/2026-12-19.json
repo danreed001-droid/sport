@@ -2,7 +2,7 @@
   "date": "2026-12-19",
   "weekday": "Saturday",
   "sport": "soccer",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-19T13:11:40.310Z",
   "auditChanges": [
     "Dortmund @ Leipzig: Schlotterbeck is in Dortmund's XI, not out; Injuries/Lineup 2 -> 1 vote, Second Opinion Leipzig strong -> lean (Home 4 \u2013 Away 0). Odds corrected to DraftKings -125/+320/+245.",
@@ -40,11 +40,6 @@
       "confidence": "skip",
       "correct": null,
       "drawMoneyline": 295,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ],
       "home": "Brentford",
       "homeDrawRate": 0.467,
       "homeGDpg": 0.54,
@@ -93,16 +88,9 @@
       "confidence": "solid",
       "correct": false,
       "drawMoneyline": 400,
-      "final": true,
       "gameTotal": 3.5,
       "gameTotalOverOdds": 135,
       "gameTotalUnderOdds": -165,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ],
       "home": "AFC Bournemouth",
       "homeDrawRate": 0.267,
       "homeGDpg": 0.055,
@@ -188,18 +176,9 @@
       "confidence": "draw-lean",
       "correct": false,
       "drawMoneyline": 255,
-      "final": true,
       "gameTotal": 2.5,
       "gameTotalOverOdds": 135,
       "gameTotalUnderOdds": -170,
-      "gradedFields": [
-        "altCorrect",
-        "altReturn",
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ],
       "home": "Leeds United",
       "homeDrawRate": 0.4,
       "homeGDpg": 0.145,
@@ -285,14 +264,9 @@
       "confidence": "skip",
       "correct": null,
       "drawMoneyline": 600,
-      "final": true,
       "gameTotal": 3.5,
       "gameTotalOverOdds": -105,
       "gameTotalUnderOdds": -120,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ],
       "home": "Manchester City",
       "homeDrawRate": 0.267,
       "homeGDpg": 0.89,
@@ -439,16 +413,7 @@
         "xG/g (net) +0.55 vs +0.23",
         "Draw rate 33.3% vs 33.3% (both high)"
       ],
-      "time": "5:30 PM GMT",
-      "final": true,
-      "gradedFields": [
-        "altCorrect",
-        "altReturn",
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ]
+      "time": "5:30 PM GMT"
     },
     {
       "altCategoryTally": "Home 5 \u2013 Draw 0 \u2013 Away 0",
@@ -477,15 +442,6 @@
       "confidence": "lean",
       "correct": true,
       "drawMoneyline": 350,
-      "final": true,
-      "gradedFields": [
-        "altCorrect",
-        "altReturn",
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ],
       "home": "Sevilla",
       "homeDrawRate": 0.3125,
       "homeGDpg": -0.03,
@@ -552,16 +508,9 @@
       "confidence": "draw-lean",
       "correct": false,
       "drawMoneyline": 235,
-      "final": true,
       "gameTotal": 2.5,
       "gameTotalOverOdds": 110,
       "gameTotalUnderOdds": -140,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ],
       "home": "Valencia",
       "homeDrawRate": 0.3125,
       "homeGDpg": -0.37,
@@ -726,16 +675,7 @@
           "result": "miss"
         }
       ],
-      "time": "6:30 PM CET",
-      "final": true,
-      "gradedFields": [
-        "altCorrect",
-        "altReturn",
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ]
+      "time": "6:30 PM CET"
     },
     {
       "altCategoryTally": "Home 3 \u2013 Draw 0 \u2013 Away 3",
@@ -759,7 +699,7 @@
       "awayGK": "\u00c1lex Remiro",
       "awayKeeperSavePct": null,
       "awayMoneyline": 1400,
-      "awayScore": null,
+      "awayScore": 0.0,
       "awayStriker": "Oskarsson",
       "awayXGpg": -0.24,
       "competition": "La Liga",
@@ -775,7 +715,7 @@
       "homeGK": "Joan Garc\u00eda",
       "homeKeeperSavePct": 79.41,
       "homeMoneyline": -588,
-      "homeScore": null,
+      "homeScore": 3.0,
       "homeStriker": "No fixed #9 (false-nine rotation: Raphinha/Dani Olmo)",
       "homeXGpg": 2.23,
       "lineMove": {
@@ -851,16 +791,9 @@
       "confidence": "solid",
       "correct": true,
       "drawMoneyline": 475,
-      "final": true,
       "gameTotal": 4.5,
       "gameTotalOverOdds": 115,
       "gameTotalUnderOdds": -145,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ],
       "home": "Bayer Leverkusen",
       "homeDrawRate": 0.077,
       "homeGDpg": 0.81,
@@ -944,16 +877,9 @@
       "confidence": "lean",
       "correct": true,
       "drawMoneyline": 335,
-      "final": true,
       "gameTotal": 3.5,
       "gameTotalOverOdds": 100,
       "gameTotalUnderOdds": -130,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ],
       "home": "FC Augsburg",
       "homeDrawRate": 0.231,
       "homeGDpg": -0.005,
@@ -1037,14 +963,9 @@
       "confidence": "skip",
       "correct": null,
       "drawMoneyline": 292,
-      "final": true,
       "gameTotal": 3.5,
       "gameTotalOverOdds": 125,
       "gameTotalUnderOdds": -160,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ],
       "home": "Mainz 05",
       "homeDrawRate": 0.077,
       "homeGDpg": -0.245,
@@ -1130,11 +1051,6 @@
       "confidence": "skip",
       "correct": null,
       "drawMoneyline": 337,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ],
       "home": "SV Elversberg",
       "homeDrawRate": 0.077,
       "homeGDpg": -0.08,
@@ -1242,16 +1158,7 @@
         "xG/g (net) +0.71 vs +0.15",
         "Dortmund missing starting GK Kobel (knee arthroscopy, out for rest of 2026); Meyer starts. Schlotterbeck starts"
       ],
-      "time": "6:30 PM CET",
-      "final": true,
-      "gradedFields": [
-        "altCorrect",
-        "altReturn",
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ]
+      "time": "6:30 PM CET"
     },
     {
       "altCategoryTally": "Home 1 \u2013 Draw 2 \u2013 Away 1",
@@ -1280,13 +1187,6 @@
       "confidence": "toss-up",
       "correct": true,
       "drawMoneyline": 285,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ],
       "home": "Sassuolo",
       "homeDrawRate": 0.2,
       "homeGDpg": -0.5525,
@@ -1393,12 +1293,7 @@
         "xG/g (net) +0.31 vs +0.27 (near-identical)",
         "Como have not beaten Milan in over 40 years"
       ],
-      "time": "6:00 PM CET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "time": "6:00 PM CET"
     },
     {
       "altCategoryTally": "Home 3 \u2013 Draw 0 \u2013 Away 4",
@@ -1422,12 +1317,12 @@
       "awayGK": "Guglielmo Vicario",
       "awayKeeperSavePct": 60.5,
       "awayMoneyline": 240,
-      "awayScore": null,
+      "awayScore": 3.0,
       "awayStriker": "Nick Woltemade",
       "awayXGpg": 0.69,
       "competition": "Serie A",
       "confidence": "lean",
-      "correct": null,
+      "correct": false,
       "drawMoneyline": 235,
       "gameTotal": 2.5,
       "gameTotalOverOdds": -150,
@@ -1438,7 +1333,7 @@
       "homeGK": "Mile Svilar",
       "homeKeeperSavePct": null,
       "homeMoneyline": 105,
-      "homeScore": null,
+      "homeScore": 0.0,
       "homeStriker": "Donyell Malen",
       "homeXGpg": 1.18,
       "lineMove": {
@@ -1480,7 +1375,7 @@
         "at": "2026-12-19T19:39:43+00:00"
       },
       "pick": "AS Roma",
-      "pickReturn": null,
+      "pickReturn": -100.0,
       "result": null,
       "statLines": [
         "GD/g (blended) +1.27 vs +0.59",
@@ -1489,5 +1384,6 @@
       ],
       "time": "8:45 PM CET"
     }
-  ]
+  ],
+  "scoredAt": "2026-12-19T22:24:50.829957+00:00"
 }
