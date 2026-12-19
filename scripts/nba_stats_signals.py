@@ -71,6 +71,9 @@ scripts/lib/nba_stats_rules.py and ALLOWED_REST below.
   72 (on trial, 2026-12-11, the user's call): back a team that lost its last game
   when the opponent's top scorer is back tonight after missing its last game(s)
   ("star-back fade", lib/nba_star_back.py, shared with the NBA storyline).
+  74 (on trial, 2026-12-19, the user's call): fade a team on the second night
+  of a back-to-back that won last night while out-shot (blended shooting %,
+  a made three = 1.5, under the opponent's; family with 2, 9, 56, 63, 66).
   Retired: rule 4 (never cleared 62%); rules 1, 3, 6, 7, 8, 10, 11, 12 and
   15, which went under 60% ATS when replayed on 2023-24 and 2024-25 --
   seasons none of the rules were found on (ESPN's core odds feed has their
@@ -256,6 +259,7 @@ ALLOWED_REST = {
     71: {"b2b", "1", "2+"},  # 0-2 days off is checked in the rule itself
     72: {"b2b", "1", "2+"},
     73: {"b2b", "1", "2+"},
+    74: {"b2b"},
 }
 STATS_LINE_KEYS = ("homeSpread", "awaySpread", "homeSpreadOdds", "awaySpreadOdds", "homeMoneyline", "awayMoneyline")
 LATE_COMEBACK = 5
@@ -471,6 +475,21 @@ class BoxCache:
         v = self._entry(event_id).get("tp", {}).get(team)
         return tuple(v) if v else None
 
+    def efg(self, event_id, team):
+        """`team`'s blended shooting % in that game (rule 74): effective FG%, a made
+        three counted as 1.5 baskets, 0-100; None when the box score has no team
+        field goals. Entries cached before this was added are fetched again once."""
+        e = self._entry(event_id)
+        if e and "fg" not in e:
+            new = self._fetch(event_id)
+            if new:
+                e = self.data[event_id] = new
+                self.dirty = True
+        fg, tp = (e or {}).get("fg", {}).get(team), (e or {}).get("tp", {}).get(team)
+        if not fg or not tp or len(fg) < 2 or not fg[1]:
+            return None
+        return 100 * (fg[0] + 0.5 * tp[0]) / fg[1]
+
     def starters(self, event_id, team):
         return self._entry(event_id).get("starters", {}).get(team)
 
@@ -536,6 +555,7 @@ class BoxCache:
         box = d.get("boxscore", {})
         pts_by_team, to_by_team, ast_by_team, stl_by_team, ftm_by_team, reb_by_team, starters_by_team = {}, {}, {}, {}, {}, {}, {}
         ast_p_by_team, tp_by_team, rot_by_team, maxmin_by_team, topreb_by_team, min_p_by_team = {}, {}, {}, {}, {}, {}
+        fg_by_team = {}
         for t in box.get("players", []):
             if not t.get("statistics"):
                 continue
@@ -604,10 +624,14 @@ class BoxCache:
                 tp_by_team[name] = [int(v) for v in str(stats["threePointFieldGoalsMade-threePointFieldGoalsAttempted"]).split("-")]
             except (KeyError, TypeError, ValueError):
                 pass
+            try:
+                fg_by_team[name] = [int(v) for v in str(stats["fieldGoalsMade-fieldGoalsAttempted"]).split("-")]
+            except (KeyError, TypeError, ValueError):
+                pass
         if not pts_by_team:
             return None
         return {"pts": pts_by_team, "to": to_by_team, "ast": ast_by_team, "stl": stl_by_team, "ftm": ftm_by_team, "reb": reb_by_team,
-                "starters": starters_by_team, "ast_p": ast_p_by_team, "tp": tp_by_team, "rot": rot_by_team, "maxmin": maxmin_by_team, "topreb": topreb_by_team, "min_p": min_p_by_team, "type": d.get("header", {}).get("season", {}).get("type")}
+                "starters": starters_by_team, "ast_p": ast_p_by_team, "tp": tp_by_team, "rot": rot_by_team, "maxmin": maxmin_by_team, "topreb": topreb_by_team, "min_p": min_p_by_team, "fg": fg_by_team, "type": d.get("header", {}).get("season", {}).get("type")}
 
     def save(self):
         if self.dirty:
@@ -1074,6 +1098,18 @@ def evaluate_game(session, points, by_team, q_cache, date_str, home, away, tonig
                     picks.append((opp, 63, f"Fading {team}: won last night shooting {three[0]}-of-{three[1]} "
                                            f"({three[0] / three[1]:.0%}) from three, now on the second night of a "
                                            f"back-to-back -- {RULE_BACKTEST.get(63, '')}."))
+            # 74 (2026-12-19, the user's call: "Nba stat"; "hard-win" family): fade a
+            # team on the second night of a back-to-back that won last night while
+            # out-shot -- its blended shooting % (eFG, a made three = 1.5) under the
+            # opponent's in that game. Both teams 8+ games, as tested.
+            if (last["won"] and len(prior) >= 8 and len(opp_prior) >= 8
+                    and (date.fromisoformat(date_str) - date.fromisoformat(last["date"])).days == 1):
+                e_own, e_opp = points.efg(last["event_id"], team), points.efg(last["event_id"], last["opp"])
+                if e_own is not None and e_opp is not None and e_own < e_opp:
+                    picks.append((opp, 74, f"Fading {team}: won last night ({last['team_score']:g}-{last['opp_score']:g} vs "
+                                           f"{last['opp']}) while out-shot, {e_own:.1f}% to {e_opp:.1f}% blended shooting "
+                                           f"(a made three counts 1.5), now on the second night of a back-to-back "
+                                           f"-- {RULE_BACKTEST.get(74, '')}."))
             # 64: back a home team covering 60%+ this season (8+ games with a
             # line) vs. a road team that's .250 or worse on the road (3+ road
             # games). Rested only.

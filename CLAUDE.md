@@ -112,7 +112,7 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   2019-20 bubble and 2020-21 empty-arena seasons left out; 2018-19 and
   2021-22 were never seen by the rules found on 2022-26), and 55%+ on those two
   unseen seasons alone. Active: NBA Stats 2, 9, 16, 17, 20, 21, 24, 28, 36,
-  37, 39, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 68, 69, 70, 71, 72, 73; NBA Totals 3, 6, 9, 10, 14, 16, 20, 21, 22, 23, 24. Retired rules are listed in `RETIRED` in each rules file;
+  37, 39, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 68, 69, 70, 71, 72, 73, 74; NBA Totals 3, 6, 9, 10, 14, 16, 20, 21, 22, 23, 24. Retired rules are listed in `RETIRED` in each rules file;
   their code stays but the scripts drop them, and numbers aren't reused.
   `data/raw/nba_lines.csv` dates for 2025-26 are the UTC date (a day late for
   evening games; 2026-27 rows are Eastern): backtests date games by ESPN's
@@ -529,7 +529,7 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   (`lib/picks.stats_view`: score_slate.py, the dashboard, pick log, rule
   records); every other model is still graded at the slate's line. Games
   from before 2026-11-05 have no statsLine and stay graded at the slate's.
-  Overlapping slices of one situation (NBA Stats 2+9+56+63+66, 20-29, 35-40, 41-43, 44-48, 49+53+61, 51-52+54+57+60+62; NBA Totals 4-8,
+  Overlapping slices of one situation (NBA Stats 2+9+56+63+66+74, 20-29, 35-40, 41-43, 44-48, 49+53+61, 51-52+54+57+60+62; NBA Totals 4-8,
   9-15, 17-19, 20-21) are one "family": several firing
   on a game don't make it "stacked" (`families()` in the rules files, `famCount`
   in `site/index.html`).
@@ -1922,6 +1922,20 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   rest, vs an opponent under .350 42-41 (no fade there), .350-.499 34-58, .500-.649 59-85, .650+ 28-37; road 71-119 whatever
   the opponent's record. Lost while out-shooting: 47-54% in every rest and record cut (2+ more days off than the opponent
   36-21, the same rest edge every team has, 373-299). About 115 cuts inside sets already chosen for leaning. Nothing added.
+  **NBA Stats rule 74** (2026-12-19, the user's call: "Nba stat", "Push as nba stat"; "hard-win" family with
+  2, 9, 56, 63, 66): fade a team on the second night of a back-to-back that won last night while out-shot --
+  its blended shooting % (eFG, a made three = 1.5) under the opponent's in that game (`BoxCache.efg`: the box
+  score's team `fieldGoalsMade-fieldGoalsAttempted` and threes, saved as `fg` in nba_player_points.json; older
+  entries are fetched again once, when needed); both teams 8+ games, `ALLOWED_REST` b2b only. Record 131-86
+  (60.4%) on 2018-19 and 2021-22 to 2025-26 (the shooting-number test above, shots from the contested-shot
+  archive, not the box score), unseen 2018-19 + 2021-22 38-29 (56.7%), 2024-25 20-21 the one losing season,
+  2025-26 26-13; faded team at home 55-40, on the road 76-46; a 10+ favorite 8-8 (not cut: too few). Below
+  the 61% bar (it clears 55% unseen), on trial at the user's call like rule 73 and NBA Totals 25. With a day
+  off the same win is 381-391, so the back-to-back is needed. Backfilled 2026-27 (`--backfill 74`): 8 games
+  qualified, 3-3 on the six it went on. Added to existing picks: 11-05 Warriors (won), 11-07 Trail Blazers
+  (lost), 12-02 Nuggets (lost). New picks, 2-1: 11-17 Trail Blazers and 11-18 Jazz won, 11-11 Jazz lost.
+  11-14 Pistons and 12-16 Raptors left alone (NBA Stats had the other side). The slates were put back in
+  their layouts with only the stats fields changed.
   "The numbers say under" (CFB, key `model_under`, 2026-12-06, the user's ask
   after the Poisson study): the first TOTALS storyline. A points-based Poisson
   model of this season's FBS scoring (`poisson_total` in cfb_storylines.py,

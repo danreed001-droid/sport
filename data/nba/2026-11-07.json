@@ -658,7 +658,7 @@
         "NetRtg blend: away +8.26 (rank~4.0, 89.7 pct) vs home +5.61 (rank~9.5, 70.7 pct) \u2014 gap 19.0 (<30, Ledger skips this game)",
         "Injuries: Blazers missing Morant, Sharpe, Krejci (all out) \u2014 severe cluster incl. likely best player; Spurs missing Harris and Quaintance (out, lower-impact role players)"
       ],
-      "statsCheck": "Rule 47: Backing Portland Trail Blazers: Portland Trail Blazers lost the last meeting by 11 (Portland Trail Blazers 101 @ San Antonio Spurs 112, 2026-04-09) as the underdog; tonight home, the underdog, with the worse record -- 61.3% ATS, 84-53 (2018-19 and 2021-22 to now); unseen 17-13; 2024-now 36-22. Rule 63: Fading San Antonio Spurs: won last night shooting 15-of-30 (50%) from three, now on the second night of a back-to-back -- 61.3% ATS, 152-96 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 54-25; 2024-now 39-33.",
+      "statsCheck": "Rule 47: Backing Portland Trail Blazers: Portland Trail Blazers lost the last meeting by 11 (Portland Trail Blazers 101 @ San Antonio Spurs 112, 2026-04-09) as the underdog; tonight home, the underdog, with the worse record -- 61.3% ATS, 84-53 (2018-19 and 2021-22 to now); unseen 17-13; 2024-now 36-22. Rule 63: Fading San Antonio Spurs: won last night shooting 15-of-30 (50%) from three, now on the second night of a back-to-back -- 61.3% ATS, 152-96 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 54-25; 2024-now 39-33. Rule 74: Fading San Antonio Spurs: won last night (124-109 vs Sacramento Kings) while out-shot, 57.6% to 58.5% blended shooting (a made three counts 1.5), now on the second night of a back-to-back -- 60.4% ATS, 131-86 (2018-19 and 2021-22 to 2025-26, closing spreads; shots from NBA.com's tracking totals, within a point of the box score on 81% of games); unseen 2018-19 + 2021-22: 38-29; 2024-now 46-34 (2024-25 20-21 the losing season); with a day off 381-391 (left out); below both bars, on trial at the user's call.",
       "statsCorrect": false,
       "statsCover": false,
       "statsFavors": "Portland Trail Blazers",
@@ -684,6 +684,13 @@
           "detail": "Fading San Antonio Spurs: won last night shooting 15-of-30 (50%) from three, now on the second night of a back-to-back -- 61.3% ATS, 152-96 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 54-25; 2024-now 39-33.",
           "name": "Fade a team on a back-to-back that won last night shooting 45%+ from three (25+ attempts) (on trial)",
           "rule": 63
+        },
+        {
+          "rule": 74,
+          "name": "Fade a team on a back-to-back that won last night while out-shot (lower blended shooting %, a made three counting 1.5) (on trial)",
+          "backtest": "60.4% ATS, 131-86 (2018-19 and 2021-22 to 2025-26, closing spreads; shots from NBA.com's tracking totals, within a point of the box score on 81% of games); unseen 2018-19 + 2021-22: 38-29; 2024-now 46-34 (2024-25 20-21 the losing season); with a day off 381-391 (left out); below both bars, on trial at the user's call",
+          "detail": "Fading San Antonio Spurs: won last night (124-109 vs Sacramento Kings) while out-shot, 57.6% to 58.5% blended shooting (a made three counts 1.5), now on the second night of a back-to-back -- 60.4% ATS, 131-86 (2018-19 and 2021-22 to 2025-26, closing spreads; shots from NBA.com's tracking totals, within a point of the box score on 81% of games); unseen 2018-19 + 2021-22: 38-29; 2024-now 46-34 (2024-25 20-21 the losing season); with a day off 381-391 (left out); below both bars, on trial at the user's call.",
+          "backfill": true
         }
       ],
       "statsSpread": 5.5,

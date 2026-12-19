@@ -1893,7 +1893,7 @@ footer b{color:var(--ink);}
     return {sp: num(sp) ? sp : p.sp, ml: num(ml) ? ml : p.ml, live: num(sp)}; }
   // Overlapping slices of one situation (NBA Stats 20-29, NBA Totals 4-8 and 9-15)
   // count once when deciding whether a pick is "stacked".
-  function nbaFam(n){ return (n>=20 && n<=29) ? 'road-upset' : (n>=35 && n<=40) ? 'blowout-loss' : (n>=41 && n<=43) ? 'both-b2b' : (n>=44 && n<=48) ? 'revenge' : (n===51 || n===52 || n===54 || n===57 || n===60 || n===62) ? 'momentum' : (n===49 || n===53 || n===61) ? 'tired-underdog' : (n===2 || n===9 || n===56 || n===63 || n===66) ? 'hard-win' : n; }
+  function nbaFam(n){ return (n>=20 && n<=29) ? 'road-upset' : (n>=35 && n<=40) ? 'blowout-loss' : (n>=41 && n<=43) ? 'both-b2b' : (n>=44 && n<=48) ? 'revenge' : (n===51 || n===52 || n===54 || n===57 || n===60 || n===62) ? 'momentum' : (n===49 || n===53 || n===61) ? 'tired-underdog' : (n===2 || n===9 || n===56 || n===63 || n===66 || n===74) ? 'hard-win' : n; }
   function totFam(n){ return (n>=4 && n<=8) ? 'home-upset-loss' : (n>=9 && n<=15) ? 'home-after-road-blowout' : (n>=17 && n<=19) ? 'both-b2b' : (n>=20 && n<=21) ? 'revenge' : n; }
   function famCount(nums, fam){ var s = {}; nums.forEach(function(n){ s[fam ? fam(n) : n] = 1; }); return Object.keys(s).length; }
   function ruleTier(nums, fam){
