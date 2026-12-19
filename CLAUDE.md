@@ -1858,6 +1858,17 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   49.1-51.1%; closest 25 to win 62-65%, spread 49.0-50.5%; 8+ of 10 covering 43.8-49.7%. 2026-27: to
   win 149-125 to 165-109, spread 126-147 to 141-132, and the single-closest moneyline result was
   -$141 to -$2,747 in every setup with lines (the +$952 above was one setup's luck). Nothing added.
+  Every criterion at once (the user's follow-up: "all the criteria I mentioned": back-to-backs, record, ATS,
+  win margin, player contributions; knn/build3.py, full.py): per prior game the margin, home/road, its spread
+  and cover margin, days off before it (back-to-back flag), each top-3 scorer's points in it (0 = sat); tonight
+  each team's days off / back-to-back, who of the top 3 sits (strict) and their points a game, record, season
+  ATS record, tonight's spread. Single closest game, past seasons (each from the others): to win 55.8-56.8%
+  on 2 / 3 / 4 / 5 prior games, vs the spread 50.0 / 50.4 / 49.5 / 49.8% (by season on 5 games 48.2 / 54.1 /
+  51.0 / 46.9 / 48.1 / 50.6%); closest 25 to win 63-64%, spread 49.6-50.4%; 8+ of the closest 10 covering
+  47-49%. 2026-27: to win 155-119 to 158-116 (the favorite 179-95), spread 141-131 / 150-124 / 146-127 /
+  139-134 (November 85-93, December 54-41 on 5 games). Leaving out one group at a time (spreads, rest, players,
+  record) changes nothing vs the spread (48.6-50.5% past seasons); without the player facts winners rise to
+  57-58% (closest 25 65-66%). Nothing added.
   "The numbers say under" (CFB, key `model_under`, 2026-12-06, the user's ask
   after the Poisson study): the first TOTALS storyline. A points-based Poisson
   model of this season's FBS scoring (`poisson_total` in cfb_storylines.py,
