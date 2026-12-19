@@ -9,7 +9,7 @@
       "altCategoryTally": "0-5",
       "altConfidence": "strong",
       "altCorrect": null,
-      "altCover": null,
+      "altCover": false,
       "altPick": "Vanderbilt Commodores",
       "altReasons": [
         "Scoring margin: Vanderbilt +28.8 PD/g vs Southern Indiana -9.5 \u2014 favors Vanderbilt Commodores",
@@ -23,12 +23,12 @@
         "Matchup splits: Vanderbilt ranks 10th nationally in 3-point defense (27.0%) against a Southern Indiana offense ranked 309th of 365 nationally \u2014 favors Vanderbilt Commodores"
       ],
       "altReturn": null,
-      "altSpreadReturn": null,
+      "altSpreadReturn": -100.0,
       "away": "Southern Indiana Screaming Eagles",
       "awayMoneyline": 1900,
       "awayPDpg": -9.5,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 66.0,
       "awaySpread": 39.5,
       "awaySpreadOdds": -110,
       "confidence": "solid",
@@ -40,7 +40,7 @@
       "homeMoneyline": -10000,
       "homePDpg": 28.8,
       "homeRank": 8,
-      "homeScore": null,
+      "homeScore": 93.0,
       "homeSpread": -39.5,
       "homeSpreadOdds": -102,
       "lineMove": {
@@ -72,9 +72,9 @@
       },
       "offGap": 82.41,
       "pick": "Vanderbilt Commodores",
-      "pickCover": null,
+      "pickCover": false,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "statLines": [
@@ -82,7 +82,16 @@
         "Adj efficiency: Southern Indiana 93.1 OffEff/106.3 DefEff (TeamRankings proxy, rank 309/210 of 365 \u2014 KenPom row not available for this low-major) vs Vanderbilt 123.6 AdjOE/90.3 AdjDE (KenPom rank 9/5 of 364) \u2014 offense pct gap 82.4",
         "No injuries reported for either team"
       ],
-      "time": "5:00 PM ET"
+      "time": "5:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "altCover",
+        "altSpreadReturn",
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "0-3",
@@ -107,7 +116,7 @@
       "awayMoneyline": 416,
       "awayPDpg": 16.3,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 57.0,
       "awaySpread": 9.5,
       "awaySpreadOdds": 100,
       "confidence": "skip",
@@ -119,7 +128,7 @@
       "homeMoneyline": -416,
       "homePDpg": 18.8,
       "homeRank": 13,
-      "homeScore": null,
+      "homeScore": 92.0,
       "homeSpread": -9.5,
       "homeSpreadOdds": 100,
       "lineMove": {
@@ -181,7 +190,8 @@
           "says": "fade",
           "team": "Indiana Hoosiers",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         },
         {
           "against": false,
@@ -196,7 +206,8 @@
           "says": "back",
           "team": "Missouri Tigers",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         },
         {
           "against": false,
@@ -211,10 +222,16 @@
           "says": "fade",
           "team": "Missouri Tigers",
           "unit": "ATS",
-          "weight": 0.5
+          "weight": 0.5,
+          "result": "hit"
         }
       ],
-      "time": "5:30 PM ET"
+      "time": "5:30 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "0-3",
@@ -342,7 +359,7 @@
       "lineMove": {
         "spread": [
           -9.5,
-          -7.5
+          -8.5
         ],
         "total": [
           154.5,
@@ -351,26 +368,26 @@
         "ml": {
           "home": [
             -415.0,
-            -319.0
+            -373.0
           ],
           "away": [
             327.0,
-            256.0
+            296.0
           ]
         },
-        "checked": "2026-12-18T23:30:56+00:00"
+        "checked": "2026-12-19T00:26:09+00:00"
       },
       "liveLine": {
-        "awaySpread": 7.5,
-        "homeSpread": -7.5,
-        "awaySpreadOdds": -113,
-        "homeSpreadOdds": -107,
-        "awayMoneyline": 256,
-        "homeMoneyline": -319,
+        "awaySpread": 8.5,
+        "homeSpread": -8.5,
+        "awaySpreadOdds": -111,
+        "homeSpreadOdds": -109,
+        "awayMoneyline": 296,
+        "homeMoneyline": -373,
         "total": 154.5,
-        "overOdds": -109,
-        "underOdds": -111,
-        "at": "2026-12-18T23:30:56+00:00"
+        "overOdds": -113,
+        "underOdds": -107,
+        "at": "2026-12-19T00:26:09+00:00"
       },
       "offGap": 17.91,
       "pick": null,
