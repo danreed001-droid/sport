@@ -75,7 +75,7 @@ scripts/lib/nba_stats_rules.py and ALLOWED_REST below.
   of a back-to-back that won last night while out-shot (blended shooting %,
   a made three = 1.5, under the opponent's; family with 2, 9, 56, 63, 66).
   75 (on trial, 2026-12-19, the user's call): back an underdog (tonight's
-  statsSpread, 1+) with a losing record that won 3+ of its last 5 when the
+  statsSpread, 1+) with a losing record of .400 or better that won 3+ of its last 5 when the
   favorite's last game was a win over a team at .600+ ("big-win letdown"; both
   teams 8+ games; not at a neutral site).
   Retired: rule 4 (never cleared 62%); rules 1, 3, 6, 7, 8, 10, 11, 12 and
@@ -926,9 +926,10 @@ def evaluate_game(session, points, by_team, q_cache, date_str, home, away, tonig
         # it on the Cup final: a title game isn't a letdown spot). Only an underdog
         # with a losing record going in (the user's call, 2026-12-19: "this should
         # apply to teams with losing records"; 64-42 on the same seasons, a .500+
-        # underdog was 130-91).
+        # underdog was 130-91). And not under .400 (the user's call the same day:
+        # those went 16-18, .400-.499 48-24).
         if (not neutral and my_spread is not None and my_spread >= 1 and len(prior) >= 8 and len(opp_prior) >= 8
-                and team_w < team_l
+                and team_w < team_l and team_w >= 0.4 * (team_w + team_l)
                 and sum(1 for g in prior[-5:] if g["won"]) >= 3 and opp_prior[-1]["won"]):
             ol = opp_prior[-1]
             bw, bl = season_record([g for g in by_team.get(ol["opp"], []) if g["date"] >= season0], ol["date"])

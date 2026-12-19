@@ -2065,6 +2065,11 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   as before the backfill): 11-11 Warriors and Thunder, 12-02 Grizzlies, 12-08 Hawks (all lost; no NBA Stats pick again),
   11-17 Trail Blazers (won; stays on rule 74), 12-07 Heat (lost; stays on 20/21/24/28). Left: 11-22 Bulls (4-11) and
   12-01 Raptors (8-11), both won, both on games that already had a pick: 2-0.
+  Not under .400 either (the user's call the same day: "exclude under .400"; `team_w >= 0.4 * games`): the rule is
+  now an underdog at .400-.499. 48-24 (66.7%) on 2018-19 and 2021-22 to 2025-26, halves 24-12 / 24-12, unseen 16-8,
+  2024-now 18-8, every season positive (9-3, 7-5, 8-4, 7-4, 12-4, 5-4); about 12 games a season, and both record cuts
+  were chosen after looking (under .400 16-18, .500+ 130-91), so optimistic. Rule 75 came off 11-22 Bulls (4-11; won;
+  stays on rules 47 and 57). Left: 12-01 Raptors (8-11, won, already a pick on rule 51): 1-0.
   "The numbers say under" (CFB, key `model_under`, 2026-12-06, the user's ask
   after the Poisson study): the first TOTALS storyline. A points-based Poisson
   model of this season's FBS scoring (`poisson_total` in cfb_storylines.py,
