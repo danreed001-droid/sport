@@ -12,15 +12,15 @@
   "games": [
     {
       "altBlowoutCheck": "Applies to Iowa, whose most recent game (beat Nebraska 31-7, Nov 27) was a win by 24 points (>=17). Sub-conditions: (1) Padded win -- YES: takeaway margin +2 (forced 3, lost 1) and the game was within one score (10-7) at halftime before Iowa pulled away. (2) Market bought in -- NO: Iowa is a +3.5 underdog today, not favored. (3) Opponent takes it away -- YES: today's opponent Tennessee ranks 4th nationally in points allowed per game (14.5). (4) Run-heavy win -- YES: Iowa ran 41 times in the win. (5) Turnover-prone -- not conclusively established. 3 of 5 sub-conditions hit, clearing the threshold. Nebraska is a Big Ten rival, not a G5/FCS mismatch, so no override applies. Check FIRES: Tennessee (today's opponent) gets +6.",
-      "altBlowoutCorrect": null,
-      "altBlowoutCover": null,
+      "altBlowoutCorrect": false,
+      "altBlowoutCover": false,
       "altBlowoutFavors": "Tennessee",
-      "altBlowoutReturn": null,
-      "altBlowoutSpreadReturn": null,
+      "altBlowoutReturn": -100.0,
+      "altBlowoutSpreadReturn": -100.0,
       "altCategoryTally": "10-2",
       "altConfidence": "strong",
-      "altCorrect": null,
-      "altCover": null,
+      "altCorrect": false,
+      "altCover": false,
       "altPick": "Tennessee",
       "altReasons": [
         "Scoring margin: Tennessee +13.8 PD/g vs Iowa +13.4 PD/g favors Tennessee (slim edge)",
@@ -30,8 +30,8 @@
         "Injuries/Lineup: Tennessee enters with in-season QB uncertainty -- George MacIntyre took over primary snaps late in the season from 5-star freshman Faizon Brandon -- favors Iowa",
         "Market: Line opened Tennessee -6 (Dec 6) and has moved to Tennessee -3.5 today, a 2.5-point shift toward Iowa, favors Iowa"
       ],
-      "altReturn": null,
-      "altSpreadReturn": null,
+      "altReturn": -100.0,
+      "altSpreadReturn": -100.0,
       "altTrendCheck": "Iowa (beat Nebraska 31-7, Nov 27): 329 total net yards, 173 pass yds on 18 att (9.61 Y/A), 41 rush att -- overall yards/play 5.58, no patterns matched. Tennessee (beat Vanderbilt 26-12, Nov 28): 396 total net yards, 165 pass yds on 29 att, 53 rush att -- no patterns matched. Net trend swing: 0.",
       "altTrendCorrect": null,
       "altTrendCover": null,
@@ -44,7 +44,7 @@
       "awayQB": "Hank Brown",
       "awayQBEff": 133.7,
       "awayRank": 11,
-      "awayScore": null,
+      "awayScore": 25.0,
       "awaySpread": 3.5,
       "awaySpreadOdds": -104,
       "awayYPP": 5.4,
@@ -59,7 +59,7 @@
       "homeQB": "George MacIntyre",
       "homeQBEff": 126,
       "homeRank": 7,
-      "homeScore": null,
+      "homeScore": 24.0,
       "homeSpread": -3.5,
       "homeSpreadOdds": -116,
       "homeYPP": 5,
@@ -109,7 +109,20 @@
         "Yds/play 5.4 vs 5.0 (69th vs 106th nat'l)",
         "QB eff 133.7 vs 126.0 (Brown vs MacIntyre)"
       ],
-      "time": "12:00 PM ET"
+      "time": "12:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "altBlowoutCorrect",
+        "altBlowoutCover",
+        "altBlowoutReturn",
+        "altBlowoutSpreadReturn",
+        "altCorrect",
+        "altCover",
+        "altReturn",
+        "altSpreadReturn",
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altBlowoutCheck": "Does not apply -- neither team's most recent game was a win by 17+ points (Texas lost to Georgia 34-17; Boise State beat San Diego State 28-17, an 11-point margin).",
