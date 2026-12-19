@@ -2024,6 +2024,22 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   little better (trees' top quarter 26-27%, ATS 412-355) but not walk-forward; 2026-27 (110 games, 23 big covers) top
   quarter 7-32% on 28 games. Nothing found that picks out the big covers in advance; they look like the night's shooting
   (the cover-by-10+ deep dive: 40.7% vs 31.3% on 3s). Nothing added.
+  The favorite just beat a .600+ team, with combinations (2026-12-19, the user's ask: "test the favorite just beat a .600+
+  team with combos"; scratchpad dog10/beat600.py, beat600b.py; F's last game a win over a team at .600+ with 8+ games, T its
+  opponent tonight; found on 2018-19 and 2021-22 to 2025-26, 2026-27 to 12-05 held out; records for backing T). Alone: 736-668
+  (52.4%; 2026-27 29-32), T an underdog 445-394 (53.0%; 10+ cover 26.6% vs 23.1%; 2026-27 17-18), in the lost-a-player / skid
+  set 204-174; by the beaten team's record .500+ 51.5 / .600+ 52.4 / .700+ 50.8% (no climb); F lost to a .600+ team 49.3%, beat a
+  team under .400 49.6%. How F won it (margin, upset or favorite, home or road), rest, line, season stage: 48.5-56.7% (T .400-.599
+  377-291, games 56+ 263-201, F won it as the favorite 323-262). With one more piece (62 pieces): every game 0 pass vs 0.5 by
+  chance, T an underdog 1 vs 0.9, study set 3 vs 2.9; with two more 50 vs 25.7 (p=0.10), 67 vs 32.5 (p=0.06), 69 vs 59; best z 4.5
+  vs a chance 95th of 3.9. One thread runs through the passers: T is an underdog that won 3+ of its last 5 -- 194-133 (59.3%),
+  halves 90-67 / 104-66, seasons 37-22, 25-26, 28-19, 37-19, 32-19, 35-28, 2026-27 6-4; covered by 10+ 32.7%, won outright 41.9%.
+  It climbs with the team F beat (.500+ 54.4%, .550+ 56.3%, .600+ 59.3%, .650+ 61.1%, .700+ 58-30) and needs both parts: the same
+  underdogs vs any favorite 1,174-1,198, vs a favorite that beat a lesser team 555-577, vs one that lost its last 425-488; T won
+  0-2 of its last 5 251-261 (by wins 0-5: 45 / 55 / 46 / 60 / 55 / 68%, not steady). Home 72-49, road 122-84; underdog of 1-4.5
+  94-85, 5-9.5 85-36, 10+ 15-12; F won that game by 10+ 100-55, by 1-9 94-78; T just lost a top-3 scorer 64-32 (10+ cover 41%), top
+  3 all play 85-72; T favored 202-176. A grid of 4 underdog-form x 12 favorite-last-game cells has one this strong in 2.5% of
+  shuffles, but the sign was picked from 24 and the form cut from 62 pieces, so optimistic; under the 61% rule bar. Nothing added.
   "The numbers say under" (CFB, key `model_under`, 2026-12-06, the user's ask
   after the Poisson study): the first TOTALS storyline. A points-based Poisson
   model of this season's FBS scoring (`poisson_total` in cfb_storylines.py,
