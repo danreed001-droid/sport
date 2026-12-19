@@ -1967,6 +1967,17 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   quality). With NBA Stats this season: agreeing 43-31, disagreeing 20-20; confident and agreeing 14-7. Limits: closing
   lines, 205 holdout games, inputs designed on the same seasons, the league shot % behind "luck" is the full season's.
   Nothing added.
+  Trap game / underestimating a short-handed team (2026-12-19, the user's ask after Knicks 105 @ Wizards 108 on 12-18: New
+  York a 9.5-point favorite in game 5 of a road trip it was 3-1 on (wins by 11, 6 and 1), Washington home from a 31-point
+  loss at Boston with Anthony Davis newly out; scratchpad trap/trap.py, the cover10 table, 2018-19 and 2021-22 to
+  2026-12-05, who sits from the box score, closing spreads; records for the short-handed / weak team). Top scorer newly out
+  (played its last game): 491-491; as an underdog of 3+ / 5+ / 7+ / 9+ 50.4 / 48.9 / 48.4 / 46.8%; home underdog of 5+
+  71-67, road 144-158; under .400 vs a .500+ team 62-72; favorite won 3+ of its last 5 147-148; favorite's last win by 1-6
+  34-31, by 10+ 88-75; favorite LOST its last game 73-98 (the one lean, the other way); it beat this favorite last meeting
+  50-57. The whole spot without the injury: home underdog of 5+ 644-663, under .400 vs .500+ 353-363, favorite on road game
+  4+ of its trip 53-51, and won 3+ of its last 5 37-34, favorite's last win by 1-6 76-62 (p=0.23), home star newly out
+  30-26. About 35 cuts, none at p<0.05. 2026-27 alone is running the story's way (home underdogs of 5+ 27-18, a newly-out
+  star's team as a 7+ dog 9-4), on small counts. Priced; nothing added.
   "The numbers say under" (CFB, key `model_under`, 2026-12-06, the user's ask
   after the Poisson study): the first TOTALS storyline. A points-based Poisson
   model of this season's FBS scoring (`poisson_total` in cfb_storylines.py,
