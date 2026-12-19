@@ -1949,6 +1949,24 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   past 50.6%), logistic 142-132 (past 50.1%), trees 125-149 (past 3,364-3,179, 51.4%, p=0.02, 2025-26 600-501 most of
   it). Without the spread as an input the same (network 140-134, past 50.1%). No model is past luck in both this season
   and the past ones. Nothing added.
+  Neural network edge hunt (2026-12-19, the user's ask: "looking for ATS edge from neural network, let's go"; scratchpad
+  nn/nn2.py, interp.py): every pre-game number saved in earlier studies in one table -- the cover-by-10+ factors (form,
+  schedule, travel, line, who is out / back, top-5 scorers), contested-shot quality (season / last 5 / 3 / 1, offense and
+  defense, both teams) and the blended shooting numbers; 329 inputs, 13,528 team-games (2018-19, 2021-22 to 2026-12-05,
+  both teams 8+ games), closing spreads, one pick a game (the two teams' views averaged). Models: logistic, two networks,
+  a network fitted to the cover margin ("nnreg", 64-32, 5 seeds), boosted trees. 2026-27 (205 games, trained on the six
+  earlier seasons): 104-101 to 113-92 by setup; nnreg without the inputs only known from tonight's box score (who actually
+  played) 109-96 (53.2%), its most confident quarter 27-24; Oct-Nov 97-82, Dec 12-14. Past seasons, each from the other
+  five: 51.1-52.8% in all 17 model x input-set runs (nnreg 3,446-3,113, 52.5%; confident quarter 919-720, 56.1%), and the
+  same with shots only (52.0-52.2%), no shots (51.7-52.0%), no injury inputs (52.4%); injury inputs alone 51.1-51.3%.
+  Walk-forward (trained only on earlier seasons): 2022-23 573-510, 2023-24 551-539, 2024-25 601-504, 2025-26 569-537 =
+  2,294-2,090 (52.3%); with 2026-27 2,403-2,186 (52.4%, the break-even at -110); the confident quarter of each season
+  617-528 (53.9%, +2.9% ROI). Results shuffled by game (three runs): 50.8 / 49.7 / 50.7%, confident quarter 49-53%. So a
+  real but thin edge, no single input behind it (ridge weights all under 0.35 points of cover margin per SD: fade teams
+  hot over their last 10 or on a cover streak, back good recent open-shot numbers and defenses allowing poor shot
+  quality). With NBA Stats this season: agreeing 43-31, disagreeing 20-20; confident and agreeing 14-7. Limits: closing
+  lines, 205 holdout games, inputs designed on the same seasons, the league shot % behind "luck" is the full season's.
+  Nothing added.
   "The numbers say under" (CFB, key `model_under`, 2026-12-06, the user's ask
   after the Poisson study): the first TOTALS storyline. A points-based Poisson
   model of this season's FBS scoring (`poisson_total` in cfb_storylines.py,
