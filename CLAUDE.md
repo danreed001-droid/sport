@@ -1978,6 +1978,24 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   4+ of its trip 53-51, and won 3+ of its last 5 37-34, favorite's last win by 1-6 76-62 (p=0.23), home star newly out
   30-26. About 35 cuts, none at p<0.05. 2026-27 alone is running the story's way (home underdogs of 5+ 27-18, a newly-out
   star's team as a 7+ dog 9-4), on small counts. Priced; nothing added.
+  Trap-game combinations (the user's follow-up the same day: "it's all about combos for all of them"; trap/combos.py):
+  40 pieces of the story -- T, the team that might be underestimated (top scorer newly out / already out, 2+ of its top 3
+  out, 20+ ppg sitting, home / road, underdog 3-6.5 / 7-9.5 / 10+, under .400 / .300, lost its last by 15+, lost 3+ straight,
+  missed the spread 2+ straight, beat F / lost by 10+ in their last meeting, rested, on a back-to-back, first home game after
+  2+ on the road, home game 3+ of a stand) and F, the team that might look past it (.500+ / .600+, won its last / by 1-6 / by
+  10+ / lost it, won 3+ or 4+ of its last 5, 3+ straight, won 2+ of its last 3 by 6 or less a game, road game 3+ / 4+ of a
+  trip, last road game before going home, next game vs a .600+ team, last game a win over a .600+ team, back-to-back, top 3
+  scorers all play, top scorer out, covered 3+ straight, won its last but missed the spread). Every pair, triple and four-way,
+  found on 2018-19 and 2021-22 to 2025-26 (58%+ either way, 55%+ in both halves, 100+ games; four-ways 60+), 2026-27 to
+  12-05 held out, a game-level shuffle for chance. Pairs 3 pass vs 3.4 by chance; triples 148 vs 117 (p=0.17); four-ways
+  1,859 vs 1,651 (p=0.18); the best combination's z at the chance 95th (3.8 vs 4.4, 4.3 vs 4.3). The passers on 2026-27,
+  summed: triples 383-355 (51.9%), four-ways 2,844-2,740 (50.9%). No piece alone past 54% (F won its last but missed the
+  spread, back T 618-530; F won its last by 1-6 1,072-978, the Close call storyline). The one thread that repeats is F on a
+  back-to-back after a win, at full strength (F .500+, won its last, back-to-back, top 3 play: back T 250-162, 2026-27 7-6;
+  + won but missed the spread 65-29) -- the hard-win family the rules already play (2, 9, 56, 63, 74). With T's star newly
+  out: no pair, 4 triples (best 82-55 vs a .600+ team at full strength, 2026-27 3-2). The Knicks spot's own pieces (T 2+ of
+  its top 3 out vs F on road game 4+ of a trip, back T 83-55, 2026-27 3-0; F's last road game before going home after a 1-6
+  win and 4+ of its last 5, back T 63-37) are among what luck gives. Nothing added.
   "The numbers say under" (CFB, key `model_under`, 2026-12-06, the user's ask
   after the Poisson study): the first TOTALS storyline. A points-based Poisson
   model of this season's FBS scoring (`poisson_total` in cfb_storylines.py,
