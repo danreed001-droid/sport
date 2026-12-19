@@ -327,10 +327,10 @@
         },
         "public": {
           "betsHome": 65,
-          "moneyHome": 59,
+          "moneyHome": 57,
           "rlm": null
         },
-        "checked": "2026-12-19T23:20:05+00:00"
+        "checked": "2026-12-19T23:47:20+00:00"
       },
       "liveLine": {
         "awaySpread": 3.5,
@@ -684,11 +684,11 @@
       "homeSpreadOdds": -106,
       "injuries": {
         "away": {
-          "2595516": "day-to-day",
+          "5242496": "out",
+          "4397189": "out",
           "4431687": "day-to-day",
-          "4397189": "day-to-day",
-          "4395626": "day-to-day",
-          "5242496": "day-to-day"
+          "4871145": "day-to-day",
+          "5095151": "out"
         },
         "home": {
           "5279129": "out",
@@ -744,95 +744,17 @@
       "skipReason": null,
       "skipped": false,
       "starterOut": {
-        "checked": "2026-12-19T23:35:11+00:00",
+        "checked": "2026-12-19T23:47:20+00:00",
         "line": {
           "open": -6.5,
           "now": -5.5
         },
         "away": [
           {
-            "player": "Norman Powell",
-            "pos": "SG",
-            "status": "Day-To-Day",
-            "out": false,
-            "lastGame": true,
-            "missed": 0,
-            "avg": [
-              17,
-              29.4,
-              21.0,
-              2.6,
-              2.2,
-              2.5
-            ],
-            "gainers": [
-              {
-                "player": "Jordan Hawkins",
-                "pos": "SG",
-                "with": [
-                  6,
-                  5.0,
-                  1.3,
-                  0.5,
-                  0.2,
-                  0.0
-                ],
-                "without": [
-                  10,
-                  20.2,
-                  10.1,
-                  1.9,
-                  1.6,
-                  2.0
-                ]
-              },
-              {
-                "player": "Buddy Hield",
-                "pos": "SG",
-                "with": [
-                  17,
-                  16.5,
-                  8.5,
-                  2.7,
-                  1.8,
-                  1.8
-                ],
-                "without": [
-                  8,
-                  25.9,
-                  15.8,
-                  4.4,
-                  2.5,
-                  4.1
-                ]
-              },
-              {
-                "player": "Jaylin Sellers",
-                "pos": "PG",
-                "with": [
-                  5,
-                  9.0,
-                  4.6,
-                  0.8,
-                  1.0,
-                  1.2
-                ],
-                "without": [
-                  3,
-                  16.7,
-                  8.3,
-                  0.7,
-                  3.3,
-                  1.7
-                ]
-              }
-            ]
-          },
-          {
             "player": "Jalen Smith",
             "pos": "SF",
-            "status": "Day-To-Day",
-            "out": false,
+            "status": "Out",
+            "out": true,
             "lastGame": true,
             "missed": 0,
             "avg": [
@@ -902,6 +824,162 @@
                   5.7,
                   1.7,
                   0.7
+                ]
+              }
+            ]
+          },
+          {
+            "player": "Caleb Wilson",
+            "pos": "PF",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 17,
+            "avg": [
+              10,
+              30.7,
+              18.9,
+              6.2,
+              1.9,
+              2.3
+            ],
+            "gainers": [
+              {
+                "player": "Isaac Okoro",
+                "pos": "SF",
+                "with": [
+                  10,
+                  19.1,
+                  5.2,
+                  1.4,
+                  1.4,
+                  0.3
+                ],
+                "without": [
+                  17,
+                  29.2,
+                  10.1,
+                  3.6,
+                  2.2,
+                  1.5
+                ]
+              },
+              {
+                "player": "Zach Collins",
+                "pos": "PF",
+                "with": [
+                  7,
+                  7.9,
+                  1.6,
+                  2.3,
+                  0.7,
+                  0.0
+                ],
+                "without": [
+                  8,
+                  13.9,
+                  5.2,
+                  2.6,
+                  1.4,
+                  0.8
+                ]
+              },
+              {
+                "player": "Nic Claxton",
+                "pos": "C",
+                "with": [
+                  2,
+                  17.0,
+                  10.5,
+                  5.0,
+                  2.5,
+                  0.0
+                ],
+                "without": [
+                  15,
+                  21.5,
+                  7.8,
+                  4.4,
+                  1.1,
+                  0.0
+                ]
+              }
+            ]
+          },
+          {
+            "player": "Josh Giddey",
+            "pos": "PG",
+            "status": "Day-To-Day",
+            "out": false,
+            "lastGame": true,
+            "missed": 0,
+            "avg": [
+              25,
+              28.7,
+              10.8,
+              6.6,
+              8.8,
+              1.2
+            ],
+            "gainers": [
+              {
+                "player": "Jaylin Sellers",
+                "pos": "PG",
+                "with": [
+                  7,
+                  9.9,
+                  5.0,
+                  0.9,
+                  1.7,
+                  1.1
+                ],
+                "without": [
+                  1,
+                  26.0,
+                  13.0,
+                  0.0,
+                  3.0,
+                  3.0
+                ]
+              },
+              {
+                "player": "Dailyn Swain",
+                "pos": "PG",
+                "with": [
+                  6,
+                  7.2,
+                  1.5,
+                  1.3,
+                  1.5,
+                  0.0
+                ],
+                "without": [
+                  2,
+                  18.0,
+                  9.5,
+                  1.5,
+                  2.0,
+                  1.5
+                ]
+              },
+              {
+                "player": "Tre Jones",
+                "pos": "PG",
+                "with": [
+                  25,
+                  19.5,
+                  11.9,
+                  2.3,
+                  4.4,
+                  0.3
+                ],
+                "without": [
+                  2,
+                  30.0,
+                  14.5,
+                  3.5,
+                  7.0,
+                  0.0
                 ]
               }
             ]
@@ -1185,11 +1263,11 @@
           ]
         },
         "public": {
-          "betsHome": 33,
-          "moneyHome": 44,
+          "betsHome": 34,
+          "moneyHome": 43,
           "rlm": null
         },
-        "checked": "2026-12-19T22:49:37+00:00"
+        "checked": "2026-12-19T23:47:20+00:00"
       },
       "liveLine": {
         "awaySpread": 7.5,
