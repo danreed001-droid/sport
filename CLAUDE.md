@@ -1996,6 +1996,15 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   out: no pair, 4 triples (best 82-55 vs a .600+ team at full strength, 2026-27 3-2). The Knicks spot's own pieces (T 2+ of
   its top 3 out vs F on road game 4+ of a trip, back T 83-55, 2026-27 3-0; F's last road game before going home after a 1-6
   win and 4+ of its last 5, back T 63-37) are among what luck gives. Nothing added.
+  The underdog's first game home / first road game added to those pairs (the user's follow-up; trap/first.py; found
+  seasons, 2026-27 apart). Alone: an underdog in its first home game back from 2+ road games 284-344 (45.2%, p=0.02, a fade;
+  1+ road games 505-545), in its first road game after a home game 863-847. T missing 2+ of its top 3 vs F on road game 4+
+  of a trip (83-55; T is home there): T's first home game back 31-23, later in a home stand 52-32. F's last road game
+  before going home after a 1-6 win and 4+ of its last 5 (63-37): T's first home game back 30-13 (as the underdog 17-5,
+  2026-27 1-0), later in a stand 33-24. T's star newly out vs a .600+ team at full strength (82-55): first road game
+  19-21, 2nd+ straight road game 31-14, first home game back 14-10; star newly out vs anyone, first home game back 80-99.
+  F .500+ on a back-to-back after a win at full strength (250-162): T's first road game 51-32 (2026-27 5-0), first home game
+  back 55-36, the rest 60-61%. About 45 cells on 20-100 games; it doesn't sharpen any of them. Nothing added.
   "The numbers say under" (CFB, key `model_under`, 2026-12-06, the user's ask
   after the Poisson study): the first TOTALS storyline. A points-based Poisson
   model of this season's FBS scoring (`poisson_total` in cfb_storylines.py,
