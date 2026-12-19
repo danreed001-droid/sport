@@ -42,11 +42,11 @@
       "awayMoneyline": -171,
       "awayNetRtg": 2.9,
       "awayPDpg": 2.8,
-      "awayScore": null,
+      "awayScore": 109.0,
       "awaySpread": -4.5,
       "awaySpreadOdds": -107,
       "confidence": "solid",
-      "correct": null,
+      "correct": false,
       "gameTotal": 210.5,
       "gameTotalOverOdds": -107,
       "gameTotalUnderOdds": -113,
@@ -54,7 +54,7 @@
       "homeMoneyline": 145,
       "homeNetRtg": -5.9,
       "homePDpg": -5.6,
-      "homeScore": null,
+      "homeScore": 121.0,
       "homeSpread": 4.5,
       "homeSpreadOdds": -113,
       "injuries": {
@@ -110,9 +110,9 @@
       },
       "netRtgGap": 51.73,
       "pick": "Oklahoma City Thunder",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": false,
+      "pickReturn": -100.0,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -397,7 +397,8 @@
           "pct": 53.5,
           "leans": "Charlotte Hornets",
           "leanPct": 53.5,
-          "against": false
+          "against": false,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -411,17 +412,35 @@
           "pct": 45.8,
           "leans": "Oklahoma City Thunder",
           "leanPct": 54.2,
-          "against": true
+          "against": true,
+          "result": "hit"
         }
       ],
       "time": "7:00 PM ET",
-      "totalsLine": 210.5
+      "totalsLine": 210.5,
+      "statsCorrect": true,
+      "statsReturn": 139.0,
+      "statsCover": true,
+      "statsSpreadReturn": 93.46,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickCover",
+        "pickReturn",
+        "pickSpreadReturn",
+        "statsCorrect",
+        "statsCover",
+        "statsReturn",
+        "statsSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "5-1",
       "altConfidence": "lean",
-      "altCorrect": null,
-      "altCover": null,
+      "altCorrect": false,
+      "altCover": false,
       "altPick": "New York Knicks",
       "altReasons": [
         "Scoring margin: New York +3.0 PD/g vs Washington -6.9 \u2014 favors New York Knicks",
@@ -434,18 +453,18 @@
         "Market: Line has drifted slightly from Wizards +7.5 to +6.5 (toward the home team); no public betting data confirms a reverse-line-movement signal \u2014 neutral",
         "Matchup splits: New York ranks 4th in defensive rebound rate (75.0%) and 10th in both 3-point volume and accuracy (40.0 attempts/game, 36.4%) against a Washington team ranked 23rd and 26th/22nd in those same categories \u2014 favors New York Knicks"
       ],
-      "altReturn": null,
-      "altSpreadReturn": null,
+      "altReturn": -100.0,
+      "altSpreadReturn": -100.0,
       "auditNote": "ESPN lists Diawara and McBride Out, not questionable; the tally rule already counted them, so picks are unchanged.",
       "away": "New York Knicks",
       "awayMoneyline": -266,
       "awayNetRtg": 3.1,
       "awayPDpg": 3,
-      "awayScore": null,
+      "awayScore": 105.0,
       "awaySpread": -6.5,
       "awaySpreadOdds": -115,
       "confidence": "solid",
-      "correct": null,
+      "correct": false,
       "gameTotal": 221.5,
       "gameTotalOverOdds": -107,
       "gameTotalUnderOdds": -113,
@@ -453,7 +472,7 @@
       "homeMoneyline": 218,
       "homeNetRtg": -7,
       "homePDpg": -6.9,
-      "homeScore": null,
+      "homeScore": 108.0,
       "homeSpread": 6.5,
       "homeSpreadOdds": -105,
       "injuries": {
@@ -510,9 +529,9 @@
       },
       "netRtgGap": 65.51,
       "pick": "New York Knicks",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": false,
+      "pickReturn": -100.0,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "statLines": [
@@ -542,7 +561,8 @@
           "pct": 54.1,
           "leans": "Washington Wizards",
           "leanPct": 54.1,
-          "against": false
+          "against": false,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -556,7 +576,8 @@
           "pct": 45.8,
           "leans": "New York Knicks",
           "leanPct": 54.2,
-          "against": true
+          "against": true,
+          "result": "hit"
         }
       ],
       "time": "7:00 PM ET",
@@ -706,7 +727,20 @@
             ]
           }
         ]
-      }
+      },
+      "final": true,
+      "gradedFields": [
+        "altCorrect",
+        "altCover",
+        "altReturn",
+        "altSpreadReturn",
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickCover",
+        "pickReturn",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "2-2",
