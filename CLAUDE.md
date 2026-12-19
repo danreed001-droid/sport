@@ -1847,6 +1847,11 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   seasons (the main one, record + share sitting on 5 prior games, 317-344; 2026-27 9-15 to 19-14);
   9+ of 10 43.7-55.9% on 110-145 games; 5 of 5 43.9-51.4%; 20+ of the closest 25 happens 20-28
   times in six seasons (8-11 to 18-7). Nothing added.
+  As a pick a game (the user's ask: the single closest past game's result is the pick; knn/season.py,
+  strict match on 5 prior games): 2026-27 to 12-17 (274 games, from 11-04) to win 165-109 (60.2%;
+  the favorite 179-95), +$952 at $100 a game on the closing moneylines (underdog picks 43-57, +$1,241);
+  vs the spread 143-131 (-$100 at -110; November 86-93, December 57-38). From 2025-26 alone: 149-125
+  and 132-142. Past seasons the same pick was 55.5% to win and 49.7% vs the spread.
   "The numbers say under" (CFB, key `model_under`, 2026-12-06, the user's ask
   after the Poisson study): the first TOTALS storyline. A points-based Poisson
   model of this season's FBS scoring (`poisson_total` in cfb_storylines.py,
