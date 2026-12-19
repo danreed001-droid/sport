@@ -76,7 +76,8 @@ scripts/lib/nba_stats_rules.py and ALLOWED_REST below.
   a made three = 1.5, under the opponent's; family with 2, 9, 56, 63, 66).
   75 (on trial, 2026-12-19, the user's call): back an underdog (tonight's
   statsSpread, 1+) that won 3+ of its last 5 when the favorite's last game was
-  a win over a team at .600+ ("big-win letdown"; both teams 8+ games).
+  a win over a team at .600+ ("big-win letdown"; both teams 8+ games; not at a
+  neutral site).
   Retired: rule 4 (never cleared 62%); rules 1, 3, 6, 7, 8, 10, 11, 12 and
   15, which went under 60% ATS when replayed on 2023-24 and 2024-25 --
   seasons none of the rules were found on (ESPN's core odds feed has their
@@ -643,6 +644,21 @@ class BoxCache:
                 json.dump(self.data, f, separators=(",", ":"))
 
 
+_NEUTRAL = []
+
+
+def neutral_ids():
+    """ESPN event ids of NBA games at a neutral site (data/raw/neutral_sites.json,
+    saved by archive_schedule.py): Cup semifinals and final, games abroad."""
+    if not _NEUTRAL:
+        try:
+            with open(os.path.join(REPO_ROOT, "data", "raw", "neutral_sites.json"), encoding="utf-8") as f:
+                _NEUTRAL.append({str(k) for k in (json.load(f).get("nba") or {})})
+        except (OSError, ValueError):
+            _NEUTRAL.append(set())
+    return _NEUTRAL[0]
+
+
 def evaluate_game(session, points, by_team, q_cache, date_str, home, away, tonight=None, only_rules=None, home_spread=None,
                   market=None):
     """Returns (pick_team, check_text) or None. Collects every rule that
@@ -659,6 +675,10 @@ def evaluate_game(session, points, by_team, q_cache, date_str, home, away, tonig
     H, A = resolve(home), resolve(away)
     slate_name = {H: home, A: away}
     home, away = H, A
+    # Tonight's game at a neutral site (rule 75 leaves those out): ESPN's flag on
+    # a game still to come, else the saved list by the finished game's event id.
+    neutral = bool(tonight and (tonight.get("neutral") or str(tonight.get("id")) in neutral_ids())) or any(
+        str(g["event_id"]) in neutral_ids() for g in by_team.get(home, []) if g["date"] == date_str and g["opp"] == away)
     for team, is_home, opp in ((home, True, away), (away, False, home)):
         games = [g for g in by_team.get(team, []) if g["date"] >= season0]
         prior = [g for g in games if g["date"] < date_str]
@@ -902,7 +922,9 @@ def evaluate_game(session, points, by_team, q_cache, date_str, home, away, tonig
         # when the favorite's last game was a win over a team at .600+ going in
         # (8+ games played then). Both teams 8+ games played, as tested. The same
         # underdogs vs any other favorite were 980-1,065, so it needs both parts.
-        if (my_spread is not None and my_spread >= 1 and len(prior) >= 8 and len(opp_prior) >= 8
+        # Not at a neutral site (the user's call the same day, after the backfill put
+        # it on the Cup final: a title game isn't a letdown spot).
+        if (not neutral and my_spread is not None and my_spread >= 1 and len(prior) >= 8 and len(opp_prior) >= 8
                 and sum(1 for g in prior[-5:] if g["won"]) >= 3 and opp_prior[-1]["won"]):
             ol = opp_prior[-1]
             bw, bl = season_record([g for g in by_team.get(ol["opp"], []) if g["date"] >= season0], ol["date"])

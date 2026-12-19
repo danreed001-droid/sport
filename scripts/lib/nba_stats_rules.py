@@ -52,7 +52,7 @@ RULE_NAMES = {
     72: "Back a team that lost its last game when the opponent's top scorer is back tonight after missing its last game(s) (on trial)",
     73: "Back a favored team whose offense gets bottom-5 shot quality this season vs. an opponent whose defense allows bottom-5 shot quality (on trial)",
     74: "Fade a team on a back-to-back that won last night while out-shot (lower blended shooting %, a made three counting 1.5) (on trial)",
-    75: "Back an underdog that won 3+ of its last 5 when the favorite's last game was a win over a .600+ team (on trial)",
+    75: "Back an underdog that won 3+ of its last 5 when the favorite's last game was a win over a .600+ team, not at a neutral site (on trial)",
     67: "Fade an Eastern home team in its first game back from a road game on the Pacific coast (3 time zones west) (on trial)",
     65: "Near pick'em (spread within 2.5): back the team facing an opponent that plays 60+ more minutes a game of players 6'4\" and under (on trial)",
 }

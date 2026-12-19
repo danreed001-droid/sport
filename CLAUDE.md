@@ -2046,12 +2046,16 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   194-133 (59.3%) on 2018-19 and 2021-22 to 2025-26 at closing spreads (the study above, not a replay of the live code),
   unseen 2018-19 + 2021-22 62-48 (56.4%), 2024-25 and 2025-26 67-47, 2021-22 25-26 the one losing season; below the 61%
   bar (it clears 55% unseen), on trial at the user's call like 73, 74 and NBA Totals 25. Depends only on past results and
-  statsSpread (frozen at tip-off), so nothing special is kept after the start. Backfilled 2026-27 (`--backfill 75`): 14
-  games qualified, 4-5 on the nine it went on. Added to existing picks, 3-1: 11-17 Trail Blazers, 11-22 Bulls and 12-01
-  Raptors won, 12-07 Heat lost. New picks, 1-4: 12-11 Celtics won (the Cup final at a neutral site, which ESPN counts as
-  regular season, so it would have fired live); 11-11 Warriors and Thunder, 12-02 Grizzlies, 12-08 Hawks lost. Left alone
-  (NBA Stats had the other side; rule 75's side went 2-3): 11-06 Pelicans, 11-30 Lakers, 12-13 Nets and Pacers, 12-16
-  Warriors. The slates were put back in their layouts with only the stats fields changed.
+  statsSpread (frozen at tip-off), so nothing special is kept after the start. Not at a neutral site (the user's call the
+  same day, "exclude neutral site games", after the backfill put it on the 12-11 Cup final: a title game isn't a letdown
+  spot): `neutral` in evaluate_game = ESPN's `neutralSite` tonight or the event id in data/raw/neutral_sites.json
+  (`neutral_ids()`; Cup semifinals, the final and games abroad). The 194-133 wasn't re-run without neutral games (that file
+  only covers 2026-27; a handful of games at most). Backfilled 2026-27 (`--backfill 75`): 13 games qualified, 3-5 on the
+  eight it went on. Added to existing picks, 3-1: 11-17 Trail Blazers, 11-22 Bulls and 12-01 Raptors won, 12-07 Heat lost.
+  New picks, 0-4: 11-11 Warriors and Thunder, 12-02 Grizzlies, 12-08 Hawks lost (the 12-11 Celtics pick on the Cup final,
+  a win, was taken back off). Left alone (NBA Stats had the other side; rule 75's side went 2-3): 11-06 Pelicans, 11-30
+  Lakers, 12-13 Nets and Pacers, 12-16 Warriors. The slates were put back in their layouts with only the stats fields
+  changed.
   "The numbers say under" (CFB, key `model_under`, 2026-12-06, the user's ask
   after the Poisson study): the first TOTALS storyline. A points-based Poisson
   model of this season's FBS scoring (`poisson_total` in cfb_storylines.py,
