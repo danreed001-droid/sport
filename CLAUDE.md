@@ -1869,6 +1869,13 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   139-134 (November 85-93, December 54-41 on 5 games). Leaving out one group at a time (spreads, rest, players,
   record) changes nothing vs the spread (48.6-50.5% past seasons); without the player facts winners rise to
   57-58% (closest 25 65-66%). Nothing added.
+  Only when the closest game covered by 10+ (the user's follow-up, and the closest 5; knn/cov10.py, all
+  criteria): the single closest game covering by 10+ is about 45% of games; past seasons 50.3 / 50.4 / 50.0 /
+  50.7% on 5 / 3 / 4 / 2 prior games (5 games: 1,495-1,479; by season 49.2 / 54.2 / 50.0 / 46.4 / 50.8 /
+  51.4%; by 15+ 50.4%, 20+ 49.7%), 2026-27 64-61 / 65-61 / 70-63 / 64-66 (15+ 39-28, 39-25, 41-27, 36-38:
+  not in the past seasons). Closest 5: average cover margin 5+ 48.9-50.2% past, 10+ 46.6-52.4% (2026-27 9-12
+  to 14-23); 3+ of the 5 covering by 10+ one way 47.9-51.3% (2026-27 18-20 to 21-17); 4+ of 5 covering at all
+  47.0-50.6%, 5 of 5 43.3-52.2%. Nothing added.
   "The numbers say under" (CFB, key `model_under`, 2026-12-06, the user's ask
   after the Poisson study): the first TOTALS storyline. A points-based Poisson
   model of this season's FBS scoring (`poisson_total` in cfb_storylines.py,
