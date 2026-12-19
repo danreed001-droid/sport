@@ -1936,6 +1936,19 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   (lost), 12-02 Nuggets (lost). New picks, 2-1: 11-17 Trail Blazers and 11-18 Jazz won, 11-11 Jazz lost.
   11-14 Pistons and 12-16 Raptors left alone (NBA Stats had the other side). The slates were put back in
   their layouts with only the stats fields changed.
+  Neural network test (2026-12-19, the user's ask: "can we use a neural network to do anything here", "do it"; scratchpad
+  nn/nn.py, scikit-learn; the closest-games study's features, knn/rows3.json: each team's last 5 games in order -- margin,
+  home/road, cover margin, days off, its top-3 scorers' points, points sitting -- record, ATS record, rest tonight, who of
+  the top 3 sits tonight (box score), top-3 ppg, with or without tonight's spread; 126 inputs, two rows a game, the two
+  views averaged). Trained on 2018-19 and 2021-22 to 2025-26, picked every 2026-27 game to 12-17 (274), and each past
+  season from the other five (6,600 games). A small network (64-32, 5 seeds), a big one (256-128-64), a plain logistic fit
+  and gradient-boosted trees. To win, without the spread: network 176-98 (64.2%), logistic 178-96, the favorite 179-95
+  (past seasons 66.1% vs the favorite's 68.5%); with the spread as an input 184-90 (67.2%; past 67.7%): it learns to pick
+  the favorite, far better than the single closest game (56%) and no better than the line. Vs the spread: network 140-134
+  (51.1%; past 3,263-3,280, 49.9%; its most confident quarter 38-30, past 51.7%), big network 149-125 (54.4%, p=0.15;
+  past 50.6%), logistic 142-132 (past 50.1%), trees 125-149 (past 3,364-3,179, 51.4%, p=0.02, 2025-26 600-501 most of
+  it). Without the spread as an input the same (network 140-134, past 50.1%). No model is past luck in both this season
+  and the past ones. Nothing added.
   "The numbers say under" (CFB, key `model_under`, 2026-12-06, the user's ask
   after the Poisson study): the first TOTALS storyline. A points-based Poisson
   model of this season's FBS scoring (`poisson_total` in cfb_storylines.py,
