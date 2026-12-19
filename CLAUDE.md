@@ -1818,6 +1818,21 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   the smallest: no special halftime adjustment). Flagrants and technicals (1,822) come from the team
   losing the stretch (the other side +1.7 in the 3:00 before) and the next 3:00 is even (-0.16 for
   the wronged team after the free throws). No in-game lines saved, so no betting test. Nothing added.
+  Closest past games (2026-12-18, the user's ask: match tonight's game to the past games whose
+  teams came in the same way, and use what happened; scratchpad knn/). For each game, each team's
+  prior 2 / 3 / 4 / 5 games in order: win margin, home or road, and the share of its top-3 scorers'
+  points a game that played (season ppg, 5+ games), plus who plays tonight (box score). Distance:
+  margin / 14, a home/road mismatch 1, the whole top 3 missing 2. Library: 6,612 games (2018-19,
+  2021-22 to 2025-26, both teams 8+ games, no neutral sites); tested on 2026-27 to 12-17 (274 games)
+  and on each past season from the others. Prediction from the closest 1 / 5 / 10 / 25 / 50 games.
+  Winners: the single closest game 54%, the closest 25-50 61-62% (the home team alone 55.7%, the
+  favorite 68.5%; with tonight's spread in the match 66-67%); when 80%+ of the closest 25 went one
+  way 351-123, but those are big favorites. Spread: 48.2-51.8% in all 200 setups on the past seasons
+  (7 at p<0.05 vs 11 by a sign-flip shuffle); 2026-27 44-58% (best cell 158-115, the single closest
+  game on 5 prior games, 49.6% on the past seasons; a best cell that good in 42% of shuffles). The
+  25 closest covering 68%+ one way 256-257; the closest quarter of matches 47-52%; exact home/road
+  order required 49-51%; cover margins in place of win margins the same. The matched margin tracks
+  the real one r 0.28 (the spread 0.49) and adds nothing to the spread (r -0.004). Nothing added.
   "The numbers say under" (CFB, key `model_under`, 2026-12-06, the user's ask
   after the Poisson study): the first TOTALS storyline. A points-based Poisson
   model of this season's FBS scoring (`poisson_total` in cfb_storylines.py,
