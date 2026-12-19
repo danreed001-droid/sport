@@ -415,7 +415,7 @@
     {
       "altCategoryTally": "Home 5 \u2013 Draw 0 \u2013 Away 0",
       "altConfidence": "strong",
-      "altCorrect": null,
+      "altCorrect": true,
       "altPick": "Sevilla",
       "altReasons": [
         "Scoring margin: Home (Sevilla blended GD/g -0.03 vs Racing -0.69 this-season-only)",
@@ -424,7 +424,7 @@
         "Motivation/Spot: Home (Sevilla) \u2014 chasing a European return (haven't finished top-4 since 2021-22) vs comfortable mid-table Racing",
         "Matchup splits: Home (Sevilla) \u2014 expected to control possession against a counter-reliant Racing side that has conceded heavily on the road (-11 GD)"
       ],
-      "altReturn": null,
+      "altReturn": 52.91,
       "attackGap": 0.62,
       "away": "Racing Santander",
       "awayDrawRate": 0.1875,
@@ -432,12 +432,12 @@
       "awayGK": "Julen Agirrezabala",
       "awayKeeperSavePct": null,
       "awayMoneyline": 460,
-      "awayScore": null,
+      "awayScore": 0.0,
       "awayStriker": "Yassir Zabiri",
       "awayXGpg": -0.6,
       "competition": "La Liga",
       "confidence": "lean",
-      "correct": null,
+      "correct": true,
       "drawMoneyline": 350,
       "home": "Sevilla",
       "homeDrawRate": 0.3125,
@@ -445,11 +445,11 @@
       "homeGK": "Odysseas Vlachodimos",
       "homeKeeperSavePct": null,
       "homeMoneyline": -189,
-      "homeScore": null,
+      "homeScore": 4.0,
       "homeStriker": "Lucas Stassin",
       "homeXGpg": 0.02,
       "pick": "Sevilla",
-      "pickReturn": null,
+      "pickReturn": 52.91,
       "result": null,
       "statLines": [
         "GD/g (blended/this-season) -0.03 vs -0.69",
@@ -473,8 +473,18 @@
           "leans": "Sevilla",
           "leanPct": 48.2,
           "against": true,
-          "unit": "to win"
+          "unit": "to win",
+          "result": "miss"
         }
+      ],
+      "final": true,
+      "gradedFields": [
+        "altCorrect",
+        "altReturn",
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickReturn"
       ]
     },
     {
@@ -724,15 +734,15 @@
       "liveLine": {
         "awaySpread": 2.5,
         "homeSpread": -2.5,
-        "awaySpreadOdds": -120,
-        "homeSpreadOdds": -115,
-        "awayMoneyline": 1300,
-        "homeMoneyline": -700,
-        "drawMoneyline": 850,
+        "awaySpreadOdds": -115,
+        "homeSpreadOdds": -120,
+        "awayMoneyline": 1400,
+        "homeMoneyline": -750,
+        "drawMoneyline": 900,
         "total": 4.5,
         "overOdds": 100,
         "underOdds": -125,
-        "at": "2026-12-19T14:28:54+00:00"
+        "at": "2026-12-19T15:24:44+00:00"
       },
       "lineMove": {
         "spread": [
@@ -746,18 +756,18 @@
         "ml": {
           "home": [
             -900.0,
-            -700.0
+            -750.0
           ],
           "away": [
             1300.0,
-            1300.0
+            1400.0
           ],
           "draw": [
             900.0,
-            850.0
+            900.0
           ]
         },
-        "checked": "2026-12-19T14:28:54+00:00"
+        "checked": "2026-12-19T15:24:44+00:00"
       }
     },
     {
@@ -1113,19 +1123,19 @@
       "time": "6:30 PM CET",
       "gameTotal": 3.5,
       "gameTotalOverOdds": -150,
-      "gameTotalUnderOdds": 120,
+      "gameTotalUnderOdds": 115,
       "liveLine": {
         "awaySpread": 0.5,
         "homeSpread": -0.5,
         "awaySpreadOdds": -105,
-        "homeSpreadOdds": -135,
-        "awayMoneyline": 255,
-        "homeMoneyline": -130,
-        "drawMoneyline": 330,
+        "homeSpreadOdds": -130,
+        "awayMoneyline": 250,
+        "homeMoneyline": -125,
+        "drawMoneyline": 320,
         "total": 3.5,
         "overOdds": -150,
-        "underOdds": 120,
-        "at": "2026-12-19T14:28:54+00:00"
+        "underOdds": 115,
+        "at": "2026-12-19T15:24:44+00:00"
       },
       "lineMove": {
         "spread": [
@@ -1139,18 +1149,18 @@
         "ml": {
           "home": [
             110.0,
-            -130.0
+            -125.0
           ],
           "away": [
             175.0,
-            255.0
+            250.0
           ],
           "draw": [
             275.0,
-            330.0
+            320.0
           ]
         },
-        "checked": "2026-12-19T14:28:54+00:00"
+        "checked": "2026-12-19T15:24:44+00:00"
       }
     },
     {
@@ -1247,25 +1257,25 @@
       ],
       "time": "6:00 PM CET",
       "gameTotal": 2.5,
-      "gameTotalOverOdds": -135,
-      "gameTotalUnderOdds": 105,
+      "gameTotalOverOdds": -140,
+      "gameTotalUnderOdds": 110,
       "liveLine": {
-        "awaySpread": -0.5,
-        "homeSpread": 0.5,
-        "awaySpreadOdds": 140,
-        "homeSpreadOdds": -200,
-        "awayMoneyline": 150,
-        "homeMoneyline": 160,
-        "drawMoneyline": 240,
+        "awaySpread": 0.5,
+        "homeSpread": -0.5,
+        "awaySpreadOdds": -205,
+        "homeSpreadOdds": 145,
+        "awayMoneyline": 155,
+        "homeMoneyline": 155,
+        "drawMoneyline": 235,
         "total": 2.5,
-        "overOdds": -135,
-        "underOdds": 105,
-        "at": "2026-12-19T14:28:54+00:00"
+        "overOdds": -140,
+        "underOdds": 110,
+        "at": "2026-12-19T15:24:45+00:00"
       },
       "lineMove": {
         "spread": [
           0.5,
-          0.5
+          -0.5
         ],
         "total": [
           2.5,
@@ -1274,18 +1284,18 @@
         "ml": {
           "home": [
             155.0,
-            160.0
+            155.0
           ],
           "away": [
             140.0,
-            150.0
+            155.0
           ],
           "draw": [
             240.0,
-            240.0
+            235.0
           ]
         },
-        "checked": "2026-12-19T14:28:54+00:00"
+        "checked": "2026-12-19T15:24:45+00:00"
       }
     },
     {
@@ -1335,20 +1345,20 @@
       ],
       "time": "8:45 PM CET",
       "gameTotal": 2.5,
-      "gameTotalOverOdds": -145,
-      "gameTotalUnderOdds": 115,
+      "gameTotalOverOdds": -150,
+      "gameTotalUnderOdds": 120,
       "liveLine": {
         "awaySpread": 0.5,
         "homeSpread": -0.5,
-        "awaySpreadOdds": -145,
-        "homeSpreadOdds": 105,
+        "awaySpreadOdds": -140,
+        "homeSpreadOdds": 100,
         "awayMoneyline": 230,
         "homeMoneyline": 105,
         "drawMoneyline": 240,
         "total": 2.5,
-        "overOdds": -145,
-        "underOdds": 115,
-        "at": "2026-12-19T14:28:54+00:00"
+        "overOdds": -150,
+        "underOdds": 120,
+        "at": "2026-12-19T15:24:45+00:00"
       },
       "lineMove": {
         "spread": [
