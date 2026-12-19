@@ -1842,6 +1842,11 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   p<0.05 vs 12 by a sign-flip shuffle), 2026-27 42-58% (7 vs 7). The closest 25 covering 68%+ one
   way went 224-259 (same players sitting 197-245: a lean to fade them, one of a few cuts). Matched
   margin vs the real one r 0.36; on top of the spread r -0.009. Nothing added.
+  Only when 80%+ of the closest covered one way (the user's follow-up; knn/c80.py; 16 setups): 8+ of
+  the closest 10 covering one side is about a tenth of games and went 46.8-53.8% by setup on the past
+  seasons (the main one, record + share sitting on 5 prior games, 317-344; 2026-27 9-15 to 19-14);
+  9+ of 10 43.7-55.9% on 110-145 games; 5 of 5 43.9-51.4%; 20+ of the closest 25 happens 20-28
+  times in six seasons (8-11 to 18-7). Nothing added.
   "The numbers say under" (CFB, key `model_under`, 2026-12-06, the user's ask
   after the Poisson study): the first TOTALS storyline. A points-based Poisson
   model of this season's FBS scoring (`poisson_total` in cfb_storylines.py,
