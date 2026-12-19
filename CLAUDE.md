@@ -2005,6 +2005,25 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   19-21, 2nd+ straight road game 31-14, first home game back 14-10; star newly out vs anyone, first home game back 80-99.
   F .500+ on a back-to-back after a win at full strength (250-162): T's first road game 51-32 (2026-27 5-0), first home game
   back 55-36, the rest 60-61%. About 45 cells on 20-100 games; it doesn't sharpen any of them. Nothing added.
+  Underdogs that cover by 10+ after losing a major player or on a losing streak (2026-12-19, the user's ask: "neural
+  network or the best way ... combine potential ways the favorite might have underestimated them ... all the data we have";
+  scratchpad dog10/part1.py, model.py). The set: an underdog of 1+ that just lost a top-3 scorer at 15+ ppg (out, 0-2 games
+  missed so far; box score) or is on a 3+ game losing streak: 3,175 games (2018-19, 2021-22 to 2026-12-05), 724 covered by
+  10+ (22.8%; every underdog 23.1%, every team-game 21.9%), 20.3% missed by 10+, ATS 1,598-1,577, won outright 29.6%. Lost
+  a player 22.3%, top scorer newly out 22.5%, 3+ losing streak 23.2%, 5+ 21.9%, both 22.0%; by line 27.9% as a 1-3.5 dog
+  down to 15.0% at 13+ (a small dog needs less to cover by 10). 24 signs the favorite had an easy night in mind (won 4+ of
+  5, 3+ straight, last win by 10+, covered 3+ straight, road game 3+ of a trip, last road game before home, a .600+ team
+  next, just beat a .600+ team, back-to-back, 3rd in 4 nights, beat T by 10+ last meeting, .600+ vs under .400, at full
+  strength, hot shooting or a star's big night last game, T lost by 15+ / missed 3+ straight / home / rested / first game
+  back): 2 at |z|>=2 vs 1.6 by a shuffle (one is just the line: 8+ dogs 19.3%); the other, F just beat a .600+ team, 27.2%
+  vs 22.2% (halves 35% / 23%, 2026-27 2 of 22). Counting 11 of the signs set before looking: 0 signs 22.4%, 1 24.6%, 2
+  21.8%, 3 22.9%, 4 24.3%, 5 19.5%, 6+ 20.0% -- no climb. Models on all 329 saved inputs (logistic, boosted trees, a neural
+  network, a network on the cover margin; trained on the set, on every underdog or on every team-game; target a 10+ cover or
+  any cover; 40 runs): walk-forward (2022-23 to 2025-26, earlier seasons only), each model's top quarter covered by 10+
+  19.2-25.7% (base 22.6%), top tenth 17.3-28.0%, top quarter ATS 257-280 to 286-251; each past season from the other five a
+  little better (trees' top quarter 26-27%, ATS 412-355) but not walk-forward; 2026-27 (110 games, 23 big covers) top
+  quarter 7-32% on 28 games. Nothing found that picks out the big covers in advance; they look like the night's shooting
+  (the cover-by-10+ deep dive: 40.7% vs 31.3% on 3s). Nothing added.
   "The numbers say under" (CFB, key `model_under`, 2026-12-06, the user's ask
   after the Poisson study): the first TOTALS storyline. A points-based Poisson
   model of this season's FBS scoring (`poisson_total` in cfb_storylines.py,
