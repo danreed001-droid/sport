@@ -1,0 +1,357 @@
+{
+  "date": "2026-12-19",
+  "weekday": "Saturday",
+  "sport": "nfl",
+  "scored": false,
+  "autoSlate": true,
+  "generatedAt": "2026-12-19T05:18:04Z",
+  "games": [
+    {
+      "espnId": "401873125",
+      "away": "Seattle Seahawks",
+      "home": "Philadelphia Eagles",
+      "time": "5:00 PM ET",
+      "homeSpread": 11.5,
+      "awaySpread": -11.5,
+      "homeSpreadOdds": -111.0,
+      "awaySpreadOdds": -108.0,
+      "homeMoneyline": 515.0,
+      "awayMoneyline": -720.0,
+      "nflStatsFavors": "Philadelphia Eagles",
+      "nflStatsRules": [
+        {
+          "rule": 1,
+          "name": "Back a home underdog of 7+ points (fade a road favorite of 7+) (on trial)",
+          "backtest": "55.4% ATS, 148-119 (2010-2025 without 2020); 2010-19 79-78, 2021-25 69-41 -- failed the seasons before it was found in the 2026-12-06 audit (on trial)",
+          "detail": "Backing Philadelphia Eagles: a 11.5-point home underdog (7+) -- home dogs this big covered 62.7% ATS in 2021-2025 but only 79-78 in 2010-2019 (on trial)."
+        }
+      ],
+      "nflStatsCheck": "Rule 1: Backing Philadelphia Eagles: a 11.5-point home underdog (7+) -- home dogs this big covered 62.7% ATS in 2021-2025 but only 79-78 in 2010-2019 (on trial).",
+      "storylines": [
+        {
+          "weight": 1,
+          "live": "0-0",
+          "key": "shutout",
+          "name": "Shut out last week",
+          "team": "Philadelphia Eagles",
+          "says": "back",
+          "fact": "Philadelphia Eagles was shut out 0-27 by Indianapolis Colts last game.",
+          "record": "44-29",
+          "pct": 60.3,
+          "leans": "Philadelphia Eagles",
+          "leanPct": 60.3,
+          "against": false,
+          "unit": "ATS"
+        },
+        {
+          "weight": 1,
+          "live": "3-0",
+          "key": "spoiler",
+          "name": "Playing spoiler at home",
+          "team": "Philadelphia Eagles",
+          "says": "back",
+          "fact": "Week 15: Philadelphia Eagles (4-9) hosts Seattle Seahawks (8-5).",
+          "record": "39-45",
+          "pct": 46.4,
+          "leans": "Seattle Seahawks",
+          "leanPct": 53.6,
+          "against": true,
+          "unit": "ATS"
+        },
+        {
+          "weight": 1,
+          "live": "10-9",
+          "key": "cross_country",
+          "name": "Cross-country trip",
+          "team": "Seattle Seahawks",
+          "says": "fade",
+          "fact": "Seattle Seahawks travels about 2,370 miles to play the Philadelphia Eagles.",
+          "record": "183-209",
+          "pct": 46.7,
+          "leans": "Seattle Seahawks",
+          "leanPct": 53.3,
+          "against": true,
+          "unit": "ATS"
+        },
+        {
+          "weight": 1,
+          "live": "7-13",
+          "key": "beat_refs",
+          "name": "Beat the refs too",
+          "team": "Seattle Seahawks",
+          "says": "back",
+          "fact": "Seattle Seahawks beat New York Giants 38-10 last game despite 10 penalties for 93 yards to their 8 for 36.",
+          "record": "125-96",
+          "pct": 56.6,
+          "leans": "Seattle Seahawks",
+          "leanPct": 56.6,
+          "against": false,
+          "unit": "ATS"
+        }
+      ],
+      "injuries": {
+        "away": {
+          "4567222": "out",
+          "3115312": "questionable",
+          "16802": "out",
+          "4247808": "out",
+          "4426385": "questionable"
+        },
+        "home": {
+          "4428992": "out",
+          "4245185": "out",
+          "4715355": "out",
+          "4689651": "questionable",
+          "3121023": "out"
+        }
+      },
+      "starterOut": {
+        "checked": "2026-12-19T05:18:54+00:00",
+        "line": {
+          "open": -1.5,
+          "now": 11.5
+        },
+        "away": [
+          {
+            "player": "Zach Charbonnet",
+            "pos": "RB",
+            "status": "Questionable",
+            "out": false,
+            "lastGame": true,
+            "missed": 0,
+            "avg": [
+              6,
+              16.3,
+              71.3,
+              1.8,
+              10.8
+            ],
+            "gainers": [
+              {
+                "player": "George Holani",
+                "pos": "RB",
+                "with": [
+                  1,
+                  1.0,
+                  9.0,
+                  0.0,
+                  0.0
+                ],
+                "without": [
+                  7,
+                  5.1,
+                  15.4,
+                  1.7,
+                  12.6
+                ]
+              },
+              {
+                "player": "Emanuel Wilson",
+                "pos": "RB",
+                "with": [
+                  2,
+                  12.0,
+                  79.5,
+                  0.5,
+                  7.5
+                ],
+                "without": [
+                  7,
+                  15.9,
+                  57.6,
+                  0.9,
+                  9.3
+                ]
+              },
+              {
+                "player": "Velus Jones Jr.",
+                "pos": "RB",
+                "with": [
+                  2,
+                  1.0,
+                  -0.5,
+                  0.5,
+                  4.0
+                ],
+                "without": [
+                  2,
+                  4.5,
+                  14.0,
+                  0.5,
+                  -0.5
+                ]
+              }
+            ]
+          }
+        ],
+        "home": [
+          {
+            "player": "Dallas Goedert",
+            "pos": "TE",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 2,
+            "avg": [
+              9,
+              5.0,
+              3.7,
+              39.4,
+              0.2
+            ],
+            "gainers": [
+              {
+                "player": "Zach Ertz",
+                "pos": "TE",
+                "with": [
+                  1,
+                  2.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "without": [
+                  3,
+                  4.0,
+                  2.7,
+                  17.3,
+                  0.0
+                ]
+              },
+              {
+                "player": "Eli Stowers",
+                "pos": "TE",
+                "with": [
+                  3,
+                  1.7,
+                  1.0,
+                  17.7,
+                  0.0
+                ],
+                "without": [
+                  2,
+                  3.0,
+                  1.5,
+                  8.5,
+                  0.0
+                ]
+              },
+              {
+                "player": "Grant Calcaterra",
+                "pos": "TE",
+                "with": [
+                  1,
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "without": [
+                  1,
+                  1.0,
+                  1.0,
+                  6.0,
+                  0.0
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "liveLine": {
+        "awaySpread": -11.5,
+        "homeSpread": 11.5,
+        "awaySpreadOdds": -108,
+        "homeSpreadOdds": -111,
+        "awayMoneyline": -720,
+        "homeMoneyline": 515,
+        "total": 38.5,
+        "overOdds": -116,
+        "underOdds": -103,
+        "at": "2026-12-19T05:18:55+00:00"
+      },
+      "lineMove": {
+        "spread": [
+          -1.5,
+          11.5
+        ],
+        "total": [
+          43.5,
+          38.5
+        ],
+        "ml": {
+          "home": [
+            -115.0,
+            515.0
+          ],
+          "away": [
+            -105.0,
+            -720.0
+          ]
+        },
+        "checked": "2026-12-19T05:18:55+00:00"
+      }
+    },
+    {
+      "espnId": "401873126",
+      "away": "Chicago Bears",
+      "home": "Buffalo Bills",
+      "time": "8:20 PM ET",
+      "homeSpread": -3.0,
+      "awaySpread": 3.0,
+      "homeSpreadOdds": -115.0,
+      "awaySpreadOdds": -104.0,
+      "homeMoneyline": -173.0,
+      "awayMoneyline": 145.0,
+      "injuries": {
+        "away": {
+          "4239094": "injured reserve",
+          "3916577": "out",
+          "4432595": "out",
+          "5150662": "injured reserve",
+          "4429067": "out"
+        },
+        "home": {
+          "4688552": "out",
+          "4362506": "questionable",
+          "4242433": "injured reserve",
+          "4401823": "injured reserve",
+          "4606712": "injured reserve"
+        }
+      },
+      "liveLine": {
+        "awaySpread": 3,
+        "homeSpread": -3,
+        "awaySpreadOdds": -104,
+        "homeSpreadOdds": -115,
+        "awayMoneyline": 145,
+        "homeMoneyline": -173,
+        "total": 56.5,
+        "overOdds": -113,
+        "underOdds": -106,
+        "at": "2026-12-19T05:18:55+00:00"
+      },
+      "lineMove": {
+        "spread": [
+          -3.5,
+          -3.0
+        ],
+        "total": [
+          51.5,
+          56.5
+        ],
+        "ml": {
+          "home": [
+            -185.0,
+            -173.0
+          ],
+          "away": [
+            154.0,
+            145.0
+          ]
+        },
+        "checked": "2026-12-19T05:18:55+00:00"
+      }
+    }
+  ]
+}
