@@ -2,7 +2,7 @@
   "date": "2026-12-18",
   "weekday": "Friday",
   "sport": "ncaab",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-18T16:27:27Z",
   "games": [
     {
@@ -82,16 +82,7 @@
         "Adj efficiency: Southern Indiana 93.1 OffEff/106.3 DefEff (TeamRankings proxy, rank 309/210 of 365 \u2014 KenPom row not available for this low-major) vs Vanderbilt 123.6 AdjOE/90.3 AdjDE (KenPom rank 9/5 of 364) \u2014 offense pct gap 82.4",
         "No injuries reported for either team"
       ],
-      "time": "5:00 PM ET",
-      "final": true,
-      "gradedFields": [
-        "altCover",
-        "altSpreadReturn",
-        "awayScore",
-        "homeScore",
-        "pickCover",
-        "pickSpreadReturn"
-      ]
+      "time": "5:00 PM ET"
     },
     {
       "altCategoryTally": "0-3",
@@ -226,12 +217,7 @@
           "result": "hit"
         }
       ],
-      "time": "5:30 PM ET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "time": "5:30 PM ET"
     },
     {
       "altCategoryTally": "0-3",
@@ -316,12 +302,7 @@
         "Adj efficiency: Grand Canyon 113.7 AdjOE/96.9 AdjDE (KenPom rank 82/27 of 364) vs Florida 127.1 AdjOE/97.7 AdjDE (KenPom rank 2/38) \u2014 offense pct gap 22.0, below 30 screen threshold",
         "Neutral-site 'Jacksonville Hoops Showdown' at VyStar Veterans Memorial Arena \u2014 effectively a short trip/home-area game for Florida; no injuries reported for either team"
       ],
-      "time": "6:00 PM ET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "time": "6:00 PM ET"
     },
     {
       "altCategoryTally": "2-4",
@@ -346,7 +327,7 @@
       "awayMoneyline": 302,
       "awayPDpg": 17.4,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 74.0,
       "awaySpread": 7.5,
       "awaySpreadOdds": 104,
       "confidence": "skip",
@@ -358,7 +339,7 @@
       "homeMoneyline": -302,
       "homePDpg": 19.9,
       "homeRank": 5,
-      "homeScore": null,
+      "homeScore": 113.0,
       "homeSpread": -7.5,
       "homeSpreadOdds": -104,
       "lineMove": {
@@ -420,7 +401,8 @@
           "leans": "High Point Panthers",
           "leanPct": 53.4,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         },
         {
           "weight": 0.5,
@@ -435,7 +417,8 @@
           "leans": "LSU Tigers",
           "leanPct": 52.6,
           "against": true,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -450,10 +433,12 @@
           "leans": "LSU Tigers",
           "leanPct": 53.0,
           "against": true,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         }
       ],
       "time": "8:00 PM ET"
     }
-  ]
+  ],
+  "scoredAt": "2026-12-19T03:27:44.081234+00:00"
 }

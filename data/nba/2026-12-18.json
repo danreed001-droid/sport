@@ -766,7 +766,7 @@
       "awayMoneyline": -106,
       "awayNetRtg": -0.5,
       "awayPDpg": -0.5,
-      "awayScore": null,
+      "awayScore": 112.0,
       "awaySpread": 1.5,
       "awaySpreadOdds": -110,
       "confidence": "skip",
@@ -778,7 +778,7 @@
       "homeMoneyline": -112,
       "homeNetRtg": 0.3,
       "homePDpg": 0.3,
-      "homeScore": null,
+      "homeScore": 115.0,
       "homeSpread": -1.5,
       "homeSpreadOdds": -109,
       "injuries": {
@@ -1104,17 +1104,18 @@
       "storylines": [
         {
           "weight": 1,
-          "live": "9-9",
+          "live": "11-9",
           "key": "friday",
           "name": "Friday night lights",
           "team": "Golden State Warriors",
           "says": "fade",
           "fact": "Golden State Warriors is a -2.5 road favorite on a Friday.",
-          "record": "208-246",
-          "pct": 45.8,
+          "record": "210-246",
+          "pct": 46.1,
           "leans": "Golden State Warriors",
-          "leanPct": 54.2,
-          "against": true
+          "leanPct": 53.9,
+          "against": true,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -1128,7 +1129,8 @@
           "pct": 38.3,
           "leans": "Toronto Raptors",
           "leanPct": 61.7,
-          "against": true
+          "against": true,
+          "result": "miss"
         },
         {
           "weight": 0,
@@ -1148,7 +1150,8 @@
           "roi": 20.1,
           "leans": null,
           "leanPct": null,
-          "against": false
+          "against": false,
+          "result": "miss"
         }
       ],
       "time": "7:00 PM ET",
@@ -1162,13 +1165,26 @@
           "detail": "Backing Toronto Raptors: lost its last game (93-106 vs San Antonio Spurs), and Golden State Warriors' top scorer Stephen Curry (29.4 a game) is back tonight after missing 1 game -- 61.1% ATS, 240-153 (2018-19 and 2021-22 to 2025-26, who actually played); unseen 2018-19 + 2021-22: 73-44; 2024-now 78-52; every season positive; after the backed team's win 212-227 (left out)."
         }
       ],
-      "statsCheck": "Rule 72: Backing Toronto Raptors: lost its last game (93-106 vs San Antonio Spurs), and Golden State Warriors' top scorer Stephen Curry (29.4 a game) is back tonight after missing 1 game -- 61.1% ATS, 240-153 (2018-19 and 2021-22 to 2025-26, who actually played); unseen 2018-19 + 2021-22: 73-44; 2024-now 78-52; every season positive; after the backed team's win 212-227 (left out)."
+      "statsCheck": "Rule 72: Backing Toronto Raptors: lost its last game (93-106 vs San Antonio Spurs), and Golden State Warriors' top scorer Stephen Curry (29.4 a game) is back tonight after missing 1 game -- 61.1% ATS, 240-153 (2018-19 and 2021-22 to 2025-26, who actually played); unseen 2018-19 + 2021-22: 73-44; 2024-now 78-52; every season positive; after the backed team's win 212-227 (left out).",
+      "statsCorrect": true,
+      "statsReturn": 124.0,
+      "statsCover": true,
+      "statsSpreadReturn": 96.15,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "statsCorrect",
+        "statsCover",
+        "statsReturn",
+        "statsSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "0-7",
       "altConfidence": "strong",
       "altCorrect": null,
-      "altCover": null,
+      "altCover": true,
       "altPick": "Boston Celtics",
       "altReasons": [
         "Scoring margin: Boston +9.3 PD/g vs Utah -6.4 \u2014 favors Boston Celtics",
@@ -1182,13 +1198,13 @@
         "Matchup splits: Boston is a high-volume, high-accuracy 3-point shooting team (43.3 attempts/game, 2nd in the NBA at 37.2%) facing a Utah defense that ranks just 18th in defensive rating (115.2) \u2014 favors Boston Celtics"
       ],
       "altReturn": null,
-      "altSpreadReturn": null,
+      "altSpreadReturn": 94.34,
       "auditNote": "Boston isn't fully healthy (Pritchard Out, Scheierman day-to-day) and Utah is missing Peterson and Green, not Jackson Jr.; PD/g corrected to +9.3; tally 0-6 becomes 0-7, picks unchanged.",
       "away": "Utah Jazz",
       "awayMoneyline": 477,
       "awayNetRtg": -6.3,
       "awayPDpg": -6.4,
-      "awayScore": null,
+      "awayScore": 129.0,
       "awaySpread": 12.5,
       "awaySpreadOdds": -114,
       "confidence": "solid",
@@ -1200,7 +1216,7 @@
       "homeMoneyline": -650,
       "homeNetRtg": 9.7,
       "homePDpg": 9.3,
-      "homeScore": null,
+      "homeScore": 144.0,
       "homeSpread": -12.5,
       "homeSpreadOdds": -106,
       "injuries": {
@@ -1252,9 +1268,9 @@
       },
       "netRtgGap": 82.76,
       "pick": "Boston Celtics",
-      "pickCover": null,
+      "pickCover": true,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": 94.34,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -1382,7 +1398,8 @@
           "pct": 53.1,
           "leans": "Utah Jazz",
           "leanPct": 53.1,
-          "against": false
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -1396,7 +1413,8 @@
           "pct": 57.6,
           "leans": "Utah Jazz",
           "leanPct": 57.6,
-          "against": false
+          "against": false,
+          "result": "miss"
         }
       ],
       "time": "7:30 PM ET",
@@ -1410,6 +1428,25 @@
           "name": "Over when the home team's last game, 2-3 days ago, went over its total by 10+ and the road team allowed 130+ in its last game (on trial)",
           "backtest": "64.9% overs, 120-65 (2018-19 and 2021-22 to 2025-26), home team on 1-2 days off (audit 2026-12-06: 19-18 on a back-to-back and 3-7 with 3+ days off, now left out); unseen 2018-19 + 2021-22: 21-14; 2024-25 to 2026-27 so far 54-27"
         }
+      ],
+      "statsCorrect": null,
+      "statsReturn": null,
+      "statsCover": false,
+      "statsSpreadReturn": -100.0,
+      "totalsCorrect": true,
+      "totalsReturn": 90.91,
+      "final": true,
+      "gradedFields": [
+        "altCover",
+        "altSpreadReturn",
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn",
+        "statsCover",
+        "statsSpreadReturn",
+        "totalsCorrect",
+        "totalsReturn"
       ]
     },
     {
@@ -1436,7 +1473,7 @@
       "awayMoneyline": -180,
       "awayNetRtg": -0.1,
       "awayPDpg": -0.2,
-      "awayScore": null,
+      "awayScore": 101.0,
       "awaySpread": -4.5,
       "awaySpreadOdds": -112,
       "confidence": "skip",
@@ -1448,7 +1485,7 @@
       "homeMoneyline": 150,
       "homeNetRtg": -5.6,
       "homePDpg": -5.5,
-      "homeScore": null,
+      "homeScore": 97.0,
       "homeSpread": 4.5,
       "homeSpreadOdds": -108,
       "injuries": {
@@ -1750,17 +1787,18 @@
       "storylines": [
         {
           "weight": 1,
-          "live": "9-9",
+          "live": "11-9",
           "key": "friday",
           "name": "Friday night lights",
           "team": "Orlando Magic",
           "says": "fade",
           "fact": "Orlando Magic is a -3.5 road favorite on a Friday.",
-          "record": "208-246",
-          "pct": 45.8,
+          "record": "210-246",
+          "pct": 46.1,
           "leans": "Orlando Magic",
-          "leanPct": 54.2,
-          "against": true
+          "leanPct": 53.9,
+          "against": true,
+          "result": "miss"
         }
       ],
       "time": "7:30 PM ET",
@@ -1786,6 +1824,15 @@
           "name": "Poisson model 6+ points off the opening total, not when both teams have 2+ days off: bet its side, locked at the line when it first shows (on trial, below the 61% bar)",
           "backtest": "57.0% at the opening total, overs and unders, 346-261 (2023-24 to 2025-26, ESPN openers), both teams on 2+ days off left out (audit 2026-12-06: 13-26 there, losing every season); 2023-24 154-124, 2024-25 98-71, 2025-26 94-66; at the close about 50%"
         }
+      ],
+      "totalsCorrect": false,
+      "totalsReturn": -100.0,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "totalsCorrect",
+        "totalsReturn"
       ]
     },
     {
@@ -1812,11 +1859,11 @@
       "awayMoneyline": -107,
       "awayNetRtg": -2.3,
       "awayPDpg": -2.3,
-      "awayScore": null,
+      "awayScore": 109.0,
       "awaySpread": 1.5,
       "awaySpreadOdds": -115,
       "confidence": "lean",
-      "correct": null,
+      "correct": true,
       "gameTotal": 223.5,
       "gameTotalOverOdds": -107,
       "gameTotalUnderOdds": -113,
@@ -1824,7 +1871,7 @@
       "homeMoneyline": -111,
       "homeNetRtg": 3.9,
       "homePDpg": 3.8,
-      "homeScore": null,
+      "homeScore": 118.0,
       "homeSpread": -1.5,
       "homeSpreadOdds": -105,
       "injuries": {
@@ -1878,9 +1925,9 @@
       },
       "netRtgGap": 48.28,
       "pick": "Detroit Pistons",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": true,
+      "pickReturn": 90.09,
+      "pickSpreadReturn": 95.24,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -2000,18 +2047,36 @@
       "storylines": [
         {
           "weight": 1,
-          "live": "9-9",
+          "live": "11-9",
           "key": "friday",
           "name": "Friday night lights",
           "team": "Cleveland Cavaliers",
           "says": "fade",
           "fact": "Cleveland Cavaliers is a -1.5 road favorite on a Friday.",
-          "record": "208-246",
-          "pct": 45.8,
+          "record": "210-246",
+          "pct": 46.1,
           "leans": "Cleveland Cavaliers",
-          "leanPct": 54.2,
-          "against": true
+          "leanPct": 53.9,
+          "against": true,
+          "result": "hit"
         }
+      ],
+      "statsCorrect": true,
+      "statsReturn": 93.46,
+      "statsCover": true,
+      "statsSpreadReturn": 84.75,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickCover",
+        "pickReturn",
+        "pickSpreadReturn",
+        "statsCorrect",
+        "statsCover",
+        "statsReturn",
+        "statsSpreadReturn"
       ]
     },
     {
@@ -2207,8 +2272,8 @@
     {
       "altCategoryTally": "6-0",
       "altConfidence": "strong",
-      "altCorrect": null,
-      "altCover": null,
+      "altCorrect": true,
+      "altCover": true,
       "altPick": "Houston Rockets",
       "altReasons": [
         "Scoring margin: Houston +8.3 PD/g vs Memphis +7.3 \u2014 favors Houston Rockets",
@@ -2221,14 +2286,14 @@
         "Market: Home spread has been flat (4.5 at open and now), 31% of tickets on the home side, no reverse line movement confirmed \u2014 neutral",
         "Matchup splits: Memphis is missing two of its top-4 scorers (Jerome and Boozer, ~38.5 combined ppg) facing a healthy, high-powered Houston offense (118.0 PPG led by Sengun and Durant) \u2014 favors Houston Rockets"
       ],
-      "altReturn": null,
-      "altSpreadReturn": null,
+      "altReturn": 50.0,
+      "altSpreadReturn": 96.15,
       "auditNote": "Injury text corrected to ESPN (Memphis 3 Out + 2 day-to-day; Houston only Adams day-to-day, VanVleet not listed); picks unchanged.",
       "away": "Houston Rockets",
       "awayMoneyline": -200,
       "awayNetRtg": 8.6,
       "awayPDpg": 8.3,
-      "awayScore": null,
+      "awayScore": 131.0,
       "awaySpread": -4.5,
       "awaySpreadOdds": -104,
       "confidence": "skip",
@@ -2240,7 +2305,7 @@
       "homeMoneyline": 164,
       "homeNetRtg": 7.4,
       "homePDpg": 7.3,
-      "homeScore": null,
+      "homeScore": 104.0,
       "homeSpread": 4.5,
       "homeSpreadOdds": -116,
       "injuries": {
@@ -2493,25 +2558,36 @@
           "pct": 53.0,
           "leans": "Memphis Grizzlies",
           "leanPct": 53.0,
-          "against": false
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 1,
-          "live": "9-9",
+          "live": "11-9",
           "key": "friday",
           "name": "Friday night lights",
           "team": "Houston Rockets",
           "says": "fade",
           "fact": "Houston Rockets is a -5.5 road favorite on a Friday.",
-          "record": "208-246",
-          "pct": 45.8,
+          "record": "210-246",
+          "pct": 46.1,
           "leans": "Houston Rockets",
-          "leanPct": 54.2,
-          "against": true
+          "leanPct": 53.9,
+          "against": true,
+          "result": "miss"
         }
       ],
       "time": "8:00 PM ET",
-      "totalsLine": 222.5
+      "totalsLine": 222.5,
+      "final": true,
+      "gradedFields": [
+        "altCorrect",
+        "altCover",
+        "altReturn",
+        "altSpreadReturn",
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "5-1",
@@ -2962,16 +3038,16 @@
       "storylines": [
         {
           "weight": 1,
-          "live": "9-9",
+          "live": "11-9",
           "key": "friday",
           "name": "Friday night lights",
           "team": "Phoenix Suns",
           "says": "fade",
           "fact": "Phoenix Suns is a -7.5 road favorite on a Friday.",
-          "record": "208-246",
-          "pct": 45.8,
+          "record": "210-246",
+          "pct": 46.1,
           "leans": "Phoenix Suns",
-          "leanPct": 54.2,
+          "leanPct": 53.9,
           "against": true
         },
         {
@@ -3284,13 +3360,13 @@
         },
         {
           "weight": 1,
-          "live": "15-16",
+          "live": "16-16",
           "key": "close_call",
           "name": "Close call",
           "team": "Los Angeles Lakers",
           "says": "fade",
           "fact": "Los Angeles Lakers beat Minnesota Timberwolves 121-118 last time out.",
-          "record": "424-360",
+          "record": "425-360",
           "pct": 54.1,
           "leans": "Minnesota Timberwolves",
           "leanPct": 54.1,
@@ -3828,16 +3904,16 @@
         },
         {
           "weight": 1,
-          "live": "27-39",
+          "live": "28-39",
           "key": "lockdown",
           "name": "Lockdown at home",
           "team": "San Antonio Spurs",
           "says": "back",
           "fact": "San Antonio Spurs held Toronto Raptors to 93 and Cleveland Cavaliers to 113, 9.7 under the league's 112.7 a game, and is at home.",
-          "record": "818-710",
-          "pct": 53.5,
+          "record": "819-710",
+          "pct": 53.6,
           "leans": "San Antonio Spurs",
-          "leanPct": 53.5,
+          "leanPct": 53.6,
           "against": false
         },
         {
