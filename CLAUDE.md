@@ -1876,6 +1876,17 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   not in the past seasons). Closest 5: average cover margin 5+ 48.9-50.2% past, 10+ 46.6-52.4% (2026-27 9-12
   to 14-23); 3+ of the 5 covering by 10+ one way 47.9-51.3% (2026-27 18-20 to 21-17); 4+ of 5 covering at all
   47.0-50.6%, 5 of 5 43.3-52.2%. Nothing added.
+  Margins must match, in order (the user's follow-up: "-20 -10 -5 ... I'd take -18 -8 -3", then "the order is
+  important, for all criteria"; knn/mgmatch.py, strict.py): a past game counts only when every one of both
+  teams' last k margins is within T points, game for game. Six seasons can't supply it: last 2 within 3
+  points 189 of 2026-27's 274 games have a match (majority of matches 90-71; past seasons 50.0%), last 3
+  within 3 only 10 games (2-7), within 5 96 (28-48; past 50.3%), last 4 within 5 6 games, last 5 within 5
+  none. Adding the other criteria game for game (same home/road order, same back-to-backs, same number of top-3
+  scorers sitting, covered / missed, then tonight's back-to-back, who sits, spread within 3, record within
+  .150): last 2 within 5 -> 244 / 122 / 50 / 8 / 1 / 0 games (51-49, 27-18, 8-0, 1-0; the same steps on past
+  seasons 48.2%, 48.2%, 39-38); last 3 within 5 -> 96 / 3 / 1 / 0. Each team matched on its own to past teams
+  in the same seat (3+ each, pick the team whose matches covered more): last 2 within 3 135-125, + home/road
+  103-139, + back-to-backs 84-109, + sitting 28-29; last 3 within 5 126-117, 64-68, 18-33. Nothing added.
   "The numbers say under" (CFB, key `model_under`, 2026-12-06, the user's ask
   after the Poisson study): the first TOTALS storyline. A points-based Poisson
   model of this season's FBS scoring (`poisson_total` in cfb_storylines.py,
