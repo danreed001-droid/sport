@@ -125,7 +125,7 @@
       "awayMoneyline": -290,
       "awayPDpg": 19.8,
       "awayRank": 22,
-      "awayScore": null,
+      "awayScore": 83.0,
       "awaySpread": -6.5,
       "awaySpreadOdds": -114,
       "confidence": "skip",
@@ -137,7 +137,7 @@
       "homeMoneyline": 234,
       "homePDpg": 16,
       "homeRank": null,
-      "homeScore": null,
+      "homeScore": 69.0,
       "homeSpread": 6.5,
       "homeSpreadOdds": -106,
       "lineMove": {
@@ -199,10 +199,16 @@
           "says": "back",
           "team": "West Virginia Mountaineers",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         }
       ],
-      "time": "3:45 PM ET"
+      "time": "3:45 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "0-4",
@@ -494,7 +500,7 @@
       "awaySpreadOdds": 102,
       "confidence": "skip",
       "correct": null,
-      "gameTotal": 158.5,
+      "gameTotal": 157.5,
       "gameTotalOverOdds": -110,
       "gameTotalUnderOdds": -110,
       "home": "Arizona Wildcats",
@@ -505,37 +511,37 @@
       "homeSpread": -6.5,
       "homeSpreadOdds": -102,
       "lineMove": {
-        "checked": "2026-12-19T15:24:44+00:00",
-        "ml": {
-          "away": [
-            321.0,
-            245.0
-          ],
-          "home": [
-            -408.0,
-            -305.0
-          ]
-        },
         "spread": [
           -8.5,
           -6.5
         ],
         "total": [
           159.5,
-          158.5
-        ]
+          157.5
+        ],
+        "ml": {
+          "home": [
+            -408.0,
+            -277.0
+          ],
+          "away": [
+            321.0,
+            224.0
+          ]
+        },
+        "checked": "2026-12-19T23:20:05+00:00"
       },
       "liveLine": {
         "awaySpread": 6.5,
         "homeSpread": -6.5,
-        "awaySpreadOdds": -107,
-        "homeSpreadOdds": -112,
-        "awayMoneyline": 245,
-        "homeMoneyline": -305,
-        "total": 158.5,
+        "awaySpreadOdds": -117,
+        "homeSpreadOdds": -104,
+        "awayMoneyline": 224,
+        "homeMoneyline": -277,
+        "total": 157.5,
         "overOdds": -110,
         "underOdds": -110,
-        "at": "2026-12-19T22:25:03+00:00"
+        "at": "2026-12-19T23:20:05+00:00"
       },
       "offGap": 6.32,
       "pick": null,
@@ -580,8 +586,8 @@
       "confidence": "skip",
       "correct": null,
       "gameTotal": 144.5,
-      "gameTotalOverOdds": -106,
-      "gameTotalUnderOdds": -114,
+      "gameTotalOverOdds": -109,
+      "gameTotalUnderOdds": -111,
       "home": "Ole Miss Rebels",
       "homeMoneyline": -280,
       "homePDpg": 22.8,
@@ -590,17 +596,6 @@
       "homeSpread": -6.5,
       "homeSpreadOdds": -109,
       "lineMove": {
-        "checked": "2026-12-19T15:24:44+00:00",
-        "ml": {
-          "away": [
-            194.0,
-            219.0
-          ],
-          "home": [
-            -238.0,
-            -270.0
-          ]
-        },
         "spread": [
           -4.5,
           -5.5
@@ -608,19 +603,30 @@
         "total": [
           147.5,
           144.5
-        ]
+        ],
+        "ml": {
+          "home": [
+            -238.0,
+            -260.0
+          ],
+          "away": [
+            194.0,
+            211.0
+          ]
+        },
+        "checked": "2026-12-19T23:20:05+00:00"
       },
       "liveLine": {
-        "at": "2026-12-19T16:19:58+00:00",
-        "awayMoneyline": 219,
         "awaySpread": 5.5,
-        "awaySpreadOdds": -108,
-        "homeMoneyline": -270,
         "homeSpread": -5.5,
+        "awaySpreadOdds": -108,
         "homeSpreadOdds": -112,
-        "overOdds": -106,
+        "awayMoneyline": 211,
+        "homeMoneyline": -260,
         "total": 144.5,
-        "underOdds": -114
+        "overOdds": -109,
+        "underOdds": -111,
+        "at": "2026-12-19T23:20:05+00:00"
       },
       "offGap": 14.02,
       "pick": null,
@@ -827,7 +833,7 @@
       "lineMove": {
         "spread": [
           13.5,
-          12.5
+          11.5
         ],
         "total": [
           155.5,
@@ -843,19 +849,19 @@
             -770.0
           ]
         },
-        "checked": "2026-12-19T22:25:03+00:00"
+        "checked": "2026-12-19T23:20:06+00:00"
       },
       "liveLine": {
-        "awaySpread": -12.5,
-        "homeSpread": 12.5,
-        "awaySpreadOdds": -102,
-        "homeSpreadOdds": -118,
+        "awaySpread": -11.5,
+        "homeSpread": 11.5,
+        "awaySpreadOdds": -113,
+        "homeSpreadOdds": -107,
         "awayMoneyline": -770,
         "homeMoneyline": 563,
         "total": 154.5,
         "overOdds": -113,
         "underOdds": -107,
-        "at": "2026-12-19T22:25:03+00:00"
+        "at": "2026-12-19T23:20:06+00:00"
       },
       "offGap": 32.42,
       "pick": "Utah State Aggies",
