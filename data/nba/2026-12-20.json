@@ -41,7 +41,7 @@
       "awayMoneyline": 125,
       "awayNetRtg": -6.6,
       "awayPDpg": -6.5,
-      "awayScore": null,
+      "awayScore": 102.0,
       "awaySpread": 3.5,
       "awaySpreadOdds": -118,
       "confidence": "skip",
@@ -53,7 +53,7 @@
       "homeMoneyline": -148,
       "homeNetRtg": -5.6,
       "homePDpg": -5.41,
-      "homeScore": null,
+      "homeScore": 105.0,
       "homeSpread": -3.5,
       "homeSpreadOdds": -103,
       "injuries": {
@@ -237,11 +237,17 @@
           "record": "425-361",
           "says": "fade",
           "team": "Washington Wizards",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         }
       ],
       "time": "3:00 PM ET",
-      "totalsLine": 223.5
+      "totalsLine": 223.5,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "4-1",
@@ -267,11 +273,11 @@
       "awayMoneyline": -303,
       "awayNetRtg": 9.3,
       "awayPDpg": 8.96,
-      "awayScore": null,
+      "awayScore": 106.0,
       "awaySpread": -8.5,
       "awaySpreadOdds": -105,
       "confidence": "solid",
-      "correct": null,
+      "correct": false,
       "gameTotal": 223.5,
       "gameTotalOverOdds": -110,
       "gameTotalUnderOdds": -110,
@@ -279,7 +285,7 @@
       "homeMoneyline": 246,
       "homeNetRtg": 0.4,
       "homePDpg": 0.33,
-      "homeScore": null,
+      "homeScore": 108.0,
       "homeSpread": 8.5,
       "homeSpreadOdds": -115,
       "injuries": {
@@ -333,9 +339,9 @@
       },
       "netRtgGap": 37.93,
       "pick": "Houston Rockets",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": false,
+      "pickReturn": -100.0,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -494,7 +500,8 @@
           "record": "425-361",
           "says": "fade",
           "team": "Toronto Raptors",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         },
         {
           "against": false,
@@ -508,7 +515,8 @@
           "record": "270-240",
           "says": "fade",
           "team": "Houston Rockets",
-          "weight": 0.5
+          "weight": 0.5,
+          "result": "hit"
         }
       ],
       "time": "3:30 PM ET",
@@ -528,6 +536,27 @@
           "name": "Poisson model 6+ points off the opening total, not when both teams have 2+ days off: bet its side, locked at the line when it first shows (on trial, below the 61% bar)",
           "backtest": "57.0% at the opening total, overs and unders, 346-261 (2023-24 to 2025-26, ESPN openers), both teams on 2+ days off left out (audit 2026-12-06: 13-26 there, losing every season); 2023-24 154-124, 2024-25 98-71, 2025-26 94-66; at the close about 50%"
         }
+      ],
+      "statsCorrect": false,
+      "statsReturn": -100.0,
+      "statsCover": false,
+      "statsSpreadReturn": -100.0,
+      "totalsCorrect": false,
+      "totalsReturn": -100.0,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickCover",
+        "pickReturn",
+        "pickSpreadReturn",
+        "statsCorrect",
+        "statsCover",
+        "statsReturn",
+        "statsSpreadReturn",
+        "totalsCorrect",
+        "totalsReturn"
       ]
     },
     {
@@ -554,11 +583,11 @@
       "awayMoneyline": 160,
       "awayNetRtg": -1.2,
       "awayPDpg": -1.22,
-      "awayScore": null,
+      "awayScore": 105.0,
       "awaySpread": 5.5,
       "awaySpreadOdds": -118,
       "confidence": "solid",
-      "correct": null,
+      "correct": false,
       "gameTotal": 220.5,
       "gameTotalOverOdds": -112,
       "gameTotalUnderOdds": -108,
@@ -566,7 +595,7 @@
       "homeMoneyline": -191,
       "homeNetRtg": 6.2,
       "homePDpg": 6.07,
-      "homeScore": null,
+      "homeScore": 96.0,
       "homeSpread": -5.5,
       "homeSpreadOdds": -102,
       "injuries": {
@@ -624,9 +653,9 @@
       },
       "netRtgGap": 51.72,
       "pick": "Memphis Grizzlies",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": false,
+      "pickReturn": -100.0,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -956,7 +985,24 @@
       ],
       "statsSpread": -5.5,
       "time": "4:00 PM ET",
-      "totalsLine": 220.5
+      "totalsLine": 220.5,
+      "statsCorrect": true,
+      "statsReturn": 160.0,
+      "statsCover": true,
+      "statsSpreadReturn": 88.5,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickCover",
+        "pickReturn",
+        "pickSpreadReturn",
+        "statsCorrect",
+        "statsCover",
+        "statsReturn",
+        "statsSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "0-4",
@@ -2156,7 +2202,7 @@
       "skipReason": "netrtg-gap",
       "skipped": true,
       "starterOut": {
-        "checked": "2026-12-20T23:25:59+00:00",
+        "checked": "2026-12-20T23:31:26+00:00",
         "line": {
           "open": -6.5,
           "now": -9.5
@@ -2398,9 +2444,9 @@
       "awaySpreadOdds": -113,
       "confidence": "solid",
       "correct": null,
-      "gameTotal": 231.5,
-      "gameTotalOverOdds": -111,
-      "gameTotalUnderOdds": -109,
+      "gameTotal": 230.5,
+      "gameTotalOverOdds": -113,
+      "gameTotalUnderOdds": -107,
       "home": "Milwaukee Bucks",
       "homeMoneyline": 157,
       "homeNetRtg": -10.6,
@@ -2430,16 +2476,16 @@
         ],
         "total": [
           230.5,
-          231.5
+          230.5
         ],
         "ml": {
           "home": [
             165.0,
-            162.0
+            161.0
           ],
           "away": [
             -198.0,
-            -193.0
+            -192.0
           ]
         },
         "public": {
@@ -2447,19 +2493,19 @@
           "moneyHome": 38,
           "rlm": null
         },
-        "checked": "2026-12-20T23:25:59+00:00"
+        "checked": "2026-12-20T23:31:27+00:00"
       },
       "liveLine": {
         "awaySpread": -5.5,
         "homeSpread": 5.5,
-        "awaySpreadOdds": -105,
-        "homeSpreadOdds": -115,
-        "awayMoneyline": -193,
-        "homeMoneyline": 162,
-        "total": 231.5,
-        "overOdds": -111,
-        "underOdds": -109,
-        "at": "2026-12-20T23:25:59+00:00"
+        "awaySpreadOdds": -106,
+        "homeSpreadOdds": -114,
+        "awayMoneyline": -192,
+        "homeMoneyline": 161,
+        "total": 230.5,
+        "overOdds": -113,
+        "underOdds": -107,
+        "at": "2026-12-20T23:31:27+00:00"
       },
       "netRtgGap": 41.38,
       "pick": "Golden State Warriors",
@@ -2469,7 +2515,7 @@
       "skipReason": null,
       "skipped": false,
       "starterOut": {
-        "checked": "2026-12-20T23:25:59+00:00",
+        "checked": "2026-12-20T23:31:26+00:00",
         "line": {
           "open": 5.5,
           "now": 5.5
@@ -2879,10 +2925,10 @@
       "statsLine": {
         "homeSpread": 5.5,
         "awaySpread": -5.5,
-        "homeSpreadOdds": -115,
-        "awaySpreadOdds": -105,
-        "homeMoneyline": 162,
-        "awayMoneyline": -193
+        "homeSpreadOdds": -114,
+        "awaySpreadOdds": -106,
+        "homeMoneyline": 161,
+        "awayMoneyline": -192
       },
       "statsRules": [
         {
@@ -2930,7 +2976,7 @@
         }
       ],
       "time": "8:00 PM ET",
-      "totalsLine": 231.5
+      "totalsLine": 230.5
     },
     {
       "altCategoryTally": "0-0",

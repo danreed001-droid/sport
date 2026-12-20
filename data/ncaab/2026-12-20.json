@@ -234,8 +234,8 @@
     {
       "altCategoryTally": "0-5",
       "altConfidence": "strong",
-      "altCorrect": null,
-      "altCover": null,
+      "altCorrect": true,
+      "altCover": true,
       "altPick": "Nebraska Cornhuskers",
       "altReasons": [
         "Scoring margin: Nebraska's PD/g (+21.6) dwarfs FDU's (-10.8) -- favors Nebraska Cornhuskers",
@@ -249,7 +249,7 @@
         "Matchup splits: Nebraska just hit a school-record 22 threes in its last game against a FDU defense ranked 299th of 365 nationally -- favors Nebraska Cornhuskers"
       ],
       "altReturn": null,
-      "altSpreadReturn": null,
+      "altSpreadReturn": 91.74,
       "auditNote": "Form text corrected (FDU won at Loyola MD on 12/18); FDU PD/g is stale (about -8.9 now); solid/strong Nebraska unchanged.",
       "away": "Fairleigh Dickinson Knights",
       "awayDefEff": 111.9,
@@ -259,11 +259,11 @@
       "awayOffEffRank": 254,
       "awayPDpg": -10.8,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 57.0,
       "awaySpread": 33.5,
       "awaySpreadOdds": -110,
       "confidence": "solid",
-      "correct": null,
+      "correct": true,
       "gameTotal": 148.5,
       "gameTotalOverOdds": -109,
       "gameTotalUnderOdds": -111,
@@ -275,7 +275,7 @@
       "homeOffEffRank": 6,
       "homePDpg": 21.6,
       "homeRank": 21,
-      "homeScore": null,
+      "homeScore": 99.0,
       "homeSpread": -33.5,
       "homeSpreadOdds": -109,
       "lineMove": {
@@ -303,9 +303,9 @@
       "neutral": false,
       "offGap": 68.13,
       "pick": "Nebraska Cornhuskers",
-      "pickCover": null,
+      "pickCover": true,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": 91.74,
       "skipReason": null,
       "skipped": false,
       "statLines": [
@@ -314,13 +314,24 @@
         "Def eff rank 299 vs 38 of 365 (111.9 vs 93.0 pts/100, no def-veto)",
         "Nebraska missing Jacob Lanier (minor bench role, 5.0 ppg); FDU reports no injuries. Moneyline not findable for this line (-33.5) at any book checked."
       ],
-      "time": "4:00 PM ET"
+      "time": "4:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "altCorrect",
+        "altCover",
+        "altSpreadReturn",
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "1-6",
       "altConfidence": "strong",
       "altCorrect": null,
-      "altCover": null,
+      "altCover": false,
       "altPick": "Tennessee Volunteers",
       "altReasons": [
         "Scoring margin: Tennessee's PD/g (+10.4) dwarfs Marist's (-4.9) -- favors Tennessee Volunteers",
@@ -334,7 +345,7 @@
         "Matchup splits: Rick Barnes's defense (three straight Elite Eights) faces a Marist offense ranked 321st of 365 nationally -- favors Tennessee Volunteers"
       ],
       "altReturn": null,
-      "altSpreadReturn": null,
+      "altSpreadReturn": -100.0,
       "auditNote": "Tally arithmetic: the listed reasons give Tennessee 6 to Marist 1, not 1-5; Second Opinion lean -> strong Tennessee.",
       "away": "Marist Red Foxes",
       "awayDefEff": 98.8,
@@ -344,7 +355,7 @@
       "awayOffEffRank": 321,
       "awayPDpg": -4.9,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 33.0,
       "awaySpread": 29.5,
       "awaySpreadOdds": -116,
       "confidence": "solid",
@@ -360,7 +371,7 @@
       "homeOffEffRank": 126,
       "homePDpg": 10.4,
       "homeRank": 25,
-      "homeScore": null,
+      "homeScore": 62.0,
       "homeSpread": -29.5,
       "homeSpreadOdds": -105,
       "lineMove": {
@@ -388,9 +399,9 @@
       "neutral": false,
       "offGap": 53.57,
       "pick": "Tennessee Volunteers",
-      "pickCover": null,
+      "pickCover": false,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "statLines": [
@@ -413,10 +424,20 @@
           "says": "fade",
           "team": "Marist Red Foxes",
           "unit": "ATS",
-          "weight": 0.5
+          "weight": 0.5,
+          "result": "miss"
         }
       ],
-      "time": "4:00 PM ET"
+      "time": "4:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "altCover",
+        "altSpreadReturn",
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "2-3",
@@ -466,37 +487,37 @@
       "homeSpread": 19.5,
       "homeSpreadOdds": -105,
       "lineMove": {
-        "checked": "2026-12-20T14:25:04+00:00",
-        "ml": {
-          "away": [
-            -3000.0,
-            -2900.0
-          ],
-          "home": [
-            1580.0,
-            1540.0
-          ]
-        },
         "spread": [
           19.5,
-          19.5
+          18.5
         ],
         "total": [
           168.5,
           170.5
-        ]
+        ],
+        "ml": {
+          "home": [
+            1580.0,
+            1380.0
+          ],
+          "away": [
+            -3000.0,
+            -2500.0
+          ]
+        },
+        "checked": "2026-12-20T23:31:27+00:00"
       },
       "liveLine": {
-        "awaySpread": -19.5,
-        "homeSpread": 19.5,
-        "awaySpreadOdds": -111,
-        "homeSpreadOdds": -109,
-        "awayMoneyline": -2900,
-        "homeMoneyline": 1540,
+        "awaySpread": -18.5,
+        "homeSpread": 18.5,
+        "awaySpreadOdds": -115,
+        "homeSpreadOdds": -105,
+        "awayMoneyline": -2500,
+        "homeMoneyline": 1380,
         "total": 170.5,
         "overOdds": -109,
         "underOdds": -111,
-        "at": "2026-12-20T22:14:34+00:00"
+        "at": "2026-12-20T23:31:27+00:00"
       },
       "neutral": true,
       "offGap": 15.11,
