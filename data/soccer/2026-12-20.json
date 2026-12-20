@@ -191,12 +191,12 @@
       "awayGK": "Maduka Okoye",
       "awayKeeperSavePct": 64.5,
       "awayMoneyline": 240,
-      "awayScore": null,
+      "awayScore": 2.0,
       "awayStriker": "Vakoun Bayo",
       "awayXGpg": -0.84,
       "competition": "Serie A",
       "confidence": "toss-up",
-      "correct": null,
+      "correct": false,
       "drawMoneyline": 210,
       "gameTotal": 2.5,
       "gameTotalOverOdds": 150,
@@ -207,7 +207,7 @@
       "homeGK": "Justin Bijlow",
       "homeKeeperSavePct": null,
       "homeMoneyline": 118,
-      "homeScore": null,
+      "homeScore": 0.0,
       "homeStriker": "Milutin Osmajic",
       "homeXGpg": -0.43,
       "lineMove": {
@@ -249,7 +249,7 @@
         "underOdds": -190
       },
       "pick": "Genoa",
-      "pickReturn": null,
+      "pickReturn": -100.0,
       "result": null,
       "skipped": false,
       "statLines": [
@@ -257,7 +257,14 @@
         "xG/g (net) -0.43 vs -0.84",
         "Keeper save% n/a vs 64.5% (Bijlow vs Okoye)"
       ],
-      "time": "5:00 PM CET"
+      "time": "5:00 PM CET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickReturn"
+      ]
     },
     {
       "altCategoryTally": "Home 5 \u2013 Draw 0 \u2013 Away 2",
@@ -290,8 +297,8 @@
       "correct": null,
       "drawMoneyline": 275,
       "gameTotal": 3.5,
-      "gameTotalOverOdds": 110,
-      "gameTotalUnderOdds": -140,
+      "gameTotalOverOdds": 100,
+      "gameTotalUnderOdds": -130,
       "home": "Atalanta",
       "homeDrawRate": 0.27,
       "homeGDpg": 0.23,
@@ -304,7 +311,7 @@
       "lineMove": {
         "spread": [
           0.5,
-          -0.5
+          0.5
         ],
         "total": [
           3.5,
@@ -313,31 +320,31 @@
         "ml": {
           "home": [
             170.0,
-            140.0
+            145.0
           ],
           "away": [
             115.0,
-            160.0
+            150.0
           ],
           "draw": [
             270.0,
-            255.0
+            265.0
           ]
         },
-        "checked": "2026-12-20T18:06:47+00:00"
+        "checked": "2026-12-20T19:27:18+00:00"
       },
       "liveLine": {
-        "awaySpread": 0.5,
-        "homeSpread": -0.5,
-        "awaySpreadOdds": -180,
-        "homeSpreadOdds": 130,
-        "awayMoneyline": 160,
-        "homeMoneyline": 140,
-        "drawMoneyline": 255,
+        "awaySpread": -0.5,
+        "homeSpread": 0.5,
+        "awaySpreadOdds": 140,
+        "homeSpreadOdds": -200,
+        "awayMoneyline": 150,
+        "homeMoneyline": 145,
+        "drawMoneyline": 265,
         "total": 3.5,
-        "overOdds": 110,
-        "underOdds": -135,
-        "at": "2026-12-20T18:32:26+00:00"
+        "overOdds": 100,
+        "underOdds": -130,
+        "at": "2026-12-20T19:27:18+00:00"
       },
       "pick": "Napoli",
       "pickReturn": null,
@@ -1049,12 +1056,12 @@
       "awayGK": "Matias Dituro",
       "awayKeeperSavePct": null,
       "awayMoneyline": 350,
-      "awayScore": null,
+      "awayScore": 0.0,
       "awayStriker": "Federico Nino",
       "awayXGpg": -0.3,
       "competition": "La Liga",
       "confidence": "lean",
-      "correct": null,
+      "correct": true,
       "drawMoneyline": 260,
       "gameTotal": 2.5,
       "gameTotalOverOdds": -125,
@@ -1065,7 +1072,7 @@
       "homeGK": "Antonio Sivera",
       "homeKeeperSavePct": null,
       "homeMoneyline": -125,
-      "homeScore": null,
+      "homeScore": 2.0,
       "homeStriker": "Toni Martinez",
       "homeXGpg": 0.1,
       "lineMove": {
@@ -1107,7 +1114,7 @@
         "underOdds": 105
       },
       "pick": "Deportivo Alaves",
-      "pickReturn": null,
+      "pickReturn": 80.0,
       "result": null,
       "skipped": false,
       "statLines": [
@@ -1115,7 +1122,14 @@
         "xG/g (net) +0.10 vs -0.30",
         "Draw rate 38% vs 38%"
       ],
-      "time": "5:30 PM CET"
+      "time": "5:30 PM CET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickReturn"
+      ]
     },
     {
       "altCategoryTally": "Home 1 \u2013 Draw 0 \u2013 Away 1",
@@ -1232,7 +1246,7 @@
       "drawMoneyline": 650,
       "gameTotal": 3.5,
       "gameTotalOverOdds": -120,
-      "gameTotalUnderOdds": -105,
+      "gameTotalUnderOdds": 100,
       "home": "Deportivo La Coruna",
       "homeDrawRate": 0.44,
       "homeGDpg": -0.25,
@@ -1277,8 +1291,8 @@
         "drawMoneyline": 650,
         "total": 3.5,
         "overOdds": -120,
-        "underOdds": -105,
-        "at": "2026-12-20T18:06:48+00:00"
+        "underOdds": 100,
+        "at": "2026-12-20T19:27:18+00:00"
       },
       "pick": "Real Madrid",
       "pickReturn": null,
