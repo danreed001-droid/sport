@@ -39,7 +39,7 @@
       "awayPDpg": 9.43,
       "awayQB": "Sam Darnold",
       "awayQBRating": 90.4,
-      "awayScore": null,
+      "awayScore": 25.0,
       "awaySpread": -11.5,
       "awaySpreadOdds": -110,
       "awayYPP": 5.4,
@@ -53,7 +53,7 @@
       "homePDpg": -2.14,
       "homeQB": "Joe Milton",
       "homeQBRating": 76.7,
-      "homeScore": null,
+      "homeScore": 17.0,
       "homeSpread": 11.5,
       "homeSpreadOdds": -110,
       "homeYPP": 4.5,
@@ -118,9 +118,9 @@
       ],
       "offGap": 54.84,
       "pick": "Seattle Seahawks",
-      "pickCover": null,
+      "pickCover": false,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": -100.0,
       "skipped": false,
       "starterOut": {
         "checked": "2026-12-19T21:28:00+00:00",
@@ -222,7 +222,8 @@
           "says": "back",
           "team": "Philadelphia Eagles",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         },
         {
           "against": true,
@@ -237,7 +238,8 @@
           "says": "back",
           "team": "Philadelphia Eagles",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         },
         {
           "against": true,
@@ -252,7 +254,8 @@
           "says": "fade",
           "team": "Seattle Seahawks",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         },
         {
           "against": false,
@@ -267,7 +270,8 @@
           "says": "back",
           "team": "Seattle Seahawks",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         }
       ],
       "thirdConfidence": "lean",
@@ -292,7 +296,30 @@
       ],
       "thirdReturn": null,
       "thirdSpreadReturn": null,
-      "time": "5:00 PM ET"
+      "time": "5:00 PM ET",
+      "altTrendCorrect": null,
+      "altTrendReturn": null,
+      "altTrendCover": null,
+      "altTrendSpreadReturn": null,
+      "altBlowoutCorrect": null,
+      "altBlowoutReturn": null,
+      "altBlowoutCover": true,
+      "altBlowoutSpreadReturn": 90.91,
+      "nflStatsCorrect": null,
+      "nflStatsReturn": null,
+      "nflStatsCover": true,
+      "nflStatsSpreadReturn": 90.91,
+      "final": true,
+      "gradedFields": [
+        "altBlowoutCover",
+        "altBlowoutSpreadReturn",
+        "awayScore",
+        "homeScore",
+        "nflStatsCover",
+        "nflStatsSpreadReturn",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altBlowoutCheck": "Neither team's most recent game was a 17+ point win (Chicago won by 6 over Miami, Buffalo won by 3 over Green Bay) -- check does not apply to either team.",
@@ -343,11 +370,11 @@
       "homeYPP": 5.9,
       "injuries": {
         "away": {
+          "4243315": "out",
           "4683553": "out",
           "15168": "out",
           "4875381": "out",
-          "3916577": "out",
-          "4723086": "out"
+          "3916577": "out"
         },
         "home": {
           "4362506": "out",
@@ -369,26 +396,26 @@
         "ml": {
           "home": [
             -185.0,
-            -176.0
+            -178.0
           ],
           "away": [
             154.0,
-            148.0
+            149.0
           ]
         },
-        "checked": "2026-12-20T00:16:27+00:00"
+        "checked": "2026-12-20T01:06:14+00:00"
       },
       "liveLine": {
         "awaySpread": 3,
         "homeSpread": -3,
-        "awaySpreadOdds": -101,
-        "homeSpreadOdds": -119,
-        "awayMoneyline": 148,
-        "homeMoneyline": -176,
+        "awaySpreadOdds": 100,
+        "homeSpreadOdds": -120,
+        "awayMoneyline": 149,
+        "homeMoneyline": -178,
         "total": 56.5,
         "overOdds": -105,
         "underOdds": -114,
-        "at": "2026-12-20T00:16:27+00:00"
+        "at": "2026-12-20T01:06:14+00:00"
       },
       "offGap": -25.81,
       "pick": null,
@@ -423,82 +450,7 @@
       ],
       "thirdReturn": null,
       "thirdSpreadReturn": null,
-      "time": "8:20 PM ET",
-      "starterOut": {
-        "checked": "2026-12-20T00:16:26+00:00",
-        "line": {
-          "open": -3.5,
-          "now": -3.0
-        },
-        "away": [
-          {
-            "player": "Colston Loveland",
-            "pos": "TE",
-            "status": "Out",
-            "out": true,
-            "lastGame": false,
-            "missed": 2,
-            "avg": [
-              11,
-              5.5,
-              3.7,
-              36.1,
-              0.3
-            ],
-            "gainers": [
-              {
-                "player": "Sam Roush",
-                "pos": "TE",
-                "with": [
-                  6,
-                  2.2,
-                  1.8,
-                  17.7,
-                  0.0
-                ],
-                "without": [
-                  2,
-                  1.5,
-                  0.5,
-                  14.0,
-                  0.0
-                ]
-              },
-              {
-                "player": "Stephen Carlson",
-                "pos": "TE",
-                "with": [
-                  1,
-                  4.0,
-                  2.0,
-                  30.0,
-                  0.0
-                ],
-                "without": [
-                  2,
-                  2.5,
-                  1.0,
-                  5.0,
-                  0.0
-                ]
-              },
-              {
-                "player": "Cole Kmet",
-                "pos": "TE",
-                "with": [
-                  7,
-                  2.0,
-                  1.4,
-                  12.4,
-                  0.1
-                ],
-                "without": null
-              }
-            ]
-          }
-        ],
-        "home": []
-      }
+      "time": "8:20 PM ET"
     }
   ]
 }

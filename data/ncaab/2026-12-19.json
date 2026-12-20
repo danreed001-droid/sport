@@ -428,7 +428,7 @@
       "awayMoneyline": -105,
       "awayPDpg": 11.9,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 74.0,
       "awaySpread": 1.5,
       "awaySpreadOdds": -121,
       "confidence": "skip",
@@ -440,7 +440,7 @@
       "homeMoneyline": -115,
       "homePDpg": 16.2,
       "homeRank": 4,
-      "homeScore": null,
+      "homeScore": 76.0,
       "homeSpread": -1.5,
       "homeSpreadOdds": 100,
       "lineMove": {
@@ -488,7 +488,12 @@
         "AdjOE 120.5 (rank 23/365) vs 119.0 (rank 31/365) -- 93.96th vs 91.76th pct -- gap 2.20",
         "AdjDE 95.8 (rank 17) vs 95.1 (rank 14); neutral-site game in Palm Desert, CA (not a true Michigan State home game)"
       ],
-      "time": "5:00 PM ET"
+      "time": "5:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "1-3",
@@ -839,9 +844,9 @@
       "awaySpreadOdds": -103,
       "confidence": "solid",
       "correct": null,
-      "gameTotal": 154.5,
-      "gameTotalOverOdds": -113,
-      "gameTotalUnderOdds": -107,
+      "gameTotal": 153.5,
+      "gameTotalOverOdds": -110,
+      "gameTotalUnderOdds": -110,
       "home": "Tulsa Golden Hurricane",
       "homeMoneyline": 610,
       "homePDpg": 10.2,
@@ -856,19 +861,19 @@
         ],
         "total": [
           155.5,
-          154.5
+          153.5
         ],
         "ml": {
           "home": [
             610.0,
-            563.0
+            562.0
           ],
           "away": [
             -840.0,
             -770.0
           ]
         },
-        "checked": "2026-12-19T23:20:06+00:00"
+        "checked": "2026-12-20T01:06:13+00:00"
       },
       "liveLine": {
         "awaySpread": -11.5,
@@ -876,11 +881,11 @@
         "awaySpreadOdds": -108,
         "homeSpreadOdds": -112,
         "awayMoneyline": -770,
-        "homeMoneyline": 563,
-        "total": 154.5,
-        "overOdds": -113,
-        "underOdds": -107,
-        "at": "2026-12-20T00:16:27+00:00"
+        "homeMoneyline": 562,
+        "total": 153.5,
+        "overOdds": -110,
+        "underOdds": -110,
+        "at": "2026-12-20T01:06:13+00:00"
       },
       "offGap": 32.42,
       "pick": "Utah State Aggies",
@@ -896,34 +901,34 @@
       ],
       "storylines": [
         {
-          "against": true,
-          "fact": "Tulsa has won 5 straight and is a +12.5 underdog.",
-          "key": "rolling_dog",
-          "leanPct": 53.1,
-          "leans": "Utah State Aggies",
+          "weight": 1,
           "live": "12-10",
+          "key": "rolling_dog",
           "name": "Rolling underdog",
-          "pct": 46.9,
-          "record": "276-312",
-          "says": "back",
           "team": "Tulsa Golden Hurricane",
-          "unit": "ATS",
-          "weight": 1
+          "says": "back",
+          "fact": "Tulsa has won 5 straight and is a +12.5 underdog.",
+          "record": "276-312",
+          "pct": 46.9,
+          "leans": "Utah State Aggies",
+          "leanPct": 53.1,
+          "against": true,
+          "unit": "ATS"
         },
         {
-          "against": true,
-          "fact": "Utah State moved up from #25 to #18 in this week's AP poll.",
+          "weight": 0.5,
+          "live": "11-10",
           "key": "poll_riser",
-          "leanPct": 52.7,
-          "leans": "Utah State Aggies",
-          "live": "11-9",
           "name": "Poll riser",
-          "pct": 47.3,
-          "record": "246-274",
-          "says": "fade",
           "team": "Utah State Aggies",
-          "unit": "ATS",
-          "weight": 0.5
+          "says": "fade",
+          "fact": "Utah State moved up from #25 to #18 in this week's AP poll.",
+          "record": "246-275",
+          "pct": 47.2,
+          "leans": "Utah State Aggies",
+          "leanPct": 52.8,
+          "against": true,
+          "unit": "ATS"
         }
       ],
       "time": "8:30 PM ET"
@@ -978,26 +983,26 @@
         "ml": {
           "home": [
             164.0,
-            207.0
+            197.0
           ],
           "away": [
             -200.0,
-            -255.0
+            -242.0
           ]
         },
-        "checked": "2026-12-19T22:25:03+00:00"
+        "checked": "2026-12-20T01:06:13+00:00"
       },
       "liveLine": {
         "awaySpread": -6.5,
         "homeSpread": 6.5,
         "awaySpreadOdds": -107,
         "homeSpreadOdds": -113,
-        "awayMoneyline": -255,
-        "homeMoneyline": 207,
+        "awayMoneyline": -242,
+        "homeMoneyline": 197,
         "total": 157.5,
         "overOdds": -113,
         "underOdds": -107,
-        "at": "2026-12-20T00:16:27+00:00"
+        "at": "2026-12-20T01:06:13+00:00"
       },
       "offGap": 11.26,
       "pick": null,
