@@ -1009,7 +1009,7 @@
       "lineMove": {
         "spread": [
           -8.5,
-          -7.5
+          -8.5
         ],
         "total": [
           237.5,
@@ -1030,19 +1030,19 @@
           "moneyHome": 61,
           "rlm": null
         },
-        "checked": "2026-12-20T20:55:07+00:00"
+        "checked": "2026-12-20T21:18:37+00:00"
       },
       "liveLine": {
-        "awaySpread": 7.5,
-        "homeSpread": -7.5,
-        "awaySpreadOdds": -104,
-        "homeSpreadOdds": -116,
+        "awaySpread": 8.5,
+        "homeSpread": -8.5,
+        "awaySpreadOdds": -115,
+        "homeSpreadOdds": -105,
         "awayMoneyline": 242,
         "homeMoneyline": -298,
         "total": 237.5,
         "overOdds": -110,
         "underOdds": -110,
-        "at": "2026-12-20T20:55:07+00:00"
+        "at": "2026-12-20T21:18:37+00:00"
       },
       "netRtgGap": 20.69,
       "pick": null,
@@ -1052,8 +1052,19 @@
       "skipReason": "netrtg-gap",
       "skipped": true,
       "starterOut": {
+        "checked": "2026-12-20T21:18:36+00:00",
+        "line": {
+          "open": -8.5,
+          "now": -8.5
+        },
         "away": [
           {
+            "player": "Darryn Peterson",
+            "pos": "SG",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 2,
             "avg": [
               27,
               30.6,
@@ -1123,21 +1134,10 @@
                   2.0
                 ]
               }
-            ],
-            "lastGame": false,
-            "missed": 2,
-            "out": true,
-            "player": "Darryn Peterson",
-            "pos": "SG",
-            "status": "Out"
+            ]
           }
         ],
-        "checked": "2026-12-20T05:45:10+00:00",
-        "home": [],
-        "line": {
-          "now": -7.5,
-          "open": -8.5
-        }
+        "home": []
       },
       "statLines": [
         "PD/g -6.69 vs -2.54 (2026-27 season)",
@@ -1145,28 +1145,28 @@
         "Utah: Darryn Peterson (SG) and Josh Green (G, 19.9 mpg) out; Cleveland: only Nae'Qwan Tomlin out (no minutes this season)"
       ],
       "statsLine": {
-        "homeSpread": -7.5,
-        "awaySpread": 7.5,
-        "homeSpreadOdds": -116,
-        "awaySpreadOdds": -104,
+        "homeSpread": -8.5,
+        "awaySpread": 8.5,
+        "homeSpreadOdds": -105,
+        "awaySpreadOdds": -115,
         "homeMoneyline": -298,
         "awayMoneyline": 242
       },
-      "statsSpread": -7.5,
+      "statsSpread": -8.5,
       "storylines": [
         {
-          "against": false,
-          "fact": "Cleveland Cavaliers is a -7.5 favorite but has covered 9 of 28 this season.",
-          "key": "emperor",
-          "leanPct": 53.7,
-          "leans": "Utah Jazz",
+          "weight": 1,
           "live": "13-9",
+          "key": "emperor",
           "name": "The emperor's new clothes",
-          "pct": 53.7,
-          "record": "166-143",
-          "says": "fade",
           "team": "Cleveland Cavaliers",
-          "weight": 1
+          "says": "fade",
+          "fact": "Cleveland Cavaliers is a -8.5 favorite but has covered 9 of 28 this season.",
+          "record": "166-143",
+          "pct": 53.7,
+          "leans": "Utah Jazz",
+          "leanPct": 53.7,
+          "against": false
         }
       ],
       "time": "6:00 PM ET",
