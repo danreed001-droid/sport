@@ -159,7 +159,7 @@
       "awayPDpg": -4.99,
       "awayQB": "Andy Dalton",
       "awayQBRating": 71.3,
-      "awayScore": null,
+      "awayScore": 22.0,
       "awaySpread": 5.5,
       "awaySpreadOdds": -110,
       "awayYPP": 5.4,
@@ -173,7 +173,7 @@
       "homePDpg": -3.53,
       "homeQB": "Jayden Daniels",
       "homeQBRating": 92.5,
-      "homeScore": null,
+      "homeScore": 21.0,
       "homeSpread": -5.5,
       "homeSpreadOdds": -110,
       "homeYPP": 5.3,
@@ -248,15 +248,36 @@
         "Off. percentile 51.6 vs 45.2 (Falcons 16th, Commanders 18th in YPP; 6.5-pt gap -- screens out)",
         "QB rating 71.3 vs 92.5 (Dalton vs Daniels)"
       ],
-      "time": "1:00 PM ET"
+      "time": "1:00 PM ET",
+      "altTrendCorrect": null,
+      "altTrendReturn": null,
+      "altTrendCover": null,
+      "altTrendSpreadReturn": null,
+      "altBlowoutCorrect": null,
+      "altBlowoutReturn": null,
+      "altBlowoutCover": null,
+      "altBlowoutSpreadReturn": null,
+      "nflStatsCorrect": true,
+      "nflStatsReturn": 211.0,
+      "nflStatsCover": true,
+      "nflStatsSpreadReturn": 90.91,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "nflStatsCorrect",
+        "nflStatsCover",
+        "nflStatsReturn",
+        "nflStatsSpreadReturn"
+      ]
     },
     {
       "altBlowoutCheck": "Panthers off a 52-35 (+17) win over New Orleans (CBS Gametracker): forced 2 INTs/committed 0 (padded-win takeaway condition met) and led only 28-21 at halftime before pulling away in the second half (within-one-score-at-half condition also met); Carolina is a +3.5 underdog this week, not favored (market-bought-in NOT met); Cincinnati's defensive ranks are unclear/conflicting across sources but not credibly top-5/10 in any measured category given the Bengals' reputation as a below-average defense (opponent-takes-it-away NOT met); 42 rushing attempts in the win (run-heavy met); Bryce Young has a documented turnover-prone history this season (7 INT, multiple flagged multi-turnover games) (turnover-prone met). 3 of 5 sub-conditions hit -- regression flag ON: +6 to Cincinnati Bengals.",
       "altBlowoutFavors": "Cincinnati Bengals",
       "altCategoryTally": "5-0 (Bengals) base categories; blowout-check +6 to Bengals -> combined 11-0 -> strong",
       "altConfidence": "strong",
-      "altCorrect": null,
-      "altCover": null,
+      "altCorrect": false,
+      "altCover": false,
       "altPick": "Cincinnati Bengals",
       "altReasons": [
         "Scoring margin: favors Bengals (blended PD/g +1.02 vs -1.76; no QB change for either team -- both full-season starters)",
@@ -269,8 +290,8 @@
         "Market: favors Bengals (DraftKings opened Cincinnati -2.5 and it is now -3)",
         "Matchup splits: favors Bengals (Ja'Marr Chase against a Panthers secondary down CB1 Horn; Bengals' Boye Mafe, NFL-leading 13.5 sacks, against a Carolina O-line with starting G Damien Lewis questionable)"
       ],
-      "altReturn": null,
-      "altSpreadReturn": null,
+      "altReturn": -100.0,
+      "altSpreadReturn": -100.0,
       "altTrendCheck": "Bengals prior game (Wk14 vs KC, W 30-20, box score): ~330 total net yds, 31 rush att, 31 pass att, 6.45 YPA, YPP 5.32 -- no pattern matched. Panthers prior game (Wk14 vs NO, W 52-35, CBS Gametracker): 499 total net yds, 42 rush att, 30 pass att, 9.77 YPA, YPP 6.93 -- no pattern matched.",
       "altTrendFavors": null,
       "auditNote": "Ekwonu isn't a Panthers starter (still on PUP); G Damien Lewis questionable with Horn out makes Injuries x2; Market to Cincinnati (-2.5 to -3). Tally 9-0 -> 11-0, still strong Bengals.",
@@ -279,7 +300,7 @@
       "awayPDpg": 1.02,
       "awayQB": "Joe Burrow",
       "awayQBRating": 110.5,
-      "awayScore": null,
+      "awayScore": 20.0,
       "awaySpread": -3.5,
       "awaySpreadOdds": -110,
       "awayYPP": 5.9,
@@ -293,7 +314,7 @@
       "homePDpg": -1.76,
       "homeQB": "Bryce Young",
       "homeQBRating": 94.4,
-      "homeScore": null,
+      "homeScore": 45.0,
       "homeSpread": 3.5,
       "homeSpreadOdds": -110,
       "homeYPP": 5.7,
@@ -382,7 +403,8 @@
           "says": "fade",
           "team": "Cincinnati Bengals",
           "unit": "ATS",
-          "weight": 0.5
+          "weight": 0.5,
+          "result": "hit"
         },
         {
           "against": false,
@@ -397,18 +419,48 @@
           "says": "fade",
           "team": "Carolina Panthers",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         }
       ],
-      "time": "1:00 PM ET"
+      "time": "1:00 PM ET",
+      "altTrendCorrect": null,
+      "altTrendReturn": null,
+      "altTrendCover": null,
+      "altTrendSpreadReturn": null,
+      "altBlowoutCorrect": false,
+      "altBlowoutReturn": -100.0,
+      "altBlowoutCover": false,
+      "altBlowoutSpreadReturn": -100.0,
+      "nflStatsCorrect": true,
+      "nflStatsReturn": 149.0,
+      "nflStatsCover": true,
+      "nflStatsSpreadReturn": 90.91,
+      "final": true,
+      "gradedFields": [
+        "altBlowoutCorrect",
+        "altBlowoutCover",
+        "altBlowoutReturn",
+        "altBlowoutSpreadReturn",
+        "altCorrect",
+        "altCover",
+        "altReturn",
+        "altSpreadReturn",
+        "awayScore",
+        "homeScore",
+        "nflStatsCorrect",
+        "nflStatsCover",
+        "nflStatsReturn",
+        "nflStatsSpreadReturn"
+      ]
     },
     {
       "altBlowoutCheck": "Neither team's most recent game was a win by 17+ points (Browns won by 14, Giants lost by 28) -- check does not apply to either side.",
       "altBlowoutFavors": null,
       "altCategoryTally": "4-0 (Browns); no trend/blowout swing -> lean",
       "altConfidence": "lean",
-      "altCorrect": null,
-      "altCover": null,
+      "altCorrect": false,
+      "altCover": false,
       "altPick": "Cleveland Browns",
       "altReasons": [
         "Scoring margin: neutral (Cleveland's Shedeur Sanders has started only 3 of Cleveland's games this season -- a minority -- taking over for injured Deshaun Watson, so Cleveland's season PD/g is not reliable for him tonight; Giants' own -2.55 isn't independently strong enough to carry the category alone, so neutral)",
@@ -421,8 +473,8 @@
         "Market: favors Browns (line moved from Giants -4.5 toward Giants -3 over the week)",
         "Matchup splits: favors Browns (Cleveland's pass rush, 5th in the NFL with 39 sacks, against a Giants O-line that has already allowed 40 sacks and is now without starting RG Mauigoa)"
       ],
-      "altReturn": null,
-      "altSpreadReturn": null,
+      "altReturn": -100.0,
+      "altSpreadReturn": -100.0,
       "altTrendCheck": "Browns prior game (Wk14 vs ATL, W 27-13, CBS Gametracker): 401 total net yds, 38 rush att, 33 pass att, 6.85 YPA, YPP 5.65 -- no pattern matched. Giants prior game (Wk14 vs SEA, L 10-38, CBS Gametracker): 219 total net yds, 24 rush att, 31 pass att, 3.84 YPA -- no pattern matched.",
       "altTrendFavors": null,
       "auditNote": "Text corrected: Sanders has 3 starts (not 6) and Mauigoa starts at RG; tally 4-0, lean Browns unchanged.",
@@ -431,7 +483,7 @@
       "awayPDpg": -3.1,
       "awayQB": "Shedeur Sanders",
       "awayQBRating": 117.4,
-      "awayScore": null,
+      "awayScore": 13.0,
       "awaySpread": 3,
       "awaySpreadOdds": -116,
       "awayYPP": 5.2,
@@ -445,7 +497,7 @@
       "homePDpg": -2.55,
       "homeQB": "J.J. McCarthy",
       "homeQBRating": 82.1,
-      "homeScore": null,
+      "homeScore": 21.0,
       "homeSpread": -3,
       "homeSpreadOdds": -103,
       "homeYPP": 5.1,
@@ -605,10 +657,28 @@
           "says": "fade",
           "team": "New York Giants",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         }
       ],
-      "time": "1:00 PM ET"
+      "time": "1:00 PM ET",
+      "altTrendCorrect": null,
+      "altTrendReturn": null,
+      "altTrendCover": null,
+      "altTrendSpreadReturn": null,
+      "altBlowoutCorrect": null,
+      "altBlowoutReturn": null,
+      "altBlowoutCover": null,
+      "altBlowoutSpreadReturn": null,
+      "final": true,
+      "gradedFields": [
+        "altCorrect",
+        "altCover",
+        "altReturn",
+        "altSpreadReturn",
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altBlowoutCheck": "Colts off a 27-0 (+27) win over Philadelphia (CBS Gametracker): takeaway margin only +1 (2 forced, 1 committed) and already led 17-0 at halftime, not a tied/within-one-score game that got blown open (padded-win NOT met); Colts opened -1.5 and are now +1.5 underdogs, not 3+ point favorites (market-bought-in NOT met); Titans rank 29th of 32 in points allowed, not a top defense by any confirmed measure (opponent-takes-it-away NOT met); 44 rushing attempts in the win (run-heavy met); Richardson has thrown just 1 INT in very limited 2026 action, no documented turnover-prone pattern this year (turnover-prone NOT met). Only 1 of 5 sub-conditions hit -- no regression flag.",
@@ -639,7 +709,7 @@
       "awayPDpg": -0.84,
       "awayQB": "Anthony Richardson",
       "awayQBRating": 89.3,
-      "awayScore": null,
+      "awayScore": 14.0,
       "awaySpread": -1.5,
       "awaySpreadOdds": -106,
       "awayYPP": 4.7,
@@ -653,7 +723,7 @@
       "homePDpg": -9.94,
       "homeQB": "Cam Ward",
       "homeQBRating": 89.6,
-      "homeScore": null,
+      "homeScore": 20.0,
       "homeSpread": 1.5,
       "homeSpreadOdds": -113,
       "homeYPP": 5.1,
@@ -718,15 +788,28 @@
         "Off. percentile 3.2 vs 38.7 (Colts 31st, Titans 20th in YPP)",
         "QB rating 89.3 vs 89.6 (Richardson vs Ward)"
       ],
-      "time": "1:00 PM ET"
+      "time": "1:00 PM ET",
+      "altTrendCorrect": null,
+      "altTrendReturn": null,
+      "altTrendCover": null,
+      "altTrendSpreadReturn": null,
+      "altBlowoutCorrect": null,
+      "altBlowoutReturn": null,
+      "altBlowoutCover": null,
+      "altBlowoutSpreadReturn": null,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altBlowoutCheck": "Jaguars off a 27-9 (+18) win over Pittsburgh (CBS/team recap): takeaway margin -1 (1 forced, 2 committed -- Lawrence threw an INT and lost a fumble in that very game) and already led 17-6 at halftime, not a tied/within-one-score game that got blown open (padded-win NOT met); Jacksonville is now a +3.5 underdog after the Lawrence-to-Ewers change, not favored (market-bought-in NOT met); Houston ranks 12th in points allowed, outside the top-5, with takeaways-forced/pass-D ranks unconfirmed (opponent-takes-it-away NOT met); 36 rushing attempts in the win (run-heavy met); no documented turnover-prone history for new starter Quinn Ewers or Jacksonville's primary backs, despite the team's 15 giveaways this season as a whole (turnover-prone NOT met). Only 1 of 5 sub-conditions hit -- no regression flag.",
       "altBlowoutFavors": null,
       "altCategoryTally": "5-0 (Texans); blowout check evaluated (1 of 5, does not fire); no trend swing -> strong",
       "altConfidence": "strong",
-      "altCorrect": null,
-      "altCover": null,
+      "altCorrect": false,
+      "altCover": false,
       "altPick": "Houston Texans",
       "altReasons": [
         "Scoring margin: favors Texans (Jacksonville's Trevor Lawrence is OUT with a concussion, replaced by Quinn Ewers making just his 4th career start -- Jacksonville's PD/g is not reliable for him tonight; Houston's own +4.52 PD/g is independently solid enough to carry the category)",
@@ -739,8 +822,8 @@
         "Market: favors Texans (the line swung over 6 points, from Jaguars -1.5 to Jaguars +3.5, once Lawrence's concussion news broke)",
         "Matchup splits: favors Texans (Houston's pass rush, 6th in the NFL with 38 sacks, against a Jaguars O-line missing starting OT Walker Little and protecting a first-time-caliber starter)"
       ],
-      "altReturn": null,
-      "altSpreadReturn": null,
+      "altReturn": -100.0,
+      "altSpreadReturn": -100.0,
       "altTrendCheck": "Jaguars prior game (Wk14 at PIT MNF, W 27-9, box score): ~303 total net yds (gross est.), 36 rush att, 28 pass att, 6.25 YPA -- no pattern matched. Texans prior game (Wk14 vs WAS, L 19-22 OT, CBS Gametracker): 333 total net yds, 27 rush att, 51 pass att, 4.96 YPA -- no pattern matched.",
       "altTrendFavors": null,
       "auditNote": "Houston's guards Teller and Ingram are out, so Injuries is neutral (was x2 Texans); Ewers has 0 starts so his rating is 2025's 85.5. Tally 7-0 -> 5-0, still strong Texans; Ledger still off-gap.",
@@ -749,7 +832,7 @@
       "awayPDpg": 9.33,
       "awayQB": "Quinn Ewers",
       "awayQBRating": 85.5,
-      "awayScore": null,
+      "awayScore": 16.0,
       "awaySpread": 3.5,
       "awaySpreadOdds": 100,
       "awayYPP": 5.6,
@@ -763,7 +846,7 @@
       "homePDpg": 4.52,
       "homeQB": "C.J. Stroud",
       "homeQBRating": 100.9,
-      "homeScore": null,
+      "homeScore": 10.0,
       "homeSpread": -3.5,
       "homeSpreadOdds": -121,
       "homeYPP": 5.4,
@@ -830,37 +913,56 @@
       ],
       "storylines": [
         {
-          "against": false,
-          "fact": "Houston Texans led by 3 after three quarters against Washington Commanders last game and lost 19-22.",
+          "weight": 1,
+          "live": "4-6",
           "key": "heartbreak",
-          "leanPct": 57.7,
-          "leans": "Jacksonville Jaguars",
-          "live": "4-5",
           "name": "Heartbreak hangover",
-          "pct": 57.7,
-          "record": "127-93",
-          "says": "fade",
           "team": "Houston Texans",
+          "says": "fade",
+          "fact": "Houston Texans led by 3 after three quarters against Washington Commanders last game and lost 19-22.",
+          "record": "127-94",
+          "pct": 57.5,
+          "leans": "Jacksonville Jaguars",
+          "leanPct": 57.5,
+          "against": false,
           "unit": "ATS",
-          "weight": 1
+          "result": "hit"
         },
         {
-          "against": false,
-          "fact": "Jacksonville Jaguars beat Pittsburgh Steelers 27-9 last game while Pittsburgh Steelers was penalized 7 times for 62 yards (to 4 for 20).",
-          "key": "flag_help",
-          "leanPct": 54.9,
-          "leans": "Houston Texans",
+          "weight": 0.5,
           "live": "14-9",
+          "key": "flag_help",
           "name": "Help from the flags",
-          "pct": 54.9,
-          "record": "150-123",
-          "says": "fade",
           "team": "Jacksonville Jaguars",
+          "says": "fade",
+          "fact": "Jacksonville Jaguars beat Pittsburgh Steelers 27-9 last game while Pittsburgh Steelers was penalized 7 times for 62 yards (to 4 for 20).",
+          "record": "150-123",
+          "pct": 54.9,
+          "leans": "Houston Texans",
+          "leanPct": 54.9,
+          "against": false,
           "unit": "ATS",
-          "weight": 0.5
+          "result": "miss"
         }
       ],
-      "time": "1:00 PM ET"
+      "time": "1:00 PM ET",
+      "altTrendCorrect": null,
+      "altTrendReturn": null,
+      "altTrendCover": null,
+      "altTrendSpreadReturn": null,
+      "altBlowoutCorrect": null,
+      "altBlowoutReturn": null,
+      "altBlowoutCover": null,
+      "altBlowoutSpreadReturn": null,
+      "final": true,
+      "gradedFields": [
+        "altCorrect",
+        "altCover",
+        "altReturn",
+        "altSpreadReturn",
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altBlowoutCheck": "Neither team's most recent game was a win by 17+ points (Dolphins lost by 6, Packers lost by 3) -- check does not apply to either side.",
@@ -1512,26 +1614,26 @@
         "ml": {
           "home": [
             -238.0,
-            -221.0
+            -226.0
           ],
           "away": [
             195.0,
-            184.0
+            188.0
           ]
         },
-        "checked": "2026-12-20T20:55:08+00:00"
+        "checked": "2026-12-20T21:18:43+00:00"
       },
       "liveLine": {
         "awaySpread": 4.5,
         "homeSpread": -4.5,
-        "awaySpreadOdds": -117,
+        "awaySpreadOdds": -118,
         "homeSpreadOdds": -102,
-        "awayMoneyline": 184,
-        "homeMoneyline": -221,
+        "awayMoneyline": 188,
+        "homeMoneyline": -226,
         "total": 51.5,
-        "overOdds": -110,
-        "underOdds": -109,
-        "at": "2026-12-20T20:55:08+00:00"
+        "overOdds": -114,
+        "underOdds": -105,
+        "at": "2026-12-20T21:18:43+00:00"
       },
       "offGap": 16.13,
       "pick": null,
@@ -1702,26 +1804,26 @@
         "ml": {
           "home": [
             180.0,
-            232.0
+            233.0
           ],
           "away": [
             -218.0,
-            -284.0
+            -285.0
           ]
         },
-        "checked": "2026-12-20T20:55:08+00:00"
+        "checked": "2026-12-20T21:18:43+00:00"
       },
       "liveLine": {
         "awaySpread": -6.5,
         "homeSpread": 6.5,
         "awaySpreadOdds": -113,
         "homeSpreadOdds": -106,
-        "awayMoneyline": -284,
-        "homeMoneyline": 232,
+        "awayMoneyline": -285,
+        "homeMoneyline": 233,
         "total": 44.5,
         "overOdds": -106,
         "underOdds": -114,
-        "at": "2026-12-20T20:55:08+00:00"
+        "at": "2026-12-20T21:18:43+00:00"
       },
       "offGap": 22.58,
       "pick": null,
