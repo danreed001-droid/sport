@@ -718,7 +718,7 @@
       "altCategoryTally": "0-4",
       "altConfidence": "lean",
       "altCorrect": null,
-      "altCover": null,
+      "altCover": false,
       "altPick": "St. John's Red Storm",
       "altReasons": [
         "Scoring margin: DePaul PD/g +15.0 vs St. John's +18.5 (season) -- favors St. John's Red Storm",
@@ -732,12 +732,12 @@
         "Matchup splits: No specific verifiable unit-vs-unit mismatch identified -- neutral"
       ],
       "altReturn": null,
-      "altSpreadReturn": null,
+      "altSpreadReturn": -100.0,
       "away": "DePaul Blue Demons",
       "awayMoneyline": 577,
       "awayPDpg": 15,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 61.0,
       "awaySpread": 11.5,
       "awaySpreadOdds": -106,
       "confidence": "skip",
@@ -749,7 +749,7 @@
       "homeMoneyline": -790,
       "homePDpg": 18.5,
       "homeRank": 14,
-      "homeScore": null,
+      "homeScore": 72.0,
       "homeSpread": -11.5,
       "homeSpreadOdds": -114,
       "lineMove": {
@@ -800,18 +800,19 @@
       "storylines": [
         {
           "weight": 1,
-          "live": "30-26",
+          "live": "31-26",
           "key": "last_season_grudge",
           "name": "Last year's grudge",
           "team": "DePaul Blue Demons",
           "says": "back",
           "fact": "DePaul lost to St. John's 56-68 last season (2026-02-03).",
-          "record": "1583-1456",
+          "record": "1584-1456",
           "pct": 52.1,
           "leans": "DePaul Blue Demons",
           "leanPct": 52.1,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -826,10 +827,18 @@
           "leans": "St. John's Red Storm",
           "leanPct": 54.2,
           "against": true,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "hit"
         }
       ],
-      "time": "8:30 PM ET"
+      "time": "8:30 PM ET",
+      "final": true,
+      "gradedFields": [
+        "altCover",
+        "altSpreadReturn",
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "2-0",
