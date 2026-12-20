@@ -343,18 +343,18 @@
       "homeYPP": 5.9,
       "injuries": {
         "away": {
-          "4432595": "injured reserve",
-          "4239094": "injured reserve",
-          "5150662": "questionable",
+          "4683553": "out",
+          "15168": "out",
+          "4875381": "out",
           "3916577": "out",
-          "4429067": "out"
+          "4723086": "out"
         },
         "home": {
-          "4362506": "questionable",
+          "4362506": "out",
+          "4684527": "out",
           "4688552": "out",
-          "4242433": "injured reserve",
-          "4401823": "injured reserve",
-          "4606712": "injured reserve"
+          "5076951": "out",
+          "4683153": "out"
         }
       },
       "lineMove": {
@@ -369,26 +369,26 @@
         "ml": {
           "home": [
             -185.0,
-            -177.0
+            -176.0
           ],
           "away": [
             154.0,
-            149.0
+            148.0
           ]
         },
-        "checked": "2026-12-19T23:20:06+00:00"
+        "checked": "2026-12-20T00:16:27+00:00"
       },
       "liveLine": {
         "awaySpread": 3,
         "homeSpread": -3,
         "awaySpreadOdds": -101,
         "homeSpreadOdds": -119,
-        "awayMoneyline": 149,
-        "homeMoneyline": -177,
+        "awayMoneyline": 148,
+        "homeMoneyline": -176,
         "total": 56.5,
         "overOdds": -105,
         "underOdds": -114,
-        "at": "2026-12-19T23:20:06+00:00"
+        "at": "2026-12-20T00:16:27+00:00"
       },
       "offGap": -25.81,
       "pick": null,
@@ -423,7 +423,82 @@
       ],
       "thirdReturn": null,
       "thirdSpreadReturn": null,
-      "time": "8:20 PM ET"
+      "time": "8:20 PM ET",
+      "starterOut": {
+        "checked": "2026-12-20T00:16:26+00:00",
+        "line": {
+          "open": -3.5,
+          "now": -3.0
+        },
+        "away": [
+          {
+            "player": "Colston Loveland",
+            "pos": "TE",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 2,
+            "avg": [
+              11,
+              5.5,
+              3.7,
+              36.1,
+              0.3
+            ],
+            "gainers": [
+              {
+                "player": "Sam Roush",
+                "pos": "TE",
+                "with": [
+                  6,
+                  2.2,
+                  1.8,
+                  17.7,
+                  0.0
+                ],
+                "without": [
+                  2,
+                  1.5,
+                  0.5,
+                  14.0,
+                  0.0
+                ]
+              },
+              {
+                "player": "Stephen Carlson",
+                "pos": "TE",
+                "with": [
+                  1,
+                  4.0,
+                  2.0,
+                  30.0,
+                  0.0
+                ],
+                "without": [
+                  2,
+                  2.5,
+                  1.0,
+                  5.0,
+                  0.0
+                ]
+              },
+              {
+                "player": "Cole Kmet",
+                "pos": "TE",
+                "with": [
+                  7,
+                  2.0,
+                  1.4,
+                  12.4,
+                  0.1
+                ],
+                "without": null
+              }
+            ]
+          }
+        ],
+        "home": []
+      }
     }
   ]
 }

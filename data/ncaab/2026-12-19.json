@@ -214,7 +214,7 @@
       "altCategoryTally": "0-4",
       "altConfidence": "lean",
       "altCorrect": null,
-      "altCover": null,
+      "altCover": true,
       "altPick": "UCLA Bruins",
       "altReasons": [
         "Scoring margin: Quinnipiac PD/g -6.4 vs UCLA +22.0 (season) -- favors UCLA Bruins",
@@ -228,12 +228,12 @@
         "Matchup splits: No specific verifiable unit-vs-unit mismatch identified -- neutral"
       ],
       "altReturn": null,
-      "altSpreadReturn": null,
+      "altSpreadReturn": 95.24,
       "away": "Quinnipiac Bobcats",
       "awayMoneyline": 29500,
       "awayPDpg": -6.4,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 46.0,
       "awaySpread": 34.5,
       "awaySpreadOdds": -115,
       "confidence": "solid",
@@ -245,7 +245,7 @@
       "homeMoneyline": -29412,
       "homePDpg": 22,
       "homeRank": 9,
-      "homeScore": null,
+      "homeScore": 114.0,
       "homeSpread": -34.5,
       "homeSpreadOdds": -105,
       "lineMove": {
@@ -272,9 +272,9 @@
       },
       "offGap": 76.1,
       "pick": "UCLA Bruins",
-      "pickCover": null,
+      "pickCover": true,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": 95.24,
       "skipReason": null,
       "skipped": false,
       "statLines": [
@@ -282,13 +282,22 @@
         "AdjOE 101.1 (rank 286/365) vs 122.2 (rank 9/365) -- 21.70th vs 97.80th pct -- gap 76.10",
         "AdjDE 111.3 (rank 257) vs 97.7 (rank 26); no def-veto (UCLA's defense is far better, not worse, than Quinnipiac's)"
       ],
-      "time": "4:30 PM ET"
+      "time": "4:30 PM ET",
+      "final": true,
+      "gradedFields": [
+        "altCover",
+        "altSpreadReturn",
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "0-4",
       "altConfidence": "lean",
       "altCorrect": null,
-      "altCover": null,
+      "altCover": true,
       "altPick": "USC Trojans",
       "altReasons": [
         "Scoring margin: Jacksonville PD/g -14.0 vs USC +18.3 (season) -- favors USC Trojans",
@@ -302,13 +311,13 @@
         "Matchup splits: No specific verifiable unit-vs-unit mismatch identified -- neutral"
       ],
       "altReturn": null,
-      "altSpreadReturn": null,
+      "altSpreadReturn": 89.29,
       "auditNote": "Research check: moneyline corrected to DraftKings +3900/-10000 (was +29000/-29412); injury text corrected; picks unchanged.",
       "away": "Jacksonville Dolphins",
       "awayMoneyline": 3900,
       "awayPDpg": -14,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 52.0,
       "awaySpread": 27.5,
       "awaySpreadOdds": -108,
       "confidence": "solid",
@@ -320,7 +329,7 @@
       "homeMoneyline": -10000,
       "homePDpg": 18.3,
       "homeRank": 15,
-      "homeScore": null,
+      "homeScore": 97.0,
       "homeSpread": -27.5,
       "homeSpreadOdds": -112,
       "lineMove": {
@@ -357,9 +366,9 @@
       },
       "offGap": 33.24,
       "pick": "USC Trojans",
-      "pickCover": null,
+      "pickCover": true,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": 89.29,
       "skipReason": null,
       "skipped": false,
       "statLines": [
@@ -381,10 +390,20 @@
           "says": "fade",
           "team": "USC Trojans",
           "unit": "ATS",
-          "weight": 0.5
+          "weight": 0.5,
+          "result": "miss"
         }
       ],
-      "time": "4:30 PM ET"
+      "time": "4:30 PM ET",
+      "final": true,
+      "gradedFields": [
+        "altCover",
+        "altSpreadReturn",
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "0-2",
@@ -642,34 +661,34 @@
       ],
       "storylines": [
         {
-          "against": false,
-          "fact": "Ole Miss lost to NC State 62-76 last season (2025-12-21).",
+          "weight": 1,
+          "live": "30-26",
           "key": "last_season_grudge",
-          "leanPct": 52.1,
-          "leans": "Ole Miss Rebels",
-          "live": "29-26",
           "name": "Last year's grudge",
-          "pct": 52.1,
-          "record": "1582-1456",
-          "says": "back",
           "team": "Ole Miss Rebels",
-          "unit": "ATS",
-          "weight": 1
+          "says": "back",
+          "fact": "Ole Miss lost to NC State 62-76 last season (2025-12-21).",
+          "record": "1583-1456",
+          "pct": 52.1,
+          "leans": "Ole Miss Rebels",
+          "leanPct": 52.1,
+          "against": false,
+          "unit": "ATS"
         },
         {
-          "against": true,
-          "fact": "Ole Miss won its last three by 30, 27, 21.",
-          "key": "steamroller",
-          "leanPct": 57.7,
-          "leans": "Ole Miss Rebels",
+          "weight": 1,
           "live": "8-9",
+          "key": "steamroller",
           "name": "Steamroller",
-          "pct": 42.3,
-          "record": "101-138",
-          "says": "fade",
           "team": "Ole Miss Rebels",
-          "unit": "ATS",
-          "weight": 1
+          "says": "fade",
+          "fact": "Ole Miss won its last three by 30, 27, 21.",
+          "record": "101-138",
+          "pct": 42.3,
+          "leans": "Ole Miss Rebels",
+          "leanPct": 57.7,
+          "against": true,
+          "unit": "ATS"
         }
       ],
       "time": "7:00 PM ET"
@@ -703,8 +722,8 @@
       "confidence": "skip",
       "correct": null,
       "gameTotal": 146.5,
-      "gameTotalOverOdds": -110,
-      "gameTotalUnderOdds": -110,
+      "gameTotalOverOdds": -114,
+      "gameTotalUnderOdds": -106,
       "home": "St. John's Red Storm",
       "homeMoneyline": -790,
       "homePDpg": 18.5,
@@ -741,9 +760,9 @@
         "awayMoneyline": 516,
         "homeMoneyline": -700,
         "total": 146.5,
-        "overOdds": -110,
-        "underOdds": -110,
-        "at": "2026-12-19T19:39:43+00:00"
+        "overOdds": -114,
+        "underOdds": -106,
+        "at": "2026-12-20T00:16:26+00:00"
       },
       "offGap": 26.92,
       "pick": null,
@@ -759,34 +778,34 @@
       ],
       "storylines": [
         {
-          "against": false,
-          "fact": "DePaul lost to St. John's 56-68 last season (2026-02-03).",
+          "weight": 1,
+          "live": "30-26",
           "key": "last_season_grudge",
-          "leanPct": 52.1,
-          "leans": "DePaul Blue Demons",
-          "live": "29-26",
           "name": "Last year's grudge",
-          "pct": 52.1,
-          "record": "1582-1456",
-          "says": "back",
           "team": "DePaul Blue Demons",
-          "unit": "ATS",
-          "weight": 1
+          "says": "back",
+          "fact": "DePaul lost to St. John's 56-68 last season (2026-02-03).",
+          "record": "1583-1456",
+          "pct": 52.1,
+          "leans": "DePaul Blue Demons",
+          "leanPct": 52.1,
+          "against": false,
+          "unit": "ATS"
         },
         {
-          "against": true,
-          "fact": "DePaul's first conference game; it's a +11.5 underdog.",
-          "key": "conf_opener_dog",
-          "leanPct": 54.2,
-          "leans": "St. John's Red Storm",
+          "weight": 1,
           "live": "3-3",
+          "key": "conf_opener_dog",
           "name": "Conference-opener underdog",
-          "pct": 45.8,
-          "record": "103-122",
-          "says": "back",
           "team": "DePaul Blue Demons",
-          "unit": "ATS",
-          "weight": 1
+          "says": "back",
+          "fact": "DePaul's first conference game; it's a +11.5 underdog.",
+          "record": "103-122",
+          "pct": 45.8,
+          "leans": "St. John's Red Storm",
+          "leanPct": 54.2,
+          "against": true,
+          "unit": "ATS"
         }
       ],
       "time": "8:30 PM ET"
@@ -854,14 +873,14 @@
       "liveLine": {
         "awaySpread": -11.5,
         "homeSpread": 11.5,
-        "awaySpreadOdds": -113,
-        "homeSpreadOdds": -107,
+        "awaySpreadOdds": -108,
+        "homeSpreadOdds": -112,
         "awayMoneyline": -770,
         "homeMoneyline": 563,
         "total": 154.5,
         "overOdds": -113,
         "underOdds": -107,
-        "at": "2026-12-19T23:20:06+00:00"
+        "at": "2026-12-20T00:16:27+00:00"
       },
       "offGap": 32.42,
       "pick": "Utah State Aggies",
@@ -971,14 +990,14 @@
       "liveLine": {
         "awaySpread": -6.5,
         "homeSpread": 6.5,
-        "awaySpreadOdds": -112,
-        "homeSpreadOdds": -108,
+        "awaySpreadOdds": -107,
+        "homeSpreadOdds": -113,
         "awayMoneyline": -255,
         "homeMoneyline": 207,
         "total": 157.5,
         "overOdds": -113,
         "underOdds": -107,
-        "at": "2026-12-19T22:25:03+00:00"
+        "at": "2026-12-20T00:16:27+00:00"
       },
       "offGap": 11.26,
       "pick": null,
