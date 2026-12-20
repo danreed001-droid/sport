@@ -2,7 +2,7 @@
   "date": "2026-12-20",
   "weekday": "Sunday",
   "sport": "soccer",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-20T13:05:25Z",
   "auditChanges": [
     "Soccer Gladbach@Schalke: striker is Kleindienst (first start since Sept) -> lineup-change rule voids Gladbach Scoring margin/Form; Sander out; tally H0-D2-A2 -> H0-D2-A0, still pass",
@@ -39,11 +39,6 @@
       "confidence": "skip",
       "correct": null,
       "drawMoneyline": 230,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ],
       "home": "Fiorentina",
       "homeDrawRate": 0.2,
       "homeGDpg": -0.49,
@@ -92,13 +87,6 @@
       "confidence": "toss-up",
       "correct": true,
       "drawMoneyline": 225,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ],
       "home": "Torino",
       "homeDrawRate": 0.27,
       "homeGDpg": -0.38,
@@ -146,11 +134,6 @@
       "confidence": "skip",
       "correct": null,
       "drawMoneyline": 240,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ],
       "home": "Venezia",
       "homeDrawRate": 0.13,
       "homeGDpg": -1.07,
@@ -257,14 +240,7 @@
         "xG/g (net) -0.43 vs -0.84",
         "Keeper save% n/a vs 64.5% (Bijlow vs Okoye)"
       ],
-      "time": "5:00 PM CET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ]
+      "time": "5:00 PM CET"
     },
     {
       "altCategoryTally": "Home 5 \u2013 Draw 0 \u2013 Away 2",
@@ -289,12 +265,12 @@
       "awayGK": "Vanja Milinkovic-Savic",
       "awayKeeperSavePct": null,
       "awayMoneyline": 155,
-      "awayScore": null,
+      "awayScore": 2.0,
       "awayStriker": "Rasmus Hojlund",
       "awayXGpg": 0.78,
       "competition": "Serie A",
       "confidence": "toss-up",
-      "correct": null,
+      "correct": false,
       "drawMoneyline": 275,
       "gameTotal": 3.5,
       "gameTotalOverOdds": 100,
@@ -305,7 +281,7 @@
       "homeGK": "Marco Sportiello",
       "homeKeeperSavePct": null,
       "homeMoneyline": 140,
-      "homeScore": null,
+      "homeScore": 2.0,
       "homeStriker": "Nikola Krstovic",
       "homeXGpg": -0.06,
       "lineMove": {
@@ -347,7 +323,7 @@
         "at": "2026-12-20T19:27:18+00:00"
       },
       "pick": "Napoli",
-      "pickReturn": null,
+      "pickReturn": -100.0,
       "result": null,
       "skipped": false,
       "statLines": [
@@ -382,13 +358,6 @@
       "confidence": "solid",
       "correct": true,
       "drawMoneyline": 450,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ],
       "home": "Brighton",
       "homeDrawRate": 0.2,
       "homeGDpg": 1.13,
@@ -437,13 +406,6 @@
       "confidence": "toss-up",
       "correct": false,
       "drawMoneyline": 230,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ],
       "home": "Nottingham Forest",
       "homeDrawRate": 0.4,
       "homeGDpg": -0.33,
@@ -491,13 +453,6 @@
       "confidence": "lean",
       "correct": false,
       "drawMoneyline": 240,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ],
       "home": "Sunderland",
       "homeDrawRate": 0.27,
       "homeGDpg": -0.73,
@@ -604,16 +559,7 @@
         "xG/g (net) +0.81 vs -0.17",
         "Arsenal unbeaten at home all season; Man United have zero away wins all season"
       ],
-      "time": "4:30 PM GMT",
-      "final": true,
-      "gradedFields": [
-        "altCorrect",
-        "altReturn",
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ]
+      "time": "4:30 PM GMT"
     },
     {
       "altCategoryTally": "Home 3 \u2013 Draw 0 \u2013 Away 0",
@@ -641,16 +587,9 @@
       "confidence": "toss-up",
       "correct": true,
       "drawMoneyline": 277,
-      "final": true,
       "gameTotal": 2.5,
       "gameTotalOverOdds": -165,
       "gameTotalUnderOdds": 130,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ],
       "home": "Freiburg",
       "homeDrawRate": 0.23,
       "homeGDpg": 0.45,
@@ -795,16 +734,7 @@
         "xG/g (net) -1.28 vs -0.40",
         "Union on a 5-game losing streak, winless in 8; Hoffenheim won their last 2 including a 3-1 upset of Bayern"
       ],
-      "time": "4:30 PM CET",
-      "final": true,
-      "gradedFields": [
-        "altCorrect",
-        "altReturn",
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ]
+      "time": "4:30 PM CET"
     },
     {
       "altCategoryTally": "Home 0 \u2013 Draw 2 \u2013 Away 0",
@@ -895,12 +825,7 @@
         "xG/g (net) -0.98 vs -0.77",
         "Billed as a relegation 'basement duel' \u2014 Schalke 16th, Gladbach 18th"
       ],
-      "time": "6:30 PM CET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "time": "6:30 PM CET"
     },
     {
       "altCategoryTally": "Home 1 \u2013 Draw 0 \u2013 Away 1",
@@ -927,11 +852,6 @@
       "confidence": "skip",
       "correct": null,
       "drawMoneyline": 310,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ],
       "home": "Rayo Vallecano",
       "homeDrawRate": 0.19,
       "homeGDpg": -0.75,
@@ -978,14 +898,9 @@
       "confidence": "skip",
       "correct": null,
       "drawMoneyline": 245,
-      "final": true,
       "gameTotal": 2.5,
       "gameTotalOverOdds": 120,
       "gameTotalUnderOdds": -150,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ],
       "home": "Celta Vigo",
       "homeDrawRate": 0.5,
       "homeGDpg": -0.31,
@@ -1127,14 +1042,7 @@
         "xG/g (net) +0.10 vs -0.30",
         "Draw rate 38% vs 38%"
       ],
-      "time": "5:30 PM CET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ]
+      "time": "5:30 PM CET"
     },
     {
       "altCategoryTally": "Home 1 \u2013 Draw 0 \u2013 Away 1",
@@ -1221,12 +1129,7 @@
         "xG/g (net) -0.70 vs -0.60",
         "Both in/near the relegation zone (Getafe 18th, Levante 17th, 13 pts each)"
       ],
-      "time": "5:30 PM CET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "time": "5:30 PM CET"
     },
     {
       "altCategoryTally": "Home 2 \u2013 Draw 0 \u2013 Away 1",
@@ -1247,7 +1150,7 @@
       "awayGK": "Thibaut Courtois",
       "awayKeeperSavePct": null,
       "awayMoneyline": -550,
-      "awayScore": null,
+      "awayScore": 3.0,
       "awayStriker": "Kylian Mbappe",
       "awayXGpg": 1.2,
       "competition": "La Liga",
@@ -1263,7 +1166,7 @@
       "homeGK": "Leo Rom\u00e1n",
       "homeKeeperSavePct": null,
       "homeMoneyline": 1000,
-      "homeScore": null,
+      "homeScore": 0.0,
       "homeStriker": "Bebe Nsongo Tonfack",
       "homeXGpg": -0.3,
       "lineMove": {
@@ -1315,5 +1218,6 @@
       ],
       "time": "8:00 PM CET"
     }
-  ]
+  ],
+  "scoredAt": "2026-12-20T22:14:11.435696+00:00"
 }
