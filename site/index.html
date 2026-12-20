@@ -588,6 +588,10 @@ details.why{font-size:12px;color:var(--muted);}
 .ncway[aria-pressed="true"]{background:var(--mine);border-color:var(--mine);color:#fff;} .ncway.x{padding:5px 9px;font-weight:400;color:var(--muted);}
 .ncbet label{display:inline-flex;align-items:center;gap:4px;color:var(--muted);} .ncbet .ncin{width:64px;padding:4px 6px;font:inherit;font-size:13px;border:1px solid var(--rule-2);border-radius:7px;background:var(--surface);color:var(--ink);}
 .ncbet .ncyou{font-size:13.5px;} .ncbet.done{font-size:13px;}
+.ncpick.wd{opacity:.82;border-style:dashed;} .ncpick.wd .nch b{text-decoration:line-through;font-weight:600;}
+.ncpick .ncwarn.wd{background:rgba(220,38,38,.13);} .ncpick .ncupd{margin-top:6px;padding:4px 8px;border-radius:7px;background:rgba(22,163,74,.13);font-size:12.5px;}
+.ncwd{display:inline-block;padding:0 7px;border-radius:999px;border:1px solid var(--loss,#dc2626);color:var(--loss,#dc2626);font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;}
+.ncadd{color:var(--muted);font-size:12px;}
 .nccf{display:inline-block;padding:0 7px;border-radius:999px;border:1px solid var(--nc-ink);color:var(--nc-ink);font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;}
 .ncbox details{margin-top:8px;font-size:12.5px;} .ncbox details summary{cursor:pointer;color:var(--nc-ink);font-weight:600;}
 .ncbox .ncres{width:100%;border-collapse:collapse;margin-top:6px;} .ncbox .ncres td,.ncbox .ncres th{text-align:left;vertical-align:top;padding:4px 8px 4px 0;border-top:1px solid var(--rule-2);font-size:12.5px;}
@@ -4779,15 +4783,18 @@ footer b{color:var(--ink);}
     return ' '+resCell(p.result)+(num(p.profit) ? ' <span class="mono '+cls(p.profit)+'">'+money(p.profit)+'</span>' : '')
       + (num(p.awayScore) ? ' <span class="muted">Final '+p.awayScore+'\u2013'+p.homeScore+(num(p.actual) ? ' \u00b7 finished with '+p.actual : '')+'</span>' : '');
   }
+  function ncTime(t){ if(!t) return ''; var d = new Date(t); return isNaN(d) ? '' : d.toLocaleTimeString('en-US', {hour:'numeric', minute:'2-digit', timeZone:'America/New_York'})+' ET'; }
   function ncPickHtml(p){
+    var wd = !!p.withdrawn, at = ncTime(wd ? p.withdrawnAt : p.checkedAt), add = ncTime(p.addedAt);
     var src = (p.sources || []).map(function(x){ return x.u ? '<a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.t || x.u)+'</a>' : esc(x.t); }).join(' \u00b7 ');
-    return '<div class="ncpick"><div class="nch"><b>'+ncLine(p)+'</b>'+(p.confidence ? '<span class="nccf">'+esc(p.confidence)+'</span>' : '')+ncResult(p)+'</div>'
+    return '<div class="ncpick'+(wd ? ' wd' : '')+'"><div class="nch"><b>'+ncLine(p)+'</b>'+(wd ? '<span class="ncwd">Withdrawn</span>' : (p.confidence ? '<span class="nccf">'+esc(p.confidence)+'</span>' : '')+(add ? '<span class="ncadd">added '+esc(add)+'</span>' : '')+ncResult(p))+'</div>'
       + '<div class="ncg">'+esc(NC_LG[p.league] || p.league)+' \u00b7 '+(p.gid ? '<a href="#g-'+esc(p.gid)+'" data-ncg="'+esc(p.gid)+'">'+esc(p.away)+' @ '+esc(p.home)+'</a>' : esc(p.away)+' @ '+esc(p.home))+(p.time ? ' \u00b7 '+esc(p.time) : '')+(p.open != null && p.open !== '' && !/not found/i.test(String(p.open)) ? ' \u00b7 opened '+esc(String(p.open)) : '')+'</div>'
+      + (wd ? '<div class="ncwarn wd"><b>Withdrawn'+(at ? ' at '+esc(at) : '')+' \u2014 not a pick, not graded.</b> '+esc(p.withdrawnWhy || '')+'</div>' : p.update ? '<div class="ncupd"><b>\u2713 Rechecked'+(at ? ' '+esc(at) : '')+':</b> '+esc(p.update)+'</div>' : '')
       + (p.book && String(p.book) !== ncBook(p) ? '<p class="ncsit"><b>Books:</b> '+esc(String(p.book))+'</p>' : '')
       + (p.reason ? '<p>'+esc(p.reason)+'</p>' : '')
       + (p.situational ? '<p class="ncsit"><b>Situational:</b> '+esc(p.situational)+'</p>' : '')
       + (p.notes ? '<p class="ncsit">'+esc(p.notes)+'</p>' : '')
-      + (p.recheck && !p.result ? '<div class="ncwarn">\u26a0 Recheck 60\u201390 minutes before tip: '+esc(p.recheck)+'</div>' : '')
+      + (p.recheck && !p.result && !wd ? '<div class="ncwarn">\u26a0 Recheck 60\u201390 minutes before tip: '+esc(p.recheck)+'</div>' : '')
       + (src ? '<div class="ncsrc">Sources: '+src+'</div>' : '')+ncBetRow(p)+'</div>';
   }
   // Your own bet on one of its picks, with it or against it (2026-12-20, the user's ask). It counts in
@@ -4805,7 +4812,7 @@ footer b{color:var(--ink);}
   }
   function ncBetRow(p){
     if(!p.key) return '';
-    var b = ncEff(p), m = p.mine, locked = !!p.result || VIEW_PAST;
+    var b = ncEff(p), m = p.mine, locked = !!p.result || !!p.withdrawn || VIEW_PAST;
     if(locked){
       if(!m) return '';
       return '<div class="ncbet done"><span class="lbl">Your bet</span> <b>'+esc(m.way === 'with' ? 'With it' : 'Against it')+':</b> '+esc(m.label)+' <span class="mono">('+(num(m.odds) ? sgn(m.odds) : '-110')+')</span>'
@@ -4831,7 +4838,7 @@ footer b{color:var(--ink);}
     if(t.firstElementChild){ el.replaceWith(t.firstElementChild); if(open){ var d = document.querySelector('#newclaude details'); if(d) d.open = true; } }
   }
   function ncSet(key, way){
-    var p = ncPickByKey(key); if(!p || p.result || VIEW_PAST) return;
+    var p = ncPickByKey(key); if(!p || p.result || p.withdrawn || VIEW_PAST) return;
     var cur = ncEff(p);
     if(way === 'none' || (cur && cur.way === way)){ if(p.mine) pendingNc[key] = 'none'; else delete pendingNc[key]; }
     else { var d = ncDefault(p, way); if(cur && num(cur.units)) d.units = cur.units; pendingNc[key] = d; }
@@ -4853,19 +4860,20 @@ footer b{color:var(--ink);}
     var sec = function(key, title, lgs){
       var mine = P.filter(function(p){ return lgs.indexOf(p.league) >= 0; }), note = (S[key] || {}).note;
       if(!mine.length && !note) return '';
-      return '<div class="ncsec">'+title+' <span>'+(mine.length ? mine.length+' pick'+(mine.length === 1 ? '' : 's') : 'no bet')+(note ? ' \u00b7 '+esc(note) : '')+'</span></div>'+mine.map(ncPickHtml).join('');
+      var liveN = mine.filter(function(p){ return !p.withdrawn; }).length, outN = mine.length - liveN;
+      return '<div class="ncsec">'+title+' <span>'+(liveN ? liveN+' pick'+(liveN === 1 ? '' : 's') : 'no bet')+(outN ? ' \u00b7 '+outN+' withdrawn' : '')+(note ? ' \u00b7 '+esc(note) : '')+'</span></div>'+mine.map(ncPickHtml).join('');
     };
     var rs = R.length ? '<details><summary>Every game it researched ('+R.length+')</summary><div class="scroller"><table class="ncres"><thead><tr><th>Game</th><th>Line</th><th>Situational edge</th><th>Injuries</th></tr></thead><tbody>'
       + R.map(function(r){ return '<tr><td><b>'+esc(r.away)+' @ '+esc(r.home)+'</b><br><span class="muted">'+esc(NC_LG[r.league] || r.league || '')+(r.time ? ' \u00b7 '+esc(r.time) : '')+'</span></td><td>'+esc(r.spread == null ? '' : String(r.spread))+(r.total != null ? '<br>O/U '+esc(String(r.total)) : '')+'</td><td>'+esc(r.situational || '')+'</td><td>'+esc(r.injuries || '')+'</td></tr>'; }).join('')
       + '</tbody></table></div></details>' : '';
     return '<section class="ncbox" id="newclaude"><h2>New Claude</h2>'
-      + '<div class="ncsub">A stand-alone model: web research only, no other data from this page. Up to 3 NBA and 3 college bets a day'+(when ? ' \u00b7 written '+esc(when) : '')+'</div>'
+      + '<div class="ncsub">A stand-alone model: web research only, no other data from this page. Up to 3 NBA and 3 college bets a day'+(when ? ' \u00b7 written '+esc(when) : '')+(ncTime(N.updated) ? ' \u00b7 rechecked '+esc(ncTime(N.updated)) : '')+'</div>'
       + sec('nba', 'NBA', ['nba']) + sec('college', 'College', ['ncaam','ncaaw']) + rs
       + '<p class="ncnote">Graded at the line and price it found, $100 a bet. Lines move: check the number before betting.</p></section>';
   }
   // A New Claude pick on this game, as a badge with the other models.
   function ncBadge(g){
-    var P = ((DATA.newClaude || {}).picks || []).filter(function(p){ return p.gid === g.id; });
+    var P = ((DATA.newClaude || {}).picks || []).filter(function(p){ return p.gid === g.id && !p.withdrawn; });
     if(!P.length) return '';
     return '<div class="badge nc"><span class="lbl">New Claude</span><span class="val">'+P.map(function(p){ return esc(p.label)+(p.result && p.result !== 'void' ? ' '+(p.result === 'W' ? '\u2713' : p.result === 'L' ? '\u2715' : 'push') : ''); }).join('<br>')+'</span>'+(P[0].confidence ? '<span class="tier">'+esc(P[0].confidence)+' confidence</span>' : '')+'</div>';
   }
