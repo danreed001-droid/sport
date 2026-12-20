@@ -4,25 +4,1274 @@
   "sport": "soccer",
   "scored": false,
   "generatedAt": "2026-12-20T13:05:25Z",
-  "auditChanges": ["Soccer Gladbach@Schalke: striker is Kleindienst (first start since Sept) -> lineup-change rule voids Gladbach Scoring margin/Form; Sander out; tally H0-D2-A2 -> H0-D2-A0, still pass", "Soccer Napoli@Atalanta: Napoli absence list corrected (Rrahmani, De Bruyne, Giovane out); tally unchanged, pass", "Soccer Real Madrid@Deportivo: home GK name Luis Roman -> Leo Román; no pick change"],
+  "auditChanges": [
+    "Soccer Gladbach@Schalke: striker is Kleindienst (first start since Sept) -> lineup-change rule voids Gladbach Scoring margin/Form; Sander out; tally H0-D2-A2 -> H0-D2-A0, still pass",
+    "Soccer Napoli@Atalanta: Napoli absence list corrected (Rrahmani, De Bruyne, Giovane out); tally unchanged, pass",
+    "Soccer Real Madrid@Deportivo: home GK name Luis Roman -> Leo Rom\u00e1n; no pick change"
+  ],
   "auditedAt": "2026-12-20T17:41:18Z",
   "games": [
-    {"altCategoryTally":"Home 4 – Draw 0 – Away 2","altConfidence":"pass","altCorrect":null,"altPick":null,"altReasons":["Scoring margin: favors Away (Bologna GD/g +0.11 vs Fiorentina -0.49; draw rates not both high enough to override)","Injuries/Lineup (weighted x2 — multi-player cluster): favors Home (Bologna missing CB Martin Vitik and attacking midfielder Lewis Ferguson, a 6-week absence, outweighing Fiorentina's single CB loss Pongracic)","Form: favors Away (Bologna 2W-2D-1L last 5 Serie A vs Fiorentina 1W-1D-3L)","Motivation/Spot: favors Home (Fiorentina 17th and fighting the relegation zone; Bologna 9th and comfortable, lower urgency)","Matchup splits: favors Home (Bologna have not beaten Fiorentina in two years and took just one point from their last two trips to Florence)","Rest, Travel, Weather/Venue, Market: neutral (no clear differential signal found)"],"altReturn":null,"attackGap":0.32,"away":"Bologna","awayDrawRate":0.27,"awayGDpg":0.11,"awayGK":"Lukasz Skorupski","awayKeeperSavePct":null,"awayMoneyline":215,"awayScore":3.0,"awayStriker":"Roberto Piccoli","awayXGpg":0.01,"competition":"Serie A","confidence":"skip","correct":null,"drawMoneyline":230,"final":true,"gradedFields":["awayScore","homeScore"],"home":"Fiorentina","homeDrawRate":0.2,"homeGDpg":-0.49,"homeGK":"David De Gea","homeKeeperSavePct":null,"homeMoneyline":123,"homeScore":1.0,"homeStriker":"Mateo Pellegrino","homeXGpg":0.33,"pick":null,"pickReturn":null,"result":null,"skipReason":"attack-gap","skipped":true,"statLines":["GD/g -0.49 vs +0.11 (blended 50/50 this/last season)","xG/g (net) +0.33 vs +0.01","Draw rate 20% vs 27%"],"time":"11:30 AM CET"},
-    {"altCategoryTally":"Home 2 – Draw 0 – Away 2","altConfidence":"pass","altCorrect":null,"altPick":null,"altReasons":["Scoring margin: favors Home (Torino GD/g -0.38 vs Cagliari -0.50)","Travel: favors Home (Cagliari travel from Sardinia for an away trip to Turin)","Form: favors Away (Cagliari took 4 of a possible 15 points in last 5 vs Torino's 3, including a win Cagliari has that Torino lacks)","Matchup splits: favors Away (Cagliari swept both meetings last season 2-1/2-1 and have won 3 of the last 4 meetings; Nzola has 3 Serie A goals vs Torino)","Rest, Injuries/Lineup, Motivation/Spot, Weather/Venue, Market: neutral (no clear differential signal found; Torino's Comuzzo and Cagliari's doubtful Mina roughly offset)"],"altReturn":null,"attackGap":0.43,"away":"Cagliari","awayDrawRate":0.13,"awayGDpg":-0.5,"awayGK":"Elia Caprile","awayKeeperSavePct":75.3,"awayMoneyline":275,"awayScore":0.0,"awayStriker":"Daniel Maldini","awayXGpg":-0.73,"competition":"Serie A","confidence":"toss-up","correct":true,"drawMoneyline":225,"final":true,"gradedFields":["awayScore","correct","homeScore","pickReturn"],"home":"Torino","homeDrawRate":0.27,"homeGDpg":-0.38,"homeGK":"Lucas Perri","homeKeeperSavePct":null,"homeMoneyline":102,"homeScore":1.0,"homeStriker":"Che Adams","homeXGpg":-0.3,"pick":"Torino","pickReturn":102.0,"result":null,"skipped":false,"statLines":["GD/g -0.38 vs -0.50 (blended 50/50 this/last season)","xG/g (net) -0.30 vs -0.73","Keeper save% n/a vs 75.3% (Perri vs Caprile)"],"time":"2:00 PM CET"},
-    {"altCategoryTally":"Home 4 – Draw 0 – Away 1","altConfidence":"pass","altCorrect":null,"altPick":null,"altReasons":["Scoring margin: favors Away (Monza GD/g -0.40 vs Venezia -1.07); note Monza's presumed striker Gustavo Varela is a thigh doubt per one source while another lists him in the predicted XI — sources conflict on whether he plays, which could weaken this category for Monza if he sits out, but he is not confirmed out so no discount applied","Injuries/Lineup (weighted x2 — multi-player cluster): favors Home (Monza missing defenders Birindelli and Lucchesi plus forward Ciurria, with striker Varela also a doubt, versus Venezia's lesser Franjic/Sverko absences)","Motivation/Spot: favors Home (Venezia 18th in the relegation zone and fighting for survival; Monza 14th and comparatively safer)","Matchup splits: favors Home (Venezia have won 3 of the last 6 meetings with 2 draws to Monza's 1 win)","Rest, Travel, Form, Weather/Venue, Market: neutral (no clear differential signal found)"],"altReturn":null,"attackGap":0.16,"away":"Monza","awayDrawRate":0.07,"awayGDpg":-0.4,"awayGK":"Demba Thiam","awayKeeperSavePct":null,"awayMoneyline":200,"awayScore":2.0,"awayStriker":"Gustavo Varela","awayXGpg":-0.03,"competition":"Serie A","confidence":"skip","correct":null,"drawMoneyline":240,"final":true,"gradedFields":["awayScore","homeScore"],"home":"Venezia","homeDrawRate":0.13,"homeGDpg":-1.07,"homeGK":"Filip Stankovic","homeKeeperSavePct":null,"homeMoneyline":123,"homeScore":1.0,"homeStriker":"Akor Adams","homeXGpg":-0.19,"pick":null,"pickReturn":null,"result":null,"skipReason":"attack-gap","skipped":true,"statLines":["GD/g -1.07 vs -0.40 (this season only; neither side has a 2025-26 Serie A sample)","xG/g (net) -0.19 vs -0.03"],"time":"2:00 PM CET"},
-    {"altCategoryTally":"Home 2 – Draw 0 – Away 2","altConfidence":"pass","altCorrect":null,"altPick":null,"altReasons":["Scoring margin: favors Home (Genoa GD/g -0.47 vs Udinese -0.61)","Matchup splits: favors Home (Genoa have lost just 1 of the last 9 meetings; Udinese's only win in that span was 2-0 in March)","Injuries/Lineup: favors Away (Genoa's CB Ostigard is a doubt with illness; Udinese's key positions — GK Okoye, striker Bayo — are intact)","Motivation/Spot: favors Away (Udinese sit last with 9 points and face a steep relegation fight, raising urgency; Genoa are comfortable in mid-table)","Rest, Travel, Form, Weather/Venue, Market: neutral (both sides are 1W-1D-3L in their last 5 with no clear differential)"],"altReturn":null,"attackGap":0.41,"away":"Udinese","awayDrawRate":0.2,"awayGDpg":-0.61,"awayGK":"Maduka Okoye","awayKeeperSavePct":64.5,"awayMoneyline":240,"awayScore":null,"awayStriker":"Vakoun Bayo","awayXGpg":-0.84,"competition":"Serie A","confidence":"toss-up","correct":null,"drawMoneyline":210,"gameTotal":2.5,"gameTotalOverOdds":150,"gameTotalUnderOdds":-190,"home":"Genoa","homeDrawRate":0.13,"homeGDpg":-0.47,"homeGK":"Justin Bijlow","homeKeeperSavePct":null,"homeMoneyline":118,"homeScore":null,"homeStriker":"Milutin Osmajic","homeXGpg":-0.43,"lineMove":{"checked":"2026-12-20T16:31:05+00:00","ml":{"away":[220.0,255.0],"draw":[220.0,190.0],"home":[110.0,120.0]},"spread":[-0.5,-0.5],"total":[2.5,2.5]},"liveLine":{"at":"2026-12-20T16:31:05+00:00","awayMoneyline":255,"awaySpread":0.5,"awaySpreadOdds":-160,"drawMoneyline":190,"homeMoneyline":120,"homeSpread":-0.5,"homeSpreadOdds":115,"overOdds":150,"total":2.5,"underOdds":-190},"pick":"Genoa","pickReturn":null,"result":null,"skipped":false,"statLines":["GD/g -0.47 vs -0.61 (blended 50/50 this/last season)","xG/g (net) -0.43 vs -0.84","Keeper save% n/a vs 64.5% (Bijlow vs Okoye)"],"time":"5:00 PM CET"},
-    {"altCategoryTally":"Home 5 – Draw 0 – Away 2","altConfidence":"pass","altCorrect":null,"altPick":null,"altReasons":["Scoring margin: favors Away (Napoli GD/g +0.42 vs Atalanta +0.23)","Rest: favors Home (Atalanta rested Krstovic, Kessie and De Ketelaere in midweek; Napoli started key players, including Lucca, in their Wednesday Coppa Italia match)","Travel: favors Home (Napoli make the long trip from Naples to Bergamo, roughly 800km)","Injuries/Lineup (weighted x2 — multi-player cluster): favors Home (Napoli are without GK Meret, centre-backs Buongiorno and Rrahmani, with Beukema out or doubtful, plus De Bruyne and Giovane out and Lucca out of the squad; Anguissa is a probable starter and Neres is back in training -- a far deeper crisis than Atalanta's Hien/Carnesecchi/Raspadori absences)","Form: favors Home (Atalanta 3W-2D-0L last 5 Serie A, all competitions even stronger; Napoli a mediocre 1W-3D-1L)","Matchup splits: favors Away (Napoli have won 7 of their last 11 visits to Bergamo)","Motivation/Spot, Weather/Venue, Market: neutral (no clear differential signal found)"],"altReturn":null,"attackGap":0.84,"auditNote":"Napoli absences corrected (De Bruyne, Giovane, Rrahmani out; Anguissa probable; Neres back); tally H5-D0-A2 unchanged, still a pass.","away":"Napoli","awayDrawRate":0.33,"awayGDpg":0.42,"awayGK":"Vanja Milinkovic-Savic","awayKeeperSavePct":null,"awayMoneyline":155,"awayScore":null,"awayStriker":"Rasmus Hojlund","awayXGpg":0.78,"competition":"Serie A","confidence":"toss-up","correct":null,"drawMoneyline":275,"gameTotal":3.5,"gameTotalOverOdds":-105,"gameTotalUnderOdds":-120,"home":"Atalanta","homeDrawRate":0.27,"homeGDpg":0.23,"homeGK":"Marco Sportiello","homeKeeperSavePct":null,"homeMoneyline":140,"homeScore":null,"homeStriker":"Nikola Krstovic","homeXGpg":-0.06,"lineMove":{"checked":"2026-12-20T14:25:04+00:00","ml":{"away":[115.0,160.0],"draw":[270.0,265.0],"home":[170.0,135.0]},"spread":[0.5,-0.5],"total":[3.5,3.5]},"liveLine":{"at":"2026-12-20T16:31:05+00:00","awayMoneyline":160,"awaySpread":0.5,"awaySpreadOdds":-180,"drawMoneyline":265,"homeMoneyline":135,"homeSpread":-0.5,"homeSpreadOdds":130,"overOdds":-105,"total":3.5,"underOdds":-120},"pick":"Napoli","pickReturn":null,"result":null,"skipped":false,"statLines":["GD/g +0.23 vs +0.42 (blended 50/50 this/last season)","xG/g (net) -0.06 vs +0.78"],"time":"7:45 PM CET"},
-    {"altCategoryTally":"Home 2 – Draw 0 – Away 1","altConfidence":"pass","altCorrect":null,"altPick":null,"altReasons":["Scoring margin: favors Home (Brighton GD/g +1.13 vs Ipswich -0.87)","Form: favors Home (Brighton 5 pts in last 5 — L L D D W — vs Ipswich's 1 pt — L D L L L, winless in 5)","Injuries/Lineup: favors Away (Brighton missing captain/starting CB Lewis Dunk; Ipswich's absences — Palacios, Furlong — are not core-position)","Rest, Travel, Motivation/Spot, Weather/Venue, Market, Matchup splits: neutral (no clear differential signal found)"],"altReturn":null,"attackGap":1.29,"away":"Ipswich Town","awayDrawRate":0.2,"awayGDpg":-0.87,"awayGK":"Christian Walton (contested with Kjell Scherpen — sources conflict on starter)","awayKeeperSavePct":null,"awayMoneyline":800,"awayScore":0.0,"awayStriker":"not confirmed","awayXGpg":-0.77,"competition":"Premier League","confidence":"solid","correct":true,"drawMoneyline":450,"final":true,"gradedFields":["awayScore","correct","homeScore","pickReturn"],"home":"Brighton","homeDrawRate":0.2,"homeGDpg":1.13,"homeGK":"Bart Verbruggen","homeKeeperSavePct":null,"homeMoneyline":-333,"homeScore":4.0,"homeStriker":"not confirmed","homeXGpg":0.52,"pick":"Brighton","pickReturn":30.03,"result":null,"skipped":false,"statLines":["GD/g +1.13 vs -0.87 (this season only; no reliable last-season blend found)","xG/g (net) +0.52 vs -0.77","Draw rate 20% vs 20%"],"time":"2:00 PM GMT"},
-    {"altCategoryTally":"Home 2 – Draw 1 – Away 2","altConfidence":"pass","altCorrect":null,"altPick":null,"altReasons":["Scoring margin: favors Draw (GD/g nearly identical, -0.33 vs -0.27, and both sides carry a notably high 40% season draw rate)","Rest: favors Home (Everton played an EFL Cup tie at Fleetwood in midweek; Forest had no midweek fixture)","Form: favors Home (Forest L W D D D vs Everton's winless L D L D L)","Injuries/Lineup: favors Away (Forest missing starting CB Murillo to suspension; Everton's absences — Norgaard, doubtful Hackney — are not core-position)","Matchup splits: favors Away (Everton have won their last 3 visits to the City Ground, despite the fixture being historically low-scoring/tight)","Travel, Motivation/Spot, Weather/Venue, Market: neutral (no clear differential signal found)"],"altReturn":null,"attackGap":0.44,"away":"Everton","awayDrawRate":0.4,"awayGDpg":-0.27,"awayGK":"Jordan Pickford","awayKeeperSavePct":null,"awayMoneyline":250,"awayScore":1.0,"awayStriker":"Thierno Barry","awayXGpg":-0.24,"competition":"Premier League","confidence":"toss-up","correct":false,"drawMoneyline":230,"final":true,"gradedFields":["awayScore","correct","homeScore","pickReturn"],"home":"Nottingham Forest","homeDrawRate":0.4,"homeGDpg":-0.33,"homeGK":"Matz Sels","homeKeeperSavePct":null,"homeMoneyline":115,"homeScore":2.0,"homeStriker":"Liam Delap","homeXGpg":0.2,"pick":"Everton","pickReturn":-100.0,"result":null,"skipped":false,"statLines":["GD/g -0.33 vs -0.27 (this season only; no reliable last-season blend found)","xG/g (net) +0.20 vs -0.24","Draw rate 40% vs 40%"],"time":"2:00 PM GMT"},
-    {"altCategoryTally":"Home 1 – Draw 0 – Away 2","altConfidence":"pass","altCorrect":null,"altPick":null,"altReasons":["Scoring margin: favors Home (Sunderland GD/g -0.73 vs Palace -1.07)","Injuries/Lineup: roughly neutral — both sides carry a deep multi-player cluster (Sunderland missing CB Ballard and creative mid Xhaka; Palace missing CB Riad and midfielder Timber) that largely offsets","Form: favors Away (Palace unbeaten in last 4 overall including a cup win; Sunderland winless in 3 with a heavy midweek loss elsewhere)","Matchup splits: favors Away (most recent meeting was a Palace EFL Cup win over Sunderland)","Rest, Travel, Motivation/Spot, Weather/Venue, Market: neutral (billed as an early relegation six-pointer with no clear differential beyond the above)"],"altReturn":null,"attackGap":0.48,"away":"Crystal Palace","awayDrawRate":0.13,"awayGDpg":-1.07,"awayGK":"Dean Henderson","awayKeeperSavePct":null,"awayMoneyline":210,"awayScore":2.0,"awayStriker":"Jean-Philippe Mateta","awayXGpg":-0.77,"competition":"Premier League","confidence":"lean","correct":false,"drawMoneyline":240,"final":true,"gradedFields":["awayScore","correct","homeScore","pickReturn"],"home":"Sunderland","homeDrawRate":0.27,"homeGDpg":-0.73,"homeGK":"Robin Roefs","homeKeeperSavePct":null,"homeMoneyline":130,"homeScore":2.0,"homeStriker":"Brian Brobbey","homeXGpg":-0.29,"pick":"Sunderland","pickReturn":-100.0,"result":null,"skipped":false,"statLines":["GD/g -0.73 vs -1.07 (this season only; no reliable last-season blend found)","xG/g (net) -0.29 vs -0.77","Draw rate 27% vs 13%"],"time":"2:00 PM GMT"},
-    {"altCategoryTally":"Home 5 – Draw 0 – Away 0","altConfidence":"strong","altCorrect":null,"altPick":"Arsenal","altReasons":["Scoring margin: favors Home (Arsenal GD/g +0.87 vs Man United -0.87)","Injuries/Lineup (weighted x2 — multi-player cluster): favors Home (Man United missing lead striker Benjamin Sesko plus starting CBs Matthijs de Ligt and Lisandro Martinez both doubtful; Arsenal's Saka absence is a winger, not a core position)","Form: favors Home (Man United L L L W L vs Arsenal's D D D D W, unbeaten in that stretch)","Matchup splits: favors Home (Arsenal unbeaten at home this season; Man United have zero away league wins all season)","Rest, Travel, Motivation/Spot, Weather/Venue, Market: neutral (no clear differential signal found)"],"altReturn":null,"attackGap":0.98,"away":"Manchester United","awayDrawRate":0.33,"awayGDpg":-0.87,"awayGK":"Senne Lammens","awayKeeperSavePct":null,"awayMoneyline":650,"awayScore":null,"awayStriker":"Marcus Rashford","awayXGpg":-0.17,"competition":"Premier League","confidence":"solid","correct":null,"drawMoneyline":450,"gameTotal":3.5,"gameTotalOverOdds":105,"gameTotalUnderOdds":-130,"home":"Arsenal","homeDrawRate":0.27,"homeGDpg":0.87,"homeGK":"David Raya","homeKeeperSavePct":null,"homeMoneyline":-278,"homeScore":null,"homeStriker":"Kai Havertz","homeXGpg":0.81,"lineMove":{"checked":"2026-12-20T15:20:21+00:00","ml":{"away":[500.0,600.0],"draw":[360.0,425.0],"home":[-225.0,-255.0]},"spread":[-1.5,-1.5],"total":[2.5,3.5]},"liveLine":{"at":"2026-12-20T15:20:21+00:00","awayMoneyline":600,"awaySpread":1.5,"awaySpreadOdds":-130,"drawMoneyline":425,"homeMoneyline":-255,"homeSpread":-1.5,"homeSpreadOdds":-110,"overOdds":105,"total":3.5,"underOdds":-130},"pick":"Arsenal","pickReturn":null,"result":null,"skipped":false,"statLines":["GD/g +0.87 vs -0.87 (this season only; no reliable last-season blend found)","xG/g (net) +0.81 vs -0.17","Arsenal unbeaten at home all season; Man United have zero away wins all season"],"time":"4:30 PM GMT"},
-    {"altCategoryTally":"Home 3 – Draw 0 – Away 0","altConfidence":"pass","altCorrect":null,"altPick":null,"altReasons":["Scoring margin: favors Home (Freiburg GD/g +0.45 vs Stuttgart +0.25)","Form: favors Home (Freiburg unbeaten in 6; Stuttgart just snapped a 3-game winless run)","Matchup splits: favors Home (despite Stuttgart's lopsided all-time edge with no draw in the last 12 meetings, Freiburg have won the last 2 home meetings 3-1 both times)","Rest, Travel, Injuries/Lineup, Motivation/Spot, Weather/Venue, Market: neutral (Stuttgart's heavy injury list isn't clearly concentrated in GK/CB/striker/creative-mid positions; last match before the winter break for both)"],"altReturn":null,"attackGap":0.6,"away":"Stuttgart","awayDrawRate":0.15,"awayGDpg":0.25,"awayGK":"Fabian Bredlow (sources conflict — some predicted-lineup sites still list Alexander Nubel/Seimen)","awayKeeperSavePct":null,"awayMoneyline":269,"awayScore":1.0,"awayStriker":"Ermedin Demirovic","awayXGpg":-0.04,"competition":"Bundesliga","confidence":"toss-up","correct":true,"drawMoneyline":277,"final":true,"gameTotal":2.5,"gameTotalOverOdds":-165,"gameTotalUnderOdds":130,"gradedFields":["awayScore","correct","homeScore","pickReturn"],"home":"Freiburg","homeDrawRate":0.23,"homeGDpg":0.45,"homeGK":"Noah Backhaus","homeKeeperSavePct":null,"homeMoneyline":108,"homeScore":2.0,"homeStriker":"Vagas Matanovic","homeXGpg":0.56,"lineMove":{"checked":"2026-12-20T14:25:04+00:00","ml":{"away":[205.0,235.0],"draw":[250.0,255.0],"home":[105.0,100.0]},"spread":[-0.5,-0.5],"total":[3.5,2.5]},"liveLine":{"at":"2026-12-20T14:25:04+00:00","awayMoneyline":235,"awaySpread":0.5,"awaySpreadOdds":-135,"drawMoneyline":255,"homeMoneyline":100,"homeSpread":-0.5,"homeSpreadOdds":-105,"overOdds":-165,"total":2.5,"underOdds":130},"pick":"Freiburg","pickReturn":108.0,"result":null,"skipped":false,"statLines":["GD/g +0.45 vs +0.25 (blended 50/50 this/last season)","xG/g (net) +0.56 vs -0.04","Freiburg unbeaten in 6 (W4 D2); Stuttgart snapped a 3-game winless run last time out"],"time":"2:30 PM CET"},
-    {"altCategoryTally":"Home 0 – Draw 0 – Away 5","altConfidence":"strong","altCorrect":null,"altPick":"Hoffenheim","altReasons":["Scoring margin: favors Away (Hoffenheim GD/g +0.04 vs Union -1.01)","Injuries/Lineup (weighted x2 — multi-player cluster): favors Away (Union missing captain/creative mid Khedira plus CB-area absences Uduokhai and Nsoki, a deeper crisis for a side already with the league's worst defense, versus a comparably sized but better-absorbed Hoffenheim list)","Form: favors Away (Hoffenheim won last 2 incl. a 3-1 win over Bayern; Union have lost 5 straight and are winless in 8)","Matchup splits: favors Away (Hoffenheim have won the last 2 meetings and lead the head-to-head since 2019-20)","Rest, Travel, Motivation/Spot, Weather/Venue, Market: neutral (last match before the winter break for both)"],"altReturn":null,"attackGap":0.88,"away":"Hoffenheim","awayDrawRate":0.08,"awayGDpg":0.04,"awayGK":"Oliver Baumann","awayKeeperSavePct":null,"awayMoneyline":-119,"awayScore":null,"awayStriker":"Adam Hlozek","awayXGpg":-0.4,"competition":"Bundesliga","confidence":"solid","correct":null,"drawMoneyline":347,"gameTotal":3.5,"gameTotalOverOdds":100,"gameTotalUnderOdds":-125,"home":"Union Berlin","homeDrawRate":0.31,"homeGDpg":-1.01,"homeGK":"Frederik Ronnow","homeKeeperSavePct":null,"homeMoneyline":303,"homeScore":null,"homeStriker":"Ivan Latte Lath","homeXGpg":-1.28,"lineMove":{"checked":"2026-12-20T14:25:04+00:00","ml":{"away":[-120.0,-135.0],"draw":[295.0,310.0],"home":[220.0,275.0]},"spread":[0.5,0.5],"total":[3.5,3.5]},"liveLine":{"at":"2026-12-20T14:25:04+00:00","awayMoneyline":-135,"awaySpread":-0.5,"awaySpreadOdds":-145,"drawMoneyline":310,"homeMoneyline":275,"homeSpread":0.5,"homeSpreadOdds":105,"overOdds":100,"total":3.5,"underOdds":-125},"pick":"Hoffenheim","pickReturn":null,"result":null,"skipped":false,"statLines":["GD/g -1.01 vs +0.04 (blended 50/50 this/last season)","xG/g (net) -1.28 vs -0.40","Union on a 5-game losing streak, winless in 8; Hoffenheim won their last 2 including a 3-1 upset of Bayern"],"time":"4:30 PM CET"},
-    {"altCategoryTally":"Home 0 – Draw 2 – Away 0","altConfidence":"pass","altCorrect":null,"altPick":null,"altReasons":["Scoring margin: neutral (WEIGHTED-RULE: Gladbach's lead striker tonight, Tim Kleindienst, makes his first start since September after missing ~7 Bundesliga matches, so Gladbach's -0.78 GD/g wasn't built with him; Schalke's own -0.92 isn't strong enough to carry the category)","Form: neutral (WEIGHTED-RULE: Gladbach's last 5 weren't played with Kleindienst leading the line; Schalke's 1W-1D-3L isn't clearly strong, despite the 3-1 win at Hamburg)","Motivation/Spot: favors Draw (explicit 'six-pointer'/basement duel between two desperate sides often produces a cautious, low-event match)","Matchup splits: favors Draw (draw-heavy fixture; the stored '7 of last 13 meetings drawn' couldn't be verified -- ESPN's last 5 meetings include 2 draws)","Injuries/Lineup: neutral (Gladbach's centre-back Sander is out ill, replaced by Itakura, while striker Kleindienst returns -- the changes point both ways; Schalke's late scratches Becker and Gosens are wing-backs)","Rest, Travel, Weather/Venue, Market: neutral (last match before the winter break for both)"],"altReturn":null,"attackGap":0.21,"auditNote":"Confirmed XI: Kleindienst (not Mohya) leads Gladbach's line on his first start since September, so the lineup-change rule voids Gladbach's Scoring margin and Form; Sander out ill. Tally H0-D2-A2 -> H0-D2-A0, still a pass.","away":"Borussia Monchengladbach","awayDrawRate":0.23,"awayGDpg":-0.78,"awayGK":"Daniel Batz","awayKeeperSavePct":null,"awayMoneyline":199,"awayScore":null,"awayStriker":"Tim Kleindienst (first start since September, returning from injury)","awayXGpg":-0.77,"competition":"Bundesliga","confidence":"skip","correct":null,"drawMoneyline":278,"gameTotal":2.5,"gameTotalOverOdds":-150,"gameTotalUnderOdds":120,"home":"Schalke","homeDrawRate":0.31,"homeGDpg":-0.92,"homeGK":"Loris Karius","homeKeeperSavePct":null,"homeMoneyline":140,"homeScore":null,"homeStriker":"Kenan Karaman","homeXGpg":-0.98,"lineMove":{"checked":"2026-12-20T14:25:04+00:00","ml":{"away":[175.0,175.0],"draw":[255.0,250.0],"home":[120.0,135.0]},"spread":[-0.5,-0.5],"total":[2.5,2.5]},"liveLine":{"at":"2026-12-20T17:11:53+00:00","awayMoneyline":175,"awaySpread":0.5,"awaySpreadOdds":-180,"drawMoneyline":250,"homeMoneyline":135,"homeSpread":-0.5,"homeSpreadOdds":130,"overOdds":-150,"total":2.5,"underOdds":120},"pick":null,"pickReturn":null,"result":null,"skipReason":"attack-gap","skipped":true,"statLines":["GD/g -0.92 (this season only, promoted from 2. Bundesliga) vs -0.78 (blended)","xG/g (net) -0.98 vs -0.77","Billed as a relegation 'basement duel' — Schalke 16th, Gladbach 18th"],"time":"6:30 PM CET"},
-    {"altCategoryTally":"Home 1 – Draw 0 – Away 1","altConfidence":"pass","altCorrect":null,"altPick":null,"altReasons":["Scoring margin: favors Home (Rayo GD/g -0.75 vs Malaga -1.69)","Injuries/Lineup: favors Away (Rayo's starting CB Oscar Lejeune practically ruled out with a thigh/hamstring strain)","Rest, Travel, Form, Motivation/Spot, Weather/Venue, Market, Matchup splits: neutral (not found / no clear differential signal)"],"altReturn":null,"attackGap":null,"away":"Malaga","awayDrawRate":0.31,"awayGDpg":-1.69,"awayGK":"Alfonso Herrero","awayKeeperSavePct":null,"awayMoneyline":450,"awayScore":2.0,"awayStriker":"Chupe","awayXGpg":null,"competition":"La Liga","confidence":"skip","correct":null,"drawMoneyline":310,"final":true,"gradedFields":["awayScore","homeScore"],"home":"Rayo Vallecano","homeDrawRate":0.19,"homeGDpg":-0.75,"homeGK":"Emil Audero","homeKeeperSavePct":null,"homeMoneyline":-172,"homeScore":3.0,"homeStriker":"Sergio Camello","homeXGpg":null,"pick":null,"pickReturn":null,"result":null,"skipReason":"missing-data","skipped":true,"statLines":["GD/g -0.75 vs -1.69 (this season only; xG/g not findable for either side)","Malaga bottom of the table (5 pts, 20th); Rayo mid-table (18 pts, 14th)"],"time":"1:00 PM CET"},
-    {"altCategoryTally":"Home 3 – Draw 0 – Away 1","altConfidence":"pass","altCorrect":null,"altPick":null,"altReasons":["Scoring margin: favors Away (Atletico GD/g +0.88 vs Celta -0.31)","Rest: favors Home (Atletico played a Champions League match at Arsenal on Tuesday — fixture congestion)","Injuries/Lineup (weighted x2 — multi-player cluster): favors Home (Atletico missing lead striker Julian Alvarez plus midfielders Johnny Cardoso and Pablo Barrios, among 5-6 total absences)","Form, Motivation/Spot, Weather/Venue, Market, Matchup splits: neutral (not found / no clear differential signal)"],"altReturn":null,"attackGap":null,"away":"Atletico Madrid","awayDrawRate":0.12,"awayGDpg":0.88,"awayGK":"Jan Oblak","awayKeeperSavePct":null,"awayMoneyline":-100,"awayScore":2.0,"awayStriker":"Jonathan David","awayXGpg":null,"competition":"La Liga","confidence":"skip","correct":null,"drawMoneyline":245,"final":true,"gameTotal":2.5,"gameTotalOverOdds":120,"gameTotalUnderOdds":-150,"gradedFields":["awayScore","homeScore"],"home":"Celta Vigo","homeDrawRate":0.5,"homeGDpg":-0.31,"homeGK":"Ionut Radu","homeKeeperSavePct":null,"homeMoneyline":275,"homeScore":0.0,"homeStriker":"Ferran Jutgla","homeXGpg":null,"lineMove":{"checked":"2026-12-20T14:25:04+00:00","ml":{"away":[-115.0,100.0],"draw":[245.0,240.0],"home":[300.0,300.0]},"spread":[0.5,0.5],"total":[2.5,2.5]},"liveLine":{"at":"2026-12-20T14:25:04+00:00","awayMoneyline":100,"awaySpread":-0.5,"awaySpreadOdds":-110,"drawMoneyline":240,"homeMoneyline":300,"homeSpread":0.5,"homeSpreadOdds":-125,"overOdds":115,"total":2.5,"underOdds":-140},"pick":null,"pickReturn":null,"result":null,"skipReason":"missing-data","skipped":true,"statLines":["GD/g -0.31 vs +0.88 (this season only; xG/g not findable for either side)","Atletico down 5-6 regulars to injury (Julian Alvarez, Giuliano Simeone, Cardoso, Barrios, Nico Gonzalez); played Arsenal in the Champions League Tuesday"],"time":"3:15 PM CET"},
-    {"altCategoryTally":"Home 1 – Draw 0 – Away 0","altConfidence":"pass","altCorrect":null,"altPick":null,"altReasons":["Scoring margin: favors Home (Alaves GD/g +0.06 vs Elche -0.56)","Rest, Travel, Injuries/Lineup, Form, Motivation/Spot, Weather/Venue, Market, Matchup splits: neutral (no injuries found for either side; not found / no clear differential signal elsewhere)"],"altReturn":null,"attackGap":0.4,"away":"Elche","awayDrawRate":0.38,"awayGDpg":-0.56,"awayGK":"Matias Dituro","awayKeeperSavePct":null,"awayMoneyline":350,"awayScore":null,"awayStriker":"Federico Nino","awayXGpg":-0.3,"competition":"La Liga","confidence":"lean","correct":null,"drawMoneyline":260,"gameTotal":2.5,"gameTotalOverOdds":-125,"gameTotalUnderOdds":105,"home":"Deportivo Alaves","homeDrawRate":0.38,"homeGDpg":0.06,"homeGK":"Antonio Sivera","homeKeeperSavePct":null,"homeMoneyline":-125,"homeScore":null,"homeStriker":"Toni Martinez","homeXGpg":0.1,"lineMove":{"checked":"2026-12-20T14:25:05+00:00","ml":{"away":[340.0,350.0],"draw":[270.0,265.0],"home":[-135.0,-125.0]},"spread":[-0.5,-0.5],"total":[2.5,2.5]},"liveLine":{"at":"2026-12-20T17:11:53+00:00","awayMoneyline":350,"awaySpread":0.5,"awaySpreadOdds":100,"drawMoneyline":265,"homeMoneyline":-125,"homeSpread":-0.5,"homeSpreadOdds":-140,"overOdds":-125,"total":2.5,"underOdds":105},"pick":"Deportivo Alaves","pickReturn":null,"result":null,"skipped":false,"statLines":["GD/g +0.06 vs -0.56 (this season only)","xG/g (net) +0.10 vs -0.30","Draw rate 38% vs 38%"],"time":"5:30 PM CET"},
-    {"altCategoryTally":"Home 1 – Draw 0 – Away 1","altConfidence":"pass","altCorrect":null,"altPick":null,"altReasons":["Scoring margin: favors Away (Levante GD/g -0.50 vs Getafe -1.13)","Market: favors Home (bookmakers price Getafe as the clearest favorite of the three outcomes — 43% implied — despite the worse GD/g, suggesting the market weighs Getafe's home record more heavily)","Rest, Travel, Injuries/Lineup, Form, Motivation/Spot, Weather/Venue, Matchup splits: neutral (no injuries found for either side; not found / no clear differential signal elsewhere)"],"altReturn":null,"attackGap":0.1,"away":"Levante","awayDrawRate":0.44,"awayGDpg":-0.5,"awayGK":"Mathew Ryan","awayKeeperSavePct":null,"awayMoneyline":220,"awayScore":null,"awayStriker":"Carlos Ratkov","awayXGpg":-0.6,"competition":"La Liga","confidence":"skip","correct":null,"drawMoneyline":220,"gameTotal":2.5,"gameTotalOverOdds":115,"gameTotalUnderOdds":-140,"home":"Getafe","homeDrawRate":0.25,"homeGDpg":-1.13,"homeGK":"David Soria","homeKeeperSavePct":null,"homeMoneyline":135,"homeScore":null,"homeStriker":"Marco Satriano","homeXGpg":-0.7,"lineMove":{"checked":"2026-12-20T17:11:53+00:00","ml":{"away":[215.0,240.0],"draw":[235.0,210.0],"home":[120.0,130.0]},"spread":[-0.5,-0.5],"total":[2.5,2.5]},"liveLine":{"at":"2026-12-20T17:11:53+00:00","awayMoneyline":240,"awaySpread":0.5,"awaySpreadOdds":-165,"drawMoneyline":210,"homeMoneyline":130,"homeSpread":-0.5,"homeSpreadOdds":120,"overOdds":115,"total":2.5,"underOdds":-140},"pick":null,"pickReturn":null,"result":null,"skipReason":"attack-gap","skipped":true,"statLines":["GD/g -1.13 vs -0.50 (this season only)","xG/g (net) -0.70 vs -0.60","Both in/near the relegation zone (Getafe 18th, Levante 17th, 13 pts each)"],"time":"5:30 PM CET"},
-    {"altCategoryTally":"Home 2 – Draw 0 – Away 1","altConfidence":"pass","altCorrect":null,"altPick":null,"altReasons":["Scoring margin: favors Away (Real Madrid GD/g +1.76 vs Deportivo -0.25)","Injuries/Lineup (weighted x2 — multi-player cluster): favors Home (Real Madrid missing both starting center-backs, Raul Asencio and Dean Huijsen, simultaneously; an unconfirmed, inconsistently-dated report of a Mbappe injury could not be verified against this match and was not applied)","Rest, Travel, Form, Motivation/Spot, Weather/Venue, Market, Matchup splits: neutral (not found / no clear differential signal)"],"altReturn":null,"attackGap":1.5,"auditNote":"Deportivo keeper name corrected to Leo Román; tally unchanged, pass.","away":"Real Madrid","awayDrawRate":0.06,"awayGDpg":1.76,"awayGK":"Thibaut Courtois","awayKeeperSavePct":null,"awayMoneyline":-550,"awayScore":null,"awayStriker":"Kylian Mbappe","awayXGpg":1.2,"competition":"La Liga","confidence":"solid","correct":null,"drawMoneyline":650,"gameTotal":3.5,"gameTotalOverOdds":-120,"gameTotalUnderOdds":-105,"home":"Deportivo La Coruna","homeDrawRate":0.44,"homeGDpg":-0.25,"homeGK":"Leo Román","homeKeeperSavePct":null,"homeMoneyline":1000,"homeScore":null,"homeStriker":"Bebe Nsongo Tonfack","homeXGpg":-0.3,"lineMove":{"checked":"2026-12-20T14:25:05+00:00","ml":{"away":[-285.0,-525.0],"draw":[450.0,650.0],"home":[600.0,1200.0]},"spread":[1.5,2.5],"total":[3.5,3.5]},"liveLine":{"at":"2026-12-20T14:25:05+00:00","awayMoneyline":-525,"awaySpread":-2.5,"awaySpreadOdds":120,"drawMoneyline":650,"homeMoneyline":1200,"homeSpread":2.5,"homeSpreadOdds":-170,"overOdds":-120,"total":3.5,"underOdds":-105},"pick":"Real Madrid","pickReturn":null,"result":null,"skipped":false,"statLines":["GD/g -0.25 vs +1.76 (this season only)","xG/g (net) -0.30 vs +1.20","Real Madrid 2nd place, title-race relevance; Deportivo mid-table in their promoted season"],"time":"8:00 PM CET"}
+    {
+      "altCategoryTally": "Home 4 \u2013 Draw 0 \u2013 Away 2",
+      "altConfidence": "pass",
+      "altCorrect": null,
+      "altPick": null,
+      "altReasons": [
+        "Scoring margin: favors Away (Bologna GD/g +0.11 vs Fiorentina -0.49; draw rates not both high enough to override)",
+        "Injuries/Lineup (weighted x2 \u2014 multi-player cluster): favors Home (Bologna missing CB Martin Vitik and attacking midfielder Lewis Ferguson, a 6-week absence, outweighing Fiorentina's single CB loss Pongracic)",
+        "Form: favors Away (Bologna 2W-2D-1L last 5 Serie A vs Fiorentina 1W-1D-3L)",
+        "Motivation/Spot: favors Home (Fiorentina 17th and fighting the relegation zone; Bologna 9th and comfortable, lower urgency)",
+        "Matchup splits: favors Home (Bologna have not beaten Fiorentina in two years and took just one point from their last two trips to Florence)",
+        "Rest, Travel, Weather/Venue, Market: neutral (no clear differential signal found)"
+      ],
+      "altReturn": null,
+      "attackGap": 0.32,
+      "away": "Bologna",
+      "awayDrawRate": 0.27,
+      "awayGDpg": 0.11,
+      "awayGK": "Lukasz Skorupski",
+      "awayKeeperSavePct": null,
+      "awayMoneyline": 215,
+      "awayScore": 3.0,
+      "awayStriker": "Roberto Piccoli",
+      "awayXGpg": 0.01,
+      "competition": "Serie A",
+      "confidence": "skip",
+      "correct": null,
+      "drawMoneyline": 230,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ],
+      "home": "Fiorentina",
+      "homeDrawRate": 0.2,
+      "homeGDpg": -0.49,
+      "homeGK": "David De Gea",
+      "homeKeeperSavePct": null,
+      "homeMoneyline": 123,
+      "homeScore": 1.0,
+      "homeStriker": "Mateo Pellegrino",
+      "homeXGpg": 0.33,
+      "pick": null,
+      "pickReturn": null,
+      "result": null,
+      "skipReason": "attack-gap",
+      "skipped": true,
+      "statLines": [
+        "GD/g -0.49 vs +0.11 (blended 50/50 this/last season)",
+        "xG/g (net) +0.33 vs +0.01",
+        "Draw rate 20% vs 27%"
+      ],
+      "time": "11:30 AM CET"
+    },
+    {
+      "altCategoryTally": "Home 2 \u2013 Draw 0 \u2013 Away 2",
+      "altConfidence": "pass",
+      "altCorrect": null,
+      "altPick": null,
+      "altReasons": [
+        "Scoring margin: favors Home (Torino GD/g -0.38 vs Cagliari -0.50)",
+        "Travel: favors Home (Cagliari travel from Sardinia for an away trip to Turin)",
+        "Form: favors Away (Cagliari took 4 of a possible 15 points in last 5 vs Torino's 3, including a win Cagliari has that Torino lacks)",
+        "Matchup splits: favors Away (Cagliari swept both meetings last season 2-1/2-1 and have won 3 of the last 4 meetings; Nzola has 3 Serie A goals vs Torino)",
+        "Rest, Injuries/Lineup, Motivation/Spot, Weather/Venue, Market: neutral (no clear differential signal found; Torino's Comuzzo and Cagliari's doubtful Mina roughly offset)"
+      ],
+      "altReturn": null,
+      "attackGap": 0.43,
+      "away": "Cagliari",
+      "awayDrawRate": 0.13,
+      "awayGDpg": -0.5,
+      "awayGK": "Elia Caprile",
+      "awayKeeperSavePct": 75.3,
+      "awayMoneyline": 275,
+      "awayScore": 0.0,
+      "awayStriker": "Daniel Maldini",
+      "awayXGpg": -0.73,
+      "competition": "Serie A",
+      "confidence": "toss-up",
+      "correct": true,
+      "drawMoneyline": 225,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickReturn"
+      ],
+      "home": "Torino",
+      "homeDrawRate": 0.27,
+      "homeGDpg": -0.38,
+      "homeGK": "Lucas Perri",
+      "homeKeeperSavePct": null,
+      "homeMoneyline": 102,
+      "homeScore": 1.0,
+      "homeStriker": "Che Adams",
+      "homeXGpg": -0.3,
+      "pick": "Torino",
+      "pickReturn": 102.0,
+      "result": null,
+      "skipped": false,
+      "statLines": [
+        "GD/g -0.38 vs -0.50 (blended 50/50 this/last season)",
+        "xG/g (net) -0.30 vs -0.73",
+        "Keeper save% n/a vs 75.3% (Perri vs Caprile)"
+      ],
+      "time": "2:00 PM CET"
+    },
+    {
+      "altCategoryTally": "Home 4 \u2013 Draw 0 \u2013 Away 1",
+      "altConfidence": "pass",
+      "altCorrect": null,
+      "altPick": null,
+      "altReasons": [
+        "Scoring margin: favors Away (Monza GD/g -0.40 vs Venezia -1.07); note Monza's presumed striker Gustavo Varela is a thigh doubt per one source while another lists him in the predicted XI \u2014 sources conflict on whether he plays, which could weaken this category for Monza if he sits out, but he is not confirmed out so no discount applied",
+        "Injuries/Lineup (weighted x2 \u2014 multi-player cluster): favors Home (Monza missing defenders Birindelli and Lucchesi plus forward Ciurria, with striker Varela also a doubt, versus Venezia's lesser Franjic/Sverko absences)",
+        "Motivation/Spot: favors Home (Venezia 18th in the relegation zone and fighting for survival; Monza 14th and comparatively safer)",
+        "Matchup splits: favors Home (Venezia have won 3 of the last 6 meetings with 2 draws to Monza's 1 win)",
+        "Rest, Travel, Form, Weather/Venue, Market: neutral (no clear differential signal found)"
+      ],
+      "altReturn": null,
+      "attackGap": 0.16,
+      "away": "Monza",
+      "awayDrawRate": 0.07,
+      "awayGDpg": -0.4,
+      "awayGK": "Demba Thiam",
+      "awayKeeperSavePct": null,
+      "awayMoneyline": 200,
+      "awayScore": 2.0,
+      "awayStriker": "Gustavo Varela",
+      "awayXGpg": -0.03,
+      "competition": "Serie A",
+      "confidence": "skip",
+      "correct": null,
+      "drawMoneyline": 240,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ],
+      "home": "Venezia",
+      "homeDrawRate": 0.13,
+      "homeGDpg": -1.07,
+      "homeGK": "Filip Stankovic",
+      "homeKeeperSavePct": null,
+      "homeMoneyline": 123,
+      "homeScore": 1.0,
+      "homeStriker": "Akor Adams",
+      "homeXGpg": -0.19,
+      "pick": null,
+      "pickReturn": null,
+      "result": null,
+      "skipReason": "attack-gap",
+      "skipped": true,
+      "statLines": [
+        "GD/g -1.07 vs -0.40 (this season only; neither side has a 2025-26 Serie A sample)",
+        "xG/g (net) -0.19 vs -0.03"
+      ],
+      "time": "2:00 PM CET"
+    },
+    {
+      "altCategoryTally": "Home 2 \u2013 Draw 0 \u2013 Away 2",
+      "altConfidence": "pass",
+      "altCorrect": null,
+      "altPick": null,
+      "altReasons": [
+        "Scoring margin: favors Home (Genoa GD/g -0.47 vs Udinese -0.61)",
+        "Matchup splits: favors Home (Genoa have lost just 1 of the last 9 meetings; Udinese's only win in that span was 2-0 in March)",
+        "Injuries/Lineup: favors Away (Genoa's CB Ostigard is a doubt with illness; Udinese's key positions \u2014 GK Okoye, striker Bayo \u2014 are intact)",
+        "Motivation/Spot: favors Away (Udinese sit last with 9 points and face a steep relegation fight, raising urgency; Genoa are comfortable in mid-table)",
+        "Rest, Travel, Form, Weather/Venue, Market: neutral (both sides are 1W-1D-3L in their last 5 with no clear differential)"
+      ],
+      "altReturn": null,
+      "attackGap": 0.41,
+      "away": "Udinese",
+      "awayDrawRate": 0.2,
+      "awayGDpg": -0.61,
+      "awayGK": "Maduka Okoye",
+      "awayKeeperSavePct": 64.5,
+      "awayMoneyline": 240,
+      "awayScore": null,
+      "awayStriker": "Vakoun Bayo",
+      "awayXGpg": -0.84,
+      "competition": "Serie A",
+      "confidence": "toss-up",
+      "correct": null,
+      "drawMoneyline": 210,
+      "gameTotal": 2.5,
+      "gameTotalOverOdds": 150,
+      "gameTotalUnderOdds": -190,
+      "home": "Genoa",
+      "homeDrawRate": 0.13,
+      "homeGDpg": -0.47,
+      "homeGK": "Justin Bijlow",
+      "homeKeeperSavePct": null,
+      "homeMoneyline": 118,
+      "homeScore": null,
+      "homeStriker": "Milutin Osmajic",
+      "homeXGpg": -0.43,
+      "lineMove": {
+        "checked": "2026-12-20T16:31:05+00:00",
+        "ml": {
+          "away": [
+            220.0,
+            255.0
+          ],
+          "draw": [
+            220.0,
+            190.0
+          ],
+          "home": [
+            110.0,
+            120.0
+          ]
+        },
+        "spread": [
+          -0.5,
+          -0.5
+        ],
+        "total": [
+          2.5,
+          2.5
+        ]
+      },
+      "liveLine": {
+        "at": "2026-12-20T16:31:05+00:00",
+        "awayMoneyline": 255,
+        "awaySpread": 0.5,
+        "awaySpreadOdds": -160,
+        "drawMoneyline": 190,
+        "homeMoneyline": 120,
+        "homeSpread": -0.5,
+        "homeSpreadOdds": 115,
+        "overOdds": 150,
+        "total": 2.5,
+        "underOdds": -190
+      },
+      "pick": "Genoa",
+      "pickReturn": null,
+      "result": null,
+      "skipped": false,
+      "statLines": [
+        "GD/g -0.47 vs -0.61 (blended 50/50 this/last season)",
+        "xG/g (net) -0.43 vs -0.84",
+        "Keeper save% n/a vs 64.5% (Bijlow vs Okoye)"
+      ],
+      "time": "5:00 PM CET"
+    },
+    {
+      "altCategoryTally": "Home 5 \u2013 Draw 0 \u2013 Away 2",
+      "altConfidence": "pass",
+      "altCorrect": null,
+      "altPick": null,
+      "altReasons": [
+        "Scoring margin: favors Away (Napoli GD/g +0.42 vs Atalanta +0.23)",
+        "Rest: favors Home (Atalanta rested Krstovic, Kessie and De Ketelaere in midweek; Napoli started key players, including Lucca, in their Wednesday Coppa Italia match)",
+        "Travel: favors Home (Napoli make the long trip from Naples to Bergamo, roughly 800km)",
+        "Injuries/Lineup (weighted x2 \u2014 multi-player cluster): favors Home (Napoli are without GK Meret, centre-backs Buongiorno and Rrahmani, with Beukema out or doubtful, plus De Bruyne and Giovane out and Lucca out of the squad; Anguissa is a probable starter and Neres is back in training -- a far deeper crisis than Atalanta's Hien/Carnesecchi/Raspadori absences)",
+        "Form: favors Home (Atalanta 3W-2D-0L last 5 Serie A, all competitions even stronger; Napoli a mediocre 1W-3D-1L)",
+        "Matchup splits: favors Away (Napoli have won 7 of their last 11 visits to Bergamo)",
+        "Motivation/Spot, Weather/Venue, Market: neutral (no clear differential signal found)"
+      ],
+      "altReturn": null,
+      "attackGap": 0.84,
+      "auditNote": "Napoli absences corrected (De Bruyne, Giovane, Rrahmani out; Anguissa probable; Neres back); tally H5-D0-A2 unchanged, still a pass.",
+      "away": "Napoli",
+      "awayDrawRate": 0.33,
+      "awayGDpg": 0.42,
+      "awayGK": "Vanja Milinkovic-Savic",
+      "awayKeeperSavePct": null,
+      "awayMoneyline": 155,
+      "awayScore": null,
+      "awayStriker": "Rasmus Hojlund",
+      "awayXGpg": 0.78,
+      "competition": "Serie A",
+      "confidence": "toss-up",
+      "correct": null,
+      "drawMoneyline": 275,
+      "gameTotal": 3.5,
+      "gameTotalOverOdds": 110,
+      "gameTotalUnderOdds": -140,
+      "home": "Atalanta",
+      "homeDrawRate": 0.27,
+      "homeGDpg": 0.23,
+      "homeGK": "Marco Sportiello",
+      "homeKeeperSavePct": null,
+      "homeMoneyline": 140,
+      "homeScore": null,
+      "homeStriker": "Nikola Krstovic",
+      "homeXGpg": -0.06,
+      "lineMove": {
+        "spread": [
+          0.5,
+          -0.5
+        ],
+        "total": [
+          3.5,
+          3.5
+        ],
+        "ml": {
+          "home": [
+            170.0,
+            140.0
+          ],
+          "away": [
+            115.0,
+            160.0
+          ],
+          "draw": [
+            270.0,
+            255.0
+          ]
+        },
+        "checked": "2026-12-20T18:06:47+00:00"
+      },
+      "liveLine": {
+        "awaySpread": 0.5,
+        "homeSpread": -0.5,
+        "awaySpreadOdds": -185,
+        "homeSpreadOdds": 130,
+        "awayMoneyline": 160,
+        "homeMoneyline": 140,
+        "drawMoneyline": 255,
+        "total": 3.5,
+        "overOdds": 110,
+        "underOdds": -140,
+        "at": "2026-12-20T18:06:47+00:00"
+      },
+      "pick": "Napoli",
+      "pickReturn": null,
+      "result": null,
+      "skipped": false,
+      "statLines": [
+        "GD/g +0.23 vs +0.42 (blended 50/50 this/last season)",
+        "xG/g (net) -0.06 vs +0.78"
+      ],
+      "time": "7:45 PM CET"
+    },
+    {
+      "altCategoryTally": "Home 2 \u2013 Draw 0 \u2013 Away 1",
+      "altConfidence": "pass",
+      "altCorrect": null,
+      "altPick": null,
+      "altReasons": [
+        "Scoring margin: favors Home (Brighton GD/g +1.13 vs Ipswich -0.87)",
+        "Form: favors Home (Brighton 5 pts in last 5 \u2014 L L D D W \u2014 vs Ipswich's 1 pt \u2014 L D L L L, winless in 5)",
+        "Injuries/Lineup: favors Away (Brighton missing captain/starting CB Lewis Dunk; Ipswich's absences \u2014 Palacios, Furlong \u2014 are not core-position)",
+        "Rest, Travel, Motivation/Spot, Weather/Venue, Market, Matchup splits: neutral (no clear differential signal found)"
+      ],
+      "altReturn": null,
+      "attackGap": 1.29,
+      "away": "Ipswich Town",
+      "awayDrawRate": 0.2,
+      "awayGDpg": -0.87,
+      "awayGK": "Christian Walton (contested with Kjell Scherpen \u2014 sources conflict on starter)",
+      "awayKeeperSavePct": null,
+      "awayMoneyline": 800,
+      "awayScore": 0.0,
+      "awayStriker": "not confirmed",
+      "awayXGpg": -0.77,
+      "competition": "Premier League",
+      "confidence": "solid",
+      "correct": true,
+      "drawMoneyline": 450,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickReturn"
+      ],
+      "home": "Brighton",
+      "homeDrawRate": 0.2,
+      "homeGDpg": 1.13,
+      "homeGK": "Bart Verbruggen",
+      "homeKeeperSavePct": null,
+      "homeMoneyline": -333,
+      "homeScore": 4.0,
+      "homeStriker": "not confirmed",
+      "homeXGpg": 0.52,
+      "pick": "Brighton",
+      "pickReturn": 30.03,
+      "result": null,
+      "skipped": false,
+      "statLines": [
+        "GD/g +1.13 vs -0.87 (this season only; no reliable last-season blend found)",
+        "xG/g (net) +0.52 vs -0.77",
+        "Draw rate 20% vs 20%"
+      ],
+      "time": "2:00 PM GMT"
+    },
+    {
+      "altCategoryTally": "Home 2 \u2013 Draw 1 \u2013 Away 2",
+      "altConfidence": "pass",
+      "altCorrect": null,
+      "altPick": null,
+      "altReasons": [
+        "Scoring margin: favors Draw (GD/g nearly identical, -0.33 vs -0.27, and both sides carry a notably high 40% season draw rate)",
+        "Rest: favors Home (Everton played an EFL Cup tie at Fleetwood in midweek; Forest had no midweek fixture)",
+        "Form: favors Home (Forest L W D D D vs Everton's winless L D L D L)",
+        "Injuries/Lineup: favors Away (Forest missing starting CB Murillo to suspension; Everton's absences \u2014 Norgaard, doubtful Hackney \u2014 are not core-position)",
+        "Matchup splits: favors Away (Everton have won their last 3 visits to the City Ground, despite the fixture being historically low-scoring/tight)",
+        "Travel, Motivation/Spot, Weather/Venue, Market: neutral (no clear differential signal found)"
+      ],
+      "altReturn": null,
+      "attackGap": 0.44,
+      "away": "Everton",
+      "awayDrawRate": 0.4,
+      "awayGDpg": -0.27,
+      "awayGK": "Jordan Pickford",
+      "awayKeeperSavePct": null,
+      "awayMoneyline": 250,
+      "awayScore": 1.0,
+      "awayStriker": "Thierno Barry",
+      "awayXGpg": -0.24,
+      "competition": "Premier League",
+      "confidence": "toss-up",
+      "correct": false,
+      "drawMoneyline": 230,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickReturn"
+      ],
+      "home": "Nottingham Forest",
+      "homeDrawRate": 0.4,
+      "homeGDpg": -0.33,
+      "homeGK": "Matz Sels",
+      "homeKeeperSavePct": null,
+      "homeMoneyline": 115,
+      "homeScore": 2.0,
+      "homeStriker": "Liam Delap",
+      "homeXGpg": 0.2,
+      "pick": "Everton",
+      "pickReturn": -100.0,
+      "result": null,
+      "skipped": false,
+      "statLines": [
+        "GD/g -0.33 vs -0.27 (this season only; no reliable last-season blend found)",
+        "xG/g (net) +0.20 vs -0.24",
+        "Draw rate 40% vs 40%"
+      ],
+      "time": "2:00 PM GMT"
+    },
+    {
+      "altCategoryTally": "Home 1 \u2013 Draw 0 \u2013 Away 2",
+      "altConfidence": "pass",
+      "altCorrect": null,
+      "altPick": null,
+      "altReasons": [
+        "Scoring margin: favors Home (Sunderland GD/g -0.73 vs Palace -1.07)",
+        "Injuries/Lineup: roughly neutral \u2014 both sides carry a deep multi-player cluster (Sunderland missing CB Ballard and creative mid Xhaka; Palace missing CB Riad and midfielder Timber) that largely offsets",
+        "Form: favors Away (Palace unbeaten in last 4 overall including a cup win; Sunderland winless in 3 with a heavy midweek loss elsewhere)",
+        "Matchup splits: favors Away (most recent meeting was a Palace EFL Cup win over Sunderland)",
+        "Rest, Travel, Motivation/Spot, Weather/Venue, Market: neutral (billed as an early relegation six-pointer with no clear differential beyond the above)"
+      ],
+      "altReturn": null,
+      "attackGap": 0.48,
+      "away": "Crystal Palace",
+      "awayDrawRate": 0.13,
+      "awayGDpg": -1.07,
+      "awayGK": "Dean Henderson",
+      "awayKeeperSavePct": null,
+      "awayMoneyline": 210,
+      "awayScore": 2.0,
+      "awayStriker": "Jean-Philippe Mateta",
+      "awayXGpg": -0.77,
+      "competition": "Premier League",
+      "confidence": "lean",
+      "correct": false,
+      "drawMoneyline": 240,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickReturn"
+      ],
+      "home": "Sunderland",
+      "homeDrawRate": 0.27,
+      "homeGDpg": -0.73,
+      "homeGK": "Robin Roefs",
+      "homeKeeperSavePct": null,
+      "homeMoneyline": 130,
+      "homeScore": 2.0,
+      "homeStriker": "Brian Brobbey",
+      "homeXGpg": -0.29,
+      "pick": "Sunderland",
+      "pickReturn": -100.0,
+      "result": null,
+      "skipped": false,
+      "statLines": [
+        "GD/g -0.73 vs -1.07 (this season only; no reliable last-season blend found)",
+        "xG/g (net) -0.29 vs -0.77",
+        "Draw rate 27% vs 13%"
+      ],
+      "time": "2:00 PM GMT"
+    },
+    {
+      "altCategoryTally": "Home 5 \u2013 Draw 0 \u2013 Away 0",
+      "altConfidence": "strong",
+      "altCorrect": null,
+      "altPick": "Arsenal",
+      "altReasons": [
+        "Scoring margin: favors Home (Arsenal GD/g +0.87 vs Man United -0.87)",
+        "Injuries/Lineup (weighted x2 \u2014 multi-player cluster): favors Home (Man United missing lead striker Benjamin Sesko plus starting CBs Matthijs de Ligt and Lisandro Martinez both doubtful; Arsenal's Saka absence is a winger, not a core position)",
+        "Form: favors Home (Man United L L L W L vs Arsenal's D D D D W, unbeaten in that stretch)",
+        "Matchup splits: favors Home (Arsenal unbeaten at home this season; Man United have zero away league wins all season)",
+        "Rest, Travel, Motivation/Spot, Weather/Venue, Market: neutral (no clear differential signal found)"
+      ],
+      "altReturn": null,
+      "attackGap": 0.98,
+      "away": "Manchester United",
+      "awayDrawRate": 0.33,
+      "awayGDpg": -0.87,
+      "awayGK": "Senne Lammens",
+      "awayKeeperSavePct": null,
+      "awayMoneyline": 650,
+      "awayScore": null,
+      "awayStriker": "Marcus Rashford",
+      "awayXGpg": -0.17,
+      "competition": "Premier League",
+      "confidence": "solid",
+      "correct": null,
+      "drawMoneyline": 450,
+      "gameTotal": 3.5,
+      "gameTotalOverOdds": 105,
+      "gameTotalUnderOdds": -130,
+      "home": "Arsenal",
+      "homeDrawRate": 0.27,
+      "homeGDpg": 0.87,
+      "homeGK": "David Raya",
+      "homeKeeperSavePct": null,
+      "homeMoneyline": -278,
+      "homeScore": null,
+      "homeStriker": "Kai Havertz",
+      "homeXGpg": 0.81,
+      "lineMove": {
+        "checked": "2026-12-20T15:20:21+00:00",
+        "ml": {
+          "away": [
+            500.0,
+            600.0
+          ],
+          "draw": [
+            360.0,
+            425.0
+          ],
+          "home": [
+            -225.0,
+            -255.0
+          ]
+        },
+        "spread": [
+          -1.5,
+          -1.5
+        ],
+        "total": [
+          2.5,
+          3.5
+        ]
+      },
+      "liveLine": {
+        "at": "2026-12-20T15:20:21+00:00",
+        "awayMoneyline": 600,
+        "awaySpread": 1.5,
+        "awaySpreadOdds": -130,
+        "drawMoneyline": 425,
+        "homeMoneyline": -255,
+        "homeSpread": -1.5,
+        "homeSpreadOdds": -110,
+        "overOdds": 105,
+        "total": 3.5,
+        "underOdds": -130
+      },
+      "pick": "Arsenal",
+      "pickReturn": null,
+      "result": null,
+      "skipped": false,
+      "statLines": [
+        "GD/g +0.87 vs -0.87 (this season only; no reliable last-season blend found)",
+        "xG/g (net) +0.81 vs -0.17",
+        "Arsenal unbeaten at home all season; Man United have zero away wins all season"
+      ],
+      "time": "4:30 PM GMT"
+    },
+    {
+      "altCategoryTally": "Home 3 \u2013 Draw 0 \u2013 Away 0",
+      "altConfidence": "pass",
+      "altCorrect": null,
+      "altPick": null,
+      "altReasons": [
+        "Scoring margin: favors Home (Freiburg GD/g +0.45 vs Stuttgart +0.25)",
+        "Form: favors Home (Freiburg unbeaten in 6; Stuttgart just snapped a 3-game winless run)",
+        "Matchup splits: favors Home (despite Stuttgart's lopsided all-time edge with no draw in the last 12 meetings, Freiburg have won the last 2 home meetings 3-1 both times)",
+        "Rest, Travel, Injuries/Lineup, Motivation/Spot, Weather/Venue, Market: neutral (Stuttgart's heavy injury list isn't clearly concentrated in GK/CB/striker/creative-mid positions; last match before the winter break for both)"
+      ],
+      "altReturn": null,
+      "attackGap": 0.6,
+      "away": "Stuttgart",
+      "awayDrawRate": 0.15,
+      "awayGDpg": 0.25,
+      "awayGK": "Fabian Bredlow (sources conflict \u2014 some predicted-lineup sites still list Alexander Nubel/Seimen)",
+      "awayKeeperSavePct": null,
+      "awayMoneyline": 269,
+      "awayScore": 1.0,
+      "awayStriker": "Ermedin Demirovic",
+      "awayXGpg": -0.04,
+      "competition": "Bundesliga",
+      "confidence": "toss-up",
+      "correct": true,
+      "drawMoneyline": 277,
+      "final": true,
+      "gameTotal": 2.5,
+      "gameTotalOverOdds": -165,
+      "gameTotalUnderOdds": 130,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickReturn"
+      ],
+      "home": "Freiburg",
+      "homeDrawRate": 0.23,
+      "homeGDpg": 0.45,
+      "homeGK": "Noah Backhaus",
+      "homeKeeperSavePct": null,
+      "homeMoneyline": 108,
+      "homeScore": 2.0,
+      "homeStriker": "Vagas Matanovic",
+      "homeXGpg": 0.56,
+      "lineMove": {
+        "checked": "2026-12-20T14:25:04+00:00",
+        "ml": {
+          "away": [
+            205.0,
+            235.0
+          ],
+          "draw": [
+            250.0,
+            255.0
+          ],
+          "home": [
+            105.0,
+            100.0
+          ]
+        },
+        "spread": [
+          -0.5,
+          -0.5
+        ],
+        "total": [
+          3.5,
+          2.5
+        ]
+      },
+      "liveLine": {
+        "at": "2026-12-20T14:25:04+00:00",
+        "awayMoneyline": 235,
+        "awaySpread": 0.5,
+        "awaySpreadOdds": -135,
+        "drawMoneyline": 255,
+        "homeMoneyline": 100,
+        "homeSpread": -0.5,
+        "homeSpreadOdds": -105,
+        "overOdds": -165,
+        "total": 2.5,
+        "underOdds": 130
+      },
+      "pick": "Freiburg",
+      "pickReturn": 108.0,
+      "result": null,
+      "skipped": false,
+      "statLines": [
+        "GD/g +0.45 vs +0.25 (blended 50/50 this/last season)",
+        "xG/g (net) +0.56 vs -0.04",
+        "Freiburg unbeaten in 6 (W4 D2); Stuttgart snapped a 3-game winless run last time out"
+      ],
+      "time": "2:30 PM CET"
+    },
+    {
+      "altCategoryTally": "Home 0 \u2013 Draw 0 \u2013 Away 5",
+      "altConfidence": "strong",
+      "altCorrect": null,
+      "altPick": "Hoffenheim",
+      "altReasons": [
+        "Scoring margin: favors Away (Hoffenheim GD/g +0.04 vs Union -1.01)",
+        "Injuries/Lineup (weighted x2 \u2014 multi-player cluster): favors Away (Union missing captain/creative mid Khedira plus CB-area absences Uduokhai and Nsoki, a deeper crisis for a side already with the league's worst defense, versus a comparably sized but better-absorbed Hoffenheim list)",
+        "Form: favors Away (Hoffenheim won last 2 incl. a 3-1 win over Bayern; Union have lost 5 straight and are winless in 8)",
+        "Matchup splits: favors Away (Hoffenheim have won the last 2 meetings and lead the head-to-head since 2019-20)",
+        "Rest, Travel, Motivation/Spot, Weather/Venue, Market: neutral (last match before the winter break for both)"
+      ],
+      "altReturn": null,
+      "attackGap": 0.88,
+      "away": "Hoffenheim",
+      "awayDrawRate": 0.08,
+      "awayGDpg": 0.04,
+      "awayGK": "Oliver Baumann",
+      "awayKeeperSavePct": null,
+      "awayMoneyline": -119,
+      "awayScore": null,
+      "awayStriker": "Adam Hlozek",
+      "awayXGpg": -0.4,
+      "competition": "Bundesliga",
+      "confidence": "solid",
+      "correct": null,
+      "drawMoneyline": 347,
+      "gameTotal": 3.5,
+      "gameTotalOverOdds": 100,
+      "gameTotalUnderOdds": -125,
+      "home": "Union Berlin",
+      "homeDrawRate": 0.31,
+      "homeGDpg": -1.01,
+      "homeGK": "Frederik Ronnow",
+      "homeKeeperSavePct": null,
+      "homeMoneyline": 303,
+      "homeScore": null,
+      "homeStriker": "Ivan Latte Lath",
+      "homeXGpg": -1.28,
+      "lineMove": {
+        "checked": "2026-12-20T14:25:04+00:00",
+        "ml": {
+          "away": [
+            -120.0,
+            -135.0
+          ],
+          "draw": [
+            295.0,
+            310.0
+          ],
+          "home": [
+            220.0,
+            275.0
+          ]
+        },
+        "spread": [
+          0.5,
+          0.5
+        ],
+        "total": [
+          3.5,
+          3.5
+        ]
+      },
+      "liveLine": {
+        "at": "2026-12-20T14:25:04+00:00",
+        "awayMoneyline": -135,
+        "awaySpread": -0.5,
+        "awaySpreadOdds": -145,
+        "drawMoneyline": 310,
+        "homeMoneyline": 275,
+        "homeSpread": 0.5,
+        "homeSpreadOdds": 105,
+        "overOdds": 100,
+        "total": 3.5,
+        "underOdds": -125
+      },
+      "pick": "Hoffenheim",
+      "pickReturn": null,
+      "result": null,
+      "skipped": false,
+      "statLines": [
+        "GD/g -1.01 vs +0.04 (blended 50/50 this/last season)",
+        "xG/g (net) -1.28 vs -0.40",
+        "Union on a 5-game losing streak, winless in 8; Hoffenheim won their last 2 including a 3-1 upset of Bayern"
+      ],
+      "time": "4:30 PM CET"
+    },
+    {
+      "altCategoryTally": "Home 0 \u2013 Draw 2 \u2013 Away 0",
+      "altConfidence": "pass",
+      "altCorrect": null,
+      "altPick": null,
+      "altReasons": [
+        "Scoring margin: neutral (WEIGHTED-RULE: Gladbach's lead striker tonight, Tim Kleindienst, makes his first start since September after missing ~7 Bundesliga matches, so Gladbach's -0.78 GD/g wasn't built with him; Schalke's own -0.92 isn't strong enough to carry the category)",
+        "Form: neutral (WEIGHTED-RULE: Gladbach's last 5 weren't played with Kleindienst leading the line; Schalke's 1W-1D-3L isn't clearly strong, despite the 3-1 win at Hamburg)",
+        "Motivation/Spot: favors Draw (explicit 'six-pointer'/basement duel between two desperate sides often produces a cautious, low-event match)",
+        "Matchup splits: favors Draw (draw-heavy fixture; the stored '7 of last 13 meetings drawn' couldn't be verified -- ESPN's last 5 meetings include 2 draws)",
+        "Injuries/Lineup: neutral (Gladbach's centre-back Sander is out ill, replaced by Itakura, while striker Kleindienst returns -- the changes point both ways; Schalke's late scratches Becker and Gosens are wing-backs)",
+        "Rest, Travel, Weather/Venue, Market: neutral (last match before the winter break for both)"
+      ],
+      "altReturn": null,
+      "attackGap": 0.21,
+      "auditNote": "Confirmed XI: Kleindienst (not Mohya) leads Gladbach's line on his first start since September, so the lineup-change rule voids Gladbach's Scoring margin and Form; Sander out ill. Tally H0-D2-A2 -> H0-D2-A0, still a pass.",
+      "away": "Borussia Monchengladbach",
+      "awayDrawRate": 0.23,
+      "awayGDpg": -0.78,
+      "awayGK": "Daniel Batz",
+      "awayKeeperSavePct": null,
+      "awayMoneyline": 199,
+      "awayScore": null,
+      "awayStriker": "Tim Kleindienst (first start since September, returning from injury)",
+      "awayXGpg": -0.77,
+      "competition": "Bundesliga",
+      "confidence": "skip",
+      "correct": null,
+      "drawMoneyline": 278,
+      "gameTotal": 2.5,
+      "gameTotalOverOdds": -165,
+      "gameTotalUnderOdds": 130,
+      "home": "Schalke",
+      "homeDrawRate": 0.31,
+      "homeGDpg": -0.92,
+      "homeGK": "Loris Karius",
+      "homeKeeperSavePct": null,
+      "homeMoneyline": 140,
+      "homeScore": null,
+      "homeStriker": "Kenan Karaman",
+      "homeXGpg": -0.98,
+      "lineMove": {
+        "checked": "2026-12-20T14:25:04+00:00",
+        "ml": {
+          "away": [
+            175.0,
+            175.0
+          ],
+          "draw": [
+            255.0,
+            250.0
+          ],
+          "home": [
+            120.0,
+            135.0
+          ]
+        },
+        "spread": [
+          -0.5,
+          -0.5
+        ],
+        "total": [
+          2.5,
+          2.5
+        ]
+      },
+      "liveLine": {
+        "awaySpread": 0.5,
+        "homeSpread": -0.5,
+        "awaySpreadOdds": -175,
+        "homeSpreadOdds": 125,
+        "awayMoneyline": 175,
+        "homeMoneyline": 135,
+        "drawMoneyline": 250,
+        "total": 2.5,
+        "overOdds": -165,
+        "underOdds": 130,
+        "at": "2026-12-20T18:06:48+00:00"
+      },
+      "pick": null,
+      "pickReturn": null,
+      "result": null,
+      "skipReason": "attack-gap",
+      "skipped": true,
+      "statLines": [
+        "GD/g -0.92 (this season only, promoted from 2. Bundesliga) vs -0.78 (blended)",
+        "xG/g (net) -0.98 vs -0.77",
+        "Billed as a relegation 'basement duel' \u2014 Schalke 16th, Gladbach 18th"
+      ],
+      "time": "6:30 PM CET"
+    },
+    {
+      "altCategoryTally": "Home 1 \u2013 Draw 0 \u2013 Away 1",
+      "altConfidence": "pass",
+      "altCorrect": null,
+      "altPick": null,
+      "altReasons": [
+        "Scoring margin: favors Home (Rayo GD/g -0.75 vs Malaga -1.69)",
+        "Injuries/Lineup: favors Away (Rayo's starting CB Oscar Lejeune practically ruled out with a thigh/hamstring strain)",
+        "Rest, Travel, Form, Motivation/Spot, Weather/Venue, Market, Matchup splits: neutral (not found / no clear differential signal)"
+      ],
+      "altReturn": null,
+      "attackGap": null,
+      "away": "Malaga",
+      "awayDrawRate": 0.31,
+      "awayGDpg": -1.69,
+      "awayGK": "Alfonso Herrero",
+      "awayKeeperSavePct": null,
+      "awayMoneyline": 450,
+      "awayScore": 2.0,
+      "awayStriker": "Chupe",
+      "awayXGpg": null,
+      "competition": "La Liga",
+      "confidence": "skip",
+      "correct": null,
+      "drawMoneyline": 310,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ],
+      "home": "Rayo Vallecano",
+      "homeDrawRate": 0.19,
+      "homeGDpg": -0.75,
+      "homeGK": "Emil Audero",
+      "homeKeeperSavePct": null,
+      "homeMoneyline": -172,
+      "homeScore": 3.0,
+      "homeStriker": "Sergio Camello",
+      "homeXGpg": null,
+      "pick": null,
+      "pickReturn": null,
+      "result": null,
+      "skipReason": "missing-data",
+      "skipped": true,
+      "statLines": [
+        "GD/g -0.75 vs -1.69 (this season only; xG/g not findable for either side)",
+        "Malaga bottom of the table (5 pts, 20th); Rayo mid-table (18 pts, 14th)"
+      ],
+      "time": "1:00 PM CET"
+    },
+    {
+      "altCategoryTally": "Home 3 \u2013 Draw 0 \u2013 Away 1",
+      "altConfidence": "pass",
+      "altCorrect": null,
+      "altPick": null,
+      "altReasons": [
+        "Scoring margin: favors Away (Atletico GD/g +0.88 vs Celta -0.31)",
+        "Rest: favors Home (Atletico played a Champions League match at Arsenal on Tuesday \u2014 fixture congestion)",
+        "Injuries/Lineup (weighted x2 \u2014 multi-player cluster): favors Home (Atletico missing lead striker Julian Alvarez plus midfielders Johnny Cardoso and Pablo Barrios, among 5-6 total absences)",
+        "Form, Motivation/Spot, Weather/Venue, Market, Matchup splits: neutral (not found / no clear differential signal)"
+      ],
+      "altReturn": null,
+      "attackGap": null,
+      "away": "Atletico Madrid",
+      "awayDrawRate": 0.12,
+      "awayGDpg": 0.88,
+      "awayGK": "Jan Oblak",
+      "awayKeeperSavePct": null,
+      "awayMoneyline": -100,
+      "awayScore": 2.0,
+      "awayStriker": "Jonathan David",
+      "awayXGpg": null,
+      "competition": "La Liga",
+      "confidence": "skip",
+      "correct": null,
+      "drawMoneyline": 245,
+      "final": true,
+      "gameTotal": 2.5,
+      "gameTotalOverOdds": 120,
+      "gameTotalUnderOdds": -150,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ],
+      "home": "Celta Vigo",
+      "homeDrawRate": 0.5,
+      "homeGDpg": -0.31,
+      "homeGK": "Ionut Radu",
+      "homeKeeperSavePct": null,
+      "homeMoneyline": 275,
+      "homeScore": 0.0,
+      "homeStriker": "Ferran Jutgla",
+      "homeXGpg": null,
+      "lineMove": {
+        "checked": "2026-12-20T14:25:04+00:00",
+        "ml": {
+          "away": [
+            -115.0,
+            100.0
+          ],
+          "draw": [
+            245.0,
+            240.0
+          ],
+          "home": [
+            300.0,
+            300.0
+          ]
+        },
+        "spread": [
+          0.5,
+          0.5
+        ],
+        "total": [
+          2.5,
+          2.5
+        ]
+      },
+      "liveLine": {
+        "at": "2026-12-20T14:25:04+00:00",
+        "awayMoneyline": 100,
+        "awaySpread": -0.5,
+        "awaySpreadOdds": -110,
+        "drawMoneyline": 240,
+        "homeMoneyline": 300,
+        "homeSpread": 0.5,
+        "homeSpreadOdds": -125,
+        "overOdds": 115,
+        "total": 2.5,
+        "underOdds": -140
+      },
+      "pick": null,
+      "pickReturn": null,
+      "result": null,
+      "skipReason": "missing-data",
+      "skipped": true,
+      "statLines": [
+        "GD/g -0.31 vs +0.88 (this season only; xG/g not findable for either side)",
+        "Atletico down 5-6 regulars to injury (Julian Alvarez, Giuliano Simeone, Cardoso, Barrios, Nico Gonzalez); played Arsenal in the Champions League Tuesday"
+      ],
+      "time": "3:15 PM CET"
+    },
+    {
+      "altCategoryTally": "Home 1 \u2013 Draw 0 \u2013 Away 0",
+      "altConfidence": "pass",
+      "altCorrect": null,
+      "altPick": null,
+      "altReasons": [
+        "Scoring margin: favors Home (Alaves GD/g +0.06 vs Elche -0.56)",
+        "Rest, Travel, Injuries/Lineup, Form, Motivation/Spot, Weather/Venue, Market, Matchup splits: neutral (no injuries found for either side; not found / no clear differential signal elsewhere)"
+      ],
+      "altReturn": null,
+      "attackGap": 0.4,
+      "away": "Elche",
+      "awayDrawRate": 0.38,
+      "awayGDpg": -0.56,
+      "awayGK": "Matias Dituro",
+      "awayKeeperSavePct": null,
+      "awayMoneyline": 350,
+      "awayScore": null,
+      "awayStriker": "Federico Nino",
+      "awayXGpg": -0.3,
+      "competition": "La Liga",
+      "confidence": "lean",
+      "correct": null,
+      "drawMoneyline": 260,
+      "gameTotal": 2.5,
+      "gameTotalOverOdds": -125,
+      "gameTotalUnderOdds": 105,
+      "home": "Deportivo Alaves",
+      "homeDrawRate": 0.38,
+      "homeGDpg": 0.06,
+      "homeGK": "Antonio Sivera",
+      "homeKeeperSavePct": null,
+      "homeMoneyline": -125,
+      "homeScore": null,
+      "homeStriker": "Toni Martinez",
+      "homeXGpg": 0.1,
+      "lineMove": {
+        "checked": "2026-12-20T14:25:05+00:00",
+        "ml": {
+          "away": [
+            340.0,
+            350.0
+          ],
+          "draw": [
+            270.0,
+            265.0
+          ],
+          "home": [
+            -135.0,
+            -125.0
+          ]
+        },
+        "spread": [
+          -0.5,
+          -0.5
+        ],
+        "total": [
+          2.5,
+          2.5
+        ]
+      },
+      "liveLine": {
+        "at": "2026-12-20T17:11:53+00:00",
+        "awayMoneyline": 350,
+        "awaySpread": 0.5,
+        "awaySpreadOdds": 100,
+        "drawMoneyline": 265,
+        "homeMoneyline": -125,
+        "homeSpread": -0.5,
+        "homeSpreadOdds": -140,
+        "overOdds": -125,
+        "total": 2.5,
+        "underOdds": 105
+      },
+      "pick": "Deportivo Alaves",
+      "pickReturn": null,
+      "result": null,
+      "skipped": false,
+      "statLines": [
+        "GD/g +0.06 vs -0.56 (this season only)",
+        "xG/g (net) +0.10 vs -0.30",
+        "Draw rate 38% vs 38%"
+      ],
+      "time": "5:30 PM CET"
+    },
+    {
+      "altCategoryTally": "Home 1 \u2013 Draw 0 \u2013 Away 1",
+      "altConfidence": "pass",
+      "altCorrect": null,
+      "altPick": null,
+      "altReasons": [
+        "Scoring margin: favors Away (Levante GD/g -0.50 vs Getafe -1.13)",
+        "Market: favors Home (bookmakers price Getafe as the clearest favorite of the three outcomes \u2014 43% implied \u2014 despite the worse GD/g, suggesting the market weighs Getafe's home record more heavily)",
+        "Rest, Travel, Injuries/Lineup, Form, Motivation/Spot, Weather/Venue, Matchup splits: neutral (no injuries found for either side; not found / no clear differential signal elsewhere)"
+      ],
+      "altReturn": null,
+      "attackGap": 0.1,
+      "away": "Levante",
+      "awayDrawRate": 0.44,
+      "awayGDpg": -0.5,
+      "awayGK": "Mathew Ryan",
+      "awayKeeperSavePct": null,
+      "awayMoneyline": 220,
+      "awayScore": null,
+      "awayStriker": "Carlos Ratkov",
+      "awayXGpg": -0.6,
+      "competition": "La Liga",
+      "confidence": "skip",
+      "correct": null,
+      "drawMoneyline": 220,
+      "gameTotal": 2.5,
+      "gameTotalOverOdds": 115,
+      "gameTotalUnderOdds": -140,
+      "home": "Getafe",
+      "homeDrawRate": 0.25,
+      "homeGDpg": -1.13,
+      "homeGK": "David Soria",
+      "homeKeeperSavePct": null,
+      "homeMoneyline": 135,
+      "homeScore": null,
+      "homeStriker": "Marco Satriano",
+      "homeXGpg": -0.7,
+      "lineMove": {
+        "checked": "2026-12-20T17:11:53+00:00",
+        "ml": {
+          "away": [
+            215.0,
+            240.0
+          ],
+          "draw": [
+            235.0,
+            210.0
+          ],
+          "home": [
+            120.0,
+            130.0
+          ]
+        },
+        "spread": [
+          -0.5,
+          -0.5
+        ],
+        "total": [
+          2.5,
+          2.5
+        ]
+      },
+      "liveLine": {
+        "at": "2026-12-20T17:11:53+00:00",
+        "awayMoneyline": 240,
+        "awaySpread": 0.5,
+        "awaySpreadOdds": -165,
+        "drawMoneyline": 210,
+        "homeMoneyline": 130,
+        "homeSpread": -0.5,
+        "homeSpreadOdds": 120,
+        "overOdds": 115,
+        "total": 2.5,
+        "underOdds": -140
+      },
+      "pick": null,
+      "pickReturn": null,
+      "result": null,
+      "skipReason": "attack-gap",
+      "skipped": true,
+      "statLines": [
+        "GD/g -1.13 vs -0.50 (this season only)",
+        "xG/g (net) -0.70 vs -0.60",
+        "Both in/near the relegation zone (Getafe 18th, Levante 17th, 13 pts each)"
+      ],
+      "time": "5:30 PM CET"
+    },
+    {
+      "altCategoryTally": "Home 2 \u2013 Draw 0 \u2013 Away 1",
+      "altConfidence": "pass",
+      "altCorrect": null,
+      "altPick": null,
+      "altReasons": [
+        "Scoring margin: favors Away (Real Madrid GD/g +1.76 vs Deportivo -0.25)",
+        "Injuries/Lineup (weighted x2 \u2014 multi-player cluster): favors Home (Real Madrid missing both starting center-backs, Raul Asencio and Dean Huijsen, simultaneously; an unconfirmed, inconsistently-dated report of a Mbappe injury could not be verified against this match and was not applied)",
+        "Rest, Travel, Form, Motivation/Spot, Weather/Venue, Market, Matchup splits: neutral (not found / no clear differential signal)"
+      ],
+      "altReturn": null,
+      "attackGap": 1.5,
+      "auditNote": "Deportivo keeper name corrected to Leo Rom\u00e1n; tally unchanged, pass.",
+      "away": "Real Madrid",
+      "awayDrawRate": 0.06,
+      "awayGDpg": 1.76,
+      "awayGK": "Thibaut Courtois",
+      "awayKeeperSavePct": null,
+      "awayMoneyline": -550,
+      "awayScore": null,
+      "awayStriker": "Kylian Mbappe",
+      "awayXGpg": 1.2,
+      "competition": "La Liga",
+      "confidence": "solid",
+      "correct": null,
+      "drawMoneyline": 650,
+      "gameTotal": 3.5,
+      "gameTotalOverOdds": -120,
+      "gameTotalUnderOdds": -105,
+      "home": "Deportivo La Coruna",
+      "homeDrawRate": 0.44,
+      "homeGDpg": -0.25,
+      "homeGK": "Leo Rom\u00e1n",
+      "homeKeeperSavePct": null,
+      "homeMoneyline": 1000,
+      "homeScore": null,
+      "homeStriker": "Bebe Nsongo Tonfack",
+      "homeXGpg": -0.3,
+      "lineMove": {
+        "spread": [
+          1.5,
+          2.5
+        ],
+        "total": [
+          3.5,
+          3.5
+        ],
+        "ml": {
+          "home": [
+            600.0,
+            1200.0
+          ],
+          "away": [
+            -285.0,
+            -500.0
+          ],
+          "draw": [
+            450.0,
+            650.0
+          ]
+        },
+        "checked": "2026-12-20T18:06:48+00:00"
+      },
+      "liveLine": {
+        "awaySpread": -2.5,
+        "homeSpread": 2.5,
+        "awaySpreadOdds": 125,
+        "homeSpreadOdds": -180,
+        "awayMoneyline": -500,
+        "homeMoneyline": 1200,
+        "drawMoneyline": 650,
+        "total": 3.5,
+        "overOdds": -120,
+        "underOdds": -105,
+        "at": "2026-12-20T18:06:48+00:00"
+      },
+      "pick": "Real Madrid",
+      "pickReturn": null,
+      "result": null,
+      "skipped": false,
+      "statLines": [
+        "GD/g -0.25 vs +1.76 (this season only)",
+        "xG/g (net) -0.30 vs +1.20",
+        "Real Madrid 2nd place, title-race relevance; Deportivo mid-table in their promoted season"
+      ],
+      "time": "8:00 PM CET"
+    }
   ]
 }
