@@ -864,7 +864,7 @@
       "awayMoneyline": -840,
       "awayPDpg": 29.1,
       "awayRank": 18,
-      "awayScore": null,
+      "awayScore": 80.0,
       "awaySpread": -12.5,
       "awaySpreadOdds": -103,
       "confidence": "solid",
@@ -876,7 +876,7 @@
       "homeMoneyline": 610,
       "homePDpg": 10.2,
       "homeRank": null,
-      "homeScore": null,
+      "homeScore": 69.0,
       "homeSpread": 12.5,
       "homeSpreadOdds": -117,
       "lineMove": {
@@ -914,9 +914,9 @@
       },
       "offGap": 32.42,
       "pick": "Utah State Aggies",
-      "pickCover": null,
+      "pickCover": false,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "statLines": [
@@ -938,7 +938,8 @@
           "leans": "Utah State Aggies",
           "leanPct": 53.1,
           "against": true,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "hit"
         },
         {
           "weight": 0.5,
@@ -953,10 +954,18 @@
           "leans": "Utah State Aggies",
           "leanPct": 52.8,
           "against": true,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "hit"
         }
       ],
-      "time": "8:30 PM ET"
+      "time": "8:30 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "1-1",

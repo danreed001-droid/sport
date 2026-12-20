@@ -2,7 +2,7 @@
   "date": "2026-12-19",
   "weekday": "Saturday",
   "sport": "nba",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-19T16:15:00Z",
   "auditChanges": [
     "Trail Blazers @ Hornets: Second Opinion Portland lean -> pass (2-2). ESPN has Brandon Miller day-to-day, not out for season; Portland missing Lillard, Holiday, Sharpe (Thybulle is a Laker), so Injuries/Lineup favors Charlotte x2. Charlotte NetRtg/PD/g updated through Dec 18; Ledger solid Portland unchanged.",
@@ -255,20 +255,7 @@
       "statsCorrect": true,
       "statsReturn": 59.17,
       "statsCover": true,
-      "statsSpreadReturn": 97.09,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickCover",
-        "pickReturn",
-        "pickSpreadReturn",
-        "statsCorrect",
-        "statsCover",
-        "statsReturn",
-        "statsSpreadReturn"
-      ]
+      "statsSpreadReturn": 97.09
     },
     {
       "altCategoryTally": "0-2",
@@ -662,12 +649,7 @@
         }
       ],
       "time": "7:00 PM ET",
-      "totalsLine": 218.5,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "totalsLine": 218.5
     },
     {
       "altCategoryTally": "3-2",
@@ -1142,20 +1124,7 @@
       "statsCorrect": true,
       "statsReturn": 48.78,
       "statsCover": true,
-      "statsSpreadReturn": 88.5,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickCover",
-        "pickReturn",
-        "pickSpreadReturn",
-        "statsCorrect",
-        "statsCover",
-        "statsReturn",
-        "statsSpreadReturn"
-      ]
+      "statsSpreadReturn": 88.5
     },
     {
       "altCategoryTally": "4-3",
@@ -1181,11 +1150,11 @@
       "awayMoneyline": 169,
       "awayNetRtg": 5.82,
       "awayPDpg": 5.74,
-      "awayScore": null,
+      "awayScore": 114.0,
       "awaySpread": 5.5,
       "awaySpreadOdds": -110,
       "confidence": "lean",
-      "correct": null,
+      "correct": true,
       "gameTotal": 232.5,
       "gameTotalOverOdds": -112,
       "gameTotalUnderOdds": -108,
@@ -1193,7 +1162,7 @@
       "homeMoneyline": -206,
       "homeNetRtg": -0.83,
       "homePDpg": -0.7,
-      "homeScore": null,
+      "homeScore": 106.0,
       "homeSpread": -5.5,
       "homeSpreadOdds": -110,
       "injuries": {
@@ -1247,9 +1216,9 @@
       },
       "netRtgGap": 41.38,
       "pick": "Los Angeles Lakers",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": true,
+      "pickReturn": 169.0,
+      "pickSpreadReturn": 90.91,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -1434,11 +1403,17 @@
           "pct": 53.0,
           "leans": "Denver Nuggets",
           "leanPct": 53.0,
-          "against": false
+          "against": false,
+          "result": "miss"
         }
       ],
       "time": "9:00 PM ET",
-      "totalsLine": 233.5
+      "totalsLine": 233.5,
+      "statsCorrect": false,
+      "statsReturn": -100.0,
+      "statsCover": false,
+      "statsSpreadReturn": -100.0
     }
-  ]
+  ],
+  "scoredAt": "2026-12-20T04:48:54.743102+00:00"
 }
