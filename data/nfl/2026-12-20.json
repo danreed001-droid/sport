@@ -868,7 +868,7 @@
       "altCategoryTally": "5-0 (Packers); no trend/blowout swing -> strong",
       "altConfidence": "strong",
       "altCorrect": null,
-      "altCover": null,
+      "altCover": true,
       "altPick": "Green Bay Packers",
       "altReasons": [
         "Scoring margin: neutral (Miami's Malik Willis is returning from a 5-game injury absence, so Miami's PD/g is discounted; Green Bay's own +0.99 is only marginally positive, not independently strong enough to carry the category)",
@@ -882,7 +882,7 @@
         "Matchup splits: favors Packers (Micah Parsons-led pass rush against a Miami O-line and a QB with minimal recent reps, in cold and wind)"
       ],
       "altReturn": null,
-      "altSpreadReturn": null,
+      "altSpreadReturn": 92.59,
       "altTrendCheck": "Dolphins prior game (Wk14 vs CHI, L 23-29, CBS Gametracker): 405 total net yds, 30 rush att, 44 pass att, 7.00 YPA, YPP 5.47 -- no pattern matched (YPA just under the 7.5 threshold). Packers prior game (Wk14 vs BUF, L 37-40, CBS Gametracker): 420 total net yds, 26 rush att, 35 pass att, 8.06 YPA, YPP 6.89 -- Pattern-B YPA leg met but YPP (6.89) is above the 5.15 ceiling, so no pattern matched.",
       "altTrendFavors": null,
       "auditNote": "Scoring margin neutral under the QB-change rule (GB +0.99 marginal); Market to Green Bay (-10.5 to -13.5); Parsons has no designation. Tally 5-0, still strong Packers.",
@@ -891,7 +891,7 @@
       "awayPDpg": -7.69,
       "awayQB": "Malik Willis",
       "awayQBRating": 79.7,
-      "awayScore": null,
+      "awayScore": 7.0,
       "awaySpread": 13.5,
       "awaySpreadOdds": -112,
       "awayYPP": 4.7,
@@ -905,7 +905,7 @@
       "homePDpg": 0.99,
       "homeQB": "Jordan Love",
       "homeQBRating": 96.1,
-      "homeScore": null,
+      "homeScore": 28.0,
       "homeSpread": -13.5,
       "homeSpreadOdds": -108,
       "homeYPP": 5.7,
@@ -960,9 +960,9 @@
       },
       "offGap": 70.97,
       "pick": "Green Bay Packers",
-      "pickCover": null,
+      "pickCover": true,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": 92.59,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -1065,10 +1065,28 @@
           "says": "fade",
           "team": "Green Bay Packers",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         }
       ],
-      "time": "1:00 PM ET"
+      "time": "1:00 PM ET",
+      "altTrendCorrect": null,
+      "altTrendReturn": null,
+      "altTrendCover": null,
+      "altTrendSpreadReturn": null,
+      "altBlowoutCorrect": null,
+      "altBlowoutReturn": null,
+      "altBlowoutCover": null,
+      "altBlowoutSpreadReturn": null,
+      "final": true,
+      "gradedFields": [
+        "altCover",
+        "altSpreadReturn",
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altBlowoutCheck": "Neither team's most recent game was a win by 17+ points (Saints lost by 17, Buccaneers won by only 1) -- check does not apply to either side.",
@@ -1326,18 +1344,18 @@
       "homeYPP": 4.8,
       "injuries": {
         "away": {
-          "4045299": "questionable",
-          "4373656": "questionable",
-          "4429636": "injured reserve",
-          "4692555": "out",
-          "4905597": "injured reserve"
+          "3134353": "out",
+          "4241410": "out",
+          "4683815": "out",
+          "4700756": "out",
+          "4039485": "out"
         },
         "home": {
-          "3045147": "injured reserve",
-          "4374045": "questionable",
-          "4430841": "questionable",
-          "4870808": "injured reserve",
-          "5099542": "questionable"
+          "5099542": "out",
+          "4374045": "out",
+          "11394": "out",
+          "4613029": "out",
+          "4427401": "out"
         }
       },
       "lineMove": {
@@ -1356,22 +1374,22 @@
           ],
           "away": [
             -120.0,
-            -219.0
+            -220.0
           ]
         },
-        "checked": "2026-12-20T19:27:18+00:00"
+        "checked": "2026-12-20T20:55:08+00:00"
       },
       "liveLine": {
         "awaySpread": -4.5,
         "homeSpread": 4.5,
         "awaySpreadOdds": -107,
         "homeSpreadOdds": -112,
-        "awayMoneyline": -219,
+        "awayMoneyline": -220,
         "homeMoneyline": 183,
         "total": 43.5,
         "overOdds": -103,
         "underOdds": -116,
-        "at": "2026-12-20T19:27:18+00:00"
+        "at": "2026-12-20T20:55:08+00:00"
       },
       "offGap": 38.71,
       "pick": null,
@@ -1380,81 +1398,6 @@
       "pickSpreadReturn": null,
       "skipReason": "qb-veto",
       "skipped": true,
-      "starterOut": {
-        "away": [],
-        "checked": "2026-12-20T05:45:10+00:00",
-        "home": [
-          {
-            "avg": [
-              6,
-              12.7,
-              44.7,
-              1.8,
-              6.0
-            ],
-            "gainers": [
-              {
-                "player": "Tyler Allgeier",
-                "pos": "RB",
-                "with": [
-                  6,
-                  7.7,
-                  44.3,
-                  2.8,
-                  14.7
-                ],
-                "without": [
-                  7,
-                  15.0,
-                  52.0,
-                  1.1,
-                  8.6
-                ]
-              },
-              {
-                "player": "Bam Knight",
-                "pos": "RB",
-                "with": [
-                  3,
-                  2.0,
-                  13.3,
-                  0.3,
-                  3.3
-                ],
-                "without": [
-                  5,
-                  8.4,
-                  47.2,
-                  1.2,
-                  8.6
-                ]
-              },
-              {
-                "player": "Evan Hull",
-                "pos": "RB",
-                "with": null,
-                "without": [
-                  3,
-                  2.0,
-                  5.7,
-                  0.0,
-                  0.0
-                ]
-              }
-            ],
-            "lastGame": false,
-            "missed": 5,
-            "out": true,
-            "player": "Jeremiyah Love",
-            "pos": "RB",
-            "status": "Injured Reserve"
-          }
-        ],
-        "line": {
-          "now": 4.5,
-          "open": 1.5
-        }
-      },
       "statLines": [
         "PD/g -7.82 vs -9.34 (blended 50/50 2026/2025)",
         "Off. percentile 48.4 vs 9.7 (Jets 17th, Cardinals 29th in YPP; 38.7-pt gap)",
@@ -1543,24 +1486,24 @@
       "homeYPP": 5.6,
       "injuries": {
         "away": {
-          "3676833": "questionable",
-          "4240603": "injured reserve",
-          "4242355": "questionable",
-          "4685120": "injured reserve",
-          "4870960": "injured reserve"
+          "4362066": "out",
+          "4808759": "out",
+          "4595352": "out",
+          "4429249": "out",
+          "4242355": "out"
         },
         "home": {
-          "16800": "injured reserve",
-          "3122132": "questionable",
-          "4426512": "injured reserve",
+          "4685522": "out",
           "4428550": "out",
-          "4572371": "out"
+          "4572371": "out",
+          "4431342": "out",
+          "5082391": "out"
         }
       },
       "lineMove": {
         "spread": [
           -5.5,
-          -3.5
+          -4.5
         ],
         "total": [
           52.5,
@@ -1569,26 +1512,26 @@
         "ml": {
           "home": [
             -238.0,
-            -213.0
+            -221.0
           ],
           "away": [
             195.0,
-            177.0
+            184.0
           ]
         },
-        "checked": "2026-12-20T18:32:27+00:00"
+        "checked": "2026-12-20T20:55:08+00:00"
       },
       "liveLine": {
-        "awaySpread": 3.5,
-        "homeSpread": -3.5,
-        "awaySpreadOdds": -106,
-        "homeSpreadOdds": -113,
-        "awayMoneyline": 177,
-        "homeMoneyline": -213,
+        "awaySpread": 4.5,
+        "homeSpread": -4.5,
+        "awaySpreadOdds": -117,
+        "homeSpreadOdds": -102,
+        "awayMoneyline": 184,
+        "homeMoneyline": -221,
         "total": 51.5,
         "overOdds": -110,
         "underOdds": -109,
-        "at": "2026-12-20T18:32:27+00:00"
+        "at": "2026-12-20T20:55:08+00:00"
       },
       "offGap": 16.13,
       "pick": null,
@@ -1598,8 +1541,19 @@
       "skipReason": "off-gap",
       "skipped": true,
       "starterOut": {
+        "checked": "2026-12-20T20:55:06+00:00",
+        "line": {
+          "open": -5.5,
+          "now": -4.5
+        },
         "away": [
           {
+            "player": "Jake Ferguson",
+            "pos": "TE",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 4,
             "avg": [
               8,
               3.4,
@@ -1644,87 +1598,10 @@
                   0.0
                 ]
               }
-            ],
-            "lastGame": false,
-            "missed": 4,
-            "out": false,
-            "player": "Jake Ferguson",
-            "pos": "TE",
-            "status": "Questionable"
+            ]
           }
         ],
-        "checked": "2026-12-20T05:45:11+00:00",
-        "home": [
-          {
-            "avg": [
-              6,
-              8.2,
-              5.0,
-              80.0,
-              0.7
-            ],
-            "gainers": [
-              {
-                "player": "CJ Daniels",
-                "pos": "WR",
-                "with": null,
-                "without": [
-                  3,
-                  2.3,
-                  0.7,
-                  14.0,
-                  0.0
-                ]
-              },
-              {
-                "player": "Tutu Atwell",
-                "pos": "WR",
-                "with": [
-                  3,
-                  1.3,
-                  1.0,
-                  10.3,
-                  0.0
-                ],
-                "without": [
-                  5,
-                  3.4,
-                  1.8,
-                  31.6,
-                  0.0
-                ]
-              },
-              {
-                "player": "Puka Nacua",
-                "pos": "WR",
-                "with": [
-                  4,
-                  13.0,
-                  9.2,
-                  104.2,
-                  0.2
-                ],
-                "without": [
-                  3,
-                  13.7,
-                  11.0,
-                  99.3,
-                  1.0
-                ]
-              }
-            ],
-            "lastGame": false,
-            "missed": 7,
-            "out": true,
-            "player": "Davante Adams",
-            "pos": "WR",
-            "status": "Injured Reserve"
-          }
-        ],
-        "line": {
-          "now": -3.5,
-          "open": -5.5
-        }
+        "home": []
       },
       "statLines": [
         "PD/g -1.25 vs +7.06 (blended 50/50 2026/2025)",
@@ -1799,18 +1676,18 @@
       "homeYPP": 5.1,
       "injuries": {
         "away": {
-          "4040608": "out",
-          "4368033": "out",
-          "4432208": "injured reserve",
-          "4603189": "injured reserve",
-          "4687592": "injured reserve"
+          "4039057": "out",
+          "4241820": "out",
+          "4039007": "out",
+          "4868598": "out",
+          "4040608": "out"
         },
         "home": {
-          "4043169": "questionable",
-          "4430896": "questionable",
-          "4431623": "questionable",
-          "4603186": "questionable",
-          "4685978": "questionable"
+          "4430896": "out",
+          "4685978": "out",
+          "4603186": "out",
+          "4432775": "out",
+          "5155825": "out"
         }
       },
       "lineMove": {
@@ -1825,26 +1702,26 @@
         "ml": {
           "home": [
             180.0,
-            240.0
+            232.0
           ],
           "away": [
             -218.0,
-            -294.0
+            -284.0
           ]
         },
-        "checked": "2026-12-20T19:27:18+00:00"
+        "checked": "2026-12-20T20:55:08+00:00"
       },
       "liveLine": {
         "awaySpread": -6.5,
         "homeSpread": 6.5,
         "awaySpreadOdds": -113,
         "homeSpreadOdds": -106,
-        "awayMoneyline": -294,
-        "homeMoneyline": 240,
+        "awayMoneyline": -284,
+        "homeMoneyline": 232,
         "total": 44.5,
         "overOdds": -106,
         "underOdds": -114,
-        "at": "2026-12-20T19:27:18+00:00"
+        "at": "2026-12-20T20:55:08+00:00"
       },
       "offGap": 22.58,
       "pick": null,
@@ -1935,14 +1812,14 @@
         "ml": {
           "home": [
             105.0,
-            -181.0
+            -182.0
           ],
           "away": [
             -125.0,
             152.0
           ]
         },
-        "checked": "2026-12-20T19:27:18+00:00"
+        "checked": "2026-12-20T20:55:08+00:00"
       },
       "liveLine": {
         "awaySpread": 3.5,
@@ -1950,11 +1827,11 @@
         "awaySpreadOdds": -112,
         "homeSpreadOdds": -107,
         "awayMoneyline": 152,
-        "homeMoneyline": -181,
+        "homeMoneyline": -182,
         "total": 45.5,
         "overOdds": -117,
         "underOdds": -102,
-        "at": "2026-12-20T19:27:18+00:00"
+        "at": "2026-12-20T20:55:08+00:00"
       },
       "offGap": 70.97,
       "pick": "Detroit Lions",

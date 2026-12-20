@@ -40,7 +40,7 @@
       "awayOffEffRank": 11,
       "awayPDpg": 21.2,
       "awayRank": 3,
-      "awayScore": null,
+      "awayScore": 81.0,
       "awaySpread": -12.5,
       "awaySpreadOdds": -112,
       "confidence": "skip",
@@ -56,7 +56,7 @@
       "homeOffEffRank": 19,
       "homePDpg": 15.6,
       "homeRank": null,
-      "homeScore": null,
+      "homeScore": 70.0,
       "homeSpread": 12.5,
       "homeSpreadOdds": -108,
       "lineMove": {
@@ -120,10 +120,16 @@
           "says": "back",
           "team": "Florida State Seminoles",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         }
       ],
-      "time": "1:00 PM ET"
+      "time": "1:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "3-4",
@@ -254,8 +260,8 @@
       "confidence": "solid",
       "correct": null,
       "gameTotal": 148.5,
-      "gameTotalOverOdds": -114,
-      "gameTotalUnderOdds": -106,
+      "gameTotalOverOdds": -109,
+      "gameTotalUnderOdds": -111,
       "home": "Nebraska Cornhuskers",
       "homeDefEff": 93,
       "homeDefEffRank": 38,
@@ -280,14 +286,14 @@
         ]
       },
       "liveLine": {
-        "at": "2026-12-20T17:11:52+00:00",
         "awaySpread": 33.5,
-        "awaySpreadOdds": -110,
         "homeSpread": -33.5,
+        "awaySpreadOdds": -110,
         "homeSpreadOdds": -109,
-        "overOdds": -114,
         "total": 148.5,
-        "underOdds": -106
+        "overOdds": -109,
+        "underOdds": -111,
+        "at": "2026-12-20T20:55:07+00:00"
       },
       "neutral": false,
       "offGap": 68.13,
