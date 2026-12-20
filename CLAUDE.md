@@ -2389,6 +2389,15 @@ skipped, though the user's text names some of them.
   limit and, with --prev, that no earlier pick was deleted, re-priced or un-withdrawn; both runs use it before
   committing. The runs commit only data/newclaude/<date>.json.
 
+- Easier to scan (2026-12-20, the user's ask: "make sure UX friendly as well"): the New Claude box folds like the
+  other sections (`foldCls` / `foldHead('newclaude', ...)`, open by default, `dl-fold`; the jump chip opens it)
+  with a one-line tally by its title (`.nctally`: picks, W-L, pending, withdrawn, "you bet N"). Each pick card is
+  short: bet and price, confidence, Pending or the result, the game line, then what needs acting on (withdrawn /
+  rechecked note, the recheck warning), a 3-line "Why" preview that opens the full reasoning, situational edge,
+  books and sources (`details.ncwhy`, `.ncprev`), and your bet row. Section notes fold the same way ("What it
+  looked at"); picks still to play come first, withdrawn last. `ncRedraw` keeps every open fold (`data-dk`).
+  Nothing was removed. Phone height of the box with 3 picks: about 3,500 px -> 1,270 px.
+
 ## The user's own picks come from the pick sheet, not from Claude
 
 The GitHub Pages pick sheet (`site/index.html`, built by `scripts/build_site.py`,
