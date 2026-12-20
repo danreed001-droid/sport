@@ -589,8 +589,8 @@
     {
       "altCategoryTally": "0-4",
       "altConfidence": "lean",
-      "altCorrect": null,
-      "altCover": null,
+      "altCorrect": true,
+      "altCover": true,
       "altPick": "Ole Miss Rebels",
       "altReasons": [
         "Scoring margin: NC State PD/g +14.3 vs Ole Miss +22.8 (season) -- favors Ole Miss Rebels",
@@ -603,13 +603,13 @@
         "Market: No reliable public betting/line-move data found for this game -- neutral",
         "Matchup splits: No specific verifiable unit-vs-unit mismatch identified -- neutral"
       ],
-      "altReturn": null,
-      "altSpreadReturn": null,
+      "altReturn": 35.71,
+      "altSpreadReturn": 91.74,
       "away": "NC State Wolfpack",
       "awayMoneyline": 226,
       "awayPDpg": 14.3,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 66.0,
       "awaySpread": 6.5,
       "awaySpreadOdds": -111,
       "confidence": "skip",
@@ -621,7 +621,7 @@
       "homeMoneyline": -280,
       "homePDpg": 22.8,
       "homeRank": 20,
-      "homeScore": null,
+      "homeScore": 84.0,
       "homeSpread": -6.5,
       "homeSpreadOdds": -109,
       "lineMove": {
@@ -683,7 +683,8 @@
           "leans": "Ole Miss Rebels",
           "leanPct": 52.1,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -698,10 +699,20 @@
           "leans": "Ole Miss Rebels",
           "leanPct": 57.7,
           "against": true,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         }
       ],
-      "time": "7:00 PM ET"
+      "time": "7:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "altCorrect",
+        "altCover",
+        "altReturn",
+        "altSpreadReturn",
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "0-4",

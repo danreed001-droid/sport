@@ -294,7 +294,7 @@
       "awayMoneyline": 152,
       "awayNetRtg": 0.2,
       "awayPDpg": 0,
-      "awayScore": null,
+      "awayScore": 91.0,
       "awaySpread": 4.5,
       "awaySpreadOdds": -112,
       "confidence": "skip",
@@ -306,7 +306,7 @@
       "homeMoneyline": -187,
       "homeNetRtg": 2.27,
       "homePDpg": 2.2,
-      "homeScore": null,
+      "homeScore": 99.0,
       "homeSpread": -4.5,
       "homeSpreadOdds": -108,
       "injuries": {
@@ -642,7 +642,8 @@
           "pct": 52.9,
           "leans": "Atlanta Hawks",
           "leanPct": 52.9,
-          "against": false
+          "against": false,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -656,11 +657,17 @@
           "pct": 54.6,
           "leans": "Atlanta Hawks",
           "leanPct": 54.6,
-          "against": false
+          "against": false,
+          "result": "hit"
         }
       ],
       "time": "7:00 PM ET",
-      "totalsLine": 218.5
+      "totalsLine": 218.5,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "3-2",
