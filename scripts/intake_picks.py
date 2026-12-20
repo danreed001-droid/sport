@@ -172,6 +172,20 @@ def priced_game(sport, date_str, g, cache):
     return cache[key]
 
 
+def _nc_final(pick):
+    """Has that New Claude pick's game finished on ESPN? (Unknown = no.)"""
+    try:
+        import grade_newclaude as gn
+        from lib import espn
+        session = espn.make_session()
+        eid = pick.get("eventId")
+        if not eid:
+            return False
+        return gn.final_summary(session, pick["league"], eid) is not None
+    except Exception:  # noqa: BLE001
+        return False
+
+
 def _base(bases, gid, fallback):
     b = bases.get(gid) if isinstance(bases, dict) else None
     return b if isinstance(b, (int, float)) and not isinstance(b, bool) else fallback
@@ -215,7 +229,7 @@ def process(issue):
         return False, "The picks block is missing a valid date or picks list."
 
     games = games_for(date_str)
-    if not games:
+    if not games and not payload.get("ncBets"):
         return False, f"There's no slate in the repo for {date_str}."
 
     path = os.path.join(store.REPO_ROOT, "data", "mypicks", f"{date_str}.json")
@@ -514,6 +528,53 @@ def process(issue):
         if pu != 1:
             current["props"][key]["units"] = pu
         saved.append(f"{player} {side.title()} {line:g} {PROP_STATS[sport][stat]}{'' if pid else ' (matched by name at grading)'}{'' if odds is None else f' ({odds:+g})'}{_utext(pu)} ({label})")
+
+    # Your bets on the New Claude model's picks (2026-12-20, the user's ask): {pick key:
+    # {way: "with" / "against", line, odds, units} or "none"}. They count in your record.
+    nc_in = payload.get("ncBets") if isinstance(payload.get("ncBets"), dict) else {}
+    if nc_in:
+        from lib import newclaude as nc_lib
+        nc_doc = nc_lib.load_day(date_str) or {}
+        nc_picks = {nc_lib.pick_key(p): p for p in nc_doc.get("picks") or []}
+        current.setdefault("ncBets", {})
+        for key, be in nc_in.items():
+            pick, old = nc_picks.get(key), current["ncBets"].get(key)
+            if pick is None:
+                rejected.append(f"New Claude bet `{key}` — that pick isn't in data/newclaude/{date_str}.json")
+                continue
+            label = f"New Claude: {pick.get('away')} @ {pick.get('home')}"
+            if pick.get("result") or (old or {}).get("result") or _nc_final(pick):
+                rejected.append(f"{label} — already final, bets are locked")
+                continue
+            if be == "none":
+                if old:
+                    current["ncBets"].pop(key)
+                    cleared.append(f"your bet {old.get('way')} New Claude ({label})")
+                continue
+            if not isinstance(be, dict):
+                rejected.append(f"{label} — the bet isn't complete")
+                continue
+            bet, why = nc_lib.user_bet(pick, be.get("way"), be.get("line"), be.get("odds"))
+            if bet is None:
+                rejected.append(f"{label} — {why}")
+                continue
+            pu = clean_units(be.get("units")) or 1.0
+            if pu != 1:
+                bet["units"] = pu
+            same = old and all(old.get(k) == bet.get(k) for k in ("way", "line", "odds", "team", "side")) and stake(old) == pu
+            if same:
+                continue
+            bet.update({"submittedAt": now, "issue": issue.get("number")})
+            current["ncBets"][key] = bet
+            what = (f"{bet['team']} {bet['line']:+g}" if bet["kind"] == "spread" else
+                    f"{(bet.get('player') + ' ') if bet.get('player') else ''}{bet['side'].title()} {bet['line']:g}"
+                    f"{(' ' + str(bet.get('stat'))) if bet.get('stat') else ''}")
+            price = "" if bet.get("odds") is None else f" ({bet['odds']:+g})"
+            saved.append(f"{what}{price}{_utext(pu)} — {bet['way']} New Claude ({label})")
+        if not current["ncBets"]:
+            current.pop("ncBets")
+        else:
+            current["ncBets"] = dict(sorted(current["ncBets"].items()))
 
     changed = bool(saved or cleared or scored)
     if changed:

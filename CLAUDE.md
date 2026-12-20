@@ -2355,7 +2355,23 @@ skipped, though the user's text names some of them.
   sections (`ncHtml`, `#newclaude`, jump chip): each pick with line, price, book, confidence, reason,
   situational line, the recheck warning until graded, sources and its result; then a folded table of every
   game it researched. A pick on a slate game (`gid`) also shows as a badge with the other models (`ncBadge`).
-- It is not an input to anything else: not in the mix donut, lean meter, agreement table or sides line.
+- It is not an input to anything else: not in the mix donut, lean meter or sides line.
+- Your bets on its picks (2026-12-20, the user's ask: "place bets for me on picks made by New Claude whether I
+  agree or go the other way ... and count towards You"): every ungraded pick in the New Claude box has a "Your
+  bet" row (`ncBetRow` in site/index.html): With it | Against it, then your line, odds (blank = -110) and stake,
+  starting at the model's line (against: the other team at the opposite spread, or the other side of the total
+  / prop, at -110). Pending in the browser as `pendingNc` {pick key: {way, line, odds, units} or "none"}, sent
+  as `ncBets` in the picks issue. `lib/newclaude.py`: `pick_key` (league|kind|the two teams sorted|team or
+  player:stat) and `user_bet` (your bet in the pick's own shape). intake_picks.py saves it under `ncBets` in
+  `data/mypicks/<date>.json` (locked once the pick is graded or ESPN calls the game final; a picks issue with
+  only `ncBets` is taken on a day with no slate); grade_newclaude.py grades those with the same function
+  (`grade_dir` over data/mypicks). build_site.py `nc_bet_plays` adds them to DATA.plays as `w: "myprop"` with
+  `nc` = with / against, so they count in You exactly like your props (profit times your stake; pick log "Your
+  bet with / against New Claude"); `mine` on each pick of the `newClaude` payload shows the saved bet and its
+  result; lib/results.py lists them on the results page (spread = a side row with no moneyline).
+- Agreement table (the user's ask the same day: New Claude's stats everywhere): `nc_side` in build_site.py adds
+  "nc" to a side pick's `ag` / `op` when New Claude has a spread pick on that slate game, so "With / Against
+  the New Claude" rows show with the other models'.
 
 ## The user's own picks come from the pick sheet, not from Claude
 

@@ -190,6 +190,25 @@ def build_results(mypicks, all_docs):
                          "stake": stake(p),
                          "actual": p.get("actual"), "mlResult": None, "mlUnits": None, "mlCounted": None,
                          "alt": False, "posted": None, "note": p.get("note"), "reason": p.get("reason")})
+        # Your bets with or against the New Claude model's picks (graded by
+        # scripts/grade_newclaude.py; a spread is a "side" row with no moneyline).
+        for key, b in sorted((mp.get("ncBets") or {}).items()):
+            line, kind, res = b.get("line"), b.get("kind"), b.get("result")
+            if not _num(line):
+                continue
+            from lib.props import BASKETBALL
+            stat = next((x[2] for x in BASKETBALL if x[0] == b.get("stat")), b.get("stat"))
+            pick = (f"{b.get('team')} {_fmt(line)}" if kind == "spread" else f"{str(b.get('side')).title()} {line:g}" if kind == "total"
+                    else f"{b.get('player')} {str(b.get('side')).title()} {line:g} {stat}")
+            rows.append({"d": date_str, "sport": {"nba": "nba", "ncaam": "ncaab", "ncaaw": "ncaaw"}.get(b.get("league"), b.get("league")),
+                         "game": f"{b.get('away')} @ {b.get('home')}", "kind": {"spread": "side", "total": "total"}.get(kind, "prop"),
+                         "pick": pick, "line": line, "odds": b.get("odds"), "ml": None, "submitted": b.get("submittedAt"),
+                         "lead": lead_minutes(date_str, b.get("time"), b.get("submittedAt")),
+                         "result": None if not res else res,
+                         "units": round(b["profit"] * stake(b) / 100, 2) if res in ("W", "L", "P") and _num(b.get("profit")) else None,
+                         "stake": stake(b), "actual": b.get("actual"), "mlResult": None, "mlUnits": None, "mlCounted": None,
+                         "alt": False, "posted": None, "note": None,
+                         "reason": f"{'With' if b.get('way') == 'with' else 'Against'} the New Claude model's pick"})
     rows.sort(key=lambda r: (r["d"], r["submitted"] or "", r["kind"]))
     return rows
 

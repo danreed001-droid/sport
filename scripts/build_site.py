@@ -1658,6 +1658,8 @@ def load_mypicks():
     return out
 
 
+from lib import newclaude as nc_lib  # noqa: E402
+
 NC_SPORT = {"nba": "nba", "ncaam": "ncaab", "ncaaw": "ncaaw"}
 NC_STAT = {x[0]: x[2] for x in props_lib.BASKETBALL}
 
@@ -1717,7 +1719,46 @@ def newclaude_plays(nc):
     return out
 
 
-def newclaude_day(nc, slate_date, slate_sports):
+def nc_side(nc, date_str, sport, g):
+    """"away" / "home": the side of New Claude's spread pick on that slate game, else
+    None (for the "with / against New Claude" rows of the agreement table)."""
+    from score_slate import _same_team
+    for p in (nc.get(date_str) or {}).get("picks") or []:
+        if p.get("kind") != "spread" or NC_SPORT.get(p.get("league")) != sport:
+            continue
+        for a, h, flip in ((g.get("away"), g.get("home"), False), (g.get("home"), g.get("away"), True)):
+            if _same_team(a, p.get("away")) and _same_team(h, p.get("home")):
+                home = _same_team(p.get("team"), p.get("home")) != flip
+                return "home" if home else "away"
+    return None
+
+
+def nc_bet_plays(mypicks):
+    """Your bets with or against New Claude's picks (`ncBets` in data/mypicks/, the
+    user's ask 2026-12-20) as plays: "w": "myprop" with `nc` = "with" / "against", so
+    they count in your record exactly like your props and over/unders (tl line, tr
+    result, tp profit times your stake)."""
+    out = []
+    for date_str, doc in sorted(mypicks.items()):
+        for b in (doc.get("ncBets") or {}).values():
+            if b.get("league") not in NC_SPORT or not isinstance(b.get("line"), (int, float)):
+                continue
+            res = b.get("result")
+            play = {"d": date_str, "s": NC_SPORT[b["league"]], "w": "myprop", "nc": b.get("way"),
+                    "g": f"{b.get('away')} @ {b.get('home')}", "k": nc_label(b), "tl": b["line"], "o": b.get("odds"),
+                    "r": res, "act": b.get("actual"), "team": 0}
+            if stake(b) != 1:
+                play["u"] = stake(b)
+            if res in ("W", "L", "P"):
+                pr = b.get("profit")
+                play.update({"tr": res, "tp": round(pr * stake(b), 2) if isinstance(pr, (int, float)) else pr})
+            elif not res:
+                play["pd"] = 1
+            out.append(play)
+    return out
+
+
+def newclaude_day(nc, slate_date, slate_sports, my_bets=None):
     """The New Claude card for one date (slate payloads, `newClaude`): its picks with
     the reason, confidence, what to recheck and sources, each tagged with the slate
     game it is on (`gid`) when we have that game, plus the section notes and the
@@ -1740,7 +1781,14 @@ def newclaude_day(nc, slate_date, slate_sports):
         picks.append({**{k: p.get(k) for k in ("league", "kind", "away", "home", "time", "team", "side", "player", "playerTeam", "stat",
                                                 "line", "odds", "book", "open", "confidence", "reason", "situational", "recheck",
                                                 "notes", "sources", "awayScore", "homeScore", "result", "profit", "actual")},
-                      "label": nc_label(p), "gid": gid})
+                      "label": nc_label(p), "gid": gid, "key": nc_lib.pick_key(p),
+                      "statLabel": NC_STAT.get(p.get("stat"), p.get("stat"))})
+        mine = (my_bets or {}).get(picks[-1]["key"])
+        if mine and isinstance(mine.get("line"), (int, float)):
+            pr = mine.get("profit")
+            picks[-1]["mine"] = {"way": mine.get("way"), "label": nc_label(mine), "line": mine["line"], "odds": mine.get("odds"),
+                                 "units": stake(mine), "result": mine.get("result"), "actual": mine.get("actual"),
+                                 "profit": round(pr * stake(mine), 2) if isinstance(pr, (int, float)) else None}
     return {"date": slate_date, "at": doc.get("generatedAt"), "sections": doc.get("sections") or {}, "picks": picks,
             "research": doc.get("research") or []}
 
@@ -2409,7 +2457,8 @@ def slate_payload(all_docs, mypicks, slate_date, with_rosters=True):
         "back": rematch_back(slate.get("date"), slate.get("sports") or {}),
         "news": game_news(slate.get("date"), slate.get("sports") or {}),
         "research": game_research(slate.get("date"), slate.get("sports") or {}),
-        "newClaude": newclaude_day(load_newclaude(), slate.get("date"), slate.get("sports") or {}),
+        "newClaude": newclaude_day(load_newclaude(), slate.get("date"), slate.get("sports") or {},
+                                   (mypicks.get(slate.get("date")) or {}).get("ncBets")),
         "dvp": nba_dvp.for_slate(slate_date, [(g["id"], g.get("away"), g.get("home"))
                                               for g in (slate.get("sports") or {}).get("nba", {}).get("games", [])], "nba",
                                  {g["id"]: g.get("injuries") for g in (slate.get("sports") or {}).get("nba", {}).get("games", [])}),
@@ -2455,6 +2504,7 @@ def build():
     by_sport = {}
     plays = []
     call_rows = []   # your calls (underestimate / least comfortable), every date (2026-12-11)
+    nc_all = load_newclaude()
     for sport, docs in all_docs.items():
         for date_str, doc in docs:
             picks_today = mypicks.get(date_str, {}).get("picks", {})
@@ -2509,6 +2559,9 @@ def build():
                         # Which models were on your side ("ag") or the other
                         # side ("op") of this game, for the agreement table.
                         live_sides = [(k, s) for k, s in model_sides if s and not story_vetoed(date_str, g, s)]  # sat-out picks don't count
+                        nc_s = nc_side(nc_all, date_str, sport, g)   # New Claude's spread pick on this game, if any
+                        if nc_s:
+                            live_sides.append(("nc", nc_s))
                         play["ag"] = [k for k, s in live_sides if s == side]
                         play["op"] = [k for k, s in live_sides if s != side]
                         # Storylines' net lean toward your side (each storyline's
@@ -2666,7 +2719,7 @@ def build():
         "teamPropStats": {k: [[x[0], x[1], x[2]] for x in v] for k, v in props_lib.TEAM_STATS.items()},
         "myScores": cur["myScores"],
         "scoreboard": totals,
-        "plays": sorted(tagged_plays(plays + prop_log(mypicks) + newclaude_plays(load_newclaude())), key=lambda p: p["d"]),
+        "plays": sorted(tagged_plays(plays + prop_log(mypicks) + nc_bet_plays(mypicks) + newclaude_plays(load_newclaude())), key=lambda p: p["d"]),
         "sportLabels": {**{k: cfg["label"] for k, cfg in sports.SPORTS.items()}, "ncaaw": "NCAAW"},
         "newClaude": cur["newClaude"],
         "bySport": {k: {"label": sports.SPORTS[k]["label"], **v} for k, v in by_sport.items()},
