@@ -582,6 +582,12 @@ details.why{font-size:12px;color:var(--muted);}
 .ncpick .ncg{color:var(--muted);font-size:12.5px;} .ncpick p{margin:5px 0 0;}
 .ncpick .ncsit{color:var(--muted);font-size:12.5px;} .ncpick .ncwarn{margin-top:6px;padding:4px 8px;border-radius:7px;background:rgba(234,179,8,.16);font-size:12.5px;}
 .ncpick .ncsrc{font-size:12px;color:var(--muted);margin-top:5px;} .ncpick .ncsrc a{color:inherit;}
+.ncbet{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--rule-2);font-size:12.5px;}
+.ncbet .lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;} .ncbet .ncst{color:var(--muted);font-size:12px;}
+.ncway{padding:5px 11px;font:inherit;font-size:12.5px;font-weight:600;border:1px solid var(--rule-2);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;}
+.ncway[aria-pressed="true"]{background:var(--mine);border-color:var(--mine);color:#fff;} .ncway.x{padding:5px 9px;font-weight:400;color:var(--muted);}
+.ncbet label{display:inline-flex;align-items:center;gap:4px;color:var(--muted);} .ncbet .ncin{width:64px;padding:4px 6px;font:inherit;font-size:13px;border:1px solid var(--rule-2);border-radius:7px;background:var(--surface);color:var(--ink);}
+.ncbet .ncyou{font-size:13.5px;} .ncbet.done{font-size:13px;}
 .nccf{display:inline-block;padding:0 7px;border-radius:999px;border:1px solid var(--nc-ink);color:var(--nc-ink);font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;}
 .ncbox details{margin-top:8px;font-size:12.5px;} .ncbox details summary{cursor:pointer;color:var(--nc-ink);font-weight:600;}
 .ncbox .ncres{width:100%;border-collapse:collapse;margin-top:6px;} .ncbox .ncres td,.ncbox .ncres th{text-align:left;vertical-align:top;padding:4px 8px 4px 0;border-top:1px solid var(--rule-2);font-size:12.5px;}
@@ -870,14 +876,16 @@ footer b{color:var(--ink);}
 
   // ---- your unsubmitted picks live in this browser until you submit them ----
   function pendingKey(){ return 'picksheet.pending.' + DATA.slate.date; }
-  function loadPending(){ try{ var o = JSON.parse(localStorage.getItem(pendingKey())||'{}')||{}; return {sides:o.sides||{}, scores:o.scores||{}, totals:o.totals||{}, alts:o.alts||{}, totAlts:o.totAlts||{}, props:o.props||{}, why:o.why||{}, totWhy:o.totWhy||{}, units:o.units||{}, totUnits:o.totUnits||{}, calls:o.calls||{}}; }catch(e){ return {sides:{}, scores:{}, totals:{}, alts:{}, totAlts:{}, props:{}, why:{}, totWhy:{}, units:{}, totUnits:{}, calls:{}}; } }
-  function savePending(){ try{ localStorage.setItem(pendingKey(), JSON.stringify({sides:pending, scores:pendingScores, totals:pendingTotals, alts:pendingAlt, totAlts:pendingTotAlt, props:pendingProps, why:pendingWhy, totWhy:pendingTotWhy, units:pendingUnits, totUnits:pendingTotUnits, calls:pendingCalls})); }catch(e){} }
+  function loadPending(){ try{ var o = JSON.parse(localStorage.getItem(pendingKey())||'{}')||{}; return {sides:o.sides||{}, scores:o.scores||{}, totals:o.totals||{}, alts:o.alts||{}, totAlts:o.totAlts||{}, props:o.props||{}, why:o.why||{}, totWhy:o.totWhy||{}, units:o.units||{}, totUnits:o.totUnits||{}, calls:o.calls||{}, nc:o.nc||{}}; }catch(e){ return {sides:{}, scores:{}, totals:{}, alts:{}, totAlts:{}, props:{}, why:{}, totWhy:{}, units:{}, totUnits:{}, calls:{}, nc:{}}; } }
+  function savePending(){ try{ localStorage.setItem(pendingKey(), JSON.stringify({sides:pending, scores:pendingScores, totals:pendingTotals, alts:pendingAlt, totAlts:pendingTotAlt, props:pendingProps, why:pendingWhy, totWhy:pendingTotWhy, units:pendingUnits, totUnits:pendingTotUnits, calls:pendingCalls, nc:pendingNc})); }catch(e){} }
   // your note on why (side pick / over-under), the user's ask 2026-11-23: game id -> text ("" clears it)
   var pending = {}, pendingScores = {}, pendingTotals = {}, pendingAlt = {}, pendingTotAlt = {}, pendingProps = {}, pendingWhy = {}, pendingTotWhy = {};
   // your stake in units (1 unit = $100), the user's ask 2026-12-02: game id -> units; missing = the pick's own (else 1)
   var pendingUnits = {}, pendingTotUnits = {};
   // your calls (2026-12-11, the user's ask): kind (under / uncomf) -> game id -> away / home / none
   var pendingCalls = {};
+  // your bets with / against New Claude's picks (2026-12-20, the user's ask): pick key -> {way, line, odds, units} or 'none'
+  var pendingNc = {};
 
   // ---- alternate lines: estimated prices (same math as scripts/lib/altlines.py) ----
   var ALT = {SD:{nfl:13.5, cfb:16, nba:12, ncaab:11, mlb:4.2}, TSD:{nfl:10, cfb:14, nba:17, ncaab:15, mlb:4.4},
@@ -1058,6 +1066,10 @@ footer b{color:var(--ink);}
   function effectiveSide(id){ return pending.hasOwnProperty(id) ? (pending[id]==='none'?null:pending[id]) : committedSide(id); }
 
   function reconcile(){
+    Object.keys(pendingNc).forEach(function(k){
+      var p = ncPickByKey(k), c = p && p.mine, b = pendingNc[k];
+      if(!p || p.result || (b === 'none' ? !c : (c && c.way === b.way && c.line === b.line && (c.odds||null) === (b.odds||null) && (num(c.units) ? c.units : 1) === (num(b.units) ? b.units : 1)))) delete pendingNc[k];
+    });
     Object.keys(pendingProps).forEach(function(k){
       var p = pendingProps[k], parts = k.split('|'), c = committedProp(parts[0], parts[1], parts[2]);
       if(p === 'none' ? !c : (c && c.side === p.side && c.line === p.line && (c.odds||null) === (p.odds||null) && (c.reason||'') === (p.reason||'') && (num(c.units) ? c.units : 1) === (num(p.units) ? p.units : 1))) delete pendingProps[k];
@@ -1681,7 +1693,7 @@ footer b{color:var(--ink);}
     var res = p.pd ? '<span class="res pend">Pending</span>' : p.r==='void' ? '<span class="muted">Void (didn\'t play)</span>' : resCell(p.r);
     return '<tr>'
       + '<td class="c-date">'+fmtDay(p.d)+'</td><td>'+esc((DATA.sportLabels[p.s]||p.s).replace('College Football (FBS)','CFB').replace('NCAA Basketball','NCAAB'))+'</td>'
-      + '<td><span class="who"><i style="background:'+(p.w==='ncprop' ? 'var(--nc)' : 'var(--mine)')+'"></i>'+(p.w==='ncprop' ? 'New Claude prop' : p.team ? 'Your team prop' : 'Your prop')+'</span></td>'
+      + '<td><span class="who"><i style="background:'+(p.w==='ncprop' ? 'var(--nc)' : 'var(--mine)')+'"></i>'+(p.w==='ncprop' ? 'New Claude prop' : p.nc ? 'Your bet '+(p.nc==='with' ? 'with' : 'against')+' New Claude' : p.team ? 'Your team prop' : 'Your prop')+'</span></td>'
       + '<td class="gm">'+esc(p.g)+nuTag(p)+'</td>'
       + '<td><b>'+esc(p.k)+'</b>'+uTag(p)+(num(p.act) ? '<span class="muted tier">'+(p.w==='ncprop' ? 'finished with ' : 'he had ')+esc(String(p.act))+'</span>' : '')+ncCf(p)+(p.why ? '<span class="muted tier">why: '+esc(p.why)+'</span>' : '')+'</td>'
       + '<td class="mono" title="Odds">'+(num(p.o) ? sgn(p.o) : '-110')+'</td>'
@@ -1811,7 +1823,7 @@ footer b{color:var(--ink);}
         + '<div class="kpi-main"><div class="kpi-fig '+(a.priced?cls(a.profit):'flat')+'">'+(a.priced?money(a.profit):'—')+'<small>profit '+mk+'</small></div>'+sparkSvg(ser.series[i].prof, w.c)+'</div>'
         + '<div class="kpi-stats"><div>Record<b>'+recText(a)+'</b></div><div>Win %<b>'+(n?pct(a.w,n):'—')+'</b></div><div>ROI<b class="'+(r==null?'flat':cls(r))+'">'+(r==null?'—':(r>0?'+':'')+r+'%')+'</b></div></div>'
         + note + (t.n ? '<div class="kpi-note">Includes '+t.n+' over/under pick'+(t.n===1?'':'s')+' ('+t.w+'-'+t.l+(t.p?'-'+t.p:'')+', '+money(t.v)+'); they count in both the spread and moneyline views, in the charts and the tables too.</div>' : '')
-        + (a.prop && a.prop.n ? '<div class="kpi-note">Includes '+a.prop.n+' prop'+(a.prop.n===1?'':'s')+' (player &amp; team: '+a.prop.w+'-'+a.prop.l+(a.prop.p?'-'+a.prop.p:'')+', '+money(a.prop.v)+'), counted like your over/unders.</div>' : '') + '</div>';
+        + (a.prop && a.prop.n ? '<div class="kpi-note">Includes '+a.prop.n+' prop'+(a.prop.n===1?'':'s')+(w.k==='mine' ? ' or bet'+(a.prop.n===1?'':'s')+' on New Claude\'s picks' : '')+' (player &amp; team: '+a.prop.w+'-'+a.prop.l+(a.prop.p?'-'+a.prop.p:'')+', '+money(a.prop.v)+'), counted like your over/unders.</div>' : '') + '</div>';
     }).join('');
 
     renderAgree(list, mk);
@@ -4627,7 +4639,7 @@ footer b{color:var(--ink);}
   // ---- submit bar ----
   function issueUrl(){
     var body = 'Picks submitted from the pick sheet. Leave the block below as-is — the Pick intake workflow reads it, commits the picks to data/mypicks/, and closes this issue.\n\n```json\n'
-      + JSON.stringify({date:DATA.slate.date, picks:pending, scores:pendingScores, totals:pendingTotals, alts:pendingAlt, totalAlts:pendingTotAlt, bases:altBases('side'), totalBases:altBases('total'), props:pendingProps, reasons:pendingWhy, totalReasons:pendingTotWhy, units:pendingUnits, totalUnits:pendingTotUnits, calls:pendingCalls}) + '\n```\n';
+      + JSON.stringify({date:DATA.slate.date, picks:pending, scores:pendingScores, totals:pendingTotals, alts:pendingAlt, totalAlts:pendingTotAlt, bases:altBases('side'), totalBases:altBases('total'), props:pendingProps, reasons:pendingWhy, totalReasons:pendingTotWhy, units:pendingUnits, totalUnits:pendingTotUnits, calls:pendingCalls, ncBets:pendingNc}) + '\n```\n';
     return 'https://github.com/'+DATA.repo+'/issues/new?title='+encodeURIComponent('picks '+DATA.slate.date)+'&body='+encodeURIComponent(body);
   }
   function renderSubmitBar(){
@@ -4635,7 +4647,7 @@ footer b{color:var(--ink);}
       + Object.keys(pendingWhy).filter(function(id){ return !pending.hasOwnProperty(id); }).length + Object.keys(pendingTotWhy).filter(function(id){ return !pendingTotals.hasOwnProperty(id); }).length
       + Object.keys(pendingUnits).filter(function(id){ return !pending.hasOwnProperty(id) && !pendingWhy.hasOwnProperty(id); }).length
       + Object.keys(pendingTotUnits).filter(function(id){ return !pendingTotals.hasOwnProperty(id) && !pendingTotWhy.hasOwnProperty(id); }).length
-      + Object.keys(pendingCalls).reduce(function(a, k){ return a + Object.keys(pendingCalls[k]).length; }, 0);
+      + Object.keys(pendingCalls).reduce(function(a, k){ return a + Object.keys(pendingCalls[k]).length; }, 0) + Object.keys(pendingNc).length;
     var bar = document.getElementById('submitbar');
     bar.hidden = n===0 || VIEW_PAST;
     if(!n || VIEW_PAST) return;
@@ -4776,7 +4788,63 @@ footer b{color:var(--ink);}
       + (p.situational ? '<p class="ncsit"><b>Situational:</b> '+esc(p.situational)+'</p>' : '')
       + (p.notes ? '<p class="ncsit">'+esc(p.notes)+'</p>' : '')
       + (p.recheck && !p.result ? '<div class="ncwarn">\u26a0 Recheck 60\u201390 minutes before tip: '+esc(p.recheck)+'</div>' : '')
-      + (src ? '<div class="ncsrc">Sources: '+src+'</div>' : '')+'</div>';
+      + (src ? '<div class="ncsrc">Sources: '+src+'</div>' : '')+ncBetRow(p)+'</div>';
+  }
+  // Your own bet on one of its picks, with it or against it (2026-12-20, the user's ask). It counts in
+  // your record like your props; the line and price start at the model's and can be typed over.
+  function ncPickByKey(k){ var N = DATA.newClaude; return N ? (N.picks || []).filter(function(p){ return p.key === k; })[0] : null; }
+  function ncDefault(p, way){ return {way: way, line: p.kind === 'spread' && way === 'against' ? -p.line : p.line, odds: way === 'with' && num(p.odds) ? p.odds : null, units: 1}; }
+  function ncEff(p){
+    if(pendingNc.hasOwnProperty(p.key)) return pendingNc[p.key] === 'none' ? null : pendingNc[p.key];
+    var m = p.mine; return m ? {way: m.way, line: m.line, odds: num(m.odds) ? m.odds : null, units: num(m.units) ? m.units : 1} : null;
+  }
+  function ncBetLabel(p, b){
+    if(p.kind === 'spread') return (b.way === 'with' ? p.team : (p.team === p.home ? p.away : p.home))+' '+sgn(b.line);
+    var sd = b.way === 'with' ? p.side : (p.side === 'over' ? 'under' : 'over');
+    return (p.kind === 'prop' ? p.player+' ' : '')+sd.charAt(0).toUpperCase()+sd.slice(1)+' '+b.line+(p.kind === 'prop' ? ' '+(p.statLabel || p.stat) : '');
+  }
+  function ncBetRow(p){
+    if(!p.key) return '';
+    var b = ncEff(p), m = p.mine, locked = !!p.result || VIEW_PAST;
+    if(locked){
+      if(!m) return '';
+      return '<div class="ncbet done"><span class="lbl">Your bet</span> <b>'+esc(m.way === 'with' ? 'With it' : 'Against it')+':</b> '+esc(m.label)+' <span class="mono">('+(num(m.odds) ? sgn(m.odds) : '-110')+')</span>'
+        + (m.units !== 1 ? ' <span class="utag">'+m.units+'u</span>' : '')
+        + (m.result === 'void' ? ' <span class="muted">Void</span>' : m.result ? ' '+resCell(m.result)+(num(m.profit) ? ' <span class="mono '+cls(m.profit)+'">'+money(stakeFlat() && m.units ? m.profit / m.units : m.profit)+'</span>' : '') : ' <span class="res pend">Pending</span>')+'</div>';
+    }
+    var unsaved = pendingNc.hasOwnProperty(p.key);
+    var btn = function(way, text){ return '<button type="button" class="ncway" data-ncway="'+way+'" aria-pressed="'+(!!b && b.way === way)+'">'+text+'</button>'; };
+    var h = '<div class="ncbet" data-nck="'+esc(p.key)+'"><span class="lbl">Your bet</span>'+btn('with', 'With it')+btn('against', 'Against it');
+    if(b){
+      h += '<span class="ncyou"><b>'+esc(ncBetLabel(p, b))+'</b> <span class="mono">('+(num(b.odds) ? sgn(b.odds) : '-110')+')</span></span>'
+        + '<label>Line <input type="number" class="ncin" data-f="line" step="0.5" inputmode="decimal" value="'+b.line+'" aria-label="Your line"></label>'
+        + '<label>Odds <input type="number" class="ncin" data-f="odds" step="1" inputmode="numeric" placeholder="-110" value="'+(num(b.odds) ? b.odds : '')+'" aria-label="Your odds"></label>'
+        + '<label>Stake <input type="number" class="ncin" data-f="units" min="'+UNIT_MIN+'" max="'+UNIT_MAX+'" step="0.1" inputmode="decimal" value="'+(num(b.units) ? b.units : 1)+'" aria-label="Stake in units">u</label>'
+        + '<button type="button" class="ncway x" data-ncway="none" title="Remove your bet">\u2715</button>';
+    }
+    h += '<span class="ncst">'+(unsaved ? (pendingNc[p.key] === 'none' ? 'removing \u2014 not submitted yet' : 'not submitted yet \u2014 use Submit below') : b ? '\u2713 saved \u00b7 counts in your record' : 'counts in your record')+'</span></div>';
+    return h;
+  }
+  function ncRedraw(){
+    var el = document.getElementById('newclaude'); if(!el) return;
+    var open = !!el.querySelector('details[open]'), t = document.createElement('div'); t.innerHTML = ncHtml();
+    if(t.firstElementChild){ el.replaceWith(t.firstElementChild); if(open){ var d = document.querySelector('#newclaude details'); if(d) d.open = true; } }
+  }
+  function ncSet(key, way){
+    var p = ncPickByKey(key); if(!p || p.result || VIEW_PAST) return;
+    var cur = ncEff(p);
+    if(way === 'none' || (cur && cur.way === way)){ if(p.mine) pendingNc[key] = 'none'; else delete pendingNc[key]; }
+    else { var d = ncDefault(p, way); if(cur && num(cur.units)) d.units = cur.units; pendingNc[key] = d; }
+    reconcile(); savePending(); ncRedraw(); renderSubmitBar();
+  }
+  function ncTyped(el){
+    var box = el.closest('.ncbet'), p = box && ncPickByKey(box.getAttribute('data-nck')); if(!p) return;
+    var cur = ncEff(p); if(!cur) return;
+    var b = {way: cur.way, line: cur.line, odds: cur.odds, units: cur.units}, f = el.getAttribute('data-f'), v = parseFloat(el.value);
+    if(f === 'line'){ if(isFinite(v) && Math.round(v * 2) === v * 2 && Math.abs(v) < 1000 && (p.kind === 'spread' || v > 0)) b.line = v; }
+    else if(f === 'odds'){ b.odds = isFinite(v) && (v <= -100 || v >= 100) && Math.abs(v) <= 5000 ? Math.round(v) : null; }
+    else if(f === 'units'){ if(isFinite(v) && v >= UNIT_MIN && v <= UNIT_MAX) b.units = Math.round(v * 100) / 100; }
+    pendingNc[p.key] = b; reconcile(); savePending(); ncRedraw(); renderSubmitBar();
   }
   function ncHtml(){
     var N = DATA.newClaude; if(!N || !modelOn('nc')) return '';
@@ -5800,6 +5868,8 @@ footer b{color:var(--ink);}
       document.querySelectorAll('.cdwrap').forEach(trApply); }
     var pa = e.target.closest('.pf-add');
     if(pa) (pa.classList.contains('tf-add') ? addTeamProp : addProp)(pa.getAttribute('data-id'));
+    var nw = e.target.closest('.ncway');
+    if(nw) ncSet(nw.closest('.ncbet').getAttribute('data-nck'), nw.getAttribute('data-ncway'));
     var px = e.target.closest('.propx');
     if(px){
       var pk = px.getAttribute('data-k'), pgid = pk.split('|')[0];
@@ -5891,8 +5961,8 @@ footer b{color:var(--ink);}
     paintThemeBtn();
   });
   document.getElementById('discard').addEventListener('click', function(){
-    pending = {}; pendingScores = {}; pendingTotals = {}; pendingAlt = {}; pendingTotAlt = {}; pendingProps = {}; pendingWhy = {}; pendingTotWhy = {}; pendingUnits = {}; pendingTotUnits = {}; pendingCalls = {}; savePending();
-    Object.keys(GAMES).forEach(function(id){ renderScore(id); renderPickRow(id); }); renderSubmitBar();
+    pending = {}; pendingScores = {}; pendingTotals = {}; pendingAlt = {}; pendingTotAlt = {}; pendingProps = {}; pendingWhy = {}; pendingTotWhy = {}; pendingUnits = {}; pendingTotUnits = {}; pendingCalls = {}; pendingNc = {}; savePending();
+    Object.keys(GAMES).forEach(function(id){ renderScore(id); renderPickRow(id); }); ncRedraw(); renderSubmitBar();
   });
   // A typed stake: as you type, it's saved and the $ beside it follows; on leaving the box the row redraws (buttons light up).
   function stakeTyped(el, redraw){
@@ -5907,6 +5977,7 @@ footer b{color:var(--ink);}
   }
   document.addEventListener('input', function(e){ var el = e.target && e.target.closest && e.target.closest('input.stakenum'); if(el) stakeTyped(el, false); });
   document.addEventListener('change', function(e){ var el = e.target && e.target.closest && e.target.closest('input.stakenum'); if(el) stakeTyped(el, true); });
+  document.addEventListener('change', function(e){ var el = e.target && e.target.closest && e.target.closest('input.ncin'); if(el) ncTyped(el); });
   document.addEventListener('input', function(e){
     var ta = e.target && e.target.closest && e.target.closest('textarea.pkwhy');
     if(!ta) return;
@@ -5955,7 +6026,7 @@ footer b{color:var(--ink);}
         return;
       }
     }
-    DATA = d; applyStakes(); var lp = loadPending(); pending = lp.sides; pendingScores = lp.scores; pendingTotals = lp.totals; pendingAlt = lp.alts; pendingTotAlt = lp.totAlts; pendingProps = lp.props; pendingWhy = lp.why; pendingTotWhy = lp.totWhy; pendingUnits = lp.units; pendingTotUnits = lp.totUnits; pendingCalls = lp.calls; render(); reconcile(); Object.keys(GAMES).forEach(renderPickRow); renderSubmitBar();
+    DATA = d; applyStakes(); var lp = loadPending(); pending = lp.sides; pendingScores = lp.scores; pendingTotals = lp.totals; pendingAlt = lp.alts; pendingTotAlt = lp.totAlts; pendingProps = lp.props; pendingWhy = lp.why; pendingTotWhy = lp.totWhy; pendingUnits = lp.units; pendingTotUnits = lp.totUnits; pendingCalls = lp.calls; pendingNc = lp.nc; render(); reconcile(); Object.keys(GAMES).forEach(renderPickRow); renderSubmitBar();
   }).catch(function(){
     document.getElementById('app').innerHTML = '<p class="loading">Couldn\'t load data.json. If you opened this file directly, run <span class="mono">python scripts/build_site.py</span> and open <span class="mono">_site/index.html</span> through a local server instead.</p>';
   });
