@@ -987,9 +987,9 @@
       "awaySpreadOdds": -114,
       "confidence": "skip",
       "correct": null,
-      "gameTotal": 237.5,
-      "gameTotalOverOdds": -107,
-      "gameTotalUnderOdds": -113,
+      "gameTotal": 236.5,
+      "gameTotalOverOdds": -115,
+      "gameTotalUnderOdds": -105,
       "home": "Cleveland Cavaliers",
       "homeMoneyline": -286,
       "homeNetRtg": -2.6,
@@ -1013,7 +1013,7 @@
         ],
         "total": [
           237.5,
-          237.5
+          236.5
         ],
         "ml": {
           "home": [
@@ -1030,7 +1030,7 @@
           "moneyHome": 64,
           "rlm": null
         },
-        "checked": "2026-12-20T22:56:04+00:00"
+        "checked": "2026-12-20T23:10:44+00:00"
       },
       "liveLine": {
         "awaySpread": 8.5,
@@ -1039,10 +1039,10 @@
         "homeSpreadOdds": -105,
         "awayMoneyline": 250,
         "homeMoneyline": -309,
-        "total": 237.5,
-        "overOdds": -107,
-        "underOdds": -113,
-        "at": "2026-12-20T22:56:04+00:00"
+        "total": 236.5,
+        "overOdds": -115,
+        "underOdds": -105,
+        "at": "2026-12-20T23:10:44+00:00"
       },
       "netRtgGap": 20.69,
       "pick": null,
@@ -1170,7 +1170,7 @@
         }
       ],
       "time": "6:00 PM ET",
-      "totalsLine": 237.5
+      "totalsLine": 236.5
     },
     {
       "altCategoryTally": "2-2",
@@ -1428,7 +1428,7 @@
       "lineMove": {
         "spread": [
           1.5,
-          1.5
+          -1.5
         ],
         "total": [
           225.5,
@@ -1437,11 +1437,11 @@
         "ml": {
           "home": [
             103.0,
-            -104.0
+            -107.0
           ],
           "away": [
             -122.0,
-            -114.0
+            -110.0
           ]
         },
         "public": {
@@ -1449,19 +1449,19 @@
           "moneyHome": 63,
           "rlm": null
         },
-        "checked": "2026-12-20T22:40:08+00:00"
+        "checked": "2026-12-20T23:10:44+00:00"
       },
       "liveLine": {
-        "awaySpread": -1.5,
-        "homeSpread": 1.5,
-        "awaySpreadOdds": -105,
-        "homeSpreadOdds": -115,
-        "awayMoneyline": -114,
-        "homeMoneyline": -104,
+        "awaySpread": 1.5,
+        "homeSpread": -1.5,
+        "awaySpreadOdds": -120,
+        "homeSpreadOdds": -101,
+        "awayMoneyline": -110,
+        "homeMoneyline": -107,
         "total": 229.5,
         "overOdds": -108,
         "underOdds": -111,
-        "at": "2026-12-20T20:55:07+00:00"
+        "at": "2026-12-20T23:10:44+00:00"
       },
       "netRtgGap": 3.45,
       "pick": null,
@@ -1471,8 +1471,19 @@
       "skipReason": "netrtg-gap",
       "skipped": true,
       "starterOut": {
+        "checked": "2026-12-20T23:10:44+00:00",
+        "line": {
+          "open": 1.5,
+          "now": -1.5
+        },
         "away": [
           {
+            "player": "Ajay Mitchell",
+            "pos": "SG",
+            "status": "Out",
+            "out": true,
+            "lastGame": true,
+            "missed": 0,
             "avg": [
               25,
               28.9,
@@ -1542,15 +1553,15 @@
                   1.0
                 ]
               }
-            ],
-            "lastGame": true,
-            "missed": 0,
-            "out": true,
-            "player": "Ajay Mitchell",
-            "pos": "SG",
-            "status": "Out"
+            ]
           },
           {
+            "player": "Jalen Williams",
+            "pos": "SG",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 24,
             "avg": [
               3,
               31.7,
@@ -1620,18 +1631,17 @@
                   2.3
                 ]
               }
-            ],
-            "lastGame": false,
-            "missed": 24,
-            "out": true,
-            "player": "Jalen Williams",
-            "pos": "SG",
-            "status": "Out"
+            ]
           }
         ],
-        "checked": "2026-12-20T05:45:10+00:00",
         "home": [
           {
+            "player": "Jalen Johnson",
+            "pos": "SF",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 3,
             "avg": [
               21,
               33.0,
@@ -1701,15 +1711,15 @@
                   0.8
                 ]
               }
-            ],
-            "lastGame": false,
-            "missed": 3,
-            "out": true,
-            "player": "Jalen Johnson",
-            "pos": "SF",
-            "status": "Out"
+            ]
           },
           {
+            "player": "CJ McCollum",
+            "pos": "PG",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 13,
             "avg": [
               14,
               26.4,
@@ -1779,19 +1789,9 @@
                   1.5
                 ]
               }
-            ],
-            "lastGame": false,
-            "missed": 13,
-            "out": true,
-            "player": "CJ McCollum",
-            "pos": "PG",
-            "status": "Out"
+            ]
           }
-        ],
-        "line": {
-          "now": 1.5,
-          "open": 1.5
-        }
+        ]
       },
       "statLines": [
         "PD/g +2.30 vs +2.37 (2026-27 season)",
@@ -1799,28 +1799,42 @@
         "OKC: Ajay Mitchell, Jalen Williams, Alex Caruso, Thomas Sorber out, Jaylin Williams day-to-day; Atlanta: Jalen Johnson, CJ McCollum, Aaron Wiggins, Mouhamed Gueye, Asa Newell out; Atlanta on a back-to-back (hosted Orlando 12/19)"
       ],
       "statsLine": {
-        "homeSpread": 1.5,
-        "awaySpread": -1.5,
-        "homeSpreadOdds": -115,
-        "awaySpreadOdds": -105,
-        "homeMoneyline": -104,
-        "awayMoneyline": -114
+        "homeSpread": -1.5,
+        "awaySpread": 1.5,
+        "homeSpreadOdds": -101,
+        "awaySpreadOdds": -120,
+        "homeMoneyline": -107,
+        "awayMoneyline": -110
       },
-      "statsSpread": 1.5,
+      "statsSpread": -1.5,
       "storylines": [
         {
-          "against": false,
-          "fact": "Atlanta Hawks held Orlando Magic to 91 and Denver Nuggets to 115, 9.7 under the league's 112.7 a game, and is at home.",
-          "key": "lockdown",
-          "leanPct": 53.5,
-          "leans": "Atlanta Hawks",
+          "weight": 1,
           "live": "28-41",
+          "key": "lockdown",
           "name": "Lockdown at home",
-          "pct": 53.5,
-          "record": "819-712",
-          "says": "back",
           "team": "Atlanta Hawks",
-          "weight": 1
+          "says": "back",
+          "fact": "Atlanta Hawks held Orlando Magic to 91 and Denver Nuggets to 115, 9.7 under the league's 112.7 a game, and is at home.",
+          "record": "819-712",
+          "pct": 53.5,
+          "leans": "Atlanta Hawks",
+          "leanPct": 53.5,
+          "against": false
+        },
+        {
+          "weight": 1,
+          "live": "6-4",
+          "key": "road_fresh_dog",
+          "name": "Fresh underdog on the road",
+          "team": "Oklahoma City Thunder",
+          "says": "back",
+          "fact": "Oklahoma City Thunder is a +1.5 road underdog on 2 days' rest; Atlanta Hawks played last night (2026-12-19).",
+          "record": "163-124",
+          "pct": 56.8,
+          "leans": "Oklahoma City Thunder",
+          "leanPct": 56.8,
+          "against": false
         }
       ],
       "time": "7:00 PM ET",
@@ -2947,9 +2961,9 @@
       "awaySpreadOdds": -105,
       "confidence": "lean",
       "correct": null,
-      "gameTotal": 225.5,
-      "gameTotalOverOdds": -105,
-      "gameTotalUnderOdds": -115,
+      "gameTotal": 224.5,
+      "gameTotalOverOdds": -115,
+      "gameTotalUnderOdds": -105,
       "home": "LA Clippers",
       "homeMoneyline": 168,
       "homeNetRtg": -6.9,
@@ -2980,7 +2994,7 @@
         ],
         "total": [
           224.5,
-          225.5
+          224.5
         ],
         "ml": {
           "home": [
@@ -2997,7 +3011,7 @@
           "moneyHome": 39,
           "rlm": null
         },
-        "checked": "2026-12-20T22:56:05+00:00"
+        "checked": "2026-12-20T23:10:44+00:00"
       },
       "liveLine": {
         "awaySpread": -4.5,
@@ -3006,10 +3020,10 @@
         "homeSpreadOdds": -110,
         "awayMoneyline": -185,
         "homeMoneyline": 155,
-        "total": 225.5,
-        "overOdds": -105,
-        "underOdds": -115,
-        "at": "2026-12-20T22:23:30+00:00"
+        "total": 224.5,
+        "overOdds": -115,
+        "underOdds": -105,
+        "at": "2026-12-20T23:10:44+00:00"
       },
       "netRtgGap": 44.83,
       "pick": "Indiana Pacers",
@@ -3216,7 +3230,7 @@
       ],
       "statsSpread": 4.5,
       "time": "10:00 PM ET",
-      "totalsLine": 225.5
+      "totalsLine": 224.5
     }
   ]
 }
