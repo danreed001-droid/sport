@@ -129,6 +129,42 @@ conferences, lines posted at several books.
   picks unless that section would otherwise be empty and there is still a clear
   edge.
 
+## The later run of the day
+
+(The user's call, 2026-12-20: run twice a day "so we get latest info". This
+section is not the user's wording.) The first run of the day writes the card.
+A later run the same day reads this file, the day's own picks file and the web
+— nothing else — and brings the card up to date:
+
+- A game that has started is finished business: never change, add or remove
+  anything on it.
+- Each earlier pick whose game has not started: redo the injury, lineup and
+  line check for that game (Step 2 parts 1–2, or 2B parts 1–2) and whatever its
+  `recheck` named. Then either
+  - **keep it**: set `checkedAt` and `update` (one or two sentences: what the
+    check found and where the line is now), and set `recheck` to what still
+    needs a look before tip, or null. The bet, `line`, `odds` and `book` stay
+    exactly as first written: the pick is graded at the number it was made at.
+  - **withdraw it**: only when the reason for the pick no longer holds (the
+    condition in `recheck` failed, a player's status changed, the news the pick
+    rested on was wrong). Set `withdrawn` true, `withdrawnAt` and
+    `withdrawnWhy`, and leave the rest of the entry as it was. A withdrawn pick
+    is not graded and is not in the record. A line move alone is not a reason,
+    whichever way it went. Never delete a pick, and never turn it into the
+    other side: the other side is a new pick and needs its own reason.
+- Then redo Steps 2 and 3 with the latest news for the games not yet started.
+  A new pick may be added (with `addedAt`) as long as the day's picks that are
+  not withdrawn stay within 3 NBA and 3 college.
+- Refresh the `research` rows and section notes for games not yet started,
+  keep the rows of games that have started, and set `updatedAt` at the top
+  level. Leave `generatedAt` and anything the grader wrote (`eventId`,
+  `result`, `profit`, scores, `actual`, `gradedAt`) untouched.
+- If the day has no picks file yet (the first run did not happen), this run
+  writes the card for the games not yet started.
+
+`python scripts/check_newclaude.py <file> --prev <the file before this run>`
+checks all of that.
+
 ## Sources
 
 Open pages; don't trust search snippets. A site that refuses automated readers
@@ -178,6 +214,10 @@ writes them ("Boston Celtics", "UConn Huskies").
   ]
 }
 ```
+
+The later run of the day adds, on a pick: `checkedAt`, `update`, `addedAt`,
+or `withdrawn` / `withdrawnAt` / `withdrawnWhy`; and `updatedAt` at the top
+level (times as ISO UTC, like `generatedAt`).
 
 `line` for a spread is the backed team's own spread (+6.5 or -4.5); for a total
 or prop it is the number. `odds` is the American price (-110 when not found).

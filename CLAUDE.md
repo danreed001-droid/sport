@@ -2373,6 +2373,22 @@ skipped, though the user's text names some of them.
   "nc" to a side pick's `ag` / `op` when New Claude has a spread pick on that slate game, so "With / Against
   the New Claude" rows show with the other models'.
 
+- Twice a day (2026-12-20, the user's call: "once a day at 11:30", then "run it twice a day ... so we get
+  latest info"): one scheduled task, "Diamond Ledger — New Claude picks", a fresh session at 11:02 AM and
+  5:02 PM ET (the minute moved off the half hour, where scheduled runs queue up). The first run writes the
+  card. The later run ("The later run of the day" in docs/models/new_claude.md) reads only that file, the day's
+  own picks file and the web: a game that has started is left alone; each earlier pick not yet started is
+  rechecked and either kept (`checkedAt`, `update`; the bet, line and price never change, it is graded at the
+  number it was made at) or withdrawn when its reason no longer holds (`withdrawn` true, `withdrawnAt`,
+  `withdrawnWhy`; never deleted, never flipped); new picks may be added (`addedAt`) while the day's
+  not-withdrawn picks stay within 3 NBA and 3 college; `updatedAt` at the top. A withdrawn pick is not graded
+  (grade_newclaude.py), not a play, badge or agreement side (build_site.py), takes no new bet of yours
+  (intake_picks.py; a bet you already saved on it stays and is graded), and shows struck through with the
+  reason in the New Claude box (`.ncpick.wd`); a kept pick shows "✓ Rechecked <time>: ..." (`.ncupd`).
+  `scripts/check_newclaude.py <file> [--prev <the file before the later run>]` checks the format, the 3 + 3
+  limit and, with --prev, that no earlier pick was deleted, re-priced or un-withdrawn; both runs use it before
+  committing. The runs commit only data/newclaude/<date>.json.
+
 ## The user's own picks come from the pick sheet, not from Claude
 
 The GitHub Pages pick sheet (`site/index.html`, built by `scripts/build_site.py`,

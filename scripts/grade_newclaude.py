@@ -98,6 +98,8 @@ def grade_list(session, boards, name, date_str, picks):
     for p in picks:
         if p.get("result") or p.get("league") not in LEAGUES or not isinstance(p.get("line"), (int, float)):
             continue
+        if p.get("withdrawn"):   # taken back by the later run before the game started: not a pick
+            continue
         try:
             if not p.get("eventId"):
                 eid, swapped = find_event(session, boards, p["league"], date_str, p.get("away"), p.get("home"))

@@ -1697,7 +1697,7 @@ def newclaude_plays(nc):
     out = []
     for date_str, doc in sorted(nc.items()):
         for p in doc.get("picks") or []:
-            if p.get("league") not in NC_SPORT or not isinstance(p.get("line"), (int, float)):
+            if p.get("league") not in NC_SPORT or not isinstance(p.get("line"), (int, float)) or p.get("withdrawn"):
                 continue
             res, kind = p.get("result"), p.get("kind")
             play = {"d": date_str, "s": NC_SPORT[p["league"]], "g": f"{p.get('away')} @ {p.get('home')}", "k": nc_label(p),
@@ -1724,7 +1724,7 @@ def nc_side(nc, date_str, sport, g):
     None (for the "with / against New Claude" rows of the agreement table)."""
     from score_slate import _same_team
     for p in (nc.get(date_str) or {}).get("picks") or []:
-        if p.get("kind") != "spread" or NC_SPORT.get(p.get("league")) != sport:
+        if p.get("kind") != "spread" or NC_SPORT.get(p.get("league")) != sport or p.get("withdrawn"):
             continue
         for a, h, flip in ((g.get("away"), g.get("home"), False), (g.get("home"), g.get("away"), True)):
             if _same_team(a, p.get("away")) and _same_team(h, p.get("home")):
@@ -1780,7 +1780,8 @@ def newclaude_day(nc, slate_date, slate_sports, my_bets=None):
                     if sp_ == sport and _same_team(a, p.get("away")) and _same_team(h, p.get("home"))), None)
         picks.append({**{k: p.get(k) for k in ("league", "kind", "away", "home", "time", "team", "side", "player", "playerTeam", "stat",
                                                 "line", "odds", "book", "open", "confidence", "reason", "situational", "recheck",
-                                                "notes", "sources", "awayScore", "homeScore", "result", "profit", "actual")},
+                                                "notes", "sources", "awayScore", "homeScore", "result", "profit", "actual",
+                                                "withdrawn", "withdrawnAt", "withdrawnWhy", "update", "checkedAt", "addedAt")},
                       "label": nc_label(p), "gid": gid, "key": nc_lib.pick_key(p),
                       "statLabel": NC_STAT.get(p.get("stat"), p.get("stat"))})
         mine = (my_bets or {}).get(picks[-1]["key"])
@@ -1789,7 +1790,7 @@ def newclaude_day(nc, slate_date, slate_sports, my_bets=None):
             picks[-1]["mine"] = {"way": mine.get("way"), "label": nc_label(mine), "line": mine["line"], "odds": mine.get("odds"),
                                  "units": stake(mine), "result": mine.get("result"), "actual": mine.get("actual"),
                                  "profit": round(pr * stake(mine), 2) if isinstance(pr, (int, float)) else None}
-    return {"date": slate_date, "at": doc.get("generatedAt"), "sections": doc.get("sections") or {}, "picks": picks,
+    return {"date": slate_date, "at": doc.get("generatedAt"), "updated": doc.get("updatedAt"), "sections": doc.get("sections") or {}, "picks": picks,
             "research": doc.get("research") or []}
 
 

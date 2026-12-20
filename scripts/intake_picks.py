@@ -551,6 +551,9 @@ def process(issue):
                     current["ncBets"].pop(key)
                     cleared.append(f"your bet {old.get('way')} New Claude ({label})")
                 continue
+            if pick.get("withdrawn"):
+                rejected.append(f"{label} — the model withdrew that pick; a bet you already saved on it stays")
+                continue
             if not isinstance(be, dict):
                 rejected.append(f"{label} — the bet isn't complete")
                 continue
