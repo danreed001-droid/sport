@@ -36,11 +36,11 @@
       "awayMoneyline": -182,
       "awayNetRtg": 3.23,
       "awayPDpg": 3.1,
-      "awayScore": null,
+      "awayScore": 119.0,
       "awaySpread": -4.5,
       "awaySpreadOdds": -112,
       "confidence": "solid",
-      "correct": null,
+      "correct": true,
       "gameTotal": 213.5,
       "gameTotalOverOdds": -109,
       "gameTotalUnderOdds": -111,
@@ -48,7 +48,7 @@
       "homeMoneyline": 151,
       "homeNetRtg": -5.04,
       "homePDpg": -4.88,
-      "homeScore": null,
+      "homeScore": 108.0,
       "homeSpread": 4.5,
       "homeSpreadOdds": -108,
       "injuries": {
@@ -101,9 +101,9 @@
       },
       "netRtgGap": 51.72,
       "pick": "Portland Trail Blazers",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": true,
+      "pickReturn": 54.95,
+      "pickSpreadReturn": 89.29,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -231,7 +231,8 @@
           "record": "819-711",
           "says": "back",
           "team": "Charlotte Hornets",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         },
         {
           "against": false,
@@ -245,11 +246,29 @@
           "record": "166-147",
           "says": "back",
           "team": "Portland Trail Blazers",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         }
       ],
       "time": "6:00 PM ET",
-      "totalsLine": 213.5
+      "totalsLine": 213.5,
+      "statsCorrect": true,
+      "statsReturn": 59.17,
+      "statsCover": true,
+      "statsSpreadReturn": 97.09,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickCover",
+        "pickReturn",
+        "pickSpreadReturn",
+        "statsCorrect",
+        "statsCover",
+        "statsReturn",
+        "statsSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "0-2",
@@ -1170,7 +1189,7 @@
         ],
         "total": [
           231.5,
-          232.5
+          233.5
         ],
         "ml": {
           "home": [
@@ -1187,7 +1206,7 @@
           "moneyHome": 45,
           "rlm": null
         },
-        "checked": "2026-12-20T01:52:20+00:00"
+        "checked": "2026-12-20T02:02:39+00:00"
       },
       "liveLine": {
         "awaySpread": 6.5,
@@ -1196,10 +1215,10 @@
         "homeSpreadOdds": -115,
         "awayMoneyline": 205,
         "homeMoneyline": -249,
-        "total": 232.5,
-        "overOdds": -112,
-        "underOdds": -108,
-        "at": "2026-12-20T01:52:20+00:00"
+        "total": 233.5,
+        "overOdds": -108,
+        "underOdds": -112,
+        "at": "2026-12-20T02:02:39+00:00"
       },
       "netRtgGap": 41.38,
       "pick": "Los Angeles Lakers",
@@ -1394,7 +1413,7 @@
         }
       ],
       "time": "9:00 PM ET",
-      "totalsLine": 232.5
+      "totalsLine": 233.5
     }
   ]
 }
