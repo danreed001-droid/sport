@@ -329,15 +329,15 @@
       "liveLine": {
         "awaySpread": 0.5,
         "homeSpread": -0.5,
-        "awaySpreadOdds": -185,
+        "awaySpreadOdds": -180,
         "homeSpreadOdds": 130,
         "awayMoneyline": 160,
         "homeMoneyline": 140,
         "drawMoneyline": 255,
         "total": 3.5,
         "overOdds": 110,
-        "underOdds": -140,
-        "at": "2026-12-20T18:06:47+00:00"
+        "underOdds": -135,
+        "at": "2026-12-20T18:32:26+00:00"
       },
       "pick": "Napoli",
       "pickReturn": null,
@@ -514,7 +514,7 @@
     {
       "altCategoryTally": "Home 5 \u2013 Draw 0 \u2013 Away 0",
       "altConfidence": "strong",
-      "altCorrect": null,
+      "altCorrect": true,
       "altPick": "Arsenal",
       "altReasons": [
         "Scoring margin: favors Home (Arsenal GD/g +0.87 vs Man United -0.87)",
@@ -523,7 +523,7 @@
         "Matchup splits: favors Home (Arsenal unbeaten at home this season; Man United have zero away league wins all season)",
         "Rest, Travel, Motivation/Spot, Weather/Venue, Market: neutral (no clear differential signal found)"
       ],
-      "altReturn": null,
+      "altReturn": 35.97,
       "attackGap": 0.98,
       "away": "Manchester United",
       "awayDrawRate": 0.33,
@@ -531,12 +531,12 @@
       "awayGK": "Senne Lammens",
       "awayKeeperSavePct": null,
       "awayMoneyline": 650,
-      "awayScore": null,
+      "awayScore": 2.0,
       "awayStriker": "Marcus Rashford",
       "awayXGpg": -0.17,
       "competition": "Premier League",
       "confidence": "solid",
-      "correct": null,
+      "correct": true,
       "drawMoneyline": 450,
       "gameTotal": 3.5,
       "gameTotalOverOdds": 105,
@@ -547,7 +547,7 @@
       "homeGK": "David Raya",
       "homeKeeperSavePct": null,
       "homeMoneyline": -278,
-      "homeScore": null,
+      "homeScore": 3.0,
       "homeStriker": "Kai Havertz",
       "homeXGpg": 0.81,
       "lineMove": {
@@ -589,7 +589,7 @@
         "underOdds": -130
       },
       "pick": "Arsenal",
-      "pickReturn": null,
+      "pickReturn": 35.97,
       "result": null,
       "skipped": false,
       "statLines": [
@@ -597,7 +597,16 @@
         "xG/g (net) +0.81 vs -0.17",
         "Arsenal unbeaten at home all season; Man United have zero away wins all season"
       ],
-      "time": "4:30 PM GMT"
+      "time": "4:30 PM GMT",
+      "final": true,
+      "gradedFields": [
+        "altCorrect",
+        "altReturn",
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickReturn"
+      ]
     },
     {
       "altCategoryTally": "Home 3 \u2013 Draw 0 \u2013 Away 0",
@@ -696,7 +705,7 @@
     {
       "altCategoryTally": "Home 0 \u2013 Draw 0 \u2013 Away 5",
       "altConfidence": "strong",
-      "altCorrect": null,
+      "altCorrect": true,
       "altPick": "Hoffenheim",
       "altReasons": [
         "Scoring margin: favors Away (Hoffenheim GD/g +0.04 vs Union -1.01)",
@@ -705,7 +714,7 @@
         "Matchup splits: favors Away (Hoffenheim have won the last 2 meetings and lead the head-to-head since 2019-20)",
         "Rest, Travel, Motivation/Spot, Weather/Venue, Market: neutral (last match before the winter break for both)"
       ],
-      "altReturn": null,
+      "altReturn": 84.03,
       "attackGap": 0.88,
       "away": "Hoffenheim",
       "awayDrawRate": 0.08,
@@ -713,12 +722,12 @@
       "awayGK": "Oliver Baumann",
       "awayKeeperSavePct": null,
       "awayMoneyline": -119,
-      "awayScore": null,
+      "awayScore": 5.0,
       "awayStriker": "Adam Hlozek",
       "awayXGpg": -0.4,
       "competition": "Bundesliga",
       "confidence": "solid",
-      "correct": null,
+      "correct": true,
       "drawMoneyline": 347,
       "gameTotal": 3.5,
       "gameTotalOverOdds": 100,
@@ -729,7 +738,7 @@
       "homeGK": "Frederik Ronnow",
       "homeKeeperSavePct": null,
       "homeMoneyline": 303,
-      "homeScore": null,
+      "homeScore": 1.0,
       "homeStriker": "Ivan Latte Lath",
       "homeXGpg": -1.28,
       "lineMove": {
@@ -771,7 +780,7 @@
         "underOdds": -125
       },
       "pick": "Hoffenheim",
-      "pickReturn": null,
+      "pickReturn": 84.03,
       "result": null,
       "skipped": false,
       "statLines": [
@@ -779,7 +788,16 @@
         "xG/g (net) -1.28 vs -0.40",
         "Union on a 5-game losing streak, winless in 8; Hoffenheim won their last 2 including a 3-1 upset of Bayern"
       ],
-      "time": "4:30 PM CET"
+      "time": "4:30 PM CET",
+      "final": true,
+      "gradedFields": [
+        "altCorrect",
+        "altReturn",
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickReturn"
+      ]
     },
     {
       "altCategoryTally": "Home 0 \u2013 Draw 2 \u2013 Away 0",
@@ -811,7 +829,7 @@
       "correct": null,
       "drawMoneyline": 278,
       "gameTotal": 2.5,
-      "gameTotalOverOdds": -165,
+      "gameTotalOverOdds": -160,
       "gameTotalUnderOdds": 130,
       "home": "Schalke",
       "homeDrawRate": 0.31,
