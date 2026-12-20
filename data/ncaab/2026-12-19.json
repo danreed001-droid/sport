@@ -2,7 +2,7 @@
   "date": "2026-12-19",
   "weekday": "Saturday",
   "sport": "ncaab",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-19T17:00:00Z",
   "auditChanges": [
     "Utah State @ Tulsa: neutral site in Frisco, TX, not a Tulsa home game; Venue/Crowd -> neutral, tally 2-1 -> 2-0, still pass; Ledger solid Utah State unchanged.",
@@ -95,12 +95,7 @@
         "AdjOE 122.6 (rank 8/365) vs 121.2 (rank 15/365) -- 98.08th vs 96.15th pct -- gap 1.92",
         "AdjDE 92.9 (rank 6) vs 101.6 (rank 73); neutral-site game at Madison Square Garden, New York (not a true Ohio State home game)"
       ],
-      "time": "12:00 PM ET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "time": "12:00 PM ET"
     },
     {
       "altCategoryTally": "2-3",
@@ -203,12 +198,7 @@
           "result": "hit"
         }
       ],
-      "time": "3:45 PM ET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "time": "3:45 PM ET"
     },
     {
       "altCategoryTally": "0-4",
@@ -282,16 +272,7 @@
         "AdjOE 101.1 (rank 286/365) vs 122.2 (rank 9/365) -- 21.70th vs 97.80th pct -- gap 76.10",
         "AdjDE 111.3 (rank 257) vs 97.7 (rank 26); no def-veto (UCLA's defense is far better, not worse, than Quinnipiac's)"
       ],
-      "time": "4:30 PM ET",
-      "final": true,
-      "gradedFields": [
-        "altCover",
-        "altSpreadReturn",
-        "awayScore",
-        "homeScore",
-        "pickCover",
-        "pickSpreadReturn"
-      ]
+      "time": "4:30 PM ET"
     },
     {
       "altCategoryTally": "0-4",
@@ -394,16 +375,7 @@
           "result": "miss"
         }
       ],
-      "time": "4:30 PM ET",
-      "final": true,
-      "gradedFields": [
-        "altCover",
-        "altSpreadReturn",
-        "awayScore",
-        "homeScore",
-        "pickCover",
-        "pickSpreadReturn"
-      ]
+      "time": "4:30 PM ET"
     },
     {
       "altCategoryTally": "0-2",
@@ -488,12 +460,7 @@
         "AdjOE 120.5 (rank 23/365) vs 119.0 (rank 31/365) -- 93.96th vs 91.76th pct -- gap 2.20",
         "AdjDE 95.8 (rank 17) vs 95.1 (rank 14); neutral-site game in Palm Desert, CA (not a true Michigan State home game)"
       ],
-      "time": "5:00 PM ET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "time": "5:00 PM ET"
     },
     {
       "altCategoryTally": "1-3",
@@ -579,12 +546,7 @@
         "AdjOE 119.8 (rank 26/365) vs 124.4 (rank 3/365) -- 93.13th vs 99.45th pct -- gap 6.32",
         "AdjDE 101.0 (rank 70) vs 95.2 (rank 15); neutral-site 'Hall of Fame Series' game in Phoenix, AZ -- a rematch of a prior Sweet 16 meeting"
       ],
-      "time": "6:30 PM ET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "time": "6:30 PM ET"
     },
     {
       "altCategoryTally": "0-4",
@@ -703,16 +665,7 @@
           "result": "miss"
         }
       ],
-      "time": "7:00 PM ET",
-      "final": true,
-      "gradedFields": [
-        "altCorrect",
-        "altCover",
-        "altReturn",
-        "altSpreadReturn",
-        "awayScore",
-        "homeScore"
-      ]
+      "time": "7:00 PM ET"
     },
     {
       "altCategoryTally": "0-4",
@@ -831,14 +784,7 @@
           "result": "hit"
         }
       ],
-      "time": "8:30 PM ET",
-      "final": true,
-      "gradedFields": [
-        "altCover",
-        "altSpreadReturn",
-        "awayScore",
-        "homeScore"
-      ]
+      "time": "8:30 PM ET"
     },
     {
       "altCategoryTally": "2-0",
@@ -958,14 +904,7 @@
           "result": "hit"
         }
       ],
-      "time": "8:30 PM ET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "pickCover",
-        "pickSpreadReturn"
-      ]
+      "time": "8:30 PM ET"
     },
     {
       "altCategoryTally": "1-1",
@@ -990,7 +929,7 @@
       "awayMoneyline": -200,
       "awayPDpg": 19.8,
       "awayRank": 24,
-      "awayScore": null,
+      "awayScore": 69.0,
       "awaySpread": -5.5,
       "awaySpreadOdds": -111,
       "confidence": "skip",
@@ -1002,7 +941,7 @@
       "homeMoneyline": 164,
       "homePDpg": 14,
       "homeRank": null,
-      "homeScore": null,
+      "homeScore": 70.0,
       "homeSpread": 5.5,
       "homeSpreadOdds": -109,
       "lineMove": {
@@ -1064,10 +1003,12 @@
           "says": "fade",
           "team": "San Diego State Aztecs",
           "unit": "ATS",
-          "weight": 0.5
+          "weight": 0.5,
+          "result": "miss"
         }
       ],
       "time": "10:00 PM ET"
     }
-  ]
+  ],
+  "scoredAt": "2026-12-20T05:44:48.366079+00:00"
 }
