@@ -1198,8 +1198,8 @@ footer b{color:var(--ink);}
   WHO_BY_KEY.mytotal = {k:'mytotal', label:'Your O/U', short:'You (O/U)', c:'var(--mine)'};
   WHO_BY_KEY.myprop = {k:'myprop', label:'Your props', short:'You (props)', c:'var(--mine)'};
   // New Claude (docs/models/new_claude.md): its totals and player props, counted in its tile.
-  WHO_BY_KEY.nctotal = {k:'nctotal', label:'New Claude O/U', short:'New Claude (O/U)', c:'var(--nc)'};
-  WHO_BY_KEY.ncprop = {k:'ncprop', label:'New Claude props', short:'New Claude (prop)', c:'var(--nc)'};
+  WHO_BY_KEY.nctotal = {k:'nctotal', label:'New Claude', short:'New Claude', c:'var(--nc)'};
+  WHO_BY_KEY.ncprop = {k:'ncprop', label:'New Claude', short:'New Claude', c:'var(--nc)'};
   var DASH = {sports:[], market:'ats', range:'all', from:null, to:null, mlCutoff:false};
   try{ var ds = JSON.parse(localStorage.getItem('picksheet.dash')||'null'); if(ds) DASH = Object.assign(DASH, ds); }catch(e){}
   DASH.market = 'ats';  // always open on Against the spread; a Moneyline switch lasts until the page reloads
@@ -1315,6 +1315,7 @@ footer b{color:var(--ink);}
   function belongs(p, who){ return p.w === who || p.w === TOTALS_OF[who] || (who === 'mine' && p.w === 'myprop') || (who === 'nc' && p.w === 'ncprop'); }
   function outcome(p){
     if(isTotW(p.w) || p.w==='nfltotals' || p.w==='ncaabtotals' || isPropW(p.w)) return {r:p.tr, v:p.tp};
+    if(p.w==='nc') return {r:p.a, v:p.ap};   // New Claude is one record: its spread picks count the same in both views
     return DASH.market==='ats' ? {r:p.a, v:p.ap} : {r:p.m, v:p.mp};
   }
   function summarize(list, who){
@@ -1331,6 +1332,12 @@ footer b{color:var(--ink);}
       if(p.lt && o.r) a.late++;
     });
     return a;
+  }
+  // New Claude's tile: how many of its graded bets were spreads, totals and props (all one record).
+  function ncMix(a){
+    var sp = a.w + a.l + a.p - a.tot.n - a.prop.n, o = [], add = function(k, one, many){ if(k) o.push(k+' '+(k===1 ? one : many)); };
+    add(sp, 'spread', 'spreads'); add(a.tot.n, 'total', 'totals'); add(a.prop.n, 'prop', 'props');
+    return o.join(', ');
   }
   function seriesFor(list, who){
     var dates = [];
@@ -1707,7 +1714,7 @@ footer b{color:var(--ink);}
     var res = p.pd ? '<span class="res pend">Pending</span>' : p.r==='void' ? '<span class="muted">Void (didn\'t play)</span>' : resCell(p.r);
     return '<tr>'
       + '<td class="c-date">'+fmtDay(p.d)+'</td><td>'+esc((DATA.sportLabels[p.s]||p.s).replace('College Football (FBS)','CFB').replace('NCAA Basketball','NCAAB'))+'</td>'
-      + '<td><span class="who"><i style="background:'+(p.w==='ncprop' ? 'var(--nc)' : 'var(--mine)')+'"></i>'+(p.w==='ncprop' ? 'New Claude prop' : p.nc ? 'Your bet '+(p.nc==='with' ? 'with' : 'against')+' New Claude' : p.team ? 'Your team prop' : 'Your prop')+'</span></td>'
+      + '<td><span class="who"><i style="background:'+(p.w==='ncprop' ? 'var(--nc)' : 'var(--mine)')+'"></i>'+(p.w==='ncprop' ? 'New Claude' : p.nc ? 'Your bet '+(p.nc==='with' ? 'with' : 'against')+' New Claude' : p.team ? 'Your team prop' : 'Your prop')+'</span></td>'
       + '<td class="gm">'+esc(p.g)+nuTag(p)+'</td>'
       + '<td><b>'+esc(p.k)+'</b>'+uTag(p)+(num(p.act) ? '<span class="muted tier">'+(p.w==='ncprop' ? 'finished with ' : 'he had ')+esc(String(p.act))+'</span>' : '')+ncCf(p)+(p.why ? '<span class="muted tier">why: '+esc(p.why)+'</span>' : '')+'</td>'
       + '<td class="mono" title="Odds">'+(num(p.o) ? sgn(p.o) : '-110')+'</td>'
@@ -1756,7 +1763,7 @@ footer b{color:var(--ink);}
       var wouldTxt = function(r){ return r==='W' ? 'would have won' : r==='L' ? 'would have lost' : r==='P' ? 'would have pushed' : 'no result'; };
       var ats = p.sx && !pend ? '<span class="muted" title="Storylines leaned the other way: not counted">Sat out · '+wouldTxt(p.sxa)+'</span>'
         : pend ? '<span class="res pend">Pending'+(p.sx ? ' · sits out' : '')+'</span>' : (p.a ? resCell(p.a) : '<span class="muted">no line</span>');
-      var ml = p.sx && !pend ? '<span class="muted">Sat out · '+wouldTxt(p.sxm)+'</span>' : pend ? '<span class="res pend">Pending</span>' : (p.x ? (p.x===2 ? '<span class="muted" title="Priced -400 or shorter: not a moneyline bet">No ML bet</span>' : '<span class="muted" title="NFL or college pick on a 7+ point dog: counted ATS only">ATS only</span>') : (p.m ? resCell(p.m) : '<span class="muted">—</span>'));
+      var ml = p.w==='nc' ? '<span class="muted" title="A spread bet: no moneyline">—</span>' : p.sx && !pend ? '<span class="muted">Sat out · '+wouldTxt(p.sxm)+'</span>' : pend ? '<span class="res pend">Pending</span>' : (p.x ? (p.x===2 ? '<span class="muted" title="Priced -400 or shorter: not a moneyline bet">No ML bet</span>' : '<span class="muted" title="NFL or college pick on a 7+ point dog: counted ATS only">ATS only</span>') : (p.m ? resCell(p.m) : '<span class="muted">—</span>'));
       return '<tr>'
         + '<td class="c-date">'+fmtDay(p.d)+'</td>'
         + '<td>'+esc((DATA.sportLabels[p.s]||p.s).replace('College Football (FBS)','CFB').replace('NCAA Basketball','NCAAB'))+'</td>'
@@ -1825,7 +1832,7 @@ footer b{color:var(--ink);}
     rc.hidden = DASH.range !== 'custom' || !!dOn;
     if(DASH.range === 'custom' && !dOn){ var cb = rangeBounds(); rf.value = cb[0]; rt.value = cb[1]; }
     rf.min = rt.min = db[0]; rf.max = rt.max = todayStr();
-    document.getElementById('rangelbl').textContent = rangeLabel() + ' · ' + list.filter(function(p){ if(!playModelOn(p)) return false; if(p.tr!==undefined) return true; return DASH.market==='ats' ? p.a : (p.m && !(DASH.mlCutoff && p.x)); }).length + ' graded plays';
+    document.getElementById('rangelbl').textContent = rangeLabel() + ' · ' + list.filter(function(p){ if(!playModelOn(p)) return false; if(p.tr!==undefined) return true; if(p.w==='nc') return p.a; return DASH.market==='ats' ? p.a : (p.m && !(DASH.mlCutoff && p.x)); }).length + ' graded plays';
     var SH = shownWho();
     var agc = document.querySelector('#dashboard .agcard'); if(agc) agc.hidden = !modelOn('mine');
     var ser = seriesFor(list, SH);
@@ -1834,10 +1841,10 @@ footer b{color:var(--ink);}
       var note = a.dogs ? '<div class="kpi-note">'+a.dogs+' pick'+(a.dogs===1?'':'s')+' left out of the moneyline (7+ point NFL/college dogs, favorites at −400 or shorter).</div>'
         : (!(n+a.p) ? '<div class="kpi-note">'+(w.k==='mine' ? 'No graded picks in this view yet.' : 'No graded plays in this view.')+'</div>' : '');
       return '<div class="kpi"><div class="kpi-h"><i class="key" style="background:'+w.c+'"></i><b>'+w.label+'</b><span>'+w.role+'</span></div>'
-        + '<div class="kpi-main"><div class="kpi-fig '+(a.priced?cls(a.profit):'flat')+'">'+(a.priced?money(a.profit):'—')+'<small>profit '+mk+'</small></div>'+sparkSvg(ser.series[i].prof, w.c)+'</div>'
+        + '<div class="kpi-main"><div class="kpi-fig '+(a.priced?cls(a.profit):'flat')+'">'+(a.priced?money(a.profit):'—')+'<small>profit '+(w.k==='nc' ? 'on all its bets' : mk)+'</small></div>'+sparkSvg(ser.series[i].prof, w.c)+'</div>'
         + '<div class="kpi-stats"><div>Record<b>'+recText(a)+'</b></div><div>Win %<b>'+(n?pct(a.w,n):'—')+'</b></div><div>ROI<b class="'+(r==null?'flat':cls(r))+'">'+(r==null?'—':(r>0?'+':'')+r+'%')+'</b></div></div>'
-        + note + (t.n ? '<div class="kpi-note">Includes '+t.n+' over/under pick'+(t.n===1?'':'s')+' ('+t.w+'-'+t.l+(t.p?'-'+t.p:'')+', '+money(t.v)+'); they count in both the spread and moneyline views, in the charts and the tables too.</div>' : '')
-        + (a.prop && a.prop.n ? '<div class="kpi-note">Includes '+a.prop.n+' prop'+(a.prop.n===1?'':'s')+(w.k==='mine' ? ' or bet'+(a.prop.n===1?'':'s')+' on New Claude\'s picks' : '')+' (player &amp; team: '+a.prop.w+'-'+a.prop.l+(a.prop.p?'-'+a.prop.p:'')+', '+money(a.prop.v)+'), counted like your over/unders.</div>' : '') + '</div>';
+        + note + (w.k==='nc' ? (n+a.p ? '<div class="kpi-note">One record for all its bets: '+ncMix(a)+'.</div>' : '') : (t.n ? '<div class="kpi-note">Includes '+t.n+' over/under pick'+(t.n===1?'':'s')+' ('+t.w+'-'+t.l+(t.p?'-'+t.p:'')+', '+money(t.v)+'); they count in both the spread and moneyline views, in the charts and the tables too.</div>' : '')
+        + (a.prop && a.prop.n ? '<div class="kpi-note">Includes '+a.prop.n+' prop'+(a.prop.n===1?'':'s')+(w.k==='mine' ? ' or bet'+(a.prop.n===1?'':'s')+' on New Claude\'s picks' : '')+' (player &amp; team: '+a.prop.w+'-'+a.prop.l+(a.prop.p?'-'+a.prop.p:'')+', '+money(a.prop.v)+'), counted like your over/unders.</div>' : '')) + '</div>';
     }).join('');
 
     renderAgree(list, mk);
@@ -4773,10 +4780,14 @@ footer b{color:var(--ink);}
       });
       if(!(a.n + m.n + o.n + pend)) return '';
       [['a',a],['m',m],['o',o]].forEach(function(x){ var T = tot[x[0]], t = x[1]; T.n += t.n; T.w += t.w; T.l += t.l; T.p += t.p; T.v += t.v; });
+      if(w.k === 'nc'){   // one record: spreads, totals and props together
+        var c = {n:a.n+o.n, w:a.w+o.w, l:a.l+o.l, p:a.p+o.p, v:a.v+o.v};
+        return '<tr><td><span class="who"><i style="background:'+w.c+'"></i>'+esc(w.short)+'</span></td><td class="'+(c.n ? 'mono' : 'muted')+'" colspan="3">'+(c.n ? rec(c.w, c.l, c.p)+' <span class="'+cls(c.v)+'">'+money(c.v)+'</span> <span class="muted" style="font-family:inherit">all bets</span>' : '\u2014')+'</td><td class="mono muted">'+(pend || '')+'</td></tr>';
+      }
       return '<tr><td><span class="who"><i style="background:'+w.c+'"></i>'+esc(w.short)+'</span></td>'+cell(a)+cell(m)+cell(o)+'<td class="mono muted">'+(pend || '')+'</td></tr>';
     }).join('');
     if(!rows) return '';
-    return '<div class="dayres"><div class="dayres-h"><b>Slate results \u00b7 '+esc(slateDateLabel(d))+'</b><span>graded picks that day, $100 a bet; over/unders and props (NBA Totals with NBA Stats, yours with You) in their own column</span></div>'
+    return '<div class="dayres"><div class="dayres-h"><b>Slate results \u00b7 '+esc(slateDateLabel(d))+'</b><span>graded picks that day, $100 a bet; over/unders and props (NBA Totals with NBA Stats, yours with You) in their own column; New Claude\'s spreads, totals and props are one record</span></div>'
       + '<div class="scroller"><table><thead><tr><th>Model</th><th>ATS</th><th>ML</th><th>O/U &amp; props</th><th>Pending</th></tr></thead><tbody>'+rows+'</tbody></table></div></div>';
   }
   // New Claude (docs/models/new_claude.md): a stand-alone web-research model for the NBA

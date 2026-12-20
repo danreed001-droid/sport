@@ -2346,8 +2346,8 @@ skipped, though the user's text names some of them.
   not be on our slates, and women's college never is) and, once final, writes awayScore / homeScore, result
   (W / L / P; "void" for a prop when the player didn't play), profit ($100 at the stored price, -110 when
   none) and a prop's `actual`.
-- Page: build_site.py `newclaude_plays` adds its picks to DATA.plays -- spreads `w: "nc"` (ATS only: `x` 1,
-  no moneyline), totals `nctotal`, props `ncprop` (tl / tr / tp, like NBA Totals and your props), sport nba /
+- Page: build_site.py `newclaude_plays` adds its picks to DATA.plays -- spreads `w: "nc"` (no moneyline;
+  no `x`, see "One record" below), totals `nctotal`, props `ncprop` (tl / tr / tp, like NBA Totals and your props), sport nba /
   ncaab / `ncaaw` (label NCAAW, in `ORDER`) -- so "New Claude" (`WHO`, color `--nc`) has a Scorecard tile,
   chart lines, pick-log rows (confidence chip `ncCf`, the reason as "why") and a Slate results row, and is in
   the Models filter (`isTotW` / `isPropW` in site/index.html now cover every totals / prop play type).
@@ -2388,6 +2388,14 @@ skipped, though the user's text names some of them.
   `scripts/check_newclaude.py <file> [--prev <the file before the later run>]` checks the format, the 3 + 3
   limit and, with --prev, that no earlier pick was deleted, re-priced or un-withdrawn; both runs use it before
   committing. The runs commit only data/newclaude/<date>.json.
+
+- One record (2026-12-20, the user's call: "prop and no prop should go into 1"): New Claude's spreads, totals and
+  props are one model record everywhere on the page. The plays keep their three types (`nc` / `nctotal` / `ncprop`,
+  all labelled "New Claude" in the pick log) but the spread plays no longer carry `x`, and `outcome` returns a
+  `nc` play's spread result in the moneyline view too, so its tile, charts and tables read the same in both
+  views. The tile says "profit on all its bets" with one note ("One record for all its bets: 1 spread, 1 total,
+  1 prop", `ncMix`) in place of the over/under and prop notes; its Slate results row is one cell across ATS / ML /
+  O/U ("2-1 +$84 all bets"); the pick log's ML cell for its spread picks is a dash.
 
 - Easier to scan (2026-12-20, the user's ask: "make sure UX friendly as well"): the New Claude box folds like the
   other sections (`foldCls` / `foldHead('newclaude', ...)`, open by default, `dl-fold`; the jump chip opens it)

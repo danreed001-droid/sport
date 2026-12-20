@@ -1690,10 +1690,11 @@ def nc_label(p):
 
 
 def newclaude_plays(nc):
-    """New Claude's picks as plays: spreads "w": "nc" (ATS only: no moneyline), totals
-    "nctotal" and player props "ncprop" (tl line, tr result, tp profit), $100 flat at
-    the price it found. They count in the New Claude tile like NBA Totals do in NBA
-    Stats."""
+    """New Claude's picks as plays: spreads "w": "nc" (no moneyline), totals "nctotal"
+    and player props "ncprop" (tl line, tr result, tp profit), $100 flat at the price it
+    found. The page counts all three as ONE record, "New Claude" (the user's call,
+    2026-12-20), the same in the spread and moneyline views: no "x" on the spread
+    plays, so the moneyline view doesn't leave them out."""
     out = []
     for date_str, doc in sorted(nc.items()):
         for p in doc.get("picks") or []:
@@ -1705,7 +1706,7 @@ def newclaude_plays(nc):
             if isinstance(p.get("awayScore"), (int, float)) and isinstance(p.get("homeScore"), (int, float)):
                 play["sc"] = f"{p['awayScore']:g}–{p['homeScore']:g}"
             if kind == "spread":
-                play.update({"w": "nc", "k": p.get("team"), "sp": p["line"], "mo": None, "m": None, "mp": None, "x": 1,
+                play.update({"w": "nc", "k": p.get("team"), "sp": p["line"], "mo": None, "m": None, "mp": None,
                              "a": res if res in ("W", "L", "P") else None, "ap": p.get("profit") if res in ("W", "L", "P") else None})
             else:
                 play.update({"w": "nctotal" if kind == "total" else "ncprop", "tl": p["line"]})
