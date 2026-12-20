@@ -203,6 +203,10 @@ jobs:
         continue-on-error: true
         run: python scripts/grade_props.py
 
+      - name: Grade the New Claude model's picks (NBA and college basketball)
+        continue-on-error: true
+        run: python scripts/grade_newclaude.py
+
       - name: Grade storylines on finished games (live records)
         continue-on-error: true
         run: python scripts/storyline_records.py

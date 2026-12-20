@@ -1658,6 +1658,93 @@ def load_mypicks():
     return out
 
 
+NC_SPORT = {"nba": "nba", "ncaam": "ncaab", "ncaaw": "ncaaw"}
+NC_STAT = {x[0]: x[2] for x in props_lib.BASKETBALL}
+
+
+def load_newclaude():
+    """{date: doc} of the New Claude model's daily picks files (data/newclaude/,
+    docs/models/new_claude.md): a stand-alone research model for the NBA and men's /
+    women's college basketball, graded by scripts/grade_newclaude.py."""
+    out = {}
+    for path in sorted(glob.glob(os.path.join(store.REPO_ROOT, "data", "newclaude", "*.json"))):
+        try:
+            with open(path, encoding="utf-8") as f:
+                doc = json.load(f)
+            out[doc["date"]] = doc
+        except (OSError, ValueError, KeyError):
+            continue
+    return out
+
+
+def nc_label(p):
+    """What a New Claude pick bets, in a few words."""
+    line = p.get("line")
+    if p.get("kind") == "spread":
+        return f"{p.get('team')} {line:+g}"
+    if p.get("kind") == "total":
+        return f"{str(p.get('side')).title()} {line:g}"
+    return f"{p.get('player')} {str(p.get('side')).title()} {line:g} {NC_STAT.get(p.get('stat'), p.get('stat'))}"
+
+
+def newclaude_plays(nc):
+    """New Claude's picks as plays: spreads "w": "nc" (ATS only: no moneyline), totals
+    "nctotal" and player props "ncprop" (tl line, tr result, tp profit), $100 flat at
+    the price it found. They count in the New Claude tile like NBA Totals do in NBA
+    Stats."""
+    out = []
+    for date_str, doc in sorted(nc.items()):
+        for p in doc.get("picks") or []:
+            if p.get("league") not in NC_SPORT or not isinstance(p.get("line"), (int, float)):
+                continue
+            res, kind = p.get("result"), p.get("kind")
+            play = {"d": date_str, "s": NC_SPORT[p["league"]], "g": f"{p.get('away')} @ {p.get('home')}", "k": nc_label(p),
+                    "o": p.get("odds"), "cf": p.get("confidence"), "why": p.get("reason")}
+            if isinstance(p.get("awayScore"), (int, float)) and isinstance(p.get("homeScore"), (int, float)):
+                play["sc"] = f"{p['awayScore']:g}–{p['homeScore']:g}"
+            if kind == "spread":
+                play.update({"w": "nc", "k": p.get("team"), "sp": p["line"], "mo": None, "m": None, "mp": None, "x": 1,
+                             "a": res if res in ("W", "L", "P") else None, "ap": p.get("profit") if res in ("W", "L", "P") else None})
+            else:
+                play.update({"w": "nctotal" if kind == "total" else "ncprop", "tl": p["line"]})
+                if kind == "prop":
+                    play.update({"r": res, "act": p.get("actual")})
+                if res in ("W", "L", "P"):
+                    play.update({"tr": res, "tp": p.get("profit")})
+            if not res:
+                play["pd"] = 1
+            out.append(play)
+    return out
+
+
+def newclaude_day(nc, slate_date, slate_sports):
+    """The New Claude card for one date (slate payloads, `newClaude`): its picks with
+    the reason, confidence, what to recheck and sources, each tagged with the slate
+    game it is on (`gid`) when we have that game, plus the section notes and the
+    research rows. None when it didn't run that day."""
+    doc = nc.get(slate_date)
+    if not doc:
+        return None
+    from score_slate import _same_team
+    ids = {}
+    for sport, sp in (slate_sports or {}).items():
+        for g in sp.get("games") or []:
+            ids[(sport, g.get("away"), g.get("home"))] = g.get("id")
+    picks = []
+    for p in doc.get("picks") or []:
+        if p.get("league") not in NC_SPORT or not isinstance(p.get("line"), (int, float)):
+            continue
+        sport = NC_SPORT[p["league"]]
+        gid = next((i for (sp_, a, h), i in ids.items()
+                    if sp_ == sport and _same_team(a, p.get("away")) and _same_team(h, p.get("home"))), None)
+        picks.append({**{k: p.get(k) for k in ("league", "kind", "away", "home", "time", "team", "side", "player", "playerTeam", "stat",
+                                                "line", "odds", "book", "open", "confidence", "reason", "situational", "recheck",
+                                                "notes", "sources", "awayScore", "homeScore", "result", "profit", "actual")},
+                      "label": nc_label(p), "gid": gid})
+    return {"date": slate_date, "at": doc.get("generatedAt"), "sections": doc.get("sections") or {}, "picks": picks,
+            "research": doc.get("research") or []}
+
+
 def prop_log(mypicks):
     """Every prop of yours (player and team) as plays ("w": "myprop"): they count
     in your record like your over/unders (tl line, tr result, tp profit; a void
@@ -2322,6 +2409,7 @@ def slate_payload(all_docs, mypicks, slate_date, with_rosters=True):
         "back": rematch_back(slate.get("date"), slate.get("sports") or {}),
         "news": game_news(slate.get("date"), slate.get("sports") or {}),
         "research": game_research(slate.get("date"), slate.get("sports") or {}),
+        "newClaude": newclaude_day(load_newclaude(), slate.get("date"), slate.get("sports") or {}),
         "dvp": nba_dvp.for_slate(slate_date, [(g["id"], g.get("away"), g.get("home"))
                                               for g in (slate.get("sports") or {}).get("nba", {}).get("games", [])], "nba",
                                  {g["id"]: g.get("injuries") for g in (slate.get("sports") or {}).get("nba", {}).get("games", [])}),
@@ -2578,8 +2666,9 @@ def build():
         "teamPropStats": {k: [[x[0], x[1], x[2]] for x in v] for k, v in props_lib.TEAM_STATS.items()},
         "myScores": cur["myScores"],
         "scoreboard": totals,
-        "plays": sorted(tagged_plays(plays + prop_log(mypicks)), key=lambda p: p["d"]),
-        "sportLabels": {k: cfg["label"] for k, cfg in sports.SPORTS.items()},
+        "plays": sorted(tagged_plays(plays + prop_log(mypicks) + newclaude_plays(load_newclaude())), key=lambda p: p["d"]),
+        "sportLabels": {**{k: cfg["label"] for k, cfg in sports.SPORTS.items()}, "ncaaw": "NCAAW"},
+        "newClaude": cur["newClaude"],
         "bySport": {k: {"label": sports.SPORTS[k]["label"], **v} for k, v in by_sport.items()},
         "statsRules": stats_rules,
         "storyStrength": storyline_strength(all_docs),

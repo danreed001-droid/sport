@@ -2323,6 +2323,40 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   slate files keep every pick and `score_slate.py` still grades it; only the
   page's records apply the veto, and the scorecard has a note saying so.
 
+## New Claude: a stand-alone model for the NBA and college basketball
+
+(2026-12-20, the user's call: "I want this to be a new model for NBA and college ball ... no context ...
+forget everything we have done, just use these instructions", then "add New Claude as model name to page".)
+`docs/models/new_claude.md` holds the whole model: the user's own Steps 1-3 (find the day's games; NBA
+research: lines at two books with the opener, injury and rest news, team context, situational statistics for
+both teams in every game -- back-to-backs, after a win / loss, home / road -- and props; then pick 0-3 NBA and
+0-3 college bets, men's and women's combined, across spreads, totals and player props, only with a concrete
+reason the line is off, each with a confidence and anything to recheck 60-90 minutes before tip). Step 2B
+(college research) was not in what the user sent; it is Step 2 turned to college and can be replaced with
+their text. A run is a FRESH session that reads only that file and the web: it must not read the slates,
+rules, storylines, other models' picks or the user's picks, and nothing here feeds it. Sites that refuse
+automated readers (TeamRankings, Basketball-Reference, BartTorvik, KenPom, the Action Network website) are
+skipped, though the user's text names some of them.
+- Output: `data/newclaude/<date>.json` ({date, generatedAt, sections {nba, college: {games, note}}, picks
+  [{league nba|ncaam|ncaaw, kind spread|total|prop, away, home, time, team | side | player + stat, line, odds,
+  book, open, confidence, reason, situational, recheck, notes, sources}], research [one row a game]}). The
+  model never grades itself.
+- Grading: `scripts/grade_newclaude.py` (scoring run, after grade_props.py) finds each pick's game on ESPN's
+  scoreboard for its league (NBA, men's or women's college, `groups=50`; saved as `eventId`; the games need
+  not be on our slates, and women's college never is) and, once final, writes awayScore / homeScore, result
+  (W / L / P; "void" for a prop when the player didn't play), profit ($100 at the stored price, -110 when
+  none) and a prop's `actual`.
+- Page: build_site.py `newclaude_plays` adds its picks to DATA.plays -- spreads `w: "nc"` (ATS only: `x` 1,
+  no moneyline), totals `nctotal`, props `ncprop` (tl / tr / tp, like NBA Totals and your props), sport nba /
+  ncaab / `ncaaw` (label NCAAW, in `ORDER`) -- so "New Claude" (`WHO`, color `--nc`) has a Scorecard tile,
+  chart lines, pick-log rows (confidence chip `ncCf`, the reason as "why") and a Slate results row, and is in
+  the Models filter (`isTotW` / `isPropW` in site/index.html now cover every totals / prop play type).
+  `newclaude_day` -> `newClaude` in slate payloads (SLATE_KEYS): the "New Claude" box above the league
+  sections (`ncHtml`, `#newclaude`, jump chip): each pick with line, price, book, confidence, reason,
+  situational line, the recheck warning until graded, sources and its result; then a folded table of every
+  game it researched. A pick on a slate game (`gid`) also shows as a badge with the other models (`ncBadge`).
+- It is not an input to anything else: not in the mix donut, lean meter, agreement table or sides line.
+
 ## The user's own picks come from the pick sheet, not from Claude
 
 The GitHub Pages pick sheet (`site/index.html`, built by `scripts/build_site.py`,
