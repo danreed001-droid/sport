@@ -2,7 +2,7 @@
   "date": "2026-12-20",
   "weekday": "Sunday",
   "sport": "nba",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-20T16:24:29.327841Z",
   "auditChanges": [
     "NBA WAS@BKN: Second Opinion tally 1-2 -> 0-3 (Davis questionable voids WAS Form; Tre Johnson DTD makes Injuries x2 for BKN); market text corrected; still pass",
@@ -242,12 +242,7 @@
         }
       ],
       "time": "3:00 PM ET",
-      "totalsLine": 223.5,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "totalsLine": 223.5
     },
     {
       "altCategoryTally": "4-1",
@@ -542,22 +537,7 @@
       "statsCover": false,
       "statsSpreadReturn": -100.0,
       "totalsCorrect": false,
-      "totalsReturn": -100.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickCover",
-        "pickReturn",
-        "pickSpreadReturn",
-        "statsCorrect",
-        "statsCover",
-        "statsReturn",
-        "statsSpreadReturn",
-        "totalsCorrect",
-        "totalsReturn"
-      ]
+      "totalsReturn": -100.0
     },
     {
       "altCategoryTally": "0-0",
@@ -989,20 +969,7 @@
       "statsCorrect": true,
       "statsReturn": 160.0,
       "statsCover": true,
-      "statsSpreadReturn": 88.5,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickCover",
-        "pickReturn",
-        "pickSpreadReturn",
-        "statsCorrect",
-        "statsCover",
-        "statsReturn",
-        "statsSpreadReturn"
-      ]
+      "statsSpreadReturn": 88.5
     },
     {
       "altCategoryTally": "0-4",
@@ -1217,16 +1184,7 @@
         }
       ],
       "time": "6:00 PM ET",
-      "totalsLine": 236.5,
-      "final": true,
-      "gradedFields": [
-        "altCorrect",
-        "altCover",
-        "altReturn",
-        "altSpreadReturn",
-        "awayScore",
-        "homeScore"
-      ]
+      "totalsLine": 236.5
     },
     {
       "altCategoryTally": "2-2",
@@ -1424,14 +1382,7 @@
       },
       "statsSpread": -14.5,
       "time": "6:00 PM ET",
-      "totalsLine": 233.5,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "pickCover",
-        "pickSpreadReturn"
-      ]
+      "totalsLine": 233.5
     },
     {
       "altCategoryTally": "1-2",
@@ -1903,12 +1854,7 @@
         }
       ],
       "time": "7:00 PM ET",
-      "totalsLine": 229.5,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "totalsLine": 229.5
     },
     {
       "altCategoryTally": "2-1",
@@ -2128,14 +2074,7 @@
         }
       ],
       "time": "7:00 PM ET",
-      "totalsLine": 225.5,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "pickCover",
-        "pickSpreadReturn"
-      ]
+      "totalsLine": 225.5
     },
     {
       "altCategoryTally": "1-4",
@@ -2445,12 +2384,7 @@
         }
       ],
       "time": "8:00 PM ET",
-      "totalsLine": 213.5,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "totalsLine": 213.5
     },
     {
       "altCategoryTally": "0-0",
@@ -2890,16 +2824,7 @@
       },
       "statsSpread": 8.5,
       "time": "8:00 PM ET",
-      "totalsLine": 234.5,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickCover",
-        "pickReturn",
-        "pickSpreadReturn"
-      ]
+      "totalsLine": 234.5
     },
     {
       "altCategoryTally": "0-0",
@@ -2925,11 +2850,11 @@
       "awayMoneyline": -202,
       "awayNetRtg": -0.1,
       "awayPDpg": -0.15,
-      "awayScore": null,
+      "awayScore": 132.0,
       "awaySpread": -5.5,
       "awaySpreadOdds": -105,
       "confidence": "lean",
-      "correct": null,
+      "correct": true,
       "gameTotal": 226.5,
       "gameTotalOverOdds": -106,
       "gameTotalUnderOdds": -114,
@@ -2937,7 +2862,7 @@
       "homeMoneyline": 168,
       "homeNetRtg": -6.9,
       "homePDpg": -6.77,
-      "homeScore": null,
+      "homeScore": 124.0,
       "homeSpread": 5.5,
       "homeSpreadOdds": -116,
       "injuries": {
@@ -2994,9 +2919,9 @@
       },
       "netRtgGap": 44.83,
       "pick": "Indiana Pacers",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": true,
+      "pickReturn": 49.5,
+      "pickSpreadReturn": 95.24,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -3118,7 +3043,12 @@
       ],
       "statsSpread": 5.5,
       "time": "10:00 PM ET",
-      "totalsLine": 225.5
+      "totalsLine": 225.5,
+      "statsCorrect": true,
+      "statsReturn": 52.63,
+      "statsCover": true,
+      "statsSpreadReturn": 97.09
     }
-  ]
+  ],
+  "scoredAt": "2026-12-21T06:01:23.796774+00:00"
 }
