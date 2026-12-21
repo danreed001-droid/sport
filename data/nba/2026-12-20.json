@@ -1007,8 +1007,8 @@
     {
       "altCategoryTally": "0-4",
       "altConfidence": "lean",
-      "altCorrect": null,
-      "altCover": null,
+      "altCorrect": true,
+      "altCover": false,
       "altPick": "Cleveland Cavaliers",
       "altReasons": [
         "Scoring margin: Cleveland's PD/g (-2.54) is better than Utah's (-6.69) -- favors Cleveland Cavaliers",
@@ -1021,14 +1021,14 @@
         "Market: 63% of bets are on Cleveland, but the line moved from -8.5 to -7.5 toward Utah, the opposite of the reverse-line-movement pattern -- neutral",
         "Matchup splits: no specific unit-vs-unit mismatch identified -- neutral"
       ],
-      "altReturn": null,
-      "altSpreadReturn": null,
+      "altReturn": 34.97,
+      "altSpreadReturn": -100.0,
       "auditNote": "Injury check: ESPN also lists Utah's Josh Green (19.9 mpg) out, so Utah is missing 2 rotation players and Injuries counts x2 for Cleveland; tally 0-3 -> 0-4, Second Opinion pass -> lean Cleveland.",
       "away": "Utah Jazz",
       "awayMoneyline": 233,
       "awayNetRtg": -6.7,
       "awayPDpg": -6.69,
-      "awayScore": null,
+      "awayScore": 115.0,
       "awaySpread": 7.5,
       "awaySpreadOdds": -114,
       "confidence": "skip",
@@ -1040,7 +1040,7 @@
       "homeMoneyline": -286,
       "homeNetRtg": -2.6,
       "homePDpg": -2.54,
-      "homeScore": null,
+      "homeScore": 119.0,
       "homeSpread": -7.5,
       "homeSpreadOdds": -106,
       "injuries": {
@@ -1212,11 +1212,21 @@
           "pct": 53.7,
           "leans": "Utah Jazz",
           "leanPct": 53.7,
-          "against": false
+          "against": false,
+          "result": "hit"
         }
       ],
       "time": "6:00 PM ET",
-      "totalsLine": 236.5
+      "totalsLine": 236.5,
+      "final": true,
+      "gradedFields": [
+        "altCorrect",
+        "altCover",
+        "altReturn",
+        "altSpreadReturn",
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "2-2",
@@ -1242,7 +1252,7 @@
       "awayMoneyline": 480,
       "awayNetRtg": -11.5,
       "awayPDpg": -11.35,
-      "awayScore": null,
+      "awayScore": 107.0,
       "awaySpread": 13.5,
       "awaySpreadOdds": -105,
       "confidence": "solid",
@@ -1254,7 +1264,7 @@
       "homeMoneyline": -660,
       "homeNetRtg": 2.4,
       "homePDpg": 2.48,
-      "homeScore": null,
+      "homeScore": 119.0,
       "homeSpread": -13.5,
       "homeSpreadOdds": -115,
       "injuries": {
@@ -1306,9 +1316,9 @@
       },
       "netRtgGap": 68.97,
       "pick": "Miami Heat",
-      "pickCover": null,
+      "pickCover": false,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -1414,7 +1424,14 @@
       },
       "statsSpread": -14.5,
       "time": "6:00 PM ET",
-      "totalsLine": 233.5
+      "totalsLine": 233.5,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "1-2",
