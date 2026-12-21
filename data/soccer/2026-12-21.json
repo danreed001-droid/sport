@@ -2,13 +2,13 @@
   "date": "2026-12-21",
   "weekday": "Monday",
   "sport": "soccer",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-21T13:00:00Z",
   "games": [
     {
       "altCategoryTally": "Home 0 - Draw 0 - Away 4",
       "altConfidence": "lean",
-      "altCorrect": null,
+      "altCorrect": true,
       "altPick": "Aston Villa",
       "altReasons": [
         "Scoring margin: favors Aston Villa (blended GD/g +0.23 vs Chelsea's +0.18 - Villa's current-season +4/15 and last season's +7/38 both outpace Chelsea's +3/15 and +6/38)",
@@ -16,7 +16,7 @@
         "Form: favors Aston Villa (unbeaten in last 5 all-competitions, 2W-3D including a 6-0 win over Coventry, vs Chelsea's 2W-1D-2L with losses conceding 4 and 3 goals to Leeds and Forest)",
         "Matchup splits: favors Aston Villa (Villa have won 3 of their last 4 Premier League visits to Stamford Bridge, most recently winning 1-2 there in December 2025)"
       ],
-      "altReturn": null,
+      "altReturn": 240.0,
       "attackGap": 0.3,
       "away": "Aston Villa",
       "awayDrawRate": 0.467,
@@ -24,7 +24,7 @@
       "awayGK": "Zion Suzuki",
       "awayKeeperSavePct": 68.3,
       "awayMoneyline": 240,
-      "awayScore": null,
+      "awayScore": 2.0,
       "awayStriker": "Nicolas Jackson",
       "awayXGpg": 0.1,
       "competition": "Premier League",
@@ -37,7 +37,7 @@
       "homeGK": "Emiliano Martinez",
       "homeKeeperSavePct": 68.2,
       "homeMoneyline": 113,
-      "homeScore": null,
+      "homeScore": 0.0,
       "homeStriker": "Joao Pedro",
       "homeXGpg": -0.2,
       "pick": null,
@@ -112,7 +112,7 @@
       "awayGK": "Alvaro Valles",
       "awayKeeperSavePct": 75.4,
       "awayMoneyline": 275,
-      "awayScore": null,
+      "awayScore": 1.0,
       "awayStriker": "Cucho Hernandez",
       "awayXGpg": 0,
       "competition": "La Liga",
@@ -125,7 +125,7 @@
       "homeGK": "Unai Simon",
       "homeKeeperSavePct": 73,
       "homeMoneyline": -111,
-      "homeScore": null,
+      "homeScore": 2.0,
       "homeStriker": "Inaki Williams",
       "homeXGpg": 0.6,
       "pick": null,
@@ -181,5 +181,6 @@
         "checked": "2026-12-21T19:05:50+00:00"
       }
     }
-  ]
+  ],
+  "scoredAt": "2026-12-21T22:52:21.476426+00:00"
 }
