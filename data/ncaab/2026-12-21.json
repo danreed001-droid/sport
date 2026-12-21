@@ -32,7 +32,7 @@
       "awayMoneyline": 60000,
       "awayPDpg": -10,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 69.0,
       "awaySpread": 41.5,
       "awaySpreadOdds": -116,
       "confidence": "solid",
@@ -44,7 +44,7 @@
       "homeMoneyline": -58824,
       "homePDpg": 26.7,
       "homeRank": 19,
-      "homeScore": null,
+      "homeScore": 97.0,
       "homeSpread": -41.5,
       "homeSpreadOdds": -104,
       "lineMove": {
@@ -71,9 +71,9 @@
       },
       "offGap": 82.41,
       "pick": "Miami Hurricanes",
-      "pickCover": null,
+      "pickCover": false,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "statLines": [
@@ -81,7 +81,14 @@
         "AdjOE 92.3 (13.2th pct, rank 317/365) vs 121.5 (95.6th pct, rank 17/365) \u2014 gap 82.4",
         "Miami missing Marcus Allen (out for season, illness), Laboy, Malovec, Maddox (all out, undisclosed)"
       ],
-      "time": "1:00 PM ET"
+      "time": "1:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "2-1",
@@ -488,24 +495,24 @@
       "lineMove": {
         "spread": [
           -47.5,
-          -46.5
+          -47.5
         ],
         "total": [
           147.5,
           147.5
         ],
         "ml": {},
-        "checked": "2026-12-21T18:19:10+00:00"
+        "checked": "2026-12-21T20:05:42+00:00"
       },
       "liveLine": {
-        "awaySpread": 46.5,
-        "homeSpread": -46.5,
-        "awaySpreadOdds": -108,
-        "homeSpreadOdds": -112,
+        "awaySpread": 47.5,
+        "homeSpread": -47.5,
+        "awaySpreadOdds": -114,
+        "homeSpreadOdds": -106,
         "total": 147.5,
         "overOdds": -111,
         "underOdds": -109,
-        "at": "2026-12-21T18:19:10+00:00"
+        "at": "2026-12-21T20:05:42+00:00"
       },
       "offGap": 99.18,
       "pick": "Florida Gators",
