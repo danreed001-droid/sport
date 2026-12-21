@@ -2161,7 +2161,7 @@
       "awayMoneyline": 241,
       "awayNetRtg": 4.1,
       "awayPDpg": 4,
-      "awayScore": null,
+      "awayScore": 115.0,
       "awaySpread": 8.5,
       "awaySpreadOdds": -115,
       "confidence": "skip",
@@ -2173,7 +2173,7 @@
       "homeMoneyline": -296,
       "homeNetRtg": 9.9,
       "homePDpg": 9.54,
-      "homeScore": null,
+      "homeScore": 118.0,
       "homeSpread": -8.5,
       "homeSpreadOdds": -105,
       "injuries": {
@@ -2425,7 +2425,8 @@
           "pct": 52.9,
           "leans": "Detroit Pistons",
           "leanPct": 52.9,
-          "against": false
+          "against": false,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -2439,11 +2440,17 @@
           "pct": 53.2,
           "leans": "Detroit Pistons",
           "leanPct": 53.2,
-          "against": false
+          "against": false,
+          "result": "hit"
         }
       ],
       "time": "8:00 PM ET",
-      "totalsLine": 213.5
+      "totalsLine": 213.5,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "0-0",
@@ -2469,11 +2476,11 @@
       "awayMoneyline": -188,
       "awayNetRtg": -0.6,
       "awayPDpg": -0.56,
-      "awayScore": null,
+      "awayScore": 116.0,
       "awaySpread": -4.5,
       "awaySpreadOdds": -113,
       "confidence": "solid",
-      "correct": null,
+      "correct": true,
       "gameTotal": 234.5,
       "gameTotalOverOdds": -107,
       "gameTotalUnderOdds": -113,
@@ -2481,7 +2488,7 @@
       "homeMoneyline": 157,
       "homeNetRtg": -10.6,
       "homePDpg": -10.48,
-      "homeScore": null,
+      "homeScore": 101.0,
       "homeSpread": 4.5,
       "homeSpreadOdds": -107,
       "injuries": {
@@ -2540,9 +2547,9 @@
       },
       "netRtgGap": 41.38,
       "pick": "Golden State Warriors",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": true,
+      "pickReturn": 53.19,
+      "pickSpreadReturn": 88.5,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -2883,7 +2890,16 @@
       },
       "statsSpread": 8.5,
       "time": "8:00 PM ET",
-      "totalsLine": 234.5
+      "totalsLine": 234.5,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickCover",
+        "pickReturn",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "0-0",
