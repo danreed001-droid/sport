@@ -2,7 +2,7 @@
   "date": "2026-12-20",
   "weekday": "Sunday",
   "sport": "ncaab",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-20T16:24:29.327841Z",
   "auditChanges": [
     "NCAAB HOU@FSU: Barnes questionable not doubtful, FSU lost (not escaped) vs Texas A&M; tally 5-3 pass unchanged",
@@ -124,12 +124,7 @@
           "result": "hit"
         }
       ],
-      "time": "1:00 PM ET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "time": "1:00 PM ET"
     },
     {
       "altCategoryTally": "3-4",
@@ -224,12 +219,7 @@
         "Def eff rank 31 vs 15 of 365 (92.0 vs 89.6 pts/100)",
         "UConn missing Nik Khamenia (out) and Solo Ball (out, hamstring), Na'jai Hines questionable (ankle); Virginia's Chance Mallory (PG) limited after an ankle injury, Thijs De Ridder playing through a hand injury"
       ],
-      "time": "3:00 PM ET",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "time": "3:00 PM ET"
     },
     {
       "altCategoryTally": "0-5",
@@ -314,18 +304,7 @@
         "Def eff rank 299 vs 38 of 365 (111.9 vs 93.0 pts/100, no def-veto)",
         "Nebraska missing Jacob Lanier (minor bench role, 5.0 ppg); FDU reports no injuries. Moneyline not findable for this line (-33.5) at any book checked."
       ],
-      "time": "4:00 PM ET",
-      "final": true,
-      "gradedFields": [
-        "altCorrect",
-        "altCover",
-        "altSpreadReturn",
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickCover",
-        "pickSpreadReturn"
-      ]
+      "time": "4:00 PM ET"
     },
     {
       "altCategoryTally": "1-6",
@@ -428,16 +407,7 @@
           "result": "miss"
         }
       ],
-      "time": "4:00 PM ET",
-      "final": true,
-      "gradedFields": [
-        "altCover",
-        "altSpreadReturn",
-        "awayScore",
-        "homeScore",
-        "pickCover",
-        "pickSpreadReturn"
-      ]
+      "time": "4:00 PM ET"
     },
     {
       "altCategoryTally": "2-3",
@@ -467,7 +437,7 @@
       "awayOffEffRank": 1,
       "awayPDpg": 35.8,
       "awayRank": 1,
-      "awayScore": null,
+      "awayScore": 103.0,
       "awaySpread": -19.5,
       "awaySpreadOdds": -115,
       "confidence": "skip",
@@ -483,7 +453,7 @@
       "homeOffEffRank": 56,
       "homePDpg": 12,
       "homeRank": null,
-      "homeScore": null,
+      "homeScore": 91.0,
       "homeSpread": 19.5,
       "homeSpreadOdds": -105,
       "lineMove": {
@@ -547,7 +517,8 @@
           "leans": "Missouri Tigers",
           "leanPct": 52.1,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "hit"
         },
         {
           "weight": 0.5,
@@ -562,10 +533,12 @@
           "leans": "Illinois Fighting Illini",
           "leanPct": 54.5,
           "against": true,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "hit"
         }
       ],
       "time": "7:30 PM ET"
     }
-  ]
+  ],
+  "scoredAt": "2026-12-21T03:13:58.768593+00:00"
 }
