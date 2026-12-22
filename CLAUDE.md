@@ -2005,6 +2005,17 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   19-21, 2nd+ straight road game 31-14, first home game back 14-10; star newly out vs anyone, first home game back 80-99.
   F .500+ on a back-to-back after a win at full strength (250-162): T's first road game 51-32 (2026-27 5-0), first home game
   back 55-36, the rest 60-61%. About 45 cells on 20-100 games; it doesn't sharpen any of them. Nothing added.
+  Home underdogs missing 3+ starters (2026-12-21, the user's ask during Trail Blazers @ Nets: Brooklyn a 9.5-point home
+  underdog on a back-to-back without Sharpe, Brown and Murphy, leading by 20 after three quarters on 15-of-29 threes;
+  scratchpad starters3/t.py; 13,628 team-games, 2018-19 and 2021-22 to 2026-12-20, both teams 8+ games, neutral sites out,
+  closing spreads; regular starter = started 5+ of the team's last 10 games, missing = no minutes tonight, box score;
+  records for that team). Home underdog missing 0 / 1 / 2 / 3+: 516-528, 516-489, 188-211, 67-80 (45.6%, p=0.28; won
+  outright 28.6% vs 33.6% for every home underdog; 10+ cover 24.5%, 10+ miss 22.4%); seasons 4-6, 12-16, 16-14, 6-11,
+  17-16, 8-16, 2026-27 4-1. Road underdog missing 3+ 128-126, home favorite 40-39, road favorite 18-23. Inside the 147
+  games: a 10+ underdog 16-32 (p=0.02), 5-9.5 30-31, 1-4.5 21-17; team under .400 29-48, .400+ 38-32; on a back-to-back
+  17-26; vs a .600+ team 19-32; all three newly out 17-19; about 25 cuts, 2 at p<0.05 vs ~1.3 by luck. Missing 3+ of the
+  LAST game's starting five: 22-24 (on a back-to-back 9-10). The same lean as the Gutted home underdog storyline (3+ of the
+  top 5 scorers out, fade), weaker when counted by starters. Nothing added.
   Underdogs that cover by 10+ after losing a major player or on a losing streak (2026-12-19, the user's ask: "neural
   network or the best way ... combine potential ways the favorite might have underestimated them ... all the data we have";
   scratchpad dog10/part1.py, model.py). The set: an underdog of 1+ that just lost a top-3 scorer at 15+ ppg (out, 0-2 games
