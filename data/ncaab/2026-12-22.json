@@ -36,7 +36,7 @@
       "awayMoneyline": 4200,
       "awayPDpg": -6.4,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 50.0,
       "awaySpread": 29.5,
       "awaySpreadOdds": -113,
       "confidence": "solid",
@@ -48,7 +48,7 @@
       "homeMoneyline": -10000,
       "homePDpg": 25.8,
       "homeRank": 10,
-      "homeScore": null,
+      "homeScore": 82.0,
       "homeSpread": -29.5,
       "homeSpreadOdds": -107,
       "lineMove": {
@@ -86,9 +86,9 @@
       },
       "offGap": 75,
       "pick": "UCLA Bruins",
-      "pickCover": null,
+      "pickCover": true,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": 93.46,
       "skipReason": null,
       "skipped": false,
       "statLines": [
@@ -110,7 +110,8 @@
           "says": "back",
           "team": "UC Riverside Highlanders",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         },
         {
           "against": false,
@@ -125,10 +126,18 @@
           "says": "back",
           "team": "UC Riverside Highlanders",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         }
       ],
-      "time": "4:00 PM ET"
+      "time": "4:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "0-5",
@@ -264,8 +273,8 @@
       "confidence": "solid",
       "correct": null,
       "gameTotal": 137.5,
-      "gameTotalOverOdds": -111,
-      "gameTotalUnderOdds": -109,
+      "gameTotalOverOdds": -105,
+      "gameTotalUnderOdds": -115,
       "home": "LSU Tigers",
       "homeMoneyline": -10000,
       "homePDpg": 21.5,
@@ -366,8 +375,8 @@
       "confidence": "solid",
       "correct": null,
       "gameTotal": 145.5,
-      "gameTotalOverOdds": -112,
-      "gameTotalUnderOdds": -108,
+      "gameTotalOverOdds": -106,
+      "gameTotalUnderOdds": -114,
       "home": "Michigan State Spartans",
       "homeMoneyline": -7194,
       "homePDpg": 15,
@@ -378,7 +387,7 @@
       "lineMove": {
         "spread": [
           -27.5,
-          -27.5
+          -28.5
         ],
         "total": [
           148.5,
@@ -394,18 +403,18 @@
             3200.0
           ]
         },
-        "checked": "2026-12-22T19:45:35+00:00"
+        "checked": "2026-12-22T23:03:23+00:00"
       },
       "liveLine": {
-        "awaySpread": 27.5,
-        "homeSpread": -27.5,
-        "awaySpreadOdds": -111,
-        "homeSpreadOdds": -109,
+        "awaySpread": 28.5,
+        "homeSpread": -28.5,
+        "awaySpreadOdds": -109,
+        "homeSpreadOdds": -111,
         "awayMoneyline": 3200,
         "total": 145.5,
-        "overOdds": -109,
-        "underOdds": -111,
-        "at": "2026-12-22T22:05:03+00:00"
+        "overOdds": -110,
+        "underOdds": -110,
+        "at": "2026-12-22T23:03:23+00:00"
       },
       "offGap": 37.1,
       "pick": "Michigan State Spartans",
