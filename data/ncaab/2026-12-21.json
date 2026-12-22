@@ -205,7 +205,7 @@
       "awayMoneyline": 29500,
       "awayPDpg": -14.2,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 62.0,
       "awaySpread": 32.5,
       "awaySpreadOdds": -113,
       "confidence": "solid",
@@ -217,7 +217,7 @@
       "homeMoneyline": -29412,
       "homePDpg": 28.7,
       "homeRank": 8,
-      "homeScore": null,
+      "homeScore": 93.0,
       "homeSpread": -32.5,
       "homeSpreadOdds": -107,
       "lineMove": {
@@ -244,9 +244,9 @@
       },
       "offGap": 52.75,
       "pick": "Vanderbilt Commodores",
-      "pickCover": null,
+      "pickCover": false,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "statLines": [
@@ -254,7 +254,14 @@
         "AdjOE 106.0 (43.1th pct, rank 208/365) vs 121.6 (95.9th pct, rank 16/365) \u2014 gap 52.8",
         "Vanderbilt missing George Kimble (out for season, knee); Frankie Collins (knee) a game-time decision"
       ],
-      "time": "5:00 PM ET"
+      "time": "5:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "3-0",
@@ -745,9 +752,9 @@
       "awaySpreadOdds": -109,
       "confidence": null,
       "correct": null,
-      "gameTotal": 152.5,
-      "gameTotalOverOdds": -110,
-      "gameTotalUnderOdds": -110,
+      "gameTotal": 151.5,
+      "gameTotalOverOdds": -109,
+      "gameTotalUnderOdds": -111,
       "home": "Arizona Wildcats",
       "homeMoneyline": -10000,
       "homePDpg": 14.4,
@@ -756,37 +763,37 @@
       "homeSpread": -26.5,
       "homeSpreadOdds": -110,
       "lineMove": {
-        "checked": "2026-12-21T15:32:40+00:00",
-        "ml": {
-          "away": [
-            3500.0,
-            2600.0
-          ],
-          "home": [
-            -10000.0,
-            -7300.0
-          ]
-        },
         "spread": [
           -28.5,
           -25.5
         ],
         "total": [
           150.5,
-          152.5
-        ]
+          151.5
+        ],
+        "ml": {
+          "home": [
+            -10000.0,
+            -7300.0
+          ],
+          "away": [
+            3500.0,
+            2600.0
+          ]
+        },
+        "checked": "2026-12-22T00:44:01+00:00"
       },
       "liveLine": {
         "awaySpread": 25.5,
         "homeSpread": -25.5,
-        "awaySpreadOdds": -116,
-        "homeSpreadOdds": -104,
+        "awaySpreadOdds": -109,
+        "homeSpreadOdds": -111,
         "awayMoneyline": 2600,
         "homeMoneyline": -7300,
-        "total": 152.5,
-        "overOdds": -110,
-        "underOdds": -110,
-        "at": "2026-12-21T23:48:21+00:00"
+        "total": 151.5,
+        "overOdds": -109,
+        "underOdds": -111,
+        "at": "2026-12-22T00:44:01+00:00"
       },
       "offGap": 25.83,
       "pick": null,
