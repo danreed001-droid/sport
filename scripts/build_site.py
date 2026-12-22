@@ -2041,43 +2041,119 @@ def _sched_game(sport, date_str, team, opp):
 # Played / missed strip for the players on a game's injury report (2026-12-22, the user's ask:
 # "for players missing or out, can we add a trend showing games they played or missed", "sparkline",
 # "a creative way so I know how long someone has been missing visually"). Display only.
-OUT_TREND_SPORTS = ("nba", "nfl")
-OUT_TREND_MAX = 8      # players a team
+OUT_TREND_SPORTS = ("nba", "nfl", "soccer")
+OUT_TREND_MAX = 8      # listed players a team
+NFL_START_SLOTS = (("QB", 1), ("RB", 1), ("WR", 2), ("TE", 1))
+
+
+def _nfl_usage(p):
+    """How much of the offense ran through a player in one game: pass attempts (QB), carries (RB),
+    targets, else catches (WR / TE)."""
+    g = lambda i: (p[i] or 0) if len(p) > i else 0   # noqa: E731
+    return {"QB": g(4), "RB": g(8) + g(11)}.get(p[2], g(14) or g(11))
+
+
+_SNAPS = {}
+
+
+def _plain_name(name):
+    words = [w.strip(".,'") for w in (name or "").lower().replace("-", " ").replace("'", "").replace(".", "").split()]
+    return " ".join(w for w in words if w and w not in _NAME_SUFFIX)
+
+
+def _nfl_snaps(team, date_str):
+    """{plain name: [position, offense snaps, offense %, defense snaps, defense %, special-teams
+    snaps]} for a team's game on date_str (+/- a day) from data/raw/nfl_snaps.json
+    (archive_nfl_snaps.py), or None when that game's snap sheet isn't saved."""
+    from datetime import date as _date, timedelta as _td
+    if not _SNAPS:
+        _SNAPS["by"] = {}
+        try:
+            with open(os.path.join(store.REPO_ROOT, "data", "raw", "nfl_snaps.json"), encoding="utf-8") as f:
+                for key, rows in (json.load(f).get("games") or {}).items():
+                    d, _sep, tm = key.partition("|")
+                    _SNAPS["by"].setdefault(tm, {})[d] = {_plain_name(n): r for n, r in rows.items()}
+        except (OSError, ValueError):
+            pass
+    by = _SNAPS["by"].get(team) or {}
+    if date_str in by:
+        return by[date_str]
+    try:
+        d0 = _date.fromisoformat(date_str)
+    except (TypeError, ValueError):
+        return None
+    for k in (-1, 1):
+        d = (d0 + _td(days=k)).isoformat()
+        if d in by:
+            return by[d]
+    return None
+
+
+_LINEUPS = {}
+
+
+def _soccer_squad(eid, team):
+    """{athlete id: [id, name, position, started, minutes]} (shaped like an NBA box row) for a club's
+    squad in one match from data/raw/soccer_lineups.json (archive_soccer_lineups.py; minutes 0 = on
+    the bench, not used), or None when that match's lineup isn't saved."""
+    if not _LINEUPS:
+        _LINEUPS.update({"names": {}, "games": {}})
+        try:
+            with open(os.path.join(store.REPO_ROOT, "data", "raw", "soccer_lineups.json"), encoding="utf-8") as f:
+                _LINEUPS.update(json.load(f))
+        except (OSError, ValueError):
+            pass
+    rows = (_LINEUPS["games"].get(str(eid)) or {}).get(team)
+    if not rows:
+        return None
+    nm = _LINEUPS["names"]
+    return {str(r[0]): [str(r[0]), (nm.get(str(r[0])) or [""])[0], (nm.get(str(r[0])) or ["", ""])[1], r[2], r[1]] for r in rows}
+
+
+def _soccer_line(pos):
+    """0 keeper, 1 defender, 2 midfielder, 3 forward, from ESPN's position abbreviation."""
+    p = (pos or "").upper().split("-")[0]
+    if p == "G":
+        return 0
+    if p in ("CD", "CB", "LB", "RB", "LWB", "RWB", "SW", "D"):
+        return 1
+    return 2 if "M" in p else 3
 
 
 def out_trend(sport, date_str, g, fa, fh, final):
     """{"away"/"home": {"games": [[date, opponent, home flag, team margin, cover margin or None]],
-    "players": [{"id", "n", "pos", "st", "v": [...], "p": [...], "now"}]}} for the players ESPN's
-    injury report lists on this game (`injuries`, kept as it stood before the start): the team's
-    finished games this season before this one, oldest first, and for each player one value a game --
-    NBA minutes (0 = didn't play; "p" = his points), NFL yards (passing + rushing + receiving; None =
-    not in the box score), -1 = no box score saved. "now" = the same for this game once it's final.
-    fa / fh = ESPN names. NFL lists only players who show up in a saved box score this season (its
-    box scores hold players with a stat, so linemen and defenders can't be told apart from absent)."""
+    "players": [...], "starters": [...], "actual": bool}} (NBA, NFL): the team's finished games this
+    season before this one, oldest first, and one entry a player -- {"id", "n", "pos", "st", "v", "p",
+    "s" / "pc", "now"} with one value a game in "v":
+      NBA minutes (0 = didn't play); "p" = his points, "s" = 1 when he started;
+      NFL snaps on offense + defense (special teams when that's all he played; None = didn't play);
+      "pc" = his share of his unit's snaps (%), "p" = his passing + rushing + receiving yards. From
+      the saved snap sheets (_nfl_snaps); a game without one: -2 = in the box score (played, snaps
+      not known), None = a player the box scores do list who isn't in this one, else -1;
+      soccer minutes (0 = on the bench, not used; None = not in the squad), "s" = 1 when he started,
+      from the saved lineups (_soccer_squad); no cover margins (no spread);
+      -1 = not known (no box score / snap sheet / lineup saved).
+    "now" = the same for this game once it's final.
+    "players" = the game's injury report (`injuries`, as it stood before the start; "st" = status).
+    "starters" = the possible starters (the user's follow-up the same day): NBA the five with the most
+    starts in the team's last 10 games (then last game's starters, then minutes) who played one of its
+    last 5 and aren't listed out; NFL QB1, RB1, WR1-2, TE1 by usage over the team's last 4 games,
+    played one of its last 2, not listed out. Once the game is final and its box score is saved they
+    are the players who did start (NBA) / led each position that day (NFL), "actual" true.
+    Soccer has no injury report: "players" = the club's regular starters (started half of its last
+    10 matches with a lineup, 3+) who weren't in the squad for its last match, "st" "not in the last
+    squad"; "starters" = the eleven with the most starts in its last 5 matches who were in the last
+    squad (then last match's starters, then minutes), keeper to forwards; final: who started.
+    fa / fh = ESPN names."""
     if sport not in OUT_TREND_SPORTS:
         return None
     inj = g.get("injuries") or {}
-    if not (inj.get("away") or inj.get("home")):
-        return None
-    box, names = _box(sport), _team_names(sport)
-
-    def val(rows, pid):
-        if rows is None:
-            return -1, None
-        p = rows.get(pid)
-        if sport == "nba":
-            if p is None or not (p[4] or 0):
-                return 0, None
-            return round(p[4]), round(p[5] or 0)
-        if p is None:
-            return None, None
-        return round(sum((p[i] or 0) for i in (5, 9, 12) if len(p) > i)), None
-
+    NB, SC = sport == "nba", sport == "soccer"
+    box, names = ({} if SC else _box(sport)), ({} if SC else _team_names(sport))
+    MIN = NB or SC      # minutes with a started flag
     out = {}
     for side, T, O in (("away", fa, fh), ("home", fh, fa)):
         listed = {str(k): str(v).lower() for k, v in (inj.get(side) or {}).items()}
-        if not listed:
-            continue
         ton = _sched_game(sport, date_str, T, O)
         teid = str(ton[4]) if ton else None
         tg = [(d, r) for d, r in _team_games(sport).get(T) or []
@@ -2086,35 +2162,135 @@ def out_trend(sport, date_str, g, fa, fh, final):
             tg = [(d, r) for d, r in tg if d < date_str]
         if not tg:
             continue
-        games, rowsets = [], []
+        games, rowsets, snapsets = [], [], []
         for d, r in tg:
             home = r[1] == T
             mg = (r[6] - r[5]) if home else (r[5] - r[6])
             hsp = _closing(sport, r[4])[0]
             cov = None if hsp is None else round(mg + (hsp if home else -hsp), 1)
             games.append([d, r[0] if home else r[1], 1 if home else 0, mg, cov])
-            rowsets.append(_box_players(sport, box.get(str(r[4])), T))
-        trow = _box_players(sport, box.get(teid), T) if (final and teid) else None
+            rowsets.append(_soccer_squad(r[4], T) if SC else _box_players(sport, box.get(str(r[4])), T))
+            snapsets.append(None if MIN else _nfl_snaps(T, d))
+        trow = (_soccer_squad(teid, T) if SC else _box_players(sport, box.get(teid), T)) if (final and teid) else None
+        tsnap = None if MIN or not final else _nfl_snaps(T, date_str)
+        known = [rows for rows in rowsets if rows is not None]
+        if SC:
+            if not known:
+                continue
+            starts = {}
+            for rows in known[-10:]:
+                for pid, p in rows.items():
+                    if p[3]:
+                        starts[pid] = starts.get(pid, 0) + 1
+            need = max(3, (min(10, len(known)) + 1) // 2)
+            listed = {pid: "not in the last squad" for pid, n in starts.items() if n >= need and pid not in known[-1]}
+
+        def val(rows, snaps, pid, key, skill):
+            """(value, points / yards, started flag / snap %) for one game."""
+            p = rows.get(pid) if rows else None
+            if NB:
+                if rows is None:
+                    return -1, None, 0
+                if p is None or not (p[4] or 0):
+                    return 0, None, 0
+                return round(p[4]), round(p[5] or 0), 1 if p[3] else 0
+            if SC:
+                if rows is None:
+                    return -1, None, 0
+                if p is None:
+                    return None, None, 0
+                return int(p[4] or 0), None, 1 if p[3] else 0
+            yds = round(sum((p[i] or 0) for i in (5, 9, 12) if len(p) > i)) if p else None
+            if snaps is not None:
+                sn = snaps.get(key)
+                if sn and (sn[1] + sn[3] + sn[5]) > 0:
+                    return (sn[1] + sn[3]) or sn[5], yds, max(sn[2], sn[4]) or None
+                return (-2 if p else None), yds, None
+            if p:
+                return -2, yds, None
+            return (None if (skill and rows is not None) else -1), None, None
+
+        def entry(pid, st):
+            name = (names.get(T) or {}).get(pid) or next((rows[pid][1] for rows in reversed(known + ([trow] if trow else [])) if pid in rows), None)
+            if not name:
+                return None, 0
+            key, skill = _plain_name(name), any(pid in rows for rows in known)
+            vp = [val(rows, sn, pid, key, skill) for rows, sn in zip(rowsets, snapsets)]
+            v = [x[0] for x in vp]
+            played = [x for x in v if x is not None and x > 0]
+            pos = next((rows[pid][2] for rows in reversed(known + ([trow] if trow else [])) if pid in rows), "")
+            if not pos and not NB:
+                pos = next((sn[key][0] for sn in reversed(snapsets) if sn and key in sn), "")
+            e = {"id": pid, "n": name, "pos": pos, "st": st, "v": v}
+            if not SC:
+                e["p"] = [x[1] for x in vp]
+            e["s" if MIN else "pc"] = [x[2] for x in vp]
+            if final and (trow is not None or tsnap is not None):
+                e["now"] = val(trow, tsnap, pid, key, skill)[0]
+            return e, (sum(played) / len(played) if played else 0)
+
         players = []
         for pid, st in listed.items():
-            name = (names.get(T) or {}).get(pid)
-            if not name:
-                continue
-            vp = [val(rows, pid) for rows in rowsets]
-            v = [x[0] for x in vp]
-            played = [x for x in v if x not in (None, 0, -1)] if sport == "nba" else [x for x in v if x is not None and x != -1]
-            if sport != "nba" and not played:
-                continue
-            pos = next((rows[pid][2] for rows in reversed(rowsets) if rows and pid in rows), "")
-            e = {"id": pid, "n": name, "pos": pos, "st": st, "v": v}
-            if sport == "nba":
-                e["p"] = [x[1] for x in vp]
-            if final and trow is not None:
-                e["now"] = val(trow, pid)[0]
-            players.append((0 if st in BACK_OUT else 1, -(sum(played) / len(played) if played else 0), e))
+            e, avg = entry(pid, st)
+            if e:
+                players.append((0 if st in BACK_OUT else 1, -avg, e))
+        players.sort(key=lambda x: x[:2])
+        res = {"games": games}
         if players:
-            players.sort(key=lambda x: x[:2])
-            out[side] = {"games": games, "players": [e for _a, _b, e in players[:OUT_TREND_MAX]]}
+            res["players"] = [e for _a, _b, e in players[:OUT_TREND_MAX]]
+
+        ids, actual = [], False
+        if trow:                                   # the game is final: who did start
+            if MIN:
+                ids = [pid for pid, p in trow.items() if p[3] and (p[4] or 0) > 0]
+            else:
+                for P, top in NFL_START_SLOTS:
+                    c = sorted(((_nfl_usage(p), pid) for pid, p in trow.items() if p[2] == P), reverse=True)
+                    ids += [pid for u, pid in c[:top] if u > 0]
+            actual = bool(ids)
+        if not ids and known:
+            is_out = lambda pid: listed.get(pid) in BACK_OUT   # noqa: E731
+            if MIN:
+                last10, last5 = (known[-5:], known[-1:]) if SC else (known[-10:], known[-5:])
+                cand = {}
+                for rows in last10:
+                    for pid, p in rows.items():
+                        if (p[4] or 0) > 0:
+                            c = cand.setdefault(pid, [0, 0, 0.0])
+                            c[0] += 1 if p[3] else 0
+                            c[2] += p[4] or 0
+                for pid, p in known[-1].items():
+                    if pid in cand and p[3] and (p[4] or 0) > 0:
+                        cand[pid][1] = 1
+                ok = [pid for pid in cand if not is_out(pid)
+                      and any(pid in rows and (SC or (rows[pid][4] or 0) > 0) for rows in last5)]
+                ids = sorted(ok, key=lambda pid: tuple(-x for x in cand[pid]))[:11 if SC else 5]
+            else:
+                last4, last2 = known[-4:], known[-2:]
+                use = {}
+                for rows in last4:
+                    for pid, p in rows.items():
+                        u = use.setdefault(pid, [p[2], 0.0])
+                        u[1] += _nfl_usage(p)
+                for P, top in NFL_START_SLOTS:
+                    c = sorted(((u, pid) for pid, (pp, u) in use.items() if pp == P and u > 0 and not is_out(pid)
+                                and any(pid in rows for rows in last2)), reverse=True)
+                    ids += [pid for _u, pid in c[:top]]
+        starters = []
+        for pid in ids:
+            e, avg = entry(pid, listed.get(pid, ""))
+            if e:
+                starters.append((-avg if NB else 0, e))
+        if NB:
+            starters.sort(key=lambda x: x[0])
+        elif SC:
+            starters.sort(key=lambda x: _soccer_line(x[1]["pos"]))
+        if starters:
+            res["starters"] = [e for _a, e in starters]
+            if actual:
+                res["actual"] = True
+        if len(res) > 1:
+            out[side] = res
     return out or None
 
 

@@ -175,6 +175,14 @@ jobs:
         continue-on-error: true
         run: python scripts/archive_nfl_possession.py
 
+      - name: Save NFL snap counts (played / missed strips)
+        continue-on-error: true
+        run: python scripts/archive_nfl_snaps.py
+
+      - name: Save soccer matchday squads (played / missed strips)
+        continue-on-error: true
+        run: python scripts/archive_soccer_lineups.py
+
       - name: Save college player box scores (NCAAB/CFB matchup by position)
         continue-on-error: true
         run: python scripts/archive_college_player_box.py

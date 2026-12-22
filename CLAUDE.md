@@ -1141,24 +1141,52 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   player's rushing yards off the run share (a missing QB or receiver doesn't
   change how much a team throws). The defense side isn't adjusted for missing
   defenders. College isn't covered (no injury feed in starter_out.py).
-  Played / missed strip (2026-12-22, the user's ask: "for players missing or out, can we add a trend showing
+  Played / missed strips (2026-12-22, the user's asks: "for players missing or out, can we add a trend showing
   games they played or missed", "sparkline", "a creative way so I know how long someone has been missing
-  visually"): `out_trend` in build_site.py (NBA and NFL, `OUT_TREND_SPORTS`) puts `outTrend` on payload games
-  with an injury report: per side, the team's finished games this season before this one (`games`: [date,
-  opponent, home flag, team margin, cover margin at the lines file's close or None]) and, for each player in
-  the game's `injuries` (out first, then by minutes / yards; 8 a team), one value a game (`v`: NBA minutes, 0 =
-  didn't play, `p` his points; NFL passing + rushing + receiving yards, None = not in the box score; -1 = no box
-  score saved) and `now` (the same for this game once final). NFL lists only players who are in a saved box
-  score this season (its boxes hold players with a stat, so linemen and defenders can't be told from absent).
-  The card's "Out or listed: games played and missed" box (`outTrendBox` in site/index.html, Injuries & news
-  tab, after the starter-out alert; `.otbox` / `.otstrip` / `.otrun`): a strip per player, one slot per team
-  game oldest to newest -- a gray bar when he played (height = minutes / yards), a small red mark when he
-  didn't, the absence he's in now shaded as one red block running into tonight's dashed slot (a final game:
-  his bar, or a ringed red mark) -- with a headline ("Missed the last 9 games · 23 days since he last played
-  (Nov 28)", "First game he misses this season · played all 27", "Newly out · played the last game · had missed
-  5 of 30"), the team's W-L and ATS with and without him and his averages; players with no game this season
-  are one line ("Hasn't played this season: ..."). Each slot's hover has the game. About 4 KB a game in the
-  payload. Display only, not a pick.
+  visually", then "similar for possible starters ... add as toggle so it can be collapsed", "minutes for NFL
+  or snap count?", "can it be done for soccer?"): `out_trend` in build_site.py (`OUT_TREND_SPORTS` nba, nfl,
+  soccer) puts `outTrend` on payload games: per side `games` (the team's finished games this season before
+  this one: [date, opponent, home flag, team margin, cover margin at the lines file's close or None]),
+  `players` and `starters` (and `actual` once final). A player entry has one value a game in `v`, plus `now`
+  for this game once final:
+  NBA minutes (0 = didn't play; `p` points, `s` started); NFL snaps on offense + defense, special teams when
+  that's all he played (None = didn't play; `pc` = share of his unit's snaps, `p` = pass + rush + receiving
+  yards; a game with no snap sheet yet: -2 = in the box score, snaps not known); soccer minutes (0 = on the
+  bench, not used; None = not in the squad; `s` started); -1 = nothing saved for that game.
+  `players`: NBA / NFL the game's `injuries` (out first, then by minutes / snaps; 8 a team). Soccer has no
+  injury report, so it is the club's regular starters (started half of its last 10 matches with a lineup, 3+)
+  who weren't in the squad for its last match ("not in the last squad": injured, suspended, rested or dropped,
+  it can't say which; every saved competition counts, so cup rotation shows).
+  `starters` (possible starters, a guess): NBA the five with the most starts in the team's last 10 games (then
+  last game's starters, then minutes) who played one of its last 5 and aren't listed out; NFL QB1, RB1, WR1-2,
+  TE1 by use over the last 4 games (`_nfl_usage`), played one of the last 2, not listed out; soccer the eleven
+  with the most starts in the last 5 matches who were in the last squad, keeper to forwards
+  (`_soccer_line`). Final games: who did start (NFL: who led each position that day), `actual` true.
+  Data: `scripts/archive_nfl_snaps.py` (scoring run; nflverse's `snap_counts_<season>.csv` release file, at
+  most every 6 hours, plain request) -> `data/raw/nfl_snaps.json` ({"games": {"<date>|<ESPN team>": {player:
+  [pos, offense snaps, offense %, defense snaps, defense %, special-teams snaps]}}}, 0.75 MB; matched to
+  ESPN's players by name, `_plain_name`; posted a day or two after a game). It lists everyone who was on the
+  field, so linemen, defenders and kickers have strips (ESPN's NFL box scores only hold players with a stat).
+  `scripts/archive_soccer_lineups.py` (scoring run, after archive_team_box.py, 250 matches a run) ->
+  `data/raw/soccer_lineups.json` ({"names": {athlete id: [name, position]}, "games": {event id: {ESPN team:
+  [[athlete id, minutes, started]]} or null}}) for the event ids in data/raw/team_box/soccer.json (every
+  finished match of a club that has been on our slates), from ESPN's summary `rosters` (starter, subbedIn /
+  subbedOut and the substitution minute; 90 for a starter who stayed on, extra time not counted). Backfilled
+  2026-12-22.
+  Page: `outTrendBox` in site/index.html (Injuries & news tab, after the starter-out alert): a `<details>`
+  box "Games played and missed" that folds to one summary line ("DET Cunningham 12g, Duren 2g ...": 12g = has
+  missed 12 straight, new = played the last game; open / shut remembered for every card in localStorage
+  `dl-otopen`, set by a capturing `toggle` listener), with a switch "Out or listed | Possible starters"
+  (soccer "Missing from the last squad | Possible eleven"; `html.otst`, `dl-otmode`, every card; `.ottog`).
+  A strip per player (`.otstrip`), one slot per team game oldest to newest: a gray bar when he played (height
+  = minutes, NFL his share of the snaps; fainter = off the bench / came on as a sub; striped = played, snaps
+  not in yet), a small red mark when he didn't (soccer: not in the squad; a hollow mark = unused sub), the
+  absence he's in now shaded as one red block (`.otrun`) running into tonight's dashed slot (a final game:
+  his bar, or a ringed red mark), with a headline ("Missed the last 9 games · 23 days since he last played
+  (Nov 28)", "First game he misses this season · played all 27", "Newly out ...", "Back 2 games after missing
+  9", "Played the last 14 straight · missed 3 of 28"), the team's W-L and ATS (soccer W-D-L) with and without
+  him and his averages; players with no game this season are one line. Each slot's hover has the game.
+  About 6-8 KB a game in the payload. Display only, not a pick.
 - **Line-move check** (2026-11-19, the user's ask): `scripts/line_moves.py`
   (scoring run, every sport; NBA also in the game-time run) writes `lineMove` on
   each game that hasn't started (repo-owned; frozen at the last pre-game look,
