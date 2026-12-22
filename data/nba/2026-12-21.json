@@ -2,7 +2,7 @@
   "date": "2026-12-21",
   "weekday": "Monday",
   "sport": "nba",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-21T16:26:43Z",
   "auditChanges": [
     "NBA SAC@ORL: Keegan Murray day-to-day not out; removed 'Nelson' (not on ESPN report). No pick change.",
@@ -229,12 +229,7 @@
         }
       ],
       "time": "7:00 PM ET",
-      "totalsLine": 212.5,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "totalsLine": 212.5
     },
     {
       "altCategoryTally": "1-2",
@@ -507,20 +502,7 @@
       "statsCorrect": false,
       "statsReturn": -100.0,
       "statsCover": false,
-      "statsSpreadReturn": -100.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickCover",
-        "pickReturn",
-        "pickSpreadReturn",
-        "statsCorrect",
-        "statsCover",
-        "statsReturn",
-        "statsSpreadReturn"
-      ]
+      "statsSpreadReturn": -100.0
     },
     {
       "altCategoryTally": "2-3",
@@ -918,16 +900,7 @@
       "statsCorrect": null,
       "statsReturn": null,
       "statsCover": true,
-      "statsSpreadReturn": 89.29,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "pickCover",
-        "pickSpreadReturn",
-        "statsCover",
-        "statsSpreadReturn"
-      ]
+      "statsSpreadReturn": 89.29
     },
     {
       "altCategoryTally": "1-2",
@@ -1482,20 +1455,7 @@
       "statsCorrect": false,
       "statsReturn": -100.0,
       "statsCover": false,
-      "statsSpreadReturn": -100.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickCover",
-        "pickReturn",
-        "pickSpreadReturn",
-        "statsCorrect",
-        "statsCover",
-        "statsReturn",
-        "statsSpreadReturn"
-      ]
+      "statsSpreadReturn": -100.0
     },
     {
       "altCategoryTally": "2-4",
@@ -1815,20 +1775,7 @@
       "statsCorrect": false,
       "statsReturn": -100.0,
       "statsCover": true,
-      "statsSpreadReturn": 95.24,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickCover",
-        "pickReturn",
-        "pickSpreadReturn",
-        "statsCorrect",
-        "statsCover",
-        "statsReturn",
-        "statsSpreadReturn"
-      ]
+      "statsSpreadReturn": 95.24
     },
     {
       "altCategoryTally": "2-2",
@@ -2250,16 +2197,7 @@
         }
       ],
       "time": "8:00 PM ET",
-      "totalsLine": 219.5,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickCover",
-        "pickReturn",
-        "pickSpreadReturn"
-      ]
+      "totalsLine": 219.5
     },
     {
       "altCategoryTally": "0-0",
@@ -2478,16 +2416,7 @@
         }
       ],
       "time": "8:00 PM ET",
-      "totalsLine": 230.5,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickCover",
-        "pickReturn",
-        "pickSpreadReturn"
-      ]
+      "totalsLine": 230.5
     },
     {
       "altCategoryTally": "0-5",
@@ -3213,24 +3142,13 @@
       "statsCorrect": null,
       "statsReturn": null,
       "statsCover": true,
-      "statsSpreadReturn": 92.59,
-      "final": true,
-      "gradedFields": [
-        "altCover",
-        "altSpreadReturn",
-        "awayScore",
-        "homeScore",
-        "pickCover",
-        "pickSpreadReturn",
-        "statsCover",
-        "statsSpreadReturn"
-      ]
+      "statsSpreadReturn": 92.59
     },
     {
       "altCategoryTally": "0-6",
       "altConfidence": "strong",
       "altCorrect": null,
-      "altCover": null,
+      "altCover": false,
       "altPick": "Los Angeles Lakers",
       "altReasons": [
         "Scoring margin: favors Los Angeles Lakers \u2014 Indiana's PD/g is voided with Haliburton (its best player) out; the Lakers' own +5.8, with Doncic healthy, stands on its own merits.",
@@ -3244,13 +3162,13 @@
         "Matchup splits: neutral \u2014 no specific verified mismatch beyond the injuries already counted."
       ],
       "altReturn": null,
-      "altSpreadReturn": null,
+      "altSpreadReturn": -100.0,
       "auditNote": "LeBron James isn't on the Lakers' roster and Bronny James isn't on ESPN's report; tally unchanged.",
       "away": "Indiana Pacers",
       "awayMoneyline": 315,
       "awayNetRtg": 0.1,
       "awayPDpg": 0.1,
-      "awayScore": null,
+      "awayScore": 108.0,
       "awaySpread": 10.5,
       "awaySpreadOdds": -109,
       "confidence": "lean",
@@ -3262,7 +3180,7 @@
       "homeMoneyline": -400,
       "homeNetRtg": 5.9,
       "homePDpg": 5.8,
-      "homeScore": null,
+      "homeScore": 109.0,
       "homeSpread": -10.5,
       "homeSpreadOdds": -111,
       "injuries": {
@@ -3317,9 +3235,9 @@
       },
       "netRtgGap": 34.49,
       "pick": "Los Angeles Lakers",
-      "pickCover": null,
+      "pickCover": false,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -3437,7 +3355,8 @@
           "pct": 59.1,
           "leans": "Indiana Pacers",
           "leanPct": 59.1,
-          "against": false
+          "against": false,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -3451,7 +3370,8 @@
           "pct": 53.0,
           "leans": "Los Angeles Lakers",
           "leanPct": 53.0,
-          "against": false
+          "against": false,
+          "result": "miss"
         }
       ],
       "time": "10:00 PM ET",
@@ -3460,8 +3380,8 @@
     {
       "altCategoryTally": "5-0",
       "altConfidence": "strong",
-      "altCorrect": null,
-      "altCover": null,
+      "altCorrect": true,
+      "altCover": true,
       "altPick": "Denver Nuggets",
       "altReasons": [
         "Scoring margin: favors Denver \u2014 -1.0 vs -6.8, with each team's best player (Jokic, Leonard) healthy, so both numbers stand.",
@@ -3474,14 +3394,14 @@
         "Market: neutral \u2014 rlmFavorite not set; line unchanged at +9.5 from open, with only 40% of money on the home dog \u2014 no line movement, so no qualifying reverse-line signal.",
         "Matchup splits: neutral \u2014 no specific verified mismatch beyond the injuries already counted."
       ],
-      "altReturn": null,
-      "altSpreadReturn": null,
+      "altReturn": 28.25,
+      "altSpreadReturn": 90.91,
       "auditNote": "Brazile is out on ESPN, not day-to-day; Isaiah Jackson day-to-day added; tally unchanged.",
       "away": "Denver Nuggets",
       "awayMoneyline": -354,
       "awayNetRtg": -1,
       "awayPDpg": -1,
-      "awayScore": null,
+      "awayScore": 126.0,
       "awaySpread": -8.5,
       "awaySpreadOdds": -110,
       "confidence": null,
@@ -3493,7 +3413,7 @@
       "homeMoneyline": 283,
       "homeNetRtg": -6.9,
       "homePDpg": -6.8,
-      "homeScore": null,
+      "homeScore": 88.0,
       "homeSpread": 8.5,
       "homeSpreadOdds": -110,
       "injuries": {
@@ -3595,7 +3515,8 @@
           "pct": 53.9,
           "leans": "LA Clippers",
           "leanPct": 53.9,
-          "against": false
+          "against": false,
+          "result": "miss"
         }
       ],
       "time": "10:30 PM ET",
@@ -3666,7 +3587,12 @@
             ]
           }
         ]
-      }
+      },
+      "statsCorrect": null,
+      "statsReturn": null,
+      "statsCover": true,
+      "statsSpreadReturn": 92.59
     }
-  ]
+  ],
+  "scoredAt": "2026-12-22T06:11:39.347119+00:00"
 }
