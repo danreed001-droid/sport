@@ -2016,6 +2016,12 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   17-26; vs a .600+ team 19-32; all three newly out 17-19; about 25 cuts, 2 at p<0.05 vs ~1.3 by luck. Missing 3+ of the
   LAST game's starting five: 22-24 (on a back-to-back 9-10). The same lean as the Gutted home underdog storyline (3+ of the
   top 5 scorers out, fade), weaker when counted by starters. Nothing added.
+  Exactly 3 out, and the favorite's win streak (the user's follow-ups the same night): exactly 3 starters out 51-62
+  (all three played the game before 7-13; a 7+ underdog 25-40; under 7 26-22; 2026-27 3-1, all outright wins). By the
+  favorite's streak going in, home underdog missing 3+: favorite lost its last 27-34, won 1 straight 22-12, 2 straight
+  3-12, 3 straight 5-6, 2 or 3 straight 8-18 (30.8%, p=0.05; a 7+ underdog 4-13, none won outright), 4+ straight 10-16.
+  Not steady by streak length, the same cut with 2+ starters out is 54-55, and a ROAD underdog missing 3+ vs a favorite on
+  2 or 3 straight went 33-21 the other way: noise on 26 games. Portland came in on 2 straight wins. Nothing added.
   Underdogs that cover by 10+ after losing a major player or on a losing streak (2026-12-19, the user's ask: "neural
   network or the best way ... combine potential ways the favorite might have underestimated them ... all the data we have";
   scratchpad dog10/part1.py, model.py). The set: an underdog of 1+ that just lost a top-3 scorer at 15+ ppg (out, 0-2 games
