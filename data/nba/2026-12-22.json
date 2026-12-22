@@ -52,17 +52,16 @@
       "homeSpreadOdds": -115,
       "injuries": {
         "away": {
-          "3134908": "day-to-day",
           "4431684": "out",
+          "3134908": "day-to-day",
           "4433134": "out",
           "6450": "out"
         },
         "home": {
-          "4432907": "out",
-          "4606840": "out",
+          "5238230": "day-to-day",
           "4997537": "out",
-          "5144126": "day-to-day",
-          "5238230": "day-to-day"
+          "4432907": "out",
+          "4606840": "out"
         }
       },
       "lineMove": {
@@ -338,8 +337,8 @@
       "confidence": "skip",
       "correct": null,
       "gameTotal": 218.5,
-      "gameTotalOverOdds": -113,
-      "gameTotalUnderOdds": -107,
+      "gameTotalOverOdds": -110,
+      "gameTotalUnderOdds": -109,
       "home": "Oklahoma City Thunder",
       "homeMoneyline": -136,
       "homeNetRtg": 2.6,
@@ -349,15 +348,16 @@
       "homeSpreadOdds": -109,
       "injuries": {
         "away": {
-          "2990962": "out",
+          "3908845": "day-to-day",
+          "4433621": "out",
           "4432166": "out",
-          "4433621": "out"
+          "2990962": "out"
         },
         "home": {
           "2991350": "out",
           "4432823": "day-to-day",
-          "4593803": "out",
           "4900671": "out",
+          "4593803": "out",
           "5061603": "out"
         }
       },
@@ -373,31 +373,31 @@
         "ml": {
           "home": [
             118.0,
-            -117.0
+            -118.0
           ],
           "away": [
             -140.0,
-            -101.0
+            100.0
           ]
         },
         "public": {
-          "betsHome": 68,
+          "betsHome": 69,
           "moneyHome": 55,
           "rlm": null
         },
-        "checked": "2026-12-22T18:49:38+00:00"
+        "checked": "2026-12-22T19:45:35+00:00"
       },
       "liveLine": {
         "awaySpread": 1.5,
         "homeSpread": -1.5,
-        "awaySpreadOdds": -112,
-        "homeSpreadOdds": -108,
-        "awayMoneyline": -101,
-        "homeMoneyline": -117,
+        "awaySpreadOdds": -113,
+        "homeSpreadOdds": -107,
+        "awayMoneyline": 100,
+        "homeMoneyline": -118,
         "total": 218.5,
-        "overOdds": -113,
-        "underOdds": -107,
-        "at": "2026-12-22T18:49:38+00:00"
+        "overOdds": -110,
+        "underOdds": -109,
+        "at": "2026-12-22T19:45:35+00:00"
       },
       "netRtgGap": 10.34,
       "pick": null,
@@ -407,8 +407,19 @@
       "skipReason": "netrtg-gap",
       "skipped": true,
       "starterOut": {
+        "checked": "2026-12-22T19:45:34+00:00",
+        "line": {
+          "open": 2.5,
+          "now": -1.5
+        },
         "away": [
           {
+            "player": "Cade Cunningham",
+            "pos": "PG",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 12,
             "avg": [
               15,
               34.9,
@@ -478,18 +489,74 @@
                   0.8
                 ]
               }
+            ]
+          },
+          {
+            "player": "John Collins",
+            "pos": "PF",
+            "status": "Day-To-Day",
+            "out": false,
+            "lastGame": true,
+            "missed": 0,
+            "avg": [
+              28,
+              26.1,
+              12.5,
+              5.7,
+              1.0,
+              1.7
             ],
-            "lastGame": false,
-            "missed": 12,
-            "out": true,
-            "player": "Cade Cunningham",
-            "pos": "PG",
-            "status": "Out"
+            "gainers": [
+              {
+                "player": "Duncan Robinson",
+                "pos": "SF",
+                "with": [
+                  21,
+                  30.1,
+                  15.4,
+                  2.0,
+                  2.3,
+                  3.3
+                ],
+                "without": null
+              },
+              {
+                "player": "Paul Reed",
+                "pos": "PF",
+                "with": [
+                  22,
+                  24.9,
+                  11.0,
+                  6.8,
+                  2.0,
+                  0.4
+                ],
+                "without": null
+              },
+              {
+                "player": "Ronald Holland II",
+                "pos": "SF",
+                "with": [
+                  25,
+                  16.7,
+                  6.5,
+                  3.6,
+                  1.8,
+                  0.6
+                ],
+                "without": null
+              }
+            ]
           }
         ],
-        "checked": "2026-12-22T12:45:10+00:00",
         "home": [
           {
+            "player": "Jalen Williams",
+            "pos": "SG",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 25,
             "avg": [
               3,
               31.7,
@@ -559,15 +626,15 @@
                   2.4
                 ]
               }
-            ],
-            "lastGame": false,
-            "missed": 25,
-            "out": true,
-            "player": "Jalen Williams",
-            "pos": "SG",
-            "status": "Out"
+            ]
           },
           {
+            "player": "Ajay Mitchell",
+            "pos": "SG",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 1,
             "avg": [
               25,
               28.9,
@@ -637,19 +704,9 @@
                   0.7
                 ]
               }
-            ],
-            "lastGame": false,
-            "missed": 1,
-            "out": true,
-            "player": "Ajay Mitchell",
-            "pos": "SG",
-            "status": "Out"
+            ]
           }
-        ],
-        "line": {
-          "now": -1.5,
-          "open": 2.5
-        }
+        ]
       },
       "statLines": [
         "PD/g +3.8 vs +2.6 (2026-27 season)",
@@ -660,10 +717,10 @@
       "statsLine": {
         "homeSpread": -1.5,
         "awaySpread": 1.5,
-        "homeSpreadOdds": -108,
-        "awaySpreadOdds": -112,
-        "homeMoneyline": -117,
-        "awayMoneyline": -101
+        "homeSpreadOdds": -107,
+        "awaySpreadOdds": -113,
+        "homeMoneyline": -118,
+        "awayMoneyline": 100
       },
       "statsSpread": -1.5,
       "storylines": [
@@ -715,8 +772,8 @@
       "confidence": "skip",
       "correct": null,
       "gameTotal": 227.5,
-      "gameTotalOverOdds": -110,
-      "gameTotalUnderOdds": -110,
+      "gameTotalOverOdds": -105,
+      "gameTotalUnderOdds": -115,
       "home": "Golden State Warriors",
       "homeMoneyline": -146,
       "homeNetRtg": 0,
@@ -752,31 +809,31 @@
         "ml": {
           "home": [
             -146.0,
-            -149.0
+            -148.0
           ],
           "away": [
             123.0,
-            125.0
+            124.0
           ]
         },
         "public": {
           "betsHome": 61,
-          "moneyHome": 49,
+          "moneyHome": 48,
           "rlm": null
         },
-        "checked": "2026-12-22T17:53:59+00:00"
+        "checked": "2026-12-22T19:45:35+00:00"
       },
       "liveLine": {
         "awaySpread": 3.5,
         "homeSpread": -3.5,
         "awaySpreadOdds": -117,
         "homeSpreadOdds": -103,
-        "awayMoneyline": 125,
-        "homeMoneyline": -149,
+        "awayMoneyline": 124,
+        "homeMoneyline": -148,
         "total": 227.5,
-        "overOdds": -110,
-        "underOdds": -110,
-        "at": "2026-12-22T17:53:59+00:00"
+        "overOdds": -105,
+        "underOdds": -115,
+        "at": "2026-12-22T19:45:35+00:00"
       },
       "netRtgGap": 20.69,
       "pick": null,
@@ -1041,8 +1098,8 @@
         "awaySpread": 3.5,
         "homeSpreadOdds": -103,
         "awaySpreadOdds": -117,
-        "homeMoneyline": -149,
-        "awayMoneyline": 125
+        "homeMoneyline": -148,
+        "awayMoneyline": 124
       },
       "statsSpread": -3.5,
       "time": "10:30 PM ET",
