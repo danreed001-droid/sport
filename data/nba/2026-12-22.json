@@ -336,9 +336,9 @@
       "awaySpreadOdds": -111,
       "confidence": "skip",
       "correct": null,
-      "gameTotal": 218.5,
-      "gameTotalOverOdds": -110,
-      "gameTotalUnderOdds": -109,
+      "gameTotal": 219.5,
+      "gameTotalOverOdds": -105,
+      "gameTotalUnderOdds": -115,
       "home": "Oklahoma City Thunder",
       "homeMoneyline": -136,
       "homeNetRtg": 2.6,
@@ -368,7 +368,7 @@
         ],
         "total": [
           217.5,
-          218.5
+          219.5
         ],
         "ml": {
           "home": [
@@ -385,7 +385,7 @@
           "moneyHome": 55,
           "rlm": null
         },
-        "checked": "2026-12-22T19:45:35+00:00"
+        "checked": "2026-12-22T20:31:19+00:00"
       },
       "liveLine": {
         "awaySpread": 1.5,
@@ -394,10 +394,10 @@
         "homeSpreadOdds": -107,
         "awayMoneyline": 100,
         "homeMoneyline": -118,
-        "total": 218.5,
-        "overOdds": -110,
-        "underOdds": -109,
-        "at": "2026-12-22T19:45:35+00:00"
+        "total": 219.5,
+        "overOdds": -105,
+        "underOdds": -115,
+        "at": "2026-12-22T20:31:19+00:00"
       },
       "netRtgGap": 10.34,
       "pick": null,
@@ -740,7 +740,7 @@
         }
       ],
       "time": "8:00 PM ET",
-      "totalsLine": 218.5
+      "totalsLine": 219.5
     },
     {
       "altCategoryTally": "4-0",
@@ -771,9 +771,9 @@
       "awaySpreadOdds": -112,
       "confidence": "skip",
       "correct": null,
-      "gameTotal": 227.5,
-      "gameTotalOverOdds": -105,
-      "gameTotalUnderOdds": -115,
+      "gameTotal": 223.5,
+      "gameTotalOverOdds": -111,
+      "gameTotalUnderOdds": -109,
       "home": "Golden State Warriors",
       "homeMoneyline": -146,
       "homeNetRtg": 0,
@@ -785,35 +785,35 @@
         "away": {
           "4278594": "day-to-day",
           "5105806": "out",
-          "5148538": "out",
           "5279129": "out",
+          "5148538": "out",
           "6442": "out"
         },
         "home": {
+          "3213": "out",
+          "6589": "out",
+          "3975": "out",
           "3134903": "day-to-day",
-          "3213": "day-to-day",
-          "3975": "day-to-day",
-          "4066436": "out",
-          "6589": "day-to-day"
+          "4066436": "out"
         }
       },
       "lineMove": {
         "spread": [
           -3.5,
-          -3.5
+          1.5
         ],
         "total": [
           225.5,
-          227.5
+          223.5
         ],
         "ml": {
           "home": [
             -146.0,
-            -148.0
+            -103.0
           ],
           "away": [
             123.0,
-            124.0
+            -115.0
           ]
         },
         "public": {
@@ -821,19 +821,19 @@
           "moneyHome": 48,
           "rlm": null
         },
-        "checked": "2026-12-22T19:45:35+00:00"
+        "checked": "2026-12-22T20:31:19+00:00"
       },
       "liveLine": {
-        "awaySpread": 3.5,
-        "homeSpread": -3.5,
-        "awaySpreadOdds": -117,
-        "homeSpreadOdds": -103,
-        "awayMoneyline": 124,
-        "homeMoneyline": -148,
-        "total": 227.5,
-        "overOdds": -105,
-        "underOdds": -115,
-        "at": "2026-12-22T19:45:35+00:00"
+        "awaySpread": -1.5,
+        "homeSpread": 1.5,
+        "awaySpreadOdds": -105,
+        "homeSpreadOdds": -115,
+        "awayMoneyline": -115,
+        "homeMoneyline": -103,
+        "total": 223.5,
+        "overOdds": -111,
+        "underOdds": -109,
+        "at": "2026-12-22T20:31:19+00:00"
       },
       "netRtgGap": 20.69,
       "pick": null,
@@ -843,8 +843,19 @@
       "skipReason": "netrtg-gap",
       "skipped": true,
       "starterOut": {
+        "checked": "2026-12-22T20:31:18+00:00",
+        "line": {
+          "open": -3.5,
+          "now": 1.5
+        },
         "away": [
           {
+            "player": "Kyrie Irving",
+            "pos": "PG",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 2,
             "avg": [
               20,
               30.8,
@@ -914,18 +925,17 @@
                   1.0
                 ]
               }
-            ],
-            "lastGame": false,
-            "missed": 2,
-            "out": true,
-            "player": "Kyrie Irving",
-            "pos": "PG",
-            "status": "Out"
+            ]
           }
         ],
-        "checked": "2026-12-22T15:32:42+00:00",
         "home": [
           {
+            "player": "Stephen Curry",
+            "pos": "PG",
+            "status": "Out",
+            "out": true,
+            "lastGame": true,
+            "missed": 0,
             "avg": [
               16,
               28.2,
@@ -995,15 +1005,15 @@
                   1.1
                 ]
               }
-            ],
-            "lastGame": true,
-            "missed": 0,
-            "out": false,
-            "player": "Stephen Curry",
-            "pos": "PG",
-            "status": "Day-To-Day"
+            ]
           },
           {
+            "player": "Draymond Green",
+            "pos": "SF",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 2,
             "avg": [
               21,
               26.0,
@@ -1073,19 +1083,9 @@
                   1.7
                 ]
               }
-            ],
-            "lastGame": false,
-            "missed": 2,
-            "out": false,
-            "player": "Draymond Green",
-            "pos": "SF",
-            "status": "Day-To-Day"
+            ]
           }
-        ],
-        "line": {
-          "now": -3.5,
-          "open": -3.5
-        }
+        ]
       },
       "statLines": [
         "PD/g +2.1 vs 0.0 (2026-27 season)",
@@ -1094,25 +1094,36 @@
         "GSW: Curry, Green, Horford, Payton II day-to-day; Melton, Butler, Moody, Porzingis out"
       ],
       "statsLine": {
-        "homeSpread": -3.5,
-        "awaySpread": 3.5,
-        "homeSpreadOdds": -103,
-        "awaySpreadOdds": -117,
-        "homeMoneyline": -148,
-        "awayMoneyline": 124
+        "homeSpread": 1.5,
+        "awaySpread": -1.5,
+        "homeSpreadOdds": -115,
+        "awaySpreadOdds": -105,
+        "homeMoneyline": -103,
+        "awayMoneyline": -115
       },
-      "statsSpread": -3.5,
+      "statsSpread": 1.5,
       "time": "10:30 PM ET",
-      "totalsLine": 227.5,
-      "totalsWatch": [
+      "totalsLine": 223.5,
+      "statsFavors": "Dallas Mavericks",
+      "statsRules": [
         {
-          "player": "Stephen Curry",
-          "pts": 31,
-          "status": "Day-To-Day",
-          "rule": 3,
-          "ifOut": "NBA Totals rule 3 would bet the over"
+          "rule": 65,
+          "name": "Near pick'em (spread within 2.5): back the team facing an opponent that plays 60+ more minutes a game of players 6'4\" and under (on trial)",
+          "backtest": "70.2% ATS, 85-36 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay, spread within 2.5); unseen 2018-19 + 2021-22: 37-17; 2024-now 27-8; spreads of 3-3.5 (34-32) left out",
+          "detail": "Backing Dallas Mavericks: Golden State Warriors has given 115 minutes a game to players 6'4\" and under over its last five, 88 more than Dallas Mavericks (27), and the spread is -1.5 -- 70.2% ATS, 85-36 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay, spread within 2.5); unseen 2018-19 + 2021-22: 37-17; 2024-now 27-8; spreads of 3-3.5 (34-32) left out."
         }
-      ]
+      ],
+      "statsCheck": "Rule 65: Backing Dallas Mavericks: Golden State Warriors has given 115 minutes a game to players 6'4\" and under over its last five, 88 more than Dallas Mavericks (27), and the spread is -1.5 -- 70.2% ATS, 85-36 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay, spread within 2.5); unseen 2018-19 + 2021-22: 37-17; 2024-now 27-8; spreads of 3-3.5 (34-32) left out.",
+      "totalsFavors": "Over",
+      "totalsRules": [
+        {
+          "rule": 3,
+          "detail": "Golden State Warriors (home) won its last game on 2026-12-20 and Stephen Curry (31) is out tonight.",
+          "name": "Over when the home team won its last game and that game's 30-39 point scorer is out, home team not on a back-to-back (on trial)",
+          "backtest": "72.7% overs, 48-18 (2018-19 and 2021-22 to now; 2019-20 and 2020-21 left out), home team not on a back-to-back (audit 2026-12-06: 9-12 on a back-to-back, now left out); unseen 2018-19 + 2021-22: 12-7; 2024-25 to 2026-27 so far 19-3"
+        }
+      ],
+      "totalsCheck": "Rule 3: Golden State Warriors (home) won its last game on 2026-12-20 and Stephen Curry (31) is out tonight."
     }
   ]
 }
