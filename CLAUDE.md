@@ -1141,6 +1141,24 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   player's rushing yards off the run share (a missing QB or receiver doesn't
   change how much a team throws). The defense side isn't adjusted for missing
   defenders. College isn't covered (no injury feed in starter_out.py).
+  Played / missed strip (2026-12-22, the user's ask: "for players missing or out, can we add a trend showing
+  games they played or missed", "sparkline", "a creative way so I know how long someone has been missing
+  visually"): `out_trend` in build_site.py (NBA and NFL, `OUT_TREND_SPORTS`) puts `outTrend` on payload games
+  with an injury report: per side, the team's finished games this season before this one (`games`: [date,
+  opponent, home flag, team margin, cover margin at the lines file's close or None]) and, for each player in
+  the game's `injuries` (out first, then by minutes / yards; 8 a team), one value a game (`v`: NBA minutes, 0 =
+  didn't play, `p` his points; NFL passing + rushing + receiving yards, None = not in the box score; -1 = no box
+  score saved) and `now` (the same for this game once final). NFL lists only players who are in a saved box
+  score this season (its boxes hold players with a stat, so linemen and defenders can't be told from absent).
+  The card's "Out or listed: games played and missed" box (`outTrendBox` in site/index.html, Injuries & news
+  tab, after the starter-out alert; `.otbox` / `.otstrip` / `.otrun`): a strip per player, one slot per team
+  game oldest to newest -- a gray bar when he played (height = minutes / yards), a small red mark when he
+  didn't, the absence he's in now shaded as one red block running into tonight's dashed slot (a final game:
+  his bar, or a ringed red mark) -- with a headline ("Missed the last 9 games · 23 days since he last played
+  (Nov 28)", "First game he misses this season · played all 27", "Newly out · played the last game · had missed
+  5 of 30"), the team's W-L and ATS with and without him and his averages; players with no game this season
+  are one line ("Hasn't played this season: ..."). Each slot's hover has the game. About 4 KB a game in the
+  payload. Display only, not a pick.
 - **Line-move check** (2026-11-19, the user's ask): `scripts/line_moves.py`
   (scoring run, every sport; NBA also in the game-time run) writes `lineMove` on
   each game that hasn't started (repo-owned; frozen at the last pre-game look,

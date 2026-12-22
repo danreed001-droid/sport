@@ -2038,6 +2038,86 @@ def _sched_game(sport, date_str, team, opp):
     return None
 
 
+# Played / missed strip for the players on a game's injury report (2026-12-22, the user's ask:
+# "for players missing or out, can we add a trend showing games they played or missed", "sparkline",
+# "a creative way so I know how long someone has been missing visually"). Display only.
+OUT_TREND_SPORTS = ("nba", "nfl")
+OUT_TREND_MAX = 8      # players a team
+
+
+def out_trend(sport, date_str, g, fa, fh, final):
+    """{"away"/"home": {"games": [[date, opponent, home flag, team margin, cover margin or None]],
+    "players": [{"id", "n", "pos", "st", "v": [...], "p": [...], "now"}]}} for the players ESPN's
+    injury report lists on this game (`injuries`, kept as it stood before the start): the team's
+    finished games this season before this one, oldest first, and for each player one value a game --
+    NBA minutes (0 = didn't play; "p" = his points), NFL yards (passing + rushing + receiving; None =
+    not in the box score), -1 = no box score saved. "now" = the same for this game once it's final.
+    fa / fh = ESPN names. NFL lists only players who show up in a saved box score this season (its
+    box scores hold players with a stat, so linemen and defenders can't be told apart from absent)."""
+    if sport not in OUT_TREND_SPORTS:
+        return None
+    inj = g.get("injuries") or {}
+    if not (inj.get("away") or inj.get("home")):
+        return None
+    box, names = _box(sport), _team_names(sport)
+
+    def val(rows, pid):
+        if rows is None:
+            return -1, None
+        p = rows.get(pid)
+        if sport == "nba":
+            if p is None or not (p[4] or 0):
+                return 0, None
+            return round(p[4]), round(p[5] or 0)
+        if p is None:
+            return None, None
+        return round(sum((p[i] or 0) for i in (5, 9, 12) if len(p) > i)), None
+
+    out = {}
+    for side, T, O in (("away", fa, fh), ("home", fh, fa)):
+        listed = {str(k): str(v).lower() for k, v in (inj.get(side) or {}).items()}
+        if not listed:
+            continue
+        ton = _sched_game(sport, date_str, T, O)
+        teid = str(ton[4]) if ton else None
+        tg = [(d, r) for d, r in _team_games(sport).get(T) or []
+              if d <= date_str and str(r[4]) != teid and len(r) > 6 and r[5] is not None]
+        if ton is None:
+            tg = [(d, r) for d, r in tg if d < date_str]
+        if not tg:
+            continue
+        games, rowsets = [], []
+        for d, r in tg:
+            home = r[1] == T
+            mg = (r[6] - r[5]) if home else (r[5] - r[6])
+            hsp = _closing(sport, r[4])[0]
+            cov = None if hsp is None else round(mg + (hsp if home else -hsp), 1)
+            games.append([d, r[0] if home else r[1], 1 if home else 0, mg, cov])
+            rowsets.append(_box_players(sport, box.get(str(r[4])), T))
+        trow = _box_players(sport, box.get(teid), T) if (final and teid) else None
+        players = []
+        for pid, st in listed.items():
+            name = (names.get(T) or {}).get(pid)
+            if not name:
+                continue
+            vp = [val(rows, pid) for rows in rowsets]
+            v = [x[0] for x in vp]
+            played = [x for x in v if x not in (None, 0, -1)] if sport == "nba" else [x for x in v if x is not None and x != -1]
+            if sport != "nba" and not played:
+                continue
+            pos = next((rows[pid][2] for rows in reversed(rowsets) if rows and pid in rows), "")
+            e = {"id": pid, "n": name, "pos": pos, "st": st, "v": v}
+            if sport == "nba":
+                e["p"] = [x[1] for x in vp]
+            if final and trow is not None:
+                e["now"] = val(trow, pid)[0]
+            players.append((0 if st in BACK_OUT else 1, -(sum(played) / len(played) if played else 0), e))
+        if players:
+            players.sort(key=lambda x: x[:2])
+            out[side] = {"games": games, "players": [e for _a, _b, e in players[:OUT_TREND_MAX]]}
+    return out or None
+
+
 def note_suggest(sport, date_str, g, fa, fh, poss=None):
     """{"away": [[tag, reason, player or None], ...], "home": [...], "names": {"away": [...], "home": [...]}}
     for a finished game: tags the saved numbers support (period scores from the schedule file, the
@@ -2434,6 +2514,9 @@ def slate_payload(all_docs, mypicks, slate_date, with_rosters=True):
                 ic = injury_check(sport, date_str, g)
                 if ic:
                     row["injCheck"] = ic
+                ot = out_trend(sport, date_str, g, fa, fh, row["final"])
+                if ot:
+                    row["outTrend"] = ot
                 if sport in POSS_FILES and row["final"]:
                     pz = soccer_poss(date_str, g.get("away"), g.get("home"), sport)
                     if pz:
