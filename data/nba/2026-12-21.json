@@ -1854,11 +1854,11 @@
       "awayMoneyline": 280,
       "awayNetRtg": -0.9,
       "awayPDpg": -0.9,
-      "awayScore": null,
+      "awayScore": 119.0,
       "awaySpread": 9.5,
       "awaySpreadOdds": -112,
       "confidence": "solid",
-      "correct": null,
+      "correct": false,
       "gameTotal": 219.5,
       "gameTotalOverOdds": -113,
       "gameTotalUnderOdds": -107,
@@ -1866,7 +1866,7 @@
       "homeMoneyline": -351,
       "homeNetRtg": 7.6,
       "homePDpg": 7.5,
-      "homeScore": null,
+      "homeScore": 113.0,
       "homeSpread": -9.5,
       "homeSpreadOdds": -108,
       "injuries": {
@@ -1923,9 +1923,9 @@
       },
       "netRtgGap": 51.73,
       "pick": "Minnesota Timberwolves",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": false,
+      "pickReturn": -100.0,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -2190,17 +2190,18 @@
       "storylines": [
         {
           "weight": 1,
-          "live": "12-8",
+          "live": "12-9",
           "key": "sleeping_giant",
           "name": "The sleeping giant",
           "team": "Minnesota Timberwolves",
           "says": "back",
           "fact": "Minnesota Timberwolves (20-9) is 2-3 in its last five; Phoenix Suns is 4-1.",
-          "record": "168-147",
-          "pct": 53.3,
+          "record": "168-148",
+          "pct": 53.2,
           "leans": "Minnesota Timberwolves",
-          "leanPct": 53.3,
-          "against": false
+          "leanPct": 53.2,
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -2214,7 +2215,8 @@
           "pct": 54.1,
           "leans": "Minnesota Timberwolves",
           "leanPct": 54.1,
-          "against": false
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -2228,7 +2230,8 @@
           "pct": 56.2,
           "leans": "Minnesota Timberwolves",
           "leanPct": 56.2,
-          "against": false
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -2242,11 +2245,21 @@
           "pct": 53.0,
           "leans": "Minnesota Timberwolves",
           "leanPct": 53.0,
-          "against": false
+          "against": false,
+          "result": "miss"
         }
       ],
       "time": "8:00 PM ET",
-      "totalsLine": 219.5
+      "totalsLine": 219.5,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickCover",
+        "pickReturn",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "0-0",
@@ -2272,11 +2285,11 @@
       "awayMoneyline": -168,
       "awayNetRtg": 5.7,
       "awayPDpg": 5.6,
-      "awayScore": null,
+      "awayScore": 102.0,
       "awaySpread": -3.5,
       "awaySpreadOdds": -114,
       "confidence": "solid",
-      "correct": null,
+      "correct": true,
       "gameTotal": 230.5,
       "gameTotalOverOdds": -108,
       "gameTotalUnderOdds": -112,
@@ -2284,7 +2297,7 @@
       "homeMoneyline": 142,
       "homeNetRtg": -5.8,
       "homePDpg": -6,
-      "homeScore": null,
+      "homeScore": 90.0,
       "homeSpread": 3.5,
       "homeSpreadOdds": -106,
       "injuries": {
@@ -2340,9 +2353,9 @@
       },
       "netRtgGap": 65.52,
       "pick": "Memphis Grizzlies",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": true,
+      "pickReturn": 59.52,
+      "pickSpreadReturn": 87.72,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -2460,11 +2473,21 @@
           "pct": 43.0,
           "leans": "Memphis Grizzlies",
           "leanPct": 57.0,
-          "against": true
+          "against": true,
+          "result": "miss"
         }
       ],
       "time": "8:00 PM ET",
-      "totalsLine": 230.5
+      "totalsLine": 230.5,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickCover",
+        "pickReturn",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "0-5",
