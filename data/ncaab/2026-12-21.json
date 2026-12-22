@@ -286,7 +286,7 @@
       "awayMoneyline": -433,
       "awayPDpg": 27.6,
       "awayRank": 18,
-      "awayScore": null,
+      "awayScore": 66.0,
       "awaySpread": -9.5,
       "awaySpreadOdds": -107,
       "confidence": null,
@@ -298,7 +298,7 @@
       "homeMoneyline": 339,
       "homePDpg": 18,
       "homeRank": null,
-      "homeScore": null,
+      "homeScore": 78.0,
       "homeSpread": 9.5,
       "homeSpreadOdds": -113,
       "lineMove": {
@@ -360,10 +360,16 @@
           "leans": "Utah State Aggies",
           "leanPct": 53.0,
           "against": true,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "hit"
         }
       ],
-      "time": "6:30 PM ET"
+      "time": "6:30 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "0-3",
