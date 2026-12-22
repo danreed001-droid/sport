@@ -143,7 +143,7 @@
       "altCategoryTally": "0-5",
       "altConfidence": "strong",
       "altCorrect": null,
-      "altCover": null,
+      "altCover": true,
       "altPick": "Ole Miss Rebels",
       "altReasons": [
         "Scoring margin: Ole Miss's +22.4 PD/g vs Southern Miss's -8.9 \u2014 favors Ole Miss Rebels.",
@@ -157,13 +157,13 @@
         "Matchup splits: Ole Miss's defense (94.6 AdjDE, 10th nationally) against Southern Miss's offense (103.7 AdjOE, 246th) should suffocate the Golden Eagles' attack \u2014 favors Ole Miss Rebels."
       ],
       "altReturn": null,
-      "altSpreadReturn": null,
+      "altSpreadReturn": 91.74,
       "auditNote": "Research check: Southern Miss's Isaac Taveras and Brewer Carruth are questionable, so Injuries counts x2 for Ole Miss; tally 0-3 -> 0-5, Second Opinion pass -> strong Ole Miss. The game is in Biloxi (neutral).",
       "away": "Southern Miss Golden Eagles",
       "awayMoneyline": 2600,
       "awayPDpg": -8.9,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 56.0,
       "awaySpread": 27.5,
       "awaySpreadOdds": -111,
       "confidence": "solid",
@@ -175,7 +175,7 @@
       "homeMoneyline": -7300,
       "homePDpg": 22.4,
       "homeRank": 19,
-      "homeScore": null,
+      "homeScore": 85.0,
       "homeSpread": -27.5,
       "homeSpreadOdds": -109,
       "lineMove": {
@@ -213,9 +213,9 @@
       },
       "offGap": 56.3,
       "pick": "Ole Miss Rebels",
-      "pickCover": null,
+      "pickCover": true,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": 91.74,
       "skipReason": null,
       "skipped": false,
       "statLines": [
@@ -226,22 +226,32 @@
       ],
       "storylines": [
         {
-          "against": false,
-          "fact": "Southern Miss lost to Ole Miss 67-71 last season (2025-12-13).",
+          "weight": 1,
+          "live": "35-27",
           "key": "last_season_grudge",
-          "leanPct": 52.2,
-          "leans": "Southern Miss Golden Eagles",
-          "live": "35-26",
           "name": "Last year's grudge",
-          "pct": 52.2,
-          "record": "1588-1456",
-          "says": "back",
           "team": "Southern Miss Golden Eagles",
+          "says": "back",
+          "fact": "Southern Miss lost to Ole Miss 67-71 last season (2025-12-13).",
+          "record": "1588-1457",
+          "pct": 52.2,
+          "leans": "Southern Miss Golden Eagles",
+          "leanPct": 52.2,
+          "against": false,
           "unit": "ATS",
-          "weight": 1
+          "result": "miss"
         }
       ],
-      "time": "4:00 PM ET"
+      "time": "4:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "altCover",
+        "altSpreadReturn",
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "0-3",
@@ -430,49 +440,49 @@
       ],
       "storylines": [
         {
-          "against": true,
-          "fact": "#5 Michigan State is a -27.5 favorite.",
-          "key": "top5_huge",
-          "leanPct": 54.7,
-          "leans": "Michigan State Spartans",
+          "weight": 1,
           "live": "12-12",
+          "key": "top5_huge",
           "name": "Top-5 laying 25",
-          "pct": 45.3,
+          "team": "Michigan State Spartans",
+          "says": "fade",
+          "fact": "#5 Michigan State is a -27.5 favorite.",
           "record": "107-129",
-          "says": "fade",
-          "team": "Michigan State Spartans",
-          "unit": "ATS",
-          "weight": 1
+          "pct": 45.3,
+          "leans": "Michigan State Spartans",
+          "leanPct": 54.7,
+          "against": true,
+          "unit": "ATS"
         },
         {
-          "against": false,
-          "fact": "Michigan State beat Gonzaga 76-74 last time out.",
-          "key": "close_call",
-          "leanPct": 56.9,
-          "leans": "Oakland Golden Grizzlies",
+          "weight": 1,
           "live": "8-9",
+          "key": "close_call",
           "name": "Close call",
-          "pct": 56.9,
-          "record": "383-290",
-          "says": "fade",
           "team": "Michigan State Spartans",
-          "unit": "ATS",
-          "weight": 1
+          "says": "fade",
+          "fact": "Michigan State beat Gonzaga 76-74 last time out.",
+          "record": "383-290",
+          "pct": 56.9,
+          "leans": "Oakland Golden Grizzlies",
+          "leanPct": 56.9,
+          "against": false,
+          "unit": "ATS"
         },
         {
-          "against": false,
-          "fact": "Oakland lost to Michigan State 70-79 last season (2025-12-20).",
+          "weight": 1,
+          "live": "35-27",
           "key": "last_season_grudge",
-          "leanPct": 52.2,
-          "leans": "Oakland Golden Grizzlies",
-          "live": "35-26",
           "name": "Last year's grudge",
-          "pct": 52.2,
-          "record": "1588-1456",
-          "says": "back",
           "team": "Oakland Golden Grizzlies",
-          "unit": "ATS",
-          "weight": 1
+          "says": "back",
+          "fact": "Oakland lost to Michigan State 70-79 last season (2025-12-20).",
+          "record": "1588-1457",
+          "pct": 52.2,
+          "leans": "Oakland Golden Grizzlies",
+          "leanPct": 52.2,
+          "against": false,
+          "unit": "ATS"
         }
       ],
       "time": "6:00 PM ET"
@@ -588,8 +598,8 @@
       "confidence": "solid",
       "correct": null,
       "gameTotal": 149.5,
-      "gameTotalOverOdds": -104,
-      "gameTotalUnderOdds": -116,
+      "gameTotalOverOdds": -111,
+      "gameTotalUnderOdds": -109,
       "home": "Indiana Hoosiers",
       "homeMoneyline": null,
       "homePDpg": 20.1,
@@ -600,7 +610,7 @@
       "lineMove": {
         "spread": [
           -35.5,
-          -34.5
+          -35.5
         ],
         "total": [
           155.5,
@@ -612,18 +622,18 @@
             8800.0
           ]
         },
-        "checked": "2026-12-22T19:45:35+00:00"
+        "checked": "2026-12-22T23:59:09+00:00"
       },
       "liveLine": {
-        "awaySpread": 34.5,
-        "homeSpread": -34.5,
-        "awaySpreadOdds": -109,
-        "homeSpreadOdds": -111,
+        "awaySpread": 35.5,
+        "homeSpread": -35.5,
+        "awaySpreadOdds": -116,
+        "homeSpreadOdds": -104,
         "awayMoneyline": 8800,
         "total": 149.5,
-        "overOdds": -104,
-        "underOdds": -116,
-        "at": "2026-12-22T20:41:27+00:00"
+        "overOdds": -111,
+        "underOdds": -109,
+        "at": "2026-12-22T23:59:09+00:00"
       },
       "offGap": 77.7,
       "pick": "Indiana Hoosiers",
@@ -682,7 +692,7 @@
         ],
         "total": [
           160.5,
-          160.5
+          161.5
         ],
         "ml": {
           "home": [
@@ -694,7 +704,7 @@
             3100.0
           ]
         },
-        "checked": "2026-12-22T18:49:39+00:00"
+        "checked": "2026-12-22T23:59:09+00:00"
       },
       "liveLine": {
         "awaySpread": 27.5,
@@ -702,10 +712,10 @@
         "awaySpreadOdds": -110,
         "homeSpreadOdds": -110,
         "awayMoneyline": 3100,
-        "total": 160.5,
-        "overOdds": -111,
-        "underOdds": -109,
-        "at": "2026-12-22T18:49:39+00:00"
+        "total": 161.5,
+        "overOdds": -107,
+        "underOdds": -113,
+        "at": "2026-12-22T23:59:09+00:00"
       },
       "offGap": 36.5,
       "pick": "BYU Cougars",
