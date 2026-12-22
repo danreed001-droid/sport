@@ -1187,6 +1187,30 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   9", "Played the last 14 straight · missed 3 of 28"), the team's W-L and ATS (soccer W-D-L) with and without
   him and his averages; players with no game this season are one line. Each slot's hover has the game.
   About 6-8 KB a game in the payload. Display only, not a pick.
+  College and MLB (2026-12-22, the user's ask: "do the same for mlb and college"; `OUT_TREND_SPORTS` adds ncaab, cfb, mlb;
+  no new data files). None has an injury report saved, so a side's `players` are worked out and it carries `inf` 1 (the
+  page: no status tags, the switch reads "Missed the last game" / MLB "Regulars not playing"):
+  NCAAB like the NBA from data/raw/ncaab_player_box.json (minutes, started; only saved games of teams that have been on
+  our slates): regulars (started half of the team's last 10 saved games, 3+, or 20+ minutes a game in them) who didn't
+  play its last game; possible starters = most starts in the last 10 among those who played the last game.
+  CFB has no snap counts (nflverse is NFL only): `v` = touches (pass attempts + carries + catches; None = not in the box
+  score, which only holds players with a stat), `p` = yards; `players` = the QB1, RB1, WR1-2, TE1 by use over the four
+  games before the last one, in 3+ of them at `CFB_REG_USE` a game (12 attempts / 8 touches / 3 catches), who aren't in
+  the last box score; starters = the same slots over the last 4 games, in the last one. Linemen and defenders can't be
+  shown.
+  MLB covers the team's last 30 games (`MLB_TREND_GAMES`, `cap` on the side; 162 slots don't fit): hitters `v` = plate
+  appearances (AB + BB), `p` hits, `s` started; pitchers (`pit` 1, more outings than games batted) `v` = outs, `p` runs
+  allowed, `s` started -- a healthy pitcher's days between outings draw as hollow marks with "Last pitched Oct 7 · 2 team
+  games ago", not as an absence. `players` = the game's `injuries` when saved (none was in 2026: starter_out.py began
+  writing them for MLB on 11-24), else regular hitters (started half of those 30, 10+) who missed the last 3+
+  (`MLB_IDLE_GAMES`); the lineup = the probable starting pitcher (`probables`) and the nine hitters with the most starts
+  in the last 10 games who played one of the last 5; final: who started.
+  The switch now sits on the box's always-visible line (the same day, the user couldn't find it inside the folded box:
+  "i dont see the toggle", "where is it"): title, a Show / Hide chip (`.otsh`), the summary, then the two buttons; tapping
+  a button opens the box on that view. A missed-games headline adds "played 4 of 28 this season" when he has missed other
+  games too (the user's question about a strip that was nearly all red under "Missed the last 5 games").
+  Strips are on every past slate (NFL from 09-20, soccer 09-26, NBA 10-22); NBA / NFL "Out or listed" starts 11-19, when
+  `injuries` was first saved. Slate files 38 MB -> 45 MB (MLB about 9 KB a game).
 - **Line-move check** (2026-11-19, the user's ask): `scripts/line_moves.py`
   (scoring run, every sport; NBA also in the game-time run) writes `lineMove` on
   each game that hasn't started (repo-owned; frozen at the last pre-game look,

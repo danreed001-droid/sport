@@ -2041,8 +2041,11 @@ def _sched_game(sport, date_str, team, opp):
 # Played / missed strip for the players on a game's injury report (2026-12-22, the user's ask:
 # "for players missing or out, can we add a trend showing games they played or missed", "sparkline",
 # "a creative way so I know how long someone has been missing visually"). Display only.
-OUT_TREND_SPORTS = ("nba", "nfl", "soccer")
+OUT_TREND_SPORTS = ("nba", "nfl", "soccer", "ncaab", "cfb", "mlb")
 OUT_TREND_MAX = 8      # listed players a team
+MLB_TREND_GAMES = 30   # MLB strips cover the team's last 30 games (162 slots don't fit)
+CFB_REG_USE = {"QB": 12, "RB": 8, "WR": 3, "TE": 3}   # pass attempts / carries + catches / catches a game
+MLB_IDLE_GAMES = 3     # a regular hitter is "not playing lately" after this many straight games missed
 NFL_START_SLOTS = (("QB", 1), ("RB", 1), ("WR", 2), ("TE", 1))
 
 
@@ -2144,11 +2147,27 @@ def out_trend(sport, date_str, g, fa, fh, final):
     10 matches with a lineup, 3+) who weren't in the squad for its last match, "st" "not in the last
     squad"; "starters" = the eleven with the most starts in its last 5 matches who were in the last
     squad (then last match's starters, then minutes), keeper to forwards; final: who started.
+    College and MLB (the user's follow-up, "do the same for mlb and college"):
+      NCAAB like the NBA from its saved box scores (games of teams that have been on our slates); no
+      injury report, so "players" = regulars (started half of the team's last 10 saved games, 3+, or
+      20+ minutes a game in them) who didn't play its last game, "st" "did not play the last game";
+      "starters" = most starts in the last 10 among those who played the last game.
+      CFB has no snap counts: "v" = touches (pass attempts + carries + catches; None = not in the box
+      score, which only holds players with a stat), "p" = yards; "players" = the QB1, RB1, WR1-2, TE1
+      by use over the 4 games before the last one (in 3+ of them, at CFB_REG_USE a game) who aren't in
+      the last box score.
+      MLB covers the team's last MLB_TREND_GAMES games ("cap"): hitters "v" = plate appearances
+      (AB + BB, 1 at least; None = didn't play), "p" = hits, "s" = started; pitchers ("pit": 1) "v" =
+      outs, "p" = runs allowed, "s" = started. "players" = the game's `injuries` when saved, else
+      regular hitters (started half of those games, 10+) who missed the last MLB_IDLE_GAMES+;
+      "starters" = the probable starting pitcher (`probables`) and the nine hitters with the most
+      starts in the last 10 games who played one of the last 5; final: who started.
+    "inf": 1 on a side whose "players" were worked out this way instead of read from an injury report.
     fa / fh = ESPN names."""
     if sport not in OUT_TREND_SPORTS:
         return None
     inj = g.get("injuries") or {}
-    NB, SC = sport == "nba", sport == "soccer"
+    NB, SC, ML, CF = sport in ("nba", "ncaab"), sport == "soccer", sport == "mlb", sport == "cfb"
     box, names = ({} if SC else _box(sport)), ({} if SC else _team_names(sport))
     MIN = NB or SC      # minutes with a started flag
     out = {}
@@ -2162,7 +2181,11 @@ def out_trend(sport, date_str, g, fa, fh, final):
             tg = [(d, r) for d, r in tg if d < date_str]
         if not tg:
             continue
-        games, rowsets, snapsets = [], [], []
+        if ML:
+            tg = tg[-MLB_TREND_GAMES:]
+        pit_of = lambda eid: ({str(p[0]): p for p in ((box.get(str(eid)) or {}).get("pit") or {}).get(T) or []}   # noqa: E731
+                              if ML and box.get(str(eid)) else None)
+        games, rowsets, snapsets, pitsets = [], [], [], []
         for d, r in tg:
             home = r[1] == T
             mg = (r[6] - r[5]) if home else (r[5] - r[6])
@@ -2170,13 +2193,60 @@ def out_trend(sport, date_str, g, fa, fh, final):
             cov = None if hsp is None else round(mg + (hsp if home else -hsp), 1)
             games.append([d, r[0] if home else r[1], 1 if home else 0, mg, cov])
             rowsets.append(_soccer_squad(r[4], T) if SC else _box_players(sport, box.get(str(r[4])), T))
-            snapsets.append(None if MIN else _nfl_snaps(T, d))
+            snapsets.append(_nfl_snaps(T, d) if sport == "nfl" else None)
+            pitsets.append(pit_of(r[4]))
         trow = (_soccer_squad(teid, T) if SC else _box_players(sport, box.get(teid), T)) if (final and teid) else None
-        tsnap = None if MIN or not final else _nfl_snaps(T, date_str)
+        tsnap = _nfl_snaps(T, date_str) if (sport == "nfl" and final) else None
+        tpit = pit_of(teid) if (final and teid) else None
         known = [rows for rows in rowsets if rows is not None]
+        inferred = SC or CF or sport == "ncaab" or (ML and not inj)
+        pitchers = set()
+        if ML:
+            np_, nb_ = {}, {}
+            for rows, pits in zip(rowsets, pitsets):
+                for pid in pits or {}:
+                    np_[pid] = np_.get(pid, 0) + 1
+                for pid, p in (rows or {}).items():
+                    if (p[4] or 0) + (p[9] or 0) > 0:
+                        nb_[pid] = nb_.get(pid, 0) + 1
+            pitchers = {pid for pid, k in np_.items() if k >= nb_.get(pid, 0)}
+            pitchers |= {pid for pid in (tpit or {}) if pid not in nb_}
+        if inferred and not known:
+            continue
+        if sport == "ncaab":
+            st_n, mins = {}, {}
+            for rows in known[-10:]:
+                for pid, p in rows.items():
+                    if (p[4] or 0) > 0:
+                        st_n[pid] = st_n.get(pid, 0) + (1 if p[3] else 0)
+                        mins.setdefault(pid, []).append(p[4])
+            need = max(3, (min(10, len(known)) + 1) // 2)
+            listed = {pid: "did not play the last game" for pid, m in mins.items()
+                      if pid not in known[-1] and (st_n[pid] >= need or (len(m) >= 3 and sum(m) / len(m) >= 20))}
+        elif CF:
+            listed, use = {}, {}
+            for rows in known[-5:-1]:
+                for pid, p in rows.items():
+                    u = use.setdefault(pid, [p[2], 0.0, 0])
+                    u[1] += _nfl_usage(p)
+                    u[2] += 1
+            for P, top in NFL_START_SLOTS:
+                c = sorted(((u, pid) for pid, (pp, u, k) in use.items() if pp == P and u > 0 and k >= 2), reverse=True)
+                for u, pid in c[:top]:
+                    # a real regular: in 3 of those 4 box scores and enough of the ball that a blank
+                    # box score means he sat (a two-catch receiver is shut out too often to say)
+                    if pid not in known[-1] and use[pid][2] >= 3 and u / use[pid][2] >= CFB_REG_USE[P]:
+                        listed[pid] = "not in the last box score"
+        elif ML and inferred:
+            st_n = {}
+            for rows in known:
+                for pid, p in rows.items():
+                    if p[3]:
+                        st_n[pid] = st_n.get(pid, 0) + 1
+            listed = {pid: "not playing lately" for pid, k in st_n.items()
+                      if len(known) >= 10 and k >= len(known) / 2 and pid not in pitchers
+                      and not any(pid in rows for rows in known[-MLB_IDLE_GAMES:])}
         if SC:
-            if not known:
-                continue
             starts = {}
             for rows in known[-10:]:
                 for pid, p in rows.items():
@@ -2185,9 +2255,25 @@ def out_trend(sport, date_str, g, fa, fh, final):
             need = max(3, (min(10, len(known)) + 1) // 2)
             listed = {pid: "not in the last squad" for pid, n in starts.items() if n >= need and pid not in known[-1]}
 
-        def val(rows, snaps, pid, key, skill):
-            """(value, points / yards, started flag / snap %) for one game."""
+        def val(rows, snaps, pid, key, skill, pits=None):
+            """(value, points / yards / hits, started flag / snap %) for one game."""
             p = rows.get(pid) if rows else None
+            if ML:
+                if rows is None:
+                    return -1, None, 0
+                if pid in pitchers:
+                    q = (pits or {}).get(pid)
+                    return (None, None, 0) if q is None else (max(1, int(q[3] or 0)), round(q[5] or 0), 1 if q[2] else 0)
+                if p is None:
+                    return None, None, 0
+                return max(1, round((p[4] or 0) + (p[9] or 0))), round(p[6] or 0), 1 if p[3] else 0
+            if CF:
+                if rows is None:
+                    return -1, None, None
+                if p is None:
+                    return None, None, None
+                touches = sum((p[i] or 0) for i in (4, 8, 11) if len(p) > i)
+                return max(1, round(touches)), round(sum((p[i] or 0) for i in (5, 9, 12) if len(p) > i)), None
             if NB:
                 if rows is None:
                     return -1, None, 0
@@ -2215,18 +2301,23 @@ def out_trend(sport, date_str, g, fa, fh, final):
             if not name:
                 return None, 0
             key, skill = _plain_name(name), any(pid in rows for rows in known)
-            vp = [val(rows, sn, pid, key, skill) for rows, sn in zip(rowsets, snapsets)]
+            vp = [val(rows, sn, pid, key, skill, pits) for rows, sn, pits in zip(rowsets, snapsets, pitsets)]
             v = [x[0] for x in vp]
             played = [x for x in v if x is not None and x > 0]
             pos = next((rows[pid][2] for rows in reversed(known + ([trow] if trow else [])) if pid in rows), "")
-            if not pos and not NB:
+            if ML and pid in pitchers:
+                pos = "P"
+            if not pos and sport == "nfl":
                 pos = next((sn[key][0] for sn in reversed(snapsets) if sn and key in sn), "")
             e = {"id": pid, "n": name, "pos": pos, "st": st, "v": v}
             if not SC:
                 e["p"] = [x[1] for x in vp]
-            e["s" if MIN else "pc"] = [x[2] for x in vp]
+            if not CF:
+                e["s" if (MIN or ML) else "pc"] = [x[2] for x in vp]
+            if ML and pid in pitchers:
+                e["pit"] = 1
             if final and (trow is not None or tsnap is not None):
-                e["now"] = val(trow, tsnap, pid, key, skill)[0]
+                e["now"] = val(trow, tsnap, pid, key, skill, tpit)[0]
             return e, (sum(played) / len(played) if played else 0)
 
         players = []
@@ -2238,11 +2329,17 @@ def out_trend(sport, date_str, g, fa, fh, final):
         res = {"games": games}
         if players:
             res["players"] = [e for _a, _b, e in players[:OUT_TREND_MAX]]
+            if inferred and not SC:
+                res["inf"] = 1
+        if ML:
+            res["cap"] = MLB_TREND_GAMES
 
         ids, actual = [], False
         if trow:                                   # the game is final: who did start
             if MIN:
                 ids = [pid for pid, p in trow.items() if p[3] and (p[4] or 0) > 0]
+            elif ML:
+                ids = [pid for pid, q in (tpit or {}).items() if q[2]][:1] + [pid for pid, p in trow.items() if p[3] and pid not in pitchers]
             else:
                 for P, top in NFL_START_SLOTS:
                     c = sorted(((_nfl_usage(p), pid) for pid, p in trow.items() if p[2] == P), reverse=True)
@@ -2250,8 +2347,21 @@ def out_trend(sport, date_str, g, fa, fh, final):
             actual = bool(ids)
         if not ids and known:
             is_out = lambda pid: listed.get(pid) in BACK_OUT   # noqa: E731
-            if MIN:
-                last10, last5 = (known[-5:], known[-1:]) if SC else (known[-10:], known[-5:])
+            if ML:
+                prob = (g.get("probables") or {}).get(side)
+                if prob and prob[0]:
+                    ids.append(str(prob[0]))
+                    pitchers.add(str(prob[0]))
+                cand = {}
+                for rows in known[-10:]:
+                    for pid, p in rows.items():
+                        if p[3] and pid not in pitchers:
+                            cand[pid] = cand.get(pid, 0) + 1
+                ok = [pid for pid in cand if not is_out(pid) and any(pid in rows for rows in known[-5:])]
+                ids += sorted(ok, key=lambda pid: -cand[pid])[:9]
+            elif MIN:
+                one = SC or sport == "ncaab"     # no injury report: he has to have been there last time
+                last10, last5 = (known[-5:] if SC else known[-10:], known[-1:]) if one else (known[-10:], known[-5:])
                 cand = {}
                 for rows in last10:
                     for pid, p in rows.items():
@@ -2266,7 +2376,7 @@ def out_trend(sport, date_str, g, fa, fh, final):
                       and any(pid in rows and (SC or (rows[pid][4] or 0) > 0) for rows in last5)]
                 ids = sorted(ok, key=lambda pid: tuple(-x for x in cand[pid]))[:11 if SC else 5]
             else:
-                last4, last2 = known[-4:], known[-2:]
+                last4, last2 = known[-4:], (known[-1:] if CF else known[-2:])
                 use = {}
                 for rows in last4:
                     for pid, p in rows.items():

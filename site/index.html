@@ -648,7 +648,10 @@ details.ncwhy[open] .o0,details.ncwhy:not([open]) .o1{display:none;}
 .icbox .icn{font-size:11.5px;color:var(--muted);margin:5px 0 0;} .icflag{font-size:11px;font-weight:700;color:var(--warn);margin-left:6px;}
 .otbox{margin:8px 0 2px;border:1px solid var(--rule);border-radius:10px;background:var(--surface);font-size:13px;}
 .otbox > summary{list-style:none;cursor:pointer;padding:8px 12px;display:flex;flex-wrap:wrap;gap:3px 10px;align-items:baseline;}
-.otbox > summary::-webkit-details-marker{display:none;} .otbox > summary::after{content:'\25be';margin-left:auto;color:var(--muted);} .otbox[open] > summary::after{transform:rotate(180deg);}
+.otbox > summary::-webkit-details-marker{display:none;}
+.otsh{margin-left:auto;font-size:12px;font-weight:700;color:var(--muted);border:1px solid var(--rule);border-radius:999px;padding:1px 9px;white-space:nowrap;} .otsh::before{content:'Show \25be';} .otbox[open] .otsh::before{content:'Hide \25b4';}
+.otbox > summary .otsum{flex-basis:100%;} .otbox > summary .ottog{flex-basis:100%;margin:4px 0 2px;}
+.otbox:not([open]) .ottog button[aria-pressed="true"]{background:transparent;color:inherit;}
 .otbox .otb{font-weight:800;} .otsum{color:var(--muted);} .otsum b{color:var(--ink);} .otin{padding:0 12px 4px;} .ottog{margin:2px 0 4px;} .ottog button{font-size:12px;padding:5px 10px;}
 .otbox .m-st{display:none;} html.otst .otbox:not(.onlyo) .m-out{display:none;} html.otst .otbox .m-st, .otbox.onlys .m-st{display:block;}
 .otteam{margin-top:8px;} .otteam h5{margin:0 0 4px;font-size:13px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
@@ -2403,11 +2406,14 @@ footer b{color:var(--ink);}
   // game's dashed slot. Display only.
   function outTrendBox(sport, g){
     var T = g.outTrend; if(!T || (!T.away && !T.home)) return '';
-    var NB = sport === 'nba', SC = sport === 'soccer' || sport === 'epl', MN = NB || SC, OUTS = {out:1, 'injured reserve':1, ir:1, suspended:1};
+    var NB = sport === 'nba' || sport === 'ncaab', SC = sport === 'soccer' || sport === 'epl', MN = NB || SC, OUTS = {out:1, 'injured reserve':1, ir:1, suspended:1};
+    var CF = sport === 'cfb', ML = sport === 'mlb', NF = sport === 'nfl', CB = sport === 'ncaab';
+    var INF = SC || !!((T.away && T.away.inf) || (T.home && T.home.inf));   // no injury report: the list is worked out from who has been missing
+    var inn = function(o){ return Math.floor(o / 3)+(o % 3 ? '.'+(o % 3) : '.0'); };   // outs -> innings
     var TON = NB ? 'tonight' : 'today';
     var isBu = function(x){ return SC && x === 0; };   // soccer: on the bench, not used
     var isMiss = function(x){ return NB ? x === 0 : x === null; }, isUnk = function(x){ return x === -1 || x === undefined; };
-    var UNIT = MN ? 'min' : 'snaps';   // -2 (NFL) = played, snaps not known yet
+    var UNIT = MN ? 'min' : CF ? 'touches' : ML ? 'plate appearances' : 'snaps';   // -2 (NFL) = played, snaps not known yet
     var md = function(d){ try { return new Date(d+'T12:00:00').toLocaleDateString('en-US', {month:'short', day:'numeric'}); } catch(e){ return d; } };
     var sd0 = (DATA.slate && DATA.slate.date) || '';
     var days = function(a, b){ return Math.round((new Date(b+'T12:00:00') - new Date(a+'T12:00:00')) / 864e5); };
@@ -2427,37 +2433,46 @@ footer b{color:var(--ink);}
       var mx = SC ? 90 : Math.max.apply(null, f.wi.map(function(j){ return v[j]; }).concat(NB ? [36] : [1]));
       var hgt = function(x, pc){ return x === -2 ? 50 : Math.max(12, Math.min(100, Math.round(!NB && num(pc) ? pc : x / mx * 100))); };
       var hasNow = g.final && !isUnk(e.now), satNow = hasNow && isMiss(e.now);
-      var band = f.k > 0 || (hasNow ? satNow : f.out), b0 = n - f.k;
+      var PIT = !!e.pit, rest = PIT && !f.out && !(INF && !starters);   // a healthy pitcher's days between outings aren't an absence
+      var band = !rest && (f.k > 0 || (hasNow ? satNow : f.out)), b0 = n - f.k;
       var slot = function(j){ var r = G[j], x = v[j], opp = (r[2] ? 'vs ' : '@ ')+teamAbbr(r[1]);
         var tm = r[3] > 0 ? 'team won by '+r[3] : r[3] < 0 ? 'team lost by '+(-r[3]) : 'team tied';
         if(num(r[4]) && r[4]) tm += r[4] > 0 ? ', covered by '+r[4] : ', missed the spread by '+(-r[4]);
         if(isUnk(x)) return '<i class="unk" title="'+esc(md(r[0])+' '+opp+' · no box score saved · '+tm)+'"></i>';
-        if(isMiss(x)) return '<i class="ms" title="'+esc(md(r[0])+' '+opp+' · '+(SC ? 'not in the squad' : 'did not play')+' · '+tm)+'"></i>';
+        if(isMiss(x)) return '<i class="'+(rest ? 'bu' : 'ms')+'" title="'+esc(md(r[0])+' '+opp+' · '+(SC ? 'not in the squad' : PIT ? 'did not pitch' : CF ? 'not in the box score' : 'did not play')+' · '+tm)+'"></i>';
         if(isBu(x)) return '<i class="bu" title="'+esc(md(r[0])+' '+opp+' · on the bench, not used · '+tm)+'"></i>';
-        var bench = MN && e.s && !e.s[j];
+        var bench = (MN || ML) && e.s && !e.s[j];
         var what = MN ? x+' min'+(e.p && num(e.p[j]) ? ', '+e.p[j]+' pts' : '')+(bench ? (SC ? ', came on as a sub' : ', off the bench') : '')
+          : PIT ? inn(x)+' innings'+(e.p && num(e.p[j]) ? ', '+pl(e.p[j], 'run') : '')+(bench ? ', in relief' : ', started')
+          : ML ? pl(x, 'plate appearance')+(e.p && num(e.p[j]) ? ', '+pl(e.p[j], 'hit') : '')+(bench ? ', off the bench' : '')
+          : CF ? pl(x, 'touch').replace('touchs', 'touches')+(e.p && num(e.p[j]) ? ', '+e.p[j]+' yds' : '')
           : (x === -2 ? 'played (snap count not in yet)' : x+' snaps'+(e.pc && num(e.pc[j]) ? ' ('+e.pc[j]+'%)' : ''))+(e.p && num(e.p[j]) ? ', '+e.p[j]+' yds' : '');
         return '<i'+(bench ? ' class="bn"' : x === -2 ? ' class="pu"' : '')+' style="height:'+hgt(x, e.pc && e.pc[j])+'%" title="'+esc(md(r[0])+' '+opp+' · '+what+' · '+tm)+'"></i>'; };
-      var nowSlot = hasNow ? (satNow ? '<i class="ms nowm" title="This game: '+(SC ? 'not in the squad' : 'did not play')+'"></i>' : isBu(e.now) ? '<i class="bu" title="This game: on the bench, not used"></i>' : '<i class="nowp" style="height:'+hgt(e.now)+'%" title="This game: played'+(e.now === -2 ? '' : ' ('+e.now+' '+UNIT+')')+'"></i>')
-        : '<i class="now" title="'+esc((g.final ? 'This game' : 'Next')+(e.st && !SC ? ': listed '+e.st : ': not played yet'))+'"></i>';
+      var nowSlot = hasNow ? (satNow ? '<i class="ms nowm" title="This game: '+(SC ? 'not in the squad' : 'did not play')+'"></i>' : isBu(e.now) ? '<i class="bu" title="This game: on the bench, not used"></i>' : '<i class="nowp" style="height:'+hgt(e.now)+'%" title="This game: played'+(e.now === -2 ? '' : ' ('+(PIT ? inn(e.now)+' innings' : e.now+' '+UNIT)+')')+'"></i>')
+        : '<i class="now" title="'+esc((g.final ? 'This game' : 'Next')+(e.st && !INF ? ': listed '+e.st : ': not played yet'))+'"></i>';
       var s = '';
       for(i = 0; i < n; i++){ if(band && i === b0) s += '<span class="otrun" style="flex:'+(f.k+1)+' 1 0;max-width:'+((f.k+1)*16-2)+'px">'; s += slot(i); }
       if(band && b0 >= n) s += '<span class="otrun" style="flex:1 1 0;max-width:14px">';
       s += nowSlot + (band ? '</span>' : '');
       var hl;
       if(f.last < 0) hl = starters && hasNow ? '<b>First game of the season</b> for them' : 'Hasn\'t played this season';
-      else if(f.k > 0) hl = '<b>'+(SC ? 'Not in the last '+(f.k === 1 ? 'squad' : f.k+' squads') : 'Missed the last '+(f.k === 1 ? 'game' : f.k+' games'))+'</b> · '+pl(days(G[f.last][0], sd0), 'day')+' since he last played ('+md(G[f.last][0])+')';
+      else if(rest) hl = f.k > 0 ? '<b>Last pitched '+md(G[f.last][0])+'</b> · '+pl(f.k, 'team game')+' ago · '+pl(f.wi.length, 'outing')+' in the last '+n : 'Pitched the last game · '+pl(f.wi.length, 'outing')+' in the last '+n;
+      else if(f.k > 0) hl = '<b>'+(SC ? 'Not in the last '+(f.k === 1 ? 'squad' : f.k+' squads') : 'Missed the last '+(f.k === 1 ? 'game' : f.k+' games'))+'</b> · '+pl(days(G[f.last][0], sd0), 'day')+' since he last played ('+md(G[f.last][0])+')'+(f.wi.length < n - f.k ? ' · played '+f.wi.length+' of '+n+(ML ? ' in this stretch' : ' this season') : '');
       else if(f.out) hl = !f.wo.length ? '<b>First game he misses this season</b> · played all '+n : '<b>Newly out</b> · played the last game · had missed '+f.wo.length+' of '+n;
       else if(!f.wo.length) hl = 'Played all '+n+' games';
       else if(f.gap > 0 && f.run <= 5) hl = '<b>Back '+pl(f.run, 'game')+'</b> after missing '+f.gap;
       else if(f.run === 0) hl = 'On the bench last match, not used · played '+f.wi.length+' of '+n;
       else hl = 'Played the last '+f.run+' straight · '+(SC ? 'didn\'t play in ' : 'missed ')+f.wo.length+' of '+n;
-      if(hasNow && !starters) hl += satNow ? (SC ? ' · not in this squad either' : ' · sat this game') : isBu(e.now) ? ' · on the bench this game' : ' · played this game';
+      if(hasNow && !starters) hl += satNow ? (SC ? ' · not in this squad either' : CF ? ' · not in this box score either' : ' · sat this game') : isBu(e.now) ? ' · on the bench this game' : ' · played this game';
       var av = function(arr){ var js = f.wi.filter(function(j){ return v[j] !== -2 && num(arr[j]); }); return js.length ? Math.round(js.reduce(function(a, j){ return a + arr[j]; }, 0) / js.length * 10) / 10 : 0; };
-      var gs = MN && e.s ? f.wi.filter(function(j){ return e.s[j]; }).length : null;
+      var gs = (MN || ML) && e.s ? f.wi.filter(function(j){ return e.s[j]; }).length : null;
       var ft = !f.wi.length ? 'Team '+rec(G, f.wo)+' without him' : 'Team with him '+rec(G, f.wi)+(f.wo.length ? ' · without him '+rec(G, f.wo) : '')
-        + ' · '+(MN ? av(v)+' min'+(e.p ? ', '+av(e.p)+' pts' : '') : Math.round(av(v))+' snaps'+(e.pc && av(e.pc) ? ' ('+Math.round(av(e.pc))+'%)' : ''))+' a game in '+f.wi.length+(gs !== null && gs < f.wi.length ? ' ('+gs+' started)' : '');
-      var st = e.st && !SC ? '<span class="sotag '+(f.out ? 'old' : 'q')+'">'+esc(e.st)+'</span>' : '';
+        + ' · '+(MN ? av(v)+' min'+(e.p ? ', '+av(e.p)+' pts' : '')
+          : PIT ? inn(Math.round(av(v)))+' innings'+(e.p ? ', '+av(e.p)+' runs' : '')
+          : ML ? av(v)+' plate appearances'+(e.p ? ', '+av(e.p)+' hits' : '')
+          : CF ? av(v)+' touches'+(e.p ? ', '+Math.round(av(e.p))+' yds' : '')
+          : Math.round(av(v))+' snaps'+(e.pc && av(e.pc) ? ' ('+Math.round(av(e.pc))+'%)' : ''))+(PIT ? ' an outing in ' : ' a game in ')+f.wi.length+(gs !== null && gs < f.wi.length ? ' ('+gs+(PIT ? ' starts)' : ' started)') : '');
+      var st = e.st && !INF ? '<span class="sotag '+(f.out ? 'old' : 'q')+'">'+esc(e.st)+'</span>' : '';
       return '<div class="otp"><div class="oth"><span class="otn">'+esc(e.n)+(e.pos ? ' <span class="muted">'+esc(e.pos)+'</span>' : '')+st+'</span><span class="otl">'+hl+'</span></div>'
         + '<div class="otw" style="max-width:'+((n + 1) * 16)+'px"><div class="otstrip">'+s+'</div>'+(first ? '<div class="otax"><span>'+esc(md(G[0][0]))+'</span><span>'+(g.final ? 'this game' : TON)+'</span></div>' : '')+'</div>'
         + '<div class="otf">'+ft+'</div></div>';
@@ -2470,28 +2485,37 @@ footer b{color:var(--ink);}
           if(!starters){ var f = facts(e, n), tag = '<span class="sotag '+(f.out ? 'old' : 'q')+'">'+esc(e.st)+'</span>';
             if(f.out) nOut++;
             if(!f.wi.length){ never.push(esc(e.n)+tag); return ''; }
-            if(f.out || SC) abs.push(esc(e.n.split(' ').slice(-1)[0])+' '+(f.k ? f.k+'g' : 'new')); }
+            if(f.out || INF) abs.push(esc(e.n.split(' ').slice(-1)[0])+' '+(f.k ? f.k+'g' : 'new')); }
           else { nSt++; if(S.actual) anyActual = true; }
           return row(e, S, !shown++, starters);
         }).join('');
         if(!starters && (abs.length || never.length)) sums.push('<span class="sop"><b>'+esc(teamAbbr(g[sd]))+'</b> '+(abs.length ? abs.slice(0, 3).join(', ')+(abs.length > 3 ? ' +'+(abs.length - 3) : '') : never.length+' out all season')+'</span>');
-        return '<div class="otteam"><h5>'+teamBadge(g[sd], true)+' '+esc(g[sd])+' <span class="muted">· '+(starters ? (S.actual ? 'started this game' : SC ? 'possible starting eleven' : 'possible starters') : n+(SC ? ' matches' : ' games'))+'</span></h5>'+rows
-          + (never.length ? '<p class="otnv"><span class="muted">'+(NB ? 'Hasn\'t played this season:' : 'No snaps this season:')+'</span> '+never.join(', ')+'</p>' : '')+'</div>';
+        return '<div class="otteam"><h5>'+teamBadge(g[sd], true)+' '+esc(g[sd])+' <span class="muted">· '+(starters ? (S.actual ? 'started this game' : SC ? 'possible starting eleven' : ML ? 'possible lineup' : 'possible starters') : (S.cap && n >= S.cap ? 'last ' : '')+n+(SC ? ' matches' : ' games'))+'</span></h5>'+rows
+          + (never.length ? '<p class="otnv"><span class="muted">'+(NF ? 'No snaps this season:' : 'Hasn\'t played this season:')+'</span> '+never.join(', ')+'</p>' : '')+'</div>';
       }).join('');
     };
     var pOut = panel(false), pSt = panel(true);
     if(!pOut && !pSt) return '';
     var st = false, open = false; try { st = localStorage.getItem('dl-otmode') === 'st'; open = localStorage.getItem('dl-otopen') === '1'; } catch(e){}
     document.documentElement.classList.toggle('otst', st);
-    var stLab = anyActual ? (SC ? 'Starting eleven' : 'Starters') : (SC ? 'Possible eleven' : 'Possible starters');
-    var tog = pOut && pSt ? '<div class="segctl ottog" role="group" aria-label="Show"><button type="button" data-ot="out" aria-pressed="'+(!st)+'">'+(SC ? 'Missing from the last squad' : 'Out or listed')+' ('+((T.away && T.away.players || []).length + (T.home && T.home.players || []).length)+')</button><button type="button" data-ot="st" aria-pressed="'+st+'">'+stLab+' ('+nSt+')</button></div>' : '';
-    var sum = sums.length ? (SC ? '<span class="muted">not in the last squad:</span> ' : '')+sums.join(' · ') : (pOut ? 'players on the injury report' : stLab.toLowerCase());
-    return '<details class="otbox'+(pOut && pSt ? '' : pSt ? ' onlys' : ' onlyo')+'"'+(open ? ' open' : '')+'><summary><span class="otb">Games played and missed</span><span class="otsum">'+sum+'</span></summary><div class="otin">'+tog
+    var stLab = anyActual ? (SC ? 'Starting eleven' : ML ? 'Lineup' : 'Starters') : (SC ? 'Possible eleven' : ML ? 'Possible lineup' : 'Possible starters');
+    var outLab = SC ? 'Missing from the last squad' : !INF ? 'Out or listed' : ML ? 'Regulars not playing' : 'Missed the last game';
+    var tog = pOut && pSt ? '<div class="segctl ottog" role="group" aria-label="Show"><button type="button" data-ot="out" aria-pressed="'+(!st)+'">'+outLab+' ('+((T.away && T.away.players || []).length + (T.home && T.home.players || []).length)+')</button><button type="button" data-ot="st" aria-pressed="'+st+'">'+stLab+' ('+nSt+')</button></div>' : '';
+    var sum = sums.length ? (SC ? '<span class="muted">not in the last squad:</span> ' : INF ? '<span class="muted">'+(ML ? 'regulars not playing:' : 'missed the last game:')+'</span> ' : '')+sums.join(' · ') : (pOut ? 'players on the injury report' : stLab.toLowerCase());
+    return '<details class="otbox'+(pOut && pSt ? '' : pSt ? ' onlys' : ' onlyo')+'"'+(open ? ' open' : '')+'><summary><span class="otb">Games played and missed</span><span class="otsh" aria-hidden="true"></span><span class="otsum">'+sum+'</span>'+tog+'</summary><div class="otin">'
       + (pOut ? '<div class="m-out">'+pOut+'</div>' : '') + (pSt ? '<div class="m-st">'+pSt+'</div>' : '')
-      + '<p class="dvnote">One slot per team game this season, oldest to newest. A bar = he played (taller = '+(SC ? 'more minutes; fainter = came on as a sub' : NB ? 'more minutes; fainter = off the bench' : 'a bigger share of his unit\'s snaps, offense or defense')+'); a small red mark = '+(SC ? 'not in the squad; a hollow mark = on the bench, not used' : 'he didn\'t')+'; the shaded block is the absence he\'s in now, running into '+(g.final ? 'this game' : TON)+' (dashed = not played yet). '
-      + (SC ? 'ESPN has no soccer injury report, so "Missing from the last squad" = regular starters (started half of the club\'s last 10 matches) who weren\'t in the squad for its last match: injured, suspended, rested or dropped, it doesn\'t say which. Every competition counts, so cup rotation shows up too. ' : '"Out or listed" = ESPN\'s injury report for this game'+(g.final ? ', as it stood before the start' : '')+'. ')
-      + (anyActual ? stLab+' = who started this game'+(MN ? '' : ' (the quarterback, lead back, top two receivers and tight end that day)')+'.' : stLab+' = '+(SC ? 'the eleven with the most starts in the club\'s last 5 matches who were in its last squad' : NB ? 'the five with the most starts in the team\'s last 10 games who played one of its last 5 and aren\'t listed out' : 'the quarterback, lead back, top two receivers and tight end by use over the team\'s last 4 games, not listed out')+': a guess, not a confirmed lineup.')
-      + (MN ? '' : ' Snap counts cover every player, linemen and defenders included; they are posted a day or two after a game (a striped bar = played, count not in yet).')+' Tap or hover a slot for the game.'+(SC ? '' : ' In the summary, 12g = has missed 12 straight, new = played the last game.')+' Context, not a pick.</p></div></details>';
+      + '<p class="dvnote">One slot per team game '+(ML ? 'over the team\'s last 30 games' : 'this season')+', oldest to newest. A bar = he played (taller = '
+        + (SC ? 'more minutes; fainter = came on as a sub' : NB ? 'more minutes; fainter = off the bench' : CF ? 'more touches: pass attempts, carries and catches' : ML ? 'more plate appearances, for a pitcher more innings; fainter = off the bench or in relief' : 'a bigger share of his unit\'s snaps, offense or defense')
+        + '); a small red mark = '+(SC ? 'not in the squad; a hollow mark = on the bench, not used' : CF ? 'he isn\'t in that box score' : 'he didn\'t')+'; the shaded block is the absence he\'s in now, running into '+(g.final ? 'this game' : TON)+' (dashed = not played yet). '
+        + (SC ? 'ESPN has no soccer injury report, so "Missing from the last squad" = regular starters (started half of the club\'s last 10 matches) who weren\'t in the squad for its last match: injured, suspended, rested or dropped, it doesn\'t say which. Every competition counts, so cup rotation shows up too. '
+          : CB ? 'There is no college injury report, so "Missed the last game" = regulars (started half of the team\'s last 10 saved games, or 20+ minutes a game) who didn\'t play its last game: injured, suspended or held out, it doesn\'t say which. Only games saved for teams that have been on our slates count. '
+          : CF ? 'There is no college injury report and no snap counts, so "Missed the last game" = the quarterback, lead back, top two receivers and tight end (by use over the four games before, regulars only) who aren\'t in the last box score. A box score only lists players with a pass, carry or catch, so a receiver who was shut out reads as missing; linemen and defenders can\'t be shown. '
+          : ML && INF ? 'No injury report was saved for this game, so "Regulars not playing" = hitters who started half of the team\'s last 30 games and haven\'t played in its last 3 or more. '
+          : '"Out or listed" = ESPN\'s injury report for this game'+(g.final ? ', as it stood before the start' : '')+'. ')
+        + (ML ? 'A pitcher\'s hollow marks are the days between his outings, not games missed. ' : '')
+        + (anyActual ? stLab+' = who started this game'+(MN ? '' : ML ? ' (the starting pitcher first)' : ' (the quarterback, lead back, top two receivers and tight end that day)')+'.'
+          : stLab+' = '+(SC ? 'the eleven with the most starts in the club\'s last 5 matches who were in its last squad' : CB ? 'the five with the most starts in the team\'s last 10 saved games who played its last game' : NB ? 'the five with the most starts in the team\'s last 10 games who played one of its last 5 and aren\'t listed out' : ML ? 'the probable starting pitcher and the nine hitters with the most starts in the team\'s last 10 games' : CF ? 'the quarterback, lead back, top two receivers and tight end by use over the team\'s last 4 games who played its last game' : 'the quarterback, lead back, top two receivers and tight end by use over the team\'s last 4 games, not listed out')+': a guess, not a confirmed lineup.')
+        + (NF ? ' Snap counts cover every player, linemen and defenders included; they are posted a day or two after a game (a striped bar = played, count not in yet).' : '')+' Tap or hover a slot for the game.'+(SC ? '' : ' In the summary, 12g = has missed 12 straight'+(INF ? '' : ', new = played the last game')+'.')+' Context, not a pick.</p></div></details>';
   }
   // remember whether the played / missed box is open (toggle doesn't bubble: listen while capturing)
   document.addEventListener('toggle', function(e){ var d = e.target;
@@ -6002,6 +6026,7 @@ footer b{color:var(--ink);}
       document.querySelectorAll('.abtog button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-ab') === m)); }); }
     var ott = e.target.closest('.ottog button');
     if(ott){ var om = ott.getAttribute('data-ot'); try { localStorage.setItem('dl-otmode', om); } catch(err){}
+      e.preventDefault(); var obx = ott.closest('.otbox'); if(obx && !obx.open) obx.open = true;   // the buttons sit on the fold line: tapping one opens the box on that view
       document.documentElement.classList.toggle('otst', om === 'st');
       document.querySelectorAll('.ottog button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-ot') === om)); }); }
     var cdr = e.target.closest('.cdrng button');
