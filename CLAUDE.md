@@ -2029,6 +2029,16 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   3-12, 3 straight 5-6, 2 or 3 straight 8-18 (30.8%, p=0.05; a 7+ underdog 4-13, none won outright), 4+ straight 10-16.
   Not steady by streak length, the same cut with 2+ starters out is 54-55, and a ROAD underdog missing 3+ vs a favorite on
   2 or 3 straight went 33-21 the other way: noise on 26 games. Portland came in on 2 straight wins. Nothing added.
+  Star's first missed game of the season (2026-12-21, the user's ask the night Darius Garland sat for rest after
+  playing all 27 Clippers games; scratchpad firstout/f.py; 13,684 team-games, 2018-19 and 2021-22 to 2026-12-21, both
+  teams 8+ games, closing spreads, box score; a top-3 scorer by season ppg, 5+ games, who had played every team game and
+  sits tonight; records for FADING his team). 12+ ppg 184-211, 15+ 156-183, 18+ 103-135 (43.3%, p=0.04; the team covers
+  56.7%, +1.4 a game vs the spread; 2026-27 10-16), 20+ 77-99, 25+ 30-38; the top scorer alone 15+ 64-74; fade by season
+  (18+) 13-19, 16-18, 16-21, 18-17, 19-22, 11-22, 10-16. Newly out but had already missed games: 705-720. So the fade
+  loses; if anything the line overreacts to the first absence. Inside it (for the team): .500+ teams 88-51, after a win
+  63-39, with a day off 108-75, games 9-20 76-48; under .500 47-52, on a back-to-back (rest nights) 27-28, an underdog of
+  5+ 45-46, game 41+ 13-21. The next games he misses: 2nd 65-61, 3rd 42-55, 4th 36-41 for the team. About 35 cuts, the
+  18-point line one of five tried. Nothing added.
   Underdogs that cover by 10+ after losing a major player or on a losing streak (2026-12-19, the user's ask: "neural
   network or the best way ... combine potential ways the favorite might have underestimated them ... all the data we have";
   scratchpad dog10/part1.py, model.py). The set: an underdog of 1+ that just lost a top-3 scorer at 15+ ppg (out, 0-2 games
