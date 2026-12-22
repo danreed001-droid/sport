@@ -39,7 +39,7 @@
       "awayMoneyline": -116,
       "awayNetRtg": -0.9,
       "awayPDpg": -0.9,
-      "awayScore": null,
+      "awayScore": 96.0,
       "awaySpread": 1.5,
       "awaySpreadOdds": -105,
       "confidence": null,
@@ -51,7 +51,7 @@
       "homeMoneyline": 106,
       "homeNetRtg": -5.4,
       "homePDpg": -5.1,
-      "homeScore": null,
+      "homeScore": 107.0,
       "homeSpread": -1.5,
       "homeSpreadOdds": -115,
       "injuries": {
@@ -224,11 +224,17 @@
           "record": "168-147",
           "says": "back",
           "team": "Philadelphia 76ers",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         }
       ],
       "time": "7:00 PM ET",
-      "totalsLine": 212.5
+      "totalsLine": 212.5,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "1-2",
@@ -947,11 +953,11 @@
       "awayMoneyline": -236,
       "awayNetRtg": 3.4,
       "awayPDpg": 3.4,
-      "awayScore": null,
+      "awayScore": 95.0,
       "awaySpread": -6.5,
       "awaySpreadOdds": -107,
       "confidence": "solid",
-      "correct": null,
+      "correct": false,
       "gameTotal": 221.5,
       "gameTotalOverOdds": -110,
       "gameTotalUnderOdds": -110,
@@ -959,7 +965,7 @@
       "homeMoneyline": 195,
       "homeNetRtg": -5.3,
       "homePDpg": -5.1,
-      "homeScore": null,
+      "homeScore": 112.0,
       "homeSpread": 6.5,
       "homeSpreadOdds": -113,
       "injuries": {
@@ -1015,9 +1021,9 @@
       },
       "netRtgGap": 51.72,
       "pick": "Portland Trail Blazers",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": false,
+      "pickReturn": -100.0,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -1437,7 +1443,8 @@
           "pct": 54.1,
           "leans": "Portland Trail Blazers",
           "leanPct": 54.1,
-          "against": false
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -1451,7 +1458,8 @@
           "pct": 53.5,
           "leans": "Brooklyn Nets",
           "leanPct": 53.5,
-          "against": false
+          "against": false,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -1465,11 +1473,29 @@
           "pct": 60.1,
           "leans": "Brooklyn Nets",
           "leanPct": 60.1,
-          "against": false
+          "against": false,
+          "result": "hit"
         }
       ],
       "time": "7:30 PM ET",
-      "totalsLine": 221.5
+      "totalsLine": 221.5,
+      "statsCorrect": false,
+      "statsReturn": -100.0,
+      "statsCover": false,
+      "statsSpreadReturn": -100.0,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickCover",
+        "pickReturn",
+        "pickSpreadReturn",
+        "statsCorrect",
+        "statsCover",
+        "statsReturn",
+        "statsSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "2-4",
@@ -1495,11 +1521,11 @@
       "awayMoneyline": 246,
       "awayNetRtg": -4.1,
       "awayPDpg": -4.2,
-      "awayScore": null,
+      "awayScore": 122.0,
       "awaySpread": 7.5,
       "awaySpreadOdds": -105,
       "confidence": "lean",
-      "correct": null,
+      "correct": true,
       "gameTotal": 234.5,
       "gameTotalOverOdds": -112,
       "gameTotalUnderOdds": -108,
@@ -1507,7 +1533,7 @@
       "homeMoneyline": -274,
       "homeNetRtg": 2.8,
       "homePDpg": 2.8,
-      "homeScore": null,
+      "homeScore": 128.0,
       "homeSpread": -7.5,
       "homeSpreadOdds": -115,
       "injuries": {
@@ -1557,9 +1583,9 @@
       },
       "netRtgGap": 41.38,
       "pick": "Miami Heat",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": false,
+      "pickReturn": 36.5,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -1765,7 +1791,8 @@
           "record": "271-240",
           "says": "fade",
           "team": "Miami Heat",
-          "weight": 0.5
+          "weight": 0.5,
+          "result": "hit"
         },
         {
           "against": false,
@@ -1779,11 +1806,29 @@
           "record": "164-124",
           "says": "back",
           "team": "Chicago Bulls",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         }
       ],
       "time": "7:30 PM ET",
-      "totalsLine": 234.5
+      "totalsLine": 234.5,
+      "statsCorrect": false,
+      "statsReturn": -100.0,
+      "statsCover": true,
+      "statsSpreadReturn": 95.24,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickCover",
+        "pickReturn",
+        "pickSpreadReturn",
+        "statsCorrect",
+        "statsCover",
+        "statsReturn",
+        "statsSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "2-2",
@@ -2425,7 +2470,7 @@
       "altCategoryTally": "0-5",
       "altConfidence": "strong",
       "altCorrect": null,
-      "altCover": null,
+      "altCover": false,
       "altPick": "San Antonio Spurs",
       "altReasons": [
         "Scoring margin: favors San Antonio \u2014 Milwaukee's PD/g is voided with Herro (its leading scorer) day-to-day; San Antonio's own +9.9, with Wembanyama healthy, stands on its own merits.",
@@ -2439,13 +2484,13 @@
         "Matchup splits: neutral \u2014 no specific verified mismatch beyond the injuries already counted."
       ],
       "altReturn": null,
-      "altSpreadReturn": null,
+      "altSpreadReturn": -100.0,
       "auditNote": "Herro and LeVert are day-to-day on ESPN, not out; Turner (out) added, 'Harris' removed; Spurs PD/g is +9.9; tally and tier unchanged.",
       "away": "Milwaukee Bucks",
       "awayMoneyline": 544,
       "awayNetRtg": -10.7,
       "awayPDpg": -10.6,
-      "awayScore": null,
+      "awayScore": 103.0,
       "awaySpread": 15.5,
       "awaySpreadOdds": -112,
       "confidence": "solid",
@@ -2457,7 +2502,7 @@
       "homeMoneyline": -770,
       "homeNetRtg": 10,
       "homePDpg": 9.9,
-      "homeScore": null,
+      "homeScore": 118.0,
       "homeSpread": -15.5,
       "homeSpreadOdds": -108,
       "injuries": {
@@ -2516,9 +2561,9 @@
       },
       "netRtgGap": 96.55,
       "pick": "San Antonio Spurs",
-      "pickCover": null,
+      "pickCover": false,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -3121,7 +3166,8 @@
           "pct": 53.5,
           "leans": "San Antonio Spurs",
           "leanPct": 53.5,
-          "against": false
+          "against": false,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -3135,11 +3181,27 @@
           "pct": 54.7,
           "leans": "San Antonio Spurs",
           "leanPct": 54.7,
-          "against": false
+          "against": false,
+          "result": "hit"
         }
       ],
       "time": "8:00 PM ET",
-      "totalsLine": 223.5
+      "totalsLine": 223.5,
+      "statsCorrect": null,
+      "statsReturn": null,
+      "statsCover": true,
+      "statsSpreadReturn": 92.59,
+      "final": true,
+      "gradedFields": [
+        "altCover",
+        "altSpreadReturn",
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn",
+        "statsCover",
+        "statsSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "0-6",
@@ -3429,16 +3491,16 @@
         ],
         "total": [
           228.5,
-          229.5
+          230.5
         ],
         "ml": {
           "home": [
             282.0,
-            349.0
+            331.0
           ],
           "away": [
             -353.0,
-            -449.0
+            -424.0
           ]
         },
         "public": {
@@ -3446,19 +3508,19 @@
           "moneyHome": 44,
           "rlm": null
         },
-        "checked": "2026-12-22T03:05:51+00:00"
+        "checked": "2026-12-22T03:25:57+00:00"
       },
       "liveLine": {
         "awaySpread": -10.5,
         "homeSpread": 10.5,
         "awaySpreadOdds": -108,
         "homeSpreadOdds": -112,
-        "awayMoneyline": -449,
-        "homeMoneyline": 349,
-        "total": 229.5,
-        "overOdds": -107,
-        "underOdds": -113,
-        "at": "2026-12-22T03:05:51+00:00"
+        "awayMoneyline": -424,
+        "homeMoneyline": 331,
+        "total": 230.5,
+        "overOdds": -105,
+        "underOdds": -115,
+        "at": "2026-12-22T03:25:57+00:00"
       },
       "netRtgGap": 27.58,
       "pick": null,
@@ -3479,8 +3541,8 @@
         "awaySpread": -10.5,
         "homeSpreadOdds": -112,
         "awaySpreadOdds": -108,
-        "homeMoneyline": 349,
-        "awayMoneyline": -449
+        "homeMoneyline": 331,
+        "awayMoneyline": -424
       },
       "statsRules": [
         {
@@ -3514,7 +3576,7 @@
         }
       ],
       "time": "10:30 PM ET",
-      "totalsLine": 229.5,
+      "totalsLine": 230.5,
       "starterOut": {
         "checked": "2026-12-22T01:09:09+00:00",
         "line": {

@@ -683,7 +683,7 @@
       "awayMoneyline": 7500,
       "awayPDpg": -21.1,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 55.0,
       "awaySpread": 38.5,
       "awaySpreadOdds": -107,
       "confidence": "solid",
@@ -695,7 +695,7 @@
       "homeMoneyline": -7519,
       "homePDpg": 23,
       "homeRank": 2,
-      "homeScore": null,
+      "homeScore": 117.0,
       "homeSpread": -38.5,
       "homeSpreadOdds": -112,
       "lineMove": {
@@ -722,9 +722,9 @@
       },
       "offGap": 77.47,
       "pick": "Texas Longhorns",
-      "pickCover": null,
+      "pickCover": true,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": 89.29,
       "skipReason": null,
       "skipped": false,
       "statLines": [
@@ -746,10 +746,18 @@
           "says": "fade",
           "team": "Texas Longhorns",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         }
       ],
-      "time": "8:00 PM ET"
+      "time": "8:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "0-1",
