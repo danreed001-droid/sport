@@ -268,6 +268,47 @@ def record_at(sport, date_str, team):
     return hits[0] if len(hits) == 1 else None
 
 
+REG_PERIODS = {"nba": 4, "nfl": 4, "cfb": 4, "ncaab": 2, "mlb": 9}
+_OT_SCHED = {}
+
+
+def overtime_periods(sport, date_str, team, opp, periods=None):
+    """How many extra periods a finished game went (the user's ask, 2026-12-21: mark
+    overtime games on the trend bars): 0 = regulation, 1+ = overtimes (MLB: extra
+    innings), None = not known. From the game's saved periods when the caller has
+    them, else data/raw/schedule/<sport>.json (the date, then a day either side).
+    Soccer has no saved periods."""
+    reg = REG_PERIODS.get(sport)
+    if not reg:
+        return None
+    if isinstance(periods, list) and periods:
+        return max(0, len(periods) - reg)
+    if sport not in _OT_SCHED:
+        try:
+            with open(os.path.join(store.REPO_ROOT, "data", "raw", "schedule", f"{sport}.json"), encoding="utf-8") as f:
+                _OT_SCHED[sport] = json.load(f).get("dates") or {}
+        except (OSError, ValueError):
+            _OT_SCHED[sport] = {}
+    from datetime import date as _date, timedelta as _td
+    from score_slate import _same_team
+    try:
+        d0 = _date.fromisoformat(date_str)
+    except (TypeError, ValueError):
+        return None
+    for off in (0, 1, -1):
+        rows = _OT_SCHED[sport].get((d0 + _td(days=off)).isoformat()) or []
+        for exact in (True, False):
+            for r in rows:
+                if len(r) < 9 or not isinstance(r[7], list) or not r[7]:
+                    continue
+                pair = (r[0], r[1])
+                ok = (team in pair and opp in pair) if exact else (
+                    (_same_team(r[0], team) and _same_team(r[1], opp)) or (_same_team(r[1], team) and _same_team(r[0], opp)))
+                if ok:
+                    return max(0, len(r[7]) - reg)
+    return None
+
+
 def ats_trends(all_docs, slate_date, slate_sports, totals=False):
     """totals=False: cover margin per game; True: points over (+) or under (-)
     the closing total."""
@@ -320,10 +361,12 @@ def ats_trends(all_docs, slate_date, slate_sports, totals=False):
                 continue
             rows = sorted(v, key=lambda r: (r[0], str(r[1])))[-n:]
             # row[6]: the opponent's record going into the game; row[7]: the team's
-            # final margin (also for games with no spread)
+            # final margin (also for games with no spread); row[8]: overtime periods
+            # (0 = regulation, None = not known; `overtime_periods`)
             out[sport][wanted[k]] = [r[:5] + [r[5] if len(r) > 5 else None, record_at(sport, r[0], r[1]),
                                               round(r[2] - r[3], 1) if isinstance(r[2], (int, float)) and isinstance(r[3], (int, float))
-                                              else (r[6] if len(r) > 6 else None)] for r in rows]
+                                              else (r[6] if len(r) > 6 else None),
+                                              overtime_periods(sport, r[0], wanted[k], r[1], r[5] if len(r) > 5 else None)] for r in rows]
     return out
 
 _SCHED = {}

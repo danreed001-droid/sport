@@ -621,6 +621,13 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   postseason ESPN shows the final regular-season record, kept as is.
   MLB abbreviations: `MLB_ABBR` in site/index.html. Bar numbers are left off
   where bars are packed (MLB's daily games on a phone); the hover has them.
+  Overtime marks (2026-12-21, the user's ask: "like the win margin ATS ... I want to know if a game was
+  overtime or not"): atsTrend / ouTrend rows carry row[8], the extra periods (`overtime_periods` in
+  build_site.py, `REG_PERIODS`: 0 = regulation, 1+ = overtimes, MLB extra innings, None = not known; from the
+  row's saved periods, else data/raw/schedule/<sport>.json by date and teams; soccer has none). The bars (ATS
+  and Win margin) print a purple "OT" / "2OT" (MLB "11i") on the zero line, on the side away from the bar
+  (`otTag` / `.otg`, `--ot`), the hover says "went to overtime", each team's header adds "N in overtime", the
+  note has a key, and the totals trend adds it to the game's opponent label.
   Next 3 games (2026-11-19, the user's ask): after tonight's gray bar, each
   team's next 3 games sit on the same calendar as dashed empty outlines (white
   dashes at home) with rest, opponent and its record (`atsNext`, `next_games`
