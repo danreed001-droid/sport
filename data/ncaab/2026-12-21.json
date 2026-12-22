@@ -395,7 +395,7 @@
       "awayMoneyline": 146,
       "awayPDpg": 21,
       "awayRank": 17,
-      "awayScore": null,
+      "awayScore": 48.0,
       "awaySpread": 3.5,
       "awaySpreadOdds": -111,
       "confidence": null,
@@ -407,7 +407,7 @@
       "homeMoneyline": -177,
       "homePDpg": 19.1,
       "homeRank": 6,
-      "homeScore": null,
+      "homeScore": 68.0,
       "homeSpread": -3.5,
       "homeSpreadOdds": -109,
       "lineMove": {
@@ -469,10 +469,16 @@
           "says": "back",
           "team": "Duke Blue Devils",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         }
       ],
-      "time": "7:00 PM ET"
+      "time": "7:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "0-1",
@@ -497,7 +503,7 @@
       "awayMoneyline": 100000,
       "awayPDpg": -27.2,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 48.0,
       "awaySpread": 48.5,
       "awaySpreadOdds": -110,
       "confidence": "solid",
@@ -509,7 +515,7 @@
       "homeMoneyline": -100000,
       "homePDpg": 12.3,
       "homeRank": 7,
-      "homeScore": null,
+      "homeScore": 109.0,
       "homeSpread": -48.5,
       "homeSpreadOdds": -110,
       "lineMove": {
@@ -536,9 +542,9 @@
       },
       "offGap": 99.18,
       "pick": "Florida Gators",
-      "pickCover": null,
+      "pickCover": true,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": 90.91,
       "skipReason": null,
       "skipped": false,
       "statLines": [
@@ -560,10 +566,18 @@
           "says": "fade",
           "team": "Florida Gators",
           "unit": "ATS",
-          "weight": 0.5
+          "weight": 0.5,
+          "result": "miss"
         }
       ],
-      "time": "7:00 PM ET"
+      "time": "7:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "0-1",
@@ -588,7 +602,7 @@
       "awayMoneyline": 30000,
       "awayPDpg": -10.3,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 64.0,
       "awaySpread": 36.5,
       "awaySpreadOdds": -109,
       "confidence": "solid",
@@ -600,7 +614,7 @@
       "homeMoneyline": -30303,
       "homePDpg": 19.4,
       "homeRank": 22,
-      "homeScore": null,
+      "homeScore": 89.0,
       "homeSpread": -36.5,
       "homeSpreadOdds": -111,
       "lineMove": {
@@ -627,9 +641,9 @@
       },
       "offGap": 93.68,
       "pick": "West Virginia Mountaineers",
-      "pickCover": null,
+      "pickCover": false,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "statLines": [
@@ -637,7 +651,14 @@
         "AdjOE 94.5 (3.3th pct, rank 353/365) vs 122.4 (97.0th pct, rank 12/365) \u2014 gap 93.7",
         "West Virginia missing Abraham Oyeadier (out for season, undisclosed)"
       ],
-      "time": "7:00 PM ET"
+      "time": "7:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "0-1",

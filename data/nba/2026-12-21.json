@@ -253,11 +253,11 @@
       "awayMoneyline": 110,
       "awayNetRtg": 2.9,
       "awayPDpg": 2.8,
-      "awayScore": null,
+      "awayScore": 100.0,
       "awaySpread": 2.5,
       "awaySpreadOdds": -114,
       "confidence": "lean",
-      "correct": null,
+      "correct": false,
       "gameTotal": 220.5,
       "gameTotalOverOdds": -109,
       "gameTotalUnderOdds": -111,
@@ -265,7 +265,7 @@
       "homeMoneyline": -130,
       "homeNetRtg": -2.3,
       "homePDpg": -2.3,
-      "homeScore": null,
+      "homeScore": 107.0,
       "homeSpread": -2.5,
       "homeSpreadOdds": -106,
       "injuries": {
@@ -321,9 +321,9 @@
       },
       "netRtgGap": 41.38,
       "pick": "New York Knicks",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": false,
+      "pickReturn": -100.0,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -497,7 +497,24 @@
       ],
       "statsSpread": -2.5,
       "time": "7:00 PM ET",
-      "totalsLine": 220.5
+      "totalsLine": 220.5,
+      "statsCorrect": false,
+      "statsReturn": -100.0,
+      "statsCover": false,
+      "statsSpreadReturn": -100.0,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickCover",
+        "pickReturn",
+        "pickSpreadReturn",
+        "statsCorrect",
+        "statsCover",
+        "statsReturn",
+        "statsSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "2-3",
@@ -523,7 +540,7 @@
       "awayMoneyline": 408,
       "awayNetRtg": -11.5,
       "awayPDpg": -11.4,
-      "awayScore": null,
+      "awayScore": 103.0,
       "awaySpread": 12.5,
       "awaySpreadOdds": -109,
       "confidence": "solid",
@@ -535,7 +552,7 @@
       "homeMoneyline": -548,
       "homeNetRtg": -0.3,
       "homePDpg": -0.3,
-      "homeScore": null,
+      "homeScore": 136.0,
       "homeSpread": -12.5,
       "homeSpreadOdds": -111,
       "injuries": {
@@ -591,9 +608,9 @@
       },
       "netRtgGap": 44.83,
       "pick": "Orlando Magic",
-      "pickCover": null,
+      "pickCover": true,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": 90.09,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -871,7 +888,8 @@
           "record": "819-713",
           "says": "back",
           "team": "Orlando Magic",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         },
         {
           "against": false,
@@ -885,11 +903,25 @@
           "record": "884-786",
           "says": "fade",
           "team": "Sacramento Kings",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         }
       ],
       "time": "7:00 PM ET",
-      "totalsLine": 219.5
+      "totalsLine": 219.5,
+      "statsCorrect": null,
+      "statsReturn": null,
+      "statsCover": true,
+      "statsSpreadReturn": 89.29,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn",
+        "statsCover",
+        "statsSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "1-2",
@@ -3184,7 +3216,7 @@
           "moneyHome": 45,
           "rlm": null
         },
-        "checked": "2026-12-22T02:25:29+00:00"
+        "checked": "2026-12-22T02:30:49+00:00"
       },
       "liveLine": {
         "awaySpread": 10.5,
@@ -3196,7 +3228,7 @@
         "total": 232.5,
         "overOdds": -107,
         "underOdds": -113,
-        "at": "2026-12-22T02:25:29+00:00"
+        "at": "2026-12-22T02:30:49+00:00"
       },
       "netRtgGap": 34.49,
       "pick": "Los Angeles Lakers",
@@ -3206,7 +3238,7 @@
       "skipReason": null,
       "skipped": false,
       "starterOut": {
-        "checked": "2026-12-22T02:25:28+00:00",
+        "checked": "2026-12-22T02:30:48+00:00",
         "line": {
           "open": -10.5,
           "now": -10.5
@@ -3414,7 +3446,7 @@
           "moneyHome": 44,
           "rlm": null
         },
-        "checked": "2026-12-22T02:25:29+00:00"
+        "checked": "2026-12-22T02:30:49+00:00"
       },
       "liveLine": {
         "awaySpread": -10.5,
@@ -3426,7 +3458,7 @@
         "total": 228.5,
         "overOdds": -115,
         "underOdds": -105,
-        "at": "2026-12-22T02:25:29+00:00"
+        "at": "2026-12-22T02:30:49+00:00"
       },
       "netRtgGap": 27.58,
       "pick": null,
