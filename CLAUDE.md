@@ -2640,6 +2640,15 @@ the filter chips show All, Surprises, Saw it coming and the 5 most-used tags, th
 (`NOTEMORE`; a chosen tag never hides); the by-tag table shows the 5 most-used tags with "Show all N tags"
 (`NOTETB`). A row of jump chips tops the section (To note / Your notes / By tag with counts, `noteJumpTo`, the
 jump bar's instant offset scroll), and the order is: still to note, your notes (chips, search, list), by tag.
+One panel at a time (2026-12-23, the user's ask with a screenshot: "looks clunky ... this will get big quick with
+time", "fix"): the section no longer stacks its three blocks. The jump chips became tabs (`NOTETAB`, `data-ntab`,
+localStorage `dl-gntab`; To note / Your notes / By tag with counts; Your notes is the default) and only the chosen
+panel is drawn. Unsaved notes are one bar ("3 notes not saved yet · Dec 20, Dec 21, Dec 22") with one **Save all**
+(`noteIssueUrlAll`: a "notes <first> to <last>" issue carrying `{"days": {date: notes}}`; intake_notes.py `process`
+takes that or the one-date `{"date", "notes"}` block, `_one_day` per date, 45 dates at most; a link past 7,000
+characters falls back to a Save button per date). The to-note list shows 5 with "Show 5 more" (`NOTETN`), and the
+long intro is one line with "How it works" (`details.gnhow`). Phone height with 3 unsaved dates and 32 to note: about
+1,250 px -> 770 px, and it no longer grows with the number of notes.
 `score_slate._norm_team` is memoized (`functools.lru_cache`): a site build called it 19 million times; the
 build went from about 81 s to 58 s.
 

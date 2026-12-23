@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Reads a "notes YYYY-MM-DD" GitHub issue (opened from a game card's Notes tab
-on the pick sheet) and saves your notes on that date's games under `notes` in
-data/mypicks/<date>.json. Run by .github/workflows/pick-intake.yml through
+"""Reads a "notes ..." GitHub issue (opened from a game card's Notes tab or the
+Game notes section on the pick sheet) and saves your notes on each date's games
+under `notes` in data/mypicks/<date>.json. Run by .github/workflows/pick-intake.yml through
 intake_picks.py. A note with no text, tags, "saw it coming" mark or "next time" line removes the saved one.
 
 process(issue) -> (changed, markdown summary)
@@ -18,6 +18,7 @@ from lib import game_notes, store  # noqa: E402
 BLOCK = re.compile(r"```json\s*(\{.*?\})\s*```", re.S)
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 LABEL = game_notes.LABEL
+MAX_DAYS = 45   # dates one issue may carry
 
 
 def process(issue, games_for):
@@ -28,10 +29,22 @@ def process(issue, games_for):
         payload = json.loads(m.group(1))
     except json.JSONDecodeError as e:
         return False, f"Couldn't read the notes block ({e}). Save again from the pick sheet."
-    date_str = payload.get("date")
-    notes = payload.get("notes")
-    if not isinstance(date_str, str) or not DATE.match(date_str) or not isinstance(notes, dict):
-        return False, "The notes block has no date or no notes. Save again from the pick sheet."
+    # One date ({"date", "notes"}) or several at once ({"days": {date: notes}}, the Game notes
+    # section's "Save all", 2026-12-23).
+    days = payload.get("days")
+    items = sorted(days.items()) if isinstance(days, dict) and days else [(payload.get("date"), payload.get("notes"))]
+    changed, parts = False, []
+    for date_str, notes in items[:MAX_DAYS]:
+        if not isinstance(date_str, str) or not DATE.match(date_str) or not isinstance(notes, dict):
+            parts.append("The notes block has no date or no notes. Save again from the pick sheet.")
+            continue
+        ch, text = _one_day(issue, games_for, date_str, notes)
+        changed = changed or ch
+        parts.append(text)
+    return changed, "\n\n".join(parts)
+
+
+def _one_day(issue, games_for, date_str, notes):
     games = games_for(date_str)
     path = os.path.join(store.REPO_ROOT, "data", "mypicks", f"{date_str}.json")
     try:

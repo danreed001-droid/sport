@@ -505,7 +505,8 @@ details.tv table{min-width:0;}
 .gnstat{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:12.5px;}
 .gnok{color:var(--win);font-weight:600;} .gnpend{color:var(--warn);font-weight:700;} .gnhint{color:var(--muted);font-size:12px;}
 .gnsave{display:inline-block;background:var(--ink);color:var(--surface);font-weight:700;font-size:13px;padding:7px 14px;border-radius:8px;text-decoration:none;}
-.gnunsaved{display:flex;flex-direction:column;gap:8px;margin:0 0 14px;font-size:13px;} .gnunsaved .gnsave{margin-left:8px;padding:4px 12px;}
+.gnunsaved{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin:0 0 12px;padding:8px 12px;border:1px solid var(--rule-2);border-radius:10px;background:var(--surface);font-size:13px;} .gnunsaved small{color:var(--muted);margin-left:4px;} .gnunsaved .gnsave{padding:5px 14px;}
+.gnlead{margin-bottom:10px;} .gnhow{display:inline;} .gnhow summary{display:inline;cursor:pointer;color:var(--muted);text-decoration:underline;text-underline-offset:2px;list-style:none;} .gnhow summary::-webkit-details-marker{display:none;} .gnhow[open] summary{display:block;margin:6px 0 4px;} .gnhow span{display:block;color:var(--muted);}
 .gnfilter{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 2px;}
 .gnlist{display:flex;flex-direction:column;gap:10px;margin-top:6px;}
 .gnitem{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:7px;}
@@ -535,11 +536,11 @@ details.tv table{min-width:0;}
 .gntodo1{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--rule);font-size:13px;} .gntodo1 .gnmine{font-size:12px;color:var(--muted);margin-top:2px;}
 .gnmore summary{cursor:pointer;font-size:12.5px;font-weight:600;padding:8px 0 2px;}
 .gnq{width:100%;box-sizing:border-box;margin:14px 0 0;flex:none;max-width:420px;min-height:36px;}
-.gnjump{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;} .gnjmp{border-style:dashed;}
+.gnjump{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;} .gnjmp{border-style:dashed;} .gntabs .gnjmp{border-style:solid;}
 .gncount{font-size:12.5px;color:var(--muted);margin:12px 0 0;}
 .gnpager{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 0;font-size:12.5px;color:var(--muted);} .gnpager .gngo{min-height:34px;}
 .gnmoreb{border-style:dashed;color:var(--muted);}
-#gn-tags{margin-top:22px;}
+#gn-tags{margin-top:0;}
 @media (max-width:600px){.gntext,.gnwhoin,.gnnextin,.gnq{font-size:16px;} .gnq{max-width:none;}}
 tr.gnsub td{color:var(--muted);font-size:12px;} tr.gnsub td:first-child{padding-left:16px;} .gnkey{font-size:12px;margin-top:6px;}
 .gnctx{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--muted);} .gnctx b{color:var(--ink);font-weight:600;} .gnsame{color:var(--warn);font-weight:600;}
@@ -4411,7 +4412,7 @@ footer b{color:var(--ink);}
   // date) until saved through a "notes <date>" issue; scripts/intake_notes.py puts them under `notes` in
   // data/mypicks/<date>.json. DATA.myNotes = the viewed slate's saved notes, DATA.noteRows = every saved note
   // with each team's next game, DATA.noteTags = the tag list (scripts/lib/game_notes.py).
-  var NPEND = {}, NOTE_MAX = 1000, NOTE_NEXT_MAX = 200, NOTE_WHO_MAX = 60, NOTE_TAGS_MAX = 8, NOTEF = 'all', NOTEQ = '', NOPEN = {}, NOTE_PAGE = 5, NOTEN = 5, NOTEMORE = false, NOTETB = false;
+  var NPEND = {}, NOTE_MAX = 1000, NOTE_NEXT_MAX = 200, NOTE_WHO_MAX = 60, NOTE_TAGS_MAX = 8, NOTEF = 'all', NOTEQ = '', NOPEN = {}, NOTE_PAGE = 5, NOTEN = 5, NOTETN = 5, NOTETAB = (function(){ try { return localStorage.getItem('dl-gntab') || ''; } catch(e){ return ''; } })(), NOTEMORE = false, NOTETB = false;
   var NOTE_WHO = ['bigout', 'lostbig'];   // tags that can name the player
   try{ NPEND = JSON.parse(localStorage.getItem('dl-notes') || '{}') || {}; }catch(e){ NPEND = {}; }
   function npSave(){ try{ localStorage.setItem('dl-notes', JSON.stringify(NPEND)); }catch(e){} }
@@ -4448,6 +4449,13 @@ footer b{color:var(--ink);}
     var body = 'Game notes from the pick sheet. Leave the block below as-is \u2014 the Pick intake workflow reads it, saves the notes to data/mypicks/, and closes this issue.\n\n```json\n'
       + JSON.stringify({date:d, notes:NPEND[d] || {}}) + '\n```\n';
     return 'https://github.com/'+DATA.repo+'/issues/new?title='+encodeURIComponent('notes '+d)+'&body='+encodeURIComponent(body);
+  }
+  function noteIssueUrlAll(){   // every unsaved date in one issue; null when too long for a link (then: one Save per date)
+    var ds = Object.keys(NPEND).sort(); if(ds.length < 2) return ds.length ? noteIssueUrl(ds[0]) : null;
+    var body = 'Game notes from the pick sheet. Leave the block below as-is \u2014 the Pick intake workflow reads it, saves the notes to data/mypicks/, and closes this issue.\n\n```json\n'
+      + JSON.stringify({days:NPEND}) + '\n```\n';
+    var u = 'https://github.com/'+DATA.repo+'/issues/new?title='+encodeURIComponent('notes '+ds[0]+' to '+ds[ds.length - 1])+'&body='+encodeURIComponent(body);
+    return u.length > 7000 ? null : u;
   }
   function noteTagLabel(k){ var t = (DATA.noteTags || []).filter(function(x){ return x[0] === k; })[0]; return t ? t[1] : k; }
   function noteTagsFor(sport){ return (DATA.noteTags || []).filter(function(t){ return !t[2] || t[2].indexOf(sport) >= 0; }); }
@@ -4582,7 +4590,7 @@ footer b{color:var(--ink);}
   }
   function notesHtml(){
     return '<section id="gnotes"'+foldCls('gnotes')+'>'+foldHead('gnotes', 'Game notes', 'What happened, in your words')
-      + '<p class="sec-p">Open a finished game\u2019s card (the slate\u2019s <b>Date</b> control goes back to older ones), tap its <b>Notes</b> tab, write what happened and tag each team\u2019s night; the box score suggests tags for you to confirm. Every saved note is listed here with your pick on the game and what each tagged team did in its next game, so a pattern can show up over time, and your latest note on a team shows on its next card. Your own record of what you saw: not a pick and not in any record. Follows the Leagues filter.</p>'
+      + '<div class="sec-p gnlead">Your own notes on finished games, so a pattern can show up over time. <details class="gnhow"><summary>How it works</summary><span>Open a finished game\u2019s card (the slate\u2019s <b>Date</b> control goes back to older ones), tap its <b>Notes</b> tab, write what happened and tag each team\u2019s night; the box score suggests tags for you to confirm. Every saved note is listed here with your pick on the game and what each tagged team did in its next game, and your latest note on a team shows on its next card. Not a pick and not in any record. Follows the Leagues filter.</span></details></div>'
       + '<div id="gnbody"></div></section>';
   }
   function noteRowHas(r, k){
@@ -4617,17 +4625,22 @@ footer b{color:var(--ink);}
     var el = document.getElementById('gnbody'); if(!el) return;
     var rows = (DATA.noteRows || []).filter(function(r){ return sportOn(r.s); });
     var pend = Object.keys(NPEND).sort();
-    var html = pend.length ? '<div class="gnunsaved">'+pend.map(function(d){ var n = Object.keys(NPEND[d]).length;
-        return '<span><span class="gnpend">\u25cf</span> '+n+' note'+(n > 1 ? 's' : '')+' for '+esc(fmtDay(d))+' not saved yet <a class="gnsave" href="'+esc(noteIssueUrl(d))+'" target="_blank" rel="noopener">Save</a></span>'; }).join('')+'</div>' : '';
+    var pendN = pend.reduce(function(n, d){ return n + Object.keys(NPEND[d]).length; }, 0), allUrl = pend.length ? noteIssueUrlAll() : null;
+    var html = pend.length ? '<div class="gnunsaved"><span><span class="gnpend">\u25cf</span> <b>'+pendN+' note'+(pendN > 1 ? 's' : '')+' not saved yet</b> <small>'+pend.map(function(d){ return esc(fmtDay(d)); }).join(', ')+'</small></span>'
+      + (allUrl ? '<a class="gnsave" href="'+esc(allUrl)+'" target="_blank" rel="noopener">Save'+(pend.length > 1 ? ' all' : '')+'</a>'
+          : pend.map(function(d){ return '<a class="gnsave" href="'+esc(noteIssueUrl(d))+'" target="_blank" rel="noopener">Save '+esc(fmtDay(d))+'</a>'; }).join(''))+'</div>' : '';
     // Finished games you had a pick on that have no note yet: one tap to the card's Notes tab.
-    var todo = (DATA.noteTodo || []).filter(function(r){ return sportOn(r.s) && !(NPEND[r.d] || {})[r.id]; });
+    var todo = (DATA.noteTodo || []).filter(function(r){ return sportOn(r.s) && !(NPEND[r.d] || {})[r.id]; }), todoHtml = '';
     if(todo.length){
       var trow = function(r){ return '<div class="gntodo1"><span><b>'+esc(fmtDay(r.d))+'</b> \u00b7 '+esc(DATA.sportLabels[r.s] || r.s)+' \u00b7 '+esc(nick(r.a, r.s))+' '+r.sc[0]+', '+esc(nick(r.h, r.s))+' '+r.sc[1]
         + notePickTxt(r.mp, r.s)+'</span><button type="button" class="gngo" data-notego="'+esc(r.id)+'" data-noted="'+esc(r.d)+'">\u270e Add note</button></div>'; };
-      html += '<div class="gntodo" id="gn-todo"><h3 class="uch">Still to note: finished games you had a pick on ('+todo.length+')</h3>'+todo.slice(0, 5).map(trow).join('')
-        + (todo.length > 5 ? '<details class="gnmore"><summary>Show '+(todo.length - 5)+' more</summary>'+todo.slice(5).map(trow).join('')+'</details>' : '')+'</div>';
+      var tn = Math.min(NOTETN, todo.length), tleft = todo.length - tn;
+      todoHtml = '<div class="gntodo" id="gn-todo"><h3 class="uch">Finished games you had a pick on, no note yet</h3>'+todo.slice(0, tn).map(trow).join('')
+        + (todo.length > NOTE_PAGE ? '<div class="gnpager"><span>'+tn+' of '+todo.length+', newest first</span>'
+            + (tleft ? '<button type="button" class="gngo" data-ntodo="page">Show '+Math.min(NOTE_PAGE, tleft)+' more</button>' : '')
+            + (tn > NOTE_PAGE ? '<button type="button" class="gngo" data-ntodo="less">Back to the latest '+NOTE_PAGE+'</button>' : '')+'</div>' : '')+'</div>';
     }
-    if(!rows.length){ el.innerHTML = html + '<p class="sec-p">No saved notes yet. Any finished game works, not only the ones above: use the slate\u2019s <b>Date</b> control and tap <b>\u270e Add a note</b> on a card.</p>'; return; }
+    if(!rows.length){ el.innerHTML = html + todoHtml + '<p class="sec-p">No saved notes yet. Any finished game works, not only the ones above: use the slate\u2019s <b>Date</b> control and tap <b>\u270e Add a note</b> on a card.</p>'; return; }
     var uses = {};
     rows.forEach(function(r){ ['away', 'home'].forEach(function(side){ ((r.g || {})[side] || []).forEach(function(k){
       var s = (r.mp || {}).s, mine = s && s.r && s.side !== 'draw' ? {on:s.side === side, r:s.r} : null;
@@ -4639,13 +4652,17 @@ footer b{color:var(--ink);}
       return '<tr'+(sub ? ' class="gnsub"' : '')+'><td>'+(sub ? '\u21b3 ' : '')+esc(label)+'</td><td>'+U.length+'</td><td>'+noteRec(a)+'</td><td>'+noteAts(a)+'</td><td>'+noteRec(b)+'</td><td>'+noteAts(b)+'</td><td>'+noteMineRec(U, true)+'</td><td>'+noteMineRec(U, false)+'</td></tr>'; };
     // Most-used tags first, so the short versions of the chip row and the table show the ones that matter.
     var byUse = used.map(function(t, i){ return [t, i]; }).sort(function(a, b){ return uses[b[0][0]].length - uses[a[0][0]].length || a[1] - b[1]; }).map(function(x){ return x[0]; });
-    var jump = [];
-    if(todo.length) jump.push(['gn-todo', 'To note', todo.length]);
-    jump.push(['gn-list', 'Your notes', rows.length]);
-    if(used.length) jump.push(['gn-tags', 'By tag', used.length]);
-    if(jump.length > 1) html = '<div class="gnjump" role="group" aria-label="Jump within Game notes">'+jump.map(function(j){
-      return '<button type="button" class="gnchip gnjmp" data-njump="'+j[0]+'">'+j[1]+' <small>'+j[2]+'</small></button>'; }).join('')+'</div>' + html;
-    html += '<div id="gn-list"><h3 class="uch">Your notes</h3>';
+    // One panel at a time (2026-12-23: the three stacked blocks made the section long, and longer with every note).
+    var tabs = [];
+    if(todo.length) tabs.push(['todo', 'To note', todo.length]);
+    tabs.push(['list', 'Your notes', rows.length]);
+    if(used.length) tabs.push(['tags', 'By tag', used.length]);
+    var tab = tabs.some(function(t){ return t[0] === NOTETAB; }) ? NOTETAB : 'list';
+    if(tabs.length > 1) html += '<div class="gnjump gntabs" role="group" aria-label="Game notes: what to show">'+tabs.map(function(j){
+      return '<button type="button" class="gnchip gnjmp" data-ntab="'+j[0]+'" aria-pressed="'+(tab === j[0])+'">'+j[1]+' <small>'+j[2]+'</small></button>'; }).join('')+'</div>';
+    if(tab === 'todo'){ el.innerHTML = html + todoHtml; return; }
+    if(tab === 'list'){
+    html += '<div id="gn-list">';
     if(used.length || seenN.yes || seenN.no){
       var chip = function(k, label, n){ return '<button type="button" class="gnchip" data-nf="'+k+'" aria-pressed="'+(NOTEF === k)+'">'+label+' <small>'+n+'</small></button>'; };
       var tagChip = function(t){ return chip(t[0], esc(t[1]), rows.filter(function(r){ return noteRowHas(r, t[0]); }).length); };
@@ -4658,7 +4675,8 @@ footer b{color:var(--ink);}
     }
     html += '<input type="search" id="gnq" class="lvq gnq" placeholder="Find a team or a word in your notes" aria-label="Find a team or a word in your notes" value="'+esc(NOTEQ)+'" autocomplete="off" spellcheck="false">'
       + '<div id="gnlistwrap">'+noteListHtml(rows)+'</div></div>';
-    if(used.length){
+    }
+    if(tab === 'tags' && used.length){
       var trTag = function(t){ var U = uses[t[0]], by = {}, out = tr(t[1], U);
         if(NOTE_WHO.indexOf(t[0]) >= 0){ U.forEach(function(u){ if(u.who) (by[u.who.toLowerCase()] = by[u.who.toLowerCase()] || {n:u.who, U:[]}).U.push(u); });
           Object.keys(by).sort().forEach(function(k){ out += tr(by[k].n, by[k].U, true); }); }
@@ -4733,8 +4751,11 @@ footer b{color:var(--ink);}
     if(e.target.closest && e.target.closest('[data-nmoretags]')){ NOTEMORE = !NOTEMORE; renderNotes(); return; }
     if(e.target.closest && e.target.closest('[data-ntable]')){ NOTETB = !NOTETB; renderNotes();
       if(!NOTETB) noteJumpTo('gn-tags'); return; }
-    var nj = e.target.closest && e.target.closest('[data-njump]');
-    if(nj){ noteJumpTo(nj.getAttribute('data-njump')); return; }
+    var nj = e.target.closest && e.target.closest('[data-ntab]');
+    if(nj){ NOTETAB = nj.getAttribute('data-ntab'); try { localStorage.setItem('dl-gntab', NOTETAB); } catch(err){} NOTETN = NOTE_PAGE; renderNotes(); return; }
+    var nt = e.target.closest && e.target.closest('[data-ntodo]');
+    if(nt){ NOTETN = nt.getAttribute('data-ntodo') === 'less' ? NOTE_PAGE : NOTETN + NOTE_PAGE; renderNotes();
+      if(NOTETN === NOTE_PAGE) noteJumpTo('gn-todo'); return; }
     var go = e.target.closest && e.target.closest('[data-notego]');
     if(go){
       var gid = go.getAttribute('data-notego'), d = go.getAttribute('data-noted');
