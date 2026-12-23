@@ -277,7 +277,7 @@
       "awayMoneyline": 4800,
       "awayPDpg": -7,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 66.0,
       "awaySpread": 27.5,
       "awaySpreadOdds": -111,
       "confidence": "solid",
@@ -289,7 +289,7 @@
       "homeMoneyline": -10000,
       "homePDpg": 21.5,
       "homeRank": 4,
-      "homeScore": null,
+      "homeScore": 83.0,
       "homeSpread": -27.5,
       "homeSpreadOdds": -109,
       "lineMove": {
@@ -326,9 +326,9 @@
       },
       "offGap": 87.1,
       "pick": "LSU Tigers",
-      "pickCover": null,
+      "pickCover": false,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "statLines": [
@@ -350,10 +350,18 @@
           "says": "fade",
           "team": "LSU Tigers",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         }
       ],
-      "time": "6:00 PM ET"
+      "time": "6:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "0-3",
@@ -379,7 +387,7 @@
       "awayMoneyline": 7200,
       "awayPDpg": -18.9,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 57.0,
       "awaySpread": 27.5,
       "awaySpreadOdds": -112,
       "confidence": "solid",
@@ -391,7 +399,7 @@
       "homeMoneyline": -7194,
       "homePDpg": 15,
       "homeRank": 5,
-      "homeScore": null,
+      "homeScore": 100.0,
       "homeSpread": -27.5,
       "homeSpreadOdds": -108,
       "lineMove": {
@@ -428,9 +436,9 @@
       },
       "offGap": 37.1,
       "pick": "Michigan State Spartans",
-      "pickCover": null,
+      "pickCover": true,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": 92.59,
       "skipReason": null,
       "skipped": false,
       "statLines": [
@@ -452,7 +460,8 @@
           "leans": "Michigan State Spartans",
           "leanPct": 54.7,
           "against": true,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -467,7 +476,8 @@
           "leans": "Oakland Golden Grizzlies",
           "leanPct": 56.9,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -482,16 +492,24 @@
           "leans": "Oakland Golden Grizzlies",
           "leanPct": 52.1,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         }
       ],
-      "time": "6:00 PM ET"
+      "time": "6:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "0-4",
       "altConfidence": "lean",
       "altCorrect": null,
-      "altCover": null,
+      "altCover": false,
       "altPick": "Kansas Jayhawks",
       "altReasons": [
         "Scoring margin: Kansas's +16.9 PD/g vs Indiana State's -6.9 \u2014 favors Kansas Jayhawks.",
@@ -505,13 +523,13 @@
         "Matchup splits: Kansas's defense (93.7 AdjDE, 5th nationally) against Indiana State's offense (101.7 AdjOE, 285th) is a lopsided unit mismatch \u2014 favors Kansas Jayhawks."
       ],
       "altReturn": null,
-      "altSpreadReturn": null,
+      "altSpreadReturn": -100.0,
       "auditNote": "Research check: Kansas is 10-2; Indiana State's Karmani Gregory and Kansas's Council Jr. and Parker Jr. are out. Tally 0-4 and the Kansas lean stand.",
       "away": "Indiana State Sycamores",
       "awayMoneyline": 1900,
       "awayPDpg": -6.9,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 61.0,
       "awaySpread": 31.5,
       "awaySpreadOdds": -110,
       "confidence": "solid",
@@ -523,7 +541,7 @@
       "homeMoneyline": -10000,
       "homePDpg": 16.9,
       "homeRank": 12,
-      "homeScore": null,
+      "homeScore": 91.0,
       "homeSpread": -31.5,
       "homeSpreadOdds": -110,
       "lineMove": {
@@ -556,9 +574,9 @@
       },
       "offGap": 76.4,
       "pick": "Kansas Jayhawks",
-      "pickCover": null,
+      "pickCover": false,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "statLines": [
@@ -566,7 +584,16 @@
         "Off eff 101.7 (rank 285 of 365) vs 123.4 (rank 7) \u2014 off gap 76.4",
         "Def eff: Indiana State 110.8 (rank 228) vs Kansas 93.7 (rank 5) \u2014 no def-veto"
       ],
-      "time": "6:00 PM ET"
+      "time": "6:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "altCover",
+        "altSpreadReturn",
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altCategoryTally": "0-4",
@@ -688,7 +715,7 @@
       "lineMove": {
         "spread": [
           -27.5,
-          -27.5
+          -28.5
         ],
         "total": [
           160.5,
@@ -697,25 +724,26 @@
         "ml": {
           "home": [
             -10000.0,
-            -10000.0
+            -7200.0
           ],
           "away": [
             3500.0,
-            3100.0
+            2600.0
           ]
         },
-        "checked": "2026-12-23T00:55:36+00:00"
+        "checked": "2026-12-23T01:51:11+00:00"
       },
       "liveLine": {
-        "awaySpread": 27.5,
-        "homeSpread": -27.5,
-        "awaySpreadOdds": -110,
-        "homeSpreadOdds": -110,
-        "awayMoneyline": 3100,
+        "awaySpread": 28.5,
+        "homeSpread": -28.5,
+        "awaySpreadOdds": -111,
+        "homeSpreadOdds": -109,
+        "awayMoneyline": 2600,
+        "homeMoneyline": -7200,
         "total": 162.5,
-        "overOdds": -106,
-        "underOdds": -114,
-        "at": "2026-12-23T00:55:36+00:00"
+        "overOdds": -111,
+        "underOdds": -108,
+        "at": "2026-12-23T01:51:11+00:00"
       },
       "offGap": 36.5,
       "pick": "BYU Cougars",
