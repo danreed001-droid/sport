@@ -2534,6 +2534,11 @@ skipped, though the user's text names some of them.
   65-71. Record 0-4. The 12-21 runs and the 12-22 morning run could not be read: a scheduled run's session isn't in
   `list_sessions`, and the task only keeps its latest run's id (`last_run`), so their cards are lost unless the user
   copies them from those runs in the app.
+  That step 0 did NOT work (12-23, 11:02 AM ET run): a scheduled run has no `add_repo` tool at all ("No such tool
+  available"), and the push got the same 403. Nothing in a prompt can fix it: the repository has to be added to the
+  task in the app. Until then a run's card can be copied over from its transcript (the trigger's `last_run.session_id`,
+  `list_events`) before the next run replaces that id; the 12-23 card (Georgetown +13.5 at UConn, -114) was saved that
+  way before its 3 PM tip (`recoveredAt`).
   Check after changing a task: `gh api "repos/danreed001-droid/sport/commits?path=data/newclaude&per_page=5"`.
 
 - One record (2026-12-20, the user's call: "prop and no prop should go into 1"): New Claude's spreads, totals and
