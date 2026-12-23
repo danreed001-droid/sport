@@ -370,7 +370,7 @@
       "awayMoneyline": 115,
       "awayNetRtg": 3.8,
       "awayPDpg": 3.8,
-      "awayScore": null,
+      "awayScore": 127.0,
       "awaySpread": 2.5,
       "awaySpreadOdds": -111,
       "confidence": "skip",
@@ -382,7 +382,7 @@
       "homeMoneyline": -136,
       "homeNetRtg": 2.6,
       "homePDpg": 2.6,
-      "homeScore": null,
+      "homeScore": 117.0,
       "homeSpread": -2.5,
       "homeSpreadOdds": -109,
       "injuries": {
@@ -717,11 +717,17 @@
           "record": "168-149",
           "says": "back",
           "team": "Detroit Pistons",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         }
       ],
       "time": "8:00 PM ET",
-      "totalsLine": 218.5
+      "totalsLine": 218.5,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "4-0",
