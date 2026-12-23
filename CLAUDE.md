@@ -8,6 +8,17 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
 - **Picks:** the daily Diamond Ledger Routines (NFL, CFB, MLB, NBA/NCAAB,
   soccer) research each day's games and write the slate to the ledger
   database only. They don't push to git.
+  **Basketball Routine paused (2026-12-23, the user's call: "for nba and college --- lets pause the
+  2nd opinion and ledger fetches and picks ... since they are not working").** The scheduled task
+  "Diamond Ledger — Basketball (NBA + college)" (daily 11:00 AM ET; it wrote the Ledger and Second
+  Opinion for the NBA and men's college basketball) is switched off (`enabled: false`; turn it back on
+  in the app's scheduled tasks, or `update_trigger enabled=true`). From 12-23 the NBA and NCAAB slates
+  are the ESPN-built stand-ins (`autoSlate`: `nba_stats_signals.build_espn_slate`, `auto_slate.py
+  ncaab`), so cards read "The Ledger: No pick" / "Second Opinion: Pass"; NBA Stats, NBA Totals,
+  storylines, New Claude, the user's picks and grading are unchanged, and the two models' records to
+  12-22 stay on the page. The 11:40 research check has no database doc for those sports, so it skips
+  them (no `auditReport`, no ESPN injury check of Routine notes: there are none). NFL, CFB and soccer
+  Routines still run.
 - **Into the repo:** the hourly "Diamond Ledger — sync to GitHub" Routine runs
   `scripts/sync_ledger.py` on an export of the database and commits new or
   changed slates in `data/<sport>/` to `main`. Repo-owned fields (picks the
@@ -2492,6 +2503,20 @@ skipped, though the user's text names some of them.
   `scripts/check_newclaude.py <file> [--prev <the file before the later run>]` checks the format, the 3 + 3
   limit and, with --prev, that no earlier pick was deleted, re-priced or un-withdrawn; both runs use it before
   committing. The runs commit only data/newclaude/<date>.json.
+
+- Scheduled runs couldn't save (found 2026-12-23, the user's ask: "why are claude picks not working, only
+  worked on dec 20"). The 12-20 card was pushed from a working session. Every scheduled run after it (12-21,
+  12-22, both times a day) did the research and wrote a card, then `git push` was refused: "access denied by
+  the git proxy: danreed001-droid/sport is not in this session's authorized repository set". A task made
+  with `create_trigger` from a session starts its runs with NO repository attached (`get_session`: no
+  `sources`; the "sync to GitHub" task, made in the app with the repo chosen, has it), and the runs looked
+  for `add_repo` with a ToolSearch keyword search, which doesn't list it (it is an ordinary tool, not a
+  deferred one), so they gave up. "Diamond Ledger — pregame research" had the same fault from its first
+  scheduled run (12-15 to 12-22: nothing saved). Fix, 12-23: both task prompts now start with a step 0 that
+  calls `mcp__claude-code-remote__add_repo` (owner danreed001-droid, repo sport, access push) directly, then
+  `git push --dry-run`, and sends a push notification if it is still refused. If a run still can't push, the
+  task needs the repository added in the app (scheduled task -> repositories), or to be re-made from there.
+  Check after changing a task: `gh api "repos/danreed001-droid/sport/commits?path=data/newclaude&per_page=5"`.
 
 - One record (2026-12-20, the user's call: "prop and no prop should go into 1"): New Claude's spreads, totals and
   props are one model record everywhere on the page. The plays keep their three types (`nc` / `nctotal` / `ncprop`,
