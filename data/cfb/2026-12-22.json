@@ -2,7 +2,7 @@
   "date": "2026-12-22",
   "weekday": "Tuesday",
   "sport": "cfb",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-22T13:09:27.000Z",
   "auditChanges": [
     "Arizona State @ Washington: Second Opinion pass -> strong Washington (tally 7-5 -> 11-5: Pattern D, market move and x2 injury cluster); trend check now favors neither team."
@@ -18,8 +18,8 @@
       "altBlowoutSpreadReturn": null,
       "altCategoryTally": "Washington 11 - Arizona State 5 (net Washington +6, combined category+trend)",
       "altConfidence": "strong",
-      "altCorrect": null,
-      "altCover": null,
+      "altCorrect": true,
+      "altCover": true,
       "altPick": "Washington",
       "altReasons": [
         "Scoring margin: Washington +4.7 PD/g vs Arizona State -0.1 PD/g favors Washington",
@@ -30,8 +30,8 @@
         "Market: the DraftKings line opened Washington -4.5 and is now -9.5, favors Washington",
         "Matchup splits: Arizona State's secondary is missing CB Bimage and safeties Wilson and Rawls against a Washington passing game that averages 269 passing yards a game, favors Washington"
       ],
-      "altReturn": null,
-      "altSpreadReturn": null,
+      "altReturn": 29.85,
+      "altSpreadReturn": 90.91,
       "altTrendCheck": "Arizona State (last game @ Arizona, L 21-42; CBS box score): 482 total net yards, 369 pass yds / 54 att, 40 rush att. Lost by 21 (11+) with 426+ total yards -> Pattern A 'bad beat' fires, Arizona State +2. Rush/pass ratio 40/54=0.74 (<=1.0) and rush att 40 (>=34) -> Pattern C fade fires, Washington +2. Pass att 54 (>=41) and rush att 40 (>=34) -> Pattern D fade also fires, Washington +2 (missed in the original slate). Washington (last game vs Oregon, W 33-27 2OT): 296 pass yds / 40 att (YPA 7.40, under 7.5) -> Pattern B does not fire. Rush/pass ratio 35/40=0.875 and rush att 35 -> Pattern C fade fires, Arizona State +2. Pass att 40 (<41) -> Pattern D does not fire. Totals: Arizona State +4, Washington +4. Net zero, favors neither.",
       "altTrendCorrect": null,
       "altTrendCover": null,
@@ -45,7 +45,7 @@
       "awayQB": "Jake Fette",
       "awayQBEff": 125.2,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 23.0,
       "awaySpread": 9.5,
       "awaySpreadOdds": -110,
       "awayYPP": 4.9,
@@ -60,7 +60,7 @@
       "homeQB": "Demond Williams Jr.",
       "homeQBEff": 140.6,
       "homeRank": 19,
-      "homeScore": null,
+      "homeScore": 41.0,
       "homeSpread": -9.5,
       "homeSpreadOdds": -110,
       "homeYPP": 5.2,
@@ -112,5 +112,6 @@
       ],
       "time": "8:30 PM ET"
     }
-  ]
+  ],
+  "scoredAt": "2026-12-23T05:18:05.529596+00:00"
 }
