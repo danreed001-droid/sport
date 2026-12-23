@@ -129,6 +129,38 @@ conferences, lines posted at several books.
   picks unless that section would otherwise be empty and there is still a clear
   edge.
 
+## The must-have rule: no pick without all three
+
+(The user's call, 2026-12-23, after a 0-5 start with numbers often "not
+found". It applies from the 2026-12-24 card on, to every new pick in either
+run, with no exceptions: not for a strong reason, not for an empty section.)
+
+Before a game can have a pick, all three of these must actually have been found
+on a page opened today, and written in the pick's `found` field:
+
+1. **The opening line** (`found.open`) of the very thing being bet: the spread
+   for a spread, the total for a total, that player's own number for a prop.
+   The current line, or the line at an earlier look today, is not the opener.
+2. **The injury report for BOTH teams** (`found.injuries.away` / `.home`): NBA,
+   the official report with that team's entry submitted ("not yet submitted"
+   means no pick now; the later run can look again). College, where there is
+   usually no official report: a dated report from today or yesterday, or the
+   last box score, for each team. A player listed questionable is a found
+   report (use `recheck`); no information about a team is not.
+3. **The back-to-back records of BOTH teams** (`found.b2b.away` / `.home`):
+   NBA, each team's straight-up and against-the-spread record on the second
+   night of back-to-backs, this season (and last season when this season has
+   fewer than 10), with the number of games, whether or not either team is on
+   one tonight. Counting them from a team's schedule and results page (Covers,
+   ESPN) is fine and is often the only way. College teams rarely play
+   back-to-backs: give each team's days since its last game instead.
+
+If any one is missing, there is no pick on that game: say in its research row
+which one was missing. Never fill a gap with a guess or from memory. Do the
+three checks on the games that look promising first, before spending time on
+the rest. `scripts/check_newclaude.py` refuses a new pick without them. The
+later run does not withdraw an earlier pick just because of this rule.
+
 ## The later run of the day
 
 (The user's call, 2026-12-20: run twice a day "so we get latest info". This
@@ -199,7 +231,12 @@ writes them ("Boston Celtics", "UConn Huskies").
       "line": -4.5,
       "odds": -110,
       "book": "where that number is posted",
-      "open": "the opening line, if found",
+      "open": "the opening line",
+      "found": {
+        "open": "the opening line of this bet and where it was found",
+        "injuries": {"away": "that team's report, source and time", "home": "..."},
+        "b2b": {"away": "NBA: 2-2 SU, 1-3 ATS this season (4 games); college: days since its last game", "home": "..."}
+      },
       "confidence": "low | medium | high",
       "reason": "2-4 sentences: the concrete reason the line is off",
       "situational": "the one-line situational edge for the game",

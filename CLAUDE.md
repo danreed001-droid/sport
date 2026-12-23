@@ -2541,6 +2541,13 @@ skipped, though the user's text names some of them.
   way before its 3 PM tip (`recoveredAt`).
   Check after changing a task: `gh api "repos/danreed001-droid/sport/commits?path=data/newclaude&per_page=5"`.
 
+- Must-have rule (2026-12-23, the user's call after an 0-5 start: "yes add that rule"): from the 12-24 card on, New
+  Claude makes no pick unless it found the opening line of that bet, both teams' injury reports (NBA: submitted) and both
+  teams' back-to-back records (college: days since the last game). In docs/models/new_claude.md ("The must-have rule")
+  and enforced by scripts/check_newclaude.py (`must_have`, `MUST_HAVE_FROM`): every new pick carries `found` {open,
+  injuries {away, home}, b2b {away, home}}; a missing or "not found" / "not yet submitted" entry fails the file. Earlier
+  picks and cards aren't touched.
+
 - Its record in the box (2026-12-23, the user's ask: "you said claude had been making picks ... but I only see 1
   day"): the New Claude box ends with "Its record so far" (`ncHist` in site/index.html, from DATA.plays): W-L and
   profit over every graded pick, then its picks from the other days, newest first, 5 at a time ("Show all N earlier

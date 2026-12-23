@@ -7,6 +7,8 @@
 The format is in docs/models/new_claude.md. Prints each problem and exits 1
 when there is one; prints a one-line count and exits 0 when the file is good.
 The daily New Claude runs use it so a malformed file never reaches the page.
+From the 2026-12-24 card on a new pick must also carry `found`: the opening
+line, both teams' injury reports and both teams' back-to-back records.
 
 --prev is for the later run of the day: the file as it was before that run
 (`git show HEAD:data/newclaude/<date>.json`). Every earlier pick must still be
@@ -39,6 +41,40 @@ GRADER = ("result", "profit", "awayScore", "homeScore", "actual", "gradedAt")
 FIXED = ("league", "kind", "team", "side", "player", "stat", "line", "odds") + GRADER
 
 
+# The must-have rule (the user's call, 2026-12-23): no pick unless the opening
+# line, both teams' injury reports and both teams' back-to-back records (college:
+# days since the last game) were found.
+MUST_HAVE_FROM = "2026-12-24"
+_MISSING = re.compile(r"^\W*(not (found|checked|pulled|available|refreshed|posted|listed anywhere)|no (opener|report|information|info|data)\b"
+                      r"|could ?n[o']t|unknown|unconfirmed|n/?a\b|none found|null|tbd|\?)", re.I)
+_NOT_IN = re.compile(r"(not|hasn't|has not)( yet)?( been)? submitted", re.I)
+
+
+def _found(v):
+    return isinstance(v, str) and bool(v.strip()) and not _MISSING.search(v)
+
+
+def must_have(p):
+    """What a new pick is missing under the must-have rule."""
+    f = p.get("found")
+    if not isinstance(f, dict):
+        return ["found is missing (opening line, both injury reports, both back-to-back records): no pick without all three"]
+    out = []
+    if not _found(f.get("open")) or not re.search(r"\d|\bpk\b|pick", f["open"], re.I):
+        out.append("the opening line was not found (found.open)")
+    inj = f.get("injuries") if isinstance(f.get("injuries"), dict) else {}
+    b2b = f.get("b2b") if isinstance(f.get("b2b"), dict) else {}
+    # NBA: a W-L record; college: a number of days
+    need = r"\d+\s*[-\u2013]\s*\d+" if p.get("league") == "nba" else r"\d"
+    for s in ("away", "home"):
+        if not _found(inj.get(s)) or _NOT_IN.search(inj[s]):
+            out.append(f"the {s} team's injury report was not found (found.injuries.{s})")
+        if not _found(b2b.get(s)) or not re.search(need, b2b[s]):
+            what = "back-to-back record" if p.get("league") == "nba" else "days since its last game"
+            out.append(f"the {s} team's {what} was not found (found.b2b.{s})")
+    return [m + ": no pick" for m in out]
+
+
 def check(doc, name=None, prev=None):
     """Problems with a picks file. `prev` = the same day's file before a later run."""
     bad = []
@@ -63,6 +99,7 @@ def check(doc, name=None, prev=None):
     if not isinstance(picks, list):
         return bad + ["picks must be a list (empty when there is no bet)"]
     seen = set()
+    before = {_key(q) for q in ((prev or {}).get("picks") or []) if isinstance(q, dict)}
     for i, p in enumerate(picks):
         w = f"pick {i + 1}"
         if not isinstance(p, dict):
@@ -119,6 +156,8 @@ def check(doc, name=None, prev=None):
             if p.get("result"):
                 bad.append(f"{w}: a graded pick cannot be withdrawn")
         key = _key(p)
+        if isinstance(date, str) and date >= MUST_HAVE_FROM and key not in before:
+            bad += [f"{w}: {m}" for m in must_have(p)]
         if key in seen:
             bad.append(f"{w}: the same bet is listed twice")
         seen.add(key)
