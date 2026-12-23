@@ -35,11 +35,11 @@
       "awayMoneyline": -116,
       "awayNetRtg": 0.4,
       "awayPDpg": 0.4,
-      "awayScore": null,
+      "awayScore": 102.0,
       "awaySpread": -1.5,
       "awaySpreadOdds": -106,
       "confidence": "lean",
-      "correct": null,
+      "correct": false,
       "gameTotal": 221.5,
       "gameTotalOverOdds": -110,
       "gameTotalUnderOdds": -110,
@@ -47,7 +47,7 @@
       "homeMoneyline": -102,
       "homeNetRtg": -6.5,
       "homePDpg": -6.4,
-      "homeScore": null,
+      "homeScore": 109.0,
       "homeSpread": 1.5,
       "homeSpreadOdds": -115,
       "injuries": {
@@ -103,9 +103,9 @@
       },
       "netRtgGap": 37.93,
       "pick": "Toronto Raptors",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": false,
+      "pickReturn": -100.0,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "starterOut": {
@@ -272,7 +272,8 @@
           "pct": 49.3,
           "leans": "Toronto Raptors",
           "leanPct": 50.7,
-          "against": true
+          "against": true,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -286,7 +287,8 @@
           "pct": 53.6,
           "leans": "Washington Wizards",
           "leanPct": 53.6,
-          "against": false
+          "against": false,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -300,7 +302,8 @@
           "pct": 54.0,
           "leans": "Washington Wizards",
           "leanPct": 54.0,
-          "against": false
+          "against": false,
+          "result": "hit"
         }
       ],
       "time": "7:00 PM ET",
@@ -320,7 +323,28 @@
           "backtest": "57.0% at the opening total, overs and unders, 346-261 (2023-24 to 2025-26, ESPN openers), both teams on 2+ days off left out (audit 2026-12-06: 13-26 there, losing every season); 2023-24 154-124, 2024-25 98-71, 2025-26 94-66; at the close about 50%"
         }
       ],
-      "totalsCheck": "Rule 25: The Poisson model of this season's scoring says 225.9, 7.4 above the opening total of 218.5: over. Locked at 220.5, the total when this first showed."
+      "totalsCheck": "Rule 25: The Poisson model of this season's scoring says 225.9, 7.4 above the opening total of 218.5: over. Locked at 220.5, the total when this first showed.",
+      "statsCorrect": true,
+      "statsReturn": 102.0,
+      "statsCover": true,
+      "statsSpreadReturn": 90.09,
+      "totalsCorrect": false,
+      "totalsReturn": -100.0,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickCover",
+        "pickReturn",
+        "pickSpreadReturn",
+        "statsCorrect",
+        "statsCover",
+        "statsReturn",
+        "statsSpreadReturn",
+        "totalsCorrect",
+        "totalsReturn"
+      ]
     },
     {
       "altCategoryTally": "2-4",
