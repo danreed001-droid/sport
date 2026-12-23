@@ -2516,6 +2516,12 @@ skipped, though the user's text names some of them.
   calls `mcp__claude-code-remote__add_repo` (owner danreed001-droid, repo sport, access push) directly, then
   `git push --dry-run`, and sends a push notification if it is still refused. If a run still can't push, the
   task needs the repository added in the app (scheduled task -> repositories), or to be re-made from there.
+  Recovered (the user's ask the same day: "if it's been making picks, get those picks and grade them and add to page"):
+  the 12-22 5:02 PM run's card was rebuilt from that run's transcript (`list_events` on its session) into
+  data/newclaude/2026-12-22.json (`recoveredAt`, `recoveredNote`) and graded: Creighton +4.5 at Xavier, -114, lost
+  65-71. Record 0-4. The 12-21 runs and the 12-22 morning run could not be read: a scheduled run's session isn't in
+  `list_sessions`, and the task only keeps its latest run's id (`last_run`), so their cards are lost unless the user
+  copies them from those runs in the app.
   Check after changing a task: `gh api "repos/danreed001-droid/sport/commits?path=data/newclaude&per_page=5"`.
 
 - One record (2026-12-20, the user's call: "prop and no prop should go into 1"): New Claude's spreads, totals and
