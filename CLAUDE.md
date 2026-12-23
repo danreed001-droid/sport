@@ -2132,6 +2132,12 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   63-39, with a day off 108-75, games 9-20 76-48; under .500 47-52, on a back-to-back (rest nights) 27-28, an underdog of
   5+ 45-46, game 41+ 13-21. The next games he misses: 2nd 65-61, 3rd 42-55, 4th 36-41 for the team. About 35 cuts, the
   18-point line one of five tried. Nothing added.
+  Broken home momentum (2026-12-23, the user's idea on Hornets @ Magic: a team on a good home run goes on the road and
+  has just lost a main player; scratchpad trap/mojo.py, the cover10 table, 2018-19 and 2021-22 to 2026-12-05, both teams 8+
+  games, closing spreads; records for FADING that team). First road game after 3+ / 4+ / 5+ straight at home 514-526 /
+  287-280 / 147-121 (54.9%, p=0.11); 3+ at home and won 4+ of its last 5 154-138. A top-5 scorer newly out: any team
+  1,649-1,691, first road game 364-399, after 3+ at home 121-151 (44.5%, p=0.07, the other way), + won 4+ of its last 5
+  39-38. About 17 cuts, none at p<0.05: priced. Nothing added.
   Underdogs that cover by 10+ after losing a major player or on a losing streak (2026-12-19, the user's ask: "neural
   network or the best way ... combine potential ways the favorite might have underestimated them ... all the data we have";
   scratchpad dog10/part1.py, model.py). The set: an underdog of 1+ that just lost a top-3 scorer at 15+ ppg (out, 0-2 games
