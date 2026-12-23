@@ -1168,9 +1168,9 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   injury report, so it is the club's regular starters (started half of its last 10 matches with a lineup, 3+)
   who weren't in the squad for its last match ("not in the last squad": injured, suspended, rested or dropped,
   it can't say which; every saved competition counts, so cup rotation shows).
-  `starters` (possible starters, a guess): NBA the five with the most starts in the team's last 10 games (then
-  last game's starters, then minutes) who played one of its last 5 and aren't listed out; NFL QB1, RB1, WR1-2,
-  TE1 by use over the last 4 games (`_nfl_usage`), played one of the last 2, not listed out; soccer the eleven
+  `starters` (possible starters, a guess): NBA `_start_score` (below) among those who played one of
+  the team's last 5 and aren't listed out; NFL QB1, RB1, WR1-2,
+  TE1 by use a game played over the last 4 (`_nfl_usage`), played one of the last 2, not listed out; soccer the eleven
   with the most starts in the last 5 matches who were in the last squad, keeper to forwards
   (`_soccer_line`). Final games: who did start (NFL: who led each position that day), `actual` true.
   Data: `scripts/archive_nfl_snaps.py` (scoring run; nflverse's `snap_counts_<season>.csv` release file, at
@@ -1203,7 +1203,7 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   page: no status tags, the switch reads "Missed the last game" / MLB "Regulars not playing"):
   NCAAB like the NBA from data/raw/ncaab_player_box.json (minutes, started; only saved games of teams that have been on
   our slates): regulars (started half of the team's last 10 saved games, 3+, or 20+ minutes a game in them) who didn't
-  play its last game; possible starters = most starts in the last 10 among those who played the last game.
+  play its last game; possible starters = `_start_score` among those who played the last game.
   CFB has no snap counts (nflverse is NFL only): `v` = touches (pass attempts + carries + catches; None = not in the box
   score, which only holds players with a stat), `p` = yards; `players` = the QB1, RB1, WR1-2, TE1 by use over the four
   games before the last one, in 3+ of them at `CFB_REG_USE` a game (12 attempts / 8 touches / 3 catches), who aren't in
@@ -1214,8 +1214,20 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   allowed, `s` started -- a healthy pitcher's days between outings draw as hollow marks with "Last pitched Oct 7 · 2 team
   games ago", not as an absence. `players` = the game's `injuries` when saved (none was in 2026: starter_out.py began
   writing them for MLB on 11-24), else regular hitters (started half of those 30, 10+) who missed the last 3+
-  (`MLB_IDLE_GAMES`); the lineup = the probable starting pitcher (`probables`) and the nine hitters with the most starts
-  in the last 10 games who played one of the last 5; final: who started.
+  (`MLB_IDLE_GAMES`); the lineup = the probable starting pitcher (`probables`) and the nine hitters with the best `_start_score`
+  who played one of the last 5; final: who started.
+  Who counts as a possible starter (2026-12-23, the user's ask: "jaylen brown is a starter why dont you have him",
+  then "how about stats like pts average rebound average with minutes"): it ranked by starts in the TEAM's last 10
+  games, so a regular back from injury lost to his fill-ins (Brown started all 18 he played but had 2 starts in the
+  76ers' last 10). Now `_start_score` in build_site.py: the share of his OWN last 10 games played that he started,
+  + 0.5 when he started the team's last game (NCAAB 1.0, MLB 0.15), + 0.01 x minutes a game. This season's box
+  scores, who actually started: NBA all five right 49% -> 61% of team-games, NCAAB 44% -> 61%, MLB nine 34% -> 36%;
+  NFL (use a game played, not the 4-game sum) slots right 79% -> 80%, players back from missed games 40% -> 56%.
+  (The NBA / MLB test took only players who did play that night as available, standing in for the injury report.)
+  Averages alone pick worse (NBA all five: minutes 33%, points + rebounds 27%) and add nothing on top, so they only
+  break ties. A player not on the team's roster saved for that day (`_day_roster`, NBA / NFL / MLB) is left out:
+  Rui Hachimura was still a possible Clippers starter two games after going to Denver. Soccer and CFB didn't improve and are unchanged. NBA / NCAAB strips also show rebounds and assists a
+  game when he plays (`ra` on the entry).
   The switch now sits on the box's always-visible line (the same day, the user couldn't find it inside the folded box:
   "i dont see the toggle", "where is it"): title, a Show / Hide chip (`.otsh`), the summary, then the two buttons; tapping
   a button opens the box on that view. A missed-games headline adds "played 4 of 28 this season" when he has missed other

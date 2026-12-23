@@ -11,6 +11,7 @@ Usage: python scripts/build_site.py [--out _site]
 import glob
 import hashlib
 import csv
+import functools
 import json
 import re
 import os
@@ -2056,6 +2057,31 @@ def _nfl_usage(p):
     return {"QB": g(4), "RB": g(8) + g(11)}.get(p[2], g(14) or g(11))
 
 
+@functools.lru_cache(maxsize=None)
+def _day_roster(sport, date_str):
+    """{team: {athlete ids}} from the rosters saved for that day (the last few days are kept), else {}."""
+    try:
+        with open(os.path.join(store.REPO_ROOT, "data", "raw", "rosters", f"{sport}.json"), encoding="utf-8") as f:
+            teams = (json.load(f).get(date_str) or {}).get("teams") or {}
+    except (OSError, ValueError):
+        return {}
+    return {t: {str(p[0]) for p in rows} for t, rows in teams.items()}
+
+
+def _start_score(known, pid, last_w):
+    """How likely a basketball player or MLB hitter is to start tonight: the share of HIS OWN last 10
+    games played that he started (so games he missed don't count against him), `last_w` more when he
+    started the team's last game, his minutes a game (plate appearances) as the tiebreaker.
+    2026-12-23, after Jaylen Brown was left off the 76ers: starts in the team's last 10 games had
+    put his fill-ins ahead of him."""
+    own = [rows[pid] for rows in reversed(known) if pid in rows and (rows[pid][4] or 0) > 0][:10]
+    if not own:
+        return 0.0
+    last = known[-1].get(pid)
+    return (sum(1 for p in own if p[3]) / (len(own) + 1) + (last_w if last and last[3] and (last[4] or 0) > 0 else 0)
+            + 0.01 * sum(p[4] or 0 for p in own) / len(own))
+
+
 _SNAPS = {}
 
 
@@ -2138,10 +2164,10 @@ def out_trend(sport, date_str, g, fa, fh, final):
       -1 = not known (no box score / snap sheet / lineup saved).
     "now" = the same for this game once it's final.
     "players" = the game's injury report (`injuries`, as it stood before the start; "st" = status).
-    "starters" = the possible starters (the user's follow-up the same day): NBA the five with the most
-    starts in the team's last 10 games (then last game's starters, then minutes) who played one of its
-    last 5 and aren't listed out; NFL QB1, RB1, WR1-2, TE1 by usage over the team's last 4 games,
-    played one of its last 2, not listed out. Once the game is final and its box score is saved they
+    "starters" = the possible starters (the user's follow-up the same day): NBA the five who
+    start most often when they play, last game's starters first (`_start_score`), who played one of the
+    team's last 5 and aren't listed out; NFL QB1, RB1, WR1-2, TE1 by usage a game played over the
+    team's last 4 games, played one of its last 2, not listed out. Once the game is final and its box score is saved they
     are the players who did start (NBA) / led each position that day (NFL), "actual" true.
     Soccer has no injury report: "players" = the club's regular starters (started half of its last
     10 matches with a lineup, 3+) who weren't in the squad for its last match, "st" "not in the last
@@ -2151,7 +2177,7 @@ def out_trend(sport, date_str, g, fa, fh, final):
       NCAAB like the NBA from its saved box scores (games of teams that have been on our slates); no
       injury report, so "players" = regulars (started half of the team's last 10 saved games, 3+, or
       20+ minutes a game in them) who didn't play its last game, "st" "did not play the last game";
-      "starters" = most starts in the last 10 among those who played the last game.
+      "starters" = `_start_score` (last game's starters first) among those who played the last game.
       CFB has no snap counts: "v" = touches (pass attempts + carries + catches; None = not in the box
       score, which only holds players with a stat), "p" = yards; "players" = the QB1, RB1, WR1-2, TE1
       by use over the 4 games before the last one (in 3+ of them, at CFB_REG_USE a game) who aren't in
@@ -2160,8 +2186,8 @@ def out_trend(sport, date_str, g, fa, fh, final):
       (AB + BB, 1 at least; None = didn't play), "p" = hits, "s" = started; pitchers ("pit": 1) "v" =
       outs, "p" = runs allowed, "s" = started. "players" = the game's `injuries` when saved, else
       regular hitters (started half of those games, 10+) who missed the last MLB_IDLE_GAMES+;
-      "starters" = the probable starting pitcher (`probables`) and the nine hitters with the most
-      starts in the last 10 games who played one of the last 5; final: who started.
+      "starters" = the probable starting pitcher (`probables`) and the nine hitters with the
+      best `_start_score` who played one of the last 5; final: who started.
     "inf": 1 on a side whose "players" were worked out this way instead of read from an injury report.
     fa / fh = ESPN names."""
     if sport not in OUT_TREND_SPORTS:
@@ -2312,6 +2338,10 @@ def out_trend(sport, date_str, g, fa, fh, final):
             e = {"id": pid, "n": name, "pos": pos, "st": st, "v": v}
             if not SC:
                 e["p"] = [x[1] for x in vp]
+            if NB:                                  # rebounds and assists a game when he plays
+                on = [rows[pid] for rows in known if pid in rows and (rows[pid][4] or 0) > 0]
+                if on:
+                    e["ra"] = [round(sum(p[i] or 0 for p in on) / len(on), 1) for i in (6, 7)]
             if not CF:
                 e["s" if (MIN or ML) else "pc"] = [x[2] for x in vp]
             if ML and pid in pitchers:
@@ -2346,7 +2376,9 @@ def out_trend(sport, date_str, g, fa, fh, final):
                     ids += [pid for u, pid in c[:top] if u > 0]
             actual = bool(ids)
         if not ids and known:
-            is_out = lambda pid: listed.get(pid) in BACK_OUT   # noqa: E731
+            ros = _day_roster(sport, date_str).get(T) if sport in ("nba", "nfl", "mlb") else None
+            # out, or no longer on the team (traded / waived: not on that day's saved roster)
+            is_out = lambda pid: listed.get(pid) in BACK_OUT or bool(ros and pid not in ros)   # noqa: E731
             if ML:
                 prob = (g.get("probables") or {}).get(side)
                 if prob and prob[0]:
@@ -2358,7 +2390,7 @@ def out_trend(sport, date_str, g, fa, fh, final):
                         if p[3] and pid not in pitchers:
                             cand[pid] = cand.get(pid, 0) + 1
                 ok = [pid for pid in cand if not is_out(pid) and any(pid in rows for rows in known[-5:])]
-                ids += sorted(ok, key=lambda pid: -cand[pid])[:9]
+                ids += sorted(ok, key=lambda pid: -_start_score(known, pid, 0.15))[:9]
             elif MIN:
                 one = SC or sport == "ncaab"     # no injury report: he has to have been there last time
                 last10, last5 = (known[-5:] if SC else known[-10:], known[-1:]) if one else (known[-10:], known[-5:])
@@ -2374,16 +2406,23 @@ def out_trend(sport, date_str, g, fa, fh, final):
                         cand[pid][1] = 1
                 ok = [pid for pid in cand if not is_out(pid)
                       and any(pid in rows and (SC or (rows[pid][4] or 0) > 0) for rows in last5)]
-                ids = sorted(ok, key=lambda pid: tuple(-x for x in cand[pid]))[:11 if SC else 5]
+                if SC:
+                    ids = sorted(ok, key=lambda pid: tuple(-x for x in cand[pid]))[:11]
+                else:
+                    ids = sorted(ok, key=lambda pid: -_start_score(known, pid, 1.0 if one else 0.5))[:5]
             else:
                 last4, last2 = known[-4:], (known[-1:] if CF else known[-2:])
                 use = {}
                 for rows in last4:
                     for pid, p in rows.items():
-                        u = use.setdefault(pid, [p[2], 0.0])
+                        u = use.setdefault(pid, [p[2], 0.0, 0])
                         u[1] += _nfl_usage(p)
+                        u[2] += 1
+                if not CF:                       # NFL: use a game he played, so a missed week doesn't count against him
+                    for u in use.values():
+                        u[1] /= u[2]
                 for P, top in NFL_START_SLOTS:
-                    c = sorted(((u, pid) for pid, (pp, u) in use.items() if pp == P and u > 0 and not is_out(pid)
+                    c = sorted(((u, pid) for pid, (pp, u, _k) in use.items() if pp == P and u > 0 and not is_out(pid)
                                 and any(pid in rows for rows in last2)), reverse=True)
                     ids += [pid for _u, pid in c[:top]]
         starters = []

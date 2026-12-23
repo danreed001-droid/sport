@@ -2468,7 +2468,7 @@ footer b{color:var(--ink);}
       var av = function(arr){ var js = f.wi.filter(function(j){ return v[j] !== -2 && num(arr[j]); }); return js.length ? Math.round(js.reduce(function(a, j){ return a + arr[j]; }, 0) / js.length * 10) / 10 : 0; };
       var gs = (MN || ML) && e.s ? f.wi.filter(function(j){ return e.s[j]; }).length : null;
       var ft = !f.wi.length ? 'Team '+rec(G, f.wo)+' without him' : 'Team with him '+rec(G, f.wi)+(f.wo.length ? ' · without him '+rec(G, f.wo) : '')
-        + ' · '+(MN ? av(v)+' min'+(e.p ? ', '+av(e.p)+' pts' : '')
+        + ' · '+(MN ? av(v)+' min'+(e.p ? ', '+av(e.p)+' pts' : '')+(e.ra ? ', '+e.ra[0]+' reb, '+e.ra[1]+' ast' : '')
           : PIT ? inn(Math.round(av(v)))+' innings'+(e.p ? ', '+av(e.p)+' runs' : '')
           : ML ? av(v)+' plate appearances'+(e.p ? ', '+av(e.p)+' hits' : '')
           : CF ? av(v)+' touches'+(e.p ? ', '+Math.round(av(e.p))+' yds' : '')
@@ -2486,7 +2486,7 @@ footer b{color:var(--ink);}
           if(!starters){ var f = facts(e, n), tag = '<span class="sotag '+(f.out ? 'old' : 'q')+'">'+esc(e.st)+'</span>';
             if(f.out) nOut++;
             if(!f.wi.length){ never.push(esc(e.n)+tag); return ''; }
-            if(f.out || INF) abs.push(esc(e.n.split(' ').slice(-1)[0])+' '+(f.k ? f.k+'g' : 'new')); }
+            if(f.out || INF) abs.push(esc(e.n.split(' ').slice(/ (Jr\.?|Sr\.?|II|III|IV)$/.test(e.n) ? -2 : -1).join(' '))+' '+(f.k ? f.k+'g' : 'new')); }
           else { nSt++; if(S.actual) anyActual = true; }
           return row(e, S, !shown++, starters);
         }).join('');
@@ -2515,7 +2515,7 @@ footer b{color:var(--ink);}
           : '"Out or listed" = ESPN\'s injury report for this game'+(g.final ? ', as it stood before the start' : '')+'. ')
         + (ML ? 'A pitcher\'s hollow marks are the days between his outings, not games missed. ' : '')
         + (anyActual ? stLab+' = who started this game'+(MN ? '' : ML ? ' (the starting pitcher first)' : ' (the quarterback, lead back, top two receivers and tight end that day)')+'.'
-          : stLab+' = '+(SC ? 'the eleven with the most starts in the club\'s last 5 matches who were in its last squad' : CB ? 'the five with the most starts in the team\'s last 10 saved games who played its last game' : NB ? 'the five with the most starts in the team\'s last 10 games who played one of its last 5 and aren\'t listed out' : ML ? 'the probable starting pitcher and the nine hitters with the most starts in the team\'s last 10 games' : CF ? 'the quarterback, lead back, top two receivers and tight end by use over the team\'s last 4 games who played its last game' : 'the quarterback, lead back, top two receivers and tight end by use over the team\'s last 4 games, not listed out')+': a guess, not a confirmed lineup.')
+          : stLab+' = '+(SC ? 'the eleven with the most starts in the club\'s last 5 matches who were in its last squad' : CB ? 'last game\'s starters, then whoever starts most often when he plays, among those who played the team\'s last game' : NB ? 'the five who start most often in the games they play (games missed don\'t count against them), with extra for starting the last game and minutes as the tiebreaker; they played one of the team\'s last 5 and aren\'t listed out' : ML ? 'the probable starting pitcher and the nine hitters who start most often when they play' : CF ? 'the quarterback, lead back, top two receivers and tight end by use over the team\'s last 4 games who played its last game' : 'the quarterback, lead back, top two receivers and tight end by use a game they played in the team\'s last 4, not listed out')+': a guess, not a confirmed lineup.')
         + (NF ? ' Snap counts cover every player, linemen and defenders included; they are posted a day or two after a game (a striped bar = played, count not in yet).' : '')+' Tap or hover a slot for the game.'+(SC ? '' : ' In the summary, 12g = has missed 12 straight'+(INF ? '' : ', new = played the last game')+'.')+' Context, not a pick.</p></div></details>';
   }
   // remember whether the played / missed box is open (toggle doesn't bubble: listen while capturing)
