@@ -19,21 +19,21 @@
       "awayMoneyline": 900,
       "total": 148.5,
       "liveLine": {
-        "awaySpread": 14.5,
-        "homeSpread": -14.5,
-        "awaySpreadOdds": -108,
-        "homeSpreadOdds": -112,
-        "awayMoneyline": 900,
-        "homeMoneyline": -1360,
+        "awaySpread": 15.5,
+        "homeSpread": -15.5,
+        "awaySpreadOdds": -118,
+        "homeSpreadOdds": -103,
+        "awayMoneyline": 930,
+        "homeMoneyline": -1420,
         "total": 148.5,
         "overOdds": -109,
         "underOdds": -111,
-        "at": "2026-12-23T05:18:49+00:00"
+        "at": "2026-12-23T06:13:55+00:00"
       },
       "lineMove": {
         "spread": [
           -14.5,
-          -14.5
+          -15.5
         ],
         "total": [
           152.5,
@@ -42,15 +42,35 @@
         "ml": {
           "home": [
             -1500.0,
-            -1360.0
+            -1420.0
           ],
           "away": [
             980.0,
-            900.0
+            930.0
           ]
         },
-        "checked": "2026-12-23T05:18:49+00:00"
-      }
+        "checked": "2026-12-23T06:13:55+00:00"
+      },
+      "gameTotal": 148.5,
+      "gameTotalOverOdds": -109,
+      "gameTotalUnderOdds": -111,
+      "storylines": [
+        {
+          "weight": 1,
+          "live": "35-29",
+          "key": "last_season_grudge",
+          "name": "Last year's grudge",
+          "team": "Georgetown Hoyas",
+          "says": "back",
+          "fact": "Georgetown lost to UConn 51-67 last season (2026-03-13).",
+          "record": "1588-1459",
+          "pct": 52.1,
+          "leans": "Georgetown Hoyas",
+          "leanPct": 52.1,
+          "against": false,
+          "unit": "ATS"
+        }
+      ]
     },
     {
       "espnId": "401920577",
@@ -72,9 +92,9 @@
         "awayMoneyline": -339,
         "homeMoneyline": 271,
         "total": 142.5,
-        "overOdds": -115,
-        "underOdds": -105,
-        "at": "2026-12-23T05:18:49+00:00"
+        "overOdds": -110,
+        "underOdds": -110,
+        "at": "2026-12-23T06:13:55+00:00"
       },
       "lineMove": {
         "spread": [
@@ -96,7 +116,72 @@
           ]
         },
         "checked": "2026-12-23T05:18:49+00:00"
-      }
+      },
+      "gameTotal": 142.5,
+      "gameTotalOverOdds": -110,
+      "gameTotalUnderOdds": -110,
+      "storylines": [
+        {
+          "weight": 1,
+          "live": "35-29",
+          "key": "last_season_grudge",
+          "name": "Last year's grudge",
+          "team": "Seton Hall Pirates",
+          "says": "back",
+          "fact": "Seton Hall lost to St. John's 68-78 last season (2026-03-13).",
+          "record": "1588-1459",
+          "pct": 52.1,
+          "leans": "Seton Hall Pirates",
+          "leanPct": 52.1,
+          "against": false,
+          "unit": "ATS"
+        },
+        {
+          "weight": 1,
+          "live": "14-10",
+          "key": "rolling_dog",
+          "name": "Rolling underdog",
+          "team": "Seton Hall Pirates",
+          "says": "back",
+          "fact": "Seton Hall has won 9 straight and is a +8.5 underdog.",
+          "record": "278-312",
+          "pct": 47.1,
+          "leans": "St. John's Red Storm",
+          "leanPct": 52.9,
+          "against": true,
+          "unit": "ATS"
+        },
+        {
+          "weight": 1,
+          "live": "6-10",
+          "key": "midweek_road",
+          "name": "School night on the road",
+          "team": "St. John's Red Storm",
+          "says": "fade",
+          "fact": "#14 St. John's plays at Seton Hall on a Wednesday.",
+          "record": "608-505",
+          "pct": 54.6,
+          "leans": "Seton Hall Pirates",
+          "leanPct": 54.6,
+          "against": false,
+          "unit": "ATS"
+        },
+        {
+          "weight": 1,
+          "live": "10-9",
+          "key": "first_road",
+          "name": "Leaving home",
+          "team": "St. John's Red Storm",
+          "says": "fade",
+          "fact": "#14 St. John's' first true road game of the season.",
+          "record": "140-121",
+          "pct": 53.6,
+          "leans": "Seton Hall Pirates",
+          "leanPct": 53.6,
+          "against": false,
+          "unit": "ATS"
+        }
+      ]
     }
   ]
 }

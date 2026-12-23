@@ -2,7 +2,7 @@
   "date": "2026-12-22",
   "weekday": "Tuesday",
   "sport": "nba",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-22T16:24:20Z",
   "auditChanges": [
     "Raptors @ Wizards: injury notes corrected to ESPN (Barnes out, Barrett and Sarr not listed, Poeltl day-to-day); tally 2-2 -> 0-3, still a pass.",
@@ -329,22 +329,7 @@
       "statsCover": true,
       "statsSpreadReturn": 90.09,
       "totalsCorrect": false,
-      "totalsReturn": -100.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickCover",
-        "pickReturn",
-        "pickSpreadReturn",
-        "statsCorrect",
-        "statsCover",
-        "statsReturn",
-        "statsSpreadReturn",
-        "totalsCorrect",
-        "totalsReturn"
-      ]
+      "totalsReturn": -100.0
     },
     {
       "altCategoryTally": "2-4",
@@ -722,18 +707,13 @@
         }
       ],
       "time": "8:00 PM ET",
-      "totalsLine": 218.5,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "totalsLine": 218.5
     },
     {
       "altCategoryTally": "4-0",
       "altConfidence": "lean",
-      "altCorrect": null,
-      "altCover": null,
+      "altCorrect": true,
+      "altCover": true,
       "altPick": "Dallas Mavericks",
       "altReasons": [
         "Scoring margin: Golden State's best player (Stephen Curry) is questionable, so GSW's season number can't count for them; on Dallas's own +2.1 PD/g, favors Dallas Mavericks.",
@@ -746,14 +726,14 @@
         "Market: Action Network file shows no qualifying reverse line movement (rlmFavorite null); 61% of tickets and 52% of money on Golden State, with the line unchanged from the -3.5 open \u2014 neutral.",
         "Matchup splits: The slate's reason relied on Anthony Davis playing center for Dallas; he plays for Washington, and Daniel Gafford has started every Dallas game \u2014 neutral."
       ],
-      "altReturn": null,
-      "altSpreadReturn": null,
+      "altReturn": 123.0,
+      "altSpreadReturn": 89.29,
       "auditNote": "Research check: Anthony Davis plays for Washington, not Dallas, so the Matchup vote is gone; tally 5-0 -> 4-0, Second Opinion Dallas strong -> lean.",
       "away": "Dallas Mavericks",
       "awayMoneyline": 123,
       "awayNetRtg": 2.2,
       "awayPDpg": 2.1,
-      "awayScore": null,
+      "awayScore": 128.0,
       "awaySpread": 3.5,
       "awaySpreadOdds": -112,
       "confidence": "skip",
@@ -765,7 +745,7 @@
       "homeMoneyline": -146,
       "homeNetRtg": 0,
       "homePDpg": 0,
-      "homeScore": null,
+      "homeScore": 118.0,
       "homeSpread": -3.5,
       "homeSpreadOdds": -108,
       "injuries": {
@@ -1178,7 +1158,10 @@
           "backtest": "72.7% overs, 48-18 (2018-19 and 2021-22 to now; 2019-20 and 2020-21 left out), home team not on a back-to-back (audit 2026-12-06: 9-12 on a back-to-back, now left out); unseen 2018-19 + 2021-22: 12-7; 2024-25 to 2026-27 so far 19-3"
         }
       ],
-      "totalsCheck": "Rule 3: Golden State Warriors (home) won its last game on 2026-12-20 and Stephen Curry (31) is out tonight."
+      "totalsCheck": "Rule 3: Golden State Warriors (home) won its last game on 2026-12-20 and Stephen Curry (31) is out tonight.",
+      "totalsCorrect": true,
+      "totalsReturn": 90.91
     }
-  ]
+  ],
+  "scoredAt": "2026-12-23T06:13:42.863056+00:00"
 }

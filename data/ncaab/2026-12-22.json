@@ -795,7 +795,7 @@
       "awayMoneyline": 2100,
       "awayPDpg": 5.6,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 62.0,
       "awaySpread": 22.5,
       "awaySpreadOdds": -114,
       "confidence": "skip",
@@ -807,7 +807,7 @@
       "homeMoneyline": -4800,
       "homePDpg": 20.4,
       "homeRank": 15,
-      "homeScore": null,
+      "homeScore": 82.0,
       "homeSpread": -22.5,
       "homeSpreadOdds": -106,
       "lineMove": {
@@ -854,7 +854,12 @@
         "PD/g +5.6 vs +20.4 (2026-27 season)",
         "Off eff 109.2 (rank 146 of 365) vs 115.5 (rank 68) \u2014 off gap 21.4 (skip, off-gap)"
       ],
-      "time": "10:00 PM ET"
+      "time": "10:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     }
   ]
 }
