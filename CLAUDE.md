@@ -2541,6 +2541,12 @@ skipped, though the user's text names some of them.
   way before its 3 PM tip (`recoveredAt`).
   Check after changing a task: `gh api "repos/danreed001-droid/sport/commits?path=data/newclaude&per_page=5"`.
 
+- Its record in the box (2026-12-23, the user's ask: "you said claude had been making picks ... but I only see 1
+  day"): the New Claude box ends with "Its record so far" (`ncHist` in site/index.html, from DATA.plays): W-L and
+  profit over every graded pick, then its picks from the other days, newest first, 5 at a time ("Show all N earlier
+  picks"), each with line, price, score and result; the date opens that day (`data-ncday` -> `dayAll`). A day with no
+  card yet shows the box with "no card yet today" and the record instead of no box.
+
 - One record (2026-12-20, the user's call: "prop and no prop should go into 1"): New Claude's spreads, totals and
   props are one model record everywhere on the page. The plays keep their three types (`nc` / `nctotal` / `ncprop`,
   all labelled "New Claude" in the pick log) but the spread plays no longer carry `x`, and `outcome` returns a

@@ -602,6 +602,9 @@ details.why{font-size:12px;color:var(--muted);}
 .ncmoreb{display:inline-block;margin-top:3px;font-size:12.5px;font-weight:600;color:var(--nc-ink);}
 details.ncwhy[open] .o0,details.ncwhy:not([open]) .o1{display:none;}
 .ncbox details.ncsnote{margin:2px 0 6px;font-size:12.5px;color:var(--muted);} .ncsnote .ncprev{-webkit-line-clamp:2;} .ncsnote p{margin:4px 0 0;}
+.nchist{margin-top:10px;padding-top:6px;border-top:1px dashed var(--rule-2);} .nchist ul{list-style:none;margin:0;padding:0;} .nchist .linkbtn{padding:4px 0;font-size:12.5px;}
+.nchist li{display:flex;gap:10px;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--rule-2);font-size:13px;line-height:1.35;} .nchist li>.linkbtn{flex:0 0 50px;text-align:left;} .nchp{flex:1;min-width:0;} .nchr{white-space:nowrap;}
+.nchist .muted{color:var(--muted);font-size:12px;}
 .ncpick .nch .res.pend{font-size:11.5px;} .ncpick.done{border-left:3px solid var(--rule-2);}
 .nccf{display:inline-block;padding:0 7px;border-radius:999px;border:1px solid var(--nc-ink);color:var(--nc-ink);font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;}
 .ncbox details{margin-top:8px;font-size:12.5px;} .ncbox details summary{cursor:pointer;color:var(--nc-ink);font-weight:600;}
@@ -5045,8 +5048,28 @@ footer b{color:var(--ink);}
     else if(f === 'units'){ if(isFinite(v) && v >= UNIT_MIN && v <= UNIT_MAX) b.units = Math.round(v * 100) / 100; }
     pendingNc[p.key] = b; reconcile(); savePending(); ncRedraw(); renderSubmitBar();
   }
+  // Its whole record and every pick from the other days, newest first (2026-12-23, the user's ask: the
+  // box showed only the day on screen, "I only see 1 day"). From DATA.plays, so it matches the scorecard.
+  var NCALL = false;
+  function ncHist(day){
+    var all = (DATA.plays || []).filter(function(p){ return p.w === 'nc' || p.w === 'nctotal' || p.w === 'ncprop'; });
+    if(!all.length) return '';
+    var res = function(p){ return p.w === 'nc' ? p.a : p.tr; }, pft = function(p){ return (p.w === 'nc' ? p.ap : p.tp) || 0; };
+    var n = function(x){ return all.filter(function(p){ return res(p) === x; }).length; }, W = n('W'), L = n('L'), P = n('P'), tot$ = all.reduce(function(t, p){ return t + pft(p); }, 0);
+    var old = all.filter(function(p){ return p.d !== day; }).sort(function(a, b){ return a.d < b.d ? 1 : a.d > b.d ? -1 : 0; }), show = NCALL ? old : old.slice(0, 5);
+    return '<div class="nchist"><div class="ncsec">Its record so far <span class="mono '+cls(tot$)+'">'+W+'\u2013'+L+(P ? '\u2013'+P : '')+(W + L + P ? ' \u00b7 '+money(tot$) : '')+'</span></div>'
+      + (show.length ? '<ul>'+show.map(function(p){
+          return '<li><button type="button" class="linkbtn" data-ncday="'+esc(p.d)+'" title="Show that day">'+esc(fmtDay(p.d))+'</button><span class="nchp"><b>'+esc(p.k)+(p.w === 'nc' && num(p.sp) ? ' '+sgn(p.sp) : '')+'</b> <span class="mono">('+(num(p.o) ? sgn(p.o) : '-110')+')</span><br><span class="muted">'+esc(p.g)+(p.sc ? ' \u00b7 '+esc(p.sc) : '')+(num(p.act) ? ' \u00b7 finished with '+p.act : '')+'</span></span>'
+            + '<span class="nchr">'+(res(p) ? resCell(res(p))+' <span class="mono '+cls(pft(p))+'">'+money(pft(p))+'</span>' : '<span class="res pend">Pending</span>')+'</span></li>'; }).join('')+'</ul>' : '')
+      + (old.length > 5 ? '<button type="button" class="linkbtn" data-ncall="1">'+(NCALL ? 'Show the latest 5' : 'Show all '+old.length+' earlier picks')+'</button>' : '')+'</div>';
+  }
   function ncHtml(){
-    var N = DATA.newClaude; if(!N || !modelOn('nc')) return '';
+    if(!modelOn('nc')) return '';
+    var N = DATA.newClaude, day = DATA.slate && DATA.slate.date;
+    if(!N){   // no card for this day: still show the record, on today's slate only
+      var h0 = VIEW_PAST ? '' : ncHist(day);
+      return h0 ? '<section id="newclaude"'+foldCls('newclaude', true, 'ncbox')+'>'+foldHead('newclaude', 'Web research \u00b7 NBA + college', 'New Claude <span class="nctally">no card yet today</span>')+h0+'</section>' : '';
+    }
     var P = N.picks || [], S = N.sections || {}, R = N.research || [], when = '';
     if(N.at){ var d = new Date(N.at); if(!isNaN(d)) when = d.toLocaleTimeString('en-US', {hour:'numeric', minute:'2-digit', timeZone:'America/New_York'})+' ET'; }
     var rank = function(p){ return p.withdrawn ? 2 : p.result ? 1 : 0; };   // still to play first, withdrawn last
@@ -5066,7 +5089,7 @@ footer b{color:var(--ink);}
     var tally = (L.length ? L.length+' pick'+(L.length === 1 ? '' : 's') : 'No bet today')+(nW + nL ? ' \u00b7 '+nW+'\u2013'+nL : '')+(nP && L.length ? ' \u00b7 '+nP+' pending' : '')+(nOut ? ' \u00b7 '+nOut+' withdrawn' : '')+(nMine ? ' \u00b7 you bet '+nMine : '');
     return '<section id="newclaude"'+foldCls('newclaude', true, 'ncbox')+'>'+foldHead('newclaude', 'Web research \u00b7 NBA + college', 'New Claude <span class="nctally">'+esc(tally)+'</span>')
       + '<div class="ncsub">A stand-alone model: no other data from this page. Up to 3 NBA and 3 college bets a day'+(when ? ' \u00b7 written '+esc(when) : '')+(ncTime(N.updated) ? ' \u00b7 <b>rechecked '+esc(ncTime(N.updated))+'</b>' : '')+'</div>'
-      + sec('nba', 'NBA', ['nba']) + sec('college', 'College', ['ncaam','ncaaw']) + rs
+      + sec('nba', 'NBA', ['nba']) + sec('college', 'College', ['ncaam','ncaaw']) + rs + ncHist(N.date || day)
       + '<p class="ncnote">Graded at the line and price it found, $100 a bet. Lines move: check the number before betting.</p></section>';
   }
   // A New Claude pick on this game, as a badge with the other models.
@@ -6032,6 +6055,8 @@ footer b{color:var(--ink);}
     }
     var po = e.target.closest('.pf-ou');
     if(po){ po.parentNode.querySelectorAll('.pf-ou').forEach(function(x){ x.setAttribute('aria-pressed', String(x===po)); }); }
+    var ncd = e.target.closest('[data-ncday]'); if(ncd){ dayAll(ncd.getAttribute('data-ncday'), 'slate', 'newclaude'); return; }
+    if(e.target.closest('[data-ncall]')){ NCALL = !NCALL; ncRedraw(); return; }
     if(e.target.closest('#sdtoday')){ dayAll(null, 'slate', 'slatetop'); return; }
     var dwb = e.target.closest('[data-daywide]');
     if(dwb){ var fxw = holdPlace((dwb.closest('section') || {}).id); DAYWIDE = true; renderDash(); renderLog(); renderJump(); fxw(); return; }
