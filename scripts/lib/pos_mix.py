@@ -94,36 +94,49 @@ def build(sport, start, slate_date, injuries=None):
     "act", what it did, once that game is in the box file).
     {"lg": [g, w, b] league share of points in %, "teams": {team: {"n", "s": [g, w, b], "t": 0|1|2|3
     (3 = balanced) or None, "tn": tonight (`project`, plus "t": tonight's type, NBA)}},
-    "games": {(event id, team): [[g, w, b] points, [[name, position, points] x3]]}} or None."""
+    "games": {(event id, team): [[g, w, b] points, [[name, position, points] x3]]},
+    "night": {(event id, team): its type that night, by who played}} or None."""
     games, heights = nba_dvp._load(sport)
     tonight = [x[2] for x in games if x[0] == slate_date]
     games = [x for x in games if start <= x[0] < slate_date]
     if not games:
         return None
     pos = nba_dvp.derive_positions(games, heights, sport == "ncaab")
-    tot, n, per = defaultdict(lambda: [0.0, 0.0, 0.0]), defaultdict(int), {}
+    tot, n, per, night = defaultdict(lambda: [0.0, 0.0, 0.0]), defaultdict(int), {}, {}
+    pm = defaultdict(lambda: [0.0, 0.0])   # each player's points and minutes this season
+    for _d, _e, e in games:
+        for rows in e["players"].values():
+            for r in rows:
+                if r[4]:
+                    pm[r[0]][0] += r[5]
+                    pm[r[0]][1] += r[4]
     last = {}
     mine = defaultdict(list)
     for _d, eid, e in games:   # in date order
         for team, rows in e["players"].items():
             if team in (injuries or {}):
                 mine[team].append(rows)
-            pts, top = [0.0, 0.0, 0.0], []
+            pts, top, exp = [0.0, 0.0, 0.0], [], [0.0, 0.0, 0.0]
             for r in rows:
                 last[r[0]] = team
                 if r[0] not in pos or not r[4]:
                     continue
                 pts[GROUP[pos[r[0]]]] += r[5]
+                exp[GROUP[pos[r[0]]]] += r[4] * pm[r[0]][0] / pm[r[0]][1]
                 top.append([r[1], pos[r[0]], r[5]])
             if not sum(pts):
                 continue
             n[team] += 1
             for i in range(3):
                 tot[team][i] += pts[i]
+            night[(str(eid), team)] = exp
             top.sort(key=lambda x: -x[2])
             per[(str(eid), team)] = [[round(x) for x in pts], [[a, b, round(c)] for a, b, c in top[:3]]]
     lg = [sum(v[i] for v in tot.values()) for i in range(3)]
     lg = [100 * x / sum(lg) for x in lg]
+    # each past game's type by who played it: their minutes that night x their season points a minute, so one
+    # player's hot night doesn't change it (2026-12-24, the user's ask: past games in [brackets] too)
+    night = {k: kind([100 * x / sum(v) for x in v], lg) for k, v in night.items() if sum(v)}
     teams = {}
     for team, v in tot.items():
         s = [100 * x / sum(v) for x in v]
@@ -143,4 +156,4 @@ def build(sport, start, slate_date, injuries=None):
                     g3[GROUP.get(pos.get(r[0]) or {"G": "SG", "C": "C"}.get(r[2], "SF"))] += r[5]
                 tn["act"] = [[round(x) for x in g3], [[r[1], pos.get(r[0]) or {"G": "SG", "C": "C"}.get(r[2], "SF"), round(r[5])] for r in top[:3]]]
         teams[team]["tn"] = tn
-    return {"lg": [round(x) for x in lg], "teams": teams, "games": per}
+    return {"lg": [round(x) for x in lg], "teams": teams, "games": per, "night": night}

@@ -453,7 +453,7 @@ def pd_candles(slate_date, slate_sports):
     row[13] basketball's four-factors split of the margin, `_four_factors`,
     row[14] basketball assists, `_assists`,
     row[15] basketball scoring by position group, lib/pos_mix.py: [[guards, wings, bigs points],
-    [[top scorer, position, points] x3]]; "mx" on each team and "_mx" hold the season's shares and types)
+    [[top scorer, position, points] x3], the opponent's type that night by who played]; "mx" on each team and "_mx" hold the season's shares and types)
     -- soccer's "a0"/ATS view is the running profit from $100 on the team to win
     each match at its closing moneyline (data/raw/soccer_odds.json) -- every finished game this season (from H2H_START)
     before the slate's date, from data/raw/schedule/<sport>.json (periods saved
@@ -566,7 +566,8 @@ def pd_candles(slate_date, slate_sports):
                                  _four_factors(sport, str(r[4]), r[1] if me else r[0], r[0] if me else r[1]),
                                  _assists(sport, str(r[4]), r[1] if me else r[0], r[0] if me else r[1])])
                     if mix:
-                        rows[-1].append(mix["games"].get((str(r[4]), ft)))
+                        g_ = mix["games"].get((str(r[4]), ft))
+                        rows[-1].append(g_ and g_ + [mix["night"].get((str(r[4]), r[0] if me else r[1]))])
                         opp = mix["teams"].get(r[0] if me else r[1])
                         if opp and opp["t"] is not None:
                             res["_mx"]["t"][r[0] if me else r[1]] = opp["t"]

@@ -652,8 +652,11 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   type. Data: `lib/pos_mix.py` -> pdCandles rows' row[15] ([[g, w, b points], top 3 scorers]), `mx` on each team
   (`s` shares, `t` type, `tn` tonight) and `_mx` (league shares, every team's type). Type (`kind`) = of the groups 6+ points of
   share above the league's, the one scoring the most points, else balanced (2026-12-24, the user's call on the Spurs without
-  Wembanyama, 61% guards / 34% wings: "I'd call it guard over wing"; it was the group furthest above the league); opponents'
-  types are season to date, not as of that game. Tonight's opponent goes by who is expected to play (`tn.t`, NBA only;
+  Wembanyama, 61% guards / 34% wings: "I'd call it guard over wing"; it was the group furthest above the league); `_mx.t` is the
+  usual style, season to date. Past games' opponents go by who played that night (`night` in pos_mix.py, r[15][2], `mxThen`;
+  2026-12-24, the user's ask): each player's minutes that night x his season points a minute, so a hot night doesn't change
+  it; the "Record vs" table uses the same. About 23% of past NBA games differ from the usual style. Next games keep the usual
+  one. Tonight's opponent goes by who is expected to play (`tn.t`, NBA only;
   `mxNow` in site/index.html; the user's ask: "if Wemby sits they are not a big team"), in brackets,
   "[guard]", when that isn't its usual style (the user's ask). 11-20 to 12-22, 423 team-games: it matched the type of what happened 291 times, the season's 278; where they
   differed 43 vs 30.
