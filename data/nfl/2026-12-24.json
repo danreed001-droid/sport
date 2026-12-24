@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-24",
+  "weekday": "Thursday",
+  "sport": "nfl",
+  "scored": false,
+  "autoSlate": true,
+  "generatedAt": "2026-12-24T05:17:46Z",
+  "games": [
+    {
+      "espnId": "401873140",
+      "away": "Houston Texans",
+      "home": "Philadelphia Eagles",
+      "time": "8:15 PM ET",
+      "homeSpread": 7.0,
+      "awaySpread": -7.0,
+      "homeSpreadOdds": -112.0,
+      "awaySpreadOdds": -107.0,
+      "homeMoneyline": 262.0,
+      "awayMoneyline": -325.0,
+      "nflStatsFavors": "Philadelphia Eagles",
+      "nflStatsRules": [
+        {
+          "rule": 1,
+          "name": "Back a home underdog of 7+ points (fade a road favorite of 7+) (on trial)",
+          "backtest": "55.4% ATS, 148-119 (2010-2025 without 2020); 2010-19 79-78, 2021-25 69-41 -- failed the seasons before it was found in the 2026-12-06 audit (on trial)",
+          "detail": "Backing Philadelphia Eagles: a 7-point home underdog (7+) -- home dogs this big covered 62.7% ATS in 2021-2025 but only 79-78 in 2010-2019 (on trial)."
+        }
+      ],
+      "nflStatsCheck": "Rule 1: Backing Philadelphia Eagles: a 7-point home underdog (7+) -- home dogs this big covered 62.7% ATS in 2021-2025 but only 79-78 in 2010-2019 (on trial).",
+      "injuries": {
+        "away": {
+          "4242227": "out",
+          "4361366": "out",
+          "4426350": "out",
+          "4695705": "out",
+          "4366031": "questionable"
+        },
+        "home": {
+          "4245185": "out",
+          "4685759": "questionable",
+          "4567123": "injured reserve",
+          "4360698": "injured reserve",
+          "4715355": "out"
+        }
+      },
+      "liveLine": {
+        "awaySpread": -7,
+        "homeSpread": 7,
+        "awaySpreadOdds": -107,
+        "homeSpreadOdds": -112,
+        "awayMoneyline": -325,
+        "homeMoneyline": 262,
+        "total": 35.5,
+        "overOdds": -112,
+        "underOdds": -107,
+        "at": "2026-12-24T05:18:19+00:00"
+      },
+      "lineMove": {
+        "spread": [
+          -2.5,
+          7.0
+        ],
+        "total": [
+          41.5,
+          35.5
+        ],
+        "ml": {
+          "home": [
+            -135.0,
+            262.0
+          ],
+          "away": [
+            114.0,
+            -325.0
+          ]
+        },
+        "checked": "2026-12-24T05:18:19+00:00"
+      }
+    }
+  ]
+}
