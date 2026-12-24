@@ -3,82 +3,8 @@
   "weekday": "Thursday",
   "sport": "nfl",
   "scored": false,
-  "autoSlate": true,
-  "generatedAt": "2026-12-24T05:17:46Z",
+  "generatedAt": "2026-12-24T13:19:28Z",
   "games": [
-    {
-      "espnId": "401873140",
-      "away": "Houston Texans",
-      "home": "Philadelphia Eagles",
-      "time": "8:15 PM ET",
-      "homeSpread": 7.0,
-      "awaySpread": -7.0,
-      "homeSpreadOdds": -112.0,
-      "awaySpreadOdds": -107.0,
-      "homeMoneyline": 262.0,
-      "awayMoneyline": -325.0,
-      "nflStatsFavors": "Philadelphia Eagles",
-      "nflStatsRules": [
-        {
-          "rule": 1,
-          "name": "Back a home underdog of 7+ points (fade a road favorite of 7+) (on trial)",
-          "backtest": "55.4% ATS, 148-119 (2010-2025 without 2020); 2010-19 79-78, 2021-25 69-41 -- failed the seasons before it was found in the 2026-12-06 audit (on trial)",
-          "detail": "Backing Philadelphia Eagles: a 7-point home underdog (7+) -- home dogs this big covered 62.7% ATS in 2021-2025 but only 79-78 in 2010-2019 (on trial)."
-        }
-      ],
-      "nflStatsCheck": "Rule 1: Backing Philadelphia Eagles: a 7-point home underdog (7+) -- home dogs this big covered 62.7% ATS in 2021-2025 but only 79-78 in 2010-2019 (on trial).",
-      "injuries": {
-        "away": {
-          "4242227": "out",
-          "4361366": "out",
-          "4426350": "out",
-          "4695705": "out",
-          "4366031": "questionable"
-        },
-        "home": {
-          "4245185": "out",
-          "4685759": "questionable",
-          "4567123": "injured reserve",
-          "4360698": "injured reserve",
-          "4715355": "out"
-        }
-      },
-      "liveLine": {
-        "awaySpread": -7,
-        "homeSpread": 7,
-        "awaySpreadOdds": -107,
-        "homeSpreadOdds": -112,
-        "awayMoneyline": -338,
-        "homeMoneyline": 272,
-        "total": 35.5,
-        "overOdds": -112,
-        "underOdds": -107,
-        "at": "2026-12-24T13:01:53+00:00"
-      },
-      "lineMove": {
-        "spread": [
-          -2.5,
-          7.0
-        ],
-        "total": [
-          41.5,
-          35.5
-        ],
-        "ml": {
-          "home": [
-            -135.0,
-            272.0
-          ],
-          "away": [
-            114.0,
-            -338.0
-          ]
-        },
-        "checked": "2026-12-24T13:01:53+00:00"
-      },
-      "gameTotal": 35.5,
-      "gameTotalOverOdds": -112,
-      "gameTotalUnderOdds": -107
-    }
+    {"altBlowoutCheck":"Not applicable to either team — neither Houston (lost 16-10 to Jacksonville) nor Philadelphia (lost 25-17 to Seattle) won their most recent game, let alone by 17+, so the blowout-win regression check has no team to evaluate for either side.","altBlowoutFavors":null,"altCategoryTally":"6-1","altConfidence":"strong","altCorrect":null,"altCover":null,"altPick":"Houston Texans","altReasons":["Scoring margin: favors Texans (blended PD/g +4.2 vs -2.2; Eagles' 2026 PD/g of -7.5 was built almost entirely under Milton/Hurts, not tonight's starter McKee, but Houston's own PD/g is independently positive so the category still goes to Houston without needing the discount)","Rest: favors Eagles (Philadelphia played Sat 12/19, five days rest; Houston played Sun 12/20, four days rest)","Travel: neutral (Houston-to-Philadelphia is a one-time-zone trip with no altitude or unusual travel plan reported)","Injuries/Lineup (weighted x2 — multi-starter cluster): favors Texans (Eagles are without QB2 Joe Milton (ankle, likely season-ending), RB1 Saquon Barkley (out for season, neck), and edge rushers Jonathan Greenard, Zack Baun and Jalyx Hunt, all on season-ending IR; CBs Riq Woolen and Kelee Ringo are questionable. Houston's own injury list (RB David Montgomery IR; several DL/LB questionable) is a single-position, non-cluster issue by comparison.)","Form: neutral (Eagles are 0-3 in their last 3, but that record was built under Milton, not tonight's starter McKee; Houston is also 0-3 in its last 3 (13-10 at PIT, 22-19 OT at WAS, 16-10 vs JAX), so Houston's own form isn't independently strong enough to carry the category alone)","Motivation/Spot: neutral (both teams are already eliminated from playoff contention — Houston officially after its Week 15 loss to Jacksonville, Philadelphia after Week 15's loss to Seattle — and Philadelphia is drafting as high as No. 6 overall, tempering clear motivation edges on either side)","Weather/Venue: favors Texans (a Christmas Eve storm is forecast to bring 1.5-2.5 inches of rain and 35-45 mph wind gusts to Philadelphia through the evening; those conditions should disproportionately hurt a shaky, low-accuracy passer like McKee (0-3 starting, 63.2% comp) more than a more efficient passer like Stroud (103.6 rating))","Market: favors Texans (prediction-market contracts on 'Texans -7.5' rose from roughly 46¢ toward an expected 50¢+ by kickoff over the week as Milton's injury was confirmed, per PFF's market update — money trending toward Houston covering as the week progressed)","Matchup splits: favors Texans (Philadelphia's run defense ranks 29th in the NFL in rushing yards allowed per game (132.2) and its pass rush is without Greenard and Hunt, a soft matchup for Houston's offense even though Houston's own offensive line and run game have been inconsistent)"],"altReturn":null,"altSpreadReturn":null,"altTrendCheck":"Houston prior game (Wk15 vs JAX, CBS box score): L 16-10, 248 total net yards, 27/45 passing (219 yds, 4.87 YPA), 12 rush att/29 yds — no pattern matched (lost by only 6, not 11+; YPA well under 7.5 threshold; rush attempts far below the 34 needed for Patterns C/D). Philadelphia prior game (Wk15 vs SEA, CBS box score): L 25-17, 363 total net yards, 18/30 passing (231 yds, 7.7 YPA) but overall YPP 6.48 (above the 5.15 ceiling for Pattern B), 26 rush att/132 yds — no pattern matched (lost by only 8, not 11+; rush attempts below the 34 needed for Patterns C/D despite a run/pass ratio under 1.0).","altTrendFavors":null,"away":"Houston Texans","awayMoneyline":-344,"awayPDpg":4.2,"awayQB":"C.J. Stroud","awayQBRating":103.6,"awayScore":null,"awaySpread":-7,"awaySpreadOdds":-110,"awayYPP":5.3,"confidence":"lean","correct":null,"gameTotal":35.5,"gameTotalOverOdds":-112,"gameTotalUnderOdds":-107,"home":"Philadelphia Eagles","homeMoneyline":277,"homePDpg":-2.2,"homeQB":"Tanner McKee","homeQBRating":73.2,"homeScore":null,"homeSpread":7,"homeSpreadOdds":-110,"homeYPP":4.6,"injuries":{"away":{"4242227":"out","4361366":"out","4366031":"questionable","4426350":"out","4695705":"out"},"home":{"4245185":"out","4360698":"injured reserve","4567123":"injured reserve","4685759":"questionable","4715355":"out"}},"lineMove":{"checked":"2026-12-24T13:01:53+00:00","ml":{"away":[114.0,-338.0],"home":[-135.0,272.0]},"spread":[-2.5,7.0],"total":[41.5,35.5]},"liveLine":{"at":"2026-12-24T13:01:53+00:00","awayMoneyline":-338,"awaySpread":-7,"awaySpreadOdds":-107,"homeMoneyline":272,"homeSpread":7,"homeSpreadOdds":-112,"overOdds":-112,"total":35.5,"underOdds":-107},"nflStatsCheck":"Rule 1: Backing Philadelphia Eagles: a 7-point home underdog (7+) -- home dogs this big covered 62.7% ATS in 2021-2025 but only 79-78 in 2010-2019 (on trial).","nflStatsFavors":"Philadelphia Eagles","nflStatsRules":[{"backtest":"55.4% ATS, 148-119 (2010-2025 without 2020); 2010-19 79-78, 2021-25 69-41 -- failed the seasons before it was found in the 2026-12-06 audit (on trial)","detail":"Backing Philadelphia Eagles: a 7-point home underdog (7+) -- home dogs this big covered 62.7% ATS in 2021-2025 but only 79-78 in 2010-2019 (on trial).","name":"Back a home underdog of 7+ points (fade a road favorite of 7+) (on trial)","rule":1}],"offGap":45.16,"pick":"Houston Texans","pickCover":null,"pickReturn":null,"pickSpreadReturn":null,"skipReason":null,"skipped":false,"statLines":["PD/g (blended) +4.2 vs -2.2","Yds/play 5.3 vs 4.6 (rank 18 vs 32 of 32)","QB rating 103.6 vs 73.2 (Stroud vs McKee)","Off gap 45.2 (Screen 1 passes)"],"thirdConfidence":"lean","thirdCorrect":null,"thirdCover":null,"thirdPick":"Philadelphia Eagles","thirdProjectedMargin":4,"thirdReasoning":"Eagles +7 is the pick because Houston's 3-9 ATS record as a favorite this season, three straight one-score losses that show a team that hasn't been finishing games off, and a Christmas Eve storm that should suppress scoring all argue against expecting a Houston win by more than a touchdown — even though Philadelphia's offense (0-3 and 0-3 ATS under McKee, Barkley gone for the season) is legitimately depleted. The most surprising angle was the prediction market's late-week drift toward Houston covering -7.5 as Milton's injury became official, which tempered this from a stronger lean to just 'lean' rather than 'strong'. A cleaner Houston offensive performance in two of its last three games, or clearer confirmation the Eagles' backup corners can't hold up, would push this toward Houston instead.","thirdResearch":["Houston is just 3-9 against the spread as a favorite this season (SI Betting, 12/23), a stark trend against laying points with a Texans team that has alternated between blowouts and narrow losses.","[angle] Eagles QB Tanner McKee enters 0-3 as a starter this season (Weeks 6-8), with Philadelphia outscored 90-45 and McKee completing 63.2% for 628 yards, 2 TD, 2 INT and taking 10 sacks in those starts (Bleacher Report, 12/23) — but the Eagles are also 0-3 ATS specifically in McKee's three starts (SI Betting), suggesting the market has already priced in his struggles rather than being caught off guard by them tonight.","[angle] A Christmas Eve storm is forecast to dump 1.5-2.5 inches of rain on Philadelphia with wind gusts of 35-45 mph inland through the evening (6ABC, 12/24), conditions that typically suppress passing efficiency and big plays more than they change a game's final-margin ceiling.","[angle] Eagles safety-turned-Texan Reed Blankenship, an undrafted free agent Philadelphia let walk who has publicly aired frustration about how his Eagles exit was handled (Heavy.com), faces his old team tonight — though his own status is uncertain after he was hurt late in Houston's Week 15 loss to Jacksonville (Philadelphia Inquirer).","Philadelphia is without RB Saquon Barkley (out for the season, neck) and backup QB Joe Milton (likely season-ending ankle injury), pushing Tank Bigsby into the lead-back role behind an offense that has already been without Jalen Hurts since mid-October (CBS Sports, Philadelphia Inquirer).","The Eagles' pass rush is also gutted — Jonathan Greenard, Zack Baun and Jalyx Hunt are all out for the season — removing some of the pressure threat against a Houston offensive line that beat reporters say needs a 'total overhaul' (SI.com).","Philadelphia's run defense ranks 29th in the NFL in rushing yards allowed per game (132.2, TeamRankings), a soft matchup for Houston's ground game even though Houston's own run game has been middling this season.","Both teams are mathematically and practically eliminated from the playoffs — Houston officially after Week 15's loss to Jacksonville (SI.com), Philadelphia after Week 15's loss to Seattle ended a five-year playoff streak (Philadelphia Inquirer) — and Stroud has said he doesn't want to be 'embarrassed' on national TV on Christmas Eve (Inquirer), a modest motivation edge for Houston that doesn't change the number much.","Houston has scored under 20 points in three straight games and has lost three straight, but all three losses have been by one score (13-10 at Pittsburgh, 22-19 OT at Washington, 16-10 vs. Jacksonville) — a team that stays competitive but hasn't been finishing teams off, arguing against a comfortable double-digit margin tonight.","[angle] Prediction-market contracts on 'Texans -7.5' rose from roughly 46¢ toward an expected 50¢+ by kickoff over the course of the week as Milton's injury was confirmed (PFF market update, 12/22) — sharp money trending toward Houston covering, which tempers (but doesn't eliminate) the case for fading Houston.","Philadelphia is 4-5 ATS as an underdog this season and lost a Week 13 game by just one point (39-38 at Arizona, SI Betting/ESPN schedule), showing a roster that — Barkley/Milton injuries aside — had mostly kept games within a score before this week's fresh injury hits.","Total scoring in games involving either team has gone over 7-7 this season (SI Betting), but with both starting running backs/pass-catching situations banged up and a significant storm forecast, this specific matchup projects below both teams' season scoring averages."],"thirdReturn":null,"thirdSpreadReturn":null,"time":"8:15 PM ET"}
   ]
 }
