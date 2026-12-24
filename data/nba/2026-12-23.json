@@ -50,7 +50,8 @@
           "pct": 55.9,
           "leans": "Atlanta Hawks",
           "leanPct": 55.9,
-          "against": false
+          "against": false,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -64,7 +65,8 @@
           "pct": 53.6,
           "leans": "Atlanta Hawks",
           "leanPct": 53.6,
-          "against": false
+          "against": false,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -78,7 +80,8 @@
           "pct": 52.9,
           "leans": "Atlanta Hawks",
           "leanPct": 52.9,
-          "against": false
+          "against": false,
+          "result": "hit"
         }
       ],
       "injuries": {
@@ -380,7 +383,22 @@
       },
       "gameTotal": 219.5,
       "gameTotalOverOdds": -107,
-      "gameTotalUnderOdds": -113
+      "gameTotalUnderOdds": -113,
+      "awayScore": 102.0,
+      "homeScore": 129.0,
+      "statsCorrect": true,
+      "statsReturn": 72.46,
+      "statsCover": true,
+      "statsSpreadReturn": 91.74,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "statsCorrect",
+        "statsCover",
+        "statsReturn",
+        "statsSpreadReturn"
+      ]
     },
     {
       "espnId": "401910173",
@@ -416,7 +434,8 @@
           "pct": 53.6,
           "leans": "Orlando Magic",
           "leanPct": 53.6,
-          "against": false
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -430,7 +449,8 @@
           "pct": 52.9,
           "leans": "Orlando Magic",
           "leanPct": 52.9,
-          "against": false
+          "against": false,
+          "result": "miss"
         }
       ],
       "injuries": {
@@ -731,7 +751,14 @@
       },
       "gameTotal": 208.5,
       "gameTotalOverOdds": -110,
-      "gameTotalUnderOdds": -110
+      "gameTotalUnderOdds": -110,
+      "awayScore": 129.0,
+      "homeScore": 114.0,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "espnId": "401910174",
@@ -789,7 +816,8 @@
           "pct": 53.6,
           "leans": "Washington Wizards",
           "leanPct": 53.6,
-          "against": false
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -803,7 +831,8 @@
           "pct": 53.7,
           "leans": "Washington Wizards",
           "leanPct": 53.7,
-          "against": false
+          "against": false,
+          "result": "miss"
         }
       ],
       "injuries": {
@@ -946,7 +975,20 @@
       },
       "gameTotal": 226.5,
       "gameTotalOverOdds": -110,
-      "gameTotalUnderOdds": -110
+      "gameTotalUnderOdds": -110,
+      "awayScore": 125.0,
+      "homeScore": 112.0,
+      "statsCorrect": null,
+      "statsReturn": null,
+      "statsCover": true,
+      "statsSpreadReturn": 90.91,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "statsCover",
+        "statsSpreadReturn"
+      ]
     },
     {
       "espnId": "401910175",
@@ -4224,12 +4266,12 @@
         "homeSpread": 7.5,
         "awaySpreadOdds": -105,
         "homeSpreadOdds": -116,
-        "awayMoneyline": -270,
-        "homeMoneyline": 221,
+        "awayMoneyline": -279,
+        "homeMoneyline": 228,
         "total": 227.5,
-        "overOdds": -108,
-        "underOdds": -112,
-        "at": "2026-12-24T02:16:19+00:00"
+        "overOdds": -112,
+        "underOdds": -108,
+        "at": "2026-12-24T02:46:19+00:00"
       },
       "lineMove": {
         "spread": [
@@ -4243,11 +4285,11 @@
         "ml": {
           "home": [
             177.0,
-            221.0
+            228.0
           ],
           "away": [
             -213.0,
-            -270.0
+            -279.0
           ]
         },
         "public": {
@@ -4255,7 +4297,7 @@
           "moneyHome": 39,
           "rlm": null
         },
-        "checked": "2026-12-24T02:31:40+00:00"
+        "checked": "2026-12-24T02:46:19+00:00"
       },
       "gameTotal": 227.5,
       "gameTotalOverOdds": -108,
@@ -4549,9 +4591,9 @@
         "awayMoneyline": -170,
         "homeMoneyline": 143,
         "total": 228.5,
-        "overOdds": -110,
-        "underOdds": -110,
-        "at": "2026-12-24T02:31:40+00:00"
+        "overOdds": -115,
+        "underOdds": -105,
+        "at": "2026-12-24T02:46:19+00:00"
       },
       "lineMove": {
         "spread": [
