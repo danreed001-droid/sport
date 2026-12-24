@@ -654,8 +654,8 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   share above the league's, the one scoring the most points, else balanced (2026-12-24, the user's call on the Spurs without
   Wembanyama, 61% guards / 34% wings: "I'd call it guard over wing"; it was the group furthest above the league); opponents'
   types are season to date, not as of that game. Tonight's opponent goes by who is expected to play (`tn.t`, NBA only;
-  `mxNow` in site/index.html; the user's ask: "if Wemby sits they are not a big team"), with "usually a big team" when that
-  differs. 11-20 to 12-22, 423 team-games: it matched the type of what happened 291 times, the season's 278; where they
+  `mxNow` in site/index.html; the user's ask: "if Wemby sits they are not a big team"), in brackets,
+  "[guard]", when that isn't its usual style (the user's ask). 11-20 to 12-22, 423 team-games: it matched the type of what happened 291 times, the season's 278; where they
   differed 43 vs 30.
   Projection (`project`): minutes (half season average, half last 5) x chance of playing (listed out 0, questionable /
   day-to-day half), filled up to a full game, x points a minute. This season's NBA games since 11-20 with the injury
