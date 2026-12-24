@@ -3,8 +3,10 @@ major players on the trend line, "Houston a lot is on centers and forwards, Memp
 forwards ... that way I can see matches of big teams vs guard teams").
 
 Groups come from lib/nba_dvp.py's derived positions (season to date): guards = PG + SG, wings = SF,
-bigs = PF + C. A team's share of points by group this season is set against the league's; its type is the
-group furthest above the league, when that is TYPE_MIN points of share or more, else "balanced".
+bigs = PF + C. A team's share of points by group this season is set against the league's (`kind`): of
+the groups TYPE_MIN points of share or more above the league, the one scoring the most points, else "balanced"
+(2026-12-24, the user's call: 61% guards / 34% wings is a guard team, though the wings are further above the league).
+Tonight's type (`tn` "t") goes by who is expected to play, so a team without its big men isn't a big team.
 Only games before the slate's date count. Context, never a pick."""
 from collections import defaultdict
 
@@ -23,6 +25,12 @@ MIN_GAMES = 3       # saved games before a team gets a type
 # total points are no better than its season average.
 P_LISTED = {"questionable": .5, "day-to-day": .5, "doubtful": .25, "probable": .9}
 MAX_MIN = 38.0
+
+
+def kind(s, lg):
+    """0 guards | 1 wings | 2 bigs | 3 balanced, from shares of points and the league's."""
+    up = [i for i in range(3) if s[i] - lg[i] >= TYPE_MIN]
+    return max(up, key=lambda i: s[i]) if up else 3
 
 
 def _chance(status, played_last, minutes, recent, full_report, report):
@@ -85,7 +93,7 @@ def build(sport, start, slate_date, injuries=None):
     """`injuries`: {team: {athlete id: status}} for the teams playing tonight (each gets "tn", `project`, and
     "act", what it did, once that game is in the box file).
     {"lg": [g, w, b] league share of points in %, "teams": {team: {"n", "s": [g, w, b], "t": 0|1|2|3
-    (3 = balanced) or None, "tn": tonight (`project`)}},
+    (3 = balanced) or None, "tn": tonight (`project`, plus "t": tonight's type, NBA)}},
     "games": {(event id, team): [[g, w, b] points, [[name, position, points] x3]]}} or None."""
     games, heights = nba_dvp._load(sport)
     tonight = [x[2] for x in games if x[0] == slate_date]
@@ -119,15 +127,15 @@ def build(sport, start, slate_date, injuries=None):
     teams = {}
     for team, v in tot.items():
         s = [100 * x / sum(v) for x in v]
-        up = max(range(3), key=lambda i: s[i] - lg[i])
-        kind = None if n[team] < MIN_GAMES else up if s[up] - lg[up] >= TYPE_MIN else 3
-        teams[team] = {"n": n[team], "s": [round(x) for x in s], "t": kind}
+        teams[team] = {"n": n[team], "s": [round(x) for x in s], "t": None if n[team] < MIN_GAMES else kind(s, lg)}
     for team, inj in (injuries or {}).items():
         if team not in teams or n[team] < MIN_GAMES:
             continue
         tn = project(sport, mine[team], team, pos, last, inj)
         if not tn:
             continue
+        if sport == "nba":   # college has no injury report: its projection is no closer than the season, so no tonight's type
+            tn["t"] = kind(tn["s"], lg)
         for e in tonight:
             if team in e["players"]:
                 g3, top = [0, 0, 0], sorted((r for r in e["players"][team] if r[4]), key=lambda r: -r[5])

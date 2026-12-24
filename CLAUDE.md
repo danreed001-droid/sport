@@ -650,8 +650,13 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   the scoring" (`mixBox` in site/index.html): each team's type, this game's likely split and scorers with who is out /
   back (and what happened once final), the season's split against the league, and each team's W-L and ATS against each
   type. Data: `lib/pos_mix.py` -> pdCandles rows' row[15] ([[g, w, b points], top 3 scorers]), `mx` on each team
-  (`s` shares, `t` type, `tn` tonight) and `_mx` (league shares, every team's type). Type = the group furthest above the
-  league's share, 6+ points of share, else balanced; opponents' types are season to date, not as of that game.
+  (`s` shares, `t` type, `tn` tonight) and `_mx` (league shares, every team's type). Type (`kind`) = of the groups 6+ points of
+  share above the league's, the one scoring the most points, else balanced (2026-12-24, the user's call on the Spurs without
+  Wembanyama, 61% guards / 34% wings: "I'd call it guard over wing"; it was the group furthest above the league); opponents'
+  types are season to date, not as of that game. Tonight's opponent goes by who is expected to play (`tn.t`, NBA only;
+  `mxNow` in site/index.html; the user's ask: "if Wemby sits they are not a big team"), with "usually a big team" when that
+  differs. 11-20 to 12-22, 423 team-games: it matched the type of what happened 291 times, the season's 278; where they
+  differed 43 vs 30.
   Projection (`project`): minutes (half season average, half last 5) x chance of playing (listed out 0, questionable /
   day-to-day half), filled up to a full game, x points a minute. This season's NBA games since 11-20 with the injury
   report saved before tip (424 team-games): 6.4 points of share off a group vs 7.3 for the season split (6.9 vs 8.8
@@ -665,6 +670,7 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   underdog, records, season stage 46-53%; big team on a back-to-back 68-91. Outs that push a team's guard share up 10+
   673-749 (p=0.04). Totals 44-54% by pairing (big vs guard 357-329 over). 63 cells, 2 at p<0.05 vs 4.1 by luck: priced,
   nothing added. Context, not a pick.
+  With the new naming: big vs guard 532-530 (2026-27 29-17), wing vs guard 582-602, big vs wing 552-552.
   Next 3 games (2026-11-19, the user's ask): after tonight's gray bar, each
   team's next 3 games sit on the same calendar as dashed empty outlines (white
   dashes at home) with rest, opponent and its record (`atsNext`, `next_games`
