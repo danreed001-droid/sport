@@ -24,6 +24,7 @@
   --ledger-ink:#1c5cab; --opinion-ink:#b3471b; --trend-ink:#5b3fb0; --blowout-ink:#0b6169; --stats-ink:#8a6508; --nflstats-ink:#9e2a51; --ncaabstats-ink:#2e6b22; --totals-ink:#355268; --nc-ink:#86198f; --mine-ink:#0b7a52; --mine-soft:rgba(27,175,122,.14);
   --recw:#1f5fd1; --recl:#d0342c; --recn:#8f8a78; --ot:#7a3cc2;
   /* net points by source (2026-12-11, the user's call: red 3s, pink 2s); validated light and dark */
+  --mxg:#2a78d6; --mxw:#eda100; --mxb:#7a4fd0;
   --ff3:#d93a3b; --ff2:#f28cc0; --fft:#257de0; --ffto:#f2a600; --ffor:#00b894;
   --win:#006300; --loss:#d03b3b; --loss-soft:rgba(208,59,59,.12); --push:#8a8672; --warn:#9a6a12;
   --shadow:0 1px 2px rgba(32,29,22,.05), 0 10px 26px -18px rgba(32,29,22,.4);
@@ -35,6 +36,7 @@
   --ledger:#3987e5; --opinion:#d95926; --trend:#a78bfa; --blowout:#2dd4bf; --stats:#e3b341; --nflstats:#f07ca0; --ncaabstats:#7fcf5f; --totals:#8fb3cf; --nc:#e879f9; --mine:#199e70;
   --ledger-ink:#86b6ef; --opinion-ink:#f0955e; --trend-ink:#c4b5fd; --blowout-ink:#5eead4; --stats-ink:#f0cc75; --nflstats-ink:#f5a3bd; --ncaabstats-ink:#a8e08f; --totals-ink:#b5cfe3; --nc-ink:#f0abfc; --mine-ink:#4fd3a0; --mine-soft:rgba(25,158,112,.18);
   --recw:#6aa6ff; --recl:#ff6b63; --recn:#8f8e86; --ot:#c79dff;
+  --mxg:#3987e5; --mxw:#c98500; --mxb:#9a7be8;
   --ff3:#d93a3b; --ff2:#e070b0; --fft:#338ced; --ffto:#d28e05; --ffor:#00a888;
   --win:#0ca30c; --loss:#e66767; --loss-soft:rgba(230,103,103,.16); --push:#a8a79e; --warn:#e0b458;
   --shadow:0 1px 2px rgba(0,0,0,.45), 0 12px 28px -18px rgba(0,0,0,.8);
@@ -781,6 +783,12 @@ details.rules-tbl th{color:var(--muted);font-weight:600;}
 .lndet{margin:4px 0 6px;padding:8px 10px;border:1px solid var(--rule-2);border-radius:10px;font-size:12.5px;line-height:1.5;background:var(--surface);} .lndh{font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:3px;}
 .lndr{margin:4px 0;} .lndr i{display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:5px;vertical-align:3px;} .lndr:first-of-type i{background-image:none;} .lndet .pos{color:var(--win);} .lndet .neg{color:var(--loss);} .lnhint{font-size:11px;color:var(--muted);margin:2px 0 4px;}
 .lndet:not([hidden]) + .lnhint{display:none;}
+.mxbox{margin:12px 0 4px;padding-top:10px;border-top:1px solid var(--rule-2);font-size:13px;} .mxbox h5{margin:0 0 4px;font-size:14px;} .mxsum{margin:0 0 8px;line-height:1.45;}
+.mxsw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;} .mxleg{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 8px;font-size:12.5px;}
+.mxbox h6{margin:12px 0 4px;font-size:13px;} .mxact{margin-top:6px;} .mxact .mxbar{margin:2px 0;} .mxrow{margin:0 0 10px;} .mxh{display:flex;justify-content:space-between;gap:8px;margin-bottom:3px;} .mxh span{color:var(--muted);}
+.mxbar{display:flex;gap:2px;height:22px;} .mxbar span{border-radius:4px;min-width:3px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;overflow:hidden;} .mxbar span.w{color:#0b0b0b;} .mxbar.lg{height:16px;} .mxbar.lg span{font-size:11px;opacity:.75;}
+.mxpl{display:flex;flex-wrap:wrap;gap:3px 12px;margin-top:5px;font-size:12.5px;} .mxpl .out{color:var(--loss);font-weight:700;} .mxtb th.on,.mxtb td.on{background:color-mix(in oklab, var(--ink) 8%, transparent);} .mxtb small{color:var(--muted);white-space:nowrap;} .mxtb th{vertical-align:bottom;line-height:1.2;} @media (max-width:600px){.mxtb th,.mxtb td{padding-left:3px;padding-right:3px;} .mxtb small{font-size:10.5px;}}
+.abars .mxo{font-size:7.5px;fill:var(--muted);} .abars .mxo.on{fill:var(--ink);font-weight:700;} @media (max-width:600px){.abars .mxo{font-size:10.5px;}}
 .ffwrap .cdctl{justify-content:flex-end;} .ffhd{display:flex;justify-content:space-between;align-items:baseline;gap:4px 10px;flex-wrap:wrap;margin:12px 0 2px;font-size:13px;} .ffhd b{font-size:14px;} .ffhd span{color:var(--muted);font-size:12px;}
 .ffleg{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 2px;font-size:12.5px;} .ffleg span{display:inline-flex;align-items:center;gap:5px;} .ffleg .ffgrp{gap:4px 10px;flex-wrap:wrap;padding:2px 8px;border:1px solid var(--rule-2);border-radius:8px;} .ffleg .ffgrp b{font-weight:700;} .ffsw{display:inline-block;width:11px;height:11px;border-radius:3px;flex:none;} .ffsw.oth{border:1.5px dashed var(--muted);}
 .ffwrap .cdctl{flex-wrap:wrap;gap:6px 10px;} .ffrl{fill:var(--ink);font-variant-numeric:tabular-nums;} .ffrt{fill:var(--ink);font-weight:700;} .ffgl{display:grid;gap:6px;margin:4px 0 8px;font-size:12.5px;} .ffgl>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 6px;} .ffgl b{min-width:40px;} @media (max-width:600px){.ffgl b{flex-basis:100%;}} .ffgc{padding:2px 7px;border:1px solid var(--rule-2);border-radius:7px;color:var(--muted);white-space:nowrap;} .ffgc .pos,.ffgc .neg{font-weight:700;} .ffgc small{font-size:11px;} .ffrtb th{white-space:normal;vertical-align:bottom;} .ffrtb th small{display:block;font-weight:400;font-size:11.5px;color:var(--muted);} .ffrtb th small .pos{color:var(--win);font-weight:700;} .ffrtb th small .neg{color:var(--loss);font-weight:700;} .ffrtb td small{color:var(--muted);font-weight:400;font-size:11px;} .ffrtb tr.ffsub td:first-child{padding-left:22px;color:var(--muted);} .ffrtb tr.ffsub td{font-size:12.5px;} .ffin{paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round;font-weight:700;} .ffctb td.pos{color:var(--win);font-weight:700;} .ffctb td.neg{color:var(--loss);font-weight:700;} .ffctb .ffcg{border-left:1px solid var(--rule-2);} .ffctb tr.ffsubh th{font-size:11.5px;color:var(--muted);font-weight:600;} .ffgc.fflast{border-color:var(--ink);} @media (max-width:600px){.ffctb td,.ffctb th{padding:4px 2px;font-size:11.5px;} .ffctb td:first-child{white-space:normal;} .ffctb tr.ffsub td:first-child{padding-left:8px;} .ffctb .ffsw{display:none;} .ffmd{flex-wrap:wrap;} .ffmd button{flex:1 1 45%;}}
@@ -2821,7 +2829,7 @@ footer b{color:var(--ink);}
   function atsTrend(sport, g){
     // basketball: ATS bars, the running Point diff / ATS lines (only those two; 2026-12-11, the user's
     // call: the other stat buttons came off), the net points by source chart, the totals trend
-    if(sport === 'nba' || sport === 'ncaab') return trendChart(sport, g, 'ats') + pdCandles(sport, g) + ffWrap(sport, g) + trendChart(sport, g, 'ou');
+    if(sport === 'nba' || sport === 'ncaab') return trendChart(sport, g, 'ats') + mixBox(sport, g) + pdCandles(sport, g) + ffWrap(sport, g) + trendChart(sport, g, 'ou');
     return trendChart(sport, g, 'ats') + pdCandles(sport, g) + trendChart(sport, g, 'ou');
   }
   // kind 'ats': running cover margin; 'ou': running points over (+) / under (-) the closing total.
@@ -2890,17 +2898,18 @@ footer b{color:var(--ink);}
       var y0 = Tp + CH/2, ys = function(v){ return y0 - v / top * (CH/2); };
       // label blocks under the bars (rest, @/vs on phone, opponent, record); a block that
       // would touch the one before it drops a level so back-to-backs stay readable
-      var fo = PH ? 13.5 : 9.5, fr = PH ? 12 : 8.5, fa = PH ? 11 : 8, lh = PH ? 15 : 11, rowsN = PH ? 4 : 3, bh = rowsN * lh + 4;
-      var blocks = rows.map(function(r, i){ return {x: xs[i], rest: restTxt(gaps[i]), b2b: gaps[i] === 1, at: r[4] === 2 ? 'neu' : r[4] ? 'vs' : '@', opp: (PH ? '' : (r[4] === 2 ? 'n\u00b7' : r[4]?'':'@'))+teamAbbr(r[1]), rec: r[6] || '', col: recShade(r[6])}; });
-      blocks.push({x: tx, rest: restTxt(tGap), b2b: tGap === 1, at: g.neutral ? 'neu' : home ? 'vs' : '@', opp: (PH ? '' : (g.neutral ? 'n\u00b7' : home ? '' : '@'))+teamAbbr(opp), rec: 'tonight', col: null, next: 1});
-      NX.forEach(function(r, i){ blocks.push({x: nxs[i], rest: restTxt(nGaps[i]), b2b: nGaps[i] === 1, at: r[2] === 2 ? 'neu' : r[2] ? 'vs' : '@', opp: (PH ? '' : (r[2] === 2 ? 'n\u00b7' : r[2]?'':'@'))+teamAbbr(r[1]), rec: r[3] || '', col: r[3] ? recShade(r[3]) : null, next: !r[3]}); });
+      var fo = PH ? 13.5 : 9.5, fr = PH ? 12 : 8.5, fa = PH ? 11 : 8, lh = PH ? 15 : 11, MG = mxGames(sport, team), hasMx = rows.some(function(r){ return MG[r[0]]; }), mxH = hasMx ? (PH ? 52 : 38) : 0, mxGap = hasMx ? 10 : 0,
+          rowsN = (PH ? 4 : 3) + (hasMx ? 1 : 0), bh = rowsN * lh + 4, MXS = ['guard', 'wing', 'big', 'bal.'], tTyp = hasMx ? mxType(sport, opp) : null;
+      var blocks = rows.map(function(r, i){ return {x: xs[i], rest: restTxt(gaps[i]), b2b: gaps[i] === 1, at: r[4] === 2 ? 'neu' : r[4] ? 'vs' : '@', opp: (PH ? '' : (r[4] === 2 ? 'n\u00b7' : r[4]?'':'@'))+teamAbbr(r[1]), rec: r[6] || '', col: recShade(r[6]), k: hasMx ? mxType(sport, r[1]) : null}; });
+      blocks.push({x: tx, rest: restTxt(tGap), b2b: tGap === 1, at: g.neutral ? 'neu' : home ? 'vs' : '@', opp: (PH ? '' : (g.neutral ? 'n\u00b7' : home ? '' : '@'))+teamAbbr(opp), rec: 'tonight', col: null, next: 1, k: tTyp});
+      NX.forEach(function(r, i){ blocks.push({x: nxs[i], rest: restTxt(nGaps[i]), b2b: nGaps[i] === 1, at: r[2] === 2 ? 'neu' : r[2] ? 'vs' : '@', opp: (PH ? '' : (r[2] === 2 ? 'n\u00b7' : r[2]?'':'@'))+teamAbbr(r[1]), rec: r[3] || '', col: r[3] ? recShade(r[3]) : null, next: !r[3], k: hasMx ? mxType(sport, r[1]) : null}); });
       var levels = [];
       blocks.forEach(function(k){
         var w = Math.max(k.opp.length * fo, k.rec.length * fr, k.rest.length * fa) * 0.62;
         k.lx = Math.max(w/2 + 1, Math.min(k.x, W - w/2 - 1));   // keep the edge labels inside the chart
         for(var lv = 0; ; lv++){ var last = levels[lv]; if(last == null || k.lx - w/2 > last + 2){ levels[lv] = k.lx + w/2; k.lv = lv; break; } }
       });
-      var Hh = Tp + CH + 8 + levels.length * bh;
+      var LB = Tp + CH + 8 + mxH + mxGap, Hh = LB + levels.length * bh;   // the label blocks start under the guards / wings / bigs strip
       var out = '';
       for(var t = -top; t <= top + 1e-9; t += step){
         var y = ys(t);
@@ -2922,13 +2931,14 @@ footer b{color:var(--ink);}
       if(n && tGap) out += tick(xs[n-1], tx, tGap);
       NX.forEach(function(r, i){ out += tick(i ? nxs[i-1] : tx, nxs[i], nGaps[i]); });
       var label = function(k){
-        var yb = Tp + CH + 8 + k.lv * bh, o = '', row = 0, yy = function(){ row++; return (yb + row * lh - 2).toFixed(1); };
+        var yb = LB + k.lv * bh, o = '', row = 0, yy = function(){ row++; return (yb + row * lh - 2).toFixed(1); };
         k = Object.assign({}, k, {x: k.lx != null ? k.lx : k.x, bx: k.x});
         o += '<text class="rst'+(k.b2b?' b2b':'')+'" x="'+k.x.toFixed(1)+'" y="'+yy()+'" text-anchor="middle">'+esc(k.rest)+'</text>';
         if(PH) o += '<text class="oat" x="'+k.x.toFixed(1)+'" y="'+yy()+'" text-anchor="middle">'+k.at+'</text>';
         o += '<text class="ol'+(k.next?' tn':'')+'" x="'+k.x.toFixed(1)+'" y="'+yy()+'" text-anchor="middle"'+(k.col?' style="fill:'+k.col+'"':'')+'>'+esc(k.opp)+'</text>';
         o += '<text class="orc'+(k.next?' tn':'')+'" x="'+k.x.toFixed(1)+'" y="'+yy()+'" text-anchor="middle"'+(k.col?' style="fill:'+k.col+'"':'')+'>'+esc(k.rec)+'</text>';
-        if(k.lv) o += '<line class="lvl" x1="'+k.bx.toFixed(1)+'" x2="'+k.bx.toFixed(1)+'" y1="'+(Tp+CH+4)+'" y2="'+(yb+3).toFixed(1)+'"></line>';
+        if(k.k != null) o += '<text class="mxo'+(tTyp != null && k.k === tTyp && tTyp !== 3 ? ' on' : '')+'" x="'+k.x.toFixed(1)+'" y="'+yy()+'" text-anchor="middle">'+MXS[k.k]+'</text>';
+        if(k.lv) o += '<line class="lvl" x1="'+k.bx.toFixed(1)+'" x2="'+k.bx.toFixed(1)+'" y1="'+(LB - 4)+'" y2="'+(yb+3).toFixed(1)+'"></line>';
         return o;
       };
       rows.forEach(function(r, i){
@@ -2948,6 +2958,22 @@ footer b{color:var(--ink);}
           + (uw >= (PH ? 24 : 15) || i === n-1 || (i && xs[i]-xs[i-1] >= (PH ? 34 : 22) && (i === n-1 || xs[i+1]-xs[i] >= (PH ? 34 : 22))) ? '<text class="bv" x="'+cx.toFixed(1)+'" y="'+(v >= 0 ? ys(v) - 4 : ys(v) + (PH ? 15 : 11)).toFixed(1)+'" text-anchor="middle">'+fmt(v)+'</text>' : '')
           + otx + label(blocks[i]) + '</g>';
       });
+      // basketball: each game's points from guards (bottom), wings and bigs (top), a stacked column under its bar
+      if(hasMx){
+        out += '<text class="yl" x="'+(L-6)+'" y="'+(Tp + CH + 8 + mxH/2 + 4).toFixed(1)+'" text-anchor="end">pts</text>';
+        rows.forEach(function(r, i){
+          var m = MG[r[0]], s = m ? m[0][0] + m[0][1] + m[0][2] : 0, y = Tp + CH + 8 + mxH; if(!s) return;
+          out += '<g><title>'+esc(team+' \u2014 '+fmtDay(r[0])+' '+(r[4]?'vs ':'@ ')+r[1]+': '+mxText(m[0])+' \u00b7 '+m[1].map(function(q){ return q[0]+' '+q[2]; }).join(', '))+'</title>';
+          [0, 1, 2].forEach(function(j){ var h = m[0][j] / s * mxH; if(h <= 0) return; y -= h; out += '<rect x="'+(xs[i]-bw/2).toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.max(0.5, h - (h > 4 ? 1.5 : 0)).toFixed(1)+'" rx="1.5" style="fill:'+MX[j][1]+'"></rect>'; });
+          out += '</g>';
+        });
+        var tn = (((((DATA.pdCandles || {})[sport] || {})[team] || {}).mx || {}).tn || {}).s, ty = Tp + CH + 8 + mxH;
+        if(tn){   // tonight's likely split, outlined
+          out += '<g><title>'+esc(team+' \u2014 this game, likely share of points: guards '+tn[0]+'%, wings '+tn[1]+'%, bigs '+tn[2]+'%')+'</title>';
+          [0, 1, 2].forEach(function(j){ var h = tn[j] / 100 * mxH; if(h <= 0) return; ty -= h; out += '<rect x="'+(tx-bw/2+.6).toFixed(1)+'" y="'+(ty+.6).toFixed(1)+'" width="'+(bw-1.2).toFixed(1)+'" height="'+Math.max(0.5, h - 2.2).toFixed(1)+'" rx="1.5" style="fill:'+MX[j][1]+';fill-opacity:.35;stroke:'+MX[j][1]+';stroke-width:1.2"></rect>'; });
+          out += '</g>';
+        }
+      }
       // tonight: a gray placeholder, like a game not yet played
       out += '<g><title>'+esc(team+' — tonight '+(home?'vs ':'@ ')+opp+(tGap ? ', '+(tGap === 1 ? 'second night of a back-to-back' : (tGap-1)+' day'+(tGap===2?'':'s')+' off') : ''))+'</title><rect class="bt'+(home && !g.neutral?' hm':'')+'" x="'+(tx-bw/2).toFixed(1)+'" y="'+(y0-CH/7).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+(CH/3.5).toFixed(1)+'" rx="2"></rect>'
         + label(blocks[n]) + '</g>';
@@ -2960,7 +2986,7 @@ footer b{color:var(--ink);}
       if(NX.length) out += '<text class="nxh" x="'+((nxs[0] + nxs[NX.length-1]) / 2).toFixed(1)+'" y="'+(Tp - 4)+'" text-anchor="middle">next '+NX.length+'</text>';
       var w = 0, l = 0, p = 0, sum = 0, nn = 0; rows.forEach(function(r){ if(!num(r[2])) return; nn++; if(r[2]>0) w++; else if(r[2]<0) l++; else p++; sum += r[2]; });
       var head = '<div class="ab-h"><i style="background:'+color+'"></i>'+teamBadge(team,true)+' <b>'+esc(teamAbbr(team))+'</b> <span>'+(nn ? ((sport==='soccer'||sport==='epl') ? w+'-'+p+'-'+l+' (W-D-L)' : w+'-'+l+(p?'-'+p:''))+(WIN ? ', '+unit+' margin ' : (sport==='mlb' ? ' on the run line, ' : ' ATS, '))+fmt(sum)+' in '+nn+' (avg '+fmt(sum/nn)+')'+(nn < rows.length ? ' \u00b7 '+(rows.length-nn)+' with no line' : '') : (rows.length ? rows.length+' games, no line on any' : 'no graded games yet'))+(function(){ var k = rows.filter(function(r){ return otTag(sport, r); }).length; return k ? ' \u00b7 <b class="otk">'+k+' in '+(sport==='mlb' ? 'extra innings' : 'overtime')+'</b>' : ''; })()+'</span></div>';
-      return head + '<svg class="abars" viewBox="0 0 '+W+' '+Hh+'" role="img" aria-label="'+esc(team)+(WIN ? ' win margins' : ' against the spread')+', last '+N+' games">'+out+'</svg>';
+      return head + '<svg class="abars" viewBox="0 0 '+W+' '+Hh+'" role="img" aria-label="'+esc(team)+(WIN ? ' win margins' : ' against the spread')+', last '+N+' games">'+out+'</svg>' + (hasMx ? mxLegend('Colored columns, that game\u2019s points from:')+'<div class="lnhint">The outlined column is this game\u2019s likely split, with who is out taken into account. The word under each opponent is its type (guard, wing, big or balanced team)'+(tTyp != null && tTyp !== 3 ? '; bold = the same type as '+esc(teamAbbr(opp)) : '')+'.</div>' : '');
     };
     return '<div class="atstrend"><div class="at-head"><b>'+(WIN ? 'Win margin trend' : (sport==='mlb' ? 'Run line trend' : 'ATS trend'))+'</b><span>each bar: '+(WIN ? 'how many '+unit+'s the team won (green) or lost (red) by'+(sport==='soccer'||sport==='epl' ? '' : ', '+RL+' aside') : 'how much the team beat (green) or missed (red) the '+(sport==='mlb' ? 'run line' : 'closing spread'))+', last '+N+' games on a calendar, one space per day (a back-to-back sits next to the night before; a dash on the zero line for each day not played), then tonight and the next 3 games (dashed outlines) \u00b7 under each bar its rest (<b style="color:#e07b00">B2B</b> or days off), the opponent (@ = away) and its record going in, <span class="reckey">losing <i></i> winning</span> \u00b7 <span class="hmkey"></span> white border = home game'+(sport==='soccer'||sport==='epl' ? '' : ' \u00b7 <b class="otk">'+(sport==='mlb' ? '11i' : 'OT')+'</b> on the zero line = '+(sport==='mlb' ? 'the game went to extra innings (11i = 11 innings)' : 'the game went to overtime (2OT = two overtimes)'))+' \u00b7 hover a bar for '+(sport==='mlb' ? 'the run line' : (sport==='soccer'||sport==='epl') ? 'the date' : 'the spread and the '+qName(sport)+'s')+'</span></div>'
       + panel(A, g.away, g.home, false, gc[0]) + panel(H, g.home, g.away, true, gc[1])
@@ -3014,6 +3040,48 @@ footer b{color:var(--ink);}
       + '<div class="segctl cdrng" role="group" aria-label="Date range">'
       + CD_RANGES.map(function(r){ return '<button type="button" data-cdr="'+r[0]+'" aria-pressed="'+(r[0]===rg)+'">'+r[1]+'</button>'; }).join('')+'</div></div>';
     return ctl + P.map(function(p){ return '<div class="trp" data-k="'+p.k+'"'+(p.k === on ? '' : ' hidden')+'>'+p.html+'</div>'; }).join('');
+  }
+  // ---- Who carries the scoring: guards, wings or bigs (2026-12-23, the user's ask: put the major
+  // players on the ATS / Win margin bars, "that way I can see matches of big teams vs guard teams"). Data:
+  // lib/pos_mix.py -> pdCandles rows' r[15], each team's `mx` and `_mx` (league shares, each team's type).
+  var MX = [['Guards', 'var(--mxg)'], ['Wings', 'var(--mxw)'], ['Bigs', 'var(--mxb)']], MXP = {PG: 0, SG: 0, SF: 1, PF: 2, C: 2};
+  var MXK = ['guard team', 'wing team', 'big team', 'balanced'];
+  function mxSw(j){ return '<span class="mxsw" style="background:'+MX[j][1]+'"></span>'; }
+  // a team's games by date, for the ATS / Win margin bars: {date: [[g, w, b points], [[top scorer, position, points] x3]]}
+  function mxGames(sport, team){ var T = ((DATA.pdCandles || {})[sport] || {})[team], o = {}; if(T && T.mx) T.r.forEach(function(r){ if(r[15]) o[r[0]] = r[15]; }); return o; }
+  function mxType(sport, team){ var C = (DATA.pdCandles || {})[sport] || {}, t = C[team] && C[team].mx ? C[team].mx.t : ((C._mx || {}).t || {})[team]; return t == null ? null : t; }
+  function mxText(v){ return MX.map(function(m, j){ return m[0].toLowerCase()+' '+v[j]; }).join(', ')+' points'; }
+  function mxLegend(lead){ return '<div class="mxleg"><span class="muted">'+lead+'</span>'+MX.map(function(m, j){ return '<span>'+mxSw(j)+m[0]+'</span>'; }).join('')+'</div>'; }
+  function mixBox(sport, g){
+    var C = (DATA.pdCandles || {})[sport], X = C && C._mx, A = X && C[g.away] && C[g.away].mx, H = X && C[g.home] && C[g.home].mx;
+    if(!A || !H) return '';
+    var bar = function(s, cls){ return '<div class="mxbar'+(cls || '')+'">'+[0, 1, 2].map(function(j){ return s[j] > 0 ? '<span class="'+(j === 1 ? 'w' : '')+'" style="flex:'+s[j]+' 1 0;background:'+MX[j][1]+'" title="'+MX[j][0]+' '+s[j]+'%">'+(s[j] >= 9 ? s[j]+'%' : '')+'</span>' : ''; }).join('')+'</div>'; };
+    var say = function(name, m){ var n = '<b>'+esc(oppShort(sport, name))+'</b>'; return m.t == null ? n+': too few games to say' : m.t === 3 ? n+': balanced' : n+': <b>'+MXK[m.t]+'</b>, '+m.s[m.t]+'% of its points from '+MX[m.t][0].toLowerCase()+' (league '+X.lg[m.t]+'%)'; };
+    // tonight: who is likely to score, with the listed players taken out and their minutes given to the rest (mx.tn)
+    var names = function(L_, last){ return L_.map(function(p){ return '<span>'+mxSw(MXP[p[1]])+esc(p[0])+' <span class="muted">'+p[1]+'</span> <b>'+p[2]+'</b>'+(last ? last(p) : '')+'</span>'; }).join(''); };
+    var tag = function(p){ var s = String(p[3] || ''), out = /^(out|injured reserve|suspen)/.test(s); return ' <span class="'+(out ? 'out' : 'muted')+'">'+(out ? 'OUT' : '('+esc(s)+')')+'</span>'; };
+    var tonight = function(name, m){
+      var T = m.tn; if(!T) return '';
+      var mv = [0, 1, 2].map(function(j){ return [T.s[j] - m.s[j], j]; }).filter(function(x){ return Math.abs(x[0]) >= 4; }).sort(function(x, y){ return Math.abs(y[0]) - Math.abs(x[0]); });
+      return '<div class="mxrow"><div class="mxh"><b>'+esc(name)+'</b><span>'+(mv.length ? mv.map(function(x){ return MX[x[1]][0].toLowerCase()+' '+(x[0] > 0 ? '+' : '\u2212')+Math.abs(x[0]); }).join(', ')+' vs season' : 'about its usual split')+'</span></div>'+bar(T.s)
+        + '<div class="mxpl"><span class="muted">Likely scorers:</span>'+names(T.p)+'</div>'
+        + (T.out.length ? '<div class="mxpl"><span class="muted">'+(sport === 'nba' ? 'Out or listed:' : 'Missed the last game:')+'</span>'+names(T.out, sport === 'nba' ? tag : null)+'</div>' : '')
+        + (T.back.length ? '<div class="mxpl"><span class="muted">Back in:</span>'+names(T.back)+'</div>' : '')
+        + (T.act ? '<div class="mxact"><div class="muted">What happened:</div>'+bar(T.act[0].map(function(v){ return Math.round(100 * v / Math.max(1, T.act[0][0] + T.act[0][1] + T.act[0][2])); }), ' lg')+'<div class="mxpl">'+names(T.act[1])+'</div></div>' : '')+'</div>'; };
+    var row = function(name, m){ return '<div class="mxrow"><div class="mxh"><b>'+esc(name)+'</b><span>'+(m.t == null ? '' : MXK[m.t])+'</span></div>'+bar(m.s)+'</div>'; };
+    // each team's record against each type of opponent (the opponent's season so far)
+    var rec = function(name, opp){
+      var w = [0,1,2,3].map(function(){ return [0, 0, 0, 0]; });
+      C[name].r.forEach(function(r){ var k = X.t[r[1]]; if(k == null) return; var mg = r[3] - r[4]; w[k][mg > 0 ? 0 : 1]++; if(r[6] != null && mg + r[6] !== 0) w[k][mg + r[6] > 0 ? 2 : 3]++; });
+      return '<tr><td><b>'+esc(oppShort(sport, name))+'</b></td>'+w.map(function(x, k){ return '<td class="'+(k === opp ? 'on' : '')+'">'+(x[0] + x[1] ? x[0]+'-'+x[1]+'<br><small>'+x[2]+'-'+x[3]+' ATS</small>' : '\u2014')+'</td>'; }).join('')+'</tr>';
+    };
+    return '<div class="mxbox"><h5>Who carries the scoring</h5><p class="mxsum">'+say(g.away, A)+'.<br>'+say(g.home, H)+'.</p>'
+      + (A.tn || H.tn ? '<h6>This game: where the points should come from</h6>'+mxLegend('Likely share of points:')+tonight(g.away, A)+tonight(g.home, H)
+        + '<div class="lnhint">'+(sport === 'nba' ? 'Takes out players listed out, counts questionable and day-to-day at half, and gives their minutes to the rest. An estimate: off by about 6 points of share on average.' : 'College has no injury report, so this uses the players from each team\u2019s last game. No closer than the season split so far.')+' Numbers by names are projected points; for players who are out, points a game.</div>' : '')
+      + '<h6>This season</h6>'+mxLegend('Share of points:')
+      + row(g.away, A) + row(g.home, H) + '<div class="mxrow"><div class="mxh"><span>League average</span></div>'+bar(X.lg, ' lg')+'</div>'
+      + '<table class="lnqt mxtb"><tr><th>Record vs</th><th>Guard<br>teams</th><th>Wing<br>teams</th><th>Big<br>teams</th><th>Bal-<br>anced</th></tr>'+rec(g.away, H.t)+rec(g.home, A.t)+'</table>'
+      + '<div class="lnhint">Shaded = tonight\u2019s kind of opponent. Guards = PG and SG, wings = SF, bigs = PF and C. A team\u2019s type is the group furthest above the league\u2019s share. Context, not a pick.</div></div>';
   }
   // ---- Net points by source (2026-12-11, the user's ask: each team's net points a game,
   // colored by turnovers, free throws and 3s, "accounting for it ... some kind of model"):

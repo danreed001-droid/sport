@@ -639,6 +639,24 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   and Win margin) print a purple "OT" / "2OT" (MLB "11i") on the zero line, on the side away from the bar
   (`otTag` / `.otg`, `--ot`), the hover says "went to overtime", each team's header adds "N in overtime", the
   note has a key, and the totals trend adds it to the game's opponent label.
+  Guards, wings or bigs (2026-12-23, the user's ask: "add to the trend line what the major players were ... Houston a
+  lot is on centers and forwards, Memphis guards and small forwards ... see matches of big teams vs guard teams", then
+  "for the win margin ATS trend I want to see that data with the games they played", then "for the upcoming match show
+  where the team will likely get its points, accounting for players out or in"; NBA and NCAAB): under each ATS / Win
+  margin bar a stacked column splits that game's points into guards (PG + SG), wings (SF) and bigs (PF + C, positions
+  from `lib/nba_dvp.derive_positions`), an outlined column on tonight's slot is the projection, and the last word under
+  each opponent is its type (guard / wing / big / bal.; bold = tonight's opponent's type). Under the bars "Who carries
+  the scoring" (`mixBox` in site/index.html): each team's type, this game's likely split and scorers with who is out /
+  back (and what happened once final), the season's split against the league, and each team's W-L and ATS against each
+  type. Data: `lib/pos_mix.py` -> pdCandles rows' row[15] ([[g, w, b points], top 3 scorers]), `mx` on each team
+  (`s` shares, `t` type, `tn` tonight) and `_mx` (league shares, every team's type). Type = the group furthest above the
+  league's share, 6+ points of share, else balanced; opponents' types are season to date, not as of that game.
+  Projection (`project`): minutes (half season average, half last 5) x chance of playing (listed out 0, questionable /
+  day-to-day half), filled up to a full game, x points a minute. This season's NBA games since 11-20 with the injury
+  report saved before tip (424 team-games): 6.4 points of share off a group vs 7.3 for the season split (6.9 vs 8.8
+  when absences move it 5+); team points no better than the season average; NCAAB (no injury report) 7.8 vs 7.8. A
+  list of the last 3 games' scorers under the bars was tried and taken off the same day (the user's call). Not tested
+  against the spread. Context, not a pick.
   Next 3 games (2026-11-19, the user's ask): after tonight's gray bar, each
   team's next 3 games sit on the same calendar as dashed empty outlines (white
   dashes at home) with rest, opponent and its record (`atsNext`, `next_games`

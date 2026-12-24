@@ -27,6 +27,7 @@ from lib import nba_totals_rules, ncaab_stats_rules, nfl_stats_rules, storyline_
 from lib.results import build_results, lead_minutes, results_csv  # noqa: E402
 from lib import props as props_lib
 from lib import nba_dvp  # noqa: E402
+from lib import pos_mix  # noqa: E402
 from lib import nfl_dvp  # noqa: E402
 from lib import team_strength  # noqa: E402
 from lib import game_notes  # noqa: E402
@@ -450,7 +451,9 @@ def pd_candles(slate_date, slate_sports):
     (row[8] net yards/turnovers..., row[9] the opponent's record, row[10]/[11] efficiency,
     row[12] football net passing / rushing, basketball net free throws / 3s made,
     row[13] basketball's four-factors split of the margin, `_four_factors`,
-    row[14] basketball assists, `_assists`)
+    row[14] basketball assists, `_assists`,
+    row[15] basketball scoring by position group, lib/pos_mix.py: [[guards, wings, bigs points],
+    [[top scorer, position, points] x3]]; "mx" on each team and "_mx" hold the season's shares and types)
     -- soccer's "a0"/ATS view is the running profit from $100 on the team to win
     each match at its closing moneyline (data/raw/soccer_odds.json) -- every finished game this season (from H2H_START)
     before the slate's date, from data/raw/schedule/<sport>.json (periods saved
@@ -517,6 +520,12 @@ def pd_candles(slate_date, slate_sports):
             if n_:
                 res["_lg"] = {"n": n_, "a": round(tot_[0] / n_, 2), "b": round(tot_[1] / n_, 2),
                               "aq": [round(v / n_, 2) for v in q_[0]], "bq": [round(v / n_, 2) for v in q_[1]]}
+        # who carries the scoring: guards, wings or bigs (basketball, 2026-12-23)
+        mix = pos_mix.build(sport, start, slate_date, {full.get(g.get(s_), g.get(s_)): (g.get("injuries") or {}).get(s_) or {}
+                                                       for g in today for s_ in ("away", "home")}) if sport in ("nba", "ncaab") else None
+        if mix:
+            res["_mx"] = {"lg": mix["lg"], "t": {k: v["t"] for k, v in mix["teams"].items() if v["t"] is not None}
+                          if sport == "nba" else {}}
         for t in {t for g in today for t in (g.get("away"), g.get("home")) if t}:
             ft = full.get(t, t)
             c0 = a0 = 0.0
@@ -556,9 +565,17 @@ def pd_candles(slate_date, slate_sports):
                                  _split_stats(sport, str(r[4]), r[1] if me else r[0], r[0] if me else r[1]),
                                  _four_factors(sport, str(r[4]), r[1] if me else r[0], r[0] if me else r[1]),
                                  _assists(sport, str(r[4]), r[1] if me else r[0], r[0] if me else r[1])])
+                    if mix:
+                        rows[-1].append(mix["games"].get((str(r[4]), ft)))
+                        opp = mix["teams"].get(r[0] if me else r[1])
+                        if opp and opp["t"] is not None:
+                            res["_mx"]["t"][r[0] if me else r[1]] = opp["t"]
             if rows or c0:
                 res[t] = {"c0": round(c0, 1), "a0": round(a0, 1), "r": rows}
-        if [k for k in res if k not in ("_lg", "_lga")]:
+                m_ = mix and mix["teams"].get(ft)
+                if m_:
+                    res[t]["mx"] = {k_: v_ for k_, v_ in m_.items() if k_ != "p"}
+        if [k for k in res if k not in ("_lg", "_lga", "_mx")]:
             out[sport] = res
     return out
 
