@@ -2,7 +2,7 @@
   "date": "2026-12-23",
   "weekday": "Wednesday",
   "sport": "ncaab",
-  "scored": false,
+  "scored": true,
   "autoSlate": true,
   "generatedAt": "2026-12-23T05:18:00Z",
   "games": [
@@ -73,12 +73,7 @@
         }
       ],
       "awayScore": 63.0,
-      "homeScore": 87.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "homeScore": 87.0
     },
     {
       "espnId": "401920577",
@@ -142,7 +137,8 @@
           "leans": "Seton Hall Pirates",
           "leanPct": 52.1,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -157,7 +153,8 @@
           "leans": "St. John's Red Storm",
           "leanPct": 52.9,
           "against": true,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -172,7 +169,8 @@
           "leans": "Seton Hall Pirates",
           "leanPct": 54.6,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -187,9 +185,13 @@
           "leans": "Seton Hall Pirates",
           "leanPct": 53.6,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "hit"
         }
-      ]
+      ],
+      "awayScore": 75.0,
+      "homeScore": 68.0
     }
-  ]
+  ],
+  "scoredAt": "2026-12-24T04:22:37.585316+00:00"
 }

@@ -2482,7 +2482,8 @@
           "pct": 53.6,
           "leans": "Memphis Grizzlies",
           "leanPct": 53.6,
-          "against": false
+          "against": false,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -2496,7 +2497,8 @@
           "pct": 52.9,
           "leans": "Memphis Grizzlies",
           "leanPct": 52.9,
-          "against": false
+          "against": false,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -2510,7 +2512,8 @@
           "pct": 54.8,
           "leans": "Memphis Grizzlies",
           "leanPct": 54.8,
-          "against": false
+          "against": false,
+          "result": "hit"
         }
       ],
       "injuries": {
@@ -2774,7 +2777,14 @@
       },
       "gameTotal": 218.5,
       "gameTotalOverOdds": -108,
-      "gameTotalUnderOdds": -112
+      "gameTotalUnderOdds": -112,
+      "awayScore": 104.0,
+      "homeScore": 141.0,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "espnId": "401910181",
@@ -2810,7 +2820,8 @@
           "pct": 54.8,
           "leans": "Minnesota Timberwolves",
           "leanPct": 54.8,
-          "against": false
+          "against": false,
+          "result": "miss"
         }
       ],
       "injuries": {
@@ -3269,7 +3280,14 @@
       },
       "gameTotal": 227.5,
       "gameTotalOverOdds": -105,
-      "gameTotalUnderOdds": -115
+      "gameTotalUnderOdds": -115,
+      "awayScore": 104.0,
+      "homeScore": 96.0,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "espnId": "401910182",
@@ -3305,7 +3323,8 @@
           "pct": 53.6,
           "leans": "New Orleans Pelicans",
           "leanPct": 53.6,
-          "against": false
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -3319,7 +3338,8 @@
           "pct": 52.9,
           "leans": "New Orleans Pelicans",
           "leanPct": 52.9,
-          "against": false
+          "against": false,
+          "result": "miss"
         }
       ],
       "injuries": {
@@ -3621,7 +3641,14 @@
       },
       "gameTotal": 226.5,
       "gameTotalOverOdds": -106,
-      "gameTotalUnderOdds": -114
+      "gameTotalUnderOdds": -114,
+      "awayScore": 108.0,
+      "homeScore": 98.0,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "espnId": "401910183",
@@ -4453,6 +4480,34 @@
         },
         {
           "weight": 1,
+          "live": "25-30",
+          "key": "schedule_loss",
+          "name": "The schedule loss",
+          "team": "Golden State Warriors",
+          "says": "fade",
+          "fact": "Golden State Warriors' 4th game in 6 nights, on the road; LA Clippers has had 1 day off.",
+          "record": "887-790",
+          "pct": 52.9,
+          "leans": "LA Clippers",
+          "leanPct": 52.9,
+          "against": false
+        },
+        {
+          "weight": 0.5,
+          "live": "22-9",
+          "key": "letdown",
+          "name": "Letdown spot",
+          "team": "Golden State Warriors",
+          "says": "fade",
+          "fact": "Golden State Warriors is a -5.5 favorite vs LA Clippers (5-23): it's playing its 3rd game in 4 nights and LA Clippers is rested.",
+          "record": "274-240",
+          "pct": 53.3,
+          "leans": "LA Clippers",
+          "leanPct": 53.3,
+          "against": false
+        },
+        {
+          "weight": 1,
           "live": "5-16",
           "key": "star_back",
           "name": "The star is back",
@@ -4483,34 +4538,6 @@
           "roi": 20.3,
           "leans": null,
           "leanPct": null,
-          "against": false
-        },
-        {
-          "weight": 1,
-          "live": "25-30",
-          "key": "schedule_loss",
-          "name": "The schedule loss",
-          "team": "Golden State Warriors",
-          "says": "fade",
-          "fact": "Golden State Warriors' 4th game in 6 nights, on the road; LA Clippers has had 1 day off.",
-          "record": "887-790",
-          "pct": 52.9,
-          "leans": "LA Clippers",
-          "leanPct": 52.9,
-          "against": false
-        },
-        {
-          "weight": 0.5,
-          "live": "22-9",
-          "key": "letdown",
-          "name": "Letdown spot",
-          "team": "Golden State Warriors",
-          "says": "fade",
-          "fact": "Golden State Warriors is a -5.5 favorite vs LA Clippers (5-23): it's playing its 3rd game in 4 nights and LA Clippers is rested.",
-          "record": "274-240",
-          "pct": 53.3,
-          "leans": "LA Clippers",
-          "leanPct": 53.3,
           "against": false
         },
         {
