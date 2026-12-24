@@ -2164,6 +2164,12 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   287-280 / 147-121 (54.9%, p=0.11); 3+ at home and won 4+ of its last 5 154-138. A top-5 scorer newly out: any team
   1,649-1,691, first road game 364-399, after 3+ at home 121-151 (44.5%, p=0.07, the other way), + won 4+ of its last 5
   39-38. About 17 cuts, none at p<0.05: priced. Nothing added.
+  Road back-to-back vs a team already beaten (2026-12-24, the user's ask; scratchpad b2bh2h/; 7,801 NBA games, 2018-19 and
+  2021-22 to 2026-12-22, closing lines, neutral sites out): on the road on the second night of a back-to-back, won the last
+  meeting this season with tonight's opponent: 246-253 ATS, 234-269 straight up (2026-27 7-6, 9-4). Lost that meeting
+  201-222, not met yet 271-266, any 718-741. Won it by 10+ 125-135, at the opponent's building 48-56; favorite tonight
+  112-104, underdog 133-148; won last night 131-148, lost it 115-105; beat this same team last night 6-14. Rested road team
+  that won the last meeting 1,030-1,051; home back-to-back 167-195. Priced; nothing added.
   Underdogs that cover by 10+ after losing a major player or on a losing streak (2026-12-19, the user's ask: "neural
   network or the best way ... combine potential ways the favorite might have underestimated them ... all the data we have";
   scratchpad dog10/part1.py, model.py). The set: an underdog of 1+ that just lost a top-3 scorer at 15+ ppg (out, 0-2 games
