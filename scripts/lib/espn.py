@@ -76,13 +76,14 @@ def fmt_num(val):
 SCOREBOARD_LIMITS = (1000, 500)
 
 
-def fetch_scoreboard(session, espn_sport, espn_league, yyyymmdd):
+def fetch_scoreboard(session, espn_sport, espn_league, yyyymmdd, group=None):
     """Every event on a date's scoreboard, merged across SCOREBOARD_LIMITS
-    (deduplicated by event id). Raises only if every request failed."""
+    (deduplicated by event id). `group` asks for a whole college division
+    (50 = Division I basketball, 80 = FBS) instead of the featured games. Raises only if every request failed."""
     events, errors = {}, []
     for limit in SCOREBOARD_LIMITS:
         url = (f"https://site.api.espn.com/apis/site/v2/sports/{espn_sport}/{espn_league}"
-               f"/scoreboard?dates={yyyymmdd}&limit={limit}")
+               f"/scoreboard?dates={yyyymmdd}&limit={limit}" + (f"&groups={group}" if group else ""))
         try:
             r = session.get(url, timeout=15)
             r.raise_for_status()

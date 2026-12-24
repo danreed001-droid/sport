@@ -28,6 +28,7 @@ SPORTS = {
         "kind": "two_way",
         "espn_sport": "football",
         "espn_league": "college-football",
+        "espn_group": "80",
     },
     "mlb": {
         "label": "MLB",
@@ -51,6 +52,7 @@ SPORTS = {
         "kind": "two_way",
         "espn_sport": "basketball",
         "espn_league": "mens-college-basketball",
+        "espn_group": "50",
     },
     "soccer": {
         # The live "Diamond Ledger — Soccer" Routine's collection: matches from

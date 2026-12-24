@@ -78,6 +78,38 @@ def refresh_unfinished_slate_games(session, cfg, history, now):
     return updated
 
 
+def slate_games_off_the_board(session, cfg, date_str, events):
+    """College only: ESPN's default scoreboard lists just its featured games
+    (8 of 87 on 2026-12-22), so a slate game whose team fell out of the AP Top
+    25 never gets a score (La Salle @ BYU). Returns the full division board's
+    events for the unscored slate's games missing from `events`."""
+    group = cfg.get("espn_group")
+    if not group:
+        return []
+    day = f"{date_str[:4]}-{date_str[4:6]}-{date_str[6:]}"
+    doc = next((doc for d, doc in store.list_docs(cfg["collection"]) if d == day), None)
+    if not doc or doc.get("scored"):
+        return []
+
+    def pair(a, h):
+        return frozenset((score_slate._norm_team(a), score_slate._norm_team(h)))
+
+    def ev_pair(ev):
+        comps = (ev.get("competitions") or [{}])[0].get("competitors", [])
+        names = [c.get("team", {}).get("displayName") for c in comps]
+        return pair(*names) if len(names) == 2 else None
+
+    listed = {ev_pair(ev) for ev in events}
+    wanted = {pair(g["away"], g["home"]) for g in doc.get("games", [])} - listed
+    if not wanted:
+        return []
+    board = espn.fetch_scoreboard(session, cfg["espn_sport"], cfg["espn_league"], date_str, group=group)
+    found = [ev for ev in board if ev_pair(ev) in wanted]
+    if found:
+        print(f"[{cfg['label']}] {day}: {len(found)} slate game(s) found on the full division scoreboard.")
+    return found
+
+
 def _pending_dates(cfg, now):
     """YYYYMMDD dates of past slates in this sport's collection that are
     still unscored, within PENDING_LOOKBACK_DAYS."""
@@ -188,6 +220,10 @@ def main(sport_key):
         except Exception as exc:
             print(f"[{cfg['label']}] scoreboard fetch failed for {date_str}: {exc}")
             continue
+        try:
+            events += slate_games_off_the_board(session, cfg, date_str, events)
+        except Exception as exc:  # noqa: BLE001 -- a backup must never cost the run its scoreboard data
+            print(f"[{cfg['label']}] full division scoreboard skipped for {date_str}: {exc}")
 
         for ev in events:
             try:
