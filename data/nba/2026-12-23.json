@@ -2,7 +2,7 @@
   "date": "2026-12-23",
   "weekday": "Wednesday",
   "sport": "nba",
-  "scored": false,
+  "scored": true,
   "autoSlate": true,
   "generatedAt": "2026-12-23T05:17:54Z",
   "games": [
@@ -389,16 +389,7 @@
       "statsCorrect": true,
       "statsReturn": 72.46,
       "statsCover": true,
-      "statsSpreadReturn": 91.74,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "statsCorrect",
-        "statsCover",
-        "statsReturn",
-        "statsSpreadReturn"
-      ]
+      "statsSpreadReturn": 91.74
     },
     {
       "espnId": "401910173",
@@ -753,12 +744,7 @@
       "gameTotalOverOdds": -110,
       "gameTotalUnderOdds": -110,
       "awayScore": 129.0,
-      "homeScore": 114.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "homeScore": 114.0
     },
     {
       "espnId": "401910174",
@@ -981,14 +967,7 @@
       "statsCorrect": null,
       "statsReturn": null,
       "statsCover": true,
-      "statsSpreadReturn": 90.91,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "statsCover",
-        "statsSpreadReturn"
-      ]
+      "statsSpreadReturn": 90.91
     },
     {
       "espnId": "401910175",
@@ -1277,12 +1256,7 @@
       "gameTotalOverOdds": -108,
       "gameTotalUnderOdds": -112,
       "awayScore": 104.0,
-      "homeScore": 107.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "homeScore": 107.0
     },
     {
       "espnId": "401910176",
@@ -1572,12 +1546,7 @@
       "gameTotalOverOdds": -110,
       "gameTotalUnderOdds": -110,
       "awayScore": 94.0,
-      "homeScore": 90.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "homeScore": 90.0
     },
     {
       "espnId": "401910177",
@@ -1864,12 +1833,7 @@
       "gameTotalOverOdds": -108,
       "gameTotalUnderOdds": -112,
       "awayScore": 143.0,
-      "homeScore": 110.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "homeScore": 110.0
     },
     {
       "espnId": "401910178",
@@ -2116,16 +2080,7 @@
       "statsCorrect": true,
       "statsReturn": 252.0,
       "statsCover": true,
-      "statsSpreadReturn": 89.29,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "statsCorrect",
-        "statsCover",
-        "statsReturn",
-        "statsSpreadReturn"
-      ]
+      "statsSpreadReturn": 89.29
     },
     {
       "espnId": "401910179",
@@ -2441,12 +2396,7 @@
       "gameTotalOverOdds": -108,
       "gameTotalUnderOdds": -112,
       "awayScore": 124.0,
-      "homeScore": 97.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "homeScore": 97.0
     },
     {
       "espnId": "401910180",
@@ -2779,12 +2729,7 @@
       "gameTotalOverOdds": -108,
       "gameTotalUnderOdds": -112,
       "awayScore": 104.0,
-      "homeScore": 141.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "homeScore": 141.0
     },
     {
       "espnId": "401910181",
@@ -3282,12 +3227,7 @@
       "gameTotalOverOdds": -105,
       "gameTotalUnderOdds": -115,
       "awayScore": 104.0,
-      "homeScore": 96.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "homeScore": 96.0
     },
     {
       "espnId": "401910182",
@@ -3643,12 +3583,7 @@
       "gameTotalOverOdds": -106,
       "gameTotalUnderOdds": -114,
       "awayScore": 108.0,
-      "homeScore": 98.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "homeScore": 98.0
     },
     {
       "espnId": "401910183",
@@ -4024,16 +3959,7 @@
       "statsCorrect": true,
       "statsReturn": 113.0,
       "statsCover": true,
-      "statsSpreadReturn": 85.47,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "statsCorrect",
-        "statsCover",
-        "statsReturn",
-        "statsSpreadReturn"
-      ]
+      "statsSpreadReturn": 85.47
     },
     {
       "espnId": "401910184",
@@ -4069,7 +3995,8 @@
           "pct": 60.3,
           "leans": "Denver Nuggets",
           "leanPct": 60.3,
-          "against": false
+          "against": false,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -4083,7 +4010,8 @@
           "pct": 54.1,
           "leans": "Denver Nuggets",
           "leanPct": 54.1,
-          "against": false
+          "against": false,
+          "result": "hit"
         }
       ],
       "injuries": {
@@ -4132,7 +4060,9 @@
       },
       "gameTotal": 232.5,
       "gameTotalOverOdds": -110,
-      "gameTotalUnderOdds": -110
+      "gameTotalUnderOdds": -110,
+      "awayScore": 132.0,
+      "homeScore": 110.0
     },
     {
       "espnId": "401910185",
@@ -4178,7 +4108,8 @@
           "pct": 57.4,
           "leans": "Sacramento Kings",
           "leanPct": 57.4,
-          "against": false
+          "against": false,
+          "result": "hit"
         }
       ],
       "injuries": {
@@ -4402,7 +4333,13 @@
       },
       "gameTotal": 227.5,
       "gameTotalOverOdds": -114,
-      "gameTotalUnderOdds": -106
+      "gameTotalUnderOdds": -106,
+      "awayScore": 117.0,
+      "homeScore": 111.0,
+      "statsCorrect": true,
+      "statsReturn": 35.84,
+      "statsCover": false,
+      "statsSpreadReturn": -100.0
     },
     {
       "espnId": "401910186",
@@ -4493,7 +4430,8 @@
           "pct": 43.7,
           "leans": "Golden State Warriors",
           "leanPct": 56.3,
-          "against": true
+          "against": true,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -4507,7 +4445,8 @@
           "pct": 52.9,
           "leans": "LA Clippers",
           "leanPct": 52.9,
-          "against": false
+          "against": false,
+          "result": "hit"
         },
         {
           "weight": 0.5,
@@ -4521,7 +4460,8 @@
           "pct": 53.3,
           "leans": "LA Clippers",
           "leanPct": 53.3,
-          "against": false
+          "against": false,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -4535,7 +4475,8 @@
           "pct": 38.2,
           "leans": "Golden State Warriors",
           "leanPct": 61.8,
-          "against": true
+          "against": true,
+          "result": "hit"
         },
         {
           "weight": 0,
@@ -4555,7 +4496,8 @@
           "roi": 20.3,
           "leans": null,
           "leanPct": null,
-          "against": false
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -4569,7 +4511,8 @@
           "pct": 38.2,
           "leans": "LA Clippers",
           "leanPct": 61.8,
-          "against": true
+          "against": true,
+          "result": "miss"
         },
         {
           "weight": 0,
@@ -4589,9 +4532,13 @@
           "roi": 20.3,
           "leans": null,
           "leanPct": null,
-          "against": false
+          "against": false,
+          "result": "hit"
         }
-      ]
+      ],
+      "awayScore": 109.0,
+      "homeScore": 114.0
     }
-  ]
+  ],
+  "scoredAt": "2026-12-24T06:13:53.087428+00:00"
 }
