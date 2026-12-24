@@ -655,8 +655,15 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   day-to-day half), filled up to a full game, x points a minute. This season's NBA games since 11-20 with the injury
   report saved before tip (424 team-games): 6.4 points of share off a group vs 7.3 for the season split (6.9 vs 8.8
   when absences move it 5+); team points no better than the season average; NCAAB (no injury report) 7.8 vs 7.8. A
-  list of the last 3 games' scorers under the bars was tried and taken off the same day (the user's call). Not tested
-  against the spread. Context, not a pick.
+  list of the last 3 games' scorers under the bars was tried and taken off the same day (the user's call).
+  Test (2026-12-23, the user's ask: "run that test"; scratchpad mixtest/; 6,711 games, 2018-19 and 2021-22 to 2026-12-22,
+  both teams 10+ games, closing lines, neutral sites out; past seasons' positions from heights where ESPN's isn't saved):
+  big vs guard teams 519-520 ATS for the big team (2026-27 26-15), wing vs guard 579-601, big vs wing 575-552; with the
+  types from who actually played 558-516, 612-572, 523-531. No climb with the gap (season share of points from bigs 10+
+  above the opponent's 50.1%, 20+ 50.2%, 30+ 51.2%; by tonight's players 50.7 / 52.1 / 52.8%); home / road, favorite /
+  underdog, records, season stage 46-53%; big team on a back-to-back 68-91. Outs that push a team's guard share up 10+
+  673-749 (p=0.04). Totals 44-54% by pairing (big vs guard 357-329 over). 63 cells, 2 at p<0.05 vs 4.1 by luck: priced,
+  nothing added. Context, not a pick.
   Next 3 games (2026-11-19, the user's ask): after tonight's gray bar, each
   team's next 3 games sit on the same calendar as dashed empty outlines (white
   dashes at home) with rest, opponent and its record (`atsNext`, `next_games`
