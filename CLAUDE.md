@@ -643,7 +643,8 @@ merge into `main`; the scoring, pick-intake and Pages workflows all run from it.
   lot is on centers and forwards, Memphis guards and small forwards ... see matches of big teams vs guard teams", then
   "for the win margin ATS trend I want to see that data with the games they played", then "for the upcoming match show
   where the team will likely get its points, accounting for players out or in"; NBA and NCAAB): under each ATS / Win
-  margin bar a stacked column splits that game's points into guards (PG + SG), wings (SF) and bigs (PF + C, positions
+  margin bar a stacked column (height = the points scored, one 0-based scale for both teams, the total printed on
+  each; the user's ask the same day, they were all one height at first) splits that game's points into guards (PG + SG), wings (SF) and bigs (PF + C, positions
   from `lib/nba_dvp.derive_positions`), an outlined column on tonight's slot is the projection, and the last word under
   each opponent is its type (guard / wing / big / bal.; bold = tonight's opponent's type). Under the bars "Who carries
   the scoring" (`mixBox` in site/index.html): each team's type, this game's likely split and scorers with who is out /

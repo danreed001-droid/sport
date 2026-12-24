@@ -2877,6 +2877,10 @@ footer b{color:var(--ink);}
     var allD = [dayN(tonight)];
     [[A, g.away], [H, g.home]].forEach(function(p){ p[0].forEach(function(r){ allD.push(dayN(r[0])); }); NXof(p[1]).forEach(function(r){ allD.push(dayN(r[0])); }); });
     var D0 = Math.min.apply(null, allD), D1 = Math.max.apply(null, allD);
+    // basketball: points by guards / wings / bigs under the bars, one scale from 0 for both teams (the user's ask,
+    // 2026-12-23: column heights in proportion to the points, not all the same)
+    var mxTn = function(team){ return (((((DATA.pdCandles || {})[sport] || {})[team] || {}).mx || {}).tn || {}).pt; }, mxSum = function(v){ return v ? v[0] + v[1] + v[2] : 0; }, mxTop = 1;
+    [[A, g.away], [H, g.home]].forEach(function(p){ var G = mxGames(sport, p[1]); p[0].forEach(function(r){ if(G[r[0]]) mxTop = Math.max(mxTop, mxSum(G[r[0]][0])); }); mxTop = Math.max(mxTop, mxSum(mxTn(p[1]))); });
     var panel = function(rows, team, opp, home, color){
       var W = 600, L = PH ? 48 : 40, R = 8, Tp = PH ? 22 : 16, CH = PH ? 210 : 150;
       // x by date, one slot per calendar day (like a team page's game results): a
@@ -2898,7 +2902,7 @@ footer b{color:var(--ink);}
       var y0 = Tp + CH/2, ys = function(v){ return y0 - v / top * (CH/2); };
       // label blocks under the bars (rest, @/vs on phone, opponent, record); a block that
       // would touch the one before it drops a level so back-to-backs stay readable
-      var fo = PH ? 13.5 : 9.5, fr = PH ? 12 : 8.5, fa = PH ? 11 : 8, lh = PH ? 15 : 11, MG = mxGames(sport, team), hasMx = rows.some(function(r){ return MG[r[0]]; }), mxH = hasMx ? (PH ? 52 : 38) : 0, mxGap = hasMx ? 10 : 0,
+      var fo = PH ? 13.5 : 9.5, fr = PH ? 12 : 8.5, fa = PH ? 11 : 8, lh = PH ? 15 : 11, MG = mxGames(sport, team), hasMx = rows.some(function(r){ return MG[r[0]]; }), mxH = hasMx ? (PH ? 140 : 84) : 0, mxGap = hasMx ? 10 : 0,
           rowsN = (PH ? 4 : 3) + (hasMx ? 1 : 0), bh = rowsN * lh + 4, MXS = ['guard', 'wing', 'big', 'bal.'], tTyp = hasMx ? mxType(sport, opp) : null;
       var blocks = rows.map(function(r, i){ return {x: xs[i], rest: restTxt(gaps[i]), b2b: gaps[i] === 1, at: r[4] === 2 ? 'neu' : r[4] ? 'vs' : '@', opp: (PH ? '' : (r[4] === 2 ? 'n\u00b7' : r[4]?'':'@'))+teamAbbr(r[1]), rec: r[6] || '', col: recShade(r[6]), k: hasMx ? mxType(sport, r[1]) : null}; });
       blocks.push({x: tx, rest: restTxt(tGap), b2b: tGap === 1, at: g.neutral ? 'neu' : home ? 'vs' : '@', opp: (PH ? '' : (g.neutral ? 'n\u00b7' : home ? '' : '@'))+teamAbbr(opp), rec: 'tonight', col: null, next: 1, k: tTyp});
@@ -2960,17 +2964,23 @@ footer b{color:var(--ink);}
       });
       // basketball: each game's points from guards (bottom), wings and bigs (top), a stacked column under its bar
       if(hasMx){
-        out += '<text class="yl" x="'+(L-6)+'" y="'+(Tp + CH + 8 + mxH/2 + 4).toFixed(1)+'" text-anchor="end">pts</text>';
+        var mxB = Tp + CH + 8 + mxH, mxPx = (mxH - (PH ? 30 : 22)) / mxTop;   // the column's foot; pixels a point (room above for the total)
+        [0, 50, 100].forEach(function(v){ if(v > mxTop) return; var gy = mxB - v * mxPx; out += '<line class="grid0" x1="'+L+'" x2="'+(W-R)+'" y1="'+gy.toFixed(1)+'" y2="'+gy.toFixed(1)+'"></line><text class="yl" x="'+(L-6)+'" y="'+(gy+4).toFixed(1)+'" text-anchor="end">'+(v || '0 pts')+'</text>'; });
+        var mxRoom = function(i){ return uw >= (PH ? 24 : 15) || ((!i || xs[i]-xs[i-1] >= (PH ? 34 : 22)) && (i === n-1 ? tx - xs[i] >= (PH ? 34 : 22) : xs[i+1]-xs[i] >= (PH ? 34 : 22))); };
         rows.forEach(function(r, i){
-          var m = MG[r[0]], s = m ? m[0][0] + m[0][1] + m[0][2] : 0, y = Tp + CH + 8 + mxH; if(!s) return;
+          var m = MG[r[0]], s = m ? mxSum(m[0]) : 0, y = mxB; if(!s) return;
           out += '<g><title>'+esc(team+' \u2014 '+fmtDay(r[0])+' '+(r[4]?'vs ':'@ ')+r[1]+': '+mxText(m[0])+' \u00b7 '+m[1].map(function(q){ return q[0]+' '+q[2]; }).join(', '))+'</title>';
-          [0, 1, 2].forEach(function(j){ var h = m[0][j] / s * mxH; if(h <= 0) return; y -= h; out += '<rect x="'+(xs[i]-bw/2).toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.max(0.5, h - (h > 4 ? 1.5 : 0)).toFixed(1)+'" rx="1.5" style="fill:'+MX[j][1]+'"></rect>'; });
+          [0, 1, 2].forEach(function(j){ var h = m[0][j] * mxPx; if(h <= 0) return; y -= h; out += '<rect x="'+(xs[i]-bw/2).toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.max(0.5, h - (h > 4 ? 1.5 : 0)).toFixed(1)+'" rx="1.5" style="fill:'+MX[j][1]+'"></rect>'; });
+          // the total on every column, turned sideways where the next game is too close
+          var ta = xs[i] + (PH ? 4 : 3);
+          out += mxRoom(i) ? '<text class="bv" x="'+xs[i].toFixed(1)+'" y="'+(y - 3).toFixed(1)+'" text-anchor="middle">'+s+'</text>'
+            : '<text class="bv" transform="translate('+ta.toFixed(1)+','+(y - 3).toFixed(1)+') rotate(-90)">'+s+'</text>';
           out += '</g>';
         });
-        var tn = (((((DATA.pdCandles || {})[sport] || {})[team] || {}).mx || {}).tn || {}).s, ty = Tp + CH + 8 + mxH;
+        var tn = mxTn(team), ty = mxB;
         if(tn){   // tonight's likely split, outlined
-          out += '<g><title>'+esc(team+' \u2014 this game, likely share of points: guards '+tn[0]+'%, wings '+tn[1]+'%, bigs '+tn[2]+'%')+'</title>';
-          [0, 1, 2].forEach(function(j){ var h = tn[j] / 100 * mxH; if(h <= 0) return; ty -= h; out += '<rect x="'+(tx-bw/2+.6).toFixed(1)+'" y="'+(ty+.6).toFixed(1)+'" width="'+(bw-1.2).toFixed(1)+'" height="'+Math.max(0.5, h - 2.2).toFixed(1)+'" rx="1.5" style="fill:'+MX[j][1]+';fill-opacity:.35;stroke:'+MX[j][1]+';stroke-width:1.2"></rect>'; });
+          out += '<g><title>'+esc(team+' \u2014 this game, likely points: '+mxText(tn))+'</title>';
+          [0, 1, 2].forEach(function(j){ var h = tn[j] * mxPx; if(h <= 0) return; ty -= h; out += '<rect x="'+(tx-bw/2+.6).toFixed(1)+'" y="'+(ty+.6).toFixed(1)+'" width="'+(bw-1.2).toFixed(1)+'" height="'+Math.max(0.5, h - 2.2).toFixed(1)+'" rx="1.5" style="fill:'+MX[j][1]+';fill-opacity:.35;stroke:'+MX[j][1]+';stroke-width:1.2"></rect>'; });
           out += '</g>';
         }
       }
@@ -2986,7 +2996,7 @@ footer b{color:var(--ink);}
       if(NX.length) out += '<text class="nxh" x="'+((nxs[0] + nxs[NX.length-1]) / 2).toFixed(1)+'" y="'+(Tp - 4)+'" text-anchor="middle">next '+NX.length+'</text>';
       var w = 0, l = 0, p = 0, sum = 0, nn = 0; rows.forEach(function(r){ if(!num(r[2])) return; nn++; if(r[2]>0) w++; else if(r[2]<0) l++; else p++; sum += r[2]; });
       var head = '<div class="ab-h"><i style="background:'+color+'"></i>'+teamBadge(team,true)+' <b>'+esc(teamAbbr(team))+'</b> <span>'+(nn ? ((sport==='soccer'||sport==='epl') ? w+'-'+p+'-'+l+' (W-D-L)' : w+'-'+l+(p?'-'+p:''))+(WIN ? ', '+unit+' margin ' : (sport==='mlb' ? ' on the run line, ' : ' ATS, '))+fmt(sum)+' in '+nn+' (avg '+fmt(sum/nn)+')'+(nn < rows.length ? ' \u00b7 '+(rows.length-nn)+' with no line' : '') : (rows.length ? rows.length+' games, no line on any' : 'no graded games yet'))+(function(){ var k = rows.filter(function(r){ return otTag(sport, r); }).length; return k ? ' \u00b7 <b class="otk">'+k+' in '+(sport==='mlb' ? 'extra innings' : 'overtime')+'</b>' : ''; })()+'</span></div>';
-      return head + '<svg class="abars" viewBox="0 0 '+W+' '+Hh+'" role="img" aria-label="'+esc(team)+(WIN ? ' win margins' : ' against the spread')+', last '+N+' games">'+out+'</svg>' + (hasMx ? mxLegend('Colored columns, that game\u2019s points from:')+'<div class="lnhint">The outlined column is this game\u2019s likely split, with who is out taken into account. The word under each opponent is its type (guard, wing, big or balanced team)'+(tTyp != null && tTyp !== 3 ? '; bold = the same type as '+esc(teamAbbr(opp)) : '')+'.</div>' : '');
+      return head + '<svg class="abars" viewBox="0 0 '+W+' '+Hh+'" role="img" aria-label="'+esc(team)+(WIN ? ' win margins' : ' against the spread')+', last '+N+' games">'+out+'</svg>' + (hasMx ? mxLegend('Colored columns: points scored that game, from')+'<div class="lnhint">The outlined column is this game\u2019s likely split, with who is out taken into account. The word under each opponent is its type (guard, wing, big or balanced team)'+(tTyp != null && tTyp !== 3 ? '; bold = the same type as '+esc(teamAbbr(opp)) : '')+'.</div>' : '');
     };
     return '<div class="atstrend"><div class="at-head"><b>'+(WIN ? 'Win margin trend' : (sport==='mlb' ? 'Run line trend' : 'ATS trend'))+'</b><span>each bar: '+(WIN ? 'how many '+unit+'s the team won (green) or lost (red) by'+(sport==='soccer'||sport==='epl' ? '' : ', '+RL+' aside') : 'how much the team beat (green) or missed (red) the '+(sport==='mlb' ? 'run line' : 'closing spread'))+', last '+N+' games on a calendar, one space per day (a back-to-back sits next to the night before; a dash on the zero line for each day not played), then tonight and the next 3 games (dashed outlines) \u00b7 under each bar its rest (<b style="color:#e07b00">B2B</b> or days off), the opponent (@ = away) and its record going in, <span class="reckey">losing <i></i> winning</span> \u00b7 <span class="hmkey"></span> white border = home game'+(sport==='soccer'||sport==='epl' ? '' : ' \u00b7 <b class="otk">'+(sport==='mlb' ? '11i' : 'OT')+'</b> on the zero line = '+(sport==='mlb' ? 'the game went to extra innings (11i = 11 innings)' : 'the game went to overtime (2OT = two overtimes)'))+' \u00b7 hover a bar for '+(sport==='mlb' ? 'the run line' : (sport==='soccer'||sport==='epl') ? 'the date' : 'the spread and the '+qName(sport)+'s')+'</span></div>'
       + panel(A, g.away, g.home, false, gc[0]) + panel(H, g.home, g.away, true, gc[1])
