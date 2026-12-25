@@ -56,7 +56,8 @@
           "pct": 49.4,
           "leans": "San Antonio Spurs",
           "leanPct": 50.6,
-          "against": true
+          "against": true,
+          "result": "hit"
         },
         {
           "weight": 0.5,
@@ -70,7 +71,8 @@
           "pct": 59.5,
           "leans": "San Antonio Spurs",
           "leanPct": 59.5,
-          "against": false
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -84,7 +86,8 @@
           "pct": 52.9,
           "leans": "New York Knicks",
           "leanPct": 52.9,
-          "against": false
+          "against": false,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -98,7 +101,8 @@
           "pct": 46.2,
           "leans": "San Antonio Spurs",
           "leanPct": 53.8,
-          "against": true
+          "against": true,
+          "result": "hit"
         }
       ],
       "injuries": {
@@ -242,7 +246,18 @@
       },
       "gameTotal": 211.5,
       "gameTotalOverOdds": -113,
-      "gameTotalUnderOdds": -107
+      "gameTotalUnderOdds": -107,
+      "awayScore": 93.0,
+      "homeScore": 91.0,
+      "totalsCorrect": true,
+      "totalsReturn": 90.91,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "totalsCorrect",
+        "totalsReturn"
+      ]
     },
     {
       "espnId": "401909098",
@@ -760,11 +775,11 @@
           ]
         },
         "public": {
-          "betsHome": 39,
-          "moneyHome": 36,
+          "betsHome": 40,
+          "moneyHome": 38,
           "rlm": null
         },
-        "checked": "2026-12-25T19:31:08+00:00"
+        "checked": "2026-12-25T19:57:12+00:00"
       },
       "gameTotal": 219.5,
       "gameTotalOverOdds": -108,
@@ -1116,11 +1131,11 @@
           ]
         },
         "public": {
-          "betsHome": 63,
+          "betsHome": 62,
           "moneyHome": 54,
           "rlm": null
         },
-        "checked": "2026-12-25T19:31:08+00:00"
+        "checked": "2026-12-25T19:57:12+00:00"
       },
       "gameTotal": 223.5,
       "gameTotalOverOdds": -107,
@@ -1389,11 +1404,11 @@
           ]
         },
         "public": {
-          "betsHome": 37,
-          "moneyHome": 36,
+          "betsHome": 38,
+          "moneyHome": 37,
           "rlm": null
         },
-        "checked": "2026-12-25T19:31:08+00:00"
+        "checked": "2026-12-25T19:57:12+00:00"
       },
       "gameTotal": 235.5,
       "gameTotalOverOdds": -113,
