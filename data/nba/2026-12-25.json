@@ -749,10 +749,10 @@
         "homeSpreadOdds": -107,
         "awayMoneyline": -101,
         "homeMoneyline": -117,
-        "total": 219.5,
-        "overOdds": -108,
-        "underOdds": -112,
-        "at": "2026-12-25T19:31:08+00:00"
+        "total": 218.5,
+        "overOdds": -110,
+        "underOdds": -110,
+        "at": "2026-12-25T20:46:59+00:00"
       },
       "lineMove": {
         "spread": [
@@ -761,7 +761,7 @@
         ],
         "total": [
           234.5,
-          219.5
+          218.5
         ],
         "ml": {
           "home": [
@@ -778,11 +778,11 @@
           "moneyHome": 38,
           "rlm": null
         },
-        "checked": "2026-12-25T19:57:12+00:00"
+        "checked": "2026-12-25T20:46:59+00:00"
       },
-      "gameTotal": 219.5,
-      "gameTotalOverOdds": -108,
-      "gameTotalUnderOdds": -112
+      "gameTotal": 218.5,
+      "gameTotalOverOdds": -110,
+      "gameTotalUnderOdds": -110
     },
     {
       "espnId": "401909100",
@@ -1131,10 +1131,10 @@
         },
         "public": {
           "betsHome": 62,
-          "moneyHome": 54,
+          "moneyHome": 53,
           "rlm": null
         },
-        "checked": "2026-12-25T19:57:12+00:00"
+        "checked": "2026-12-25T20:46:59+00:00"
       },
       "gameTotal": 223.5,
       "gameTotalOverOdds": -107,
@@ -1193,6 +1193,7 @@
       ],
       "injuries": {
         "away": {
+          "4066648": "out",
           "4592427": "out",
           "4698719": "out",
           "3978": "out"
@@ -1206,12 +1207,91 @@
         }
       },
       "starterOut": {
-        "checked": "2026-12-25T05:11:26+00:00",
+        "checked": "2026-12-25T20:46:59+00:00",
         "line": {
           "open": 2.5,
           "now": 4.5
         },
-        "away": [],
+        "away": [
+          {
+            "player": "Rui Hachimura",
+            "pos": "SF",
+            "status": "Out",
+            "out": true,
+            "lastGame": true,
+            "missed": 0,
+            "avg": [
+              3,
+              28.3,
+              14.7,
+              5.3,
+              0.7,
+              2.3
+            ],
+            "gainers": [
+              {
+                "player": "Christian Braun",
+                "pos": "SG",
+                "with": [
+                  3,
+                  23.3,
+                  7.3,
+                  3.7,
+                  2.3,
+                  1.0
+                ],
+                "without": [
+                  24,
+                  33.0,
+                  12.9,
+                  4.5,
+                  2.6,
+                  1.6
+                ]
+              },
+              {
+                "player": "Cameron Johnson",
+                "pos": "SF",
+                "with": [
+                  3,
+                  23.0,
+                  12.3,
+                  4.3,
+                  1.7,
+                  1.7
+                ],
+                "without": [
+                  22,
+                  28.1,
+                  12.0,
+                  3.3,
+                  2.5,
+                  2.0
+                ]
+              },
+              {
+                "player": "Julian Strawther",
+                "pos": "SG",
+                "with": [
+                  3,
+                  15.7,
+                  9.3,
+                  3.7,
+                  1.3,
+                  1.3
+                ],
+                "without": [
+                  9,
+                  18.7,
+                  10.9,
+                  3.0,
+                  2.2,
+                  1.7
+                ]
+              }
+            ]
+          }
+        ],
         "home": [
           {
             "player": "Draymond Green",
