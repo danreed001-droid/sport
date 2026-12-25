@@ -36,14 +36,14 @@
       "liveLine": {
         "awaySpread": 3,
         "homeSpread": -3,
-        "awaySpreadOdds": -102,
-        "homeSpreadOdds": -118,
-        "awayMoneyline": 143,
-        "homeMoneyline": -170,
+        "awaySpreadOdds": -104,
+        "homeSpreadOdds": -116,
+        "awayMoneyline": 141,
+        "homeMoneyline": -167,
         "total": 47.5,
         "overOdds": -114,
         "underOdds": -105,
-        "at": "2026-12-25T05:11:27+00:00"
+        "at": "2026-12-25T06:06:52+00:00"
       },
       "lineMove": {
         "spread": [
@@ -57,15 +57,18 @@
         "ml": {
           "home": [
             -120.0,
-            -170.0
+            -167.0
           ],
           "away": [
             -102.0,
-            143.0
+            141.0
           ]
         },
-        "checked": "2026-12-25T05:11:27+00:00"
-      }
+        "checked": "2026-12-25T06:06:52+00:00"
+      },
+      "gameTotal": 47.5,
+      "gameTotalOverOdds": -114,
+      "gameTotalUnderOdds": -105
     },
     {
       "espnId": "401873142",
@@ -91,6 +94,21 @@
           "pct": 56.3,
           "leans": "Buffalo Bills",
           "leanPct": 56.3,
+          "against": false,
+          "unit": "ATS"
+        },
+        {
+          "weight": 1,
+          "live": "2-0",
+          "key": "lucky_fav",
+          "name": "Lucky favorite",
+          "team": "Buffalo Bills",
+          "says": "fade",
+          "fact": "Buffalo Bills won 2 of its last 3 but was outgained in 2 of those wins (12-13 vs Green Bay Packers 40-37, outgained by 25 yds; 12-19 vs Chicago Bears 34-28, outgained by 21 yds), and is a 3-point road favorite; Denver Broncos has no starting QB, top RB/WR/TE or left tackle out.",
+          "record": "21-9",
+          "pct": 70.0,
+          "leans": "Denver Broncos",
+          "leanPct": 70.0,
           "against": false,
           "unit": "ATS"
         }
@@ -143,7 +161,20 @@
           ]
         },
         "checked": "2026-12-25T05:11:27+00:00"
-      }
+      },
+      "gameTotal": 52.5,
+      "gameTotalOverOdds": -108,
+      "gameTotalUnderOdds": -111,
+      "nflStatsFavors": "Denver Broncos",
+      "nflStatsRules": [
+        {
+          "rule": 11,
+          "name": "Back a healthy home underdog of 3+ vs. a favorite that won 2 of its last 3 while outgained (lucky favorite)",
+          "backtest": "67.9% ATS, 19-9 (2016-2025 without 2020); 2016-19 9-6, 2021-25 10-3; found after looking (the user's call, on trial)",
+          "detail": "Backing Denver Broncos: Buffalo Bills won 2 of its last 3 but was outgained in 2 of those wins (12-13 vs Green Bay Packers 40-37, outgained by 25 yds; 12-19 vs Chicago Bears 34-28, outgained by 21 yds), and is a 3-point road favorite; Denver Broncos has no starting QB, top RB/WR/TE or left tackle out. Home dogs of 3+ in this spot covered 67.9% ATS, 2016-2025 without 2020 (19-9; on trial, found after looking)."
+        }
+      ],
+      "nflStatsCheck": "Rule 11: Backing Denver Broncos: Buffalo Bills won 2 of its last 3 but was outgained in 2 of those wins (12-13 vs Green Bay Packers 40-37, outgained by 25 yds; 12-19 vs Chicago Bears 34-28, outgained by 21 yds), and is a 3-point road favorite; Denver Broncos has no starting QB, top RB/WR/TE or left tackle out. Home dogs of 3+ in this spot covered 67.9% ATS, 2016-2025 without 2020 (19-9; on trial, found after looking)."
     },
     {
       "espnId": "401873143",
@@ -401,11 +432,11 @@
         "awaySpreadOdds": -109,
         "homeSpreadOdds": -110,
         "awayMoneyline": 173,
-        "homeMoneyline": -207,
+        "homeMoneyline": -208,
         "total": 38.5,
         "overOdds": -114,
         "underOdds": -105,
-        "at": "2026-12-25T05:11:27+00:00"
+        "at": "2026-12-25T06:06:52+00:00"
       },
       "lineMove": {
         "spread": [
@@ -419,15 +450,18 @@
         "ml": {
           "home": [
             -120.0,
-            -207.0
+            -208.0
           ],
           "away": [
             100.0,
             173.0
           ]
         },
-        "checked": "2026-12-25T05:11:27+00:00"
-      }
+        "checked": "2026-12-25T06:06:52+00:00"
+      },
+      "gameTotal": 38.5,
+      "gameTotalOverOdds": -114,
+      "gameTotalUnderOdds": -105
     }
   ]
 }
