@@ -2,7 +2,7 @@
   "date": "2026-12-24",
   "weekday": "Thursday",
   "sport": "nfl",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-24T13:19:28Z",
   "auditChanges": [
     "Texans @ Eagles: Stroud passer rating 103.6 -> 95.5 (ESPN); injury text set to ESPN's report (Woolen out, not questionable; Texans' Ingram, Togiai, To'oTo'o, Klein out). Picks unchanged (Ledger Texans lean, Second Opinion Texans strong 6-1)."
@@ -14,8 +14,8 @@
       "altBlowoutFavors": null,
       "altCategoryTally": "6-1",
       "altConfidence": "strong",
-      "altCorrect": null,
-      "altCover": null,
+      "altCorrect": true,
+      "altCover": false,
       "altPick": "Houston Texans",
       "altReasons": [
         "Scoring margin: favors Texans (blended PD/g +4.2 vs -2.2; Eagles' 2026 PD/g of -7.5 was built almost entirely under Milton/Hurts, not tonight's starter McKee, but Houston's own PD/g is independently positive so the category still goes to Houston without needing the discount)",
@@ -28,8 +28,8 @@
         "Market: favors Texans (prediction-market contracts on 'Texans -7.5' rose from roughly 46\u00a2 toward an expected 50\u00a2+ by kickoff over the week as Milton's injury was confirmed, per PFF's market update \u2014 money trending toward Houston covering as the week progressed)",
         "Matchup splits: favors Texans (Philadelphia's run defense ranks 29th in the NFL in rushing yards allowed per game (132.2) and its pass rush is without Greenard and Hunt, a soft matchup for Houston's offense even though Houston's own offensive line and run game have been inconsistent)"
       ],
-      "altReturn": null,
-      "altSpreadReturn": null,
+      "altReturn": 29.07,
+      "altSpreadReturn": -100.0,
       "altTrendCheck": "Houston prior game (Wk15 vs JAX, CBS box score): L 16-10, 248 total net yards, 27/45 passing (219 yds, 4.87 YPA), 12 rush att/29 yds \u2014 no pattern matched (lost by only 6, not 11+; YPA well under 7.5 threshold; rush attempts far below the 34 needed for Patterns C/D). Philadelphia prior game (Wk15 vs SEA, CBS box score): L 25-17, 363 total net yards, 18/30 passing (231 yds, 7.7 YPA) but overall YPP 6.48 (above the 5.15 ceiling for Pattern B), 26 rush att/132 yds \u2014 no pattern matched (lost by only 8, not 11+; rush attempts below the 34 needed for Patterns C/D despite a run/pass ratio under 1.0).",
       "altTrendFavors": null,
       "auditNote": "Stroud's passer rating corrected to 95.5 (was 103.6) and injury statuses set to ESPN's report (Woolen out, Ingram/Togiai/To'oTo'o/Klein out); no pick, tier or tally changed.",
@@ -38,12 +38,12 @@
       "awayPDpg": 4.2,
       "awayQB": "C.J. Stroud",
       "awayQBRating": 95.5,
-      "awayScore": null,
+      "awayScore": 17.0,
       "awaySpread": -7,
       "awaySpreadOdds": -110,
       "awayYPP": 5.3,
       "confidence": "lean",
-      "correct": null,
+      "correct": true,
       "gameTotal": 35.5,
       "gameTotalOverOdds": -115,
       "gameTotalUnderOdds": -104,
@@ -52,7 +52,7 @@
       "homePDpg": -2.2,
       "homeQB": "Tanner McKee",
       "homeQBRating": 73.2,
-      "homeScore": null,
+      "homeScore": 13.0,
       "homeSpread": 7,
       "homeSpreadOdds": -110,
       "homeYPP": 4.6,
@@ -117,9 +117,9 @@
       ],
       "offGap": 45.16,
       "pick": "Houston Texans",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": false,
+      "pickReturn": 29.07,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "statLines": [
@@ -150,7 +150,20 @@
       ],
       "thirdReturn": null,
       "thirdSpreadReturn": null,
-      "time": "8:15 PM ET"
+      "time": "8:15 PM ET",
+      "altTrendCorrect": null,
+      "altTrendReturn": null,
+      "altTrendCover": null,
+      "altTrendSpreadReturn": null,
+      "altBlowoutCorrect": null,
+      "altBlowoutReturn": null,
+      "altBlowoutCover": null,
+      "altBlowoutSpreadReturn": null,
+      "nflStatsCorrect": false,
+      "nflStatsReturn": -100.0,
+      "nflStatsCover": true,
+      "nflStatsSpreadReturn": 90.91
     }
-  ]
+  ],
+  "scoredAt": "2026-12-25T05:11:07.194380+00:00"
 }
