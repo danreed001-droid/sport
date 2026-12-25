@@ -16,8 +16,8 @@
       "altBlowoutFavors": "Chicago Bears",
       "altCategoryTally": "Bears 4-1 = Bears +3; blowout-regression +6 Bears; combined Bears +9",
       "altConfidence": "strong",
-      "altCorrect": null,
-      "altCover": null,
+      "altCorrect": true,
+      "altCover": false,
       "altPick": "Chicago Bears",
       "altReasons": [
         "Scoring margin: favors Bears (blended PD/g +3.9 vs Packers +1.7)",
@@ -30,8 +30,8 @@
         "Matchup splits: favors Bears (2.9 sacks a game, tied for 4th in the NFL vs a Packers O-line facing public criticism, including at center)",
         "Form (last 3): neutral (both 2-1: Bears beat JAX and MIA, lost at BUF; Packers beat NO and MIA, lost to BUF)"
       ],
-      "altReturn": null,
-      "altSpreadReturn": null,
+      "altReturn": 48.78,
+      "altSpreadReturn": -100.0,
       "altTrendCheck": "Packers prior game (Wk15 vs MIA, 28-7 W, Fox/CBS box score): 380 total yds, 22/32 passing (6.8 YPA), 39 rush att, 163 rush yds \u2014 no pattern matched (YPA<7.5; rush/pass ratio 1.22>1.0). Bears prior game (Wk15 at BUF, 28-34 L, Fox box score): 465 total yds, 26/36 passing (9.7 YPA), 23 rush att \u2014 Pattern B close but YPP 7.88 too high to qualify (needs \u22645.15); no pattern matched.",
       "altTrendFavors": null,
       "auditNote": "Second Opinion tally corrected to Bears +9 (was +7): the line opened Bears -1.5, so Market favors Chicago, and Trapilo is on IR rather than questionable, so there is no \u00d72 injury vote; the strong Bears pick is unchanged.",
@@ -40,7 +40,7 @@
       "awayPDpg": 1.7,
       "awayQB": "Jordan Love",
       "awayQBRating": 98.9,
-      "awayScore": null,
+      "awayScore": 19.0,
       "awaySpread": 4.5,
       "awaySpreadOdds": -114,
       "awayYPP": 5.7,
@@ -54,7 +54,7 @@
       "homePDpg": 3.9,
       "homeQB": "Caleb Williams",
       "homeQBRating": 99.6,
-      "homeScore": null,
+      "homeScore": 21.0,
       "homeSpread": -4.5,
       "homeSpreadOdds": -105,
       "homeYPP": 5.6,
@@ -141,7 +141,28 @@
       ],
       "thirdReturn": null,
       "thirdSpreadReturn": null,
-      "time": "1:00 PM ET"
+      "time": "1:00 PM ET",
+      "altTrendCorrect": null,
+      "altTrendReturn": null,
+      "altTrendCover": null,
+      "altTrendSpreadReturn": null,
+      "altBlowoutCorrect": true,
+      "altBlowoutReturn": 48.78,
+      "altBlowoutCover": false,
+      "altBlowoutSpreadReturn": -100.0,
+      "final": true,
+      "gradedFields": [
+        "altBlowoutCorrect",
+        "altBlowoutCover",
+        "altBlowoutReturn",
+        "altBlowoutSpreadReturn",
+        "altCorrect",
+        "altCover",
+        "altReturn",
+        "altSpreadReturn",
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altBlowoutCheck": "Neither team's prior game was a 17+ point win (Bills won by 6, Broncos won by 1) \u2014 check does not apply to either team.",
@@ -381,7 +402,7 @@
       "lineMove": {
         "spread": [
           -1.5,
-          -3.5
+          -4.5
         ],
         "total": [
           47.5,
@@ -390,26 +411,26 @@
         "ml": {
           "home": [
             -120.0,
-            -211.0
+            -213.0
           ],
           "away": [
             100.0,
-            176.0
+            178.0
           ]
         },
-        "checked": "2026-12-25T20:57:02+00:00"
+        "checked": "2026-12-25T21:52:53+00:00"
       },
       "liveLine": {
-        "awaySpread": 3.5,
-        "homeSpread": -3.5,
-        "awaySpreadOdds": -102,
-        "homeSpreadOdds": -117,
-        "awayMoneyline": 176,
-        "homeMoneyline": -211,
+        "awaySpread": 4.5,
+        "homeSpread": -4.5,
+        "awaySpreadOdds": -118,
+        "homeSpreadOdds": -102,
+        "awayMoneyline": 178,
+        "homeMoneyline": -213,
         "total": 38.5,
         "overOdds": -104,
         "underOdds": -115,
-        "at": "2026-12-25T20:57:02+00:00"
+        "at": "2026-12-25T21:52:53+00:00"
       },
       "offGap": 6.4,
       "pick": null,
@@ -419,8 +440,19 @@
       "skipReason": "off-gap",
       "skipped": true,
       "starterOut": {
+        "checked": "2026-12-25T21:52:52+00:00",
+        "line": {
+          "open": -1.5,
+          "now": -4.5
+        },
         "away": [
           {
+            "player": "Puka Nacua",
+            "pos": "WR",
+            "status": "Injured Reserve",
+            "out": true,
+            "lastGame": false,
+            "missed": 5,
             "avg": [
               7,
               13.3,
@@ -471,15 +503,15 @@
                   0.2
                 ]
               }
-            ],
-            "lastGame": false,
-            "missed": 5,
-            "out": true,
-            "player": "Puka Nacua",
-            "pos": "WR",
-            "status": "Injured Reserve"
+            ]
           },
           {
+            "player": "Davante Adams",
+            "pos": "WR",
+            "status": "Injured Reserve",
+            "out": true,
+            "lastGame": false,
+            "missed": 8,
             "avg": [
               6,
               8.2,
@@ -536,18 +568,17 @@
                   0.1
                 ]
               }
-            ],
-            "lastGame": false,
-            "missed": 8,
-            "out": true,
-            "player": "Davante Adams",
-            "pos": "WR",
-            "status": "Injured Reserve"
+            ]
           }
         ],
-        "checked": "2026-12-25T05:11:26+00:00",
         "home": [
           {
+            "player": "Zach Charbonnet",
+            "pos": "RB",
+            "status": "Out",
+            "out": true,
+            "lastGame": true,
+            "missed": 0,
             "avg": [
               7,
               16.1,
@@ -610,19 +641,9 @@
                   7.0
                 ]
               }
-            ],
-            "lastGame": true,
-            "missed": 0,
-            "out": true,
-            "player": "Zach Charbonnet",
-            "pos": "RB",
-            "status": "Out"
+            ]
           }
-        ],
-        "line": {
-          "now": -3.5,
-          "open": -1.5
-        }
+        ]
       },
       "statLines": [
         "PD/g +7.2 vs +9.4 (blended 2026/2025)",
