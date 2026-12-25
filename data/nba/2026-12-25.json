@@ -331,7 +331,8 @@
           "pct": 57.4,
           "leans": "Boston Celtics",
           "leanPct": 57.4,
-          "against": false
+          "against": false,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -345,7 +346,8 @@
           "pct": 60.5,
           "leans": "Miami Heat",
           "leanPct": 60.5,
-          "against": false
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -359,7 +361,8 @@
           "pct": 60.3,
           "leans": "Miami Heat",
           "leanPct": 60.3,
-          "against": false
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -373,7 +376,8 @@
           "pct": 52.9,
           "leans": "Boston Celtics",
           "leanPct": 52.9,
-          "against": false
+          "against": false,
+          "result": "hit"
         }
       ],
       "injuries": {
@@ -422,7 +426,26 @@
       },
       "gameTotal": 226.5,
       "gameTotalOverOdds": -105,
-      "gameTotalUnderOdds": -115
+      "gameTotalUnderOdds": -115,
+      "awayScore": 85.0,
+      "homeScore": 131.0,
+      "statsCorrect": false,
+      "statsReturn": -100.0,
+      "statsCover": false,
+      "statsSpreadReturn": -100.0,
+      "totalsCorrect": true,
+      "totalsReturn": 90.91,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "statsCorrect",
+        "statsCover",
+        "statsReturn",
+        "statsSpreadReturn",
+        "totalsCorrect",
+        "totalsReturn"
+      ]
     },
     {
       "espnId": "401909099",
