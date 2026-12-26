@@ -1,0 +1,242 @@
+{
+  "date": "2026-12-26",
+  "weekday": "Saturday",
+  "sport": "nfl",
+  "scored": false,
+  "autoSlate": true,
+  "generatedAt": "2026-12-26T05:43:35Z",
+  "games": [
+    {
+      "espnId": "401873145",
+      "away": "Cincinnati Bengals",
+      "home": "Indianapolis Colts",
+      "time": "4:30 PM ET",
+      "homeSpread": 8.5,
+      "awaySpread": -8.5,
+      "homeSpreadOdds": -110.0,
+      "awaySpreadOdds": -109.0,
+      "homeMoneyline": 337.0,
+      "awayMoneyline": -431.0,
+      "nflStatsFavors": "Indianapolis Colts",
+      "nflStatsRules": [
+        {
+          "rule": 1,
+          "name": "Back a home underdog of 7+ points (fade a road favorite of 7+) (on trial)",
+          "backtest": "55.4% ATS, 148-119 (2010-2025 without 2020); 2010-19 79-78, 2021-25 69-41 -- failed the seasons before it was found in the 2026-12-06 audit (on trial)",
+          "detail": "Backing Indianapolis Colts: a 8.5-point home underdog (7+) -- home dogs this big covered 62.7% ATS in 2021-2025 but only 79-78 in 2010-2019 (on trial)."
+        }
+      ],
+      "nflStatsCheck": "Rule 1: Backing Indianapolis Colts: a 8.5-point home underdog (7+) -- home dogs this big covered 62.7% ATS in 2021-2025 but only 79-78 in 2010-2019 (on trial).",
+      "storylines": [
+        {
+          "weight": 1,
+          "live": "4-0",
+          "key": "spoiler",
+          "name": "Playing spoiler at home",
+          "team": "Indianapolis Colts",
+          "says": "back",
+          "fact": "Week 16: Indianapolis Colts (4-10) hosts Cincinnati Bengals (9-5).",
+          "record": "40-45",
+          "pct": 47.1,
+          "leans": "Cincinnati Bengals",
+          "leanPct": 52.9,
+          "against": true,
+          "unit": "ATS"
+        }
+      ],
+      "injuries": {
+        "away": {
+          "4401811": "injured reserve",
+          "3051746": "questionable",
+          "5092508": "questionable",
+          "4362238": "questionable",
+          "3054840": "questionable"
+        },
+        "home": {
+          "4682909": "out",
+          "4870598": "injured reserve",
+          "4058825": "injured reserve",
+          "4360078": "injured reserve",
+          "4362523": "injured reserve"
+        }
+      },
+      "starterOut": {
+        "checked": "2026-12-26T05:44:36+00:00",
+        "line": {
+          "open": 1.5,
+          "now": 8.5
+        },
+        "away": [
+          {
+            "player": "Chase Brown",
+            "pos": "RB",
+            "status": "Questionable",
+            "out": false,
+            "lastGame": true,
+            "missed": 0,
+            "avg": [
+              14,
+              11.8,
+              47.7,
+              4.5,
+              24.9
+            ],
+            "gainers": [
+              {
+                "player": "Samaje Perine",
+                "pos": "RB",
+                "with": [
+                  14,
+                  6.3,
+                  22.8,
+                  1.4,
+                  13.1
+                ],
+                "without": null
+              },
+              {
+                "player": "Tahj Brooks",
+                "pos": "RB",
+                "with": [
+                  4,
+                  3.2,
+                  9.8,
+                  0.0,
+                  0.0
+                ],
+                "without": null
+              }
+            ]
+          }
+        ],
+        "home": []
+      },
+      "liveLine": {
+        "awaySpread": -8.5,
+        "homeSpread": 8.5,
+        "awaySpreadOdds": -109,
+        "homeSpreadOdds": -110,
+        "awayMoneyline": -431,
+        "homeMoneyline": 337,
+        "total": 53.5,
+        "overOdds": -115,
+        "underOdds": -104,
+        "at": "2026-12-26T05:44:37+00:00"
+      },
+      "lineMove": {
+        "spread": [
+          1.5,
+          8.5
+        ],
+        "total": [
+          52.5,
+          53.5
+        ],
+        "ml": {
+          "home": [
+            105.0,
+            337.0
+          ],
+          "away": [
+            -125.0,
+            -431.0
+          ]
+        },
+        "checked": "2026-12-26T05:44:37+00:00"
+      }
+    },
+    {
+      "espnId": "401873147",
+      "away": "Washington Commanders",
+      "home": "Minnesota Vikings",
+      "time": "8:00 PM ET",
+      "homeSpread": -7.0,
+      "awaySpread": 7.0,
+      "homeSpreadOdds": -112.0,
+      "awaySpreadOdds": -107.0,
+      "homeMoneyline": -331.0,
+      "awayMoneyline": 267.0,
+      "storylines": [
+        {
+          "weight": 1,
+          "live": "2-3",
+          "key": "qb_former",
+          "name": "QB vs his old team",
+          "team": "Minnesota Vikings",
+          "says": "back",
+          "fact": "Minnesota Vikings QB Kirk Cousins (he started its last game) made 57 regular-season starts for Washington Commanders.",
+          "record": "43-53",
+          "pct": 44.8,
+          "leans": "Washington Commanders",
+          "leanPct": 55.2,
+          "against": true,
+          "unit": "ATS"
+        },
+        {
+          "weight": 1,
+          "live": "5-6",
+          "key": "heartbreak",
+          "name": "Heartbreak hangover",
+          "team": "Minnesota Vikings",
+          "says": "fade",
+          "fact": "Minnesota Vikings was tied after three quarters against Detroit Lions last game and lost 24-27.",
+          "record": "128-94",
+          "pct": 57.7,
+          "leans": "Washington Commanders",
+          "leanPct": 57.7,
+          "against": false,
+          "unit": "ATS"
+        }
+      ],
+      "injuries": {
+        "away": {
+          "3127273": "questionable",
+          "4360378": "out",
+          "3929865": "out",
+          "4567156": "out",
+          "5081335": "injured reserve"
+        },
+        "home": {
+          "16772": "out",
+          "4259252": "questionable",
+          "3921690": "injured reserve",
+          "4708049": "injured reserve",
+          "3133487": "injured reserve"
+        }
+      },
+      "liveLine": {
+        "awaySpread": 7,
+        "homeSpread": -7,
+        "awaySpreadOdds": -107,
+        "homeSpreadOdds": -112,
+        "awayMoneyline": 267,
+        "homeMoneyline": -331,
+        "total": 42.5,
+        "overOdds": -117,
+        "underOdds": -103,
+        "at": "2026-12-26T05:44:37+00:00"
+      },
+      "lineMove": {
+        "spread": [
+          -2.5,
+          -7.0
+        ],
+        "total": [
+          46.5,
+          42.5
+        ],
+        "ml": {
+          "home": [
+            -142.0,
+            -331.0
+          ],
+          "away": [
+            120.0,
+            267.0
+          ]
+        },
+        "checked": "2026-12-26T05:44:37+00:00"
+      }
+    }
+  ]
+}
