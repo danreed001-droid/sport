@@ -59,18 +59,18 @@
       "homeYPP": 4.6,
       "injuries": {
         "away": {
-          "3051746": "questionable",
-          "3054840": "questionable",
-          "4362238": "questionable",
-          "4401811": "injured reserve",
-          "5092508": "questionable"
+          "5092508": "out",
+          "4362238": "out",
+          "5081542": "out",
+          "4689117": "out",
+          "4430065": "out"
         },
         "home": {
-          "4058825": "injured reserve",
-          "4360078": "injured reserve",
-          "4362523": "injured reserve",
+          "4039034": "out",
           "4682909": "out",
-          "4870598": "injured reserve"
+          "4700676": "out",
+          "4696488": "out",
+          "4570577": "out"
         }
       },
       "lineMove": {
@@ -85,26 +85,26 @@
         "ml": {
           "home": [
             105.0,
-            372.0
+            368.0
           ],
           "away": [
             -125.0,
-            -483.0
+            -477.0
           ]
         },
-        "checked": "2026-12-26T20:04:17+00:00"
+        "checked": "2026-12-26T20:59:29+00:00"
       },
       "liveLine": {
         "awaySpread": -9.5,
         "homeSpread": 9.5,
-        "awaySpreadOdds": -111,
-        "homeSpreadOdds": -108,
-        "awayMoneyline": -483,
-        "homeMoneyline": 372,
+        "awaySpreadOdds": -108,
+        "homeSpreadOdds": -111,
+        "awayMoneyline": -477,
+        "homeMoneyline": 368,
         "total": 53.5,
         "overOdds": -115,
         "underOdds": -104,
-        "at": "2026-12-26T20:04:17+00:00"
+        "at": "2026-12-26T20:59:29+00:00"
       },
       "nflStatsCheck": "Rule 1: Backing Indianapolis Colts: a 9.5-point home underdog (7+) -- home dogs this big covered 62.7% ATS in 2021-2025 but only 79-78 in 2010-2019 (on trial).",
       "nflStatsFavors": "Indianapolis Colts",
@@ -123,8 +123,19 @@
       "pickSpreadReturn": null,
       "skipped": false,
       "starterOut": {
+        "checked": "2026-12-26T20:59:28+00:00",
+        "line": {
+          "open": 1.5,
+          "now": 9.5
+        },
         "away": [
           {
+            "player": "Chase Brown",
+            "pos": "RB",
+            "status": "Out",
+            "out": true,
+            "lastGame": true,
+            "missed": 0,
             "avg": [
               14,
               11.8,
@@ -157,21 +168,10 @@
                 ],
                 "without": null
               }
-            ],
-            "lastGame": true,
-            "missed": 0,
-            "out": false,
-            "player": "Chase Brown",
-            "pos": "RB",
-            "status": "Questionable"
+            ]
           }
         ],
-        "checked": "2026-12-26T12:33:39+00:00",
-        "home": [],
-        "line": {
-          "now": 9.5,
-          "open": 1.5
-        }
+        "home": []
       },
       "statLines": [
         "PD/g -0.12 vs -0.88",
@@ -294,26 +294,26 @@
         "ml": {
           "home": [
             -142.0,
-            -326.0
+            -324.0
           ],
           "away": [
             120.0,
-            263.0
+            262.0
           ]
         },
-        "checked": "2026-12-26T20:04:17+00:00"
+        "checked": "2026-12-26T20:59:29+00:00"
       },
       "liveLine": {
         "awaySpread": 7,
         "homeSpread": -7,
-        "awaySpreadOdds": -105,
-        "homeSpreadOdds": -115,
-        "awayMoneyline": 263,
-        "homeMoneyline": -326,
+        "awaySpreadOdds": -108,
+        "homeSpreadOdds": -111,
+        "awayMoneyline": 262,
+        "homeMoneyline": -324,
         "total": 41.5,
-        "overOdds": -115,
-        "underOdds": -104,
-        "at": "2026-12-26T20:04:17+00:00"
+        "overOdds": -111,
+        "underOdds": -108,
+        "at": "2026-12-26T20:59:29+00:00"
       },
       "offGap": 35.5,
       "pick": null,
