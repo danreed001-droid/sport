@@ -2,7 +2,7 @@
   "date": "2026-12-25",
   "weekday": "Friday",
   "sport": "nba",
-  "scored": false,
+  "scored": true,
   "autoSlate": true,
   "generatedAt": "2026-12-25T05:10:45Z",
   "games": [
@@ -250,14 +250,7 @@
       "awayScore": 93.0,
       "homeScore": 91.0,
       "totalsCorrect": true,
-      "totalsReturn": 90.91,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "totalsCorrect",
-        "totalsReturn"
-      ]
+      "totalsReturn": 90.91
     },
     {
       "espnId": "401909098",
@@ -434,18 +427,7 @@
       "statsCover": false,
       "statsSpreadReturn": -100.0,
       "totalsCorrect": true,
-      "totalsReturn": 90.91,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "statsCorrect",
-        "statsCover",
-        "statsReturn",
-        "statsSpreadReturn",
-        "totalsCorrect",
-        "totalsReturn"
-      ]
+      "totalsReturn": 90.91
     },
     {
       "espnId": "401909099",
@@ -735,18 +717,7 @@
       "statsCover": false,
       "statsSpreadReturn": -100.0,
       "totalsCorrect": false,
-      "totalsReturn": -100.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "statsCorrect",
-        "statsCover",
-        "statsReturn",
-        "statsSpreadReturn",
-        "totalsCorrect",
-        "totalsReturn"
-      ]
+      "totalsReturn": -100.0
     },
     {
       "espnId": "401909100",
@@ -1185,14 +1156,7 @@
       "awayScore": 114.0,
       "homeScore": 107.0,
       "totalsCorrect": true,
-      "totalsReturn": 90.91,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "totalsCorrect",
-        "totalsReturn"
-      ]
+      "totalsReturn": 90.91
     },
     {
       "espnId": "401909101",
@@ -1228,7 +1192,8 @@
           "pct": 49.5,
           "leans": "Denver Nuggets",
           "leanPct": 50.5,
-          "against": true
+          "against": true,
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -1242,7 +1207,8 @@
           "pct": 46.3,
           "leans": "Denver Nuggets",
           "leanPct": 53.7,
-          "against": true
+          "against": true,
+          "result": "miss"
         }
       ],
       "injuries": {
@@ -1387,7 +1353,10 @@
       },
       "gameTotal": 235.5,
       "gameTotalOverOdds": -113,
-      "gameTotalUnderOdds": -107
+      "gameTotalUnderOdds": -107,
+      "awayScore": 116.0,
+      "homeScore": 108.0
     }
-  ]
+  ],
+  "scoredAt": "2026-12-26T07:00:02.414204+00:00"
 }
