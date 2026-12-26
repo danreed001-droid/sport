@@ -17,26 +17,16 @@
       "awaySpreadOdds": -112.0,
       "homeMoneyline": 186.0,
       "awayMoneyline": -224.0,
-      "statsSpread": 5.5,
+      "statsSpread": 7.5,
       "statsLine": {
-        "homeSpread": 5.5,
-        "awaySpread": -5.5,
-        "homeSpreadOdds": -103,
-        "awaySpreadOdds": -118,
-        "homeMoneyline": 190,
-        "awayMoneyline": -229
+        "homeSpread": 7.5,
+        "awaySpread": -7.5,
+        "homeSpreadOdds": -106,
+        "awaySpreadOdds": -115,
+        "homeMoneyline": 249,
+        "awayMoneyline": -308
       },
-      "statsWatch": [
-        {
-          "player": "Anthony Davis",
-          "pts": 24.3,
-          "status": "Day-To-Day",
-          "rule": 72,
-          "missed": 1,
-          "ifPlays": "NBA Stats rule 72 would back Portland Trail Blazers"
-        }
-      ],
-      "totalsLine": 219.5,
+      "totalsLine": 222.5,
       "storylines": [
         {
           "weight": 0.5,
@@ -60,18 +50,18 @@
           "4914336": "out"
         },
         "home": {
-          "6583": "day-to-day",
-          "5174563": "day-to-day",
+          "5174563": "out",
+          "6583": "out",
           "4997537": "out",
           "4432907": "out",
           "4606840": "out"
         }
       },
       "starterOut": {
-        "checked": "2026-12-26T17:01:34+00:00",
+        "checked": "2026-12-26T17:57:53+00:00",
         "line": {
           "open": 5.5,
-          "now": 5.5
+          "now": 7.5
         },
         "away": [
           {
@@ -157,8 +147,8 @@
           {
             "player": "Kyshawn George",
             "pos": "SF",
-            "status": "Day-To-Day",
-            "out": false,
+            "status": "Out",
+            "out": true,
             "lastGame": true,
             "missed": 0,
             "avg": [
@@ -170,19 +160,6 @@
               2.4
             ],
             "gainers": [
-              {
-                "player": "Anthony Davis",
-                "pos": "PF",
-                "with": [
-                  26,
-                  34.6,
-                  24.3,
-                  11.3,
-                  2.5,
-                  0.6
-                ],
-                "without": null
-              },
               {
                 "player": "AJ Dybantsa",
                 "pos": "PF",
@@ -208,14 +185,27 @@
                   0.8
                 ],
                 "without": null
+              },
+              {
+                "player": "Tre Johnson",
+                "pos": "SG",
+                "with": [
+                  28,
+                  18.8,
+                  8.2,
+                  1.8,
+                  0.9,
+                  1.5
+                ],
+                "without": null
               }
             ]
           },
           {
             "player": "Anthony Davis",
             "pos": "PF",
-            "status": "Day-To-Day",
-            "out": false,
+            "status": "Out",
+            "out": true,
             "lastGame": false,
             "missed": 1,
             "avg": [
@@ -292,46 +282,46 @@
         ]
       },
       "liveLine": {
-        "awaySpread": -5.5,
-        "homeSpread": 5.5,
-        "awaySpreadOdds": -118,
-        "homeSpreadOdds": -103,
-        "awayMoneyline": -229,
-        "homeMoneyline": 190,
-        "total": 219.5,
-        "overOdds": -113,
-        "underOdds": -107,
-        "at": "2026-12-26T17:01:35+00:00"
+        "awaySpread": -7.5,
+        "homeSpread": 7.5,
+        "awaySpreadOdds": -115,
+        "homeSpreadOdds": -106,
+        "awayMoneyline": -308,
+        "homeMoneyline": 249,
+        "total": 222.5,
+        "overOdds": -106,
+        "underOdds": -114,
+        "at": "2026-12-26T17:57:54+00:00"
       },
       "lineMove": {
         "spread": [
           5.5,
-          5.5
+          7.5
         ],
         "total": [
           223.5,
-          219.5
+          222.5
         ],
         "ml": {
           "home": [
             175.0,
-            190.0
+            249.0
           ],
           "away": [
             -210.0,
-            -229.0
+            -308.0
           ]
         },
         "public": {
           "betsHome": 40,
-          "moneyHome": 39,
+          "moneyHome": 28,
           "rlm": null
         },
-        "checked": "2026-12-26T17:01:35+00:00"
+        "checked": "2026-12-26T17:57:54+00:00"
       },
-      "gameTotal": 220.5,
-      "gameTotalOverOdds": -107,
-      "gameTotalUnderOdds": -113
+      "gameTotal": 222.5,
+      "gameTotalOverOdds": -106,
+      "gameTotalUnderOdds": -114
     },
     {
       "espnId": "401910188",
@@ -348,10 +338,10 @@
       "statsLine": {
         "homeSpread": -5.5,
         "awaySpread": 5.5,
-        "homeSpreadOdds": -114,
-        "awaySpreadOdds": -106,
-        "homeMoneyline": -216,
-        "awayMoneyline": 179
+        "homeSpreadOdds": -109,
+        "awaySpreadOdds": -111,
+        "homeMoneyline": -223,
+        "awayMoneyline": 185
       },
       "statsFavors": "Charlotte Hornets",
       "statsRules": [
@@ -363,7 +353,7 @@
         }
       ],
       "statsCheck": "Rule 51: Backing Charlotte Hornets: 11-18 on the season but won its last two games by 11 and 15 (107-96 vs Philadelphia 76ers and 129-114 at Orlando Magic) -- 69.2% ATS, 101-45 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 35-13; 2024-now 43-18.",
-      "totalsLine": 213.5,
+      "totalsLine": 211.5,
       "injuries": {
         "away": {
           "4395651": "out",
@@ -783,14 +773,14 @@
       "liveLine": {
         "awaySpread": 5.5,
         "homeSpread": -5.5,
-        "awaySpreadOdds": -106,
-        "homeSpreadOdds": -114,
-        "awayMoneyline": 179,
-        "homeMoneyline": -216,
-        "total": 213.5,
-        "overOdds": -113,
-        "underOdds": -107,
-        "at": "2026-12-26T16:05:54+00:00"
+        "awaySpreadOdds": -111,
+        "homeSpreadOdds": -109,
+        "awayMoneyline": 185,
+        "homeMoneyline": -223,
+        "total": 211.5,
+        "overOdds": -107,
+        "underOdds": -113,
+        "at": "2026-12-26T17:57:54+00:00"
       },
       "lineMove": {
         "spread": [
@@ -799,28 +789,28 @@
         ],
         "total": [
           215.5,
-          213.5
+          211.5
         ],
         "ml": {
           "home": [
             -178.0,
-            -216.0
+            -223.0
           ],
           "away": [
             150.0,
-            179.0
+            185.0
           ]
         },
         "public": {
-          "betsHome": 68,
-          "moneyHome": 62,
+          "betsHome": 67,
+          "moneyHome": 60,
           "rlm": null
         },
-        "checked": "2026-12-26T17:01:35+00:00"
+        "checked": "2026-12-26T17:57:54+00:00"
       },
-      "gameTotal": 213.5,
-      "gameTotalOverOdds": -113,
-      "gameTotalUnderOdds": -107
+      "gameTotal": 211.5,
+      "gameTotalOverOdds": -107,
+      "gameTotalUnderOdds": -113
     },
     {
       "espnId": "401910189",
@@ -858,7 +848,7 @@
         }
       ],
       "statsCheck": "Rule 57: Backing Indiana Pacers: beat the spread by 10.5 a game over its last five, and Utah Jazz had no double-digit rebounder in its last two games (top: 9 and 6) -- 61.9% ATS, 135-83 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 36-24; 2024-now 60-38. Rule 59: Fading Utah Jazz: first home game after 4 straight on the road, and it's being outscored by 6.0 a game this season -- 65.1% ATS, 69-37 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 21-7; 2024-now 27-16.",
-      "totalsLine": 233.5,
+      "totalsLine": 232.5,
       "totalsWatch": [
         {
           "player": "Lauri Markkanen",
@@ -1211,10 +1201,10 @@
         "homeSpreadOdds": -103,
         "awayMoneyline": -148,
         "homeMoneyline": 125,
-        "total": 233.5,
-        "overOdds": -107,
-        "underOdds": -113,
-        "at": "2026-12-26T15:11:21+00:00"
+        "total": 232.5,
+        "overOdds": -114,
+        "underOdds": -106,
+        "at": "2026-12-26T17:57:54+00:00"
       },
       "lineMove": {
         "spread": [
@@ -1223,7 +1213,7 @@
         ],
         "total": [
           233.5,
-          233.5
+          232.5
         ],
         "ml": {
           "home": [
@@ -1237,14 +1227,14 @@
         },
         "public": {
           "betsHome": 32,
-          "moneyHome": 55,
+          "moneyHome": 58,
           "rlm": null
         },
-        "checked": "2026-12-26T17:01:36+00:00"
+        "checked": "2026-12-26T17:57:54+00:00"
       },
-      "gameTotal": 233.5,
-      "gameTotalOverOdds": -107,
-      "gameTotalUnderOdds": -113
+      "gameTotal": 232.5,
+      "gameTotalOverOdds": -114,
+      "gameTotalUnderOdds": -106
     },
     {
       "espnId": "401910190",
@@ -1318,10 +1308,7 @@
         }
       ],
       "injuries": {
-        "away": {
-          "4997538": "out",
-          "4683634": "out"
-        },
+        "away": {},
         "home": {
           "5279130": "out"
         }
@@ -1447,10 +1434,10 @@
         },
         "public": {
           "betsHome": 65,
-          "moneyHome": 50,
+          "moneyHome": 51,
           "rlm": null
         },
-        "checked": "2026-12-26T17:01:36+00:00"
+        "checked": "2026-12-26T17:57:54+00:00"
       },
       "gameTotal": 225.5,
       "gameTotalOverOdds": -108,
@@ -1473,10 +1460,10 @@
         "awaySpread": 3.5,
         "homeSpreadOdds": -115,
         "awaySpreadOdds": -105,
-        "homeMoneyline": -167,
-        "awayMoneyline": 140
+        "homeMoneyline": -161,
+        "awayMoneyline": 136
       },
-      "totalsLine": 215.5,
+      "totalsLine": 216.5,
       "totalsFavors": "Over",
       "totalsRules": [
         {
@@ -1512,7 +1499,7 @@
           "6450": "out"
         },
         "home": {
-          "5239561": "day-to-day",
+          "5239561": "out",
           "4566434": "out",
           "4432573": "out",
           "4348700": "out",
@@ -1807,12 +1794,12 @@
         "homeSpread": -3.5,
         "awaySpreadOdds": -105,
         "homeSpreadOdds": -115,
-        "awayMoneyline": 140,
-        "homeMoneyline": -167,
-        "total": 215.5,
-        "overOdds": -113,
-        "underOdds": -107,
-        "at": "2026-12-26T17:01:36+00:00"
+        "awayMoneyline": 136,
+        "homeMoneyline": -161,
+        "total": 216.5,
+        "overOdds": -105,
+        "underOdds": -115,
+        "at": "2026-12-26T17:57:54+00:00"
       },
       "lineMove": {
         "spread": [
@@ -1821,28 +1808,28 @@
         ],
         "total": [
           216.5,
-          215.5
+          216.5
         ],
         "ml": {
           "home": [
             -152.0,
-            -167.0
+            -161.0
           ],
           "away": [
             128.0,
-            140.0
+            136.0
           ]
         },
         "public": {
-          "betsHome": 76,
-          "moneyHome": 75,
+          "betsHome": 75,
+          "moneyHome": 74,
           "rlm": null
         },
-        "checked": "2026-12-26T17:01:36+00:00"
+        "checked": "2026-12-26T17:57:54+00:00"
       },
       "gameTotal": 216.5,
-      "gameTotalOverOdds": -107,
-      "gameTotalUnderOdds": -113
+      "gameTotalOverOdds": -105,
+      "gameTotalUnderOdds": -115
     },
     {
       "espnId": "401910192",
@@ -1859,10 +1846,10 @@
       "statsLine": {
         "homeSpread": 4.5,
         "awaySpread": -4.5,
-        "homeSpreadOdds": -108,
-        "awaySpreadOdds": -112,
-        "homeMoneyline": 160,
-        "awayMoneyline": -192
+        "homeSpreadOdds": -112,
+        "awaySpreadOdds": -108,
+        "homeMoneyline": 155,
+        "awayMoneyline": -185
       },
       "statsFavors": "Chicago Bulls",
       "statsRules": [
@@ -1874,7 +1861,7 @@
         }
       ],
       "statsCheck": "Rule 57: Backing Chicago Bulls: beat the spread by 15.5 a game over its last five, and Detroit Pistons had no double-digit rebounder in its last two games (top: 8 and 8) -- 61.9% ATS, 135-83 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 36-24; 2024-now 60-38.",
-      "totalsLine": 224.5,
+      "totalsLine": 223.5,
       "injuries": {
         "away": {
           "4433621": "out",
@@ -1882,14 +1869,14 @@
           "2990962": "out"
         },
         "home": {
+          "4431687": "out",
           "5095151": "out",
-          "4431687": "day-to-day",
           "4397189": "out",
           "5242496": "day-to-day"
         }
       },
       "starterOut": {
-        "checked": "2026-12-26T16:05:53+00:00",
+        "checked": "2026-12-26T17:57:53+00:00",
         "line": {
           "open": 3.5,
           "now": 4.5
@@ -2110,23 +2097,23 @@
                 ]
               },
               {
-                "player": "Patrick Williams",
+                "player": "Isaac Okoro",
                 "pos": "SF",
                 "with": [
-                  17,
-                  19.6,
-                  5.7,
-                  2.7,
-                  1.5,
+                  24,
+                  24.8,
+                  8.1,
+                  2.5,
+                  2.0,
                   1.1
                 ],
                 "without": [
-                  5,
-                  21.8,
-                  9.6,
-                  3.8,
-                  1.4,
-                  2.0
+                  6,
+                  26.8,
+                  7.5,
+                  4.2,
+                  1.2,
+                  0.8
                 ]
               }
             ]
@@ -2136,14 +2123,14 @@
       "liveLine": {
         "awaySpread": -4.5,
         "homeSpread": 4.5,
-        "awaySpreadOdds": -112,
-        "homeSpreadOdds": -108,
-        "awayMoneyline": -192,
-        "homeMoneyline": 160,
-        "total": 224.5,
-        "overOdds": -107,
-        "underOdds": -113,
-        "at": "2026-12-26T17:01:36+00:00"
+        "awaySpreadOdds": -108,
+        "homeSpreadOdds": -112,
+        "awayMoneyline": -185,
+        "homeMoneyline": 155,
+        "total": 223.5,
+        "overOdds": -113,
+        "underOdds": -107,
+        "at": "2026-12-26T17:57:54+00:00"
       },
       "lineMove": {
         "spread": [
@@ -2152,28 +2139,28 @@
         ],
         "total": [
           227.5,
-          224.5
+          223.5
         ],
         "ml": {
           "home": [
             133.0,
-            160.0
+            155.0
           ],
           "away": [
             -159.0,
-            -192.0
+            -185.0
           ]
         },
         "public": {
-          "betsHome": 49,
-          "moneyHome": 67,
+          "betsHome": 50,
+          "moneyHome": 69,
           "rlm": null
         },
-        "checked": "2026-12-26T17:01:36+00:00"
+        "checked": "2026-12-26T17:57:54+00:00"
       },
-      "gameTotal": 224.5,
-      "gameTotalOverOdds": -107,
-      "gameTotalUnderOdds": -113
+      "gameTotal": 223.5,
+      "gameTotalOverOdds": -113,
+      "gameTotalUnderOdds": -107
     },
     {
       "espnId": "401910193",
@@ -2189,11 +2176,7 @@
       "statsSpread": -2.5,
       "statsLine": {
         "homeSpread": -2.5,
-        "awaySpread": 2.5,
-        "homeSpreadOdds": -113,
-        "awaySpreadOdds": -107,
-        "homeMoneyline": -146,
-        "awayMoneyline": 124
+        "awaySpread": 2.5
       },
       "totalsLine": 221.5,
       "totalsFavors": "Under",
@@ -2469,14 +2452,8 @@
       "liveLine": {
         "awaySpread": 2.5,
         "homeSpread": -2.5,
-        "awaySpreadOdds": -107,
-        "homeSpreadOdds": -113,
-        "awayMoneyline": 124,
-        "homeMoneyline": -146,
         "total": 221.5,
-        "overOdds": -113,
-        "underOdds": -107,
-        "at": "2026-12-26T16:05:54+00:00"
+        "at": "2026-12-26T17:57:55+00:00"
       },
       "lineMove": {
         "spread": [
@@ -2490,19 +2467,19 @@
         "ml": {
           "home": [
             -160.0,
-            -146.0
+            null
           ],
           "away": [
             134.0,
-            124.0
+            null
           ]
         },
         "public": {
-          "betsHome": 77,
+          "betsHome": 76,
           "moneyHome": 63,
           "rlm": null
         },
-        "checked": "2026-12-26T17:01:36+00:00"
+        "checked": "2026-12-26T17:57:55+00:00"
       },
       "gameTotal": 221.5,
       "gameTotalOverOdds": -113,
@@ -2538,7 +2515,7 @@
         }
       ],
       "statsCheck": "Rule 58: Fading LA Clippers: won its last game by 5 (114-109 vs Golden State Warriors), and Memphis Grizzlies scored 141 in its last game -- 63.6% ATS, 119-68 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 30-18; 2024-now 58-22.",
-      "totalsLine": 220.5,
+      "totalsLine": 221.5,
       "storylines": [
         {
           "weight": 0.5,
@@ -2744,10 +2721,10 @@
         "homeSpreadOdds": -116,
         "awayMoneyline": -359,
         "homeMoneyline": 286,
-        "total": 220.5,
-        "overOdds": -110,
-        "underOdds": -110,
-        "at": "2026-12-26T16:05:54+00:00"
+        "total": 221.5,
+        "overOdds": -109,
+        "underOdds": -111,
+        "at": "2026-12-26T17:57:55+00:00"
       },
       "lineMove": {
         "spread": [
@@ -2756,7 +2733,7 @@
         ],
         "total": [
           220.5,
-          220.5
+          221.5
         ],
         "ml": {
           "home": [
@@ -2770,14 +2747,14 @@
         },
         "public": {
           "betsHome": 43,
-          "moneyHome": 46,
+          "moneyHome": 48,
           "rlm": null
         },
-        "checked": "2026-12-26T17:01:36+00:00"
+        "checked": "2026-12-26T17:57:55+00:00"
       },
-      "gameTotal": 220.5,
-      "gameTotalOverOdds": -110,
-      "gameTotalUnderOdds": -110
+      "gameTotal": 221.5,
+      "gameTotalOverOdds": -109,
+      "gameTotalUnderOdds": -111
     }
   ]
 }

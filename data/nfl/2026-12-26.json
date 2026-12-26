@@ -4,10 +4,386 @@
   "sport": "nfl",
   "scored": false,
   "generatedAt": "2026-12-26T13:15:00Z",
-  "auditChanges": ["Commanders @ Vikings: Second Opinion Vikings lean -> pass (Injuries neutral, both teams have a multi-starter cluster; tally 4-0 -> 2-0)", "Bengals @ Colts: spread CIN -7 -> -9.5 (-107/-112); tally 6-0 -> 5-0, still strong Bengals"],
+  "auditChanges": [
+    "Commanders @ Vikings: Second Opinion Vikings lean -> pass (Injuries neutral, both teams have a multi-starter cluster; tally 4-0 -> 2-0)",
+    "Bengals @ Colts: spread CIN -7 -> -9.5 (-107/-112); tally 6-0 -> 5-0, still strong Bengals"
+  ],
   "auditedAt": "2026-12-26T16:44:13Z",
   "games": [
-    {"altBlowoutCheck":"Neither team's last game was a win (Bengals lost 20-45 @ Carolina; Colts lost 14-20 @ Tennessee) — blowout-win precondition not met for either team; check does not apply.","altBlowoutFavors":null,"altCategoryTally":"5-0","altConfidence":"strong","altCorrect":null,"altCover":null,"altPick":"Cincinnati Bengals","altReasons":["Scoring margin: neutral — the Colts' number (-0.88) was built mostly under released QB Daniel Jones (11 of 14 starts), not tonight's starter Anthony Richardson, and the Bengals' own -0.12 isn't independently strong enough to carry the category alone","Rest: neutral — both teams on a normal week's rest","Travel: neutral — short in-conference road trip (~110 miles), no material angle","Injuries/Lineup (weighted x2 — multi-starter cluster): favors Bengals — Colts CB1 Sauce Gardner (neck, injured reserve since Dec 16) and WR1 Alec Pierce (heel, injured reserve) are out, plus nickel CB Justin Walley (concussion, ruled out Dec 24). Bengals RB Chase Brown (ankle), DT Jonathan Allen (personal) and WR Colbie Young (ribs) are questionable","Form: neutral — Colts' last 3 games (1-2) were all started by Richardson so no QB-change discount applies, but that record isn't a clear signal either way, and Bengals' full last-3 record wasn't independently verified beyond a 45-20 loss at Carolina","Motivation/Spot: favors Bengals — Cincinnati (9-5) holds a half-game AFC North lead with playoff seeding on the line; Indianapolis (4-10) is eliminated and waived veteran DT Jerry Tillery on Dec 24, a step toward evaluating younger players","Weather/Venue: neutral — Lucas Oil Stadium roof expected closed, no weather impact","Market: favors Bengals — DraftKings opened Bengals -1.5 and is now -9.5","Matchup splits: favors Bengals — a Colts secondary without Gardner and Walley faces Ja'Marr Chase and a 4,016-yard, 32-TD Burrow attack"],"altReturn":null,"altSpreadReturn":null,"altTrendCheck":"Bengals prior game (Wk15 @ Carolina, L 20-45, CBS): 369 total yds, 263 pass yds on 23/40 (YPA 6.58), 21 rush att/106 yds — no pattern matched. Colts prior game (Wk15 @ Tennessee, L 14-20, CBS): 256 total yds, 135 pass yds on 18/32 (YPA 4.22), 24 rush att/121 yds — no pattern matched.","altTrendFavors":null,"auditNote":"Spread corrected from CIN -7 to DraftKings' CIN -9.5 (it didn't match the -450 moneyline); Scoring margin is neutral under the QB-change rule, so the tally is 5-0, still strong Bengals.","away":"Cincinnati Bengals","awayMoneyline":-450,"awayPDpg":-0.12,"awayQB":"Joe Burrow","awayQBRating":107.3,"awayScore":null,"awaySpread":-9.5,"awaySpreadOdds":-107,"awayYPP":5.9,"confidence":"toss-up","correct":null,"gameTotal":54.5,"gameTotalOverOdds":-106,"gameTotalUnderOdds":-113,"home":"Indianapolis Colts","homeMoneyline":351,"homePDpg":-0.88,"homeQB":"Anthony Richardson","homeQBRating":81.8,"homeScore":null,"homeSpread":9.5,"homeSpreadOdds":-112,"homeYPP":4.6,"injuries":{"away":{"3051746":"questionable","3054840":"questionable","4362238":"questionable","4401811":"injured reserve","5092508":"questionable"},"home":{"4058825":"injured reserve","4360078":"injured reserve","4362523":"injured reserve","4682909":"out","4870598":"injured reserve"}},"lineMove":{"checked":"2026-12-26T17:01:37+00:00","ml":{"away":[-125.0,-462.0],"home":[105.0,359.0]},"spread":[1.5,9.5],"total":[52.5,54.5]},"liveLine":{"at":"2026-12-26T17:01:37+00:00","awayMoneyline":-462,"awaySpread":-9.5,"awaySpreadOdds":-107,"homeMoneyline":359,"homeSpread":9.5,"homeSpreadOdds":-112,"overOdds":-106,"total":54.5,"underOdds":-113},"nflStatsCheck":"Rule 1: Backing Indianapolis Colts: a 7-point home underdog (7+) -- home dogs this big covered 62.7% ATS in 2021-2025 but only 79-78 in 2010-2019 (on trial).","nflStatsFavors":"Indianapolis Colts","nflStatsRules":[{"backtest":"55.4% ATS, 148-119 (2010-2025 without 2020); 2010-19 79-78, 2021-25 69-41 -- failed the seasons before it was found in the 2026-12-06 audit (on trial)","detail":"Backing Indianapolis Colts: a 7-point home underdog (7+) -- home dogs this big covered 62.7% ATS in 2021-2025 but only 79-78 in 2010-2019 (on trial).","name":"Back a home underdog of 7+ points (fade a road favorite of 7+) (on trial)","rule":1}],"offGap":83.9,"pick":"Cincinnati Bengals","pickCover":null,"pickReturn":null,"pickSpreadReturn":null,"skipped":false,"starterOut":{"away":[{"avg":[14,11.8,47.7,4.5,24.9],"gainers":[{"player":"Samaje Perine","pos":"RB","with":[14,6.3,22.8,1.4,13.1],"without":null},{"player":"Tahj Brooks","pos":"RB","with":[4,3.2,9.8,0.0,0.0],"without":null}],"lastGame":true,"missed":0,"out":false,"player":"Chase Brown","pos":"RB","status":"Questionable"}],"checked":"2026-12-26T12:33:39+00:00","home":[],"line":{"now":9.5,"open":1.5}},"statLines":["PD/g -0.12 vs -0.88","Yds/play 5.9 vs 4.6 · 83.9-pt gap","QB rating 107.3 vs 81.8 (Burrow vs Richardson)"],"storylines":[{"against":true,"fact":"Week 16: Indianapolis Colts (4-10) hosts Cincinnati Bengals (9-5).","key":"spoiler","leanPct":52.9,"leans":"Cincinnati Bengals","live":"4-0","name":"Playing spoiler at home","pct":47.1,"record":"40-45","says":"back","team":"Indianapolis Colts","unit":"ATS","weight":1}],"thirdConfidence":"pass","thirdCorrect":null,"thirdCover":null,"thirdPick":null,"thirdProjectedMargin":-8,"thirdReasoning":"Research pointed firmly toward Cincinnati winning (Burrow's 4,016-yard season, the Colts' CB room gutted by the Gardner/Walley losses, Indianapolis dead-last in yards per play, and Bengals carrying real playoff-seeding motivation vs an eliminated Colts team), but the projected final margin (Bengals by roughly 8) sits right on top of the -7 spread rather than clearly clearing it, and Cincinnati's own defense was gashed for 45 points last week, raising backdoor-cover risk for Indianapolis. Passing rather than forcing a side on a number this close.","thirdResearch":["Bengals are 9-5 and hold a half-game AFC North lead after the Steelers/Ravens Week 15 tie — real incentive to close the season strong (SI Betting, Dec 26 2026) — favors Cincinnati","Colts (4-10) have no realistic playoff path and just waived veteran DT Jerry Tillery on Dec 24, a sign of a team playing out the string (Colts.com, Dec 24 2026) — favors Cincinnati","[angle] Colts QB situation in flux: Daniel Jones (11 starts, 3-8) was waived Nov 20 after a 26-3 loss, and Anthony Richardson is still finding his footing (3 starts: a loss, a shutout win, another loss) (Yardbarker, Nov 21 2026; CBS Sports, Dec 24 2026) — favors Cincinnati, with some risk given Richardson's ceiling","[angle] Colts CB room is gutted: Sauce Gardner has been out for months, and Justin Walley — who'd taken the starting job in camp — was ruled out Dec 24 with a concussion by HC Shane Steichen (Colts.com, Dec 24 2026) — favors Cincinnati, especially vs Ja'Marr Chase","[angle] Richardson's lone marquee performance this season — a 27-0 road shutout of the Eagles on Dec 13, Philadelphia's first shutout loss in 9 years — was legitimately earned, not a rested-starters game, showing a real ceiling amid inconsistency (TSN/CBS Sports, Dec 13 2026) — tempers a pure fade of Indianapolis","Bengals are coming off a 45-20 blowout loss at Carolina (Dec 20) in which Bryce Young threw 4 TDs and Carolina clinched the NFC South — Cincinnati's defense was gashed (Live5News, Dec 21 2026) — favors Indianapolis/the points","Zac Taylor confirmed Joe Burrow will be 'limited' in practice heading into this game, a normal veteran rest/maintenance plan rather than a new injury (Fox19, Dec 22 2026) — neutral-to-slight caution, no clear edge","[spread] Bengals are 3-0 ATS in the last three meetings with the Colts, and 4-3 ATS over their last 7 games (SI Betting, Dec 26 2026) — favors Cincinnati against the spread","[spread] Colts are just 2-3 ATS in their last 5 games (SI Betting, Dec 26 2026) — favors Cincinnati against the spread","[spread] Line movement from an opening near Bengals -1.5 out to -7/-8.5 by kickoff is a significant shift, consistent with the market absorbing the Richardson/Jones switch and CB injuries rather than sharp money on the dog — favors Cincinnati covering, but also means much of the Colts' weakness is already priced in, raising backdoor-cover risk for a large favorite","Colts rank dead-last in the NFL in net yards per play this season (SI Betting; TeamRankings) — favors Cincinnati on the field, though large road favorites against bad teams are a classic backdoor-cover risk via garbage-time points","Over/under trend: the over has hit in 4 of the last 4 meetings between these teams, and Bengals games have gone over in 6 of their last 10 — context for margin variance, no clean side"],"thirdReturn":null,"thirdSpreadReturn":null,"time":"4:30 PM ET"},
-    {"altBlowoutCheck":"Neither team's last game was a win (Vikings lost 24-27 to Detroit; Commanders lost 21-22 to Atlanta) — blowout-win precondition not met for either team; check does not apply.","altBlowoutFavors":null,"altCategoryTally":"2-0","altConfidence":"pass","altCorrect":null,"altCover":null,"altPick":null,"altReasons":["Scoring margin: neutral — Minnesota's +2.11 blended PD/g was built mostly under Kyler Murray/Carson Wentz (Cousins has started only 6 of Minnesota's 14 games this season after a Nov 10 trade), so it's not a reliable signal for tonight's starter; Washington's own -3.51 PD/g isn't independently strong enough to carry the category alone","Rest: neutral — both teams on an identical 6-day turnaround from Sunday Dec 20 games","Travel: neutral — single time-zone shift (ET to CT), no documented special travel plan for either team","Injuries/Lineup: neutral — both teams have a multi-starter cluster. Commanders: WR1 Terry McLaurin and LT Laremy Tunsil on injured reserve (also S Quan Martin, DE Charles Omenihu and WR Treylon Burks out, LB Frankie Luvu questionable). Vikings: top pass rusher Andrew Van Ginkel (10 sacks) and starting LG Donovan Jackson on injured reserve (also LB Kyle Van Noy out, CB James Pierre questionable)","Form: neutral — both teams' last games were narrow one-score losses (Vikings 24-27 vs Detroit, Commanders 21-22 vs Atlanta) with no clear recent quality gap, and no QB-change discount applies since both teams' last 3 starters match tonight's starters","Motivation/Spot: favors Vikings — Minnesota can clinch an NFC playoff berth with a win, while Washington is mathematically all-but-eliminated (4-7% division odds) under a head coach reportedly coaching for his job","Weather/Venue: neutral — U.S. Bank Stadium is a dome, no weather impact","Market: favors Vikings — DraftKings opened Vikings -2.5 (-142) and is now -7 (-346)","Matchup splits: neutral — no specific, independently verified unit-vs-unit mismatch found beyond the injury items already counted"],"altReturn":null,"altSpreadReturn":null,"altTrendCheck":"Vikings prior game (Wk15 vs Detroit, L 24-27, CBS): 278 total yds, 202 pass yds on 35/44 (YPA 4.59), 18 rush att/76 yds — no pattern matched. Commanders prior game (Wk15 vs Atlanta, L 21-22, CBS): 277 total yds, 197 pass yds on 16/24 (YPA 8.21), 23 rush att/80 yds — no pattern matched (YPA clears 7.5 but YPP 5.89 exceeds the 5.15 ceiling for Pattern B).","altTrendFavors":null,"auditNote":"Second Opinion Vikings lean is now a pass: Minnesota also has a multi-starter injury cluster (Van Ginkel and LG Donovan Jackson on IR), so Injuries is neutral and the tally drops from 4-0 to 2-0.","away":"Washington Commanders","awayMoneyline":265,"awayPDpg":-3.51,"awayQB":"Jayden Daniels","awayQBRating":92.2,"awayScore":null,"awaySpread":7,"awaySpreadOdds":-112,"awayYPP":5.4,"confidence":"skip","correct":null,"gameTotal":42.5,"gameTotalOverOdds":-117,"gameTotalUnderOdds":-103,"home":"Minnesota Vikings","homeMoneyline":-328,"homePDpg":2.11,"homeQB":"Kirk Cousins","homeQBRating":92.2,"homeScore":null,"homeSpread":-7,"homeSpreadOdds":-105,"homeYPP":4.9,"injuries":{"away":{"3127273":"questionable","3929865":"out","4360378":"out","4567156":"out","5081335":"injured reserve"},"home":{"16772":"out","3133487":"injured reserve","3921690":"injured reserve","4259252":"questionable","4708049":"injured reserve"}},"lineMove":{"checked":"2026-12-26T17:01:37+00:00","ml":{"away":[120.0,278.0],"home":[-142.0,-346.0]},"spread":[-2.5,-7.0],"total":[46.5,42.5]},"liveLine":{"at":"2026-12-26T17:01:37+00:00","awayMoneyline":278,"awaySpread":7,"awaySpreadOdds":-105,"homeMoneyline":-346,"homeSpread":-7,"homeSpreadOdds":-114,"overOdds":-117,"total":42.5,"underOdds":-103},"offGap":35.5,"pick":null,"pickCover":null,"pickReturn":null,"pickSpreadReturn":null,"skipReason":"qb-close","skipped":true,"statLines":["PD/g -3.51 vs +2.11","Yds/play 5.4 vs 4.9 · 35.5-pt gap","QB rating 92.2 vs 92.2 (Daniels vs Cousins)"],"storylines":[{"against":true,"fact":"Minnesota Vikings QB Kirk Cousins made 57 regular-season starts for Washington Commanders.","key":"qb_former","leanPct":55.2,"leans":"Washington Commanders","live":"2-3","name":"QB vs his old team","pct":44.8,"record":"43-53","says":"back","team":"Minnesota Vikings","unit":"ATS","weight":1},{"against":false,"fact":"Minnesota Vikings was tied after three quarters against Detroit Lions last game and lost 24-27.","key":"heartbreak","leanPct":57.7,"leans":"Washington Commanders","live":"5-6","name":"Heartbreak hangover","pct":57.7,"record":"128-94","says":"fade","team":"Minnesota Vikings","unit":"ATS","weight":1}],"thirdConfidence":"lean","thirdCorrect":null,"thirdCover":null,"thirdPick":"Minnesota Vikings","thirdProjectedMargin":-9.5,"thirdReasoning":"The decisive factors were Washington's loss of WR1 Terry McLaurin and LT Laremy Tunsil — a genuine multi-starter injury cluster — stacked against a team that's mathematically all-but-eliminated and playing for a coach reportedly on the hot seat, while Minnesota controls its own playoff destiny and the market keeps tightening toward the Vikings. The most notable find was the head-to-head split: Minnesota is 6-3-1 ATS over the last 10 meetings with Washington specifically, clearly stronger than its 4-6 ATS mark overall. What keeps this from 'strong' is that both teams' most recent games were near-identical narrow losses (278 vs 277 total yards), showing Washington can still move the ball even shorthanded.","thirdResearch":["Minnesota controls its own destiny — a win clinches a playoff berth as the NFC's No. 6 seed (Vikings.com, Dec 26 2026) — favors Vikings","[angle] Washington is already essentially eliminated — two games back in the NFC East with 3 to play, only a 4-7% model chance at the division (Axios, Dec 21 2026) — favors Vikings on motivation","[angle] Commanders HC Dan Quinn is widely reported to be coaching for his job, with insiders saying it's 'hard to envision him surviving consecutive losing seasons' (Axios, Dec 21 2026) — favors Vikings","[angle] Kirk Cousins, acquired from the Raiders at the Nov 10 trade deadline, faces his former team for the first time since his 2023 Vikings exit, and has quarterbacked Minnesota to a 4-2 record since taking over in Week 10 (CBS Sports/NFL.com) — favors Vikings","Washington is without WR1 Terry McLaurin (season-ending IR) and starting LT Laremy Tunsil (IR) — a genuine multi-starter cluster at premium positions (TSN/Commanders.com) — favors Vikings","Washington's Stefon Diggs (knee/foot) was limited in practice both days of Week 16 prep (Commanders.com, Dec 22 2026), another explosive-play threat compromised — favors Vikings","Minnesota's own injuries (Van Ginkel, two TEs) are single-position losses, not a cluster, leaving the roster comparatively healthier than Washington's (SI Betting, Dec 21 2026) — favors Vikings","[spread] Minnesota is 6-3-1 against the spread in the last 10 meetings between these two franchises, notably stronger than its 4-6 ATS mark over its last 10 games overall (SI Betting, Dec 21 2026) — favors Vikings in this specific matchup","[spread] The market has moved toward Minnesota since the line opened — moneyline tightened from -285 (Dec 21, BetMGM) to -328 by Dec 26 (Fox Sports) while the spread held near -7 — favors Vikings","[spread] Washington is just 2-4 against the spread in its last six games (SI Betting, Dec 21 2026) — favors Vikings","Both teams' most recent games were close losses with nearly identical yardage — Minnesota fell 27-24 to Detroit (278 total yards), Washington fell 22-21 to Atlanta (277 total yards) — suggests no big form gap entering tonight, tempers a lopsided projection","[spread] Conflicting total trends: the Under has hit in 7 of Minnesota's last 10 games overall, but the Over is 6-4 in the last 10 meetings specifically between these two teams — shapes expected game script without directly informing the ATS pick","Jayden Daniels enters banged up (left elbow/right finger, on top of an ankle injury five weeks ago) in a season where he hasn't matched his rookie-year level — a modest downgrade on Washington's best offensive weapon — favors Vikings","[angle] Washington is a prime-time road underdog in a dome where a motivated, playoff-chasing home team hosts a national broadcast while Washington's season is over in all but mathematical terms — a classic low-engagement road-dog spot — favors Vikings"],"thirdReturn":null,"thirdSpreadReturn":null,"time":"8:00 PM ET"}
+    {
+      "altBlowoutCheck": "Neither team's last game was a win (Bengals lost 20-45 @ Carolina; Colts lost 14-20 @ Tennessee) \u2014 blowout-win precondition not met for either team; check does not apply.",
+      "altBlowoutFavors": null,
+      "altCategoryTally": "5-0",
+      "altConfidence": "strong",
+      "altCorrect": null,
+      "altCover": null,
+      "altPick": "Cincinnati Bengals",
+      "altReasons": [
+        "Scoring margin: neutral \u2014 the Colts' number (-0.88) was built mostly under released QB Daniel Jones (11 of 14 starts), not tonight's starter Anthony Richardson, and the Bengals' own -0.12 isn't independently strong enough to carry the category alone",
+        "Rest: neutral \u2014 both teams on a normal week's rest",
+        "Travel: neutral \u2014 short in-conference road trip (~110 miles), no material angle",
+        "Injuries/Lineup (weighted x2 \u2014 multi-starter cluster): favors Bengals \u2014 Colts CB1 Sauce Gardner (neck, injured reserve since Dec 16) and WR1 Alec Pierce (heel, injured reserve) are out, plus nickel CB Justin Walley (concussion, ruled out Dec 24). Bengals RB Chase Brown (ankle), DT Jonathan Allen (personal) and WR Colbie Young (ribs) are questionable",
+        "Form: neutral \u2014 Colts' last 3 games (1-2) were all started by Richardson so no QB-change discount applies, but that record isn't a clear signal either way, and Bengals' full last-3 record wasn't independently verified beyond a 45-20 loss at Carolina",
+        "Motivation/Spot: favors Bengals \u2014 Cincinnati (9-5) holds a half-game AFC North lead with playoff seeding on the line; Indianapolis (4-10) is eliminated and waived veteran DT Jerry Tillery on Dec 24, a step toward evaluating younger players",
+        "Weather/Venue: neutral \u2014 Lucas Oil Stadium roof expected closed, no weather impact",
+        "Market: favors Bengals \u2014 DraftKings opened Bengals -1.5 and is now -9.5",
+        "Matchup splits: favors Bengals \u2014 a Colts secondary without Gardner and Walley faces Ja'Marr Chase and a 4,016-yard, 32-TD Burrow attack"
+      ],
+      "altReturn": null,
+      "altSpreadReturn": null,
+      "altTrendCheck": "Bengals prior game (Wk15 @ Carolina, L 20-45, CBS): 369 total yds, 263 pass yds on 23/40 (YPA 6.58), 21 rush att/106 yds \u2014 no pattern matched. Colts prior game (Wk15 @ Tennessee, L 14-20, CBS): 256 total yds, 135 pass yds on 18/32 (YPA 4.22), 24 rush att/121 yds \u2014 no pattern matched.",
+      "altTrendFavors": null,
+      "auditNote": "Spread corrected from CIN -7 to DraftKings' CIN -9.5 (it didn't match the -450 moneyline); Scoring margin is neutral under the QB-change rule, so the tally is 5-0, still strong Bengals.",
+      "away": "Cincinnati Bengals",
+      "awayMoneyline": -450,
+      "awayPDpg": -0.12,
+      "awayQB": "Joe Burrow",
+      "awayQBRating": 107.3,
+      "awayScore": null,
+      "awaySpread": -9.5,
+      "awaySpreadOdds": -107,
+      "awayYPP": 5.9,
+      "confidence": "toss-up",
+      "correct": null,
+      "gameTotal": 53.5,
+      "gameTotalOverOdds": -121,
+      "gameTotalUnderOdds": 101,
+      "home": "Indianapolis Colts",
+      "homeMoneyline": 351,
+      "homePDpg": -0.88,
+      "homeQB": "Anthony Richardson",
+      "homeQBRating": 81.8,
+      "homeScore": null,
+      "homeSpread": 9.5,
+      "homeSpreadOdds": -112,
+      "homeYPP": 4.6,
+      "injuries": {
+        "away": {
+          "3051746": "questionable",
+          "3054840": "questionable",
+          "4362238": "questionable",
+          "4401811": "injured reserve",
+          "5092508": "questionable"
+        },
+        "home": {
+          "4058825": "injured reserve",
+          "4360078": "injured reserve",
+          "4362523": "injured reserve",
+          "4682909": "out",
+          "4870598": "injured reserve"
+        }
+      },
+      "lineMove": {
+        "spread": [
+          1.5,
+          9.5
+        ],
+        "total": [
+          52.5,
+          53.5
+        ],
+        "ml": {
+          "home": [
+            105.0,
+            362.0
+          ],
+          "away": [
+            -125.0,
+            -468.0
+          ]
+        },
+        "checked": "2026-12-26T17:57:56+00:00"
+      },
+      "liveLine": {
+        "awaySpread": -9.5,
+        "homeSpread": 9.5,
+        "awaySpreadOdds": -111,
+        "homeSpreadOdds": -108,
+        "awayMoneyline": -468,
+        "homeMoneyline": 362,
+        "total": 53.5,
+        "overOdds": -121,
+        "underOdds": 101,
+        "at": "2026-12-26T17:57:56+00:00"
+      },
+      "nflStatsCheck": "Rule 1: Backing Indianapolis Colts: a 9.5-point home underdog (7+) -- home dogs this big covered 62.7% ATS in 2021-2025 but only 79-78 in 2010-2019 (on trial).",
+      "nflStatsFavors": "Indianapolis Colts",
+      "nflStatsRules": [
+        {
+          "rule": 1,
+          "name": "Back a home underdog of 7+ points (fade a road favorite of 7+) (on trial)",
+          "backtest": "55.4% ATS, 148-119 (2010-2025 without 2020); 2010-19 79-78, 2021-25 69-41 -- failed the seasons before it was found in the 2026-12-06 audit (on trial)",
+          "detail": "Backing Indianapolis Colts: a 9.5-point home underdog (7+) -- home dogs this big covered 62.7% ATS in 2021-2025 but only 79-78 in 2010-2019 (on trial)."
+        }
+      ],
+      "offGap": 83.9,
+      "pick": "Cincinnati Bengals",
+      "pickCover": null,
+      "pickReturn": null,
+      "pickSpreadReturn": null,
+      "skipped": false,
+      "starterOut": {
+        "away": [
+          {
+            "avg": [
+              14,
+              11.8,
+              47.7,
+              4.5,
+              24.9
+            ],
+            "gainers": [
+              {
+                "player": "Samaje Perine",
+                "pos": "RB",
+                "with": [
+                  14,
+                  6.3,
+                  22.8,
+                  1.4,
+                  13.1
+                ],
+                "without": null
+              },
+              {
+                "player": "Tahj Brooks",
+                "pos": "RB",
+                "with": [
+                  4,
+                  3.2,
+                  9.8,
+                  0.0,
+                  0.0
+                ],
+                "without": null
+              }
+            ],
+            "lastGame": true,
+            "missed": 0,
+            "out": false,
+            "player": "Chase Brown",
+            "pos": "RB",
+            "status": "Questionable"
+          }
+        ],
+        "checked": "2026-12-26T12:33:39+00:00",
+        "home": [],
+        "line": {
+          "now": 9.5,
+          "open": 1.5
+        }
+      },
+      "statLines": [
+        "PD/g -0.12 vs -0.88",
+        "Yds/play 5.9 vs 4.6 \u00b7 83.9-pt gap",
+        "QB rating 107.3 vs 81.8 (Burrow vs Richardson)"
+      ],
+      "storylines": [
+        {
+          "against": true,
+          "fact": "Week 16: Indianapolis Colts (4-10) hosts Cincinnati Bengals (9-5).",
+          "key": "spoiler",
+          "leanPct": 52.9,
+          "leans": "Cincinnati Bengals",
+          "live": "4-0",
+          "name": "Playing spoiler at home",
+          "pct": 47.1,
+          "record": "40-45",
+          "says": "back",
+          "team": "Indianapolis Colts",
+          "unit": "ATS",
+          "weight": 1
+        }
+      ],
+      "thirdConfidence": "pass",
+      "thirdCorrect": null,
+      "thirdCover": null,
+      "thirdPick": null,
+      "thirdProjectedMargin": -8,
+      "thirdReasoning": "Research pointed firmly toward Cincinnati winning (Burrow's 4,016-yard season, the Colts' CB room gutted by the Gardner/Walley losses, Indianapolis dead-last in yards per play, and Bengals carrying real playoff-seeding motivation vs an eliminated Colts team), but the projected final margin (Bengals by roughly 8) sits right on top of the -7 spread rather than clearly clearing it, and Cincinnati's own defense was gashed for 45 points last week, raising backdoor-cover risk for Indianapolis. Passing rather than forcing a side on a number this close.",
+      "thirdResearch": [
+        "Bengals are 9-5 and hold a half-game AFC North lead after the Steelers/Ravens Week 15 tie \u2014 real incentive to close the season strong (SI Betting, Dec 26 2026) \u2014 favors Cincinnati",
+        "Colts (4-10) have no realistic playoff path and just waived veteran DT Jerry Tillery on Dec 24, a sign of a team playing out the string (Colts.com, Dec 24 2026) \u2014 favors Cincinnati",
+        "[angle] Colts QB situation in flux: Daniel Jones (11 starts, 3-8) was waived Nov 20 after a 26-3 loss, and Anthony Richardson is still finding his footing (3 starts: a loss, a shutout win, another loss) (Yardbarker, Nov 21 2026; CBS Sports, Dec 24 2026) \u2014 favors Cincinnati, with some risk given Richardson's ceiling",
+        "[angle] Colts CB room is gutted: Sauce Gardner has been out for months, and Justin Walley \u2014 who'd taken the starting job in camp \u2014 was ruled out Dec 24 with a concussion by HC Shane Steichen (Colts.com, Dec 24 2026) \u2014 favors Cincinnati, especially vs Ja'Marr Chase",
+        "[angle] Richardson's lone marquee performance this season \u2014 a 27-0 road shutout of the Eagles on Dec 13, Philadelphia's first shutout loss in 9 years \u2014 was legitimately earned, not a rested-starters game, showing a real ceiling amid inconsistency (TSN/CBS Sports, Dec 13 2026) \u2014 tempers a pure fade of Indianapolis",
+        "Bengals are coming off a 45-20 blowout loss at Carolina (Dec 20) in which Bryce Young threw 4 TDs and Carolina clinched the NFC South \u2014 Cincinnati's defense was gashed (Live5News, Dec 21 2026) \u2014 favors Indianapolis/the points",
+        "Zac Taylor confirmed Joe Burrow will be 'limited' in practice heading into this game, a normal veteran rest/maintenance plan rather than a new injury (Fox19, Dec 22 2026) \u2014 neutral-to-slight caution, no clear edge",
+        "[spread] Bengals are 3-0 ATS in the last three meetings with the Colts, and 4-3 ATS over their last 7 games (SI Betting, Dec 26 2026) \u2014 favors Cincinnati against the spread",
+        "[spread] Colts are just 2-3 ATS in their last 5 games (SI Betting, Dec 26 2026) \u2014 favors Cincinnati against the spread",
+        "[spread] Line movement from an opening near Bengals -1.5 out to -7/-8.5 by kickoff is a significant shift, consistent with the market absorbing the Richardson/Jones switch and CB injuries rather than sharp money on the dog \u2014 favors Cincinnati covering, but also means much of the Colts' weakness is already priced in, raising backdoor-cover risk for a large favorite",
+        "Colts rank dead-last in the NFL in net yards per play this season (SI Betting; TeamRankings) \u2014 favors Cincinnati on the field, though large road favorites against bad teams are a classic backdoor-cover risk via garbage-time points",
+        "Over/under trend: the over has hit in 4 of the last 4 meetings between these teams, and Bengals games have gone over in 6 of their last 10 \u2014 context for margin variance, no clean side"
+      ],
+      "thirdReturn": null,
+      "thirdSpreadReturn": null,
+      "time": "4:30 PM ET"
+    },
+    {
+      "altBlowoutCheck": "Neither team's last game was a win (Vikings lost 24-27 to Detroit; Commanders lost 21-22 to Atlanta) \u2014 blowout-win precondition not met for either team; check does not apply.",
+      "altBlowoutFavors": null,
+      "altCategoryTally": "2-0",
+      "altConfidence": "pass",
+      "altCorrect": null,
+      "altCover": null,
+      "altPick": null,
+      "altReasons": [
+        "Scoring margin: neutral \u2014 Minnesota's +2.11 blended PD/g was built mostly under Kyler Murray/Carson Wentz (Cousins has started only 6 of Minnesota's 14 games this season after a Nov 10 trade), so it's not a reliable signal for tonight's starter; Washington's own -3.51 PD/g isn't independently strong enough to carry the category alone",
+        "Rest: neutral \u2014 both teams on an identical 6-day turnaround from Sunday Dec 20 games",
+        "Travel: neutral \u2014 single time-zone shift (ET to CT), no documented special travel plan for either team",
+        "Injuries/Lineup: neutral \u2014 both teams have a multi-starter cluster. Commanders: WR1 Terry McLaurin and LT Laremy Tunsil on injured reserve (also S Quan Martin, DE Charles Omenihu and WR Treylon Burks out, LB Frankie Luvu questionable). Vikings: top pass rusher Andrew Van Ginkel (10 sacks) and starting LG Donovan Jackson on injured reserve (also LB Kyle Van Noy out, CB James Pierre questionable)",
+        "Form: neutral \u2014 both teams' last games were narrow one-score losses (Vikings 24-27 vs Detroit, Commanders 21-22 vs Atlanta) with no clear recent quality gap, and no QB-change discount applies since both teams' last 3 starters match tonight's starters",
+        "Motivation/Spot: favors Vikings \u2014 Minnesota can clinch an NFC playoff berth with a win, while Washington is mathematically all-but-eliminated (4-7% division odds) under a head coach reportedly coaching for his job",
+        "Weather/Venue: neutral \u2014 U.S. Bank Stadium is a dome, no weather impact",
+        "Market: favors Vikings \u2014 DraftKings opened Vikings -2.5 (-142) and is now -7 (-346)",
+        "Matchup splits: neutral \u2014 no specific, independently verified unit-vs-unit mismatch found beyond the injury items already counted"
+      ],
+      "altReturn": null,
+      "altSpreadReturn": null,
+      "altTrendCheck": "Vikings prior game (Wk15 vs Detroit, L 24-27, CBS): 278 total yds, 202 pass yds on 35/44 (YPA 4.59), 18 rush att/76 yds \u2014 no pattern matched. Commanders prior game (Wk15 vs Atlanta, L 21-22, CBS): 277 total yds, 197 pass yds on 16/24 (YPA 8.21), 23 rush att/80 yds \u2014 no pattern matched (YPA clears 7.5 but YPP 5.89 exceeds the 5.15 ceiling for Pattern B).",
+      "altTrendFavors": null,
+      "auditNote": "Second Opinion Vikings lean is now a pass: Minnesota also has a multi-starter injury cluster (Van Ginkel and LG Donovan Jackson on IR), so Injuries is neutral and the tally drops from 4-0 to 2-0.",
+      "away": "Washington Commanders",
+      "awayMoneyline": 265,
+      "awayPDpg": -3.51,
+      "awayQB": "Jayden Daniels",
+      "awayQBRating": 92.2,
+      "awayScore": null,
+      "awaySpread": 7,
+      "awaySpreadOdds": -112,
+      "awayYPP": 5.4,
+      "confidence": "skip",
+      "correct": null,
+      "gameTotal": 42.5,
+      "gameTotalOverOdds": -109,
+      "gameTotalUnderOdds": -110,
+      "home": "Minnesota Vikings",
+      "homeMoneyline": -328,
+      "homePDpg": 2.11,
+      "homeQB": "Kirk Cousins",
+      "homeQBRating": 92.2,
+      "homeScore": null,
+      "homeSpread": -7,
+      "homeSpreadOdds": -105,
+      "homeYPP": 4.9,
+      "injuries": {
+        "away": {
+          "3127273": "questionable",
+          "3929865": "out",
+          "4360378": "out",
+          "4567156": "out",
+          "5081335": "injured reserve"
+        },
+        "home": {
+          "16772": "out",
+          "3133487": "injured reserve",
+          "3921690": "injured reserve",
+          "4259252": "questionable",
+          "4708049": "injured reserve"
+        }
+      },
+      "lineMove": {
+        "spread": [
+          -2.5,
+          -7.0
+        ],
+        "total": [
+          46.5,
+          41.5
+        ],
+        "ml": {
+          "home": [
+            -142.0,
+            -344.0
+          ],
+          "away": [
+            120.0,
+            277.0
+          ]
+        },
+        "checked": "2026-12-26T17:57:56+00:00"
+      },
+      "liveLine": {
+        "awaySpread": 7,
+        "homeSpread": -7,
+        "awaySpreadOdds": -105,
+        "homeSpreadOdds": -115,
+        "awayMoneyline": 277,
+        "homeMoneyline": -344,
+        "total": 41.5,
+        "overOdds": -115,
+        "underOdds": -104,
+        "at": "2026-12-26T17:57:56+00:00"
+      },
+      "offGap": 35.5,
+      "pick": null,
+      "pickCover": null,
+      "pickReturn": null,
+      "pickSpreadReturn": null,
+      "skipReason": "qb-close",
+      "skipped": true,
+      "statLines": [
+        "PD/g -3.51 vs +2.11",
+        "Yds/play 5.4 vs 4.9 \u00b7 35.5-pt gap",
+        "QB rating 92.2 vs 92.2 (Daniels vs Cousins)"
+      ],
+      "storylines": [
+        {
+          "against": true,
+          "fact": "Minnesota Vikings QB Kirk Cousins made 57 regular-season starts for Washington Commanders.",
+          "key": "qb_former",
+          "leanPct": 55.2,
+          "leans": "Washington Commanders",
+          "live": "2-3",
+          "name": "QB vs his old team",
+          "pct": 44.8,
+          "record": "43-53",
+          "says": "back",
+          "team": "Minnesota Vikings",
+          "unit": "ATS",
+          "weight": 1
+        },
+        {
+          "against": false,
+          "fact": "Minnesota Vikings was tied after three quarters against Detroit Lions last game and lost 24-27.",
+          "key": "heartbreak",
+          "leanPct": 57.7,
+          "leans": "Washington Commanders",
+          "live": "5-6",
+          "name": "Heartbreak hangover",
+          "pct": 57.7,
+          "record": "128-94",
+          "says": "fade",
+          "team": "Minnesota Vikings",
+          "unit": "ATS",
+          "weight": 1
+        }
+      ],
+      "thirdConfidence": "lean",
+      "thirdCorrect": null,
+      "thirdCover": null,
+      "thirdPick": "Minnesota Vikings",
+      "thirdProjectedMargin": -9.5,
+      "thirdReasoning": "The decisive factors were Washington's loss of WR1 Terry McLaurin and LT Laremy Tunsil \u2014 a genuine multi-starter injury cluster \u2014 stacked against a team that's mathematically all-but-eliminated and playing for a coach reportedly on the hot seat, while Minnesota controls its own playoff destiny and the market keeps tightening toward the Vikings. The most notable find was the head-to-head split: Minnesota is 6-3-1 ATS over the last 10 meetings with Washington specifically, clearly stronger than its 4-6 ATS mark overall. What keeps this from 'strong' is that both teams' most recent games were near-identical narrow losses (278 vs 277 total yards), showing Washington can still move the ball even shorthanded.",
+      "thirdResearch": [
+        "Minnesota controls its own destiny \u2014 a win clinches a playoff berth as the NFC's No. 6 seed (Vikings.com, Dec 26 2026) \u2014 favors Vikings",
+        "[angle] Washington is already essentially eliminated \u2014 two games back in the NFC East with 3 to play, only a 4-7% model chance at the division (Axios, Dec 21 2026) \u2014 favors Vikings on motivation",
+        "[angle] Commanders HC Dan Quinn is widely reported to be coaching for his job, with insiders saying it's 'hard to envision him surviving consecutive losing seasons' (Axios, Dec 21 2026) \u2014 favors Vikings",
+        "[angle] Kirk Cousins, acquired from the Raiders at the Nov 10 trade deadline, faces his former team for the first time since his 2023 Vikings exit, and has quarterbacked Minnesota to a 4-2 record since taking over in Week 10 (CBS Sports/NFL.com) \u2014 favors Vikings",
+        "Washington is without WR1 Terry McLaurin (season-ending IR) and starting LT Laremy Tunsil (IR) \u2014 a genuine multi-starter cluster at premium positions (TSN/Commanders.com) \u2014 favors Vikings",
+        "Washington's Stefon Diggs (knee/foot) was limited in practice both days of Week 16 prep (Commanders.com, Dec 22 2026), another explosive-play threat compromised \u2014 favors Vikings",
+        "Minnesota's own injuries (Van Ginkel, two TEs) are single-position losses, not a cluster, leaving the roster comparatively healthier than Washington's (SI Betting, Dec 21 2026) \u2014 favors Vikings",
+        "[spread] Minnesota is 6-3-1 against the spread in the last 10 meetings between these two franchises, notably stronger than its 4-6 ATS mark over its last 10 games overall (SI Betting, Dec 21 2026) \u2014 favors Vikings in this specific matchup",
+        "[spread] The market has moved toward Minnesota since the line opened \u2014 moneyline tightened from -285 (Dec 21, BetMGM) to -328 by Dec 26 (Fox Sports) while the spread held near -7 \u2014 favors Vikings",
+        "[spread] Washington is just 2-4 against the spread in its last six games (SI Betting, Dec 21 2026) \u2014 favors Vikings",
+        "Both teams' most recent games were close losses with nearly identical yardage \u2014 Minnesota fell 27-24 to Detroit (278 total yards), Washington fell 22-21 to Atlanta (277 total yards) \u2014 suggests no big form gap entering tonight, tempers a lopsided projection",
+        "[spread] Conflicting total trends: the Under has hit in 7 of Minnesota's last 10 games overall, but the Over is 6-4 in the last 10 meetings specifically between these two teams \u2014 shapes expected game script without directly informing the ATS pick",
+        "Jayden Daniels enters banged up (left elbow/right finger, on top of an ankle injury five weeks ago) in a season where he hasn't matched his rookie-year level \u2014 a modest downgrade on Washington's best offensive weapon \u2014 favors Vikings",
+        "[angle] Washington is a prime-time road underdog in a dome where a motivated, playoff-chasing home team hosts a national broadcast while Washington's season is over in all but mathematical terms \u2014 a classic low-engagement road-dog spot \u2014 favors Vikings"
+      ],
+      "thirdReturn": null,
+      "thirdSpreadReturn": null,
+      "time": "8:00 PM ET"
+    }
   ]
 }
