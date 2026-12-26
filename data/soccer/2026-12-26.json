@@ -2,7 +2,7 @@
   "date": "2026-12-26",
   "weekday": "Saturday",
   "sport": "soccer",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-26T13:00:22Z",
   "auditChanges": [
     "Liverpool @ Hull City: Ledger Liverpool toss-up -> skip (keeper-veto), Alisson save% 74.6 vs Tzolakis 81.0; van Dijk and McBurnie out",
@@ -35,11 +35,6 @@
       "confidence": "skip",
       "correct": null,
       "drawMoneyline": 225,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ],
       "home": "Aston Villa",
       "homeDrawRate": 0.4375,
       "homeGDpg": 0.28,
@@ -86,16 +81,9 @@
       "confidence": "draw-lean",
       "correct": false,
       "drawMoneyline": 258,
-      "final": true,
       "gameTotal": 2.5,
       "gameTotalOverOdds": 105,
       "gameTotalUnderOdds": -130,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ],
       "home": "Everton",
       "homeDrawRate": 0.375,
       "homeGDpg": -0.2,
@@ -178,16 +166,9 @@
       "confidence": "solid",
       "correct": true,
       "drawMoneyline": 251,
-      "final": true,
       "gameTotal": 2.5,
       "gameTotalOverOdds": -125,
       "gameTotalUnderOdds": 100,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ],
       "home": "Fulham",
       "homeDrawRate": 0.4375,
       "homeGDpg": -0.3,
@@ -270,14 +251,9 @@
       "confidence": "skip",
       "correct": null,
       "drawMoneyline": 320,
-      "final": true,
       "gameTotal": 3.5,
       "gameTotalOverOdds": 135,
       "gameTotalUnderOdds": -165,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ],
       "home": "Ipswich Town",
       "homeDrawRate": 0.1875,
       "homeGDpg": -1.06,
@@ -362,16 +338,9 @@
       "confidence": "draw-lean",
       "correct": false,
       "drawMoneyline": 260,
-      "final": true,
       "gameTotal": 2.5,
       "gameTotalOverOdds": -130,
       "gameTotalUnderOdds": 105,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ],
       "home": "Tottenham Hotspur",
       "homeDrawRate": 0.3125,
       "homeGDpg": -0.12,
@@ -515,12 +484,7 @@
         "xG/g (net) -0.44 vs +0.54",
         "Keeper save% 81.0 vs 74.6 (Tzolakis vs Alisson) \u2014 veto triggered, favored side has the weaker keeper"
       ],
-      "time": "5:30 PM GMT",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "time": "5:30 PM GMT"
     },
     {
       "altCategoryTally": "Home 2 \u2013 Draw 0 \u2013 Away 4",
@@ -543,7 +507,7 @@
       "awayGK": "Gianluigi Donnarumma",
       "awayKeeperSavePct": 65,
       "awayMoneyline": -120,
-      "awayScore": null,
+      "awayScore": 2.0,
       "awayStriker": "Erling Haaland",
       "awayXGpg": 0.73,
       "competition": "English Premier League",
@@ -559,7 +523,7 @@
       "homeGK": "Luk\u00e1\u0161 Horn\u00ed\u010dek",
       "homeKeeperSavePct": 72,
       "homeMoneyline": 260,
-      "homeScore": null,
+      "homeScore": 1.0,
       "homeStriker": "Unconfirmed (lead striker Yoane Wissa suspended)",
       "homeXGpg": -0.29,
       "lineMove": {
@@ -612,5 +576,6 @@
       ],
       "time": "8:00 PM GMT"
     }
-  ]
+  ],
+  "scoredAt": "2026-12-26T22:00:40.854980+00:00"
 }
