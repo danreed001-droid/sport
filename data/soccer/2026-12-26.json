@@ -74,12 +74,12 @@
       "awayGK": "Robin Roefs",
       "awayKeeperSavePct": 62.1,
       "awayMoneyline": 332,
-      "awayScore": null,
+      "awayScore": 2.0,
       "awayStriker": "Unconfirmed (lead striker Brian Brobbey injured/out)",
       "awayXGpg": -0.24,
       "competition": "English Premier League",
       "confidence": "draw-lean",
-      "correct": null,
+      "correct": false,
       "drawMoneyline": 258,
       "home": "Everton",
       "homeDrawRate": 0.375,
@@ -87,11 +87,11 @@
       "homeGK": "Jordan Pickford",
       "homeKeeperSavePct": 66.2,
       "homeMoneyline": -102,
-      "homeScore": null,
+      "homeScore": 0.0,
       "homeStriker": "Thierno Barry",
       "homeXGpg": -0.34,
       "pick": "Draw",
-      "pickReturn": null,
+      "pickReturn": -100.0,
       "result": null,
       "skipped": false,
       "statLines": [
@@ -140,7 +140,14 @@
           ]
         },
         "checked": "2026-12-26T14:14:50+00:00"
-      }
+      },
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickReturn"
+      ]
     },
     {
       "altCategoryTally": "Home 2 \u2013 Draw 0 \u2013 Away 1",
@@ -159,12 +166,12 @@
       "awayGK": "Bart Verbruggen",
       "awayKeeperSavePct": 78.8,
       "awayMoneyline": -128,
-      "awayScore": null,
+      "awayScore": 4.0,
       "awayStriker": "Charalampos Kostoulas",
       "awayXGpg": 0.64,
       "competition": "English Premier League",
       "confidence": "solid",
-      "correct": null,
+      "correct": true,
       "drawMoneyline": 251,
       "home": "Fulham",
       "homeDrawRate": 0.4375,
@@ -172,11 +179,11 @@
       "homeGK": "Bernd Leno",
       "homeKeeperSavePct": 65.2,
       "homeMoneyline": 314,
-      "homeScore": null,
+      "homeScore": 0.0,
       "homeStriker": "Rodrigo Muniz",
       "homeXGpg": -0.29,
       "pick": "Brighton & Hove Albion",
-      "pickReturn": null,
+      "pickReturn": 78.12,
       "result": null,
       "skipped": false,
       "statLines": [
@@ -225,7 +232,14 @@
           ]
         },
         "checked": "2026-12-26T14:14:50+00:00"
-      }
+      },
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickReturn"
+      ]
     },
     {
       "altCategoryTally": "Home 2 \u2013 Draw 0 \u2013 Away 0",
@@ -244,7 +258,7 @@
       "awayGK": "H\u00e1kon Rafn Valdimarsson",
       "awayKeeperSavePct": null,
       "awayMoneyline": -152,
-      "awayScore": null,
+      "awayScore": 0.0,
       "awayStriker": "Igor Thiago",
       "awayXGpg": null,
       "competition": "English Premier League",
@@ -257,7 +271,7 @@
       "homeGK": "Christian Walton",
       "homeKeeperSavePct": null,
       "homeMoneyline": 375,
-      "homeScore": null,
+      "homeScore": 0.0,
       "homeStriker": "Emersonn",
       "homeXGpg": null,
       "pick": null,
@@ -311,7 +325,12 @@
           ]
         },
         "checked": "2026-12-26T14:14:50+00:00"
-      }
+      },
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "Home 0 \u2013 Draw 2 \u2013 Away 2",
@@ -331,12 +350,12 @@
       "awayGK": "\u0110or\u0111e Petrovi\u0107",
       "awayKeeperSavePct": 58.5,
       "awayMoneyline": 220,
-      "awayScore": null,
+      "awayScore": 0.0,
       "awayStriker": "Evanilson",
       "awayXGpg": 0.46,
       "competition": "English Premier League",
       "confidence": "draw-lean",
-      "correct": null,
+      "correct": false,
       "drawMoneyline": 260,
       "home": "Tottenham Hotspur",
       "homeDrawRate": 0.3125,
@@ -344,11 +363,11 @@
       "homeGK": "Anton\u00edn Kinsk\u00fd",
       "homeKeeperSavePct": 71.2,
       "homeMoneyline": 125,
-      "homeScore": null,
+      "homeScore": 1.0,
       "homeStriker": "Omar Marmoush",
       "homeXGpg": 0.21,
       "pick": "Draw",
-      "pickReturn": null,
+      "pickReturn": -100.0,
       "result": null,
       "skipped": false,
       "statLines": [
@@ -397,7 +416,14 @@
           ]
         },
         "checked": "2026-12-26T14:14:50+00:00"
-      }
+      },
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickReturn"
+      ]
     },
     {
       "altCategoryTally": "Home 2 \u2013 Draw 0 \u2013 Away 1",
@@ -443,25 +469,25 @@
       ],
       "time": "5:30 PM GMT",
       "gameTotal": 3.5,
-      "gameTotalOverOdds": 105,
-      "gameTotalUnderOdds": -130,
+      "gameTotalOverOdds": 125,
+      "gameTotalUnderOdds": -160,
       "liveLine": {
-        "awaySpread": -1.5,
-        "homeSpread": 1.5,
-        "awaySpreadOdds": 125,
-        "homeSpreadOdds": -170,
-        "awayMoneyline": -195,
-        "homeMoneyline": 475,
-        "drawMoneyline": 370,
+        "awaySpread": -0.5,
+        "homeSpread": 0.5,
+        "awaySpreadOdds": -170,
+        "homeSpreadOdds": 120,
+        "awayMoneyline": -155,
+        "homeMoneyline": 390,
+        "drawMoneyline": 320,
         "total": 3.5,
-        "overOdds": 105,
-        "underOdds": -130,
-        "at": "2026-12-26T16:05:54+00:00"
+        "overOdds": 125,
+        "underOdds": -160,
+        "at": "2026-12-26T17:01:36+00:00"
       },
       "lineMove": {
         "spread": [
           1.5,
-          1.5
+          0.5
         ],
         "total": [
           2.5,
@@ -470,18 +496,18 @@
         "ml": {
           "home": [
             475.0,
-            475.0
+            390.0
           ],
           "away": [
             -205.0,
-            -195.0
+            -155.0
           ],
           "draw": [
             350.0,
-            370.0
+            320.0
           ]
         },
-        "checked": "2026-12-26T16:05:54+00:00"
+        "checked": "2026-12-26T17:01:36+00:00"
       }
     },
     {
@@ -536,15 +562,15 @@
       "liveLine": {
         "awaySpread": -0.5,
         "homeSpread": 0.5,
-        "awaySpreadOdds": -110,
-        "homeSpreadOdds": -130,
-        "awayMoneyline": 105,
-        "homeMoneyline": 240,
+        "awaySpreadOdds": -115,
+        "homeSpreadOdds": -125,
+        "awayMoneyline": -105,
+        "homeMoneyline": 255,
         "drawMoneyline": 285,
         "total": 3.5,
         "overOdds": 130,
         "underOdds": -160,
-        "at": "2026-12-26T14:14:50+00:00"
+        "at": "2026-12-26T17:01:36+00:00"
       },
       "lineMove": {
         "spread": [
@@ -558,18 +584,18 @@
         "ml": {
           "home": [
             280.0,
-            240.0
+            255.0
           ],
           "away": [
             -125.0,
-            105.0
+            -105.0
           ],
           "draw": [
             300.0,
             285.0
           ]
         },
-        "checked": "2026-12-26T14:14:50+00:00"
+        "checked": "2026-12-26T17:01:36+00:00"
       }
     }
   ]
