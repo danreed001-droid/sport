@@ -448,7 +448,7 @@
       "awayGK": "Alisson Becker",
       "awayKeeperSavePct": 74.6,
       "awayMoneyline": -213,
-      "awayScore": null,
+      "awayScore": 1.0,
       "awayStriker": "Alexander Isak",
       "awayXGpg": 0.54,
       "competition": "English Premier League",
@@ -464,7 +464,7 @@
       "homeGK": "Konstantinos Tzolakis",
       "homeKeeperSavePct": 81,
       "homeMoneyline": 550,
-      "homeScore": null,
+      "homeScore": 1.0,
       "homeStriker": "Mohamed Belloumi / Ilyas Ansah (lead striker Oli McBurnie injured/out)",
       "homeXGpg": -0.44,
       "lineMove": {
@@ -515,7 +515,12 @@
         "xG/g (net) -0.44 vs +0.54",
         "Keeper save% 81.0 vs 74.6 (Tzolakis vs Alisson) \u2014 veto triggered, favored side has the weaker keeper"
       ],
-      "time": "5:30 PM GMT"
+      "time": "5:30 PM GMT",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "Home 2 \u2013 Draw 0 \u2013 Away 4",
@@ -546,8 +551,8 @@
       "correct": null,
       "drawMoneyline": 275,
       "gameTotal": 2.5,
-      "gameTotalOverOdds": -160,
-      "gameTotalUnderOdds": 125,
+      "gameTotalOverOdds": -175,
+      "gameTotalUnderOdds": 140,
       "home": "Newcastle United",
       "homeDrawRate": 0.25,
       "homeGDpg": 0.1,
