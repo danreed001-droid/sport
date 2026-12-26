@@ -1361,7 +1361,17 @@
       },
       "gameTotal": 221.5,
       "gameTotalOverOdds": -115,
-      "gameTotalUnderOdds": -105
+      "gameTotalUnderOdds": -105,
+      "statsFavors": "New Orleans Pelicans",
+      "statsRules": [
+        {
+          "rule": 55,
+          "name": "Back a road team in its first road game after 3+ straight at home, 1,000+ miles away, after a loss, with at least a day off (on trial)",
+          "backtest": "66.0% ATS, 97-50 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 33-16; 2024-now 30-19",
+          "detail": "Backing New Orleans Pelicans: first road game after 5 straight at home, about 1,169 miles away, after losing 98-108 to Oklahoma City Thunder -- 66.0% ATS, 97-50 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 33-16; 2024-now 30-19."
+        }
+      ],
+      "statsCheck": "Rule 55: Backing New Orleans Pelicans: first road game after 5 straight at home, about 1,169 miles away, after losing 98-108 to Oklahoma City Thunder -- 66.0% ATS, 97-50 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 33-16; 2024-now 30-19."
     },
     {
       "espnId": "401910191",
@@ -1383,7 +1393,7 @@
         "homeMoneyline": -178,
         "awayMoneyline": 150
       },
-      "totalsLine": 216.5,
+      "totalsLine": 215.5,
       "totalsFavors": "Over",
       "totalsRules": [
         {
@@ -1716,10 +1726,10 @@
         "homeSpreadOdds": -104,
         "awayMoneyline": 150,
         "homeMoneyline": -178,
-        "total": 216.5,
-        "overOdds": -109,
-        "underOdds": -111,
-        "at": "2026-12-26T23:06:47+00:00"
+        "total": 215.5,
+        "overOdds": -113,
+        "underOdds": -107,
+        "at": "2026-12-26T23:22:13+00:00"
       },
       "lineMove": {
         "spread": [
@@ -1728,7 +1738,7 @@
         ],
         "total": [
           216.5,
-          216.5
+          215.5
         ],
         "ml": {
           "home": [
@@ -1745,11 +1755,11 @@
           "moneyHome": 72,
           "rlm": null
         },
-        "checked": "2026-12-26T23:06:47+00:00"
+        "checked": "2026-12-26T23:22:13+00:00"
       },
-      "gameTotal": 216.5,
-      "gameTotalOverOdds": -109,
-      "gameTotalUnderOdds": -111
+      "gameTotal": 215.5,
+      "gameTotalOverOdds": -113,
+      "gameTotalUnderOdds": -107
     },
     {
       "espnId": "401910192",
@@ -2121,11 +2131,11 @@
           "4701232": "out"
         },
         "home": {
-          "5106040": "day-to-day",
           "5148538": "out",
-          "4278594": "day-to-day",
+          "5106040": "day-to-day",
           "6442": "out",
-          "5105806": "out"
+          "5105806": "out",
+          "4683688": "out"
         }
       },
       "starterOut": {
