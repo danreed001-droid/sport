@@ -23,7 +23,7 @@
       "awayGK": "James Trafford",
       "awayKeeperSavePct": 87,
       "awayMoneyline": 200,
-      "awayScore": null,
+      "awayScore": 0.0,
       "awayStriker": "Dominic Calvert-Lewin",
       "awayXGpg": null,
       "competition": "English Premier League",
@@ -36,7 +36,7 @@
       "homeGK": "Emiliano Mart\u00ednez",
       "homeKeeperSavePct": null,
       "homeMoneyline": 120,
-      "homeScore": null,
+      "homeScore": 2.0,
       "homeStriker": "Nicolas Jackson",
       "homeXGpg": -0.34,
       "pick": null,
@@ -49,7 +49,12 @@
         "xG/g (net) -0.34 vs n/a (away xG-against not findable)",
         "Draw rate 43.8% vs 37.5%"
       ],
-      "time": "12:30 PM GMT"
+      "time": "12:30 PM GMT",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "Home 2 \u2013 Draw 1 \u2013 Away 1",
