@@ -502,11 +502,14 @@
         },
         "public": {
           "betsHome": 32,
-          "moneyHome": 74,
+          "moneyHome": 63,
           "rlm": null
         },
-        "checked": "2026-12-27T05:23:09+00:00"
-      }
+        "checked": "2026-12-27T06:18:21+00:00"
+      },
+      "gameTotal": 217.5,
+      "gameTotalOverOdds": -112,
+      "gameTotalUnderOdds": -108
     },
     {
       "espnId": "401910196",
@@ -795,11 +798,14 @@
         },
         "public": {
           "betsHome": 18,
-          "moneyHome": 17,
+          "moneyHome": 16,
           "rlm": null
         },
-        "checked": "2026-12-27T05:23:09+00:00"
-      }
+        "checked": "2026-12-27T06:18:21+00:00"
+      },
+      "gameTotal": 228.5,
+      "gameTotalOverOdds": -110,
+      "gameTotalUnderOdds": -110
     },
     {
       "espnId": "401910197",
@@ -1158,11 +1164,14 @@
         },
         "public": {
           "betsHome": 29,
-          "moneyHome": 58,
+          "moneyHome": 48,
           "rlm": null
         },
-        "checked": "2026-12-27T05:23:09+00:00"
-      }
+        "checked": "2026-12-27T06:18:21+00:00"
+      },
+      "gameTotal": 218.5,
+      "gameTotalOverOdds": -113,
+      "gameTotalUnderOdds": -107
     },
     {
       "espnId": "401910198",
@@ -1376,11 +1385,14 @@
         },
         "public": {
           "betsHome": 21,
-          "moneyHome": 29,
+          "moneyHome": 34,
           "rlm": "New York Knicks"
         },
-        "checked": "2026-12-27T05:23:09+00:00"
-      }
+        "checked": "2026-12-27T06:18:22+00:00"
+      },
+      "gameTotal": 213.5,
+      "gameTotalOverOdds": -105,
+      "gameTotalUnderOdds": -115
     },
     {
       "espnId": "401910199",
@@ -1438,8 +1450,8 @@
           "4432848": "out"
         },
         "home": {
-          "4397140": "out",
-          "5239561": "out",
+          "5239561": "day-to-day",
+          "4397140": "day-to-day",
           "4566434": "out",
           "4432573": "out",
           "4348700": "out"
@@ -1857,12 +1869,15 @@
           ]
         },
         "public": {
-          "betsHome": 66,
-          "moneyHome": 79,
+          "betsHome": 68,
+          "moneyHome": 77,
           "rlm": null
         },
-        "checked": "2026-12-27T05:23:09+00:00"
-      }
+        "checked": "2026-12-27T06:18:22+00:00"
+      },
+      "gameTotal": 220.5,
+      "gameTotalOverOdds": -112,
+      "gameTotalUnderOdds": -108
     },
     {
       "espnId": "401910200",
@@ -2190,12 +2205,15 @@
           ]
         },
         "public": {
-          "betsHome": 23,
-          "moneyHome": 23,
+          "betsHome": 24,
+          "moneyHome": 33,
           "rlm": null
         },
-        "checked": "2026-12-27T05:23:09+00:00"
-      }
+        "checked": "2026-12-27T06:18:22+00:00"
+      },
+      "gameTotal": 233.5,
+      "gameTotalOverOdds": -110,
+      "gameTotalUnderOdds": -110
     },
     {
       "espnId": "401910201",
@@ -2241,14 +2259,14 @@
           "4914336": "out"
         },
         "home": {
-          "3908845": "out",
+          "3908845": "day-to-day",
           "4432166": "out",
           "4433621": "out",
           "2990962": "out"
         }
       },
       "starterOut": {
-        "checked": "2026-12-27T05:23:08+00:00",
+        "checked": "2026-12-27T06:18:19+00:00",
         "line": {
           "open": -3.5,
           "now": -3.5
@@ -2335,63 +2353,6 @@
         ],
         "home": [
           {
-            "player": "John Collins",
-            "pos": "PF",
-            "status": "Out",
-            "out": true,
-            "lastGame": true,
-            "missed": 0,
-            "avg": [
-              31,
-              25.3,
-              12.2,
-              5.3,
-              1.0,
-              1.7
-            ],
-            "gainers": [
-              {
-                "player": "Duncan Robinson",
-                "pos": "SF",
-                "with": [
-                  24,
-                  29.9,
-                  15.4,
-                  2.0,
-                  2.4,
-                  3.3
-                ],
-                "without": null
-              },
-              {
-                "player": "Paul Reed",
-                "pos": "PF",
-                "with": [
-                  25,
-                  24.2,
-                  10.8,
-                  6.8,
-                  2.0,
-                  0.3
-                ],
-                "without": null
-              },
-              {
-                "player": "Ronald Holland II",
-                "pos": "SF",
-                "with": [
-                  28,
-                  16.7,
-                  7.0,
-                  3.6,
-                  1.6,
-                  0.6
-                ],
-                "without": null
-              }
-            ]
-          },
-          {
             "player": "Cade Cunningham",
             "pos": "PG",
             "status": "Out",
@@ -2468,6 +2429,63 @@
                 ]
               }
             ]
+          },
+          {
+            "player": "John Collins",
+            "pos": "PF",
+            "status": "Day-To-Day",
+            "out": false,
+            "lastGame": true,
+            "missed": 0,
+            "avg": [
+              31,
+              25.3,
+              12.2,
+              5.3,
+              1.0,
+              1.7
+            ],
+            "gainers": [
+              {
+                "player": "Duncan Robinson",
+                "pos": "SF",
+                "with": [
+                  24,
+                  29.9,
+                  15.4,
+                  2.0,
+                  2.4,
+                  3.3
+                ],
+                "without": null
+              },
+              {
+                "player": "Paul Reed",
+                "pos": "PF",
+                "with": [
+                  25,
+                  24.2,
+                  10.8,
+                  6.8,
+                  2.0,
+                  0.3
+                ],
+                "without": null
+              },
+              {
+                "player": "Ronald Holland II",
+                "pos": "SF",
+                "with": [
+                  28,
+                  16.7,
+                  7.0,
+                  3.6,
+                  1.6,
+                  0.6
+                ],
+                "without": null
+              }
+            ]
           }
         ]
       },
@@ -2504,11 +2522,14 @@
         },
         "public": {
           "betsHome": 48,
-          "moneyHome": 64,
+          "moneyHome": 58,
           "rlm": null
         },
-        "checked": "2026-12-27T05:23:09+00:00"
-      }
+        "checked": "2026-12-27T06:18:22+00:00"
+      },
+      "gameTotal": 217.5,
+      "gameTotalOverOdds": -110,
+      "gameTotalUnderOdds": -110
     },
     {
       "espnId": "401910202",
@@ -2956,12 +2977,15 @@
           ]
         },
         "public": {
-          "betsHome": 70,
-          "moneyHome": 81,
+          "betsHome": 69,
+          "moneyHome": 67,
           "rlm": null
         },
-        "checked": "2026-12-27T05:23:09+00:00"
-      }
+        "checked": "2026-12-27T06:18:22+00:00"
+      },
+      "gameTotal": 219.5,
+      "gameTotalOverOdds": -110,
+      "gameTotalUnderOdds": -110
     },
     {
       "espnId": "401910203",
@@ -2989,10 +3013,10 @@
           "rule": 50,
           "name": "Back the favorite when 60%+ of spread bets are on a 7+ point underdog but the line moved 1-4.5 pts toward the favorite (on trial)",
           "backtest": "61.8% ATS, 89-55 (Action Network consensus lines, openers and bet splits; 2024-25: 43-30, 2025-26: 46-24)",
-          "detail": "Fading Indiana Pacers: 71% of spread bets are on Indiana Pacers at +9.5, but the line has moved from +8.5 toward Denver Nuggets since it opened (Action Network consensus) -- 61.8% ATS, 89-55 (Action Network consensus lines, openers and bet splits; 2024-25: 43-30, 2025-26: 46-24)."
+          "detail": "Fading Indiana Pacers: 72% of spread bets are on Indiana Pacers at +9.5, but the line has moved from +8.5 toward Denver Nuggets since it opened (Action Network consensus) -- 61.8% ATS, 89-55 (Action Network consensus lines, openers and bet splits; 2024-25: 43-30, 2025-26: 46-24)."
         }
       ],
-      "statsCheck": "Rule 50: Fading Indiana Pacers: 71% of spread bets are on Indiana Pacers at +9.5, but the line has moved from +8.5 toward Denver Nuggets since it opened (Action Network consensus) -- 61.8% ATS, 89-55 (Action Network consensus lines, openers and bet splits; 2024-25: 43-30, 2025-26: 46-24).",
+      "statsCheck": "Rule 50: Fading Indiana Pacers: 72% of spread bets are on Indiana Pacers at +9.5, but the line has moved from +8.5 toward Denver Nuggets since it opened (Action Network consensus) -- 61.8% ATS, 89-55 (Action Network consensus lines, openers and bet splits; 2024-25: 43-30, 2025-26: 46-24).",
       "totalsLine": 232.5,
       "storylines": [
         {
@@ -3222,12 +3246,15 @@
           ]
         },
         "public": {
-          "betsHome": 29,
-          "moneyHome": 26,
+          "betsHome": 28,
+          "moneyHome": 25,
           "rlm": "Denver Nuggets"
         },
-        "checked": "2026-12-27T05:23:10+00:00"
-      }
+        "checked": "2026-12-27T06:18:22+00:00"
+      },
+      "gameTotal": 232.5,
+      "gameTotalOverOdds": -107,
+      "gameTotalUnderOdds": -113
     },
     {
       "espnId": "401910204",
@@ -3240,14 +3267,14 @@
       "awaySpreadOdds": -103.0,
       "homeMoneyline": 110.0,
       "awayMoneyline": -130.0,
-      "statsSpread": 2.5,
+      "statsSpread": 1.5,
       "statsLine": {
-        "homeSpread": 2.5,
-        "awaySpread": -2.5,
-        "homeSpreadOdds": -118,
-        "awaySpreadOdds": -103,
-        "homeMoneyline": 110,
-        "awayMoneyline": -130
+        "homeSpread": 1.5,
+        "awaySpread": -1.5,
+        "homeSpreadOdds": -111,
+        "awaySpreadOdds": -109,
+        "homeMoneyline": 104,
+        "awayMoneyline": -123
       },
       "totalsLine": 226.5,
       "storylines": [
@@ -3258,7 +3285,7 @@
           "name": "Holiday hangover",
           "team": "Minnesota Timberwolves",
           "says": "fade",
-          "fact": "Minnesota Timberwolves is a -2.5 favorite right after Christmas.",
+          "fact": "Minnesota Timberwolves is a -1.5 favorite right after Christmas.",
           "record": "46-24",
           "pct": 65.7,
           "leans": "Golden State Warriors",
@@ -3283,10 +3310,10 @@
         }
       },
       "starterOut": {
-        "checked": "2026-12-27T05:23:08+00:00",
+        "checked": "2026-12-27T06:18:20+00:00",
         "line": {
           "open": 2.5,
-          "now": 2.5
+          "now": 1.5
         },
         "away": [
           {
@@ -3450,21 +3477,21 @@
         ]
       },
       "liveLine": {
-        "awaySpread": -2.5,
-        "homeSpread": 2.5,
-        "awaySpreadOdds": -103,
-        "homeSpreadOdds": -118,
-        "awayMoneyline": -130,
-        "homeMoneyline": 110,
+        "awaySpread": -1.5,
+        "homeSpread": 1.5,
+        "awaySpreadOdds": -109,
+        "homeSpreadOdds": -111,
+        "awayMoneyline": -123,
+        "homeMoneyline": 104,
         "total": 226.5,
         "overOdds": -109,
         "underOdds": -111,
-        "at": "2026-12-27T05:23:10+00:00"
+        "at": "2026-12-27T06:18:22+00:00"
       },
       "lineMove": {
         "spread": [
           2.5,
-          2.5
+          1.5
         ],
         "total": [
           223.5,
@@ -3473,20 +3500,23 @@
         "ml": {
           "home": [
             116.0,
-            110.0
+            104.0
           ],
           "away": [
             -138.0,
-            -130.0
+            -123.0
           ]
         },
         "public": {
-          "betsHome": 40,
-          "moneyHome": 26,
+          "betsHome": 39,
+          "moneyHome": 30,
           "rlm": null
         },
-        "checked": "2026-12-27T05:23:10+00:00"
-      }
+        "checked": "2026-12-27T06:18:22+00:00"
+      },
+      "gameTotal": 226.5,
+      "gameTotalOverOdds": -109,
+      "gameTotalUnderOdds": -111
     },
     {
       "espnId": "401910205",
@@ -3503,10 +3533,10 @@
       "statsLine": {
         "homeSpread": 8.5,
         "awaySpread": -8.5,
-        "homeSpreadOdds": -117,
-        "awaySpreadOdds": -104,
-        "homeMoneyline": 269,
-        "awayMoneyline": -335
+        "homeSpreadOdds": -110,
+        "awaySpreadOdds": -110,
+        "homeMoneyline": 279,
+        "awayMoneyline": -348
       },
       "statsFavors": "LA Clippers",
       "statsRules": [
@@ -3569,14 +3599,14 @@
           "4871141": "out"
         },
         "home": {
-          "4396907": "out",
+          "4396907": "day-to-day",
           "4432170": "out",
           "6580": "out",
           "4396818": "out"
         }
       },
       "starterOut": {
-        "checked": "2026-12-27T05:23:08+00:00",
+        "checked": "2026-12-27T06:18:20+00:00",
         "line": {
           "open": 8.5,
           "now": 8.5
@@ -3665,10 +3695,10 @@
           {
             "player": "Darius Garland",
             "pos": "PG",
-            "status": "Out",
-            "out": true,
-            "lastGame": true,
-            "missed": 0,
+            "status": "Day-To-Day",
+            "out": false,
+            "lastGame": false,
+            "missed": 1,
             "avg": [
               28,
               31.3,
@@ -3690,32 +3720,12 @@
                   0.5
                 ],
                 "without": [
-                  1,
-                  23.0,
-                  5.0,
-                  0.0,
-                  5.0,
-                  1.0
-                ]
-              },
-              {
-                "player": "Keaton Wagler",
-                "pos": "SG",
-                "with": [
-                  27,
-                  21.3,
-                  11.4,
-                  3.3,
-                  2.4,
-                  1.3
-                ],
-                "without": [
-                  1,
-                  31.0,
-                  7.0,
-                  5.0,
-                  2.0,
-                  0.0
+                  2,
+                  24.0,
+                  6.0,
+                  1.5,
+                  6.0,
+                  1.5
                 ]
               },
               {
@@ -3730,12 +3740,32 @@
                   0.8
                 ],
                 "without": [
-                  1,
-                  19.0,
-                  2.0,
-                  11.0,
-                  3.0,
+                  2,
+                  19.5,
+                  4.5,
+                  8.5,
+                  2.5,
                   0.0
+                ]
+              },
+              {
+                "player": "Cam Christie",
+                "pos": "SG",
+                "with": [
+                  11,
+                  5.7,
+                  1.8,
+                  0.4,
+                  0.5,
+                  0.4
+                ],
+                "without": [
+                  2,
+                  9.0,
+                  6.5,
+                  2.0,
+                  1.0,
+                  1.5
                 ]
               }
             ]
@@ -3745,14 +3775,14 @@
       "liveLine": {
         "awaySpread": -8.5,
         "homeSpread": 8.5,
-        "awaySpreadOdds": -104,
-        "homeSpreadOdds": -117,
-        "awayMoneyline": -335,
-        "homeMoneyline": 269,
+        "awaySpreadOdds": -110,
+        "homeSpreadOdds": -110,
+        "awayMoneyline": -348,
+        "homeMoneyline": 279,
         "total": 221.5,
         "overOdds": -105,
         "underOdds": -115,
-        "at": "2026-12-27T05:23:10+00:00"
+        "at": "2026-12-27T06:18:22+00:00"
       },
       "lineMove": {
         "spread": [
@@ -3766,20 +3796,23 @@
         "ml": {
           "home": [
             291.0,
-            269.0
+            279.0
           ],
           "away": [
             -366.0,
-            -335.0
+            -348.0
           ]
         },
         "public": {
-          "betsHome": 36,
-          "moneyHome": 29,
+          "betsHome": 28,
+          "moneyHome": 20,
           "rlm": null
         },
-        "checked": "2026-12-27T05:23:10+00:00"
-      }
+        "checked": "2026-12-27T06:18:22+00:00"
+      },
+      "gameTotal": 221.5,
+      "gameTotalOverOdds": -105,
+      "gameTotalUnderOdds": -115
     },
     {
       "espnId": "401910206",
@@ -3876,7 +3909,7 @@
         }
       },
       "starterOut": {
-        "checked": "2026-12-27T05:23:08+00:00",
+        "checked": "2026-12-27T06:18:20+00:00",
         "line": {
           "open": -2.5,
           "now": -2.5
@@ -3888,7 +3921,7 @@
             "status": "Out",
             "out": true,
             "lastGame": false,
-            "missed": 8,
+            "missed": 9,
             "avg": [
               19,
               29.2,
@@ -3910,11 +3943,11 @@
                   1.9
                 ],
                 "without": [
-                  13,
-                  31.5,
-                  16.7,
+                  14,
+                  31.4,
+                  16.9,
                   3.5,
-                  8.2,
+                  8.4,
                   2.6
                 ]
               },
@@ -3930,12 +3963,12 @@
                   1.0
                 ],
                 "without": [
-                  13,
-                  19.2,
-                  9.5,
-                  3.1,
-                  5.3,
-                  1.5
+                  14,
+                  19.1,
+                  9.2,
+                  3.0,
+                  5.2,
+                  1.4
                 ]
               },
               {
@@ -3950,12 +3983,12 @@
                   0.4
                 ],
                 "without": [
-                  8,
-                  15.9,
-                  7.9,
-                  2.1,
-                  1.9,
-                  1.1
+                  9,
+                  16.7,
+                  9.0,
+                  2.2,
+                  1.8,
+                  1.2
                 ]
               }
             ]
@@ -4074,12 +4107,15 @@
           ]
         },
         "public": {
-          "betsHome": 63,
-          "moneyHome": 84,
+          "betsHome": 56,
+          "moneyHome": 76,
           "rlm": null
         },
-        "checked": "2026-12-27T05:23:10+00:00"
-      }
+        "checked": "2026-12-27T06:18:22+00:00"
+      },
+      "gameTotal": 221.5,
+      "gameTotalOverOdds": -110,
+      "gameTotalUnderOdds": -110
     }
   ]
 }

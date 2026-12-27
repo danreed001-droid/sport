@@ -2,7 +2,7 @@
   "date": "2026-12-26",
   "weekday": "Saturday",
   "sport": "nba",
-  "scored": false,
+  "scored": true,
   "autoSlate": true,
   "generatedAt": "2026-12-26T05:13:12Z",
   "games": [
@@ -324,12 +324,7 @@
       "gameTotalOverOdds": -107,
       "gameTotalUnderOdds": -113,
       "awayScore": 113.0,
-      "homeScore": 123.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "homeScore": 123.0
     },
     {
       "espnId": "401910188",
@@ -824,16 +819,7 @@
       "statsCorrect": true,
       "statsReturn": 180.0,
       "statsCover": true,
-      "statsSpreadReturn": 91.74,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "statsCorrect",
-        "statsCover",
-        "statsReturn",
-        "statsSpreadReturn"
-      ]
+      "statsSpreadReturn": 91.74
     },
     {
       "espnId": "401910189",
@@ -1175,16 +1161,7 @@
       "statsCorrect": true,
       "statsReturn": 76.92,
       "statsCover": true,
-      "statsSpreadReturn": 95.24,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "statsCorrect",
-        "statsCover",
-        "statsReturn",
-        "statsSpreadReturn"
-      ]
+      "statsSpreadReturn": 95.24
     },
     {
       "espnId": "401910190",
@@ -1410,16 +1387,7 @@
       "statsCorrect": false,
       "statsReturn": -100.0,
       "statsCover": false,
-      "statsSpreadReturn": -100.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "statsCorrect",
-        "statsCover",
-        "statsReturn",
-        "statsSpreadReturn"
-      ]
+      "statsSpreadReturn": -100.0
     },
     {
       "espnId": "401910191",
@@ -1773,14 +1741,7 @@
       "awayScore": 84.0,
       "homeScore": 94.0,
       "totalsCorrect": false,
-      "totalsReturn": -100.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "totalsCorrect",
-        "totalsReturn"
-      ]
+      "totalsReturn": -100.0
     },
     {
       "espnId": "401910192",
@@ -2037,16 +1998,7 @@
       "statsCorrect": false,
       "statsReturn": -100.0,
       "statsCover": false,
-      "statsSpreadReturn": -100.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "statsCorrect",
-        "statsCover",
-        "statsReturn",
-        "statsSpreadReturn"
-      ]
+      "statsSpreadReturn": -100.0
     },
     {
       "espnId": "401910193",
@@ -2382,14 +2334,7 @@
       "awayScore": 109.0,
       "homeScore": 117.0,
       "totalsCorrect": false,
-      "totalsReturn": -100.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "totalsCorrect",
-        "totalsReturn"
-      ]
+      "totalsReturn": -100.0
     },
     {
       "espnId": "401910194",
@@ -2435,7 +2380,8 @@
           "pct": 49.4,
           "leans": "Memphis Grizzlies",
           "leanPct": 50.6,
-          "against": true
+          "against": true,
+          "result": "miss"
         }
       ],
       "injuries": {
@@ -2660,7 +2606,14 @@
       },
       "gameTotal": 222.5,
       "gameTotalOverOdds": -108,
-      "gameTotalUnderOdds": -112
+      "gameTotalUnderOdds": -112,
+      "awayScore": 122.0,
+      "homeScore": 100.0,
+      "statsCorrect": null,
+      "statsReturn": null,
+      "statsCover": true,
+      "statsSpreadReturn": 88.5
     }
-  ]
+  ],
+  "scoredAt": "2026-12-27T06:17:56.233207+00:00"
 }
