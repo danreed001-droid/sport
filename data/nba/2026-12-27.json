@@ -66,7 +66,8 @@
           "pct": 53.6,
           "leans": "Houston Rockets",
           "leanPct": 53.6,
-          "against": false
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -80,7 +81,8 @@
           "pct": 52.9,
           "leans": "Houston Rockets",
           "leanPct": 52.9,
-          "against": false
+          "against": false,
+          "result": "miss"
         }
       ],
       "injuries": {
@@ -428,7 +430,24 @@
       },
       "gameTotal": 218.5,
       "gameTotalOverOdds": -115,
-      "gameTotalUnderOdds": -105
+      "gameTotalUnderOdds": -105,
+      "awayScore": 119.0,
+      "homeScore": 102.0,
+      "statsCorrect": null,
+      "statsReturn": null,
+      "statsCover": false,
+      "statsSpreadReturn": -100.0,
+      "totalsCorrect": false,
+      "totalsReturn": -100.0,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "statsCover",
+        "statsSpreadReturn",
+        "totalsCorrect",
+        "totalsReturn"
+      ]
     },
     {
       "espnId": "401910196",
@@ -2326,14 +2345,14 @@
       "liveLine": {
         "awaySpread": 1.5,
         "homeSpread": -1.5,
-        "awaySpreadOdds": -113,
-        "homeSpreadOdds": -107,
-        "awayMoneyline": 101,
-        "homeMoneyline": -120,
+        "awaySpreadOdds": -107,
+        "homeSpreadOdds": -113,
+        "awayMoneyline": 105,
+        "homeMoneyline": -124,
         "total": 219.5,
         "overOdds": -107,
         "underOdds": -113,
-        "at": "2026-12-27T22:03:07+00:00"
+        "at": "2026-12-27T23:39:30+00:00"
       },
       "lineMove": {
         "spread": [
@@ -2347,11 +2366,11 @@
         "ml": {
           "home": [
             -151.0,
-            -120.0
+            -124.0
           ],
           "away": [
             127.0,
-            101.0
+            105.0
           ]
         },
         "public": {
@@ -2359,7 +2378,7 @@
           "moneyHome": 54,
           "rlm": null
         },
-        "checked": "2026-12-27T23:34:07+00:00"
+        "checked": "2026-12-27T23:39:30+00:00"
       },
       "gameTotal": 219.5,
       "gameTotalOverOdds": -107,
@@ -2815,7 +2834,7 @@
           "moneyHome": 51,
           "rlm": null
         },
-        "checked": "2026-12-27T23:34:08+00:00"
+        "checked": "2026-12-27T23:39:30+00:00"
       },
       "gameTotal": 217.5,
       "gameTotalOverOdds": -110,
@@ -3232,7 +3251,7 @@
           "moneyHome": 52,
           "rlm": null
         },
-        "checked": "2026-12-27T23:34:08+00:00"
+        "checked": "2026-12-27T23:39:30+00:00"
       },
       "gameTotal": 231.5,
       "gameTotalOverOdds": -113,
