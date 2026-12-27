@@ -1220,7 +1220,8 @@
           "pct": 53.5,
           "leans": "Brooklyn Nets",
           "leanPct": 53.5,
-          "against": false
+          "against": false,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -1234,7 +1235,8 @@
           "pct": 38.2,
           "leans": "Brooklyn Nets",
           "leanPct": 61.8,
-          "against": true
+          "against": true,
+          "result": "miss"
         },
         {
           "weight": 0,
@@ -1254,7 +1256,8 @@
           "roi": 20.5,
           "leans": null,
           "leanPct": null,
-          "against": false
+          "against": false,
+          "result": "miss"
         }
       ],
       "injuries": {
@@ -1401,7 +1404,22 @@
           "detail": "Backing New Orleans Pelicans: first road game after 5 straight at home, about 1,169 miles away, after losing 98-108 to Oklahoma City Thunder -- 66.0% ATS, 97-50 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 33-16; 2024-now 30-19."
         }
       ],
-      "statsCheck": "Rule 55: Backing New Orleans Pelicans: first road game after 5 straight at home, about 1,169 miles away, after losing 98-108 to Oklahoma City Thunder -- 66.0% ATS, 97-50 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 33-16; 2024-now 30-19."
+      "statsCheck": "Rule 55: Backing New Orleans Pelicans: first road game after 5 straight at home, about 1,169 miles away, after losing 98-108 to Oklahoma City Thunder -- 66.0% ATS, 97-50 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 33-16; 2024-now 30-19.",
+      "awayScore": 110.0,
+      "homeScore": 113.0,
+      "statsCorrect": false,
+      "statsReturn": -100.0,
+      "statsCover": false,
+      "statsSpreadReturn": -100.0,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "statsCorrect",
+        "statsCover",
+        "statsReturn",
+        "statsSpreadReturn"
+      ]
     },
     {
       "espnId": "401910191",
