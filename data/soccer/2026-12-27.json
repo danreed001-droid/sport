@@ -27,7 +27,7 @@
       "awayGK": "Mart\u00ednez (predicted, unconfirmed)",
       "awayKeeperSavePct": null,
       "awayMoneyline": -159,
-      "awayScore": null,
+      "awayScore": 3.0,
       "awayStriker": "Jo\u00e3o Pedro (returning from injury/illness \u2014 lineup change)",
       "awayXGpg": -0.11,
       "competition": "Premier League",
@@ -40,7 +40,7 @@
       "homeGK": "unconfirmed (not found)",
       "homeKeeperSavePct": null,
       "homeMoneyline": 360,
-      "homeScore": null,
+      "homeScore": 1.0,
       "homeStriker": "Elvis Thomas-Asante (Wright thigh, Awoniyi ankle both out \u2014 lineup change)",
       "homeXGpg": -0.51,
       "pick": null,
@@ -53,7 +53,12 @@
         "xG/g (net) -0.51 vs -0.11 \u2014 attack gap 0.40, right at the screen threshold",
         "Season draw rate 6% (Coventry) vs 13% (Chelsea), both below the 25% draw-check floor"
       ],
-      "time": "2:00 PM GMT"
+      "time": "2:00 PM GMT",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "Home 1 \u2013 Draw 0 \u2013 Away 3",
@@ -104,20 +109,20 @@
       ],
       "time": "4:30 PM GMT",
       "gameTotal": 2.5,
-      "gameTotalOverOdds": -155,
-      "gameTotalUnderOdds": 125,
+      "gameTotalOverOdds": -165,
+      "gameTotalUnderOdds": 130,
       "liveLine": {
         "awaySpread": 0.5,
         "homeSpread": -0.5,
-        "awaySpreadOdds": -135,
-        "homeSpreadOdds": 100,
-        "awayMoneyline": 250,
-        "homeMoneyline": 105,
-        "drawMoneyline": 270,
+        "awaySpreadOdds": -120,
+        "homeSpreadOdds": -115,
+        "awayMoneyline": 270,
+        "homeMoneyline": -105,
+        "drawMoneyline": 275,
         "total": 2.5,
-        "overOdds": -170,
-        "underOdds": 135,
-        "at": "2026-12-27T15:28:11+00:00"
+        "overOdds": -165,
+        "underOdds": 130,
+        "at": "2026-12-27T16:18:50+00:00"
       },
       "lineMove": {
         "spread": [
@@ -131,18 +136,18 @@
         "ml": {
           "home": [
             105.0,
-            105.0
+            -105.0
           ],
           "away": [
             220.0,
-            250.0
+            270.0
           ],
           "draw": [
             260.0,
-            270.0
+            275.0
           ]
         },
-        "checked": "2026-12-27T15:28:11+00:00"
+        "checked": "2026-12-27T16:18:50+00:00"
       }
     },
     {
@@ -193,20 +198,20 @@
       ],
       "time": "7:00 PM GMT",
       "gameTotal": 2.5,
-      "gameTotalOverOdds": -165,
-      "gameTotalUnderOdds": 135,
+      "gameTotalOverOdds": -175,
+      "gameTotalUnderOdds": 140,
       "liveLine": {
         "awaySpread": -1.5,
         "homeSpread": 1.5,
-        "awaySpreadOdds": 100,
-        "homeSpreadOdds": -140,
-        "awayMoneyline": -255,
-        "homeMoneyline": 700,
-        "drawMoneyline": 390,
+        "awaySpreadOdds": -105,
+        "homeSpreadOdds": -135,
+        "awayMoneyline": -265,
+        "homeMoneyline": 750,
+        "drawMoneyline": 400,
         "total": 2.5,
-        "overOdds": -165,
-        "underOdds": 135,
-        "at": "2026-12-27T14:32:45+00:00"
+        "overOdds": -175,
+        "underOdds": 140,
+        "at": "2026-12-27T16:18:50+00:00"
       },
       "lineMove": {
         "spread": [
@@ -220,18 +225,18 @@
         "ml": {
           "home": [
             550.0,
-            700.0
+            750.0
           ],
           "away": [
             -240.0,
-            -255.0
+            -265.0
           ],
           "draw": [
             370.0,
-            390.0
+            400.0
           ]
         },
-        "checked": "2026-12-27T14:32:45+00:00"
+        "checked": "2026-12-27T16:18:50+00:00"
       }
     }
   ]
