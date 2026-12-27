@@ -22,8 +22,8 @@
       "altBlowoutFavors": null,
       "altCategoryTally": "Saints 4 (Travel, Injuries/Lineup weighted x2, Market) - Cardinals 0 = net +4 Saints; trend check 0, blowout check 0 -> combined +4 (lean)",
       "altConfidence": "lean",
-      "altCorrect": null,
-      "altCover": null,
+      "altCorrect": true,
+      "altCover": true,
       "altPick": "New Orleans Saints",
       "altReasons": [
         "Travel: favors Saints (1:00 PM ET kickoff is 11:00 AM body clock for Arizona; Saints are the dome-based home team with no reciprocal disadvantage)",
@@ -36,8 +36,8 @@
         "Motivation/Spot: neutral (both teams eliminated, both reportedly have mixed incentives around draft positioning)",
         "Weather/Venue: neutral (dome game, Caesars Superdome)"
       ],
-      "altReturn": null,
-      "altSpreadReturn": null,
+      "altReturn": 28.99,
+      "altSpreadReturn": 87.72,
       "altTrendCheck": "Cardinals prior game (Wk15 vs NYJ, CBS Gametracker): lost 35-14, 361 total net yds, 21/40 passing (7.15 YPA), 24 rush att/75 yds - lost by 21 but total yards below Pattern A's 426 threshold, no pattern matched. Saints prior game (Wk15 at TB, CBS Gametracker): won 32-20, 346 total net yds, 24/35 passing (6.37 YPA, overall YPP 5.67), 26 rush att/123 yds - no pattern matched. Net: no stacked bonus either way.",
       "altTrendFavors": null,
       "auditNote": "Second Opinion pass -> lean Saints (+1 -> +4): the Saints' \"cluster\" (Emerson, Jennings) aren't current starters while Arizona lost starting C Froholdt and OT Williams to IR, so Injuries x2 moves to the Saints; the 18-sack claim was wrong (11), so Matchup is neutral.",
@@ -46,7 +46,7 @@
       "awayPDpg": -9.7,
       "awayQB": "Carson Beck",
       "awayQBRating": 64.5,
-      "awayScore": null,
+      "awayScore": 16.0,
       "awaySpread": 6.5,
       "awaySpreadOdds": -105,
       "awayYPP": 4.8,
@@ -60,7 +60,7 @@
       "homePDpg": -4.77,
       "homeQB": "Spencer Rattler",
       "homeQBRating": 84.6,
-      "homeScore": null,
+      "homeScore": 41.0,
       "homeSpread": -6.5,
       "homeSpreadOdds": -114,
       "homeYPP": 4.9,
@@ -184,7 +184,8 @@
           "says": "fade",
           "team": "New Orleans Saints",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         },
         {
           "against": false,
@@ -199,7 +200,8 @@
           "says": "back",
           "team": "New Orleans Saints",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         }
       ],
       "thirdConfidence": "lean",
@@ -223,7 +225,24 @@
       ],
       "thirdReturn": null,
       "thirdSpreadReturn": null,
-      "time": "1:00 PM ET"
+      "time": "1:00 PM ET",
+      "altTrendCorrect": null,
+      "altTrendReturn": null,
+      "altTrendCover": null,
+      "altTrendSpreadReturn": null,
+      "altBlowoutCorrect": null,
+      "altBlowoutReturn": null,
+      "altBlowoutCover": null,
+      "altBlowoutSpreadReturn": null,
+      "final": true,
+      "gradedFields": [
+        "altCorrect",
+        "altCover",
+        "altReturn",
+        "altSpreadReturn",
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altBlowoutCheck": "Panthers' Wk15 blowout was a 45-20 win over Cincinnati: led only 14-7 after Q1 but 31-13 at half (not a padded comeback, +1 takeaway margin only, fails sub-condition 1); ran it 33 times (run-heavy, meets 33+, sub-condition 4 passes); Carolina favored -3 again this week (market bought in, sub-condition 2 passes); this week's opponent Pittsburgh ranks 5th in points allowed and tied-9th in takeaways (sub-condition 3 passes); Young's clean ball security, 7 INT in 14 games, fails sub-condition 5. 3 of 5 sub-conditions hit - regression flag ON: +6 to Pittsburgh Steelers.",
@@ -254,12 +273,12 @@
       "awayPDpg": -0.89,
       "awayQB": "Bryce Young",
       "awayQBRating": 101.9,
-      "awayScore": null,
+      "awayScore": 16.0,
       "awaySpread": -3,
       "awaySpreadOdds": -104,
       "awayYPP": 5.8,
       "confidence": "toss-up",
-      "correct": null,
+      "correct": false,
       "gameTotal": 42.5,
       "gameTotalOverOdds": -115,
       "gameTotalUnderOdds": -105,
@@ -268,7 +287,7 @@
       "homePDpg": 1.01,
       "homeQB": "Will Howard",
       "homeQBRating": null,
-      "homeScore": null,
+      "homeScore": 6.0,
       "homeSpread": 3,
       "homeSpreadOdds": -115,
       "homeYPP": 4.9,
@@ -333,9 +352,9 @@
       ],
       "offGap": 61.29,
       "pick": "Pittsburgh Steelers",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": false,
+      "pickReturn": -100.0,
+      "pickSpreadReturn": -100.0,
       "skipped": false,
       "statLines": [
         "PD/g -0.89 vs +1.01 (blended)",
@@ -356,7 +375,8 @@
           "says": "fade",
           "team": "Carolina Panthers",
           "unit": "ATS",
-          "weight": 0.5
+          "weight": 0.5,
+          "result": "miss"
         }
       ],
       "thirdConfidence": "strong",
@@ -380,7 +400,40 @@
       ],
       "thirdReturn": null,
       "thirdSpreadReturn": null,
-      "time": "1:00 PM ET"
+      "time": "1:00 PM ET",
+      "altTrendCorrect": true,
+      "altTrendReturn": 64.94,
+      "altTrendCover": true,
+      "altTrendSpreadReturn": 96.15,
+      "altBlowoutCorrect": false,
+      "altBlowoutReturn": -100.0,
+      "altBlowoutCover": false,
+      "altBlowoutSpreadReturn": -100.0,
+      "nflStatsCorrect": false,
+      "nflStatsReturn": -100.0,
+      "nflStatsCover": false,
+      "nflStatsSpreadReturn": -100.0,
+      "final": true,
+      "gradedFields": [
+        "altBlowoutCorrect",
+        "altBlowoutCover",
+        "altBlowoutReturn",
+        "altBlowoutSpreadReturn",
+        "altTrendCorrect",
+        "altTrendCover",
+        "altTrendReturn",
+        "altTrendSpreadReturn",
+        "awayScore",
+        "correct",
+        "homeScore",
+        "nflStatsCorrect",
+        "nflStatsCover",
+        "nflStatsReturn",
+        "nflStatsSpreadReturn",
+        "pickCover",
+        "pickReturn",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altBlowoutCheck": "no blowout win by either team (Browns lost Wk15; Ravens tied)",
@@ -411,7 +464,7 @@
       "awayPDpg": -3.37,
       "awayQB": "Shedeur Sanders",
       "awayQBRating": 103.4,
-      "awayScore": null,
+      "awayScore": 20.0,
       "awaySpread": 3,
       "awaySpreadOdds": -110,
       "awayYPP": 5.2,
@@ -425,7 +478,7 @@
       "homePDpg": -1.24,
       "homeQB": "Jacoby Brissett",
       "homeQBRating": 82.1,
-      "homeScore": null,
+      "homeScore": 23.0,
       "homeSpread": -3,
       "homeSpreadOdds": -109,
       "homeYPP": 5.6,
@@ -504,7 +557,8 @@
           "says": "back",
           "team": "Baltimore Ravens",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "push"
         }
       ],
       "thirdConfidence": "lean",
@@ -528,7 +582,20 @@
       ],
       "thirdReturn": null,
       "thirdSpreadReturn": null,
-      "time": "1:00 PM ET"
+      "time": "1:00 PM ET",
+      "altTrendCorrect": null,
+      "altTrendReturn": null,
+      "altTrendCover": null,
+      "altTrendSpreadReturn": null,
+      "altBlowoutCorrect": null,
+      "altBlowoutReturn": null,
+      "altBlowoutCover": null,
+      "altBlowoutSpreadReturn": null,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altBlowoutCheck": "no blowout win by either team (Chargers lost by 10, Dolphins lost by 21 in Wk15)",
@@ -559,7 +626,7 @@
       "awayPDpg": -3.39,
       "awayQB": "Justin Herbert",
       "awayQBRating": 79.6,
-      "awayScore": null,
+      "awayScore": 22.0,
       "awaySpread": -4.5,
       "awaySpreadOdds": -110,
       "awayYPP": 4.9,
@@ -573,7 +640,7 @@
       "homePDpg": -8.05,
       "homeQB": "Malik Willis",
       "homeQBRating": 78.1,
-      "homeScore": null,
+      "homeScore": 20.0,
       "homeSpread": 4.5,
       "homeSpreadOdds": -110,
       "homeYPP": 4.7,
@@ -652,7 +719,8 @@
           "says": "fade",
           "team": "Los Angeles Chargers",
           "unit": "ATS",
-          "weight": 0.5
+          "weight": 0.5,
+          "result": "hit"
         },
         {
           "against": true,
@@ -667,7 +735,8 @@
           "says": "fade",
           "team": "Los Angeles Chargers",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "hit"
         }
       ],
       "thirdConfidence": "lean",
@@ -690,7 +759,20 @@
       ],
       "thirdReturn": null,
       "thirdSpreadReturn": null,
-      "time": "1:00 PM ET"
+      "time": "1:00 PM ET",
+      "altTrendCorrect": null,
+      "altTrendReturn": null,
+      "altTrendCover": null,
+      "altTrendSpreadReturn": null,
+      "altBlowoutCorrect": null,
+      "altBlowoutReturn": null,
+      "altBlowoutCover": null,
+      "altBlowoutSpreadReturn": null,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altBlowoutCheck": "Jets' Wk15 win over Arizona was a 21-point blowout (35-14), but the regression check doesn't fire: only 2 of 5 sub-conditions hit (40 rush attempts; Geno Smith's season-long turnover history including 3 giveaways in this very game) against 3 misses (not a padded win - Jets led just 17-0 at half while giving the ball away 3 times themselves; not favored 3+ this week, just NYJ -2.5; Patriots defense isn't top-10/top-5 in takeaways, points allowed [12th], or pass defense [20th]).",
@@ -721,7 +803,7 @@
       "awayPDpg": 5.29,
       "awayQB": "Tommy DeVito",
       "awayQBRating": 86.1,
-      "awayScore": null,
+      "awayScore": 0.0,
       "awaySpread": 2.5,
       "awaySpreadOdds": -110,
       "awayYPP": 5.4,
@@ -735,7 +817,7 @@
       "homePDpg": -6.94,
       "homeQB": "Geno Smith",
       "homeQBRating": 101.8,
-      "homeScore": null,
+      "homeScore": 34.0,
       "homeSpread": -2.5,
       "homeSpreadOdds": -110,
       "homeYPP": 5.3,
@@ -869,7 +951,8 @@
           "says": "fade",
           "team": "New York Jets",
           "unit": "ATS",
-          "weight": 0.5
+          "weight": 0.5,
+          "result": "miss"
         },
         {
           "against": false,
@@ -884,7 +967,8 @@
           "says": "fade",
           "team": "New York Jets",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         }
       ],
       "thirdConfidence": "lean",
@@ -907,15 +991,36 @@
       ],
       "thirdReturn": null,
       "thirdSpreadReturn": null,
-      "time": "1:00 PM ET"
+      "time": "1:00 PM ET",
+      "altTrendCorrect": null,
+      "altTrendReturn": null,
+      "altTrendCover": null,
+      "altTrendSpreadReturn": null,
+      "altBlowoutCorrect": null,
+      "altBlowoutReturn": null,
+      "altBlowoutCover": null,
+      "altBlowoutSpreadReturn": null,
+      "nflStatsCorrect": true,
+      "nflStatsReturn": 70.42,
+      "nflStatsCover": true,
+      "nflStatsSpreadReturn": 90.91,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "nflStatsCorrect",
+        "nflStatsCover",
+        "nflStatsReturn",
+        "nflStatsSpreadReturn"
+      ]
     },
     {
       "altBlowoutCheck": "no blowout win by either team (Falcons won by 1, Buccaneers lost by 12 in Wk15)",
       "altBlowoutFavors": null,
       "altCategoryTally": "Buccaneers 6 (Injuries/Lineup weighted x2, Form, Motivation/Spot, Market, Matchup splits) - Falcons 0 = net +6 Tampa Bay; trend check +2 Tampa Bay (Falcons' Wk15 game matched Pattern C); blowout check 0 -> combined +8 (strong)",
       "altConfidence": "strong",
-      "altCorrect": null,
-      "altCover": null,
+      "altCorrect": true,
+      "altCover": true,
       "altPick": "Tampa Bay Buccaneers",
       "altReasons": [
         "Injuries/Lineup: weighted x2 - multi-starter cluster favors Buccaneers (Falcons' Daniel Jones making his first appearance of the season at QB for Atlanta, plus WR1 Drake London out, concussion; RB Bijan Robinson also out, knee. Tampa Bay is without LT Tristan Wirfs and DT Vita Vea, both IR, S Antoine Winfield Jr. and RB Bucky Irving, both out)",
@@ -928,8 +1033,8 @@
         "Travel: neutral (standard divisional travel, dome game eliminates weather-travel factors)",
         "Weather/Venue: neutral (Mercedes-Benz Stadium is domed)"
       ],
-      "altReturn": null,
-      "altSpreadReturn": null,
+      "altReturn": 55.87,
+      "altSpreadReturn": 90.91,
       "altTrendCheck": "Falcons prior game (Wk15 vs WAS): won 22-21, ~400 total net yds, 24/37 passing (8.03 YPA, narrowly missed Pattern B at 5.48 overall YPP), 36 rush att - matches Pattern C (rush/pass ratio 0.97, heavy back-and-forth volume), favoring the opponent (Buccaneers) this week, +2. Buccaneers prior game (Wk15 at NO, CBS): lost 20-32, 290 total net yds, 17/34 passing (4.44 YPA), 28 rush att - no pattern matched.",
       "altTrendFavors": "Tampa Bay Buccaneers",
       "auditNote": "Text corrected: London and Bijan Robinson are out, Wirfs and Vea are on IR, and Mayfield's rating is 81.6 (was 86.4); tally +8, strong Buccaneers and the off-gap skip are unchanged.",
@@ -938,7 +1043,7 @@
       "awayPDpg": -1.16,
       "awayQB": "Baker Mayfield",
       "awayQBRating": 81.6,
-      "awayScore": null,
+      "awayScore": 26.0,
       "awaySpread": -3.5,
       "awaySpreadOdds": -110,
       "awayYPP": 4.9,
@@ -952,7 +1057,7 @@
       "homePDpg": -4.7,
       "homeQB": "Daniel Jones",
       "homeQBRating": 65.4,
-      "homeScore": null,
+      "homeScore": 9.0,
       "homeSpread": 3.5,
       "homeSpreadOdds": -110,
       "homeYPP": 5.4,
@@ -1219,7 +1324,28 @@
       ],
       "thirdReturn": null,
       "thirdSpreadReturn": null,
-      "time": "1:00 PM ET"
+      "time": "1:00 PM ET",
+      "altTrendCorrect": true,
+      "altTrendReturn": 55.87,
+      "altTrendCover": true,
+      "altTrendSpreadReturn": 90.91,
+      "altBlowoutCorrect": null,
+      "altBlowoutReturn": null,
+      "altBlowoutCover": null,
+      "altBlowoutSpreadReturn": null,
+      "final": true,
+      "gradedFields": [
+        "altCorrect",
+        "altCover",
+        "altReturn",
+        "altSpreadReturn",
+        "altTrendCorrect",
+        "altTrendCover",
+        "altTrendReturn",
+        "altTrendSpreadReturn",
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altBlowoutCheck": "no blowout win by either team (Titans won by 6, Raiders lost by 1 in Wk15)",
@@ -1754,26 +1880,26 @@
         "ml": {
           "home": [
             -142.0,
-            146.0
+            147.0
           ],
           "away": [
             120.0,
-            -174.0
+            -175.0
           ]
         },
-        "checked": "2026-12-27T20:48:31+00:00"
+        "checked": "2026-12-27T21:48:17+00:00"
       },
       "liveLine": {
         "awaySpread": -3,
         "homeSpread": 3,
-        "awaySpreadOdds": -118,
-        "homeSpreadOdds": -102,
-        "awayMoneyline": -174,
-        "homeMoneyline": 146,
+        "awaySpreadOdds": -115,
+        "homeSpreadOdds": -105,
+        "awayMoneyline": -175,
+        "homeMoneyline": 147,
         "total": 56.5,
         "overOdds": -114,
         "underOdds": -105,
-        "at": "2026-12-27T20:48:31+00:00"
+        "at": "2026-12-27T21:48:17+00:00"
       },
       "offGap": 16.13,
       "pick": null,

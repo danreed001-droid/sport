@@ -2,7 +2,7 @@
   "date": "2026-12-27",
   "weekday": "Sunday",
   "sport": "soccer",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-27T12:58:49Z",
   "auditChanges": [
     "Soccer Arsenal@Crystal Palace: Form -> neutral (Arsenal 2W-2D-1L in all competitions, lost 4-2 to Real Madrid Dec 9; Palace unbeaten in 5); tally Away 4 -> 3, altPick lean Arsenal -> pass"
@@ -38,11 +38,6 @@
       "confidence": "skip",
       "correct": null,
       "drawMoneyline": 330,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ],
       "home": "Coventry City",
       "homeDrawRate": 6.25,
       "homeGDpg": 0.03,
@@ -152,14 +147,7 @@
         "Draw rate 31% vs 38% \u2014 both clear the 25% draw-check floor",
         "Keeper save% 60.2 (Lammens) vs 61.8 (Sels)"
       ],
-      "time": "4:30 PM GMT",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ]
+      "time": "4:30 PM GMT"
     },
     {
       "altCategoryTally": "Home 0 \u2013 Draw 0 \u2013 Away 3",
@@ -182,12 +170,12 @@
       "awayGK": "David Raya",
       "awayKeeperSavePct": 72,
       "awayMoneyline": -263,
-      "awayScore": null,
+      "awayScore": 1.0,
       "awayStriker": "Kai Havertz (regular starter all season, no change)",
       "awayXGpg": 0.76,
       "competition": "Premier League",
       "confidence": "solid",
-      "correct": null,
+      "correct": false,
       "drawMoneyline": 380,
       "gameTotal": 2.5,
       "gameTotalOverOdds": -150,
@@ -198,7 +186,7 @@
       "homeGK": "Dean Henderson",
       "homeKeeperSavePct": 65.8,
       "homeMoneyline": 640,
-      "homeScore": null,
+      "homeScore": 1.0,
       "homeStriker": "J\u00f8rgen Strand Larsen or Nketiah/Pino (Mateta OUT, hamstring \u2014 lineup change)",
       "homeXGpg": -0.66,
       "lineMove": {
@@ -240,7 +228,7 @@
         "at": "2026-12-27T18:09:55+00:00"
       },
       "pick": "Arsenal",
-      "pickReturn": null,
+      "pickReturn": -100.0,
       "result": null,
       "skipped": false,
       "statLines": [
@@ -251,5 +239,6 @@
       ],
       "time": "7:00 PM GMT"
     }
-  ]
+  ],
+  "scoredAt": "2026-12-27T21:48:05.892846+00:00"
 }
