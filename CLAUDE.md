@@ -1236,6 +1236,14 @@ how the site, rules or tasks work. An "above" or "below" that points to nothing 
   The sticky jump strip has a second row,
   "Sports" (`#sportrow`, a copy of `leagueChips()`), the same filter as the
   Leagues chips below.
+- **Page tabs** (2026-12-27, the user's ask: make the page UX friendly): Games / Live / Picks / Records
+  (`#viewtabs`, `setView`, CSS on `#app[data-view]` in site/index.html) show one part of the page at a time;
+  every section is still in the page. Games = date, slate, then New Claude and the day's results under the
+  games; Live = live scores; Picks = pick log, your calls, game notes; Records = scorecard. Opens on Games,
+  a reload keeps the tab (sessionStorage `dl-view`), each tab keeps its scroll place, and `jumpTo` /
+  `noteJumpTo` switch to the tab that holds the target. Jump chips show only the open tab's sections. On
+  phones Results / My grading / Enter data by hand sit behind Menu, and the first game starts about 660 px
+  down. A hidden section measures 0 wide: draw charts after its tab opens (`setView` does).
 - **Live scores** (2026-12-13, the user's ask: "a live scoreline for each sport ... maybe a
   code snippet from another site"): no embed -- ESPN's public scoreboard
   (`site.api.espn.com/apis/site/v2/sports/<path>/scoreboard`) answers any site
