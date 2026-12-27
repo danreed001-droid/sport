@@ -3517,12 +3517,12 @@
       "statsLine": {
         "homeSpread": 9.5,
         "awaySpread": -9.5,
-        "homeSpreadOdds": -113,
-        "awaySpreadOdds": -107,
-        "homeMoneyline": 311,
-        "awayMoneyline": -394
+        "homeSpreadOdds": -110,
+        "awaySpreadOdds": -110,
+        "homeMoneyline": 313,
+        "awayMoneyline": -397
       },
-      "totalsLine": 220.5,
+      "totalsLine": 219.5,
       "storylines": [
         {
           "weight": 1,
@@ -3555,6 +3555,7 @@
       ],
       "injuries": {
         "away": {
+          "1966": "out",
           "3059318": "out",
           "4871141": "out"
         },
@@ -3566,12 +3567,90 @@
         }
       },
       "starterOut": {
-        "checked": "2026-12-27T15:28:09+00:00",
+        "checked": "2026-12-27T21:17:27+00:00",
         "line": {
           "open": 8.5,
           "now": 9.5
         },
         "away": [
+          {
+            "player": "LeBron James",
+            "pos": "PF",
+            "status": "Out",
+            "out": true,
+            "lastGame": true,
+            "missed": 0,
+            "avg": [
+              24,
+              32.8,
+              18.1,
+              6.6,
+              6.5,
+              1.8
+            ],
+            "gainers": [
+              {
+                "player": "Adem Bona",
+                "pos": "C",
+                "with": [
+                  18,
+                  12.9,
+                  2.2,
+                  3.5,
+                  0.3,
+                  0.0
+                ],
+                "without": [
+                  5,
+                  21.0,
+                  6.4,
+                  6.6,
+                  1.8,
+                  0.0
+                ]
+              },
+              {
+                "player": "Jabari Walker",
+                "pos": "SF",
+                "with": [
+                  19,
+                  12.4,
+                  4.3,
+                  3.6,
+                  0.8,
+                  0.4
+                ],
+                "without": [
+                  7,
+                  18.6,
+                  8.6,
+                  5.0,
+                  0.6,
+                  0.7
+                ]
+              },
+              {
+                "player": "Dean Wade",
+                "pos": "PF",
+                "with": [
+                  14,
+                  24.5,
+                  4.2,
+                  3.8,
+                  1.4,
+                  0.9
+                ],
+                "without": [
+                  5,
+                  29.4,
+                  6.2,
+                  5.6,
+                  3.0,
+                  1.4
+                ]
+              }
+            ]
+          },
           {
             "player": "Joel Embiid",
             "pos": "C",
@@ -3735,14 +3814,14 @@
       "liveLine": {
         "awaySpread": -9.5,
         "homeSpread": 9.5,
-        "awaySpreadOdds": -107,
-        "homeSpreadOdds": -113,
-        "awayMoneyline": -394,
-        "homeMoneyline": 311,
-        "total": 220.5,
-        "overOdds": -110,
-        "underOdds": -110,
-        "at": "2026-12-27T15:28:10+00:00"
+        "awaySpreadOdds": -110,
+        "homeSpreadOdds": -110,
+        "awayMoneyline": -397,
+        "homeMoneyline": 313,
+        "total": 219.5,
+        "overOdds": -108,
+        "underOdds": -112,
+        "at": "2026-12-27T21:17:28+00:00"
       },
       "lineMove": {
         "spread": [
@@ -3751,16 +3830,16 @@
         ],
         "total": [
           219.5,
-          220.5
+          219.5
         ],
         "ml": {
           "home": [
             291.0,
-            311.0
+            313.0
           ],
           "away": [
             -366.0,
-            -394.0
+            -397.0
           ]
         },
         "public": {
@@ -3768,11 +3847,11 @@
           "moneyHome": 26,
           "rlm": null
         },
-        "checked": "2026-12-27T20:46:51+00:00"
+        "checked": "2026-12-27T21:17:28+00:00"
       },
-      "gameTotal": 220.5,
-      "gameTotalOverOdds": -110,
-      "gameTotalUnderOdds": -110
+      "gameTotal": 219.5,
+      "gameTotalOverOdds": -108,
+      "gameTotalUnderOdds": -112
     },
     {
       "espnId": "401910206",
@@ -3853,15 +3932,49 @@
           "leans": "Memphis Grizzlies",
           "leanPct": 57.7,
           "against": false
+        },
+        {
+          "weight": 1,
+          "live": "6-18",
+          "key": "star_back",
+          "name": "The star is back",
+          "team": "Memphis Grizzlies",
+          "says": "back",
+          "fact": "Los Angeles Lakers lost its last game (104-126 vs Philadelphia 76ers), and Memphis Grizzlies' top scorer Ty Jerome (21.9 a game) is back tonight after missing 9 games.",
+          "record": "159-258",
+          "pct": 38.1,
+          "leans": "Los Angeles Lakers",
+          "leanPct": 61.9,
+          "against": true
+        },
+        {
+          "weight": 0,
+          "live": "8-16",
+          "key": "star_back_sell7",
+          "name": "The star is back: sold 7",
+          "team": "Los Angeles Lakers",
+          "says": "back",
+          "unit": "sell 7",
+          "sell": 7,
+          "line": -9.5,
+          "price": 241,
+          "fact": "Los Angeles Lakers at its spread sold 7 points, the same spot as The star is back.",
+          "record": "152-279",
+          "pct": 35.3,
+          "breakEven": 29.3,
+          "roi": 20.3,
+          "leans": null,
+          "leanPct": null,
+          "against": false
         }
       ],
       "injuries": {
         "away": {
+          "4431785": "day-to-day",
           "4593016": "out",
+          "4594326": "day-to-day",
           "5231919": "out",
-          "4596528": "day-to-day",
-          "4065733": "out",
-          "5105550": "out"
+          "4596528": "day-to-day"
         },
         "home": {
           "5113969": "day-to-day",
@@ -3869,86 +3982,86 @@
         }
       },
       "starterOut": {
-        "checked": "2026-12-27T06:18:20+00:00",
+        "checked": "2026-12-27T21:17:27+00:00",
         "line": {
           "open": -2.5,
           "now": -2.5
         },
         "away": [
           {
-            "player": "Ty Jerome",
-            "pos": "PG",
-            "status": "Out",
-            "out": true,
-            "lastGame": false,
-            "missed": 9,
+            "player": "Kris Murray",
+            "pos": "SF",
+            "status": "Day-To-Day",
+            "out": false,
+            "lastGame": true,
+            "missed": 0,
             "avg": [
-              19,
-              29.2,
-              21.9,
-              3.4,
-              4.8,
-              2.3
+              29,
+              20.1,
+              4.5,
+              3.2,
+              1.6,
+              0.6
             ],
             "gainers": [
               {
-                "player": "Cam Spencer",
-                "pos": "PG",
+                "player": "Jaylen Wells",
+                "pos": "SF",
+                "with": [
+                  29,
+                  24.5,
+                  9.1,
+                  3.3,
+                  1.3,
+                  1.6
+                ],
+                "without": [
+                  4,
+                  30.5,
+                  16.0,
+                  4.2,
+                  1.0,
+                  2.5
+                ]
+              },
+              {
+                "player": "Cameron Boozer",
+                "pos": "SF",
+                "with": [
+                  15,
+                  28.3,
+                  16.6,
+                  8.3,
+                  5.1,
+                  1.7
+                ],
+                "without": [
+                  4,
+                  32.0,
+                  11.8,
+                  10.0,
+                  4.5,
+                  1.2
+                ]
+              },
+              {
+                "player": "Jerami Grant",
+                "pos": "SF",
                 "with": [
                   19,
-                  22.6,
-                  12.2,
+                  21.6,
+                  10.7,
+                  1.7,
+                  1.7,
+                  1.7
+                ],
+                "without": [
+                  4,
+                  22.5,
+                  11.8,
                   3.2,
-                  4.6,
-                  1.9
-                ],
-                "without": [
-                  14,
-                  31.4,
-                  16.9,
-                  3.5,
-                  8.4,
-                  2.6
-                ]
-              },
-              {
-                "player": "Javon Small",
-                "pos": "PG",
-                "with": [
-                  11,
-                  16.5,
-                  7.1,
-                  2.5,
-                  2.9,
-                  1.0
-                ],
-                "without": [
-                  14,
-                  19.1,
-                  9.2,
-                  3.0,
-                  5.2,
-                  1.4
-                ]
-              },
-              {
-                "player": "Scotty Pippen Jr.",
-                "pos": "SG",
-                "with": [
-                  5,
-                  16.2,
-                  6.4,
-                  2.2,
-                  2.2,
-                  0.4
-                ],
-                "without": [
-                  9,
-                  16.7,
-                  9.0,
-                  2.2,
-                  1.8,
-                  1.2
+                  2.0,
+                  2.0
                 ]
               }
             ]
@@ -4083,9 +4196,15 @@
           "name": "Back a home team that missed the spread by 20+ in a close-spread game (within 3), now vs a worse-record team, with 0-2 days off (on trial)",
           "backtest": "65.1% ATS, 28-15 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay, 0-2 days off); unseen 2018-19 + 2021-22: 13-7; 2024-now 6-2; any rest was 57.1% (28-21; 3+ days off 0-6, cut chosen after looking): below the bar in the 2026-12-06 audit, on trial",
           "detail": "Backing Los Angeles Lakers: missed the spread by 24.5 last game (a -2.5 line vs Philadelphia 76ers), now home vs Memphis Grizzlies with the worse record (22-11 vs 23-8) -- 65.1% ATS, 28-15 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay, 0-2 days off); unseen 2018-19 + 2021-22: 13-7; 2024-now 6-2; any rest was 57.1% (28-21; 3+ days off 0-6, cut chosen after looking): below the bar in the 2026-12-06 audit, on trial."
+        },
+        {
+          "rule": 72,
+          "name": "Back a team that lost its last game when the opponent's top scorer is back tonight after missing its last game(s) (on trial)",
+          "backtest": "61.1% ATS, 240-153 (2018-19 and 2021-22 to 2025-26, who actually played); unseen 2018-19 + 2021-22: 73-44; 2024-now 78-52; every season positive; after the backed team's win 212-227 (left out)",
+          "detail": "Backing Los Angeles Lakers: lost its last game (104-126 vs Philadelphia 76ers), and Memphis Grizzlies' top scorer Ty Jerome (21.9 a game) is back tonight after missing 9 games -- 61.1% ATS, 240-153 (2018-19 and 2021-22 to 2025-26, who actually played); unseen 2018-19 + 2021-22: 73-44; 2024-now 78-52; every season positive; after the backed team's win 212-227 (left out)."
         }
       ],
-      "statsCheck": "Rule 70: Backing Los Angeles Lakers: missed the spread by 24.5 last game (a -2.5 line vs Philadelphia 76ers), now home vs Memphis Grizzlies with the worse record (22-11 vs 23-8) -- 65.1% ATS, 28-15 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay, 0-2 days off); unseen 2018-19 + 2021-22: 13-7; 2024-now 6-2; any rest was 57.1% (28-21; 3+ days off 0-6, cut chosen after looking): below the bar in the 2026-12-06 audit, on trial."
+      "statsCheck": "Rule 70: Backing Los Angeles Lakers: missed the spread by 24.5 last game (a -2.5 line vs Philadelphia 76ers), now home vs Memphis Grizzlies with the worse record (22-11 vs 23-8) -- 65.1% ATS, 28-15 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay, 0-2 days off); unseen 2018-19 + 2021-22: 13-7; 2024-now 6-2; any rest was 57.1% (28-21; 3+ days off 0-6, cut chosen after looking): below the bar in the 2026-12-06 audit, on trial. Rule 72: Backing Los Angeles Lakers: lost its last game (104-126 vs Philadelphia 76ers), and Memphis Grizzlies' top scorer Ty Jerome (21.9 a game) is back tonight after missing 9 games -- 61.1% ATS, 240-153 (2018-19 and 2021-22 to 2025-26, who actually played); unseen 2018-19 + 2021-22: 73-44; 2024-now 78-52; every season positive; after the backed team's win 212-227 (left out)."
     }
   ]
 }
