@@ -497,13 +497,13 @@
         },
         {
           "weight": 1,
-          "live": "29-32",
+          "live": "29-33",
           "key": "schedule_loss",
           "name": "The schedule loss",
           "team": "Washington Wizards",
           "says": "fade",
           "fact": "Washington Wizards' 4th game in 6 nights, on the road; Cleveland Cavaliers has had 3 days off.",
-          "record": "891-792",
+          "record": "891-793",
           "pct": 52.9,
           "leans": "Cleveland Cavaliers",
           "leanPct": 52.9,
@@ -2081,10 +2081,10 @@
       "statsLine": {
         "homeSpread": -1.5,
         "awaySpread": 1.5,
-        "homeSpreadOdds": -107,
-        "awaySpreadOdds": -113,
-        "homeMoneyline": -120,
-        "awayMoneyline": 101
+        "homeSpreadOdds": -113,
+        "awaySpreadOdds": -107,
+        "homeMoneyline": -124,
+        "awayMoneyline": 105
       },
       "totalsLine": 219.5,
       "storylines": [
@@ -2446,16 +2446,16 @@
         },
         {
           "weight": 1,
-          "live": "36-46",
+          "live": "36-47",
           "key": "lockdown",
           "name": "Lockdown at home",
           "team": "San Antonio Spurs",
           "says": "back",
           "fact": "San Antonio Spurs held New York Knicks to 91 and Brooklyn Nets to 90, 22.0 under the league's 112.5 a game, and is at home.",
-          "record": "827-717",
-          "pct": 53.6,
+          "record": "827-718",
+          "pct": 53.5,
           "leans": "San Antonio Spurs",
-          "leanPct": 53.6,
+          "leanPct": 53.5,
           "against": false
         }
       ],
@@ -2879,21 +2879,21 @@
       ],
       "injuries": {
         "away": {
+          "5157066": "out",
           "2530530": "day-to-day",
-          "5157066": "day-to-day",
           "4396909": "out",
           "3149673": "out",
           "4396993": "out"
         },
         "home": {
+          "4066648": "out",
           "4592427": "out",
           "4698719": "out",
-          "4066648": "day-to-day",
           "3978": "out"
         }
       },
       "starterOut": {
-        "checked": "2026-12-27T21:48:15+00:00",
+        "checked": "2026-12-27T23:49:15+00:00",
         "line": {
           "open": -8.5,
           "now": -12.5
@@ -3138,8 +3138,8 @@
           {
             "player": "Rui Hachimura",
             "pos": "SF",
-            "status": "Day-To-Day",
-            "out": false,
+            "status": "Out",
+            "out": true,
             "lastGame": false,
             "missed": 1,
             "avg": [
@@ -3268,12 +3268,12 @@
       "awaySpreadOdds": -103.0,
       "homeMoneyline": 110.0,
       "awayMoneyline": -130.0,
-      "statsSpread": 1.5,
+      "statsSpread": -1.5,
       "statsLine": {
-        "homeSpread": 1.5,
-        "awaySpread": -1.5,
-        "homeSpreadOdds": -119,
-        "awaySpreadOdds": -102,
+        "homeSpread": -1.5,
+        "awaySpread": 1.5,
+        "homeSpreadOdds": 100,
+        "awaySpreadOdds": -120,
         "homeMoneyline": -108,
         "awayMoneyline": -109
       },
@@ -3284,12 +3284,12 @@
           "live": "0-0",
           "key": "holiday",
           "name": "Holiday hangover",
-          "team": "Minnesota Timberwolves",
+          "team": "Golden State Warriors",
           "says": "fade",
-          "fact": "Minnesota Timberwolves is a -1.5 favorite right after Christmas.",
+          "fact": "Golden State Warriors is a -1.5 favorite right after Christmas.",
           "record": "46-24",
           "pct": 65.7,
-          "leans": "Golden State Warriors",
+          "leans": "Minnesota Timberwolves",
           "leanPct": 65.7,
           "against": false
         }
@@ -3311,10 +3311,10 @@
         }
       },
       "starterOut": {
-        "checked": "2026-12-27T06:18:20+00:00",
+        "checked": "2026-12-27T23:49:15+00:00",
         "line": {
           "open": 2.5,
-          "now": 1.5
+          "now": -1.5
         },
         "away": [
           {
@@ -3478,21 +3478,21 @@
         ]
       },
       "liveLine": {
-        "awaySpread": -1.5,
-        "homeSpread": 1.5,
-        "awaySpreadOdds": -102,
-        "homeSpreadOdds": -119,
+        "awaySpread": 1.5,
+        "homeSpread": -1.5,
+        "awaySpreadOdds": -120,
+        "homeSpreadOdds": 100,
         "awayMoneyline": -109,
         "homeMoneyline": -108,
         "total": 229.5,
         "overOdds": -109,
         "underOdds": -110,
-        "at": "2026-12-27T23:18:53+00:00"
+        "at": "2026-12-27T23:49:16+00:00"
       },
       "lineMove": {
         "spread": [
           2.5,
-          1.5
+          -1.5
         ],
         "total": [
           223.5,
@@ -3510,14 +3510,24 @@
         },
         "public": {
           "betsHome": 59,
-          "moneyHome": 58,
+          "moneyHome": 59,
           "rlm": null
         },
-        "checked": "2026-12-27T23:18:53+00:00"
+        "checked": "2026-12-27T23:49:16+00:00"
       },
       "gameTotal": 229.5,
       "gameTotalOverOdds": -109,
-      "gameTotalUnderOdds": -110
+      "gameTotalUnderOdds": -110,
+      "totalsFavors": "Under",
+      "totalsRules": [
+        {
+          "rule": 20,
+          "detail": "Minnesota Timberwolves lost the last meeting at home by 5 (Golden State Warriors 119 @ Minnesota Timberwolves 114, 2026-10-28); tonight the underdog with the better record.",
+          "name": "Revenge: under when the team that lost the last meeting at home earlier this season is the underdog with the better record (on trial)",
+          "backtest": "67.0% unders, 61-30 (2018-19 and 2021-22 to 2025-26, replayed in the 2026-12-06 audit); unseen 2018-19 + 2021-22: 21-12; 2024-25 to 2026-27 so far 15-10"
+        }
+      ],
+      "totalsCheck": "Rule 20: Minnesota Timberwolves lost the last meeting at home by 5 (Golden State Warriors 119 @ Minnesota Timberwolves 114, 2026-10-28); tonight the underdog with the better record."
     },
     {
       "espnId": "401910205",
@@ -3940,10 +3950,10 @@
         },
         "public": {
           "betsHome": 32,
-          "moneyHome": 17,
+          "moneyHome": 21,
           "rlm": null
         },
-        "checked": "2026-12-27T22:48:45+00:00"
+        "checked": "2026-12-27T23:49:16+00:00"
       },
       "gameTotal": 219.5,
       "gameTotalOverOdds": -108,
@@ -4277,10 +4287,10 @@
         },
         "public": {
           "betsHome": 39,
-          "moneyHome": 32,
+          "moneyHome": 33,
           "rlm": null
         },
-        "checked": "2026-12-27T22:03:07+00:00"
+        "checked": "2026-12-27T23:49:16+00:00"
       },
       "gameTotal": 222.5,
       "gameTotalOverOdds": -112,
