@@ -85,12 +85,12 @@
       "awayGK": "Matz Sels",
       "awayKeeperSavePct": 61.8,
       "awayMoneyline": 235,
-      "awayScore": null,
+      "awayScore": 0.0,
       "awayStriker": "Jordan Delap (regular starter all season, no change)",
       "awayXGpg": 0.27,
       "competition": "Premier League",
       "confidence": "draw-lean",
-      "correct": null,
+      "correct": false,
       "drawMoneyline": 265,
       "gameTotal": 2.5,
       "gameTotalOverOdds": -165,
@@ -101,7 +101,7 @@
       "homeGK": "Senne Lammens",
       "homeKeeperSavePct": 60.2,
       "homeMoneyline": 104,
-      "homeScore": null,
+      "homeScore": 2.0,
       "homeStriker": "Matheus Cunha (returning from injury \u2014 lineup change)",
       "homeXGpg": -0.07,
       "lineMove": {
@@ -143,7 +143,7 @@
         "underOdds": 130
       },
       "pick": "Draw",
-      "pickReturn": null,
+      "pickReturn": -100.0,
       "result": null,
       "skipped": false,
       "statLines": [
@@ -152,7 +152,14 @@
         "Draw rate 31% vs 38% \u2014 both clear the 25% draw-check floor",
         "Keeper save% 60.2 (Lammens) vs 61.8 (Sels)"
       ],
-      "time": "4:30 PM GMT"
+      "time": "4:30 PM GMT",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickReturn"
+      ]
     },
     {
       "altCategoryTally": "Home 0 \u2013 Draw 0 \u2013 Away 3",
