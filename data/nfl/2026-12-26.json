@@ -16,7 +16,7 @@
       "altCategoryTally": "5-0",
       "altConfidence": "strong",
       "altCorrect": null,
-      "altCover": null,
+      "altCover": true,
       "altPick": "Cincinnati Bengals",
       "altReasons": [
         "Scoring margin: neutral \u2014 the Colts' number (-0.88) was built mostly under released QB Daniel Jones (11 of 14 starts), not tonight's starter Anthony Richardson, and the Bengals' own -0.12 isn't independently strong enough to carry the category alone",
@@ -30,7 +30,7 @@
         "Matchup splits: favors Bengals \u2014 a Colts secondary without Gardner and Walley faces Ja'Marr Chase and a 4,016-yard, 32-TD Burrow attack"
       ],
       "altReturn": null,
-      "altSpreadReturn": null,
+      "altSpreadReturn": 93.46,
       "altTrendCheck": "Bengals prior game (Wk15 @ Carolina, L 20-45, CBS): 369 total yds, 263 pass yds on 23/40 (YPA 6.58), 21 rush att/106 yds \u2014 no pattern matched. Colts prior game (Wk15 @ Tennessee, L 14-20, CBS): 256 total yds, 135 pass yds on 18/32 (YPA 4.22), 24 rush att/121 yds \u2014 no pattern matched.",
       "altTrendFavors": null,
       "auditNote": "Spread corrected from CIN -7 to DraftKings' CIN -9.5 (it didn't match the -450 moneyline); Scoring margin is neutral under the QB-change rule, so the tally is 5-0, still strong Bengals.",
@@ -39,7 +39,7 @@
       "awayPDpg": -0.12,
       "awayQB": "Joe Burrow",
       "awayQBRating": 107.3,
-      "awayScore": null,
+      "awayScore": 41.0,
       "awaySpread": -9.5,
       "awaySpreadOdds": -107,
       "awayYPP": 5.9,
@@ -53,7 +53,7 @@
       "homePDpg": -0.88,
       "homeQB": "Anthony Richardson",
       "homeQBRating": 81.8,
-      "homeScore": null,
+      "homeScore": 23.0,
       "homeSpread": 9.5,
       "homeSpreadOdds": -112,
       "homeYPP": 4.6,
@@ -118,9 +118,9 @@
       ],
       "offGap": 83.9,
       "pick": "Cincinnati Bengals",
-      "pickCover": null,
+      "pickCover": true,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": 93.46,
       "skipped": false,
       "starterOut": {
         "checked": "2026-12-26T20:59:28+00:00",
@@ -192,7 +192,8 @@
           "says": "back",
           "team": "Indianapolis Colts",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         }
       ],
       "thirdConfidence": "pass",
@@ -217,7 +218,30 @@
       ],
       "thirdReturn": null,
       "thirdSpreadReturn": null,
-      "time": "4:30 PM ET"
+      "time": "4:30 PM ET",
+      "altTrendCorrect": null,
+      "altTrendReturn": null,
+      "altTrendCover": null,
+      "altTrendSpreadReturn": null,
+      "altBlowoutCorrect": null,
+      "altBlowoutReturn": null,
+      "altBlowoutCover": null,
+      "altBlowoutSpreadReturn": null,
+      "nflStatsCorrect": null,
+      "nflStatsReturn": null,
+      "nflStatsCover": false,
+      "nflStatsSpreadReturn": -100.0,
+      "final": true,
+      "gradedFields": [
+        "altCover",
+        "altSpreadReturn",
+        "awayScore",
+        "homeScore",
+        "nflStatsCover",
+        "nflStatsSpreadReturn",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altBlowoutCheck": "Neither team's last game was a win (Vikings lost 24-27 to Detroit; Commanders lost 21-22 to Atlanta) \u2014 blowout-win precondition not met for either team; check does not apply.",
@@ -268,16 +292,16 @@
       "homeYPP": 4.9,
       "injuries": {
         "away": {
-          "3127273": "questionable",
+          "4432722": "out",
+          "5153070": "out",
+          "4605488": "out",
           "4360378": "out",
-          "3929865": "out",
-          "4567156": "out",
-          "5081335": "injured reserve"
+          "3929865": "out"
         },
         "home": {
-          "16772": "out",
           "2573079": "out",
           "4259252": "out",
+          "16772": "out",
           "4258198": "out",
           "4360637": "out"
         }
@@ -294,26 +318,26 @@
         "ml": {
           "home": [
             -142.0,
-            -322.0
+            -352.0
           ],
           "away": [
             120.0,
-            261.0
+            282.0
           ]
         },
-        "checked": "2026-12-26T23:52:56+00:00"
+        "checked": "2026-12-27T00:48:42+00:00"
       },
       "liveLine": {
         "awaySpread": 7,
         "homeSpread": -7,
-        "awaySpreadOdds": -110,
-        "homeSpreadOdds": -109,
-        "awayMoneyline": 261,
-        "homeMoneyline": -322,
+        "awaySpreadOdds": -105,
+        "homeSpreadOdds": -115,
+        "awayMoneyline": 282,
+        "homeMoneyline": -352,
         "total": 41.5,
         "overOdds": -111,
         "underOdds": -108,
-        "at": "2026-12-26T23:52:56+00:00"
+        "at": "2026-12-27T00:48:42+00:00"
       },
       "offGap": 35.5,
       "pick": null,
