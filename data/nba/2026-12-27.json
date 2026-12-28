@@ -2880,10 +2880,10 @@
       "injuries": {
         "away": {
           "5157066": "out",
-          "2530530": "day-to-day",
           "4396909": "out",
           "3149673": "out",
-          "4396993": "out"
+          "4396993": "out",
+          "4592829": "out"
         },
         "home": {
           "4066648": "out",
@@ -3970,14 +3970,14 @@
       "awaySpreadOdds": -111.0,
       "homeMoneyline": -131.0,
       "awayMoneyline": 111.0,
-      "statsSpread": -2.5,
+      "statsSpread": 1.5,
       "statsLine": {
-        "homeSpread": -2.5,
-        "awaySpread": 2.5,
-        "homeSpreadOdds": -106,
-        "awaySpreadOdds": -114,
-        "homeMoneyline": -131,
-        "awayMoneyline": 111
+        "homeSpread": 1.5,
+        "awaySpread": -1.5,
+        "homeSpreadOdds": -111,
+        "awaySpreadOdds": -109,
+        "homeMoneyline": 100,
+        "awayMoneyline": -118
       },
       "totalsLine": 221.5,
       "totalsLock": {
@@ -3997,20 +3997,6 @@
       ],
       "totalsCheck": "Rule 25: The Poisson model of this season's scoring says 227.0, 6.5 above the opening total of 220.5: over. Locked at 221.5, the total when this first showed.",
       "storylines": [
-        {
-          "weight": 1,
-          "live": "0-0",
-          "key": "holiday",
-          "name": "Holiday hangover",
-          "team": "Los Angeles Lakers",
-          "says": "fade",
-          "fact": "Los Angeles Lakers is a -2.5 favorite right after Christmas.",
-          "record": "46-24",
-          "pct": 65.7,
-          "leans": "Memphis Grizzlies",
-          "leanPct": 65.7,
-          "against": false
-        },
         {
           "weight": 1,
           "live": "3-7",
@@ -4041,6 +4027,20 @@
         },
         {
           "weight": 1,
+          "live": "0-0",
+          "key": "holiday",
+          "name": "Holiday hangover",
+          "team": "Memphis Grizzlies",
+          "says": "fade",
+          "fact": "Memphis Grizzlies is a -1.5 favorite right after Christmas.",
+          "record": "46-24",
+          "pct": 65.7,
+          "leans": "Los Angeles Lakers",
+          "leanPct": 65.7,
+          "against": false
+        },
+        {
+          "weight": 1,
           "live": "6-18",
           "key": "star_back",
           "name": "The star is back",
@@ -4062,7 +4062,7 @@
           "says": "back",
           "unit": "sell 7",
           "sell": 7,
-          "line": -9.5,
+          "line": -5.5,
           "price": 241,
           "fact": "Los Angeles Lakers at its spread sold 7 points, the same spot as The star is back.",
           "record": "152-279",
@@ -4083,15 +4083,16 @@
           "4596528": "day-to-day"
         },
         "home": {
-          "5113969": "day-to-day",
-          "3945274": "day-to-day"
+          "5113969": "out",
+          "3945274": "out",
+          "4066457": "day-to-day"
         }
       },
       "starterOut": {
-        "checked": "2026-12-27T21:17:27+00:00",
+        "checked": "2026-12-28T00:19:38+00:00",
         "line": {
           "open": -2.5,
-          "now": -2.5
+          "now": 1.5
         },
         "away": [
           {
@@ -4177,8 +4178,8 @@
           {
             "player": "Luka Doncic",
             "pos": "PG",
-            "status": "Day-To-Day",
-            "out": false,
+            "status": "Out",
+            "out": true,
             "lastGame": false,
             "missed": 1,
             "avg": [
@@ -4251,38 +4252,116 @@
                 ]
               }
             ]
+          },
+          {
+            "player": "Austin Reaves",
+            "pos": "PG",
+            "status": "Day-To-Day",
+            "out": false,
+            "lastGame": true,
+            "missed": 0,
+            "avg": [
+              25,
+              35.8,
+              25.1,
+              4.2,
+              5.2,
+              2.4
+            ],
+            "gainers": [
+              {
+                "player": "Quentin Grimes",
+                "pos": "SG",
+                "with": [
+                  24,
+                  27.7,
+                  10.6,
+                  2.5,
+                  2.7,
+                  1.4
+                ],
+                "without": [
+                  5,
+                  35.8,
+                  22.2,
+                  5.4,
+                  4.6,
+                  4.2
+                ]
+              },
+              {
+                "player": "Collin Sexton",
+                "pos": "SG",
+                "with": [
+                  24,
+                  16.0,
+                  9.5,
+                  2.0,
+                  2.0,
+                  0.9
+                ],
+                "without": [
+                  6,
+                  22.8,
+                  13.0,
+                  1.5,
+                  3.5,
+                  1.5
+                ]
+              },
+              {
+                "player": "Matisse Thybulle",
+                "pos": "SG",
+                "with": [
+                  24,
+                  22.7,
+                  6.0,
+                  2.2,
+                  1.0,
+                  1.2
+                ],
+                "without": [
+                  6,
+                  25.8,
+                  9.2,
+                  3.3,
+                  0.8,
+                  2.0
+                ]
+              }
+            ]
           }
         ]
       },
       "liveLine": {
-        "awaySpread": 2.5,
-        "homeSpread": -2.5,
-        "awaySpreadOdds": -114,
-        "homeSpreadOdds": -106,
-        "awayMoneyline": 111,
-        "homeMoneyline": -131,
-        "total": 222.5,
-        "overOdds": -112,
-        "underOdds": -108,
-        "at": "2026-12-27T21:48:17+00:00"
+        "awaySpread": -1.5,
+        "homeSpread": 1.5,
+        "awaySpreadOdds": -109,
+        "homeSpreadOdds": -111,
+        "awayMoneyline": -118,
+        "homeMoneyline": 100,
+        "total": 220.5,
+        "overOdds": -108,
+        "underOdds": -112,
+        "at": "2026-12-28T00:19:39+00:00"
       },
       "lineMove": {
         "spread": [
           -2.5,
-          -2.5
+          1.5
         ],
         "total": [
           220.5,
-          222.5
+          220.5
         ],
         "ml": {
           "home": [
             -137.0,
-            -131.0
+            100.0
           ],
           "away": [
             116.0,
-            111.0
+            -118.0
           ]
         },
         "public": {
@@ -4290,11 +4369,11 @@
           "moneyHome": 33,
           "rlm": null
         },
-        "checked": "2026-12-27T23:49:16+00:00"
+        "checked": "2026-12-28T00:19:39+00:00"
       },
-      "gameTotal": 222.5,
-      "gameTotalOverOdds": -112,
-      "gameTotalUnderOdds": -108,
+      "gameTotal": 220.5,
+      "gameTotalOverOdds": -108,
+      "gameTotalUnderOdds": -112,
       "statsFavors": "Los Angeles Lakers",
       "statsRules": [
         {
