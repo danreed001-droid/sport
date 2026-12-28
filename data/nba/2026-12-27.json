@@ -2963,17 +2963,18 @@
       "storylines": [
         {
           "weight": 1,
-          "live": "2-2",
+          "live": "2-4",
           "key": "holiday",
           "name": "Holiday hangover",
           "team": "Denver Nuggets",
           "says": "fade",
           "fact": "Denver Nuggets is a -12.5 favorite right after Christmas.",
-          "record": "48-26",
-          "pct": 64.9,
+          "record": "48-28",
+          "pct": 63.2,
           "leans": "Indiana Pacers",
-          "leanPct": 64.9,
-          "against": false
+          "leanPct": 63.2,
+          "against": false,
+          "result": "miss"
         }
       ],
       "injuries": {
@@ -3354,7 +3355,14 @@
       },
       "gameTotal": 231.5,
       "gameTotalOverOdds": -113,
-      "gameTotalUnderOdds": -107
+      "gameTotalUnderOdds": -107,
+      "awayScore": 102.0,
+      "homeScore": 125.0,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "espnId": "401910204",
@@ -3380,17 +3388,18 @@
       "storylines": [
         {
           "weight": 1,
-          "live": "2-2",
+          "live": "2-4",
           "key": "holiday",
           "name": "Holiday hangover",
           "team": "Golden State Warriors",
           "says": "fade",
           "fact": "Golden State Warriors is a -1.5 favorite right after Christmas.",
-          "record": "48-26",
-          "pct": 64.9,
+          "record": "48-28",
+          "pct": 63.2,
           "leans": "Minnesota Timberwolves",
-          "leanPct": 64.9,
-          "against": false
+          "leanPct": 63.2,
+          "against": false,
+          "result": "hit"
         }
       ],
       "injuries": {
@@ -3458,7 +3467,18 @@
           "backtest": "67.0% unders, 61-30 (2018-19 and 2021-22 to 2025-26, replayed in the 2026-12-06 audit); unseen 2018-19 + 2021-22: 21-12; 2024-25 to 2026-27 so far 15-10"
         }
       ],
-      "totalsCheck": "Rule 20: Minnesota Timberwolves lost the last meeting at home by 5 (Golden State Warriors 119 @ Minnesota Timberwolves 114, 2026-10-28); tonight the underdog with the better record."
+      "totalsCheck": "Rule 20: Minnesota Timberwolves lost the last meeting at home by 5 (Golden State Warriors 119 @ Minnesota Timberwolves 114, 2026-10-28); tonight the underdog with the better record.",
+      "awayScore": 104.0,
+      "homeScore": 105.0,
+      "totalsCorrect": true,
+      "totalsReturn": 90.91,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "totalsCorrect",
+        "totalsReturn"
+      ]
     },
     {
       "espnId": "401910205",
@@ -3484,16 +3504,16 @@
       "storylines": [
         {
           "weight": 1,
-          "live": "2-2",
+          "live": "2-4",
           "key": "holiday",
           "name": "Holiday hangover",
           "team": "Philadelphia 76ers",
           "says": "fade",
           "fact": "Philadelphia 76ers is a -11.5 favorite right after Christmas.",
-          "record": "48-26",
-          "pct": 64.9,
+          "record": "48-28",
+          "pct": 63.2,
           "leans": "LA Clippers",
-          "leanPct": 64.9,
+          "leanPct": 63.2,
           "against": false
         },
         {
@@ -3851,16 +3871,16 @@
       "storylines": [
         {
           "weight": 1,
-          "live": "2-2",
+          "live": "2-4",
           "key": "holiday",
           "name": "Holiday hangover",
           "team": "Los Angeles Lakers",
           "says": "fade",
           "fact": "Los Angeles Lakers is a -1.5 favorite right after Christmas.",
-          "record": "48-26",
-          "pct": 64.9,
+          "record": "48-28",
+          "pct": 63.2,
           "leans": "Memphis Grizzlies",
-          "leanPct": 64.9,
+          "leanPct": 63.2,
           "against": false
         },
         {
