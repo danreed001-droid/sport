@@ -32,6 +32,7 @@ from lib import nfl_dvp  # noqa: E402
 from lib import team_strength  # noqa: E402
 from lib import game_notes  # noqa: E402
 from lib import trend_patterns  # noqa: E402
+from lib import blowout_signs  # noqa: E402
 from lib.picks import game_id, grade, grade_total, grade_under, is_final, line_for, mine_view, ml_skip, side_of, stake, staked, stats_view, team_for  # noqa: E402
 
 REPO = os.environ.get("GITHUB_REPOSITORY", "danreed001-droid/sport")
@@ -1976,6 +1977,21 @@ def trend_pattern_table(plays):
     return {"names": {k: {"name": v[0], "what": v[1], "side": v[2]} for k, v in trend_patterns.PATTERNS.items()}, "rec": rec}
 
 
+def blowout_sign_table(plays):
+    """The Blowout check's five signs in words, and this season's record against the spread per sport:
+    by how many signs fit ("n") and for picks where each sign was one of them ("s"; these overlap)."""
+    rec = {}
+    for p in plays:
+        if p.get("w") != "blowout" or not p.get("bw") or p.get("a") not in ("W", "L", "P"):
+            continue
+        by = rec.setdefault(p["s"], {"n": {}, "s": {}})
+        for part, k in [("n", str(p["bw"]["n"]))] + [("s", str(k)) for k in p["bw"].get("s") or []]:
+            row = by[part].setdefault(k, {"w": 0, "l": 0, "p": 0, "u": 0.0})
+            row[p["a"].lower()] += 1
+            row["u"] = round(row["u"] + (p.get("ap") or 0), 2)
+    return {"names": {k: {"name": v[0], "what": v[1]} for k, v in blowout_signs.SIGNS.items()}, "rec": rec}
+
+
 # Trend/blowout are only populated on NFL and CFB games, stats only on NBA
 # games and nflstats only on NFL games; every other sport's games lack these
 # keys entirely so these "models" contribute nothing outside their sport.
@@ -2877,6 +2893,9 @@ def slate_payload(all_docs, mypicks, slate_date, with_rosters=True):
                 tp = trend_patterns.matched(g)
                 if tp:
                     row["trendPat"] = tp   # which last-game pattern(s) the Trend check matched
+                bw = blowout_signs.matched(sport, date_str, g)
+                if bw:
+                    row["blowSigns"] = bw   # which of the Blowout check's five signs fit
                 if sport in POSS_FILES and row["final"]:
                     pz = soccer_poss(date_str, g.get("away"), g.get("home"), sport)
                     if pz:
@@ -3037,6 +3056,8 @@ def build():
                         play["rr"] = play_rules
                     if who == "trend" and trend_patterns.key(g):
                         play["pt"] = trend_patterns.key(g)   # the pattern letter(s) behind the pick
+                    if who == "blowout" and blowout_signs.matched(sport, date_str, g):
+                        play["bw"] = blowout_signs.matched(sport, date_str, g)   # {n: signs that fit, s: which}
                     if who == "mine":
                         pk = picks_today.get(game_id(sport, date_str, g)) or {}
                         lead = lead_minutes(date_str, pk.get("time"), pk.get("submittedAt"))
@@ -3238,6 +3259,7 @@ def build():
         "statsBackfilled": stats_backfilled,
         "nflStatsRules": nfl_rules,
         "trendPatterns": trend_pattern_table(plays),
+        "blowoutSigns": blowout_sign_table(plays),
         "ncaabStatsRules": ncaab_rules,
         "health": read_health(),
         "manual": read_manual(),

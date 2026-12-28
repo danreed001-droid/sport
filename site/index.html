@@ -461,6 +461,9 @@ details.tv table{min-width:0;}
 .badge{position:relative;border:1px solid var(--rule);border-left:3px solid var(--bc,var(--rule-2));background:linear-gradient(180deg,var(--surface-2),transparent 160%);transition:transform .12s ease,border-color .12s ease;}
 .badge:hover{transform:translateY(-1px);}
 .badge .tpat{display:block;margin-top:2px;font-size:11px;font-weight:600;color:var(--muted);}
+details.why ul.bsigns{list-style:none;margin:6px 0 4px;padding:0;}
+.bsigns li{display:flex;gap:8px;margin:3px 0;} .bsigns i{font-style:normal;font-weight:700;width:1em;flex:none;color:var(--blowout-ink);} .bsigns .off{opacity:.62;}
+.bsnote{display:block;font-size:11.5px;color:var(--muted);}
 .badge.ledger{--bc:var(--ledger-ink);} .badge.opinion{--bc:var(--opinion-ink);} .badge.trend{--bc:var(--trend-ink);} .badge.blowout{--bc:var(--blowout-ink);}
 .badge.stats{--bc:var(--stats-ink);} .badge.nflstats{--bc:var(--nflstats-ink);} .badge.ncaabstats{--bc:var(--ncaabstats-ink);} .badge.totals{--bc:var(--totals-ink);} .badge.nc{--bc:var(--nc-ink);}
 .badge.satout{border-style:dashed;border-left-style:solid;opacity:.72;}
@@ -2029,9 +2032,28 @@ footer b{color:var(--ink);}
       return '<div class="badge trend"><span class="lbl">Trend check</span><span class="val">'+esc(g.altTrendFavors)+resultChips(g.results&&g.results.trend)+'</span>'+trendPatLine(sport, g)+'</div>';
     return '<div class="badge trend"><span class="lbl">Trend check</span><span class="val none">No signal</span></div>';
   }
-  function blowoutBadge(g){
-    if(g.altBlowoutFavors)
-      return '<div class="badge blowout"><span class="lbl">Blowout check</span><span class="val">'+esc(g.altBlowoutFavors)+resultChips(g.results&&g.results.blowout)+'</span></div>';
+  // Blowout check signs (2026-12-28, the user's ask: "do the same for blowout check"): g.blowSigns =
+  // {n: how many of the five fit, s: which} and DATA.blowoutSigns = {names, rec} (lib/blowout_signs.py).
+  function blowRec(sport, part, k){
+    var r = (((((DATA.blowoutSigns||{}).rec||{})[sport]||{})[part])||{})[k];
+    return r ? {wl: r.w+'-'+r.l+(r.p ? '-'+r.p : ''), u: r.u} : null;
+  }
+  function blowWhy(sport, g){
+    var B = g.blowSigns, N = (DATA.blowoutSigns||{}).names; if(!B || !N || !g.altBlowoutFavors) return '';
+    var r = blowRec(sport, 'n', B.n), SP = sport==='nfl' ? 'NFL' : 'college football';
+    var faded = g.altBlowoutFavors===g.home ? g.away : g.home;
+    var signs = B.s ? '<ul class="bsigns">'+[1,2,3,4,5].map(function(k){
+      var on = B.s.indexOf(k)>=0, sr = blowRec(sport, 's', k);
+      return '<li class="'+(on ? 'on' : 'off')+'"><i aria-hidden="true">'+(on ? '✓' : '–')+'</i><span><b>'+esc(N[k].name)+'</b><span class="sr">'+(on ? ' (fits)' : ' (does not fit)')+'</span>: '+esc(N[k].what)+(on && sr ? ' · <span class="mono">'+sr.wl+'</span>' : '')+'</span></li>';
+    }).join('')+'</ul><span class="bsnote">The record by each ✓ is '+SP+' picks this season where that sign fit, against the spread.</span>' : '';
+    return '<li><b>Big win that may not carry over</b><br>'+esc(faded)+' won its last game by 17 or more, and '+B.n+' of the 5 warning signs fit (it takes 3). <b>+6 to '+esc(g.altBlowoutFavors)+'</b> (the opponent).'+signs+'</li>'
+      + '<li><b>'+B.n+' of 5 this season, '+SP+':</b> '+(r ? '<span class="mono">'+r.wl+'</span> against the spread, <span class="mono">'+(r.u<0 ? '−' : '+')+'$'+Math.abs(Math.round(r.u)).toLocaleString('en-US')+'</span> at $100 a bet' : 'no graded picks yet')+'.</li>';
+  }
+  function blowoutBadge(sport, g){
+    if(g.altBlowoutFavors){
+      var B = g.blowSigns, r = B && blowRec(sport, 'n', B.n);
+      return '<div class="badge blowout"><span class="lbl">Blowout check</span><span class="val">'+esc(g.altBlowoutFavors)+resultChips(g.results&&g.results.blowout)+'</span>'+(B ? '<span class="tpat">'+B.n+' of 5 signs'+(r ? ' · '+r.wl+' ATS' : '')+'</span>' : '')+'</div>';
+    }
     return '<div class="badge blowout"><span class="lbl">Blowout check</span><span class="val none">No signal</span></div>';
   }
   function ruleSeason(n, list){
@@ -4945,12 +4967,12 @@ footer b{color:var(--ink);}
     var sit = vetoed(g);
     var B = function(label, cls, html){ return sit.indexOf(label)>=0 ? satBadge(cls, label, g) : html; };
     var models = B('The Ledger','ledger',ledgerBadge(g)) + B('Second Opinion','opinion',altBadge(g))
-      + (football ? B('Trend check','trend',trendBadge(sport, g))+B('Blowout check','blowout',blowoutBadge(g)) : '')
+      + (football ? B('Trend check','trend',trendBadge(sport, g))+B('Blowout check','blowout',blowoutBadge(sport, g)) : '')
       + (sport==='nba' ? B('NBA Stats','stats',statsBadge(g))+totalsBadge(g) : '') + (sport==='nfl' ? B('NFL Stats','nflstats',nflStatsBadge(g)) : '') + (sport==='ncaab' ? B('NCAAB Stats','ncaabstats',ncaabStatsBadge(g)) : '') + ncBadge(g);
     var checks = '';
     if(football){
       if(g.altTrendCheck) checks += '<details class="why"><summary style="color:var(--trend-ink)">Trend check — why</summary><ul>'+trendPatWhy(sport, g)+'<li>'+esc(g.altTrendCheck)+'</li></ul></details>';
-      if(g.altBlowoutCheck) checks += '<details class="why"><summary style="color:var(--blowout-ink)">Blowout check — why</summary><ul><li>'+esc(g.altBlowoutCheck)+'</li></ul></details>';
+      if(g.altBlowoutCheck) checks += '<details class="why"><summary style="color:var(--blowout-ink)">Blowout check — why</summary><ul>'+blowWhy(sport, g)+'<li>'+esc(g.altBlowoutCheck)+'</li></ul></details>';
     }
     if(sport==='nba' && g.statsRules && g.statsRules.length){
       checks += '<details class="why"><summary style="color:var(--stats-ink)">NBA Stats — why ('+g.statsRules.length+' rule'+(g.statsRules.length>1?'s':'')+(famCount(ruleNums(g), nbaFam)>1?' · <span class="stacked">stacked</span>':'')+')</summary><ul>'

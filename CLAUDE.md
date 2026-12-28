@@ -2039,6 +2039,14 @@ Trend check badge shows "Pattern C · 5-1 ATS" and "Trend check — why" starts 
 that pattern's record this season in that sport (C + D together counts apart from C alone). A note it can't read
 shows no pattern line. `python3 scripts/test_trend_patterns.py` checks it against 46 picks read by hand.
 
+Blowout check signs (2026-12-28, the user's ask: "do the same for blowout check"): `scripts/lib/blowout_signs.py`
+holds the check's five warning signs in plain words. Which ones fit: `data/blowout_signs.json` (every pick through
+2026-12-27, read by hand from the notes; add a line to correct or fill in a pick), else `read_signs`, which only
+answers when a numbered note adds up (its own "N of 5" and the stored spread); otherwise just the count shows.
+`blowSigns` {n, s} on payload games, `bw` on pick-log rows, `blowout_sign_table` -> `blowoutSigns` {names, rec: by
+count "n" and by sign "s", which overlap}. The badge says "4 of 5 signs · 7-5 ATS"; "Blowout check — why" lists the
+five signs with a tick and record. `python3 scripts/test_blowout_signs.py` checks the list, the notes and the reader.
+
 Game notes (2026-12-18, the user's ask: "a section to older games where I can add notes of what
 happened ... hopefully these notes will show a pattern down the line"; all sports): every finished
 game's card has a **Notes** tab (`noteBox` in site/index.html, last in `cardTabs`; today's finished
