@@ -3874,8 +3874,8 @@
       ],
       "injuries": {
         "away": {
+          "4594326": "out",
           "4593016": "out",
-          "4594326": "day-to-day",
           "5231919": "out",
           "4596528": "day-to-day",
           "4065733": "out"
@@ -3887,12 +3887,90 @@
         }
       },
       "starterOut": {
-        "checked": "2026-12-28T01:14:49+00:00",
+        "checked": "2026-12-28T01:20:26+00:00",
         "line": {
           "open": -2.5,
           "now": 1.5
         },
         "away": [
+          {
+            "player": "Kris Murray",
+            "pos": "SF",
+            "status": "Out",
+            "out": true,
+            "lastGame": true,
+            "missed": 0,
+            "avg": [
+              29,
+              20.1,
+              4.5,
+              3.2,
+              1.6,
+              0.6
+            ],
+            "gainers": [
+              {
+                "player": "Jaylen Wells",
+                "pos": "SF",
+                "with": [
+                  29,
+                  24.5,
+                  9.1,
+                  3.3,
+                  1.3,
+                  1.6
+                ],
+                "without": [
+                  4,
+                  30.5,
+                  16.0,
+                  4.2,
+                  1.0,
+                  2.5
+                ]
+              },
+              {
+                "player": "Cameron Boozer",
+                "pos": "SF",
+                "with": [
+                  15,
+                  28.3,
+                  16.6,
+                  8.3,
+                  5.1,
+                  1.7
+                ],
+                "without": [
+                  4,
+                  32.0,
+                  11.8,
+                  10.0,
+                  4.5,
+                  1.2
+                ]
+              },
+              {
+                "player": "Jerami Grant",
+                "pos": "SF",
+                "with": [
+                  19,
+                  21.6,
+                  10.7,
+                  1.7,
+                  1.7,
+                  1.7
+                ],
+                "without": [
+                  4,
+                  22.5,
+                  11.8,
+                  3.2,
+                  2.0,
+                  2.0
+                ]
+              }
+            ]
+          },
           {
             "player": "Ty Jerome",
             "pos": "PG",
@@ -3967,84 +4045,6 @@
                   2.2,
                   1.8,
                   1.2
-                ]
-              }
-            ]
-          },
-          {
-            "player": "Kris Murray",
-            "pos": "SF",
-            "status": "Day-To-Day",
-            "out": false,
-            "lastGame": true,
-            "missed": 0,
-            "avg": [
-              29,
-              20.1,
-              4.5,
-              3.2,
-              1.6,
-              0.6
-            ],
-            "gainers": [
-              {
-                "player": "Jaylen Wells",
-                "pos": "SF",
-                "with": [
-                  29,
-                  24.5,
-                  9.1,
-                  3.3,
-                  1.3,
-                  1.6
-                ],
-                "without": [
-                  4,
-                  30.5,
-                  16.0,
-                  4.2,
-                  1.0,
-                  2.5
-                ]
-              },
-              {
-                "player": "Cameron Boozer",
-                "pos": "SF",
-                "with": [
-                  15,
-                  28.3,
-                  16.6,
-                  8.3,
-                  5.1,
-                  1.7
-                ],
-                "without": [
-                  4,
-                  32.0,
-                  11.8,
-                  10.0,
-                  4.5,
-                  1.2
-                ]
-              },
-              {
-                "player": "Jerami Grant",
-                "pos": "SF",
-                "with": [
-                  19,
-                  21.6,
-                  10.7,
-                  1.7,
-                  1.7,
-                  1.7
-                ],
-                "without": [
-                  4,
-                  22.5,
-                  11.8,
-                  3.2,
-                  2.0,
-                  2.0
                 ]
               }
             ]
@@ -4210,34 +4210,34 @@
         ]
       },
       "liveLine": {
-        "awaySpread": -1.5,
-        "homeSpread": 1.5,
-        "awaySpreadOdds": -109,
-        "homeSpreadOdds": -111,
-        "awayMoneyline": -123,
-        "homeMoneyline": 104,
-        "total": 220.5,
-        "overOdds": -108,
-        "underOdds": -112,
-        "at": "2026-12-28T01:14:49+00:00"
+        "awaySpread": 1.5,
+        "homeSpread": -1.5,
+        "awaySpreadOdds": -107,
+        "homeSpreadOdds": -113,
+        "awayMoneyline": 105,
+        "homeMoneyline": -124,
+        "total": 223.5,
+        "overOdds": -112,
+        "underOdds": -108,
+        "at": "2026-12-28T01:20:27+00:00"
       },
       "lineMove": {
         "spread": [
           -2.5,
-          1.5
+          -1.5
         ],
         "total": [
           220.5,
-          220.5
+          223.5
         ],
         "ml": {
           "home": [
             -137.0,
-            104.0
+            -124.0
           ],
           "away": [
             116.0,
-            -123.0
+            105.0
           ]
         },
         "public": {
@@ -4245,7 +4245,7 @@
           "moneyHome": 31,
           "rlm": null
         },
-        "checked": "2026-12-28T00:47:40+00:00"
+        "checked": "2026-12-28T01:20:27+00:00"
       },
       "gameTotal": 220.5,
       "gameTotalOverOdds": -108,
