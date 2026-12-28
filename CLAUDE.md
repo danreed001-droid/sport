@@ -2031,6 +2031,14 @@ in data.json; the "Your calls" section (`callsHtml`/`renderCalls`, after the Pic
 jump-bar chip) switches between the two kinds and shows called-it W-L, the named
 team's W-L and ATS, by sport / favorite-underdog / home-road, and every call.
 
+Trend check patterns (2026-12-28, the user's ask: the pattern's explanation and its result on the page):
+`scripts/lib/trend_patterns.py` holds the four patterns (A-D) in plain words and reads which one(s) matched from the
+stored `altTrendCheck` text (no field for it in the slate docs); `matched` -> `trendPat` on payload games, `key`
+("C", "C+D") -> `pt` on pick-log rows, `trend_pattern_table` -> `trendPatterns` {names, rec} in data.json. The card's
+Trend check badge shows "Pattern C · 5-1 ATS" and "Trend check — why" starts with the pattern, who got the +2 and
+that pattern's record this season in that sport (C + D together counts apart from C alone). A note it can't read
+shows no pattern line. `python3 scripts/test_trend_patterns.py` checks it against 46 picks read by hand.
+
 Game notes (2026-12-18, the user's ask: "a section to older games where I can add notes of what
 happened ... hopefully these notes will show a pattern down the line"; all sports): every finished
 game's card has a **Notes** tab (`noteBox` in site/index.html, last in `cardTabs`; today's finished

@@ -460,6 +460,7 @@ details.tv table{min-width:0;}
 .meter-sub{font-size:11px;color:var(--muted);text-align:center;}
 .badge{position:relative;border:1px solid var(--rule);border-left:3px solid var(--bc,var(--rule-2));background:linear-gradient(180deg,var(--surface-2),transparent 160%);transition:transform .12s ease,border-color .12s ease;}
 .badge:hover{transform:translateY(-1px);}
+.badge .tpat{display:block;margin-top:2px;font-size:11px;font-weight:600;color:var(--muted);}
 .badge.ledger{--bc:var(--ledger-ink);} .badge.opinion{--bc:var(--opinion-ink);} .badge.trend{--bc:var(--trend-ink);} .badge.blowout{--bc:var(--blowout-ink);}
 .badge.stats{--bc:var(--stats-ink);} .badge.nflstats{--bc:var(--nflstats-ink);} .badge.ncaabstats{--bc:var(--ncaabstats-ink);} .badge.totals{--bc:var(--totals-ink);} .badge.nc{--bc:var(--nc-ink);}
 .badge.satout{border-style:dashed;border-left-style:solid;opacity:.72;}
@@ -1997,9 +1998,35 @@ footer b{color:var(--ink);}
       return '<div class="badge opinion"><span class="lbl">Second Opinion</span><span class="val">'+esc(g.altPick)+resultChips(g.results&&g.results.alt)+'</span><span class="tier">'+esc(TIER[g.altConfidence]||g.altConfidence)+' · '+esc(g.altCategoryTally||'')+'</span></div>';
     return '<div class="badge opinion"><span class="lbl">Second Opinion</span><span class="val none">Pass'+(g.altCategoryTally?' ('+esc(g.altCategoryTally)+')':'')+'</span></div>';
   }
-  function trendBadge(g){
+  // Trend check patterns (2026-12-28, the user's ask: the pattern's explanation and its result on
+  // the page): g.trendPat = [{p: letter, for: team}] and DATA.trendPatterns = {names, rec}, both from
+  // build_site.py (lib/trend_patterns.py reads the letters from the stored note).
+  function trendPatKey(g){
+    return (g.trendPat||[]).filter(function(x){ return x['for']===g.altTrendFavors; }).map(function(x){ return x.p; }).sort().join('+');
+  }
+  function trendPatRec(sport, k){
+    var r = (((DATA.trendPatterns||{}).rec||{})[sport]||{})[k];
+    return r ? {wl: r.w+'-'+r.l+(r.p ? '-'+r.p : ''), u: r.u} : null;
+  }
+  function trendPatName(k){ return 'Pattern'+(k.length>1 ? 's ' : ' ')+k.replace(/\+/g, ' + '); }
+  function trendPatLine(sport, g){
+    var k = trendPatKey(g); if(!k) return '';
+    var r = trendPatRec(sport, k);
+    return '<span class="tpat">'+trendPatName(k)+(r ? ' · '+r.wl+' ATS' : '')+'</span>';
+  }
+  function trendPatWhy(sport, g){
+    var k = trendPatKey(g), N = (DATA.trendPatterns||{}).names; if(!k || !N) return '';
+    var r = trendPatRec(sport, k), SP = sport==='nfl' ? 'NFL' : 'college football';
+    var rows = g.trendPat.map(function(x){
+      var n = N[x.p]; if(!n) return '';
+      var other = x['for']===g.home ? g.away : g.home, did = n.side==='own' ? x['for'] : other;
+      return '<li><b>Pattern '+x.p+' · '+esc(n.name)+'</b><br>'+esc(did)+': '+esc(n.what.charAt(0).toLowerCase()+n.what.slice(1))+' <b>+2 to '+esc(x['for'])+'</b>'+(n.side==='own' ? '' : ' (the opponent)')+'.</li>';
+    }).join('');
+    return rows + '<li><b>'+trendPatName(k)+' this season, '+SP+':</b> '+(r ? '<span class="mono">'+r.wl+'</span> against the spread, <span class="mono">'+(r.u<0 ? '−' : '+')+'$'+Math.abs(Math.round(r.u)).toLocaleString('en-US')+'</span> at $100 a bet'+(k.length>1 ? ' (picks where both matched)' : ' (picks where only '+k+' matched)') : 'no graded picks yet')+'.</li>';
+  }
+  function trendBadge(sport, g){
     if(g.altTrendFavors)
-      return '<div class="badge trend"><span class="lbl">Trend check</span><span class="val">'+esc(g.altTrendFavors)+resultChips(g.results&&g.results.trend)+'</span></div>';
+      return '<div class="badge trend"><span class="lbl">Trend check</span><span class="val">'+esc(g.altTrendFavors)+resultChips(g.results&&g.results.trend)+'</span>'+trendPatLine(sport, g)+'</div>';
     return '<div class="badge trend"><span class="lbl">Trend check</span><span class="val none">No signal</span></div>';
   }
   function blowoutBadge(g){
@@ -4918,11 +4945,11 @@ footer b{color:var(--ink);}
     var sit = vetoed(g);
     var B = function(label, cls, html){ return sit.indexOf(label)>=0 ? satBadge(cls, label, g) : html; };
     var models = B('The Ledger','ledger',ledgerBadge(g)) + B('Second Opinion','opinion',altBadge(g))
-      + (football ? B('Trend check','trend',trendBadge(g))+B('Blowout check','blowout',blowoutBadge(g)) : '')
+      + (football ? B('Trend check','trend',trendBadge(sport, g))+B('Blowout check','blowout',blowoutBadge(g)) : '')
       + (sport==='nba' ? B('NBA Stats','stats',statsBadge(g))+totalsBadge(g) : '') + (sport==='nfl' ? B('NFL Stats','nflstats',nflStatsBadge(g)) : '') + (sport==='ncaab' ? B('NCAAB Stats','ncaabstats',ncaabStatsBadge(g)) : '') + ncBadge(g);
     var checks = '';
     if(football){
-      if(g.altTrendCheck) checks += '<details class="why"><summary style="color:var(--trend-ink)">Trend check — why</summary><ul><li>'+esc(g.altTrendCheck)+'</li></ul></details>';
+      if(g.altTrendCheck) checks += '<details class="why"><summary style="color:var(--trend-ink)">Trend check — why</summary><ul>'+trendPatWhy(sport, g)+'<li>'+esc(g.altTrendCheck)+'</li></ul></details>';
       if(g.altBlowoutCheck) checks += '<details class="why"><summary style="color:var(--blowout-ink)">Blowout check — why</summary><ul><li>'+esc(g.altBlowoutCheck)+'</li></ul></details>';
     }
     if(sport==='nba' && g.statsRules && g.statsRules.length){

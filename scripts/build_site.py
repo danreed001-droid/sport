@@ -31,6 +31,7 @@ from lib import pos_mix  # noqa: E402
 from lib import nfl_dvp  # noqa: E402
 from lib import team_strength  # noqa: E402
 from lib import game_notes  # noqa: E402
+from lib import trend_patterns  # noqa: E402
 from lib.picks import game_id, grade, grade_total, grade_under, is_final, line_for, mine_view, ml_skip, side_of, stake, staked, stats_view, team_for  # noqa: E402
 
 REPO = os.environ.get("GITHUB_REPOSITORY", "danreed001-droid/sport")
@@ -1962,6 +1963,19 @@ def story_vetoed(date_str, g, side):
     return (net < 0) if side == "home" else (net > 0)
 
 
+def trend_pattern_table(plays):
+    """The Trend check's four patterns in words, and this season's record against the spread by
+    the pattern(s) behind each pick ("C", or "C+D" when both matched), per sport."""
+    rec = {}
+    for p in plays:
+        if p.get("w") != "trend" or not p.get("pt") or p.get("a") not in ("W", "L", "P"):
+            continue
+        row = rec.setdefault(p["s"], {}).setdefault(p["pt"], {"w": 0, "l": 0, "p": 0, "u": 0.0})
+        row[p["a"].lower()] += 1
+        row["u"] = round(row["u"] + (p.get("ap") or 0), 2)
+    return {"names": {k: {"name": v[0], "what": v[1], "side": v[2]} for k, v in trend_patterns.PATTERNS.items()}, "rec": rec}
+
+
 # Trend/blowout are only populated on NFL and CFB games, stats only on NBA
 # games and nflstats only on NFL games; every other sport's games lack these
 # keys entirely so these "models" contribute nothing outside their sport.
@@ -2860,6 +2874,9 @@ def slate_payload(all_docs, mypicks, slate_date, with_rosters=True):
                 ot = out_trend(sport, date_str, g, fa, fh, row["final"])
                 if ot:
                     row["outTrend"] = ot
+                tp = trend_patterns.matched(g)
+                if tp:
+                    row["trendPat"] = tp   # which last-game pattern(s) the Trend check matched
                 if sport in POSS_FILES and row["final"]:
                     pz = soccer_poss(date_str, g.get("away"), g.get("home"), sport)
                     if pz:
@@ -3018,6 +3035,8 @@ def build():
                             "sp": ln["spread"], "mo": ln["moneyline"]}
                     if play_rules:
                         play["rr"] = play_rules
+                    if who == "trend" and trend_patterns.key(g):
+                        play["pt"] = trend_patterns.key(g)   # the pattern letter(s) behind the pick
                     if who == "mine":
                         pk = picks_today.get(game_id(sport, date_str, g)) or {}
                         lead = lead_minutes(date_str, pk.get("time"), pk.get("submittedAt"))
@@ -3218,6 +3237,7 @@ def build():
         "storyBacktestNotes": storyline_buckets.NOTES,
         "statsBackfilled": stats_backfilled,
         "nflStatsRules": nfl_rules,
+        "trendPatterns": trend_pattern_table(plays),
         "ncaabStatsRules": ncaab_rules,
         "health": read_health(),
         "manual": read_manual(),
