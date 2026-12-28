@@ -4,14 +4,69 @@
   "sections": {
     "nba": {
       "games": 4,
-      "note": "No bet today so far: only Pelicans at Raptors had both injury reports in at 11:00 AM ET, and nothing there was clearly off. The other three can't have a pick until the later run."
+      "note": "One bet, a player prop. All eight injury reports were in at 5:00 PM ET. Cavaliers at Celtics and Warriors at Suns sit at the 9.5-point limit; nothing clearly off was found on a side or total in any of the four games."
     },
     "college": {
       "games": 67,
-      "note": "No bet today: 35 men's and 32 women's games, but only 11 men's and 6 women's had a line on ESPN's board, nearly all of them mismatches past the spread limits, and no concrete reason was found in the rest."
+      "note": "No bet today: 35 men's and 32 women's games, but only 11 men's and 6 women's had a line on ESPN's board, nearly all of them mismatches past the spread limits, and no concrete reason was found in the rest. Lines rechecked just after 5:00 PM ET: no reason to add a bet."
     }
   },
-  "picks": [],
+  "picks": [
+    {
+      "league": "nba",
+      "kind": "prop",
+      "away": "Golden State Warriors",
+      "home": "Phoenix Suns",
+      "time": "9:00 PM ET",
+      "side": "over",
+      "player": "Charles Bassey",
+      "playerTeam": "Golden State Warriors",
+      "stat": "points",
+      "line": 11.5,
+      "odds": -120,
+      "book": "DraftKings",
+      "open": "10.5",
+      "found": {
+        "open": "Over/under 10.5 points at the open, DraftKings (ESPN odds feed)",
+        "injuries": {
+          "away": "Submitted, NBA report 5:00 PM ET Dec 28: Curry, Green, Horford, Melton, Butler, Moody, Porzingis out; Bassey not listed",
+          "home": "Submitted, NBA report 5:00 PM ET Dec 28: Brooks, Peat, Mark Williams out"
+        },
+        "b2b": {
+          "away": "1-3 SU, 2-2 ATS this season (4 games); 7-9 SU, 7-9 ATS last season",
+          "home": "5-0 SU, 5-0 ATS this season (5 games); 7-9 SU, 6-10 ATS last season (not on a back-to-back tonight)"
+        }
+      },
+      "confidence": "medium",
+      "reason": "Golden State's other big men (Green, Horford, Porzingis) are all out, so Bassey is the projected starter and the only regular center left. When Green and Horford both sat on Dec 22 he played 30 minutes and scored 13, and in his four games of 25+ minutes this season he scored 13, 13, 13 and 16. He scores 18.6 points per 36 minutes (17.0 in games Curry missed), which is about 13 to 14 points in 28 minutes, while 11.5 fits 22 to 24 minutes.",
+      "situational": "Second night of a back-to-back for the Warriors, but Bassey played only 6 minutes last night and 5 on Christmas.",
+      "recheck": "Confirm Bassey starts at center and that Green and Horford stay out (tip 9:00 PM ET); Golden State could go small or be blown out as a 9.5-point underdog, and either would cut his minutes.",
+      "notes": "The line has already moved up a point from 10.5, so part of the news is priced in; don't take it at 12.5. The four 25+ minute games are a small sample. Covers' comparison page showed 11.5 at the other books too, from -105 to -125.",
+      "sources": [
+        {
+          "t": "NBA official injury report, Dec 28 5:00 PM ET",
+          "u": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-28_05_00PM.pdf"
+        },
+        {
+          "t": "ESPN game page, Warriors at Suns",
+          "u": "https://www.espn.com/nba/game/_/gameId/401910209"
+        },
+        {
+          "t": "Covers player props",
+          "u": "https://www.covers.com/sport/basketball/nba/player-props"
+        },
+        {
+          "t": "RotoWire expected lineups, Dec 28",
+          "u": "https://www.rotowire.com/basketball/nba-lineups.php"
+        },
+        {
+          "t": "Blue Man Hoop, Dec 28",
+          "u": "https://bluemanhoop.com/steve-kerr-getting-harder-trust-after-warriors-bench-charles-bassey"
+        }
+      ],
+      "addedAt": "2026-12-28T22:05:53Z"
+    }
+  ],
   "research": [
     {
       "league": "nba",
@@ -19,19 +74,19 @@
       "home": "Toronto Raptors",
       "time": "7:30 PM ET",
       "spread": "home -4.5 (open -5.5)",
-      "total": 223.5,
+      "total": 222.5,
       "situational": "Both teams have 1 day off. NOP 1-9 in its last 10 (3-7 ATS), 4-10 on the road (8-6 ATS). TOR 7-8 at home (8-7 ATS, +3.9 a game), lost its last three. B2B records (neither is on one tonight): NOP 2-6 SU/4-4 ATS, TOR 1-5 SU/2-4 ATS. No pick: the line moved a point toward New Orleans on Barnes' absence, and both teams are in poor form. RJ Barrett under 22.5 points was closest: he averages 20.0 in nine games without Barnes, but on more shots (18.6) and against a team allowing 118.5 a game, so the edge at -123 is too thin.",
-      "injuries": "Both reports in (11:00 AM ET). TOR out: Barnes, Leonard, Jackson-Davis; Battle questionable. NOP out: only G League players (Dia, AJ Johnson, Pierre, Reese)."
+      "injuries": "Both reports in (5:00 PM ET). TOR out: Barnes, Leonard, Jackson-Davis; Battle questionable, Bittle probable. NOP out: only G League players (Dia, AJ Johnson, Pierre, Reese)."
     },
     {
       "league": "nba",
       "away": "Cleveland Cavaliers",
       "home": "Boston Celtics",
       "time": "8:00 PM ET",
-      "spread": "home -10.5 (open -10.5)",
+      "spread": "home -9.5 (open -10.5)",
       "total": 221.5,
-      "situational": "CLE 2nd night of a B2B (3-2 SU, 3-2 ATS this season; 8-6 SU, 5-9 ATS last season), 5-9 SU and ATS on the road; BOS on 2 days off, 13-2 at home but 6-9 ATS there, off a 46-point win (3-6 ATS after a 15+ win, 9 games). No pick this run: must-have missing, Cleveland's injury report. The spread is also past 9.5.",
-      "injuries": "CLE not yet submitted (ESPN: Tyson, Tomlin out). BOS: Cenac, Mitchell, Williams questionable (G League)."
+      "situational": "CLE 2nd night of a B2B (3-2 SU, 3-2 ATS this season; 8-6 SU, 5-9 ATS last season), 5-9 SU and ATS on the road; BOS (4-3 SU, 3-4 ATS on B2Bs, not on one tonight) on 2 days off, 13-2 at home but 6-9 ATS there, off a 46-point win (3-6 ATS after a 15+ win, 9 games). No pick: the spread is at the 9.5 limit and nothing found makes it wrong; it slipped a point, most books 9.5, bet365 and Caesars still 10.5.",
+      "injuries": "Both reports in (5:00 PM ET). CLE out: Tyson, Tomlin, plus G League players. BOS: Cenac, Mitchell, Williams questionable (G League)."
     },
     {
       "league": "nba",
@@ -40,8 +95,8 @@
       "time": "9:00 PM ET",
       "spread": "home -9.5 (open -8.5)",
       "total": 219.5,
-      "situational": "GSW 2nd night of a B2B with travel (1-3 SU, 2-2 ATS), 5-12 SU and ATS on the road; PHX on 1 day off, 7-9 at home (5-11 ATS), lost its last two by 29 and 8. No pick this run: must-have missing, Golden State's injury report.",
-      "injuries": "GSW not yet submitted (ESPN: Curry, Green, Horford, Melton, Moody out). PHX out: Brooks, Peat, Mark Williams."
+      "situational": "GSW 2nd night of a B2B with travel (1-3 SU, 2-2 ATS), 5-12 SU and ATS on the road, 4-9 SU and ATS without Curry; PHX on 1 day off (5-0 SU and ATS on B2Bs, not on one tonight), 7-9 at home (5-11 ATS), lost its last two by 29 and 8. No side: the spread is at the 9.5 limit. Pick: Charles Bassey over 11.5 points.",
+      "injuries": "Both reports in (5:00 PM ET). GSW out: Curry, Green, Horford, Melton, Butler, Moody, Porzingis. PHX out: Brooks, Peat, Mark Williams."
     },
     {
       "league": "nba",
@@ -49,9 +104,9 @@
       "home": "Denver Nuggets",
       "time": "10:30 PM ET",
       "spread": "home -5.5 (open -5.5)",
-      "total": 231.5,
-      "situational": "Both on the 2nd night of a B2B; MIN traveled, DEN played at home. B2B: MIN 2-2 SU/2-2 ATS, DEN 0-1 SU/0-1 ATS (last season 11-6/9-8). MIN 11-4 SU and ATS on the road but 2-8 ATS in its last 10; DEN has won four straight, 4-8 ATS at home. No pick this run: must-have missing, both injury reports.",
-      "injuries": "Neither submitted (ESPN: MIN Shannon out; DiVincenzo, Hyland, Clark, Kuminga day-to-day; Edwards out until January per reports. DEN DeRozan, Jones, Brazile out; Hachimura day-to-day)."
+      "total": 230.5,
+      "situational": "Both on the 2nd night of a B2B; MIN traveled, DEN played at home. B2B: MIN 2-2 SU/2-2 ATS (last season 8-6/7-7), DEN 0-1 SU/0-1 ATS (last season 11-6/9-8). MIN 11-4 SU and ATS on the road but 2-8 ATS in its last 10; DEN has won four straight, 4-8 ATS at home. No pick: Kuminga and Hyland were ruled out this afternoon and the line stayed at 5.5 (BetRivers 6.5), but Denver is missing three players too, with Hachimura doubtful, so no clear side.",
+      "injuries": "Both reports in (5:00 PM ET). MIN out: Edwards, Kuminga, Hyland, Shannon, Clark, Beringer; DiVincenzo is not on the report, though one local preview says he is out. DEN out: DeRozan, Spencer Jones, Brazile; Hachimura doubtful."
     },
     {
       "league": "ncaam",
@@ -69,7 +124,7 @@
       "home": "Ole Miss Rebels",
       "time": "7:00 PM ET",
       "spread": "home -33.5 (open -33.5)",
-      "total": 140.5,
+      "total": 139.5,
       "situational": "No bet: spread past the 14.5 limit and no specific reason found to go there.",
       "injuries": "Not checked in depth: no bet considered."
     },
@@ -89,7 +144,7 @@
       "home": "Texas Tech Red Raiders",
       "time": "7:30 PM ET",
       "spread": "home -37.5 (open -36.5)",
-      "total": 132.5,
+      "total": 133.5,
       "situational": "No bet: spread past the 14.5 limit and no specific reason found to go there.",
       "injuries": "Not checked in depth: no bet considered."
     },
@@ -99,7 +154,7 @@
       "home": "Central Arkansas Bears",
       "time": "7:30 PM ET",
       "spread": "home -13.5 (open -13.5)",
-      "total": 157.5,
+      "total": 156.5,
       "situational": "Stetson last played Dec 22 (6 days), Central Arkansas Dec 20 (8 days). Small-conference market, line unmoved, no concrete reason found.",
       "injuries": "Not checked in depth: no bet considered."
     },
@@ -119,7 +174,7 @@
       "home": "LSU Tigers",
       "time": "8:00 PM ET",
       "spread": "home -19.5 (open -19.5)",
-      "total": 152.5,
+      "total": 151.5,
       "situational": "No bet: spread past the 14.5 limit and no specific reason found to go there.",
       "injuries": "Not checked in depth: no bet considered."
     },
@@ -129,7 +184,7 @@
       "home": "Tarleton State Texans",
       "time": "8:00 PM ET",
       "spread": "home -8.5 (open -8.5)",
-      "total": 141.5,
+      "total": 139.5,
       "situational": "Both last played Dec 22 (6 days). Small-conference market, line unmoved, no concrete reason found.",
       "injuries": "Not checked in depth: no bet considered."
     },
@@ -149,7 +204,7 @@
       "home": "Arizona Wildcats",
       "time": "9:00 PM ET",
       "spread": "home -36.5 (open -38.5)",
-      "total": 151.5,
+      "total": 153.5,
       "situational": "No bet: spread past the 14.5 limit and no specific reason found to go there.",
       "injuries": "Not checked in depth: no bet considered."
     },
@@ -159,7 +214,7 @@
       "home": "Washington Huskies",
       "time": "10:00 PM ET",
       "spread": "home -15.5 (open -12.5)",
-      "total": 160.5,
+      "total": 161.5,
       "situational": "Cornell last played Dec 22 (6 days), Washington Dec 20 (8 days). No bet: spread past the 14.5 limit and no specific reason found to go there.",
       "injuries": "Search results only, pages not opened: two Washington players reportedly hurt ankles in the last game, status unclear."
     },
@@ -223,5 +278,6 @@
       "situational": "No bet: extreme mismatch, well past the 20.5-point limit.",
       "injuries": "Not checked in depth: no bet considered."
     }
-  ]
+  ],
+  "updatedAt": "2026-12-28T22:05:53Z"
 }
