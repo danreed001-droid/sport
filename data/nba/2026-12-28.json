@@ -23,8 +23,8 @@
         "awaySpread": 5.5,
         "homeSpreadOdds": -108,
         "awaySpreadOdds": -112,
-        "homeMoneyline": -218,
-        "awayMoneyline": 181
+        "homeMoneyline": -205,
+        "awayMoneyline": 171
       },
       "statsFavors": "New Orleans Pelicans",
       "statsRules": [
@@ -169,12 +169,12 @@
         "homeSpread": -5.5,
         "awaySpreadOdds": -112,
         "homeSpreadOdds": -108,
-        "awayMoneyline": 181,
-        "homeMoneyline": -218,
+        "awayMoneyline": 171,
+        "homeMoneyline": -205,
         "total": 223.5,
         "overOdds": -111,
         "underOdds": -109,
-        "at": "2026-12-28T05:31:25+00:00"
+        "at": "2026-12-28T05:53:39+00:00"
       },
       "lineMove": {
         "spread": [
@@ -188,20 +188,23 @@
         "ml": {
           "home": [
             -236.0,
-            -218.0
+            -205.0
           ],
           "away": [
             195.0,
-            181.0
+            171.0
           ]
         },
         "public": {
-          "betsHome": 53,
-          "moneyHome": 52,
+          "betsHome": 52,
+          "moneyHome": 80,
           "rlm": null
         },
-        "checked": "2026-12-28T05:31:25+00:00"
-      }
+        "checked": "2026-12-28T05:53:39+00:00"
+      },
+      "gameTotal": 223.5,
+      "gameTotalOverOdds": -111,
+      "gameTotalUnderOdds": -109
     },
     {
       "espnId": "401910208",
@@ -317,12 +320,15 @@
           ]
         },
         "public": {
-          "betsHome": 51,
-          "moneyHome": 45,
+          "betsHome": 45,
+          "moneyHome": 39,
           "rlm": null
         },
-        "checked": "2026-12-28T05:31:25+00:00"
-      }
+        "checked": "2026-12-28T05:53:39+00:00"
+      },
+      "gameTotal": 222.5,
+      "gameTotalOverOdds": -111,
+      "gameTotalUnderOdds": -109
     },
     {
       "espnId": "401910209",
@@ -339,13 +345,19 @@
       "statsLine": {
         "homeSpread": -10.5,
         "awaySpread": 10.5,
-        "homeSpreadOdds": -105,
-        "awaySpreadOdds": -115,
-        "homeMoneyline": -392,
-        "awayMoneyline": 310
+        "homeSpreadOdds": -110,
+        "awaySpreadOdds": -110,
+        "homeMoneyline": -398,
+        "awayMoneyline": 314
       },
       "statsFavors": "Phoenix Suns",
       "statsRules": [
+        {
+          "rule": 50,
+          "name": "Back the favorite when 60%+ of spread bets are on a 7+ point underdog but the line moved 1-4.5 pts toward the favorite (on trial)",
+          "backtest": "61.8% ATS, 89-55 (Action Network consensus lines, openers and bet splits; 2024-25: 43-30, 2025-26: 46-24)",
+          "detail": "Fading Golden State Warriors: 71% of spread bets are on Golden State Warriors at +9.5, but the line has moved from +8.5 toward Phoenix Suns since it opened (Action Network consensus) -- 61.8% ATS, 89-55 (Action Network consensus lines, openers and bet splits; 2024-25: 43-30, 2025-26: 46-24)."
+        },
         {
           "rule": 74,
           "name": "Fade a team on a back-to-back that won last night while out-shot (lower blended shooting %, a made three counting 1.5) (on trial)",
@@ -353,7 +365,7 @@
           "detail": "Fading Golden State Warriors: won last night (105-104 vs Minnesota Timberwolves) while out-shot, 45.3% to 52.9% blended shooting (a made three counts 1.5), now on the second night of a back-to-back -- 60.4% ATS, 131-86 (2018-19 and 2021-22 to 2025-26, closing spreads; shots from NBA.com's tracking totals, within a point of the box score on 81% of games); unseen 2018-19 + 2021-22: 38-29; 2024-now 46-34 (2024-25 20-21 the losing season); with a day off 381-391 (left out); below both bars, on trial at the user's call."
         }
       ],
-      "statsCheck": "Rule 74: Fading Golden State Warriors: won last night (105-104 vs Minnesota Timberwolves) while out-shot, 45.3% to 52.9% blended shooting (a made three counts 1.5), now on the second night of a back-to-back -- 60.4% ATS, 131-86 (2018-19 and 2021-22 to 2025-26, closing spreads; shots from NBA.com's tracking totals, within a point of the box score on 81% of games); unseen 2018-19 + 2021-22: 38-29; 2024-now 46-34 (2024-25 20-21 the losing season); with a day off 381-391 (left out); below both bars, on trial at the user's call.",
+      "statsCheck": "Rule 50: Fading Golden State Warriors: 71% of spread bets are on Golden State Warriors at +9.5, but the line has moved from +8.5 toward Phoenix Suns since it opened (Action Network consensus) -- 61.8% ATS, 89-55 (Action Network consensus lines, openers and bet splits; 2024-25: 43-30, 2025-26: 46-24). Rule 74: Fading Golden State Warriors: won last night (105-104 vs Minnesota Timberwolves) while out-shot, 45.3% to 52.9% blended shooting (a made three counts 1.5), now on the second night of a back-to-back -- 60.4% ATS, 131-86 (2018-19 and 2021-22 to 2025-26, closing spreads; shots from NBA.com's tracking totals, within a point of the box score on 81% of games); unseen 2018-19 + 2021-22: 38-29; 2024-now 46-34 (2024-25 20-21 the losing season); with a day off 381-391 (left out); below both bars, on trial at the user's call.",
       "totalsLine": 218.5,
       "totalsLock": {
         "line": 218.5,
@@ -444,10 +456,10 @@
         }
       },
       "starterOut": {
-        "checked": "2026-12-28T05:31:25+00:00",
+        "checked": "2026-12-28T05:53:39+00:00",
         "line": {
           "open": -8.5,
-          "now": -10.5
+          "now": -9.5
         },
         "away": [
           {
@@ -689,21 +701,21 @@
         ]
       },
       "liveLine": {
-        "awaySpread": 10.5,
-        "homeSpread": -10.5,
-        "awaySpreadOdds": -115,
-        "homeSpreadOdds": -105,
-        "awayMoneyline": 310,
-        "homeMoneyline": -392,
+        "awaySpread": 9.5,
+        "homeSpread": -9.5,
+        "awaySpreadOdds": -104,
+        "homeSpreadOdds": -116,
+        "awayMoneyline": 314,
+        "homeMoneyline": -398,
         "total": 218.5,
         "overOdds": -110,
         "underOdds": -110,
-        "at": "2026-12-28T05:31:25+00:00"
+        "at": "2026-12-28T05:53:39+00:00"
       },
       "lineMove": {
         "spread": [
           -8.5,
-          -10.5
+          -9.5
         ],
         "total": [
           218.5,
@@ -712,15 +724,23 @@
         "ml": {
           "home": [
             -365.0,
-            -392.0
+            -398.0
           ],
           "away": [
             291.0,
-            310.0
+            314.0
           ]
         },
-        "checked": "2026-12-28T05:31:25+00:00"
-      }
+        "public": {
+          "betsHome": 29,
+          "moneyHome": 45,
+          "rlm": "Phoenix Suns"
+        },
+        "checked": "2026-12-28T05:53:39+00:00"
+      },
+      "gameTotal": 218.5,
+      "gameTotalOverOdds": -110,
+      "gameTotalUnderOdds": -110
     },
     {
       "espnId": "401910210",
@@ -1010,8 +1030,16 @@
             169.0
           ]
         },
-        "checked": "2026-12-28T05:31:25+00:00"
-      }
+        "public": {
+          "betsHome": 65,
+          "moneyHome": 63,
+          "rlm": null
+        },
+        "checked": "2026-12-28T05:53:39+00:00"
+      },
+      "gameTotal": 229.5,
+      "gameTotalOverOdds": -110,
+      "gameTotalUnderOdds": -110
     }
   ]
 }
