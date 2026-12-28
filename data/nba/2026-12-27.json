@@ -2,7 +2,7 @@
   "date": "2026-12-27",
   "weekday": "Sunday",
   "sport": "nba",
-  "scored": false,
+  "scored": true,
   "autoSlate": true,
   "generatedAt": "2026-12-27T05:21:37Z",
   "games": [
@@ -438,16 +438,7 @@
       "statsCover": false,
       "statsSpreadReturn": -100.0,
       "totalsCorrect": false,
-      "totalsReturn": -100.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "statsCover",
-        "statsSpreadReturn",
-        "totalsCorrect",
-        "totalsReturn"
-      ]
+      "totalsReturn": -100.0
     },
     {
       "espnId": "401910196",
@@ -673,16 +664,7 @@
       "statsCorrect": true,
       "statsReturn": 25.19,
       "statsCover": true,
-      "statsSpreadReturn": 91.74,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "statsCorrect",
-        "statsCover",
-        "statsReturn",
-        "statsSpreadReturn"
-      ]
+      "statsSpreadReturn": 91.74
     },
     {
       "espnId": "401910197",
@@ -1037,16 +1019,7 @@
       "statsCover": false,
       "statsSpreadReturn": -100.0,
       "totalsCorrect": true,
-      "totalsReturn": 90.91,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "statsCover",
-        "statsSpreadReturn",
-        "totalsCorrect",
-        "totalsReturn"
-      ]
+      "totalsReturn": 90.91
     },
     {
       "espnId": "401910198",
@@ -1269,14 +1242,7 @@
       "statsCorrect": null,
       "statsReturn": null,
       "statsCover": false,
-      "statsSpreadReturn": -100.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "statsCover",
-        "statsSpreadReturn"
-      ]
+      "statsSpreadReturn": -100.0
     },
     {
       "espnId": "401910199",
@@ -1788,16 +1754,7 @@
       "statsCorrect": true,
       "statsReturn": 29.76,
       "statsCover": true,
-      "statsSpreadReturn": 88.5,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "statsCorrect",
-        "statsCover",
-        "statsReturn",
-        "statsSpreadReturn"
-      ]
+      "statsSpreadReturn": 88.5
     },
     {
       "espnId": "401910200",
@@ -2136,12 +2093,7 @@
       "gameTotalOverOdds": -113,
       "gameTotalUnderOdds": -107,
       "awayScore": 122.0,
-      "homeScore": 117.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "homeScore": 117.0
     },
     {
       "espnId": "401910201",
@@ -2462,12 +2414,7 @@
       "gameTotalOverOdds": -107,
       "gameTotalUnderOdds": -113,
       "awayScore": 97.0,
-      "homeScore": 104.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "homeScore": 104.0
     },
     {
       "espnId": "401910202",
@@ -2930,14 +2877,7 @@
       "awayScore": 96.0,
       "homeScore": 132.0,
       "totalsCorrect": false,
-      "totalsReturn": -100.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "totalsCorrect",
-        "totalsReturn"
-      ]
+      "totalsReturn": -100.0
     },
     {
       "espnId": "401910203",
@@ -3357,12 +3297,7 @@
       "gameTotalOverOdds": -113,
       "gameTotalUnderOdds": -107,
       "awayScore": 102.0,
-      "homeScore": 125.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "homeScore": 125.0
     },
     {
       "espnId": "401910204",
@@ -3471,14 +3406,7 @@
       "awayScore": 104.0,
       "homeScore": 105.0,
       "totalsCorrect": true,
-      "totalsReturn": 90.91,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "totalsCorrect",
-        "totalsReturn"
-      ]
+      "totalsReturn": 90.91
     },
     {
       "espnId": "401910205",
@@ -3504,17 +3432,18 @@
       "storylines": [
         {
           "weight": 1,
-          "live": "2-4",
+          "live": "3-5",
           "key": "holiday",
           "name": "Holiday hangover",
           "team": "Philadelphia 76ers",
           "says": "fade",
           "fact": "Philadelphia 76ers is a -11.5 favorite right after Christmas.",
-          "record": "48-28",
-          "pct": 63.2,
+          "record": "49-29",
+          "pct": 62.8,
           "leans": "LA Clippers",
-          "leanPct": 63.2,
-          "against": false
+          "leanPct": 62.8,
+          "against": false,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -3528,7 +3457,8 @@
           "pct": 57.6,
           "leans": "LA Clippers",
           "leanPct": 57.6,
-          "against": false
+          "against": false,
+          "result": "hit"
         }
       ],
       "injuries": {
@@ -3829,7 +3759,9 @@
       },
       "gameTotal": 221.5,
       "gameTotalOverOdds": -110,
-      "gameTotalUnderOdds": -110
+      "gameTotalUnderOdds": -110,
+      "awayScore": 119.0,
+      "homeScore": 117.0
     },
     {
       "espnId": "401910206",
@@ -3871,17 +3803,18 @@
       "storylines": [
         {
           "weight": 1,
-          "live": "2-4",
+          "live": "3-5",
           "key": "holiday",
           "name": "Holiday hangover",
           "team": "Los Angeles Lakers",
           "says": "fade",
           "fact": "Los Angeles Lakers is a -1.5 favorite right after Christmas.",
-          "record": "48-28",
-          "pct": 63.2,
+          "record": "49-29",
+          "pct": 62.8,
           "leans": "Memphis Grizzlies",
-          "leanPct": 63.2,
-          "against": false
+          "leanPct": 62.8,
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -3895,7 +3828,8 @@
           "pct": 53.7,
           "leans": "Los Angeles Lakers",
           "leanPct": 53.7,
-          "against": false
+          "against": false,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -3909,7 +3843,8 @@
           "pct": 57.7,
           "leans": "Memphis Grizzlies",
           "leanPct": 57.7,
-          "against": false
+          "against": false,
+          "result": "miss"
         }
       ],
       "injuries": {
@@ -4220,7 +4155,16 @@
           "detail": "Backing Los Angeles Lakers: missed the spread by 24.5 last game (a -2.5 line vs Philadelphia 76ers), now home vs Memphis Grizzlies with the worse record (22-11 vs 23-8) -- 65.1% ATS, 28-15 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay, 0-2 days off); unseen 2018-19 + 2021-22: 13-7; 2024-now 6-2; any rest was 57.1% (28-21; 3+ days off 0-6, cut chosen after looking): below the bar in the 2026-12-06 audit, on trial."
         }
       ],
-      "statsCheck": "Rule 70: Backing Los Angeles Lakers: missed the spread by 24.5 last game (a -2.5 line vs Philadelphia 76ers), now home vs Memphis Grizzlies with the worse record (22-11 vs 23-8) -- 65.1% ATS, 28-15 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay, 0-2 days off); unseen 2018-19 + 2021-22: 13-7; 2024-now 6-2; any rest was 57.1% (28-21; 3+ days off 0-6, cut chosen after looking): below the bar in the 2026-12-06 audit, on trial."
+      "statsCheck": "Rule 70: Backing Los Angeles Lakers: missed the spread by 24.5 last game (a -2.5 line vs Philadelphia 76ers), now home vs Memphis Grizzlies with the worse record (22-11 vs 23-8) -- 65.1% ATS, 28-15 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay, 0-2 days off); unseen 2018-19 + 2021-22: 13-7; 2024-now 6-2; any rest was 57.1% (28-21; 3+ days off 0-6, cut chosen after looking): below the bar in the 2026-12-06 audit, on trial.",
+      "awayScore": 98.0,
+      "homeScore": 110.0,
+      "statsCorrect": true,
+      "statsReturn": 80.65,
+      "statsCover": true,
+      "statsSpreadReturn": 88.5,
+      "totalsCorrect": false,
+      "totalsReturn": -100.0
     }
-  ]
+  ],
+  "scoredAt": "2026-12-28T04:57:33.206704+00:00"
 }
