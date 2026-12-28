@@ -297,9 +297,9 @@
         "awayMoneyline": 319,
         "homeMoneyline": -405,
         "total": 221.5,
-        "overOdds": -110,
-        "underOdds": -110,
-        "at": "2026-12-28T19:11:02+00:00"
+        "overOdds": -115,
+        "underOdds": -105,
+        "at": "2026-12-28T20:32:25+00:00"
       },
       "lineMove": {
         "spread": [
@@ -328,8 +328,8 @@
         "checked": "2026-12-28T20:07:11+00:00"
       },
       "gameTotal": 221.5,
-      "gameTotalOverOdds": -110,
-      "gameTotalUnderOdds": -110
+      "gameTotalOverOdds": -115,
+      "gameTotalUnderOdds": -105
     },
     {
       "espnId": "401910209",
@@ -752,10 +752,10 @@
       "statsLine": {
         "homeSpread": -5.5,
         "awaySpread": 5.5,
-        "homeSpreadOdds": -108,
-        "awaySpreadOdds": -112,
-        "homeMoneyline": -216,
-        "awayMoneyline": 180
+        "homeSpreadOdds": -114,
+        "awaySpreadOdds": -106,
+        "homeMoneyline": -228,
+        "awayMoneyline": 189
       },
       "statsFavors": "Minnesota Timberwolves",
       "statsRules": [
@@ -767,7 +767,7 @@
         }
       ],
       "statsCheck": "Rule 74: Fading Denver Nuggets: won last night (125-102 vs Indiana Pacers) while out-shot, 53.8% to 57.6% blended shooting (a made three counts 1.5), now on the second night of a back-to-back -- 60.4% ATS, 131-86 (2018-19 and 2021-22 to 2025-26, closing spreads; shots from NBA.com's tracking totals, within a point of the box score on 81% of games); unseen 2018-19 + 2021-22: 38-29; 2024-now 46-34 (2024-25 20-21 the losing season); with a day off 381-391 (left out); below both bars, on trial at the user's call.",
-      "totalsLine": 231.5,
+      "totalsLine": 229.5,
       "storylines": [
         {
           "weight": 1,
@@ -814,20 +814,20 @@
       ],
       "injuries": {
         "away": {
-          "3934673": "day-to-day",
-          "4592492": "day-to-day",
-          "4432247": "day-to-day",
-          "4433247": "day-to-day",
-          "4432847": "out"
+          "5279133": "out",
+          "4432247": "out",
+          "4432847": "out",
+          "4433247": "out",
+          "4592492": "out"
         },
         "home": {
-          "4066648": "day-to-day",
+          "4698719": "out",
           "4592427": "out",
-          "4698719": "out"
+          "4066648": "day-to-day"
         }
       },
       "starterOut": {
-        "checked": "2026-12-28T20:07:11+00:00",
+        "checked": "2026-12-28T20:32:25+00:00",
         "line": {
           "open": -5.5,
           "now": -5.5
@@ -836,8 +836,8 @@
           {
             "player": "Jonathan Kuminga",
             "pos": "SF",
-            "status": "Day-To-Day",
-            "out": false,
+            "status": "Out",
+            "out": true,
             "lastGame": true,
             "missed": 0,
             "avg": [
@@ -849,26 +849,6 @@
               1.6
             ],
             "gainers": [
-              {
-                "player": "Joan Beringer",
-                "pos": "PF",
-                "with": [
-                  24,
-                  17.2,
-                  5.4,
-                  5.9,
-                  0.6,
-                  0.0
-                ],
-                "without": [
-                  1,
-                  26.0,
-                  3.0,
-                  13.0,
-                  0.0,
-                  0.0
-                ]
-              },
               {
                 "player": "Trey Lyles",
                 "pos": "PF",
@@ -907,6 +887,26 @@
                   1.0,
                   0.0,
                   0.0
+                ]
+              },
+              {
+                "player": "Ayo Dosunmu",
+                "pos": "SG",
+                "with": [
+                  31,
+                  33.0,
+                  17.3,
+                  4.1,
+                  3.6,
+                  1.9
+                ],
+                "without": [
+                  2,
+                  37.0,
+                  24.0,
+                  5.5,
+                  4.5,
+                  5.0
                 ]
               }
             ]
@@ -996,14 +996,14 @@
       "liveLine": {
         "awaySpread": 5.5,
         "homeSpread": -5.5,
-        "awaySpreadOdds": -112,
-        "homeSpreadOdds": -108,
-        "awayMoneyline": 180,
-        "homeMoneyline": -216,
-        "total": 231.5,
-        "overOdds": -110,
-        "underOdds": -110,
-        "at": "2026-12-28T13:52:19+00:00"
+        "awaySpreadOdds": -106,
+        "homeSpreadOdds": -114,
+        "awayMoneyline": 189,
+        "homeMoneyline": -228,
+        "total": 229.5,
+        "overOdds": -115,
+        "underOdds": -105,
+        "at": "2026-12-28T20:32:25+00:00"
       },
       "lineMove": {
         "spread": [
@@ -1012,16 +1012,16 @@
         ],
         "total": [
           230.5,
-          231.5
+          229.5
         ],
         "ml": {
           "home": [
             -203.0,
-            -216.0
+            -228.0
           ],
           "away": [
             169.0,
-            180.0
+            189.0
           ]
         },
         "public": {
@@ -1029,11 +1029,11 @@
           "moneyHome": 62,
           "rlm": null
         },
-        "checked": "2026-12-28T20:07:12+00:00"
+        "checked": "2026-12-28T20:32:25+00:00"
       },
-      "gameTotal": 231.5,
-      "gameTotalOverOdds": -110,
-      "gameTotalUnderOdds": -110
+      "gameTotal": 229.5,
+      "gameTotalOverOdds": -115,
+      "gameTotalUnderOdds": -105
     }
   ]
 }
