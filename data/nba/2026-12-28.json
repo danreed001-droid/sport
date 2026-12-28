@@ -1,0 +1,1017 @@
+{
+  "date": "2026-12-28",
+  "weekday": "Monday",
+  "sport": "nba",
+  "scored": false,
+  "autoSlate": true,
+  "generatedAt": "2026-12-28T05:31:17Z",
+  "games": [
+    {
+      "espnId": "401910207",
+      "away": "New Orleans Pelicans",
+      "home": "Toronto Raptors",
+      "time": "7:30 PM ET",
+      "homeSpread": -5.5,
+      "awaySpread": 5.5,
+      "homeSpreadOdds": -108.0,
+      "awaySpreadOdds": -112.0,
+      "homeMoneyline": -218.0,
+      "awayMoneyline": 181.0,
+      "statsSpread": -5.5,
+      "statsLine": {
+        "homeSpread": -5.5,
+        "awaySpread": 5.5,
+        "homeSpreadOdds": -108,
+        "awaySpreadOdds": -112,
+        "homeMoneyline": -218,
+        "awayMoneyline": 181
+      },
+      "statsFavors": "New Orleans Pelicans",
+      "statsRules": [
+        {
+          "rule": 47,
+          "name": "Revenge: back a team with the worse record whose last meeting, last season, was a 10-19 point loss (its only straight loss to them) (on trial)",
+          "backtest": "60.9% ATS, 123-79 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 41-26; 2024-now 45-29; just under the bar in the 2026-12-06 audit",
+          "detail": "Backing New Orleans Pelicans: New Orleans Pelicans lost the last meeting by 13 (New Orleans Pelicans 106 @ Toronto Raptors 119, 2026-03-28) as the underdog; tonight on the road, the underdog, with the worse record -- 60.9% ATS, 123-79 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 41-26; 2024-now 45-29; just under the bar in the 2026-12-06 audit."
+        }
+      ],
+      "statsCheck": "Rule 47: Backing New Orleans Pelicans: New Orleans Pelicans lost the last meeting by 13 (New Orleans Pelicans 106 @ Toronto Raptors 119, 2026-03-28) as the underdog; tonight on the road, the underdog, with the worse record -- 60.9% ATS, 123-79 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 41-26; 2024-now 45-29; just under the bar in the 2026-12-06 audit.",
+      "totalsLine": 223.5,
+      "storylines": [
+        {
+          "weight": 1,
+          "live": "4-6",
+          "key": "holiday",
+          "name": "Holiday hangover",
+          "team": "Toronto Raptors",
+          "says": "fade",
+          "fact": "Toronto Raptors is a -5.5 favorite right after Christmas.",
+          "record": "50-30",
+          "pct": 62.5,
+          "leans": "New Orleans Pelicans",
+          "leanPct": 62.5,
+          "against": false
+        },
+        {
+          "weight": 0.5,
+          "live": "16-5",
+          "key": "prodigal",
+          "name": "The prodigal star",
+          "team": "New Orleans Pelicans",
+          "says": "back",
+          "fact": "New Orleans Pelicans' top scorer Zion Williamson (22.7 a game) returned last game after missing the one before; New Orleans Pelicans is a +5.5 underdog.",
+          "record": "201-207",
+          "pct": 49.3,
+          "leans": "Toronto Raptors",
+          "leanPct": 50.7,
+          "against": true
+        }
+      ],
+      "injuries": {
+        "away": {},
+        "home": {
+          "4431893": "day-to-day",
+          "4431684": "out",
+          "4433134": "out",
+          "6450": "out"
+        }
+      },
+      "starterOut": {
+        "checked": "2026-12-28T05:31:25+00:00",
+        "line": {
+          "open": -5.5,
+          "now": -5.5
+        },
+        "away": [],
+        "home": [
+          {
+            "player": "Scottie Barnes",
+            "pos": "SF",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 5,
+            "avg": [
+              20,
+              35.0,
+              28.1,
+              6.8,
+              5.5,
+              0.9
+            ],
+            "gainers": [
+              {
+                "player": "Alijah Martin",
+                "pos": "SG",
+                "with": [
+                  18,
+                  9.9,
+                  3.1,
+                  1.7,
+                  0.6,
+                  0.3
+                ],
+                "without": [
+                  11,
+                  20.0,
+                  8.3,
+                  3.0,
+                  1.1,
+                  1.5
+                ]
+              },
+              {
+                "player": "Jamison Battle",
+                "pos": "SF",
+                "with": [
+                  19,
+                  18.0,
+                  8.7,
+                  2.9,
+                  0.5,
+                  1.8
+                ],
+                "without": [
+                  8,
+                  26.2,
+                  12.4,
+                  3.4,
+                  0.5,
+                  2.9
+                ]
+              },
+              {
+                "player": "Allen Graves",
+                "pos": "SF",
+                "with": [
+                  20,
+                  18.9,
+                  5.5,
+                  3.9,
+                  0.8,
+                  0.8
+                ],
+                "without": [
+                  11,
+                  24.3,
+                  7.5,
+                  5.2,
+                  0.6,
+                  0.9
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "liveLine": {
+        "awaySpread": 5.5,
+        "homeSpread": -5.5,
+        "awaySpreadOdds": -112,
+        "homeSpreadOdds": -108,
+        "awayMoneyline": 181,
+        "homeMoneyline": -218,
+        "total": 223.5,
+        "overOdds": -111,
+        "underOdds": -109,
+        "at": "2026-12-28T05:31:25+00:00"
+      },
+      "lineMove": {
+        "spread": [
+          -5.5,
+          -5.5
+        ],
+        "total": [
+          223.5,
+          223.5
+        ],
+        "ml": {
+          "home": [
+            -236.0,
+            -218.0
+          ],
+          "away": [
+            195.0,
+            181.0
+          ]
+        },
+        "public": {
+          "betsHome": 53,
+          "moneyHome": 52,
+          "rlm": null
+        },
+        "checked": "2026-12-28T05:31:25+00:00"
+      }
+    },
+    {
+      "espnId": "401910208",
+      "away": "Cleveland Cavaliers",
+      "home": "Boston Celtics",
+      "time": "8:00 PM ET",
+      "homeSpread": -10.5,
+      "awaySpread": 10.5,
+      "homeSpreadOdds": -110.0,
+      "awaySpreadOdds": -110.0,
+      "homeMoneyline": -416.0,
+      "awayMoneyline": 326.0,
+      "statsSpread": -10.5,
+      "statsLine": {
+        "homeSpread": -10.5,
+        "awaySpread": 10.5,
+        "homeSpreadOdds": -110,
+        "awaySpreadOdds": -110,
+        "homeMoneyline": -416,
+        "awayMoneyline": 326
+      },
+      "statsFavors": "Cleveland Cavaliers",
+      "statsRules": [
+        {
+          "rule": 75,
+          "name": "Back an underdog with a losing record of .400 or better that won 3+ of its last 5 when the favorite's last game was a win over a .600+ team, not at a neutral site (on trial)",
+          "backtest": "66.7% ATS, 48-24 (2018-19 and 2021-22 to 2025-26, closing spreads); unseen 2018-19 + 2021-22: 16-8; 2024-now 18-8; every season positive (2025-26 5-4 the low); a small sample, about 12 games a season; the cuts were chosen after looking: an underdog under .400 in the same spot was 16-18 and a winning-record one 130-91 (both left out at the user's call); found in a combination search, on trial at the user's call",
+          "detail": "Backing Cleveland Cavaliers (15-17): won 4 of its last 5 and is a +10.5 underdog, and Boston Celtics just beat Miami Heat 131-85 at home (2026-12-25), a team that was 20-10 going in -- 66.7% ATS, 48-24 (2018-19 and 2021-22 to 2025-26, closing spreads); unseen 2018-19 + 2021-22: 16-8; 2024-now 18-8; every season positive (2025-26 5-4 the low); a small sample, about 12 games a season; the cuts were chosen after looking: an underdog under .400 in the same spot was 16-18 and a winning-record one 130-91 (both left out at the user's call); found in a combination search, on trial at the user's call."
+        }
+      ],
+      "statsCheck": "Rule 75: Backing Cleveland Cavaliers (15-17): won 4 of its last 5 and is a +10.5 underdog, and Boston Celtics just beat Miami Heat 131-85 at home (2026-12-25), a team that was 20-10 going in -- 66.7% ATS, 48-24 (2018-19 and 2021-22 to 2025-26, closing spreads); unseen 2018-19 + 2021-22: 16-8; 2024-now 18-8; every season positive (2025-26 5-4 the low); a small sample, about 12 games a season; the cuts were chosen after looking: an underdog under .400 in the same spot was 16-18 and a winning-record one 130-91 (both left out at the user's call); found in a combination search, on trial at the user's call.",
+      "totalsLine": 222.5,
+      "storylines": [
+        {
+          "weight": 0.5,
+          "live": "15-9",
+          "key": "fat_happy",
+          "name": "Fat and happy",
+          "team": "Boston Celtics",
+          "says": "fade",
+          "fact": "Boston Celtics has won 12 straight and is a -10.5 favorite.",
+          "record": "166-146",
+          "pct": 53.2,
+          "leans": "Cleveland Cavaliers",
+          "leanPct": 53.2,
+          "against": false
+        },
+        {
+          "weight": 1,
+          "live": "6-4",
+          "key": "home_fresh",
+          "name": "Fresh legs at home",
+          "team": "Boston Celtics",
+          "says": "back",
+          "fact": "Boston Celtics is at home on 3 days' rest; Cleveland Cavaliers played last night (2026-12-27).",
+          "record": "119-93",
+          "pct": 56.1,
+          "leans": "Boston Celtics",
+          "leanPct": 56.1,
+          "against": false
+        },
+        {
+          "weight": 1,
+          "live": "37-47",
+          "key": "lockdown",
+          "name": "Lockdown at home",
+          "team": "Boston Celtics",
+          "says": "back",
+          "fact": "Boston Celtics held Miami Heat to 85 and Portland Trail Blazers to 104, 17.9 under the league's 112.4 a game, and is at home.",
+          "record": "828-718",
+          "pct": 53.6,
+          "leans": "Boston Celtics",
+          "leanPct": 53.6,
+          "against": false
+        }
+      ],
+      "injuries": {
+        "away": {
+          "4683747": "out",
+          "5106268": "out"
+        },
+        "home": {}
+      },
+      "liveLine": {
+        "awaySpread": 10.5,
+        "homeSpread": -10.5,
+        "awaySpreadOdds": -110,
+        "homeSpreadOdds": -110,
+        "awayMoneyline": 326,
+        "homeMoneyline": -416,
+        "total": 222.5,
+        "overOdds": -111,
+        "underOdds": -109,
+        "at": "2026-12-28T05:31:25+00:00"
+      },
+      "lineMove": {
+        "spread": [
+          -10.5,
+          -10.5
+        ],
+        "total": [
+          222.5,
+          222.5
+        ],
+        "ml": {
+          "home": [
+            -416.0,
+            -416.0
+          ],
+          "away": [
+            326.0,
+            326.0
+          ]
+        },
+        "public": {
+          "betsHome": 51,
+          "moneyHome": 45,
+          "rlm": null
+        },
+        "checked": "2026-12-28T05:31:25+00:00"
+      }
+    },
+    {
+      "espnId": "401910209",
+      "away": "Golden State Warriors",
+      "home": "Phoenix Suns",
+      "time": "9:00 PM ET",
+      "homeSpread": -10.5,
+      "awaySpread": 10.5,
+      "homeSpreadOdds": -105.0,
+      "awaySpreadOdds": -115.0,
+      "homeMoneyline": -392.0,
+      "awayMoneyline": 310.0,
+      "statsSpread": -10.5,
+      "statsLine": {
+        "homeSpread": -10.5,
+        "awaySpread": 10.5,
+        "homeSpreadOdds": -105,
+        "awaySpreadOdds": -115,
+        "homeMoneyline": -392,
+        "awayMoneyline": 310
+      },
+      "statsFavors": "Phoenix Suns",
+      "statsRules": [
+        {
+          "rule": 74,
+          "name": "Fade a team on a back-to-back that won last night while out-shot (lower blended shooting %, a made three counting 1.5) (on trial)",
+          "backtest": "60.4% ATS, 131-86 (2018-19 and 2021-22 to 2025-26, closing spreads; shots from NBA.com's tracking totals, within a point of the box score on 81% of games); unseen 2018-19 + 2021-22: 38-29; 2024-now 46-34 (2024-25 20-21 the losing season); with a day off 381-391 (left out); below both bars, on trial at the user's call",
+          "detail": "Fading Golden State Warriors: won last night (105-104 vs Minnesota Timberwolves) while out-shot, 45.3% to 52.9% blended shooting (a made three counts 1.5), now on the second night of a back-to-back -- 60.4% ATS, 131-86 (2018-19 and 2021-22 to 2025-26, closing spreads; shots from NBA.com's tracking totals, within a point of the box score on 81% of games); unseen 2018-19 + 2021-22: 38-29; 2024-now 46-34 (2024-25 20-21 the losing season); with a day off 381-391 (left out); below both bars, on trial at the user's call."
+        }
+      ],
+      "statsCheck": "Rule 74: Fading Golden State Warriors: won last night (105-104 vs Minnesota Timberwolves) while out-shot, 45.3% to 52.9% blended shooting (a made three counts 1.5), now on the second night of a back-to-back -- 60.4% ATS, 131-86 (2018-19 and 2021-22 to 2025-26, closing spreads; shots from NBA.com's tracking totals, within a point of the box score on 81% of games); unseen 2018-19 + 2021-22: 38-29; 2024-now 46-34 (2024-25 20-21 the losing season); with a day off 381-391 (left out); below both bars, on trial at the user's call.",
+      "totalsLine": 218.5,
+      "totalsLock": {
+        "line": 218.5,
+        "open": 218.5,
+        "at": "2026-12-28T05:31:23+00:00"
+      },
+      "totalsFavors": "Over",
+      "totalsRules": [
+        {
+          "rule": 25,
+          "side": "Over",
+          "detail": "The Poisson model of this season's scoring says 225.9, 7.4 above the opening total of 218.5: over. Locked at 218.5, the total when this first showed.",
+          "name": "Poisson model 6+ points off the opening total, not when both teams have 2+ days off: bet its side, locked at the line when it first shows (on trial, below the 61% bar)",
+          "backtest": "57.0% at the opening total, overs and unders, 346-261 (2023-24 to 2025-26, ESPN openers), both teams on 2+ days off left out (audit 2026-12-06: 13-26 there, losing every season); 2023-24 154-124, 2024-25 98-71, 2025-26 94-66; at the close about 50%"
+        }
+      ],
+      "totalsCheck": "Rule 25: The Poisson model of this season's scoring says 225.9, 7.4 above the opening total of 218.5: over. Locked at 218.5, the total when this first showed.",
+      "storylines": [
+        {
+          "weight": 1,
+          "live": "4-6",
+          "key": "holiday",
+          "name": "Holiday hangover",
+          "team": "Phoenix Suns",
+          "says": "fade",
+          "fact": "Phoenix Suns is a -10.5 favorite right after Christmas.",
+          "record": "50-30",
+          "pct": 62.5,
+          "leans": "Golden State Warriors",
+          "leanPct": 62.5,
+          "against": false
+        },
+        {
+          "weight": 1,
+          "live": "17-12",
+          "key": "emperor",
+          "name": "The emperor's new clothes",
+          "team": "Phoenix Suns",
+          "says": "fade",
+          "fact": "Phoenix Suns is a -10.5 favorite but has covered 12 of 31 this season.",
+          "record": "170-146",
+          "pct": 53.8,
+          "leans": "Golden State Warriors",
+          "leanPct": 53.8,
+          "against": false
+        },
+        {
+          "weight": 1,
+          "live": "20-21",
+          "key": "close_call",
+          "name": "Close call",
+          "team": "Golden State Warriors",
+          "says": "fade",
+          "fact": "Golden State Warriors beat Minnesota Timberwolves 105-104 last time out.",
+          "record": "429-365",
+          "pct": 54.0,
+          "leans": "Phoenix Suns",
+          "leanPct": 54.0,
+          "against": false
+        },
+        {
+          "weight": 1,
+          "live": "30-33",
+          "key": "schedule_loss",
+          "name": "The schedule loss",
+          "team": "Golden State Warriors",
+          "says": "fade",
+          "fact": "Golden State Warriors' 4th game in 6 nights, on the road; Phoenix Suns has had 1 day off.",
+          "record": "892-793",
+          "pct": 52.9,
+          "leans": "Phoenix Suns",
+          "leanPct": 52.9,
+          "against": false
+        }
+      ],
+      "injuries": {
+        "away": {
+          "6589": "out",
+          "4066436": "out",
+          "3213": "out",
+          "3975": "out",
+          "4432171": "out"
+        },
+        "home": {
+          "3155526": "out",
+          "5041953": "out",
+          "4701232": "out"
+        }
+      },
+      "starterOut": {
+        "checked": "2026-12-28T05:31:25+00:00",
+        "line": {
+          "open": -8.5,
+          "now": -10.5
+        },
+        "away": [
+          {
+            "player": "Stephen Curry",
+            "pos": "SG",
+            "status": "Out",
+            "out": true,
+            "lastGame": true,
+            "missed": 0,
+            "avg": [
+              19,
+              28.6,
+              28.4,
+              4.1,
+              3.9,
+              4.8
+            ],
+            "gainers": [
+              {
+                "player": "Will Richard",
+                "pos": "SG",
+                "with": [
+                  16,
+                  14.4,
+                  3.9,
+                  2.3,
+                  0.9,
+                  0.8
+                ],
+                "without": [
+                  13,
+                  21.8,
+                  7.6,
+                  2.2,
+                  1.4,
+                  1.0
+                ]
+              },
+              {
+                "player": "LJ Cryer",
+                "pos": "SG",
+                "with": [
+                  7,
+                  7.9,
+                  6.3,
+                  0.3,
+                  1.3,
+                  1.6
+                ],
+                "without": [
+                  10,
+                  13.8,
+                  6.8,
+                  1.0,
+                  1.6,
+                  1.6
+                ]
+              },
+              {
+                "player": "Brandon Williams",
+                "pos": "SG",
+                "with": [
+                  17,
+                  15.5,
+                  10.1,
+                  1.8,
+                  1.8,
+                  0.5
+                ],
+                "without": [
+                  8,
+                  17.5,
+                  12.0,
+                  2.6,
+                  3.0,
+                  1.0
+                ]
+              }
+            ]
+          },
+          {
+            "player": "Draymond Green",
+            "pos": "SF",
+            "status": "Out",
+            "out": true,
+            "lastGame": true,
+            "missed": 0,
+            "avg": [
+              24,
+              25.9,
+              4.2,
+              4.5,
+              5.7,
+              0.6
+            ],
+            "gainers": [
+              {
+                "player": "Will Richard",
+                "pos": "SG",
+                "with": [
+                  22,
+                  16.4,
+                  4.6,
+                  2.2,
+                  1.2,
+                  0.6
+                ],
+                "without": [
+                  7,
+                  21.7,
+                  8.7,
+                  2.6,
+                  0.9,
+                  1.6
+                ]
+              },
+              {
+                "player": "Brandon Williams",
+                "pos": "SG",
+                "with": [
+                  18,
+                  15.0,
+                  10.6,
+                  2.2,
+                  2.1,
+                  0.7
+                ],
+                "without": [
+                  7,
+                  19.0,
+                  11.1,
+                  1.9,
+                  2.4,
+                  0.7
+                ]
+              },
+              {
+                "player": "Graham Ike",
+                "pos": "PF",
+                "with": [
+                  12,
+                  7.9,
+                  3.3,
+                  1.8,
+                  1.2,
+                  0.4
+                ],
+                "without": [
+                  5,
+                  11.2,
+                  4.6,
+                  2.8,
+                  1.2,
+                  0.0
+                ]
+              }
+            ]
+          }
+        ],
+        "home": [
+          {
+            "player": "Dillon Brooks",
+            "pos": "SF",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 4,
+            "avg": [
+              27,
+              29.1,
+              17.3,
+              3.4,
+              2.3,
+              2.0
+            ],
+            "gainers": [
+              {
+                "player": "Rasheer Fleming",
+                "pos": "PF",
+                "with": [
+                  12,
+                  5.9,
+                  1.5,
+                  1.0,
+                  0.1,
+                  0.2
+                ],
+                "without": [
+                  4,
+                  13.2,
+                  3.2,
+                  3.8,
+                  0.2,
+                  0.5
+                ]
+              },
+              {
+                "player": "Miles Bridges",
+                "pos": "SF",
+                "with": [
+                  27,
+                  29.2,
+                  14.9,
+                  6.7,
+                  2.9,
+                  1.7
+                ],
+                "without": [
+                  4,
+                  35.2,
+                  16.5,
+                  4.8,
+                  1.5,
+                  1.8
+                ]
+              },
+              {
+                "player": "Ryan Dunn",
+                "pos": "SF",
+                "with": [
+                  27,
+                  16.0,
+                  4.1,
+                  3.9,
+                  1.1,
+                  0.7
+                ],
+                "without": [
+                  4,
+                  20.5,
+                  4.8,
+                  4.2,
+                  1.0,
+                  0.2
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "liveLine": {
+        "awaySpread": 10.5,
+        "homeSpread": -10.5,
+        "awaySpreadOdds": -115,
+        "homeSpreadOdds": -105,
+        "awayMoneyline": 310,
+        "homeMoneyline": -392,
+        "total": 218.5,
+        "overOdds": -110,
+        "underOdds": -110,
+        "at": "2026-12-28T05:31:25+00:00"
+      },
+      "lineMove": {
+        "spread": [
+          -8.5,
+          -10.5
+        ],
+        "total": [
+          218.5,
+          218.5
+        ],
+        "ml": {
+          "home": [
+            -365.0,
+            -392.0
+          ],
+          "away": [
+            291.0,
+            310.0
+          ]
+        },
+        "checked": "2026-12-28T05:31:25+00:00"
+      }
+    },
+    {
+      "espnId": "401910210",
+      "away": "Minnesota Timberwolves",
+      "home": "Denver Nuggets",
+      "time": "10:30 PM ET",
+      "homeSpread": -5.5,
+      "awaySpread": 5.5,
+      "homeSpreadOdds": -102.0,
+      "awaySpreadOdds": -119.0,
+      "homeMoneyline": -203.0,
+      "awayMoneyline": 169.0,
+      "statsSpread": -5.5,
+      "statsLine": {
+        "homeSpread": -5.5,
+        "awaySpread": 5.5,
+        "homeSpreadOdds": -102,
+        "awaySpreadOdds": -119,
+        "homeMoneyline": -203,
+        "awayMoneyline": 169
+      },
+      "statsFavors": "Minnesota Timberwolves",
+      "statsRules": [
+        {
+          "rule": 74,
+          "name": "Fade a team on a back-to-back that won last night while out-shot (lower blended shooting %, a made three counting 1.5) (on trial)",
+          "backtest": "60.4% ATS, 131-86 (2018-19 and 2021-22 to 2025-26, closing spreads; shots from NBA.com's tracking totals, within a point of the box score on 81% of games); unseen 2018-19 + 2021-22: 38-29; 2024-now 46-34 (2024-25 20-21 the losing season); with a day off 381-391 (left out); below both bars, on trial at the user's call",
+          "detail": "Fading Denver Nuggets: won last night (125-102 vs Indiana Pacers) while out-shot, 53.8% to 57.6% blended shooting (a made three counts 1.5), now on the second night of a back-to-back -- 60.4% ATS, 131-86 (2018-19 and 2021-22 to 2025-26, closing spreads; shots from NBA.com's tracking totals, within a point of the box score on 81% of games); unseen 2018-19 + 2021-22: 38-29; 2024-now 46-34 (2024-25 20-21 the losing season); with a day off 381-391 (left out); below both bars, on trial at the user's call."
+        }
+      ],
+      "statsCheck": "Rule 74: Fading Denver Nuggets: won last night (125-102 vs Indiana Pacers) while out-shot, 53.8% to 57.6% blended shooting (a made three counts 1.5), now on the second night of a back-to-back -- 60.4% ATS, 131-86 (2018-19 and 2021-22 to 2025-26, closing spreads; shots from NBA.com's tracking totals, within a point of the box score on 81% of games); unseen 2018-19 + 2021-22: 38-29; 2024-now 46-34 (2024-25 20-21 the losing season); with a day off 381-391 (left out); below both bars, on trial at the user's call.",
+      "totalsLine": 229.5,
+      "storylines": [
+        {
+          "weight": 1,
+          "live": "4-6",
+          "key": "holiday",
+          "name": "Holiday hangover",
+          "team": "Denver Nuggets",
+          "says": "fade",
+          "fact": "Denver Nuggets is a -5.5 favorite right after Christmas.",
+          "record": "50-30",
+          "pct": 62.5,
+          "leans": "Minnesota Timberwolves",
+          "leanPct": 62.5,
+          "against": false
+        },
+        {
+          "weight": 1,
+          "live": "37-47",
+          "key": "lockdown",
+          "name": "Lockdown at home",
+          "team": "Denver Nuggets",
+          "says": "back",
+          "fact": "Denver Nuggets held Indiana Pacers to 102 and Golden State Warriors to 108, 7.4 under the league's 112.4 a game, and is at home.",
+          "record": "828-718",
+          "pct": 53.6,
+          "leans": "Denver Nuggets",
+          "leanPct": 53.6,
+          "against": false
+        },
+        {
+          "weight": 1,
+          "live": "15-10",
+          "key": "sleeping_giant",
+          "name": "The sleeping giant",
+          "team": "Minnesota Timberwolves",
+          "says": "back",
+          "fact": "Minnesota Timberwolves (21-12) is 1-4 in its last five; Denver Nuggets is 4-1.",
+          "record": "171-149",
+          "pct": 53.4,
+          "leans": "Minnesota Timberwolves",
+          "leanPct": 53.4,
+          "against": false
+        }
+      ],
+      "injuries": {
+        "away": {
+          "4433247": "day-to-day",
+          "4432847": "out",
+          "4592492": "out",
+          "3934673": "out",
+          "4432247": "out"
+        },
+        "home": {
+          "4066648": "out",
+          "4592427": "out",
+          "4698719": "out",
+          "3978": "out"
+        }
+      },
+      "starterOut": {
+        "checked": "2026-12-28T05:31:25+00:00",
+        "line": {
+          "open": -5.5,
+          "now": -5.5
+        },
+        "away": [
+          {
+            "player": "Jonathan Kuminga",
+            "pos": "SF",
+            "status": "Day-To-Day",
+            "out": false,
+            "lastGame": true,
+            "missed": 0,
+            "avg": [
+              31,
+              31.6,
+              14.3,
+              5.5,
+              2.6,
+              1.6
+            ],
+            "gainers": [
+              {
+                "player": "Joan Beringer",
+                "pos": "PF",
+                "with": [
+                  24,
+                  17.2,
+                  5.4,
+                  5.9,
+                  0.6,
+                  0.0
+                ],
+                "without": [
+                  1,
+                  26.0,
+                  3.0,
+                  13.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "player": "Trey Lyles",
+                "pos": "PF",
+                "with": [
+                  31,
+                  20.4,
+                  7.4,
+                  4.9,
+                  1.1,
+                  1.3
+                ],
+                "without": [
+                  2,
+                  29.0,
+                  8.5,
+                  6.5,
+                  3.5,
+                  1.5
+                ]
+              },
+              {
+                "player": "Cody Williams",
+                "pos": "SF",
+                "with": [
+                  14,
+                  5.4,
+                  0.9,
+                  0.6,
+                  0.1,
+                  0.2
+                ],
+                "without": [
+                  1,
+                  13.0,
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            ]
+          }
+        ],
+        "home": [
+          {
+            "player": "Rui Hachimura",
+            "pos": "SF",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 2,
+            "avg": [
+              3,
+              28.3,
+              14.7,
+              5.3,
+              0.7,
+              2.3
+            ],
+            "gainers": [
+              {
+                "player": "Derrick Jones Jr.",
+                "pos": "SF",
+                "with": [
+                  3,
+                  20.7,
+                  11.0,
+                  6.0,
+                  0.7,
+                  1.3
+                ],
+                "without": [
+                  2,
+                  31.0,
+                  8.5,
+                  6.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              {
+                "player": "Christian Braun",
+                "pos": "SG",
+                "with": [
+                  3,
+                  23.3,
+                  7.3,
+                  3.7,
+                  2.3,
+                  1.0
+                ],
+                "without": [
+                  26,
+                  32.4,
+                  12.8,
+                  4.4,
+                  2.5,
+                  1.5
+                ]
+              },
+              {
+                "player": "Cameron Johnson",
+                "pos": "SF",
+                "with": [
+                  3,
+                  23.0,
+                  12.3,
+                  4.3,
+                  1.7,
+                  1.7
+                ],
+                "without": [
+                  24,
+                  28.3,
+                  11.9,
+                  3.4,
+                  2.4,
+                  1.9
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "liveLine": {
+        "awaySpread": 5.5,
+        "homeSpread": -5.5,
+        "awaySpreadOdds": -119,
+        "homeSpreadOdds": -102,
+        "awayMoneyline": 169,
+        "homeMoneyline": -203,
+        "total": 229.5,
+        "overOdds": -110,
+        "underOdds": -110,
+        "at": "2026-12-28T05:31:25+00:00"
+      },
+      "lineMove": {
+        "spread": [
+          -5.5,
+          -5.5
+        ],
+        "total": [
+          230.5,
+          229.5
+        ],
+        "ml": {
+          "home": [
+            -203.0,
+            -203.0
+          ],
+          "away": [
+            169.0,
+            169.0
+          ]
+        },
+        "checked": "2026-12-28T05:31:25+00:00"
+      }
+    }
+  ]
+}
