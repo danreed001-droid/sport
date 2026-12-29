@@ -4,9 +4,112 @@
   "sport": "cfb",
   "scored": false,
   "generatedAt": "2026-12-29T13:10:00Z",
-  "auditChanges": ["Houston @ Oregon: skipReason qb-veto -> off-gap; Oregon's Washington loss was at home, not on the road. No pick change."],
+  "auditChanges": [
+    "Houston @ Oregon: skipReason qb-veto -> off-gap; Oregon's Washington loss was at home, not on the road. No pick change."
+  ],
   "auditedAt": "2026-12-29T16:44:22Z",
   "games": [
-    {"altBlowoutCheck":"Applies only to a team whose most recent game was a win by 17+ points. Houston's last game was a 3-point win (30-27 vs Baylor); Oregon's last game was a 6-point loss (27-33 2OT vs Washington). Neither qualifies, so the check does not apply to either team this week.","altBlowoutCorrect":null,"altBlowoutCover":null,"altBlowoutFavors":null,"altBlowoutReturn":null,"altBlowoutSpreadReturn":null,"altCategoryTally":"4-2","altConfidence":"pass","altCorrect":null,"altCover":null,"altPick":null,"altReasons":["Scoring margin: Oregon +13.7 PD/g favors Oregon (Houston +10.3 PD/g)","Travel: Houston (~200 mi from San Antonio, no time-zone change) favors Houston over Oregon (~1,900 mi, 2 time zones)","Injuries/Lineup: Houston's starting QB Conner Weigman (shoulder) is out for the bowl; true freshman Keisean Henderson (2 career starts) replaces him — favors Oregon","Form: Oregon's last 3 games were W31-7 (Michigan), W45-7 (Michigan State), then a 2OT home loss to Washington (27-33); Houston's last 3 were L32-42 (at Colorado) and two 3-point escapes (West Virginia, Baylor) — favors Oregon","Weather/Venue: Alamodome is a dome (no weather factor), but ESPN (Rittenberg) notes Houston is expected to have the crowd advantage in San Antonio — favors Houston","Matchup splits: Oregon's offensive line has allowed just 17 sacks all season vs Houston's 17 sacks produced in 12 games, and Oregon's passing attack (11 TD/0 INT under new playcaller) faces a Houston pass defense allowing ~241 yds/gm — favors Oregon"],"altReturn":null,"altSpreadReturn":null,"altTrendCheck":"Houston (most recent game, W30-27 vs Baylor, Nov 28): 540 total net yards, 265 pass yds on 30 attempts (8.83 YPA), 54 rush attempts. Pattern B's YPA threshold (≥7.5) is met but overall yards/play is 540/84=6.43, above the ≤5.15 cap, so B does not fire; Pattern A needs a loss (Houston won); Patterns C/D rush/pass-attempt thresholds (34+/41+) aren't met. No pattern fires for Houston. Oregon (most recent game, L27-33 in 2OT vs Washington, Nov 28): 320 total net yards, 224 pass yds on 36 attempts (6.22 YPA), 32 rush attempts. Margin was a 6-point loss (not 11+, so A doesn't fire); YPA is below 7.5 (B doesn't fire); rush attempts (32) below the 34 threshold for C, and pass attempts (36) below 41 for D. No pattern fires for Oregon. Net swing: 0.","altTrendCorrect":null,"altTrendCover":null,"altTrendFavors":null,"altTrendReturn":null,"altTrendSpreadReturn":null,"auditNote":"Skip reason corrected from qb-veto to off-gap (offense gap 24.8 is under 30, the first screen); still no pick.","away":"Houston","awayMoneyline":150,"awayPDpg":10.3,"awayQB":"Keisean Henderson","awayQBEff":162,"awayRank":16,"awayScore":null,"awaySpread":3.5,"awaySpreadOdds":-106,"awayYPP":6.3,"confidence":"skip","correct":null,"gameTotal":60.5,"gameTotalOverOdds":-110,"gameTotalUnderOdds":-110,"home":"Oregon","homeMoneyline":-182,"homePDpg":13.7,"homeQB":"Dylan Raiola","homeQBEff":147.2,"homeRank":20,"homeScore":null,"homeSpread":-3.5,"homeSpreadOdds":-114,"homeYPP":5.7,"lineMove":{"checked":"2026-12-29T13:59:51+00:00","ml":{"away":[154.0,160.0],"home":[-185.0,-192.0]},"spread":[-4.0,-4.5],"total":[55.5,60.5]},"liveLine":{"at":"2026-12-29T13:59:51+00:00","awayMoneyline":160,"awaySpread":4.5,"awaySpreadOdds":-112,"homeMoneyline":-192,"homeSpread":-4.5,"homeSpreadOdds":-108,"overOdds":-110,"total":60.5,"underOdds":-110},"offGap":24.8,"pick":null,"pickCover":null,"pickReturn":null,"pickSpreadReturn":null,"skipReason":"off-gap","skipped":true,"statLines":["#16 Houston vs #20 Oregon · Neutral site (Alamodome, San Antonio)","PD/g +10.3 vs +13.7","Yds/play 6.3 (15th) vs 5.7 (48th)","QB eff 162.0 vs 147.2 (Henderson vs Raiola)"],"time":"9:00 PM ET"}
+    {
+      "altBlowoutCheck": "Applies only to a team whose most recent game was a win by 17+ points. Houston's last game was a 3-point win (30-27 vs Baylor); Oregon's last game was a 6-point loss (27-33 2OT vs Washington). Neither qualifies, so the check does not apply to either team this week.",
+      "altBlowoutCorrect": null,
+      "altBlowoutCover": null,
+      "altBlowoutFavors": null,
+      "altBlowoutReturn": null,
+      "altBlowoutSpreadReturn": null,
+      "altCategoryTally": "4-2",
+      "altConfidence": "pass",
+      "altCorrect": null,
+      "altCover": null,
+      "altPick": null,
+      "altReasons": [
+        "Scoring margin: Oregon +13.7 PD/g favors Oregon (Houston +10.3 PD/g)",
+        "Travel: Houston (~200 mi from San Antonio, no time-zone change) favors Houston over Oregon (~1,900 mi, 2 time zones)",
+        "Injuries/Lineup: Houston's starting QB Conner Weigman (shoulder) is out for the bowl; true freshman Keisean Henderson (2 career starts) replaces him \u2014 favors Oregon",
+        "Form: Oregon's last 3 games were W31-7 (Michigan), W45-7 (Michigan State), then a 2OT home loss to Washington (27-33); Houston's last 3 were L32-42 (at Colorado) and two 3-point escapes (West Virginia, Baylor) \u2014 favors Oregon",
+        "Weather/Venue: Alamodome is a dome (no weather factor), but ESPN (Rittenberg) notes Houston is expected to have the crowd advantage in San Antonio \u2014 favors Houston",
+        "Matchup splits: Oregon's offensive line has allowed just 17 sacks all season vs Houston's 17 sacks produced in 12 games, and Oregon's passing attack (11 TD/0 INT under new playcaller) faces a Houston pass defense allowing ~241 yds/gm \u2014 favors Oregon"
+      ],
+      "altReturn": null,
+      "altSpreadReturn": null,
+      "altTrendCheck": "Houston (most recent game, W30-27 vs Baylor, Nov 28): 540 total net yards, 265 pass yds on 30 attempts (8.83 YPA), 54 rush attempts. Pattern B's YPA threshold (\u22657.5) is met but overall yards/play is 540/84=6.43, above the \u22645.15 cap, so B does not fire; Pattern A needs a loss (Houston won); Patterns C/D rush/pass-attempt thresholds (34+/41+) aren't met. No pattern fires for Houston. Oregon (most recent game, L27-33 in 2OT vs Washington, Nov 28): 320 total net yards, 224 pass yds on 36 attempts (6.22 YPA), 32 rush attempts. Margin was a 6-point loss (not 11+, so A doesn't fire); YPA is below 7.5 (B doesn't fire); rush attempts (32) below the 34 threshold for C, and pass attempts (36) below 41 for D. No pattern fires for Oregon. Net swing: 0.",
+      "altTrendCorrect": null,
+      "altTrendCover": null,
+      "altTrendFavors": null,
+      "altTrendReturn": null,
+      "altTrendSpreadReturn": null,
+      "auditNote": "Skip reason corrected from qb-veto to off-gap (offense gap 24.8 is under 30, the first screen); still no pick.",
+      "away": "Houston",
+      "awayMoneyline": 150,
+      "awayPDpg": 10.3,
+      "awayQB": "Keisean Henderson",
+      "awayQBEff": 162,
+      "awayRank": 16,
+      "awayScore": null,
+      "awaySpread": 3.5,
+      "awaySpreadOdds": -106,
+      "awayYPP": 6.3,
+      "confidence": "skip",
+      "correct": null,
+      "gameTotal": 60.5,
+      "gameTotalOverOdds": -110,
+      "gameTotalUnderOdds": -110,
+      "home": "Oregon",
+      "homeMoneyline": -182,
+      "homePDpg": 13.7,
+      "homeQB": "Dylan Raiola",
+      "homeQBEff": 147.2,
+      "homeRank": 20,
+      "homeScore": null,
+      "homeSpread": -3.5,
+      "homeSpreadOdds": -114,
+      "homeYPP": 5.7,
+      "lineMove": {
+        "spread": [
+          -4.0,
+          -6.0
+        ],
+        "total": [
+          55.5,
+          60.5
+        ],
+        "ml": {
+          "home": [
+            -185.0,
+            -218.0
+          ],
+          "away": [
+            154.0,
+            180.0
+          ]
+        },
+        "checked": "2026-12-29T20:48:26+00:00"
+      },
+      "liveLine": {
+        "awaySpread": 6,
+        "homeSpread": -6,
+        "awaySpreadOdds": -112,
+        "homeSpreadOdds": -108,
+        "awayMoneyline": 180,
+        "homeMoneyline": -218,
+        "total": 60.5,
+        "overOdds": -110,
+        "underOdds": -110,
+        "at": "2026-12-29T20:48:26+00:00"
+      },
+      "offGap": 24.8,
+      "pick": null,
+      "pickCover": null,
+      "pickReturn": null,
+      "pickSpreadReturn": null,
+      "skipReason": "off-gap",
+      "skipped": true,
+      "statLines": [
+        "#16 Houston vs #20 Oregon \u00b7 Neutral site (Alamodome, San Antonio)",
+        "PD/g +10.3 vs +13.7",
+        "Yds/play 6.3 (15th) vs 5.7 (48th)",
+        "QB eff 162.0 vs 147.2 (Henderson vs Raiola)"
+      ],
+      "time": "9:00 PM ET"
+    }
   ]
 }
