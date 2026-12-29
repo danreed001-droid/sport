@@ -122,7 +122,7 @@
       "awayGK": "James Trafford",
       "awayKeeperSavePct": 80,
       "awayMoneyline": -110,
-      "awayScore": null,
+      "awayScore": 5.0,
       "awayStriker": "Dominic Calvert-Lewin",
       "awayXGpg": 0.37,
       "competition": "Premier League",
@@ -138,7 +138,7 @@
       "homeGK": "Konstantinos Tzolakis",
       "homeKeeperSavePct": 81.5,
       "homeMoneyline": 290,
-      "homeScore": null,
+      "homeScore": 0.0,
       "homeStriker": "Ilyas Ansah",
       "homeXGpg": -0.43,
       "lineMove": {
@@ -189,12 +189,17 @@
         "xG/g (net) -0.43 vs +0.37",
         "Keeper save% ~82 vs ~80 (Tzolakis vs Trafford; team-rate proxy)"
       ],
-      "time": "7:30 PM GMT"
+      "time": "7:30 PM GMT",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "Home 0 \u2013 Draw 0 \u2013 Away 4",
       "altConfidence": "lean",
-      "altCorrect": null,
+      "altCorrect": false,
       "altPick": "Brighton & Hove Albion",
       "altReasons": [
         "Scoring margin: favors Brighton \u2014 blended GD/g +0.82 vs Tottenham's -0.09",
@@ -203,7 +208,7 @@
         "Motivation/Spot: favors Brighton \u2014 sit 3rd and in genuine Champions League/title-fringe contention, versus mid-table Tottenham (11th) with less immediate stakes this matchday",
         "Market: favors Brighton \u2014 priced as favorites (+145) even on the road, shorter than home Tottenham (+175)"
       ],
-      "altReturn": null,
+      "altReturn": -100.0,
       "attackGap": 0.61,
       "auditNote": "Second Opinion strong -> lean: Tosin Adarabioyo is a backup and Xavi Simons hasn't started this season, so the double-weighted injury vote is gone (6-0 -> 4-0).",
       "away": "Brighton & Hove Albion",
@@ -212,12 +217,12 @@
       "awayGK": "Bart Verbruggen",
       "awayKeeperSavePct": 80.1,
       "awayMoneyline": 145,
-      "awayScore": null,
+      "awayScore": 1.0,
       "awayStriker": "Charalampos Kostoulas",
       "awayXGpg": 0.74,
       "competition": "Premier League",
       "confidence": "solid",
-      "correct": null,
+      "correct": false,
       "drawMoneyline": 240,
       "gameTotal": 2.5,
       "gameTotalOverOdds": -120,
@@ -228,7 +233,7 @@
       "homeGK": "Antonin Kinsky",
       "homeKeeperSavePct": 72.6,
       "homeMoneyline": 175,
-      "homeScore": null,
+      "homeScore": 1.0,
       "homeStriker": "Dominic Solanke",
       "homeXGpg": 0.13,
       "lineMove": {
@@ -270,7 +275,7 @@
         "at": "2026-12-29T18:56:52+00:00"
       },
       "pick": "Brighton & Hove Albion",
-      "pickReturn": null,
+      "pickReturn": -100.0,
       "result": null,
       "skipped": false,
       "statLines": [
@@ -278,7 +283,16 @@
         "xG/g (net) +0.13 vs +0.74",
         "Keeper save% ~73 vs ~80 (Kinsky vs Verbruggen)"
       ],
-      "time": "7:30 PM GMT"
+      "time": "7:30 PM GMT",
+      "final": true,
+      "gradedFields": [
+        "altCorrect",
+        "altReturn",
+        "awayScore",
+        "correct",
+        "homeScore",
+        "pickReturn"
+      ]
     }
   ]
 }
