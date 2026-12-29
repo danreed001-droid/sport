@@ -2,7 +2,7 @@
   "date": "2026-12-28",
   "weekday": "Monday",
   "sport": "cfb",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-28T13:08:14Z",
   "auditChanges": [
     "CFB DUKE@ARIZ: Duke QB Eget out, Mahan starts (QB eff 124.0 -> 131.9); Injuries Duke -> Arizona, tally 5-1 -> 6-0, altPick lean -> strong Arizona",
@@ -19,7 +19,7 @@
       "altBlowoutSpreadReturn": null,
       "altCategoryTally": "6-0",
       "altConfidence": "strong",
-      "altCorrect": null,
+      "altCorrect": true,
       "altCover": null,
       "altPick": "Arizona",
       "altReasons": [
@@ -30,8 +30,8 @@
         "Market: line moved from Arizona -5.5/-205 to Arizona -10/-375 (DraftKings), mostly after Eget was ruled out Dec 27 \u2014 favors Arizona",
         "Matchup splits: Arizona's pass offense (71.5% comp, 308.8 ypg, 29 TD/6 INT) faces a Duke pass defense ranked 50th nationally (208.0 ypg allowed) \u2014 favors Arizona"
       ],
-      "altReturn": null,
-      "altSpreadReturn": null,
+      "altReturn": 26.67,
+      "altSpreadReturn": 0.0,
       "altTrendCheck": "Duke (loss to Wake Forest, 31-7, 11/28): 230 total net yards, 159 pass yards on 29 attempts (5.48 YPA), 30 rush attempts \u2014 no pattern fired (lost by 24 but only 230 total yards, short of the 426+ needed for a bad-beat bonus; YPA 5.48 is under the 7.5 threshold for pattern B). Arizona (win over Arizona State, 42-21, 11/28): 270 total net yards, 232 pass yards on 18 attempts (12.89 YPA), 20 rush attempts \u2014 no pattern fired (YPA clears 7.5 but overall YPP is 7.11, above the 5.15 ceiling for pattern B; rush attempts and rush/pass ratio are both well under the fade thresholds). Net: 0 points, no favor.",
       "altTrendCorrect": null,
       "altTrendCover": null,
@@ -45,7 +45,7 @@
       "awayQB": "Dan Mahan",
       "awayQBEff": 131.9,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 14.0,
       "awaySpread": 10,
       "awaySpreadOdds": -105,
       "awayYPP": 5.5,
@@ -60,7 +60,7 @@
       "homeQB": "Noah Fifita",
       "homeQBEff": 167.8,
       "homeRank": 14,
-      "homeScore": null,
+      "homeScore": 24.0,
       "homeSpread": -10,
       "homeSpreadOdds": -115,
       "homeYPP": 6.1,
@@ -112,5 +112,6 @@
       ],
       "time": "5:00 PM ET"
     }
-  ]
+  ],
+  "scoredAt": "2026-12-29T01:42:20.569147+00:00"
 }
