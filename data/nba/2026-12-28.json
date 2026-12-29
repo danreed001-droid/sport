@@ -2,7 +2,7 @@
   "date": "2026-12-28",
   "weekday": "Monday",
   "sport": "nba",
-  "scored": false,
+  "scored": true,
   "autoSlate": true,
   "generatedAt": "2026-12-28T05:31:17Z",
   "games": [
@@ -211,16 +211,7 @@
       "statsCorrect": false,
       "statsReturn": -100.0,
       "statsCover": false,
-      "statsSpreadReturn": -100.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "statsCorrect",
-        "statsCover",
-        "statsReturn",
-        "statsSpreadReturn"
-      ]
+      "statsSpreadReturn": -100.0
     },
     {
       "espnId": "401910208",
@@ -353,16 +344,7 @@
       "statsCorrect": false,
       "statsReturn": -100.0,
       "statsCover": false,
-      "statsSpreadReturn": -100.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "statsCorrect",
-        "statsCover",
-        "statsReturn",
-        "statsSpreadReturn"
-      ]
+      "statsSpreadReturn": -100.0
     },
     {
       "espnId": "401910209",
@@ -780,18 +762,7 @@
       "statsCover": false,
       "statsSpreadReturn": -100.0,
       "totalsCorrect": false,
-      "totalsReturn": -100.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "statsCorrect",
-        "statsCover",
-        "statsReturn",
-        "statsSpreadReturn",
-        "totalsCorrect",
-        "totalsReturn"
-      ]
+      "totalsReturn": -100.0
     },
     {
       "espnId": "401910210",
@@ -837,7 +808,8 @@
           "pct": 61.7,
           "leans": "Minnesota Timberwolves",
           "leanPct": 61.7,
-          "against": false
+          "against": false,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -851,7 +823,8 @@
           "pct": 53.6,
           "leans": "Denver Nuggets",
           "leanPct": 53.6,
-          "against": false
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -865,7 +838,8 @@
           "pct": 53.4,
           "leans": "Minnesota Timberwolves",
           "leanPct": 53.4,
-          "against": false
+          "against": false,
+          "result": "hit"
         }
       ],
       "injuries": {
@@ -1089,7 +1063,14 @@
       },
       "gameTotal": 229.5,
       "gameTotalOverOdds": -110,
-      "gameTotalUnderOdds": -110
+      "gameTotalUnderOdds": -110,
+      "awayScore": 113.0,
+      "homeScore": 101.0,
+      "statsCorrect": true,
+      "statsReturn": 206.0,
+      "statsCover": true,
+      "statsSpreadReturn": 93.46
     }
-  ]
+  ],
+  "scoredAt": "2026-12-29T06:15:11.027236+00:00"
 }
