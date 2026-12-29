@@ -1985,6 +1985,11 @@ skipped, though the user's text names some of them.
   picks"), each with line, price, score and result; the date opens that day (`data-ncday` -> `dayAll`). A day with no
   card yet shows the box with "no card yet today" and the record instead of no box.
 
+- Follows the date filter (2026-12-29, the user's ask: the list of earlier picks kept growing, "should work with the
+  date filter"): the list above is gone. The box shows only the chosen day's card, then one line, "All days together
+  2-6 -$415" (`ncHist`). A past day with no card says "no picks this day"; days before its first card show no box.
+  Every pick in one list is still in the pick log (New Claude filter).
+
 - One record (2026-12-20, the user's call: "prop and no prop should go into 1"): New Claude's spreads, totals and
   props are one model record everywhere on the page. The plays keep their three types (`nc` / `nctotal` / `ncprop`,
   all labelled "New Claude" in the pick log) but the spread plays no longer carry `x`, and `outcome` returns a
