@@ -2,7 +2,7 @@
   "date": "2026-12-28",
   "weekday": "Monday",
   "sport": "nfl",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-28T13:18:47Z",
   "auditChanges": [
     "NFL NYG@DET: Injuries x2 Lions -> neutral (Sewell IR and Miller out were missing), Market -> Lions (-6 to -7), Andrew Thomas is not on IR; tally 5-0 -> 4-0, altPick strong -> lean Lions"
@@ -14,8 +14,8 @@
       "altBlowoutFavors": null,
       "altCategoryTally": "4-0",
       "altConfidence": "lean",
-      "altCorrect": null,
-      "altCover": null,
+      "altCorrect": true,
+      "altCover": true,
       "altPick": "Detroit Lions",
       "altReasons": [
         "Scoring margin: favors Lions (blended PD/g +4.93 vs -2.21). No QB-change discount applied \u2014 McCarthy has started 8 of the Giants' 14 games this season and has been the entrenched starter for roughly two months (not a first start, injury return, or in-season benching tonight), so Giants' PD/g is not discounted.",
@@ -24,8 +24,8 @@
         "Matchup splits: favors Lions \u2014 Detroit's defense has 52 sacks (tied for the NFL lead) and allows 91.5 rush yds/g (6th), against a Giants O-line that has given up 41 sacks and is missing LG Jon Runyan Jr.",
         "Market: favors Lions \u2014 the consensus line went from Lions -6 early this week to -5.5 midweek and is now -7 at DraftKings, FanDuel and BetMGM."
       ],
-      "altReturn": null,
-      "altSpreadReturn": null,
+      "altReturn": 34.84,
+      "altSpreadReturn": 90.91,
       "altTrendCheck": "Giants prior game (Dec 20 vs CLE, W 21-13, CBS box score): 289 total net yards, 38 rush att, 18 pass att (11-18, 126 yds, 7.0 YPA), YPP 5.16 \u2014 no pattern matched (won by 8, not a loss; YPA/YPP just missed Pattern B's 7.5/5.15 thresholds). Lions prior game (Dec 20 at MIN, W 27-24, CBS box score): 293 total net yards, 29 rush att, 26 pass att (19-26, 158 yds, 6.08 YPA), YPP 5.33 \u2014 no pattern matched (won, not a loss; rush/pass ratio 1.12 and 29 rush attempts don't clear Pattern C's 34-attempt threshold).",
       "altTrendFavors": null,
       "auditNote": "Second Opinion strong -> lean Lions (5-0 -> 4-0): Detroit is also missing both starting tackles (Sewell IR, Miller out), so Injuries is neutral instead of x2 Lions; Market goes to the Lions (-6 to -7), and Giants LT Andrew Thomas isn't on IR.",
@@ -34,12 +34,12 @@
       "awayPDpg": -2.21,
       "awayQB": "J.J. McCarthy",
       "awayQBRating": 83.6,
-      "awayScore": null,
+      "awayScore": 10.0,
       "awaySpread": 6,
       "awaySpreadOdds": -110,
       "awayYPP": 5.1,
       "confidence": "solid",
-      "correct": null,
+      "correct": true,
       "gameTotal": 50.5,
       "gameTotalOverOdds": -117,
       "gameTotalUnderOdds": -103,
@@ -48,7 +48,7 @@
       "homePDpg": 4.93,
       "homeQB": "Jared Goff",
       "homeQBRating": 106.3,
-      "homeScore": null,
+      "homeScore": 17.0,
       "homeSpread": -6,
       "homeSpreadOdds": -110,
       "homeYPP": 6.1,
@@ -103,9 +103,9 @@
       },
       "offGap": 64.5,
       "pick": "Detroit Lions",
-      "pickCover": null,
-      "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickCover": true,
+      "pickReturn": 34.84,
+      "pickSpreadReturn": 90.91,
       "skipped": false,
       "statLines": [
         "PD/g -2.21 vs +4.93 (blended 2026/2025)",
@@ -126,7 +126,8 @@
           "says": "fade",
           "team": "Detroit Lions",
           "unit": "ATS",
-          "weight": 1
+          "weight": 1,
+          "result": "miss"
         }
       ],
       "thirdConfidence": "pass",
@@ -151,7 +152,16 @@
       ],
       "thirdReturn": null,
       "thirdSpreadReturn": null,
-      "time": "8:15 PM ET"
+      "time": "8:15 PM ET",
+      "altTrendCorrect": null,
+      "altTrendReturn": null,
+      "altTrendCover": null,
+      "altTrendSpreadReturn": null,
+      "altBlowoutCorrect": null,
+      "altBlowoutReturn": null,
+      "altBlowoutCover": null,
+      "altBlowoutSpreadReturn": null
     }
-  ]
+  ],
+  "scoredAt": "2026-12-29T04:23:49.709820+00:00"
 }
