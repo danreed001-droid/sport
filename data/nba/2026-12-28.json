@@ -424,7 +424,8 @@
           "pct": 61.7,
           "leans": "Golden State Warriors",
           "leanPct": 61.7,
-          "against": false
+          "against": false,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -438,7 +439,8 @@
           "pct": 53.8,
           "leans": "Golden State Warriors",
           "leanPct": 53.8,
-          "against": false
+          "against": false,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -452,7 +454,8 @@
           "pct": 54.0,
           "leans": "Phoenix Suns",
           "leanPct": 54.0,
-          "against": false
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -466,7 +469,8 @@
           "pct": 52.9,
           "leans": "Phoenix Suns",
           "leanPct": 52.9,
-          "against": false
+          "against": false,
+          "result": "miss"
         }
       ],
       "injuries": {
@@ -768,7 +772,26 @@
       },
       "gameTotal": 219.5,
       "gameTotalOverOdds": -112,
-      "gameTotalUnderOdds": -108
+      "gameTotalUnderOdds": -108,
+      "awayScore": 107.0,
+      "homeScore": 110.0,
+      "statsCorrect": true,
+      "statsReturn": 30.67,
+      "statsCover": false,
+      "statsSpreadReturn": -100.0,
+      "totalsCorrect": false,
+      "totalsReturn": -100.0,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "statsCorrect",
+        "statsCover",
+        "statsReturn",
+        "statsSpreadReturn",
+        "totalsCorrect",
+        "totalsReturn"
+      ]
     },
     {
       "espnId": "401910210",
