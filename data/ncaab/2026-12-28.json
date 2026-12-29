@@ -2,7 +2,7 @@
   "date": "2026-12-28",
   "weekday": "Monday",
   "sport": "ncaab",
-  "scored": false,
+  "scored": true,
   "autoSlate": true,
   "generatedAt": "2026-12-28T05:53:09Z",
   "games": [
@@ -81,12 +81,7 @@
         }
       ],
       "awayScore": 49.0,
-      "homeScore": 94.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "homeScore": 94.0
     },
     {
       "espnId": "401911400",
@@ -164,12 +159,7 @@
         }
       ],
       "awayScore": 60.0,
-      "homeScore": 73.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "homeScore": 73.0
     },
     {
       "espnId": "401921138",
@@ -231,12 +221,7 @@
         }
       ],
       "awayScore": 55.0,
-      "homeScore": 93.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "homeScore": 93.0
     },
     {
       "espnId": "401921814",
@@ -289,35 +274,39 @@
       "storylines": [
         {
           "weight": 0.5,
-          "live": "0-0",
+          "live": "1-2",
           "key": "holiday_fav",
           "name": "Holiday hangover",
           "team": "LSU Tigers",
           "says": "fade",
           "fact": "LSU is a -20.5 favorite in the holiday week.",
-          "record": "119-136",
-          "pct": 46.7,
+          "record": "120-138",
+          "pct": 46.5,
           "leans": "LSU Tigers",
-          "leanPct": 53.3,
+          "leanPct": 53.5,
           "against": true,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         },
         {
           "weight": 0.5,
-          "live": "10-9",
+          "live": "10-10",
           "key": "mte_hangover",
           "name": "Tournament-trip hangover",
           "team": "Washington State Cougars",
           "says": "fade",
           "fact": "Washington State's first game back from neutral-site games.",
-          "record": "134-118",
-          "pct": 53.2,
+          "record": "134-119",
+          "pct": 53.0,
           "leans": "LSU Tigers",
-          "leanPct": 53.2,
+          "leanPct": 53.0,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "hit"
         }
-      ]
+      ],
+      "awayScore": 63.0,
+      "homeScore": 86.0
     },
     {
       "espnId": "401909749",
@@ -362,20 +351,24 @@
       "storylines": [
         {
           "weight": 0.5,
-          "live": "0-0",
+          "live": "1-2",
           "key": "holiday_fav",
           "name": "Holiday hangover",
           "team": "Arizona Wildcats",
           "says": "fade",
           "fact": "Arizona is a -36.5 favorite in the holiday week.",
-          "record": "119-136",
-          "pct": 46.7,
+          "record": "120-138",
+          "pct": 46.5,
           "leans": "Arizona Wildcats",
-          "leanPct": 53.3,
+          "leanPct": 53.5,
           "against": true,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "hit"
         }
-      ]
+      ],
+      "awayScore": 61.0,
+      "homeScore": 91.0
     }
-  ]
+  ],
+  "scoredAt": "2026-12-29T04:00:12.866762+00:00"
 }
