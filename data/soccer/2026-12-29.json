@@ -2,7 +2,7 @@
   "date": "2026-12-29",
   "weekday": "Tuesday",
   "sport": "soccer",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-29T12:59:20Z",
   "auditChanges": [
     "Brighton @ Tottenham: Second Opinion Brighton strong -> lean; injury vote corrected to neutral (tally 6 -> 4).",
@@ -32,7 +32,7 @@
       "awayGK": "Geronimo Rulli (possible; Donnarumma may start, not confirmed)",
       "awayKeeperSavePct": 67.9,
       "awayMoneyline": -175,
-      "awayScore": null,
+      "awayScore": 0.0,
       "awayStriker": "Erling Haaland",
       "awayXGpg": 0.79,
       "competition": "Premier League",
@@ -48,7 +48,7 @@
       "homeGK": "Jordan Pickford",
       "homeKeeperSavePct": 65.6,
       "homeMoneyline": 400,
-      "homeScore": null,
+      "homeScore": 0.0,
       "homeStriker": "Thierno Barry",
       "homeXGpg": -0.22,
       "lineMove": {
@@ -189,12 +189,7 @@
         "xG/g (net) -0.43 vs +0.37",
         "Keeper save% ~82 vs ~80 (Tzolakis vs Trafford; team-rate proxy)"
       ],
-      "time": "7:30 PM GMT",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "time": "7:30 PM GMT"
     },
     {
       "altCategoryTally": "Home 0 \u2013 Draw 0 \u2013 Away 4",
@@ -283,16 +278,8 @@
         "xG/g (net) +0.13 vs +0.74",
         "Keeper save% ~73 vs ~80 (Kinsky vs Verbruggen)"
       ],
-      "time": "7:30 PM GMT",
-      "final": true,
-      "gradedFields": [
-        "altCorrect",
-        "altReturn",
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ]
+      "time": "7:30 PM GMT"
     }
-  ]
+  ],
+  "scoredAt": "2026-12-29T22:39:22.786454+00:00"
 }
