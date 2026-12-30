@@ -1719,16 +1719,16 @@
       "storylines": [
         {
           "weight": 0.5,
-          "live": "23-9",
+          "live": "25-9",
           "key": "letdown",
           "name": "Letdown spot",
           "team": "Oklahoma City Thunder",
           "says": "fade",
           "fact": "Oklahoma City Thunder is a -12.5 favorite vs Milwaukee Bucks (5-28): it just beat Houston Rockets (0.733) by 17.",
-          "record": "275-240",
-          "pct": 53.4,
+          "record": "277-240",
+          "pct": 53.6,
           "leans": "Milwaukee Bucks",
-          "leanPct": 53.4,
+          "leanPct": 53.6,
           "against": false
         },
         {
@@ -2368,16 +2368,16 @@
         },
         {
           "weight": 0.5,
-          "live": "23-9",
+          "live": "25-9",
           "key": "letdown",
           "name": "Letdown spot",
           "team": "Portland Trail Blazers",
           "says": "fade",
           "fact": "Portland Trail Blazers is a -9.5 favorite vs Brooklyn Nets (12-20): it's playing its 3rd game in 4 nights and Brooklyn Nets is rested.",
-          "record": "275-240",
-          "pct": 53.4,
+          "record": "277-240",
+          "pct": 53.6,
           "leans": "Brooklyn Nets",
-          "leanPct": 53.4,
+          "leanPct": 53.6,
           "against": false
         }
       ],
@@ -2510,11 +2510,11 @@
           ]
         },
         "public": {
-          "betsHome": 46,
-          "moneyHome": 47,
+          "betsHome": 45,
+          "moneyHome": 45,
           "rlm": null
         },
-        "checked": "2026-12-30T02:18:17+00:00"
+        "checked": "2026-12-30T02:48:47+00:00"
       },
       "gameTotal": 223.5,
       "gameTotalOverOdds": -107,
@@ -2768,14 +2768,14 @@
         },
         "public": {
           "betsHome": 28,
-          "moneyHome": 55,
+          "moneyHome": 49,
           "rlm": null
         },
-        "checked": "2026-12-30T02:38:40+00:00"
+        "checked": "2026-12-30T02:48:47+00:00"
       },
-      "gameTotal": 227.5,
-      "gameTotalOverOdds": -108,
-      "gameTotalUnderOdds": -112
+      "gameTotal": 228.5,
+      "gameTotalOverOdds": -112,
+      "gameTotalUnderOdds": -108
     },
     {
       "espnId": "401910219",
@@ -2797,16 +2797,6 @@
         "homeMoneyline": -108,
         "awayMoneyline": -109
       },
-      "statsWatch": [
-        {
-          "player": "Luka Doncic",
-          "pts": 36.0,
-          "status": "Day-To-Day",
-          "rule": 72,
-          "missed": 2,
-          "ifPlays": "NBA Stats rule 72 would back Houston Rockets"
-        }
-      ],
       "totalsLine": 226.5,
       "totalsFavors": "Under",
       "totalsRules": [
@@ -2819,6 +2809,40 @@
       ],
       "totalsCheck": "Rule 6: Houston Rockets lost at home to Oklahoma City Thunder by 17 on 2026-12-27 (the worse-record team); now on the road vs. better-record Los Angeles Lakers.",
       "storylines": [
+        {
+          "weight": 1,
+          "live": "6-19",
+          "key": "star_back",
+          "name": "The star is back",
+          "team": "Los Angeles Lakers",
+          "says": "back",
+          "fact": "Houston Rockets lost its last game (102-119 vs Oklahoma City Thunder), and Los Angeles Lakers' top scorer Luka Doncic (36.0 a game) is back tonight after missing 2 games.",
+          "record": "159-259",
+          "pct": 38.0,
+          "leans": "Houston Rockets",
+          "leanPct": 62.0,
+          "against": true
+        },
+        {
+          "weight": 0,
+          "live": "8-17",
+          "key": "star_back_sell7",
+          "name": "The star is back: sold 7",
+          "team": "Houston Rockets",
+          "says": "back",
+          "unit": "sell 7",
+          "sell": 7,
+          "line": -5.5,
+          "price": 241,
+          "fact": "Houston Rockets at its spread sold 7 points, the same spot as The star is back.",
+          "record": "152-280",
+          "pct": 35.2,
+          "breakEven": 29.3,
+          "roi": 20.0,
+          "leans": null,
+          "leanPct": null,
+          "against": false
+        },
         {
           "weight": 1,
           "live": "8-8",
@@ -2839,97 +2863,8 @@
           "4433192": "out"
         },
         "home": {
-          "3945274": "day-to-day",
           "5113969": "out"
         }
-      },
-      "starterOut": {
-        "checked": "2026-12-30T02:38:40+00:00",
-        "line": {
-          "open": 1.5,
-          "now": -1.5
-        },
-        "away": [],
-        "home": [
-          {
-            "player": "Luka Doncic",
-            "pos": "PG",
-            "status": "Day-To-Day",
-            "out": false,
-            "lastGame": false,
-            "missed": 2,
-            "avg": [
-              25,
-              35.9,
-              36.0,
-              6.4,
-              7.8,
-              4.8
-            ],
-            "gainers": [
-              {
-                "player": "Quentin Grimes",
-                "pos": "SG",
-                "with": [
-                  23,
-                  27.2,
-                  10.6,
-                  3.0,
-                  2.6,
-                  1.8
-                ],
-                "without": [
-                  7,
-                  36.3,
-                  20.6,
-                  3.1,
-                  4.9,
-                  2.4
-                ]
-              },
-              {
-                "player": "Matisse Thybulle",
-                "pos": "SG",
-                "with": [
-                  25,
-                  22.6,
-                  5.9,
-                  2.5,
-                  1.1,
-                  1.3
-                ],
-                "without": [
-                  6,
-                  27.5,
-                  9.2,
-                  2.2,
-                  0.8,
-                  1.7
-                ]
-              },
-              {
-                "player": "Jaden Hardy",
-                "pos": "PG",
-                "with": [
-                  8,
-                  2.9,
-                  1.9,
-                  0.5,
-                  0.5,
-                  0.5
-                ],
-                "without": [
-                  2,
-                  7.5,
-                  1.0,
-                  0.0,
-                  1.5,
-                  0.0
-                ]
-              }
-            ]
-          }
-        ]
       },
       "liveLine": {
         "awaySpread": 1.5,
@@ -2964,14 +2899,24 @@
         },
         "public": {
           "betsHome": 48,
-          "moneyHome": 46,
+          "moneyHome": 49,
           "rlm": null
         },
-        "checked": "2026-12-30T02:38:40+00:00"
+        "checked": "2026-12-30T02:48:47+00:00"
       },
-      "gameTotal": 224.5,
-      "gameTotalOverOdds": -116,
-      "gameTotalUnderOdds": -105
+      "gameTotal": 226.5,
+      "gameTotalOverOdds": -109,
+      "gameTotalUnderOdds": -111,
+      "statsFavors": "Houston Rockets",
+      "statsRules": [
+        {
+          "rule": 72,
+          "name": "Back a team that lost its last game when the opponent's top scorer is back tonight after missing its last game(s) (on trial)",
+          "backtest": "61.1% ATS, 240-153 (2018-19 and 2021-22 to 2025-26, who actually played); unseen 2018-19 + 2021-22: 73-44; 2024-now 78-52; every season positive; after the backed team's win 212-227 (left out)",
+          "detail": "Backing Houston Rockets: lost its last game (102-119 vs Oklahoma City Thunder), and Los Angeles Lakers' top scorer Luka Doncic (36.0 a game) is back tonight after missing 2 games -- 61.1% ATS, 240-153 (2018-19 and 2021-22 to 2025-26, who actually played); unseen 2018-19 + 2021-22: 73-44; 2024-now 78-52; every season positive; after the backed team's win 212-227 (left out)."
+        }
+      ],
+      "statsCheck": "Rule 72: Backing Houston Rockets: lost its last game (102-119 vs Oklahoma City Thunder), and Los Angeles Lakers' top scorer Luka Doncic (36.0 a game) is back tonight after missing 2 games -- 61.1% ATS, 240-153 (2018-19 and 2021-22 to 2025-26, who actually played); unseen 2018-19 + 2021-22: 73-44; 2024-now 78-52; every season positive; after the backed team's win 212-227 (left out)."
     }
   ]
 }
