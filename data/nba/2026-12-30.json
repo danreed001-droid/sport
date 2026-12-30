@@ -23,8 +23,8 @@
         "awaySpread": 10.5,
         "homeSpreadOdds": -110,
         "awaySpreadOdds": -110,
-        "homeMoneyline": -470,
-        "awayMoneyline": 362
+        "homeMoneyline": -450,
+        "awayMoneyline": 349
       },
       "totalsLine": 216.5,
       "storylines": [
@@ -40,40 +40,6 @@
           "pct": 53.5,
           "leans": "Detroit Pistons",
           "leanPct": 53.5,
-          "against": false
-        },
-        {
-          "weight": 1,
-          "live": "8-20",
-          "key": "star_back",
-          "name": "The star is back",
-          "team": "Detroit Pistons",
-          "says": "back",
-          "fact": "New Orleans Pelicans lost its last game (95-108 at Toronto Raptors), and Detroit Pistons' top scorer Cade Cunningham (24.2 a game) is back tonight after missing 16 games.",
-          "record": "161-260",
-          "pct": 38.2,
-          "leans": "New Orleans Pelicans",
-          "leanPct": 61.8,
-          "against": true
-        },
-        {
-          "weight": 0,
-          "live": "8-20",
-          "key": "star_back_sell7",
-          "name": "The star is back: sold 7",
-          "team": "New Orleans Pelicans",
-          "says": "back",
-          "unit": "sell 7",
-          "sell": 7,
-          "line": 3.5,
-          "price": 241,
-          "fact": "New Orleans Pelicans at its spread sold 7 points, the same spot as The star is back.",
-          "record": "152-283",
-          "pct": 34.9,
-          "breakEven": 29.3,
-          "roi": 19.2,
-          "leans": null,
-          "leanPct": null,
           "against": false
         },
         {
@@ -99,13 +65,13 @@
         "home": {
           "5037878": "day-to-day",
           "4397882": "day-to-day",
-          "4433621": "out",
           "3908845": "out",
-          "2990962": "out"
+          "2990962": "out",
+          "4432166": "out"
         }
       },
       "starterOut": {
-        "checked": "2026-12-30T22:13:08+00:00",
+        "checked": "2026-12-30T22:36:39+00:00",
         "line": {
           "open": -9.5,
           "now": -10.5
@@ -192,6 +158,84 @@
         ],
         "home": [
           {
+            "player": "Cade Cunningham",
+            "pos": "PG",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 16,
+            "avg": [
+              15,
+              34.9,
+              24.2,
+              5.1,
+              8.3,
+              1.9
+            ],
+            "gainers": [
+              {
+                "player": "Isaiah Joe",
+                "pos": "SG",
+                "with": [
+                  5,
+                  17.0,
+                  10.0,
+                  1.6,
+                  1.2,
+                  1.4
+                ],
+                "without": [
+                  16,
+                  29.9,
+                  15.9,
+                  2.5,
+                  3.7,
+                  3.3
+                ]
+              },
+              {
+                "player": "Ebuka Okorie",
+                "pos": "SG",
+                "with": [
+                  5,
+                  4.2,
+                  2.2,
+                  0.4,
+                  0.6,
+                  0.0
+                ],
+                "without": [
+                  10,
+                  16.0,
+                  8.7,
+                  0.9,
+                  1.4,
+                  0.4
+                ]
+              },
+              {
+                "player": "Elijah Harkless",
+                "pos": "PG",
+                "with": [
+                  3,
+                  3.0,
+                  0.7,
+                  0.3,
+                  0.3,
+                  0.0
+                ],
+                "without": [
+                  9,
+                  13.9,
+                  4.4,
+                  1.6,
+                  3.4,
+                  0.7
+                ]
+              }
+            ]
+          },
+          {
             "player": "John Collins",
             "pos": "PF",
             "status": "Out",
@@ -276,12 +320,12 @@
         "homeSpread": -10.5,
         "awaySpreadOdds": -110,
         "homeSpreadOdds": -110,
-        "awayMoneyline": 362,
-        "homeMoneyline": -470,
+        "awayMoneyline": 349,
+        "homeMoneyline": -450,
         "total": 216.5,
         "overOdds": -112,
         "underOdds": -108,
-        "at": "2026-12-30T22:13:08+00:00"
+        "at": "2026-12-30T22:36:40+00:00"
       },
       "lineMove": {
         "spread": [
@@ -295,33 +339,23 @@
         "ml": {
           "home": [
             -371.0,
-            -470.0
+            -450.0
           ],
           "away": [
             295.0,
-            362.0
+            349.0
           ]
         },
         "public": {
-          "betsHome": 57,
-          "moneyHome": 59,
+          "betsHome": 58,
+          "moneyHome": 62,
           "rlm": null
         },
-        "checked": "2026-12-30T22:13:08+00:00"
+        "checked": "2026-12-30T22:36:40+00:00"
       },
       "gameTotal": 216.5,
       "gameTotalOverOdds": -112,
-      "gameTotalUnderOdds": -108,
-      "statsFavors": "New Orleans Pelicans",
-      "statsRules": [
-        {
-          "rule": 72,
-          "name": "Back a team that lost its last game when the opponent's top scorer is back tonight after missing its last game(s) (on trial)",
-          "backtest": "61.1% ATS, 240-153 (2018-19 and 2021-22 to 2025-26, who actually played); unseen 2018-19 + 2021-22: 73-44; 2024-now 78-52; every season positive; after the backed team's win 212-227 (left out)",
-          "detail": "Backing New Orleans Pelicans: lost its last game (95-108 at Toronto Raptors), and Detroit Pistons' top scorer Cade Cunningham (24.2 a game) is back tonight after missing 16 games -- 61.1% ATS, 240-153 (2018-19 and 2021-22 to 2025-26, who actually played); unseen 2018-19 + 2021-22: 73-44; 2024-now 78-52; every season positive; after the backed team's win 212-227 (left out)."
-        }
-      ],
-      "statsCheck": "Rule 72: Backing New Orleans Pelicans: lost its last game (95-108 at Toronto Raptors), and Detroit Pistons' top scorer Cade Cunningham (24.2 a game) is back tonight after missing 16 games -- 61.1% ATS, 240-153 (2018-19 and 2021-22 to 2025-26, who actually played); unseen 2018-19 + 2021-22: 73-44; 2024-now 78-52; every season positive; after the backed team's win 212-227 (left out)."
+      "gameTotalUnderOdds": -108
     },
     {
       "espnId": "401910221",
@@ -1920,8 +1954,8 @@
         ]
       },
       "gameTotal": 219.5,
-      "gameTotalOverOdds": -108,
-      "gameTotalUnderOdds": -112,
+      "gameTotalOverOdds": -115,
+      "gameTotalUnderOdds": -105,
       "homeSpread": 6.5,
       "awaySpread": -6.5,
       "homeSpreadOdds": -105.0,
@@ -1962,9 +1996,9 @@
         "awayMoneyline": -174,
         "homeMoneyline": 146,
         "total": 219.5,
-        "overOdds": -108,
-        "underOdds": -112,
-        "at": "2026-12-30T21:50:46+00:00"
+        "overOdds": -115,
+        "underOdds": -105,
+        "at": "2026-12-30T22:36:40+00:00"
       },
       "lineMove": {
         "spread": [
