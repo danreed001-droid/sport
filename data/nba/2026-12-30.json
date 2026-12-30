@@ -17,12 +17,12 @@
       "awaySpreadOdds": -116.0,
       "homeMoneyline": -369.0,
       "awayMoneyline": 293.0,
-      "statsSpread": -9.5,
+      "statsSpread": -8.5,
       "statsLine": {
-        "homeSpread": -9.5,
-        "awaySpread": 9.5,
-        "homeSpreadOdds": -103,
-        "awaySpreadOdds": -117,
+        "homeSpread": -8.5,
+        "awaySpread": 8.5,
+        "homeSpreadOdds": -118,
+        "awaySpreadOdds": -103,
         "homeMoneyline": -371,
         "awayMoneyline": 295
       },
@@ -40,6 +40,40 @@
           "pct": 53.5,
           "leans": "Detroit Pistons",
           "leanPct": 53.5,
+          "against": false
+        },
+        {
+          "weight": 1,
+          "live": "8-20",
+          "key": "star_back",
+          "name": "The star is back",
+          "team": "Detroit Pistons",
+          "says": "back",
+          "fact": "New Orleans Pelicans lost its last game (95-108 at Toronto Raptors), and Detroit Pistons' top scorer Cade Cunningham (24.2 a game) is back tonight after missing 16 games.",
+          "record": "161-260",
+          "pct": 38.2,
+          "leans": "New Orleans Pelicans",
+          "leanPct": 61.8,
+          "against": true
+        },
+        {
+          "weight": 0,
+          "live": "8-20",
+          "key": "star_back_sell7",
+          "name": "The star is back: sold 7",
+          "team": "New Orleans Pelicans",
+          "says": "back",
+          "unit": "sell 7",
+          "sell": 7,
+          "line": 1.5,
+          "price": 241,
+          "fact": "New Orleans Pelicans at its spread sold 7 points, the same spot as The star is back.",
+          "record": "152-283",
+          "pct": 34.9,
+          "breakEven": 29.3,
+          "roi": 19.2,
+          "leans": null,
+          "leanPct": null,
           "against": false
         },
         {
@@ -62,99 +96,21 @@
           "4397136": "day-to-day"
         },
         "home": {
+          "5037878": "day-to-day",
           "4397882": "day-to-day",
           "4433621": "out",
           "3908845": "out",
-          "2990962": "out",
-          "4432166": "out"
+          "2990962": "out"
         }
       },
       "starterOut": {
-        "checked": "2026-12-30T14:30:39+00:00",
+        "checked": "2026-12-30T16:14:24+00:00",
         "line": {
           "open": -9.5,
-          "now": -9.5
+          "now": -8.5
         },
         "away": [],
         "home": [
-          {
-            "player": "Cade Cunningham",
-            "pos": "PG",
-            "status": "Out",
-            "out": true,
-            "lastGame": false,
-            "missed": 16,
-            "avg": [
-              15,
-              34.9,
-              24.2,
-              5.1,
-              8.3,
-              1.9
-            ],
-            "gainers": [
-              {
-                "player": "Isaiah Joe",
-                "pos": "SG",
-                "with": [
-                  5,
-                  17.0,
-                  10.0,
-                  1.6,
-                  1.2,
-                  1.4
-                ],
-                "without": [
-                  16,
-                  29.9,
-                  15.9,
-                  2.5,
-                  3.7,
-                  3.3
-                ]
-              },
-              {
-                "player": "Ebuka Okorie",
-                "pos": "SG",
-                "with": [
-                  5,
-                  4.2,
-                  2.2,
-                  0.4,
-                  0.6,
-                  0.0
-                ],
-                "without": [
-                  10,
-                  16.0,
-                  8.7,
-                  0.9,
-                  1.4,
-                  0.4
-                ]
-              },
-              {
-                "player": "Elijah Harkless",
-                "pos": "PG",
-                "with": [
-                  3,
-                  3.0,
-                  0.7,
-                  0.3,
-                  0.3,
-                  0.0
-                ],
-                "without": [
-                  9,
-                  13.9,
-                  4.4,
-                  1.6,
-                  3.4,
-                  0.7
-                ]
-              }
-            ]
-          },
           {
             "player": "John Collins",
             "pos": "PF",
@@ -236,21 +192,21 @@
         ]
       },
       "liveLine": {
-        "awaySpread": 9.5,
-        "homeSpread": -9.5,
-        "awaySpreadOdds": -117,
-        "homeSpreadOdds": -103,
+        "awaySpread": 8.5,
+        "homeSpread": -8.5,
+        "awaySpreadOdds": -103,
+        "homeSpreadOdds": -118,
         "awayMoneyline": 295,
         "homeMoneyline": -371,
         "total": 219.5,
         "overOdds": -115,
         "underOdds": -105,
-        "at": "2026-12-30T14:30:39+00:00"
+        "at": "2026-12-30T16:14:24+00:00"
       },
       "lineMove": {
         "spread": [
           -9.5,
-          -9.5
+          -8.5
         ],
         "total": [
           220.5,
@@ -271,11 +227,21 @@
           "moneyHome": 49,
           "rlm": null
         },
-        "checked": "2026-12-30T15:26:21+00:00"
+        "checked": "2026-12-30T16:14:24+00:00"
       },
       "gameTotal": 219.5,
       "gameTotalOverOdds": -115,
-      "gameTotalUnderOdds": -105
+      "gameTotalUnderOdds": -105,
+      "statsFavors": "New Orleans Pelicans",
+      "statsRules": [
+        {
+          "rule": 72,
+          "name": "Back a team that lost its last game when the opponent's top scorer is back tonight after missing its last game(s) (on trial)",
+          "backtest": "61.1% ATS, 240-153 (2018-19 and 2021-22 to 2025-26, who actually played); unseen 2018-19 + 2021-22: 73-44; 2024-now 78-52; every season positive; after the backed team's win 212-227 (left out)",
+          "detail": "Backing New Orleans Pelicans: lost its last game (95-108 at Toronto Raptors), and Detroit Pistons' top scorer Cade Cunningham (24.2 a game) is back tonight after missing 16 games -- 61.1% ATS, 240-153 (2018-19 and 2021-22 to 2025-26, who actually played); unseen 2018-19 + 2021-22: 73-44; 2024-now 78-52; every season positive; after the backed team's win 212-227 (left out)."
+        }
+      ],
+      "statsCheck": "Rule 72: Backing New Orleans Pelicans: lost its last game (95-108 at Toronto Raptors), and Detroit Pistons' top scorer Cade Cunningham (24.2 a game) is back tonight after missing 16 games -- 61.1% ATS, 240-153 (2018-19 and 2021-22 to 2025-26, who actually played); unseen 2018-19 + 2021-22: 73-44; 2024-now 78-52; every season positive; after the backed team's win 212-227 (left out)."
     },
     {
       "espnId": "401910221",
@@ -297,7 +263,7 @@
         "homeMoneyline": -293,
         "awayMoneyline": 238
       },
-      "totalsLine": 219.5,
+      "totalsLine": 218.5,
       "storylines": [
         {
           "weight": 1,
@@ -344,11 +310,11 @@
       ],
       "injuries": {
         "away": {
+          "5105841": "day-to-day",
           "5174563": "day-to-day",
           "5144126": "day-to-day",
           "3102531": "out",
-          "4432171": "out",
-          "6589": "day-to-day"
+          "4432171": "out"
         },
         "home": {
           "4432586": "day-to-day",
@@ -610,10 +576,10 @@
         "homeSpreadOdds": -112,
         "awayMoneyline": 238,
         "homeMoneyline": -293,
-        "total": 219.5,
-        "overOdds": -112,
-        "underOdds": -108,
-        "at": "2026-12-30T15:26:21+00:00"
+        "total": 218.5,
+        "overOdds": -107,
+        "underOdds": -113,
+        "at": "2026-12-30T16:14:24+00:00"
       },
       "lineMove": {
         "spread": [
@@ -622,7 +588,7 @@
         ],
         "total": [
           220.5,
-          219.5
+          218.5
         ],
         "ml": {
           "home": [
@@ -635,15 +601,15 @@
           ]
         },
         "public": {
-          "betsHome": 51,
-          "moneyHome": 48,
+          "betsHome": 53,
+          "moneyHome": 50,
           "rlm": null
         },
-        "checked": "2026-12-30T15:26:21+00:00"
+        "checked": "2026-12-30T16:14:24+00:00"
       },
-      "gameTotal": 219.5,
-      "gameTotalOverOdds": -112,
-      "gameTotalUnderOdds": -108
+      "gameTotal": 218.5,
+      "gameTotalOverOdds": -107,
+      "gameTotalUnderOdds": -113
     },
     {
       "espnId": "401910222",
@@ -814,9 +780,9 @@
         "awayMoneyline": -565,
         "homeMoneyline": 423,
         "total": 226.5,
-        "overOdds": -106,
+        "overOdds": -105,
         "underOdds": -115,
-        "at": "2026-12-30T15:26:21+00:00"
+        "at": "2026-12-30T16:14:24+00:00"
       },
       "lineMove": {
         "spread": [
@@ -845,7 +811,7 @@
         "checked": "2026-12-30T15:26:21+00:00"
       },
       "gameTotal": 226.5,
-      "gameTotalOverOdds": -106,
+      "gameTotalOverOdds": -105,
       "gameTotalUnderOdds": -115
     },
     {
@@ -1061,9 +1027,9 @@
           }
         ]
       },
-      "gameTotal": 219.5,
-      "gameTotalOverOdds": -109,
-      "gameTotalUnderOdds": -111,
+      "gameTotal": 220.5,
+      "gameTotalOverOdds": -105,
+      "gameTotalUnderOdds": -115,
       "homeSpread": -4.5,
       "awaySpread": 4.5,
       "homeSpreadOdds": -104.0,
@@ -1079,7 +1045,7 @@
         "homeMoneyline": -149,
         "awayMoneyline": 125
       },
-      "totalsLine": 219.5,
+      "totalsLine": 220.5,
       "liveLine": {
         "awaySpread": 3.5,
         "homeSpread": -3.5,
@@ -1087,10 +1053,10 @@
         "homeSpreadOdds": -107,
         "awayMoneyline": 125,
         "homeMoneyline": -149,
-        "total": 219.5,
-        "overOdds": -109,
-        "underOdds": -111,
-        "at": "2026-12-30T15:26:21+00:00"
+        "total": 220.5,
+        "overOdds": -105,
+        "underOdds": -115,
+        "at": "2026-12-30T16:14:24+00:00"
       },
       "lineMove": {
         "spread": [
@@ -1099,7 +1065,7 @@
         ],
         "total": [
           219.5,
-          219.5
+          220.5
         ],
         "ml": {
           "home": [
@@ -1116,7 +1082,7 @@
           "moneyHome": 21,
           "rlm": null
         },
-        "checked": "2026-12-30T15:26:21+00:00"
+        "checked": "2026-12-30T16:14:24+00:00"
       }
     },
     {
@@ -1139,7 +1105,7 @@
         "homeMoneyline": 169,
         "awayMoneyline": -203
       },
-      "totalsLine": 226.5,
+      "totalsLine": 225.5,
       "injuries": {
         "away": {
           "3914044": "day-to-day",
@@ -1326,10 +1292,10 @@
         "homeSpreadOdds": -103,
         "awayMoneyline": -203,
         "homeMoneyline": 169,
-        "total": 226.5,
-        "overOdds": -110,
-        "underOdds": -110,
-        "at": "2026-12-30T13:34:47+00:00"
+        "total": 225.5,
+        "overOdds": -112,
+        "underOdds": -108,
+        "at": "2026-12-30T16:14:24+00:00"
       },
       "lineMove": {
         "spread": [
@@ -1338,7 +1304,7 @@
         ],
         "total": [
           226.5,
-          226.5
+          225.5
         ],
         "ml": {
           "home": [
@@ -1352,14 +1318,14 @@
         },
         "public": {
           "betsHome": 33,
-          "moneyHome": 24,
+          "moneyHome": 25,
           "rlm": null
         },
-        "checked": "2026-12-30T15:26:22+00:00"
+        "checked": "2026-12-30T16:14:24+00:00"
       },
-      "gameTotal": 226.5,
-      "gameTotalOverOdds": -110,
-      "gameTotalUnderOdds": -110
+      "gameTotal": 225.5,
+      "gameTotalOverOdds": -112,
+      "gameTotalUnderOdds": -108
     },
     {
       "espnId": "401910225",
@@ -1479,10 +1445,10 @@
       "statsLine": {
         "homeSpread": 7.5,
         "awaySpread": -7.5,
-        "homeSpreadOdds": -112,
-        "awaySpreadOdds": -108,
-        "homeMoneyline": 234,
-        "awayMoneyline": -287
+        "homeSpreadOdds": -106,
+        "awaySpreadOdds": -114,
+        "homeMoneyline": 243,
+        "awayMoneyline": -300
       },
       "totalsLine": 219.5,
       "totalsLock": {
@@ -1504,14 +1470,14 @@
       "liveLine": {
         "awaySpread": -7.5,
         "homeSpread": 7.5,
-        "awaySpreadOdds": -108,
-        "homeSpreadOdds": -112,
-        "awayMoneyline": -287,
-        "homeMoneyline": 234,
+        "awaySpreadOdds": -114,
+        "homeSpreadOdds": -106,
+        "awayMoneyline": -300,
+        "homeMoneyline": 243,
         "total": 221.5,
         "overOdds": -110,
         "underOdds": -110,
-        "at": "2026-12-30T15:26:22+00:00"
+        "at": "2026-12-30T16:14:24+00:00"
       },
       "lineMove": {
         "spread": [
@@ -1525,19 +1491,19 @@
         "ml": {
           "home": [
             236.0,
-            234.0
+            243.0
           ],
           "away": [
             -290.0,
-            -287.0
+            -300.0
           ]
         },
         "public": {
           "betsHome": 32,
-          "moneyHome": 23,
+          "moneyHome": 25,
           "rlm": null
         },
-        "checked": "2026-12-30T15:26:22+00:00"
+        "checked": "2026-12-30T16:14:24+00:00"
       },
       "storylines": [
         {
