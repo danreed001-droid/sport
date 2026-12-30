@@ -1554,8 +1554,9 @@ how the site, rules or tasks work. An "above" or "below" that points to nothing 
   the user's call (like NBA Totals 25). Checked until tip-off, then frozen (the game's existing statsRules);
   no pick when the archive is missing or behind (it must have the last night with 3+ games: Cup semifinal
   and final nights aren't regular season on NBA.com and are saved empty). `archive_nba_contested.py` now
-  runs in each scoring run (4-minute cap, not counted as a failed step; stats.nba.com may not answer GitHub's
-  machines), reads last night's games from 5 AM ET and re-reads a day saved empty in the last 3 days (12-14
+  runs in each scoring run (4-minute cap, not counted as a failed step; stats.nba.com does not answer
+  GitHub's machines: every run times out, nothing was saved from 12-15 to 12-29 until it was run from a
+  Claude session on 12-30, so run it there), reads last night's games from 5 AM ET and re-reads a day saved empty in the last 3 days (12-14
   had been saved empty before NBA.com posted it). Backfilled 2026-27 (`--backfill 73`, which now passes
   statsSpread like the live run): 8 games, 2-6. Added to existing picks: 11-12 Pistons (lost), 11-20 Bulls
   (lost), 11-23 Lakers (won). New picks, 1-4: 11-30 Pistons won; 11-18 and 11-21 Celtics, 12-10 Lakers,
