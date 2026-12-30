@@ -17,14 +17,14 @@
       "awaySpreadOdds": -116.0,
       "homeMoneyline": -369.0,
       "awayMoneyline": 293.0,
-      "statsSpread": -8.5,
+      "statsSpread": -9.5,
       "statsLine": {
-        "homeSpread": -8.5,
-        "awaySpread": 8.5,
-        "homeSpreadOdds": -118,
-        "awaySpreadOdds": -103,
-        "homeMoneyline": -371,
-        "awayMoneyline": 295
+        "homeSpread": -9.5,
+        "awaySpread": 9.5,
+        "homeSpreadOdds": -113,
+        "awaySpreadOdds": -107,
+        "homeMoneyline": -422,
+        "awayMoneyline": 331
       },
       "totalsLine": 219.5,
       "storylines": [
@@ -65,7 +65,7 @@
           "says": "back",
           "unit": "sell 7",
           "sell": 7,
-          "line": 1.5,
+          "line": 2.5,
           "price": 241,
           "fact": "New Orleans Pelicans at its spread sold 7 points, the same spot as The star is back.",
           "record": "152-283",
@@ -93,7 +93,8 @@
       ],
       "injuries": {
         "away": {
-          "4397136": "day-to-day"
+          "4278104": "day-to-day",
+          "4397136": "out"
         },
         "home": {
           "5037878": "day-to-day",
@@ -104,12 +105,91 @@
         }
       },
       "starterOut": {
-        "checked": "2026-12-30T16:14:24+00:00",
+        "checked": "2026-12-30T17:12:27+00:00",
         "line": {
           "open": -9.5,
-          "now": -8.5
+          "now": -9.5
         },
-        "away": [],
+        "away": [
+          {
+            "player": "Michael Porter Jr.",
+            "pos": "PF",
+            "status": "Day-To-Day",
+            "out": false,
+            "lastGame": true,
+            "missed": 0,
+            "avg": [
+              9,
+              30.6,
+              15.9,
+              6.6,
+              2.1,
+              2.1
+            ],
+            "gainers": [
+              {
+                "player": "Karlo Matkovic",
+                "pos": "PF",
+                "with": [
+                  1,
+                  3.0,
+                  2.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                "without": [
+                  20,
+                  16.0,
+                  5.6,
+                  3.5,
+                  0.8,
+                  0.9
+                ]
+              },
+              {
+                "player": "Herbert Jones",
+                "pos": "SF",
+                "with": [
+                  9,
+                  19.0,
+                  3.9,
+                  1.7,
+                  0.6,
+                  0.6
+                ],
+                "without": [
+                  23,
+                  25.2,
+                  6.1,
+                  3.0,
+                  1.7,
+                  1.0
+                ]
+              },
+              {
+                "player": "DeAndre Jordan",
+                "pos": "C",
+                "with": [
+                  4,
+                  10.0,
+                  0.8,
+                  3.5,
+                  0.2,
+                  0.0
+                ],
+                "without": [
+                  6,
+                  16.2,
+                  4.8,
+                  6.2,
+                  0.8,
+                  0.0
+                ]
+              }
+            ]
+          }
+        ],
         "home": [
           {
             "player": "John Collins",
@@ -192,21 +272,21 @@
         ]
       },
       "liveLine": {
-        "awaySpread": 8.5,
-        "homeSpread": -8.5,
-        "awaySpreadOdds": -103,
-        "homeSpreadOdds": -118,
-        "awayMoneyline": 295,
-        "homeMoneyline": -371,
+        "awaySpread": 9.5,
+        "homeSpread": -9.5,
+        "awaySpreadOdds": -107,
+        "homeSpreadOdds": -113,
+        "awayMoneyline": 331,
+        "homeMoneyline": -422,
         "total": 219.5,
-        "overOdds": -115,
-        "underOdds": -105,
-        "at": "2026-12-30T16:14:24+00:00"
+        "overOdds": -110,
+        "underOdds": -110,
+        "at": "2026-12-30T17:12:28+00:00"
       },
       "lineMove": {
         "spread": [
           -9.5,
-          -8.5
+          -9.5
         ],
         "total": [
           220.5,
@@ -215,19 +295,19 @@
         "ml": {
           "home": [
             -371.0,
-            -371.0
+            -422.0
           ],
           "away": [
             295.0,
-            295.0
+            331.0
           ]
         },
         "public": {
-          "betsHome": 57,
+          "betsHome": 56,
           "moneyHome": 49,
           "rlm": null
         },
-        "checked": "2026-12-30T16:14:24+00:00"
+        "checked": "2026-12-30T17:12:28+00:00"
       },
       "gameTotal": 219.5,
       "gameTotalOverOdds": -115,
@@ -601,11 +681,11 @@
           ]
         },
         "public": {
-          "betsHome": 53,
-          "moneyHome": 50,
+          "betsHome": 52,
+          "moneyHome": 45,
           "rlm": null
         },
-        "checked": "2026-12-30T16:14:24+00:00"
+        "checked": "2026-12-30T17:12:28+00:00"
       },
       "gameTotal": 218.5,
       "gameTotalOverOdds": -107,
@@ -628,10 +708,10 @@
         "awaySpread": -12.5,
         "homeSpreadOdds": -116,
         "awaySpreadOdds": -104,
-        "homeMoneyline": 423,
-        "awayMoneyline": -565
+        "homeMoneyline": 422,
+        "awayMoneyline": -564
       },
-      "totalsLine": 226.5,
+      "totalsLine": 225.5,
       "storylines": [
         {
           "weight": 0.5,
@@ -777,12 +857,12 @@
         "homeSpread": 12.5,
         "awaySpreadOdds": -104,
         "homeSpreadOdds": -116,
-        "awayMoneyline": -565,
-        "homeMoneyline": 423,
-        "total": 226.5,
-        "overOdds": -105,
-        "underOdds": -115,
-        "at": "2026-12-30T16:14:24+00:00"
+        "awayMoneyline": -564,
+        "homeMoneyline": 422,
+        "total": 225.5,
+        "overOdds": -110,
+        "underOdds": -110,
+        "at": "2026-12-30T17:12:28+00:00"
       },
       "lineMove": {
         "spread": [
@@ -791,28 +871,28 @@
         ],
         "total": [
           225.5,
-          226.5
+          225.5
         ],
         "ml": {
           "home": [
             433.0,
-            423.0
+            422.0
           ],
           "away": [
             -581.0,
-            -565.0
+            -564.0
           ]
         },
         "public": {
           "betsHome": 53,
-          "moneyHome": 56,
+          "moneyHome": 58,
           "rlm": null
         },
-        "checked": "2026-12-30T15:26:21+00:00"
+        "checked": "2026-12-30T17:12:28+00:00"
       },
-      "gameTotal": 226.5,
-      "gameTotalOverOdds": -105,
-      "gameTotalUnderOdds": -115
+      "gameTotal": 225.5,
+      "gameTotalOverOdds": -110,
+      "gameTotalUnderOdds": -110
     },
     {
       "espnId": "401910223",
@@ -1027,9 +1107,9 @@
           }
         ]
       },
-      "gameTotal": 220.5,
-      "gameTotalOverOdds": -105,
-      "gameTotalUnderOdds": -115,
+      "gameTotal": 221.5,
+      "gameTotalOverOdds": -109,
+      "gameTotalUnderOdds": -110,
       "homeSpread": -4.5,
       "awaySpread": 4.5,
       "homeSpreadOdds": -104.0,
@@ -1045,7 +1125,7 @@
         "homeMoneyline": -149,
         "awayMoneyline": 125
       },
-      "totalsLine": 220.5,
+      "totalsLine": 221.5,
       "liveLine": {
         "awaySpread": 3.5,
         "homeSpread": -3.5,
@@ -1053,10 +1133,10 @@
         "homeSpreadOdds": -107,
         "awayMoneyline": 125,
         "homeMoneyline": -149,
-        "total": 220.5,
-        "overOdds": -105,
-        "underOdds": -115,
-        "at": "2026-12-30T16:14:24+00:00"
+        "total": 221.5,
+        "overOdds": -109,
+        "underOdds": -110,
+        "at": "2026-12-30T17:12:28+00:00"
       },
       "lineMove": {
         "spread": [
@@ -1065,7 +1145,7 @@
         ],
         "total": [
           219.5,
-          220.5
+          221.5
         ],
         "ml": {
           "home": [
@@ -1079,10 +1159,10 @@
         },
         "public": {
           "betsHome": 23,
-          "moneyHome": 21,
+          "moneyHome": 24,
           "rlm": null
         },
-        "checked": "2026-12-30T16:14:24+00:00"
+        "checked": "2026-12-30T17:12:28+00:00"
       }
     },
     {
@@ -1318,10 +1398,10 @@
         },
         "public": {
           "betsHome": 33,
-          "moneyHome": 25,
+          "moneyHome": 27,
           "rlm": null
         },
-        "checked": "2026-12-30T16:14:24+00:00"
+        "checked": "2026-12-30T17:12:28+00:00"
       },
       "gameTotal": 225.5,
       "gameTotalOverOdds": -112,
@@ -1334,6 +1414,7 @@
       "time": "10:00 PM ET",
       "injuries": {
         "away": {
+          "5105553": "day-to-day",
           "4433192": "day-to-day"
         },
         "home": {
@@ -1345,10 +1426,10 @@
         }
       },
       "starterOut": {
-        "checked": "2026-12-30T10:47:55+00:00",
+        "checked": "2026-12-30T17:12:27+00:00",
         "line": {
           "open": 6.5,
-          "now": 7.5
+          "now": 8.5
         },
         "away": [],
         "home": [
@@ -1432,8 +1513,8 @@
           }
         ]
       },
-      "gameTotal": 221.5,
-      "gameTotalOverOdds": -110,
+      "gameTotal": 223.5,
+      "gameTotalOverOdds": -109,
       "gameTotalUnderOdds": -110,
       "homeSpread": 6.5,
       "awaySpread": -6.5,
@@ -1441,14 +1522,14 @@
       "awaySpreadOdds": -115.0,
       "homeMoneyline": 236.0,
       "awayMoneyline": -290.0,
-      "statsSpread": 7.5,
+      "statsSpread": 8.5,
       "statsLine": {
-        "homeSpread": 7.5,
-        "awaySpread": -7.5,
-        "homeSpreadOdds": -106,
-        "awaySpreadOdds": -114,
-        "homeMoneyline": 243,
-        "awayMoneyline": -300
+        "homeSpread": 8.5,
+        "awaySpread": -8.5,
+        "homeSpreadOdds": -115,
+        "awaySpreadOdds": -106,
+        "homeMoneyline": 261,
+        "awayMoneyline": -324
       },
       "totalsLine": 219.5,
       "totalsLock": {
@@ -1468,42 +1549,42 @@
       ],
       "totalsCheck": "Rule 25: The Poisson model of this season's scoring says 227.0, 7.5 above the opening total of 219.5: over. Locked at 219.5, the total when this first showed.",
       "liveLine": {
-        "awaySpread": -7.5,
-        "homeSpread": 7.5,
-        "awaySpreadOdds": -114,
-        "homeSpreadOdds": -106,
-        "awayMoneyline": -300,
-        "homeMoneyline": 243,
-        "total": 221.5,
-        "overOdds": -110,
+        "awaySpread": -8.5,
+        "homeSpread": 8.5,
+        "awaySpreadOdds": -106,
+        "homeSpreadOdds": -115,
+        "awayMoneyline": -324,
+        "homeMoneyline": 261,
+        "total": 223.5,
+        "overOdds": -109,
         "underOdds": -110,
-        "at": "2026-12-30T16:14:24+00:00"
+        "at": "2026-12-30T17:12:28+00:00"
       },
       "lineMove": {
         "spread": [
           6.5,
-          7.5
+          8.5
         ],
         "total": [
           219.5,
-          221.5
+          223.5
         ],
         "ml": {
           "home": [
             236.0,
-            243.0
+            261.0
           ],
           "away": [
             -290.0,
-            -300.0
+            -324.0
           ]
         },
         "public": {
           "betsHome": 32,
-          "moneyHome": 25,
+          "moneyHome": 23,
           "rlm": null
         },
-        "checked": "2026-12-30T16:14:24+00:00"
+        "checked": "2026-12-30T17:12:28+00:00"
       },
       "storylines": [
         {
