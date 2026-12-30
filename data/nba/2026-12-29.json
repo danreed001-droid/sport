@@ -1322,7 +1322,8 @@
           "pct": 53.6,
           "leans": "Memphis Grizzlies",
           "leanPct": 53.6,
-          "against": false
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -1336,7 +1337,8 @@
           "pct": 60.1,
           "leans": "Memphis Grizzlies",
           "leanPct": 60.1,
-          "against": false
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -1350,7 +1352,8 @@
           "pct": 38.1,
           "leans": "Memphis Grizzlies",
           "leanPct": 61.9,
-          "against": true
+          "against": true,
+          "result": "hit"
         },
         {
           "weight": 0,
@@ -1370,7 +1373,8 @@
           "roi": 20.3,
           "leans": null,
           "leanPct": null,
-          "against": false
+          "against": false,
+          "result": "miss"
         }
       ],
       "injuries": {
@@ -1683,7 +1687,22 @@
           "detail": "Backing Memphis Grizzlies: lost its last game (98-110 at Los Angeles Lakers), and San Antonio Spurs' top scorer Victor Wembanyama (31.9 a game) is back tonight after missing 1 game -- 61.1% ATS, 240-153 (2018-19 and 2021-22 to 2025-26, who actually played); unseen 2018-19 + 2021-22: 73-44; 2024-now 78-52; every season positive; after the backed team's win 212-227 (left out)."
         }
       ],
-      "statsCheck": "Rule 72: Backing Memphis Grizzlies: lost its last game (98-110 at Los Angeles Lakers), and San Antonio Spurs' top scorer Victor Wembanyama (31.9 a game) is back tonight after missing 1 game -- 61.1% ATS, 240-153 (2018-19 and 2021-22 to 2025-26, who actually played); unseen 2018-19 + 2021-22: 73-44; 2024-now 78-52; every season positive; after the backed team's win 212-227 (left out)."
+      "statsCheck": "Rule 72: Backing Memphis Grizzlies: lost its last game (98-110 at Los Angeles Lakers), and San Antonio Spurs' top scorer Victor Wembanyama (31.9 a game) is back tonight after missing 1 game -- 61.1% ATS, 240-153 (2018-19 and 2021-22 to 2025-26, who actually played); unseen 2018-19 + 2021-22: 73-44; 2024-now 78-52; every season positive; after the backed team's win 212-227 (left out).",
+      "awayScore": 123.0,
+      "homeScore": 104.0,
+      "statsCorrect": false,
+      "statsReturn": -100.0,
+      "statsCover": false,
+      "statsSpreadReturn": -100.0,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "statsCorrect",
+        "statsCover",
+        "statsReturn",
+        "statsSpreadReturn"
+      ]
     },
     {
       "espnId": "401910216",
@@ -1729,7 +1748,8 @@
           "pct": 53.6,
           "leans": "Milwaukee Bucks",
           "leanPct": 53.6,
-          "against": false
+          "against": false,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -1743,7 +1763,8 @@
           "pct": 53.6,
           "leans": "Oklahoma City Thunder",
           "leanPct": 53.6,
-          "against": false
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 0.5,
@@ -1757,7 +1778,8 @@
           "pct": 49.1,
           "leans": "Oklahoma City Thunder",
           "leanPct": 50.9,
-          "against": true
+          "against": true,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -1771,7 +1793,8 @@
           "pct": 38.1,
           "leans": "Milwaukee Bucks",
           "leanPct": 61.9,
-          "against": true
+          "against": true,
+          "result": "miss"
         },
         {
           "weight": 0,
@@ -1791,7 +1814,8 @@
           "roi": 20.3,
           "leans": null,
           "leanPct": null,
-          "against": false
+          "against": false,
+          "result": "miss"
         }
       ],
       "injuries": {
@@ -2328,7 +2352,20 @@
       },
       "gameTotal": 226.5,
       "gameTotalOverOdds": -112,
-      "gameTotalUnderOdds": -108
+      "gameTotalUnderOdds": -108,
+      "awayScore": 104.0,
+      "homeScore": 116.0,
+      "statsCorrect": null,
+      "statsReturn": null,
+      "statsCover": true,
+      "statsSpreadReturn": 85.47,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "statsCover",
+        "statsSpreadReturn"
+      ]
     },
     {
       "espnId": "401910217",
