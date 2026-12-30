@@ -2,7 +2,7 @@
   "date": "2026-12-30",
   "weekday": "Wednesday",
   "sport": "soccer",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-30T13:04:16.301Z",
   "auditChanges": [
     "Liverpool @ Aston Villa: Suzuki's save% is 72.5, not 68.3, so the Ledger's Liverpool pick becomes a keeper-close skip; Villa, not Liverpool, is the market favorite, so the Second Opinion goes from pass to a Villa lean.",
@@ -19,7 +19,7 @@
     {
       "altCategoryTally": "Home 5 \u2013 Draw 1 \u2013 Away 0",
       "altConfidence": "lean",
-      "altCorrect": null,
+      "altCorrect": false,
       "altPick": "Aston Villa",
       "altReasons": [
         "Scoring margin: Draw \u2014 GD/g nearly tied (Villa +0.33 vs Liverpool +0.34) and both teams have high season draw rates (Villa 41.2%, Liverpool 35.3%)",
@@ -28,7 +28,7 @@
         "Market: favors Home \u2014 the line has moved to Villa since open (Villa +170 to +150, Liverpool +125 to +155 at DraftKings), making Villa the narrow favorite",
         "Matchup splits: favors Home \u2014 Villa won the most recent meeting 4-2 at Villa Park in May 2026 and drew the previous two there (2-2, 3-3)"
       ],
-      "altReturn": null,
+      "altReturn": -100.0,
       "attackGap": 0.5,
       "auditNote": "Suzuki's save% is 72.5, not 68.3, so the Ledger's Liverpool pick becomes a keeper-close skip; Villa, not Liverpool, is the market favorite, so the Second Opinion goes from pass to a Villa lean.",
       "away": "Liverpool",
@@ -37,7 +37,7 @@
       "awayGK": "Alisson",
       "awayKeeperSavePct": 74.2,
       "awayMoneyline": 160,
-      "awayScore": null,
+      "awayScore": 5.0,
       "awayStriker": "Alexander Isak",
       "awayXGpg": 0.59,
       "competition": "Premier League",
@@ -53,7 +53,7 @@
       "homeGK": "Zion Suzuki",
       "homeKeeperSavePct": 72.5,
       "homeMoneyline": 150,
-      "homeScore": null,
+      "homeScore": 2.0,
       "homeStriker": "Nicolas Jackson",
       "homeXGpg": 0.09,
       "lineMove": {
@@ -192,16 +192,7 @@
         "xG/g (net) -0.66 vs -0.01",
         "Keeper save% 56.0 vs 81.2 (Rushworth vs Kelleher, back from a one-match ban); Coventry's Thomas-Asante deputizing for injured Awoniyi"
       ],
-      "time": "7:30 PM GMT",
-      "final": true,
-      "gradedFields": [
-        "altCorrect",
-        "altReturn",
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ]
+      "time": "7:30 PM GMT"
     },
     {
       "altCategoryTally": "Home 0 \u2013 Draw 0 \u2013 Away 5",
@@ -292,14 +283,7 @@
         "xG/g (net) -0.74 vs +0.41",
         "Keeper save% 67.4 vs 59.6 (Henderson vs Petrovi\u0107) \u2014 keeper-veto triggered"
       ],
-      "time": "7:30 PM GMT",
-      "final": true,
-      "gradedFields": [
-        "altCorrect",
-        "altReturn",
-        "awayScore",
-        "homeScore"
-      ]
+      "time": "7:30 PM GMT"
     },
     {
       "altCategoryTally": "Home 1 \u2013 Draw 0 \u2013 Away 4",
@@ -389,14 +373,7 @@
         "xG/g (net) -0.46 vs +0.66 (Arsenal have the league's lowest xG against)",
         "Keeper save% 63.5 vs 70.6 (Leno vs Raya)"
       ],
-      "time": "7:30 PM GMT",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ]
+      "time": "7:30 PM GMT"
     },
     {
       "altCategoryTally": "Home 3 \u2013 Draw 0 \u2013 Away 1",
@@ -486,12 +463,7 @@
         "xG/g (net) -0.79 vs -0.09",
         "Keeper save% 63.8 vs 64.3 (Walton vs Mart\u00ednez) \u2014 keeper-close veto triggered"
       ],
-      "time": "8:15 PM GMT",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "time": "8:15 PM GMT"
     },
     {
       "altCategoryTally": "Home 2 \u2013 Draw 1 \u2013 Away 0",
@@ -579,14 +551,7 @@
         "xG/g (net) -0.08 vs -0.26",
         "Draw rate 29.4% vs 29.4% \u2014 draw-lean triggered"
       ],
-      "time": "7:30 PM GMT",
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ]
+      "time": "7:30 PM GMT"
     },
     {
       "altCategoryTally": "Home 5 \u2013 Draw 0 \u2013 Away 0",
@@ -676,16 +641,8 @@
         "xG/g (net) -0.33 vs +0.31",
         "Keeper save% 71.2 vs 61.0 (Hornicek vs Sels)"
       ],
-      "time": "7:30 PM GMT",
-      "final": true,
-      "gradedFields": [
-        "altCorrect",
-        "altReturn",
-        "awayScore",
-        "correct",
-        "homeScore",
-        "pickReturn"
-      ]
+      "time": "7:30 PM GMT"
     }
-  ]
+  ],
+  "scoredAt": "2026-12-30T23:11:35.226678+00:00"
 }
