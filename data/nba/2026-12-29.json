@@ -1696,6 +1696,20 @@
           "against": false
         },
         {
+          "weight": 0.5,
+          "live": "16-6",
+          "key": "prodigal",
+          "name": "The prodigal star",
+          "team": "Milwaukee Bucks",
+          "says": "back",
+          "fact": "Milwaukee Bucks' top scorer Tyler Herro (20.6 a game) returned last game after missing the one before; Milwaukee Bucks is a +12.5 underdog.",
+          "record": "201-208",
+          "pct": 49.1,
+          "leans": "Oklahoma City Thunder",
+          "leanPct": 50.9,
+          "against": true
+        },
+        {
           "weight": 1,
           "live": "6-18",
           "key": "star_back",
@@ -1728,20 +1742,6 @@
           "leans": null,
           "leanPct": null,
           "against": false
-        },
-        {
-          "weight": 0.5,
-          "live": "16-6",
-          "key": "prodigal",
-          "name": "The prodigal star",
-          "team": "Milwaukee Bucks",
-          "says": "back",
-          "fact": "Milwaukee Bucks' top scorer Tyler Herro (20.6 a game) returned last game after missing the one before; Milwaukee Bucks is a +12.5 underdog.",
-          "record": "201-208",
-          "pct": 49.1,
-          "leans": "Oklahoma City Thunder",
-          "leanPct": 50.9,
-          "against": true
         }
       ],
       "injuries": {
@@ -2336,13 +2336,12 @@
           "5279130": "out"
         },
         "home": {
-          "5105565": "day-to-day",
           "4578893": "out",
           "4914336": "out"
         }
       },
       "starterOut": {
-        "checked": "2026-12-29T21:18:55+00:00",
+        "checked": "2026-12-30T01:22:29+00:00",
         "line": {
           "open": -6.5,
           "now": -9.5
@@ -2427,65 +2426,7 @@
             ]
           }
         ],
-        "home": [
-          {
-            "player": "Donovan Clingan",
-            "pos": "C",
-            "status": "Day-To-Day",
-            "out": false,
-            "lastGame": true,
-            "missed": 0,
-            "avg": [
-              32,
-              27.1,
-              11.3,
-              10.8,
-              2.0,
-              0.8
-            ],
-            "gainers": [
-              {
-                "player": "Robert Williams III",
-                "pos": "C",
-                "with": [
-                  25,
-                  16.4,
-                  5.6,
-                  6.6,
-                  0.9,
-                  0.0
-                ],
-                "without": null
-              },
-              {
-                "player": "Micah Potter",
-                "pos": "C",
-                "with": [
-                  20,
-                  8.9,
-                  2.9,
-                  2.6,
-                  0.6,
-                  0.5
-                ],
-                "without": null
-              },
-              {
-                "player": "Branden Carlson",
-                "pos": "C",
-                "with": [
-                  19,
-                  8.1,
-                  2.1,
-                  2.0,
-                  0.4,
-                  0.2
-                ],
-                "without": null
-              }
-            ]
-          }
-        ]
+        "home": []
       },
       "liveLine": {
         "awaySpread": 9.5,
