@@ -2422,7 +2422,8 @@
           "pct": 53.6,
           "leans": "Portland Trail Blazers",
           "leanPct": 53.6,
-          "against": false
+          "against": false,
+          "result": "hit"
         },
         {
           "weight": 0.5,
@@ -2436,7 +2437,8 @@
           "pct": 53.7,
           "leans": "Brooklyn Nets",
           "leanPct": 53.7,
-          "against": false
+          "against": false,
+          "result": "miss"
         }
       ],
       "injuries": {
@@ -2576,7 +2578,14 @@
       },
       "gameTotal": 223.5,
       "gameTotalOverOdds": -107,
-      "gameTotalUnderOdds": -113
+      "gameTotalUnderOdds": -113,
+      "awayScore": 118.0,
+      "homeScore": 132.0,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "espnId": "401910218",
