@@ -1053,7 +1053,8 @@
           "pct": 53.6,
           "leans": "Miami Heat",
           "leanPct": 53.6,
-          "against": false
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -1067,7 +1068,8 @@
           "pct": 60.1,
           "leans": "Miami Heat",
           "leanPct": 60.1,
-          "against": false
+          "against": false,
+          "result": "miss"
         }
       ],
       "injuries": {
@@ -1286,7 +1288,26 @@
       },
       "gameTotal": 230.5,
       "gameTotalOverOdds": -112,
-      "gameTotalUnderOdds": -108
+      "gameTotalUnderOdds": -108,
+      "awayScore": 99.0,
+      "homeScore": 115.0,
+      "statsCorrect": false,
+      "statsReturn": -100.0,
+      "statsCover": false,
+      "statsSpreadReturn": -100.0,
+      "totalsCorrect": true,
+      "totalsReturn": 90.91,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "statsCorrect",
+        "statsCover",
+        "statsReturn",
+        "statsSpreadReturn",
+        "totalsCorrect",
+        "totalsReturn"
+      ]
     },
     {
       "espnId": "401910215",
@@ -2405,16 +2426,16 @@
         },
         {
           "weight": 0.5,
-          "live": "25-9",
+          "live": "26-9",
           "key": "letdown",
           "name": "Letdown spot",
           "team": "Portland Trail Blazers",
           "says": "fade",
           "fact": "Portland Trail Blazers is a -9.5 favorite vs Brooklyn Nets (12-20): it's playing its 3rd game in 4 nights and Brooklyn Nets is rested.",
-          "record": "277-240",
-          "pct": 53.6,
+          "record": "278-240",
+          "pct": 53.7,
           "leans": "Brooklyn Nets",
-          "leanPct": 53.6,
+          "leanPct": 53.7,
           "against": false
         }
       ],
@@ -2862,6 +2883,20 @@
         },
         {
           "weight": 1,
+          "live": "8-8",
+          "key": "quiet_giant",
+          "name": "The quiet giant vs the hype machine",
+          "team": "Houston Rockets",
+          "says": "back",
+          "fact": "Houston Rockets' point differential (+8.4 a game) is better than its 22-9 record, and Los Angeles Lakers' record is better than its +4.1.",
+          "record": "94-70",
+          "pct": 57.3,
+          "leans": "Houston Rockets",
+          "leanPct": 57.3,
+          "against": false
+        },
+        {
+          "weight": 1,
           "live": "6-19",
           "key": "star_back",
           "name": "The star is back",
@@ -2892,20 +2927,6 @@
           "roi": 20.0,
           "leans": null,
           "leanPct": null,
-          "against": false
-        },
-        {
-          "weight": 1,
-          "live": "8-8",
-          "key": "quiet_giant",
-          "name": "The quiet giant vs the hype machine",
-          "team": "Houston Rockets",
-          "says": "back",
-          "fact": "Houston Rockets' point differential (+8.4 a game) is better than its 22-9 record, and Los Angeles Lakers' record is better than its +4.1.",
-          "record": "94-70",
-          "pct": 57.3,
-          "leans": "Houston Rockets",
-          "leanPct": 57.3,
           "against": false
         }
       ],

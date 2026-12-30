@@ -1097,33 +1097,35 @@
       "storylines": [
         {
           "weight": 0.5,
-          "live": "5-7",
+          "live": "5-9",
           "key": "rust",
           "name": "Holiday rust",
           "team": "Utah State Aggies",
           "says": "fade",
           "fact": "Utah State hasn't played since 2026-12-21 (8 days).",
-          "record": "148-172",
-          "pct": 46.2,
+          "record": "148-174",
+          "pct": 46.0,
           "leans": "Utah State Aggies",
-          "leanPct": 53.8,
+          "leanPct": 54.0,
           "against": true,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         },
         {
           "weight": 0.5,
-          "live": "6-4",
+          "live": "9-7",
           "key": "holiday_fav",
           "name": "Holiday hangover",
           "team": "Utah State Aggies",
           "says": "fade",
           "fact": "Utah State is a -22.5 favorite in the holiday week.",
-          "record": "125-140",
+          "record": "128-143",
           "pct": 47.2,
           "leans": "Utah State Aggies",
           "leanPct": 52.8,
           "against": true,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         },
         {
           "weight": 0.5,
@@ -1138,8 +1140,16 @@
           "leans": "Pacific Tigers",
           "leanPct": 52.9,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         }
+      ],
+      "awayScore": 53.0,
+      "homeScore": 81.0,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
       ]
     },
     {
@@ -1193,13 +1203,13 @@
       "storylines": [
         {
           "weight": 0.5,
-          "live": "6-4",
+          "live": "9-7",
           "key": "holiday_fav",
           "name": "Holiday hangover",
           "team": "UCLA Bruins",
           "says": "fade",
           "fact": "UCLA is a -9.5 favorite in the holiday week.",
-          "record": "125-140",
+          "record": "128-143",
           "pct": 47.2,
           "leans": "UCLA Bruins",
           "leanPct": 52.8,
