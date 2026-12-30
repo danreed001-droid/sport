@@ -419,7 +419,7 @@
       "awayGK": "Emiliano Mart\u00ednez",
       "awayKeeperSavePct": 64.3,
       "awayMoneyline": -132,
-      "awayScore": null,
+      "awayScore": 4.0,
       "awayStriker": "Jo\u00e3o Pedro",
       "awayXGpg": -0.09,
       "competition": "Premier League",
@@ -435,7 +435,7 @@
       "homeGK": "Christian Walton",
       "homeKeeperSavePct": 63.8,
       "homeMoneyline": 434,
-      "homeScore": null,
+      "homeScore": 0.0,
       "homeStriker": "Zian Flemming",
       "homeXGpg": -0.79,
       "lineMove": {
@@ -486,7 +486,12 @@
         "xG/g (net) -0.79 vs -0.09",
         "Keeper save% 63.8 vs 64.3 (Walton vs Mart\u00ednez) \u2014 keeper-close veto triggered"
       ],
-      "time": "8:15 PM GMT"
+      "time": "8:15 PM GMT",
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "altCategoryTally": "Home 2 \u2013 Draw 1 \u2013 Away 0",
