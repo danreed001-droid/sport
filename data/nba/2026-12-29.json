@@ -2,7 +2,7 @@
   "date": "2026-12-29",
   "weekday": "Tuesday",
   "sport": "nba",
-  "scored": false,
+  "scored": true,
   "autoSlate": true,
   "generatedAt": "2026-12-29T05:18:56Z",
   "games": [
@@ -277,14 +277,7 @@
       "awayScore": 111.0,
       "homeScore": 112.0,
       "totalsCorrect": false,
-      "totalsReturn": -100.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "totalsCorrect",
-        "totalsReturn"
-      ]
+      "totalsReturn": -100.0
     },
     {
       "espnId": "401910212",
@@ -639,18 +632,7 @@
       "statsCover": false,
       "statsSpreadReturn": -100.0,
       "totalsCorrect": true,
-      "totalsReturn": 90.91,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "statsCorrect",
-        "statsCover",
-        "statsReturn",
-        "statsSpreadReturn",
-        "totalsCorrect",
-        "totalsReturn"
-      ]
+      "totalsReturn": 90.91
     },
     {
       "espnId": "401910213",
@@ -988,16 +970,7 @@
       "statsCorrect": false,
       "statsReturn": -100.0,
       "statsCover": true,
-      "statsSpreadReturn": 89.29,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "statsCorrect",
-        "statsCover",
-        "statsReturn",
-        "statsSpreadReturn"
-      ]
+      "statsSpreadReturn": 89.29
     },
     {
       "espnId": "401910214",
@@ -1296,18 +1269,7 @@
       "statsCover": false,
       "statsSpreadReturn": -100.0,
       "totalsCorrect": true,
-      "totalsReturn": 90.91,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "statsCorrect",
-        "statsCover",
-        "statsReturn",
-        "statsSpreadReturn",
-        "totalsCorrect",
-        "totalsReturn"
-      ]
+      "totalsReturn": 90.91
     },
     {
       "espnId": "401910215",
@@ -1714,16 +1676,7 @@
       "statsCorrect": false,
       "statsReturn": -100.0,
       "statsCover": false,
-      "statsSpreadReturn": -100.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "statsCorrect",
-        "statsCover",
-        "statsReturn",
-        "statsSpreadReturn"
-      ]
+      "statsSpreadReturn": -100.0
     },
     {
       "espnId": "401910216",
@@ -2379,14 +2332,7 @@
       "statsCorrect": null,
       "statsReturn": null,
       "statsCover": true,
-      "statsSpreadReturn": 85.47,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "statsCover",
-        "statsSpreadReturn"
-      ]
+      "statsSpreadReturn": 85.47
     },
     {
       "espnId": "401910217",
@@ -2580,12 +2526,7 @@
       "gameTotalOverOdds": -107,
       "gameTotalUnderOdds": -113,
       "awayScore": 118.0,
-      "homeScore": 132.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "homeScore": 132.0
     },
     {
       "espnId": "401910218",
@@ -2621,7 +2562,8 @@
           "pct": 54.0,
           "leans": "Sacramento Kings",
           "leanPct": 54.0,
-          "against": false
+          "against": false,
+          "result": "miss"
         }
       ],
       "injuries": {
@@ -2842,7 +2784,9 @@
       },
       "gameTotal": 227.5,
       "gameTotalOverOdds": -115,
-      "gameTotalUnderOdds": -105
+      "gameTotalUnderOdds": -105,
+      "awayScore": 128.0,
+      "homeScore": 85.0
     },
     {
       "espnId": "401910219",
@@ -2888,7 +2832,8 @@
           "pct": 54.8,
           "leans": "Houston Rockets",
           "leanPct": 54.8,
-          "against": false
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -2902,7 +2847,8 @@
           "pct": 57.3,
           "leans": "Houston Rockets",
           "leanPct": 57.3,
-          "against": false
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -2916,7 +2862,8 @@
           "pct": 38.0,
           "leans": "Houston Rockets",
           "leanPct": 62.0,
-          "against": true
+          "against": true,
+          "result": "hit"
         },
         {
           "weight": 0,
@@ -2936,7 +2883,8 @@
           "roi": 20.0,
           "leans": null,
           "leanPct": null,
-          "against": false
+          "against": false,
+          "result": "miss"
         }
       ],
       "injuries": {
@@ -2997,7 +2945,16 @@
           "detail": "Backing Houston Rockets: lost its last game (102-119 vs Oklahoma City Thunder), and Los Angeles Lakers' top scorer Luka Doncic (36.0 a game) is back tonight after missing 2 games -- 61.1% ATS, 240-153 (2018-19 and 2021-22 to 2025-26, who actually played); unseen 2018-19 + 2021-22: 73-44; 2024-now 78-52; every season positive; after the backed team's win 212-227 (left out)."
         }
       ],
-      "statsCheck": "Rule 72: Backing Houston Rockets: lost its last game (102-119 vs Oklahoma City Thunder), and Los Angeles Lakers' top scorer Luka Doncic (36.0 a game) is back tonight after missing 2 games -- 61.1% ATS, 240-153 (2018-19 and 2021-22 to 2025-26, who actually played); unseen 2018-19 + 2021-22: 73-44; 2024-now 78-52; every season positive; after the backed team's win 212-227 (left out)."
+      "statsCheck": "Rule 72: Backing Houston Rockets: lost its last game (102-119 vs Oklahoma City Thunder), and Los Angeles Lakers' top scorer Luka Doncic (36.0 a game) is back tonight after missing 2 games -- 61.1% ATS, 240-153 (2018-19 and 2021-22 to 2025-26, who actually played); unseen 2018-19 + 2021-22: 73-44; 2024-now 78-52; every season positive; after the backed team's win 212-227 (left out).",
+      "awayScore": 113.0,
+      "homeScore": 131.0,
+      "statsCorrect": false,
+      "statsReturn": -100.0,
+      "statsCover": false,
+      "statsSpreadReturn": -100.0,
+      "totalsCorrect": false,
+      "totalsReturn": -100.0
     }
-  ]
+  ],
+  "scoredAt": "2026-12-30T06:20:26.787092+00:00"
 }
