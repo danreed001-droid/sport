@@ -50,7 +50,8 @@
           "pct": 53.4,
           "leans": "Chicago Bulls",
           "leanPct": 53.4,
-          "against": false
+          "against": false,
+          "result": "hit"
         }
       ],
       "injuries": {
@@ -272,7 +273,18 @@
       },
       "gameTotal": 234.5,
       "gameTotalOverOdds": -105,
-      "gameTotalUnderOdds": -115
+      "gameTotalUnderOdds": -115,
+      "awayScore": 111.0,
+      "homeScore": 112.0,
+      "totalsCorrect": false,
+      "totalsReturn": -100.0,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "totalsCorrect",
+        "totalsReturn"
+      ]
     },
     {
       "espnId": "401910212",
@@ -619,7 +631,26 @@
       },
       "gameTotal": 204.5,
       "gameTotalOverOdds": -108,
-      "gameTotalUnderOdds": -112
+      "gameTotalUnderOdds": -112,
+      "awayScore": 79.0,
+      "homeScore": 102.0,
+      "statsCorrect": false,
+      "statsReturn": -100.0,
+      "statsCover": false,
+      "statsSpreadReturn": -100.0,
+      "totalsCorrect": true,
+      "totalsReturn": 90.91,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "statsCorrect",
+        "statsCover",
+        "statsReturn",
+        "statsSpreadReturn",
+        "totalsCorrect",
+        "totalsReturn"
+      ]
     },
     {
       "espnId": "401910213",
@@ -677,7 +708,8 @@
           "pct": 53.4,
           "leans": "LA Clippers",
           "leanPct": 53.4,
-          "against": false
+          "against": false,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -691,7 +723,8 @@
           "pct": 54.9,
           "leans": "Indiana Pacers",
           "leanPct": 54.9,
-          "against": false
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -705,7 +738,8 @@
           "pct": 38.1,
           "leans": "LA Clippers",
           "leanPct": 61.9,
-          "against": true
+          "against": true,
+          "result": "miss"
         },
         {
           "weight": 0,
@@ -725,7 +759,8 @@
           "roi": 20.3,
           "leans": null,
           "leanPct": null,
-          "against": false
+          "against": false,
+          "result": "miss"
         }
       ],
       "injuries": {
@@ -947,7 +982,22 @@
       },
       "gameTotal": 220.5,
       "gameTotalOverOdds": -108,
-      "gameTotalUnderOdds": -112
+      "gameTotalUnderOdds": -112,
+      "awayScore": 118.0,
+      "homeScore": 120.0,
+      "statsCorrect": false,
+      "statsReturn": -100.0,
+      "statsCover": true,
+      "statsSpreadReturn": 89.29,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "statsCorrect",
+        "statsCover",
+        "statsReturn",
+        "statsSpreadReturn"
+      ]
     },
     {
       "espnId": "401910214",
@@ -2481,16 +2531,16 @@
       "awaySpreadOdds": -106.0,
       "homeMoneyline": 267.0,
       "awayMoneyline": -332.0,
-      "statsSpread": 8.5,
+      "statsSpread": 10.5,
       "statsLine": {
-        "homeSpread": 8.5,
-        "awaySpread": -8.5,
+        "homeSpread": 10.5,
+        "awaySpread": -10.5,
         "homeSpreadOdds": -105,
         "awaySpreadOdds": -115,
-        "homeMoneyline": 286,
-        "awayMoneyline": -358
+        "homeMoneyline": 367,
+        "awayMoneyline": -477
       },
-      "totalsLine": 227.5,
+      "totalsLine": 228.5,
       "storylines": [
         {
           "weight": 1,
@@ -2510,7 +2560,6 @@
       "injuries": {
         "away": {
           "3917376": "out",
-          "3059318": "day-to-day",
           "4871141": "out"
         },
         "home": {
@@ -2520,10 +2569,10 @@
         }
       },
       "starterOut": {
-        "checked": "2026-12-30T02:33:29+00:00",
+        "checked": "2026-12-30T02:38:40+00:00",
         "line": {
           "open": 8.5,
-          "now": 8.5
+          "now": 10.5
         },
         "away": [
           {
@@ -2600,84 +2649,6 @@
                   0.8,
                   0.5,
                   0.2
-                ]
-              }
-            ]
-          },
-          {
-            "player": "Joel Embiid",
-            "pos": "C",
-            "status": "Day-To-Day",
-            "out": false,
-            "lastGame": true,
-            "missed": 0,
-            "avg": [
-              22,
-              31.8,
-              19.9,
-              8.9,
-              4.3,
-              0.5
-            ],
-            "gainers": [
-              {
-                "player": "Adem Bona",
-                "pos": "C",
-                "with": [
-                  15,
-                  11.4,
-                  1.5,
-                  2.9,
-                  0.3,
-                  0.0
-                ],
-                "without": [
-                  9,
-                  20.0,
-                  5.6,
-                  6.4,
-                  1.1,
-                  0.0
-                ]
-              },
-              {
-                "player": "Tacko Fall",
-                "pos": "C",
-                "with": [
-                  7,
-                  4.6,
-                  1.4,
-                  1.4,
-                  0.0,
-                  0.0
-                ],
-                "without": [
-                  5,
-                  9.0,
-                  3.6,
-                  2.4,
-                  0.2,
-                  0.0
-                ]
-              },
-              {
-                "player": "Dean Wade",
-                "pos": "PF",
-                "with": [
-                  12,
-                  24.1,
-                  4.0,
-                  4.2,
-                  1.1,
-                  0.9
-                ],
-                "without": [
-                  8,
-                  27.8,
-                  5.9,
-                  4.1,
-                  2.8,
-                  1.2
                 ]
               }
             ]
@@ -2765,34 +2736,34 @@
         ]
       },
       "liveLine": {
-        "awaySpread": -8.5,
-        "homeSpread": 8.5,
+        "awaySpread": -10.5,
+        "homeSpread": 10.5,
         "awaySpreadOdds": -115,
         "homeSpreadOdds": -105,
-        "awayMoneyline": -358,
-        "homeMoneyline": 286,
-        "total": 227.5,
-        "overOdds": -108,
-        "underOdds": -112,
-        "at": "2026-12-30T02:18:17+00:00"
+        "awayMoneyline": -477,
+        "homeMoneyline": 367,
+        "total": 228.5,
+        "overOdds": -112,
+        "underOdds": -108,
+        "at": "2026-12-30T02:38:40+00:00"
       },
       "lineMove": {
         "spread": [
           8.5,
-          8.5
+          10.5
         ],
         "total": [
           226.5,
-          227.5
+          228.5
         ],
         "ml": {
           "home": [
             267.0,
-            286.0
+            367.0
           ],
           "away": [
             -332.0,
-            -358.0
+            -477.0
           ]
         },
         "public": {
@@ -2800,7 +2771,7 @@
           "moneyHome": 55,
           "rlm": null
         },
-        "checked": "2026-12-30T01:42:43+00:00"
+        "checked": "2026-12-30T02:38:40+00:00"
       },
       "gameTotal": 227.5,
       "gameTotalOverOdds": -108,
@@ -2817,14 +2788,14 @@
       "awaySpreadOdds": -111.0,
       "homeMoneyline": 111.0,
       "awayMoneyline": -131.0,
-      "statsSpread": 2.5,
+      "statsSpread": -1.5,
       "statsLine": {
-        "homeSpread": 2.5,
-        "awaySpread": -2.5,
-        "homeSpreadOdds": -114,
-        "awaySpreadOdds": -106,
-        "homeMoneyline": 110,
-        "awayMoneyline": -130
+        "homeSpread": -1.5,
+        "awaySpread": 1.5,
+        "homeSpreadOdds": 100,
+        "awaySpreadOdds": -121,
+        "homeMoneyline": -108,
+        "awayMoneyline": -109
       },
       "statsWatch": [
         {
@@ -2836,7 +2807,7 @@
           "ifPlays": "NBA Stats rule 72 would back Houston Rockets"
         }
       ],
-      "totalsLine": 224.5,
+      "totalsLine": 226.5,
       "totalsFavors": "Under",
       "totalsRules": [
         {
@@ -2848,20 +2819,6 @@
       ],
       "totalsCheck": "Rule 6: Houston Rockets lost at home to Oklahoma City Thunder by 17 on 2026-12-27 (the worse-record team); now on the road vs. better-record Los Angeles Lakers.",
       "storylines": [
-        {
-          "weight": 1,
-          "live": "9-7",
-          "key": "ghost_town",
-          "name": "Ghost town",
-          "team": "Los Angeles Lakers",
-          "says": "fade",
-          "fact": "Los Angeles Lakers' top scorer Luka Doncic (36.0 a game) missed its last two games; Los Angeles Lakers is a +2.5 underdog.",
-          "record": "240-197",
-          "pct": 54.9,
-          "leans": "Houston Rockets",
-          "leanPct": 54.9,
-          "against": false
-        },
         {
           "weight": 1,
           "live": "8-8",
@@ -2887,10 +2844,10 @@
         }
       },
       "starterOut": {
-        "checked": "2026-12-30T02:03:09+00:00",
+        "checked": "2026-12-30T02:38:40+00:00",
         "line": {
           "open": 1.5,
-          "now": 2.5
+          "now": -1.5
         },
         "away": [],
         "home": [
@@ -2975,34 +2932,34 @@
         ]
       },
       "liveLine": {
-        "awaySpread": -2.5,
-        "homeSpread": 2.5,
-        "awaySpreadOdds": -106,
-        "homeSpreadOdds": -114,
-        "awayMoneyline": -130,
-        "homeMoneyline": 110,
-        "total": 224.5,
-        "overOdds": -116,
-        "underOdds": -105,
-        "at": "2026-12-30T02:33:29+00:00"
+        "awaySpread": 1.5,
+        "homeSpread": -1.5,
+        "awaySpreadOdds": -121,
+        "homeSpreadOdds": 100,
+        "awayMoneyline": -109,
+        "homeMoneyline": -108,
+        "total": 226.5,
+        "overOdds": -109,
+        "underOdds": -111,
+        "at": "2026-12-30T02:38:40+00:00"
       },
       "lineMove": {
         "spread": [
           1.5,
-          2.5
+          -1.5
         ],
         "total": [
           225.5,
-          224.5
+          226.5
         ],
         "ml": {
           "home": [
             106.0,
-            110.0
+            -108.0
           ],
           "away": [
             -125.0,
-            -130.0
+            -109.0
           ]
         },
         "public": {
@@ -3010,7 +2967,7 @@
           "moneyHome": 46,
           "rlm": null
         },
-        "checked": "2026-12-30T02:33:29+00:00"
+        "checked": "2026-12-30T02:38:40+00:00"
       },
       "gameTotal": 224.5,
       "gameTotalOverOdds": -116,
