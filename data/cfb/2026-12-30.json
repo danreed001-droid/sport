@@ -15,7 +15,7 @@
       "altCategoryTally": "Auburn 5-Louisville 1 categories, +2 trend-check (Auburn) = net Auburn +6",
       "altConfidence": "strong",
       "altCorrect": null,
-      "altCover": null,
+      "altCover": true,
       "altPick": "Auburn",
       "altReasons": [
         "Scoring margin: Louisville +10.8 PD/g vs Auburn +1.9 PD/g favors Louisville",
@@ -26,20 +26,20 @@
         "Matchup splits: Louisville's inexperienced emergency QBs (Wydner: 4-of-5 for 42 yds and a TD in mop-up duty this season; true freshman Cherry) face an Auburn defense that just held Alabama in check favors Auburn"
       ],
       "altReturn": null,
-      "altSpreadReturn": null,
+      "altSpreadReturn": 81.97,
       "altTrendCheck": "Louisville's last game (L 21-24 at Kentucky, Nov 28): 353 total net yards, 150 pass yds on 36 att (YPA 4.17), 36 rush att -> rush/pass ratio 1.00 (<=1.0) and rush att 36 (>=34): Pattern C fade fires, +2 to Auburn. Auburn's last game (W 30-23 over Alabama, Nov 28): 303 total net yards, 134 pass yds on 11 att (YPA 12.18), 44 rush att -> overall YPP 303/55=5.51, not <=5.15, so Pattern B does not fire; no patterns matched for Auburn. Net: +2 Auburn.",
       "altTrendCorrect": null,
-      "altTrendCover": null,
+      "altTrendCover": true,
       "altTrendFavors": "Auburn",
       "altTrendReturn": null,
-      "altTrendSpreadReturn": null,
+      "altTrendSpreadReturn": 81.97,
       "away": "Louisville",
       "awayMoneyline": 430,
       "awayPDpg": 10.8,
       "awayQB": "Davin Wydner / Briggs Cherry (Lincoln Kienholz OUT; backups expected to split snaps)",
       "awayQBEff": null,
       "awayRank": null,
-      "awayScore": null,
+      "awayScore": 17.0,
       "awaySpread": 13.5,
       "awaySpreadOdds": 102,
       "awayYPP": 6.5,
@@ -51,15 +51,15 @@
       "homeQB": "Byrum Brown",
       "homeQBEff": 133.9,
       "homeRank": 23,
-      "homeScore": null,
+      "homeScore": 61.0,
       "homeSpread": -13.5,
       "homeSpreadOdds": -122,
       "homeYPP": 5,
       "offGap": 70.1,
       "pick": "Louisville",
-      "pickCover": null,
+      "pickCover": false,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": -100.0,
       "skipReason": null,
       "skipped": false,
       "statLines": [
@@ -104,7 +104,18 @@
           ]
         },
         "checked": "2026-12-30T16:14:25+00:00"
-      }
+      },
+      "final": true,
+      "gradedFields": [
+        "altCover",
+        "altSpreadReturn",
+        "altTrendCover",
+        "altTrendSpreadReturn",
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altBlowoutCheck": "Neither team's most recent game was a win by 17+ (Miami won by 2 in 2OT; Utah won by 1). Check does not apply to either team.",
@@ -178,12 +189,12 @@
         "homeSpread": -1.5,
         "awaySpreadOdds": -120,
         "homeSpreadOdds": 100,
-        "awayMoneyline": -108,
-        "homeMoneyline": -112,
+        "awayMoneyline": -110,
+        "homeMoneyline": -110,
         "total": 61.5,
         "overOdds": -108,
         "underOdds": -112,
-        "at": "2026-12-30T19:03:32+00:00"
+        "at": "2026-12-30T20:54:03+00:00"
       },
       "lineMove": {
         "spread": [
@@ -197,14 +208,14 @@
         "ml": {
           "home": [
             105.0,
-            -112.0
+            -110.0
           ],
           "away": [
             -125.0,
-            -108.0
+            -110.0
           ]
         },
-        "checked": "2026-12-30T19:03:32+00:00"
+        "checked": "2026-12-30T20:54:03+00:00"
       }
     }
   ]
