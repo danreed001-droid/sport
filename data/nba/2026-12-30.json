@@ -21,8 +21,8 @@
       "statsLine": {
         "homeSpread": -10.5,
         "awaySpread": 10.5,
-        "homeSpreadOdds": -110,
-        "awaySpreadOdds": -110,
+        "homeSpreadOdds": -114,
+        "awaySpreadOdds": -106,
         "homeMoneyline": -450,
         "awayMoneyline": 349
       },
@@ -318,14 +318,14 @@
       "liveLine": {
         "awaySpread": 10.5,
         "homeSpread": -10.5,
-        "awaySpreadOdds": -110,
-        "homeSpreadOdds": -110,
+        "awaySpreadOdds": -106,
+        "homeSpreadOdds": -114,
         "awayMoneyline": 349,
         "homeMoneyline": -450,
         "total": 216.5,
         "overOdds": -112,
         "underOdds": -108,
-        "at": "2026-12-30T22:36:40+00:00"
+        "at": "2026-12-30T23:06:42+00:00"
       },
       "lineMove": {
         "spread": [
@@ -368,16 +368,16 @@
       "awaySpreadOdds": -116.0,
       "homeMoneyline": -333.0,
       "awayMoneyline": 268.0,
-      "statsSpread": -8.5,
+      "statsSpread": -7.5,
       "statsLine": {
-        "homeSpread": -8.5,
-        "awaySpread": 8.5,
-        "homeSpreadOdds": -110,
-        "awaySpreadOdds": -110,
-        "homeMoneyline": -313,
-        "awayMoneyline": 253
+        "homeSpread": -7.5,
+        "awaySpread": 7.5,
+        "homeSpreadOdds": -114,
+        "awaySpreadOdds": -106,
+        "homeMoneyline": -293,
+        "awayMoneyline": 238
       },
-      "totalsLine": 218.5,
+      "totalsLine": 217.5,
       "storylines": [
         {
           "weight": 1,
@@ -414,7 +414,7 @@
           "name": "The prodigal star",
           "team": "Washington Wizards",
           "says": "back",
-          "fact": "Washington Wizards' top scorer Anthony Davis (24.2 a game) returned last game after missing the one before; Washington Wizards is a +8.5 underdog.",
+          "fact": "Washington Wizards' top scorer Anthony Davis (24.2 a game) returned last game after missing the one before; Washington Wizards is a +7.5 underdog.",
           "record": "202-208",
           "pct": 49.3,
           "leans": "Toronto Raptors",
@@ -431,18 +431,17 @@
           "3102531": "out"
         },
         "home": {
-          "4432586": "day-to-day",
-          "4395724": "day-to-day",
+          "4395724": "out",
           "4433134": "out",
           "4431684": "out",
           "6450": "out"
         }
       },
       "starterOut": {
-        "checked": "2026-12-30T18:07:46+00:00",
+        "checked": "2026-12-30T23:06:42+00:00",
         "line": {
           "open": -8.5,
-          "now": -8.5
+          "now": -7.5
         },
         "away": [
           {
@@ -526,6 +525,84 @@
         ],
         "home": [
           {
+            "player": "Immanuel Quickley",
+            "pos": "PG",
+            "status": "Out",
+            "out": true,
+            "lastGame": true,
+            "missed": 0,
+            "avg": [
+              29,
+              32.2,
+              18.0,
+              3.8,
+              7.1,
+              2.5
+            ],
+            "gainers": [
+              {
+                "player": "Alijah Martin",
+                "pos": "SG",
+                "with": [
+                  27,
+                  12.3,
+                  4.1,
+                  2.0,
+                  0.6,
+                  0.7
+                ],
+                "without": [
+                  3,
+                  28.0,
+                  13.7,
+                  3.3,
+                  2.3,
+                  2.0
+                ]
+              },
+              {
+                "player": "Jamal Shead",
+                "pos": "PG",
+                "with": [
+                  29,
+                  22.3,
+                  6.5,
+                  1.8,
+                  5.1,
+                  0.7
+                ],
+                "without": [
+                  3,
+                  35.7,
+                  17.7,
+                  2.3,
+                  12.0,
+                  2.3
+                ]
+              },
+              {
+                "player": "Jaden Bradley",
+                "pos": "PG",
+                "with": [
+                  9,
+                  3.4,
+                  1.3,
+                  0.4,
+                  0.4,
+                  0.0
+                ],
+                "without": [
+                  3,
+                  10.0,
+                  2.0,
+                  0.7,
+                  1.7,
+                  0.0
+                ]
+              }
+            ]
+          },
+          {
             "player": "Scottie Barnes",
             "pos": "SF",
             "status": "Out",
@@ -602,116 +679,38 @@
                 ]
               }
             ]
-          },
-          {
-            "player": "Immanuel Quickley",
-            "pos": "PG",
-            "status": "Day-To-Day",
-            "out": false,
-            "lastGame": true,
-            "missed": 0,
-            "avg": [
-              29,
-              32.2,
-              18.0,
-              3.8,
-              7.1,
-              2.5
-            ],
-            "gainers": [
-              {
-                "player": "Alijah Martin",
-                "pos": "SG",
-                "with": [
-                  27,
-                  12.3,
-                  4.1,
-                  2.0,
-                  0.6,
-                  0.7
-                ],
-                "without": [
-                  3,
-                  28.0,
-                  13.7,
-                  3.3,
-                  2.3,
-                  2.0
-                ]
-              },
-              {
-                "player": "Jamal Shead",
-                "pos": "PG",
-                "with": [
-                  29,
-                  22.3,
-                  6.5,
-                  1.8,
-                  5.1,
-                  0.7
-                ],
-                "without": [
-                  3,
-                  35.7,
-                  17.7,
-                  2.3,
-                  12.0,
-                  2.3
-                ]
-              },
-              {
-                "player": "Jaden Bradley",
-                "pos": "PG",
-                "with": [
-                  9,
-                  3.4,
-                  1.3,
-                  0.4,
-                  0.4,
-                  0.0
-                ],
-                "without": [
-                  3,
-                  10.0,
-                  2.0,
-                  0.7,
-                  1.7,
-                  0.0
-                ]
-              }
-            ]
           }
         ]
       },
       "liveLine": {
-        "awaySpread": 8.5,
-        "homeSpread": -8.5,
-        "awaySpreadOdds": -110,
-        "homeSpreadOdds": -110,
-        "awayMoneyline": 253,
-        "homeMoneyline": -313,
-        "total": 218.5,
-        "overOdds": -107,
-        "underOdds": -113,
-        "at": "2026-12-30T22:05:49+00:00"
+        "awaySpread": 7.5,
+        "homeSpread": -7.5,
+        "awaySpreadOdds": -106,
+        "homeSpreadOdds": -114,
+        "awayMoneyline": 238,
+        "homeMoneyline": -293,
+        "total": 217.5,
+        "overOdds": -112,
+        "underOdds": -108,
+        "at": "2026-12-30T23:06:42+00:00"
       },
       "lineMove": {
         "spread": [
           -8.5,
-          -8.5
+          -7.5
         ],
         "total": [
           220.5,
-          218.5
+          217.5
         ],
         "ml": {
           "home": [
             -344.0,
-            -313.0
+            -293.0
           ],
           "away": [
             276.0,
-            253.0
+            238.0
           ]
         },
         "public": {
@@ -719,11 +718,11 @@
           "moneyHome": 43,
           "rlm": null
         },
-        "checked": "2026-12-30T22:51:56+00:00"
+        "checked": "2026-12-30T23:06:42+00:00"
       },
-      "gameTotal": 218.5,
-      "gameTotalOverOdds": -107,
-      "gameTotalUnderOdds": -113
+      "gameTotal": 217.5,
+      "gameTotalOverOdds": -112,
+      "gameTotalUnderOdds": -108
     },
     {
       "espnId": "401910222",
@@ -796,12 +795,11 @@
         },
         "home": {
           "4066650": "day-to-day",
-          "4278067": "day-to-day",
           "4397189": "out"
         }
       },
       "starterOut": {
-        "checked": "2026-12-30T19:03:31+00:00",
+        "checked": "2026-12-30T23:06:42+00:00",
         "line": {
           "open": 11.5,
           "now": 12.5
@@ -882,84 +880,6 @@
                   3.0,
                   3.0,
                   0.0
-                ]
-              }
-            ]
-          },
-          {
-            "player": "Nic Claxton",
-            "pos": "C",
-            "status": "Day-To-Day",
-            "out": false,
-            "lastGame": true,
-            "missed": 0,
-            "avg": [
-              22,
-              22.4,
-              9.1,
-              5.6,
-              1.5,
-              0.0
-            ],
-            "gainers": [
-              {
-                "player": "Caleb Wilson",
-                "pos": "PF",
-                "with": [
-                  4,
-                  22.0,
-                  12.2,
-                  4.5,
-                  1.0,
-                  1.5
-                ],
-                "without": [
-                  8,
-                  32.5,
-                  19.5,
-                  6.5,
-                  2.4,
-                  2.4
-                ]
-              },
-              {
-                "player": "Leonard Miller",
-                "pos": "PF",
-                "with": [
-                  9,
-                  9.8,
-                  5.3,
-                  2.7,
-                  0.7,
-                  0.3
-                ],
-                "without": [
-                  9,
-                  17.6,
-                  6.8,
-                  4.0,
-                  1.3,
-                  0.6
-                ]
-              },
-              {
-                "player": "Zach Collins",
-                "pos": "PF",
-                "with": [
-                  12,
-                  11.8,
-                  4.7,
-                  2.6,
-                  1.3,
-                  1.0
-                ],
-                "without": [
-                  8,
-                  12.1,
-                  2.8,
-                  2.6,
-                  1.0,
-                  0.1
                 ]
               }
             ]
@@ -1375,8 +1295,8 @@
         "awaySpread": -5.5,
         "homeSpreadOdds": -118,
         "awaySpreadOdds": -103,
-        "homeMoneyline": 169,
-        "awayMoneyline": -203
+        "homeMoneyline": 177,
+        "awayMoneyline": -213
       },
       "totalsLine": 224.5,
       "injuries": {
@@ -1563,12 +1483,12 @@
         "homeSpread": 5.5,
         "awaySpreadOdds": -103,
         "homeSpreadOdds": -118,
-        "awayMoneyline": -203,
-        "homeMoneyline": 169,
+        "awayMoneyline": -213,
+        "homeMoneyline": 177,
         "total": 224.5,
         "overOdds": -110,
         "underOdds": -110,
-        "at": "2026-12-30T22:13:09+00:00"
+        "at": "2026-12-30T23:06:42+00:00"
       },
       "lineMove": {
         "spread": [
@@ -1582,11 +1502,11 @@
         "ml": {
           "home": [
             158.0,
-            169.0
+            177.0
           ],
           "away": [
             -189.0,
-            -203.0
+            -213.0
           ]
         },
         "public": {
@@ -1594,7 +1514,7 @@
           "moneyHome": 26,
           "rlm": null
         },
-        "checked": "2026-12-30T22:51:56+00:00"
+        "checked": "2026-12-30T23:06:42+00:00"
       },
       "gameTotal": 224.5,
       "gameTotalOverOdds": -110,
