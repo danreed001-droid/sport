@@ -5530,8 +5530,63 @@ footer b{color:var(--ink);}
     return m ? m[2]+' '+m[1] : d;
   }
   function liveScore(t){ var v = parseInt(t && t.score, 10); return isFinite(v) ? v : null; }
-  // your side pick and over/under on a slate game, against the score now
-  function livePickNotes(sport, g, as, hs, state, T){
+  // an over/under against the number now: [class, words]
+  function liveOU(side, line, now, fin){
+    var gap = Math.round((line - now)*10)/10, over = side === 'over', past = now > line, push = fin && now === line;
+    if(push) return ['eq', 'push ('+now+')'];
+    if(over) return past ? ['ok', (fin ? 'won' : 'already over')+' ('+now+')'] : fin ? ['bad', 'lost ('+now+')'] : ['', now+' so far, needs '+(Math.floor(gap)+1)];
+    return past ? ['bad', (fin ? 'lost' : 'gone over')+' ('+now+')'] : fin ? ['ok', 'won ('+now+')'] : ['', now+' so far, '+gap+' to spare'];
+  }
+  // your props on this game (2026-12-30, the user's ask: a prop pick was missing from the live scores)
+  function livePropsOf(T, g, e){
+    var P = (T && T.myProps) || {};
+    return Object.keys(P).map(function(k){ return P[k]; }).filter(function(p){ return e && p.eventId ? String(p.eventId) === String(e.id) : p.gameId === g.id; });
+  }
+  // the prop's number now: {n, done: its half or quarter is over} or {t: words when there is no number}.
+  // Points, runs, goals and halves come from the scoreboard; other basketball stats from the game's box score.
+  function livePropNow(sport, p, e){
+    var bb = sport === 'nba' || sport === 'ncaab', s = liveSides(e), team = p.kind === 'team', me = null, per = ((e.status||{}).period)||0, later = {t: 'counted after the game'};
+    if(team){
+      var fa = s.away && liveFit(sport, p.team || p.player, s.away.team), fh = s.home && liveFit(sport, p.team || p.player, s.home.team);
+      me = (fa||0) > (fh||0) ? s.away : (fh||0) > (fa||0) ? s.home : null; if(!me) return later;
+      if(/^team_(points|runs|goals)$/.test(p.stat)){ var sc = liveScore(me); return sc == null ? later : {n: sc}; }
+      var half = sport === 'ncaab' ? 1 : 2, span = {team_q1: [0, 1], team_h1: [0, half], team_h2: [half, 99], team_f5: [0, 5]}[p.stat];
+      if(span){
+        var L = me.linescores || []; if(!L.length) return later;
+        if(per <= span[0]) return {t: 'starts after halftime'};
+        return {n: L.slice(span[0], span[1]).reduce(function(a, x){ return a + (num(x.value) ? x.value : 0); }, 0), done: per > span[1]};
+      }
+    }
+    if(!bb) return later;
+    var B = liveBox(sport, e); if(!B) return {t: 'loading the box score'};
+    var made = function(v){ var n = parseFloat(String(v).split('-')[0]); return isNaN(n) ? null : n; }, n = null;
+    if(team){
+      var t = B.teams.filter(function(x){ return String((x.team||{}).id) === String((me.team||{}).id); })[0], nm = {team_threes: 'threePointFieldGoalsMade-threePointFieldGoalsAttempted', team_rebounds: 'totalRebounds', team_assists: 'assists', team_turnovers: sport === 'nba' ? 'totalTurnovers' : 'turnovers', team_steals: 'steals', team_blocks: 'blocks'}[p.stat];
+      ((t||{}).statistics || []).forEach(function(x){ if(x.name === nm) n = made(x.displayValue); });
+      return n == null ? later : {n: n};
+    }
+    var K = {points: ['points'], rebounds: ['rebounds'], assists: ['assists'], threes: ['threePointFieldGoalsMade-threePointFieldGoalsAttempted'], pra: ['points', 'rebounds', 'assists'], pr: ['points', 'rebounds'], pa: ['points', 'assists'], ra: ['rebounds', 'assists']}[p.stat], seen = false;
+    if(!K) return later;
+    B.players.forEach(function(x){ (x.statistics || []).forEach(function(q){ (q.athletes || []).forEach(function(a){
+      if(String((a.athlete||{}).id) !== String(p.playerId)) return; seen = true;
+      if(!(a.stats || []).length) return; n = 0; K.forEach(function(k){ n += made(a.stats[(q.keys || []).indexOf(k)]) || 0; }); }); }); });
+    return n != null ? {n: n} : {t: liveState(e) === 'post' ? (seen ? 'didn\'t play' : 'counted after the game') : 'hasn\'t played yet'};
+  }
+  // one basketball game's box score, only for a game you have a prop on: every 45 seconds while it is live
+  function liveBox(sport, e){
+    LIVE.bx = LIVE.bx || {}; var c = LIVE.bx[e.id] || (LIVE.bx[e.id] = {at: 0, busy: false, done: false, d: null}), st = liveState(e);
+    if(!c.busy && !c.done && Date.now() - c.at > 45000){
+      c.busy = true;
+      fetch('https://site.api.espn.com/apis/site/v2/sports/basketball/'+(sport === 'nba' ? 'nba' : 'mens-college-basketball')+'/summary?event='+e.id, {cache:'no-store', signal: window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined})
+        .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function(d){ c.d = {teams: (d.boxscore||{}).teams || [], players: (d.boxscore||{}).players || []}; if(st === 'post') c.done = true; })
+        .catch(function(){})
+        .then(function(){ c.at = Date.now(); c.busy = false; if(c.d) liveRender(); });
+    }
+    return c.d;
+  }
+  // your side pick, over/under and props on a slate game, against the score now (e: its ESPN event)
+  function livePickNotes(sport, g, as, hs, state, T, e){
     T = T || liveToday(); var mp = (T.myPicks||{})[g.id], mt = (T.myTotals||{})[g.id], out = [];
     var fin = state === 'post', go = state !== 'pre' && as != null && hs != null;
     if(mp && mp.side){
@@ -5548,14 +5603,16 @@ footer b{color:var(--ink);}
       out.push('<span class="lvpick '+cls+'"><b>You</b> '+esc(lbl)+(txt ? ' · '+txt : '')+(mp.units && mp.units !== 1 ? ' · '+mp.units+'u' : '')+'</span>');
     }
     if(mt && mt.side && num(mt.line)){
-      var tl = (mt.side === 'over' ? 'Over ' : 'Under ')+mt.line, tc = '', tt = '';
-      if(go){
-        var tot = as + hs, gap = Math.round((mt.line - tot)*10)/10;
-        if(mt.side === 'over'){ tc = tot > mt.line ? 'ok' : fin ? (tot === mt.line ? 'eq' : 'bad') : ''; tt = tot > mt.line ? (fin ? 'won' : 'already over')+' ('+tot+')' : fin ? (tot === mt.line ? 'push' : 'lost')+' ('+tot+')' : tot+' so far, needs '+(Math.floor(gap)+1); }
-        else { tc = tot > mt.line ? 'bad' : fin ? (tot === mt.line ? 'eq' : 'ok') : ''; tt = tot > mt.line ? (fin ? 'lost' : 'gone over')+' ('+tot+')' : fin ? (tot === mt.line ? 'push' : 'won')+' ('+tot+')' : tot+' so far, '+gap+' to spare'; }
-      }
-      out.push('<span class="lvpick '+tc+'"><b>You</b> '+tl+(tt ? ' · '+tt : '')+'</span>');
+      var ou = go ? liveOU(mt.side, mt.line, as + hs, fin) : ['', ''];
+      out.push('<span class="lvpick '+ou[0]+'"><b>You</b> '+(mt.side === 'over' ? 'Over ' : 'Under ')+mt.line+(ou[1] ? ' · '+ou[1] : '')+'</span>');
     }
+    livePropsOf(T, g, e).forEach(function(p){
+      var v = go && e ? livePropNow(sport, p, e) : null, po = ['', ''];
+      if(num(p.actual)) po = liveOU(p.side, p.line, p.actual, true);
+      else if(p.result === 'void') po = ['eq', 'void, didn\'t play'];
+      else if(v) po = v.t ? ['', v.t] : liveOU(p.side, p.line, v.n, fin || v.done);
+      out.push('<span class="lvpick '+po[0]+'"><b>You</b> '+esc(p.kind === 'team' ? teamAbbr(p.team || p.player) : p.player)+' '+(p.side === 'over' ? 'Over ' : 'Under ')+esc(String(p.line))+' '+esc(propStat(p.stat, p.sport || sport))+(po[1] ? ' · '+po[1] : '')+(num(p.units) && p.units !== 1 ? ' · '+p.units+'u' : '')+'</span>');
+    });
     return out.join('');
   }
   // Football: who has the ball, and the drive so far on a little field (2026-12-13, the
@@ -5919,7 +5976,7 @@ footer b{color:var(--ink);}
     var g = hit && hit.g, notes = '';
     if(g){
       var as = liveScore(hit.sw ? s.home : s.away), hs = liveScore(hit.sw ? s.away : s.home);
-      notes = livePickNotes(sport, g, as, hs, state, hit.T);
+      notes = livePickNotes(sport, g, as, hs, state, hit.T, e);
     }
     var tv = ((comp.broadcasts||[])[0]||{}).names; tv = tv && tv.length ? tv[0] : '';
     var tag = g ? 'a' : 'div';
@@ -6126,7 +6183,7 @@ footer b{color:var(--ink);}
         el.innerHTML = '<span class="lvst">'+(st === 'in' ? '<span class="lvdot"></span><span class="lvlive">' : '<span class="lvfin">')+esc(liveDetail(h.e))+'</span></span>'
           + (function(){ var pk = livePoss(h.e, x[0]), pa = pk && ((pk === 'away') !== !!h.sw), ph = pk && !pa;
               return '<span class="lvline mono">'+(pa ? liveBallIcon(x[0])+' ' : '')+esc(teamAbbr(g.away))+' <b>'+(as == null ? '' : as)+'</b> \u2013 <b>'+(hs == null ? '' : hs)+'</b> '+esc(teamAbbr(g.home))+(ph ? ' '+liveBallIcon(x[0]) : '')+'</span>'; })()
-          + livePickNotes(x[0], g, as, hs, st)
+          + livePickNotes(x[0], g, as, hs, st, null, h.e)
           + (st === 'post' ? '<span class="lvsub">Final on ESPN · graded here on the next scoring run</span>' : '')
           + (x[0] === 'nfl' || x[0] === 'cfb' ? (function(){ var sx = ((h.e.competitions||[])[0]||{}).situation || {}; return (st === 'in' && sx.downDistanceText ? '<span class="lvsub">'+esc(sx.downDistanceText)+'</span>' : '') + liveField(h.e); })() : '')
           + (x[0] === 'nfl' || x[0] === 'cfb' ? '<div class="lvfull" id="lvn-'+esc(h.e.id)+'">'+(h.e._cfb = x[0] === 'cfb', nflPlays(h.e), nflPossChart(h.e))+'</div>' : '')

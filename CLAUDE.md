@@ -2303,3 +2303,10 @@ score and stored lines: ATS and moneyline at $100 flat, with NFL, CFB and NCAAB 
 team getting more than 7 points counted ATS only. In any sport, a pick priced
 -400 or shorter is left out of the moneyline record and profit (win or lose);
 this applies to the Ledger and Second Opinion too (`scripts/lib/grading.py`).
+
+Props on the live scores (2026-12-30, the user's ask: "have it check prop picks as well and list them and show
+how it's doing"): `livePickNotes` in site/index.html lists each of your props on its game's live tile and slate
+card strip next to the side pick and over/under, with the number now (`livePropNow`). Team points, runs, goals
+and halves / quarters come from the scoreboard; NBA and men's college player props and other team stats from that
+game's ESPN box score (`liveBox`, every 45 seconds, only for a game with a prop on it). Other sports' stats say
+"counted after the game". The record itself still comes from the scoring run.
