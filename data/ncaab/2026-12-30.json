@@ -2,7 +2,7 @@
   "date": "2026-12-30",
   "weekday": "Wednesday",
   "sport": "ncaab",
-  "scored": false,
+  "scored": true,
   "autoSlate": true,
   "generatedAt": "2026-12-30T05:25:11Z",
   "games": [
@@ -66,12 +66,7 @@
         }
       ],
       "awayScore": 53.0,
-      "homeScore": 93.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "homeScore": 93.0
     },
     {
       "espnId": "401920581",
@@ -172,12 +167,7 @@
         }
       ],
       "awayScore": 58.0,
-      "homeScore": 79.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "homeScore": 79.0
     },
     {
       "espnId": "401921892",
@@ -294,12 +284,7 @@
         }
       ],
       "awayScore": 76.0,
-      "homeScore": 81.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "homeScore": 81.0
     },
     {
       "espnId": "401918098",
@@ -352,18 +337,19 @@
       "storylines": [
         {
           "weight": 1,
-          "live": "36-32",
+          "live": "37-33",
           "key": "last_season_grudge",
           "name": "Last year's grudge",
           "team": "Georgia Tech Yellow Jackets",
           "says": "back",
           "fact": "Georgia Tech lost to Duke 79-85 last season (2025-12-31).",
-          "record": "1589-1462",
+          "record": "1590-1463",
           "pct": 52.1,
           "leans": "Georgia Tech Yellow Jackets",
           "leanPct": 52.1,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -378,24 +364,29 @@
           "leans": "Duke Blue Devils",
           "leanPct": 53.7,
           "against": true,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "hit"
         },
         {
           "weight": 0.5,
-          "live": "10-9",
+          "live": "11-10",
           "key": "holiday_fav",
           "name": "Holiday hangover",
           "team": "Duke Blue Devils",
           "says": "fade",
           "fact": "Duke is a -20.5 favorite in the holiday week.",
-          "record": "129-145",
+          "record": "130-146",
           "pct": 47.1,
           "leans": "Duke Blue Devils",
           "leanPct": 52.9,
           "against": true,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "hit"
         }
-      ]
+      ],
+      "awayScore": 80.0,
+      "homeScore": 60.0
     }
-  ]
+  ],
+  "scoredAt": "2026-12-31T02:49:50.294964+00:00"
 }
