@@ -352,7 +352,8 @@
           "pct": 53.8,
           "leans": "Milwaukee Bucks",
           "leanPct": 53.8,
-          "against": false
+          "against": false,
+          "result": "miss"
         }
       ],
       "injuries": {
@@ -811,7 +812,14 @@
       },
       "gameTotal": 228.5,
       "gameTotalOverOdds": -113,
-      "gameTotalUnderOdds": -107
+      "gameTotalUnderOdds": -107,
+      "awayScore": 111.0,
+      "homeScore": 128.0,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "espnId": "401910228",
@@ -847,7 +855,8 @@
           "pct": 54.1,
           "leans": "LA Clippers",
           "leanPct": 54.1,
-          "against": false
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 0.5,
@@ -861,7 +870,8 @@
           "pct": 65.5,
           "leans": "Cleveland Cavaliers",
           "leanPct": 65.5,
-          "against": false
+          "against": false,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -875,7 +885,8 @@
           "pct": 46.7,
           "leans": "Cleveland Cavaliers",
           "leanPct": 53.3,
-          "against": true
+          "against": true,
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -889,7 +900,8 @@
           "pct": 52.9,
           "leans": "Cleveland Cavaliers",
           "leanPct": 52.9,
-          "against": false
+          "against": false,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -903,7 +915,8 @@
           "pct": 54.7,
           "leans": "Cleveland Cavaliers",
           "leanPct": 54.7,
-          "against": false
+          "against": false,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -917,7 +930,8 @@
           "pct": 38.2,
           "leans": "Cleveland Cavaliers",
           "leanPct": 61.8,
-          "against": true
+          "against": true,
+          "result": "miss"
         },
         {
           "weight": 0,
@@ -937,7 +951,8 @@
           "roi": 19.2,
           "leans": null,
           "leanPct": null,
-          "against": false
+          "against": false,
+          "result": "miss"
         }
       ],
       "injuries": {
@@ -1001,7 +1016,20 @@
           "detail": "Backing Cleveland Cavaliers: lost its last game (120-134 at Boston Celtics), and LA Clippers' top scorer Darius Garland (18.9 a game) is back tonight after missing 3 games -- 61.1% ATS, 240-153 (2018-19 and 2021-22 to 2025-26, who actually played); unseen 2018-19 + 2021-22: 73-44; 2024-now 78-52; every season positive; after the backed team's win 212-227 (left out)."
         }
       ],
-      "statsCheck": "Rule 72: Backing Cleveland Cavaliers: lost its last game (120-134 at Boston Celtics), and LA Clippers' top scorer Darius Garland (18.9 a game) is back tonight after missing 3 games -- 61.1% ATS, 240-153 (2018-19 and 2021-22 to 2025-26, who actually played); unseen 2018-19 + 2021-22: 73-44; 2024-now 78-52; every season positive; after the backed team's win 212-227 (left out)."
+      "statsCheck": "Rule 72: Backing Cleveland Cavaliers: lost its last game (120-134 at Boston Celtics), and LA Clippers' top scorer Darius Garland (18.9 a game) is back tonight after missing 3 games -- 61.1% ATS, 240-153 (2018-19 and 2021-22 to 2025-26, who actually played); unseen 2018-19 + 2021-22: 73-44; 2024-now 78-52; every season positive; after the backed team's win 212-227 (left out).",
+      "awayScore": 123.0,
+      "homeScore": 135.0,
+      "statsCorrect": null,
+      "statsReturn": null,
+      "statsCover": true,
+      "statsSpreadReturn": 88.5,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "statsCover",
+        "statsSpreadReturn"
+      ]
     },
     {
       "espnId": "401910229",
@@ -1037,7 +1065,8 @@
           "pct": 59.0,
           "leans": "Orlando Magic",
           "leanPct": 59.0,
-          "against": false
+          "against": false,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -1051,7 +1080,8 @@
           "pct": 52.9,
           "leans": "Indiana Pacers",
           "leanPct": 52.9,
-          "against": false
+          "against": false,
+          "result": "miss"
         }
       ],
       "injuries": {
@@ -1353,7 +1383,14 @@
       },
       "gameTotal": 216.5,
       "gameTotalOverOdds": -115,
-      "gameTotalUnderOdds": -105
+      "gameTotalUnderOdds": -105,
+      "awayScore": 135.0,
+      "homeScore": 110.0,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "espnId": "401910230",
@@ -2902,7 +2939,7 @@
         "total": 211.5,
         "overOdds": -112,
         "underOdds": -108,
-        "at": "2026-12-31T22:33:24+00:00"
+        "at": "2026-12-31T22:38:10+00:00"
       },
       "lineMove": {
         "spread": [
