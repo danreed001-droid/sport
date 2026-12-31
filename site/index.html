@@ -6167,7 +6167,7 @@ footer b{color:var(--ink);}
   }
   function liveTick(all){
     clearTimeout(LIVE.timer);
-    if(document.hidden){ LIVE.timer = 0; return; }
+    if(document.hidden || !DATA){ LIVE.timer = 0; return; }   // render() starts it once the slate is in
     if(LIVE.busy) return;
     LIVE.busy = true;
     var full = all || Date.now() - LIVE.full > 10*60000;
@@ -6182,7 +6182,7 @@ footer b{color:var(--ink);}
       LIVE.timer = setTimeout(liveTick, any ? 30000 : 120000);
     });
   }
-  document.addEventListener('visibilitychange', function(){ if(!document.hidden && !LIVE.busy) liveTick(); });
+  document.addEventListener('visibilitychange', function(){ if(document.hidden) return; if(!DATA) loadSlate(); else if(!LIVE.busy) liveTick(); });
   function liveGo(el){
     var id = el.getAttribute('data-lgo'), d = el.getAttribute('data-ldt');
     var jump = function(){ setTimeout(function(){ var el = document.getElementById(id); if(!el) return;
@@ -6462,9 +6462,11 @@ footer b{color:var(--ink);}
   }
   function showRefreshNote(html){ document.getElementById('refreshwrap').innerHTML = '<div class="refreshnote" role="status">'+html+'</div>'; }
   function refreshData(){
+    if(!DATA){ loadSlate(); return; }   // nothing on screen yet: this is still the first load
     var btn = document.getElementById('refreshbtn'), before = DATA && DATA.generatedAt;
     btn.disabled = true; btn.textContent = '\u21bb Refreshing\u2026';
-    fetch('data.json?t='+Date.now(), {cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(d){
+    getSlate('data.json?t='+Date.now()).then(function(d){
+      BOOT.saved = false;
       var fresh = d.generatedAt !== before;
       DATA = d; VIEW_PAST = false; DAY = null; DAYWIDE = false; LIVE.date = null; LOG.day = null; applyStakes(); render(); reconcile(); Object.keys(GAMES).forEach(renderPickRow); renderSubmitBar();
       showRefreshNote((fresh ? 'Loaded newer data.' : 'You already have the latest published data.')
@@ -6478,10 +6480,31 @@ footer b{color:var(--ink);}
   document.addEventListener('change', function(e){ if(e.target && e.target.id === 'slatedate' && e.target.value) dayAll(e.target.value, 'slate', 'slatetop'); });
 
   var PAGE_VERSION = '__PAGE_VERSION__';
-  fetch('data.json', {cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(d){
+  // ---- first load. On a weak phone signal the download could hang for good, leaving "Loading today's slate..."
+  // on screen (2026-12-30): each try has a time limit, the copy saved on the phone shows after a few seconds,
+  // and the newest one takes its place when it arrives.
+  var BOOT = {saved: false, busy: false}, BOOT_SLOW = 4000, BOOT_LIMIT = 20000;
+  function getSlate(url){   // the file, or an error once BOOT_LIMIT passes (the timer covers the whole download)
+    return new Promise(function(ok, no){
+      var ac = 'AbortController' in window ? new AbortController() : null;
+      var t = setTimeout(function(){ no(new Error('timeout')); if(ac) ac.abort(); }, BOOT_LIMIT);
+      fetch(url, {cache:'no-store', signal: ac ? ac.signal : undefined}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function(d){ clearTimeout(t); ok(d); }, function(e){ clearTimeout(t); no(e); });
+    });
+  }
+  function savedSlate(){   // the last copy sw.js kept
+    if(!('caches' in window)) return Promise.resolve(null);
+    return caches.match('data.json').then(function(r){ return r ? r.json() : null; }).catch(function(){ return null; });
+  }
+  function firstShow(d){
+    DATA = d; applyStakes(); var lp = loadPending(); pending = lp.sides; pendingScores = lp.scores; pendingTotals = lp.totals; pendingAlt = lp.alts; pendingTotAlt = lp.totAlts; pendingProps = lp.props; pendingWhy = lp.why; pendingTotWhy = lp.totWhy; pendingUnits = lp.units; pendingTotUnits = lp.totUnits; pendingCalls = lp.calls; pendingNc = lp.nc; render(); if(!BOOT.saved) reconcile();   // an old copy must not clear unsent picks
+     Object.keys(GAMES).forEach(renderPickRow); renderSubmitBar();
+  }
+  function slateAge(){ return new Date(DATA.generatedAt).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}); }
+  function gotSlate(d){
     // A newer version of this page is live but the browser served a cached
     // copy: reload once, from a URL the cache can't answer.
-    if(d.pageVersion && d.pageVersion !== PAGE_VERSION && PAGE_VERSION.indexOf('__') !== 0){
+    if(!BOOT.saved && d.pageVersion && d.pageVersion !== PAGE_VERSION && PAGE_VERSION.indexOf('__') !== 0){
       var tried = null; try{ tried = sessionStorage.getItem('picksheet.reloadedFor'); }catch(e){}
       if(tried !== d.pageVersion){
         try{ sessionStorage.setItem('picksheet.reloadedFor', d.pageVersion); }catch(e){}
@@ -6489,10 +6512,34 @@ footer b{color:var(--ink);}
         return;
       }
     }
-    DATA = d; applyStakes(); var lp = loadPending(); pending = lp.sides; pendingScores = lp.scores; pendingTotals = lp.totals; pendingAlt = lp.alts; pendingTotAlt = lp.totAlts; pendingProps = lp.props; pendingWhy = lp.why; pendingTotWhy = lp.totWhy; pendingUnits = lp.units; pendingTotUnits = lp.totUnits; pendingCalls = lp.calls; pendingNc = lp.nc; render(); reconcile(); Object.keys(GAMES).forEach(renderPickRow); renderSubmitBar();
-  }).catch(function(){
-    document.getElementById('app').innerHTML = '<p class="loading">Couldn\'t load data.json. If you opened this file directly, run <span class="mono">python scripts/build_site.py</span> and open <span class="mono">_site/index.html</span> through a local server instead.</p>';
-  });
+    if(!DATA){ firstShow(d); return; }
+    if(!BOOT.saved) return;   // the Refresh button got there first
+    BOOT.saved = false;
+    if(d.generatedAt === DATA.generatedAt){ document.getElementById('refreshwrap').innerHTML = ''; return; }
+    if(VIEW_PAST || DAY){ showRefreshNote('Newer data is ready. Tap Refresh to see it.'); return; }   // don't pull them off the day they picked
+    if(d.slate.date !== DATA.slate.date) firstShow(d);   // a new day has its own unsent picks
+    else { DATA = d; applyStakes(); var y = window.scrollY; render(); reconcile(); Object.keys(GAMES).forEach(renderPickRow); renderSubmitBar(); window.scrollTo(0, y); }
+    showRefreshNote('Up to date now.');
+  }
+  function loadSlate(){
+    if(BOOT.busy) return;
+    BOOT.busy = true;
+    var app = document.getElementById('app');
+    if(!DATA) app.innerHTML = '<p class="loading">Loading today\'s slate\u2026</p>';
+    function fallback(note){ return savedSlate().then(function(d){ if(DATA || !d) return; BOOT.saved = true; firstShow(d); showRefreshNote(note.replace('{t}', esc(slateAge()))); }); }
+    var slow = setTimeout(function(){ if(!DATA) fallback('Slow connection. This is the copy saved on your phone from {t}. The newest one is still loading.').catch(function(){}); }, BOOT_SLOW);
+    getSlate('data.json').catch(function(){ return getSlate('data.json?t='+Date.now()); }).then(function(d){ clearTimeout(slow); gotSlate(d); })
+      .catch(function(){
+        clearTimeout(slow);
+        return (DATA ? Promise.resolve() : fallback('')).catch(function(){}).then(function(){
+          var again = ' <button type="button" class="refreshbtn" id="slateagain">Try again</button>';
+          if(DATA){ if(BOOT.saved) showRefreshNote('Couldn\'t get the newest data. This is the copy saved on your phone from '+esc(slateAge())+'.'+again); }
+          else app.innerHTML = '<p class="loading">Couldn\'t load today\'s games. Check your connection.'+again+'</p>';
+        });
+      }).then(function(){ BOOT.busy = false; });
+  }
+  document.addEventListener('click', function(e){ if(e.target.closest('#slateagain')){ if(DATA) showRefreshNote('Trying again\u2026'); loadSlate(); } });
+  loadSlate();
 })();
 </script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
