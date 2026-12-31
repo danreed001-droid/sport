@@ -2,7 +2,7 @@
   "date": "2026-12-30",
   "weekday": "Wednesday",
   "sport": "cfb",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-30T13:14:47Z",
   "games": [
     {
@@ -104,18 +104,7 @@
           ]
         },
         "checked": "2026-12-30T16:14:25+00:00"
-      },
-      "final": true,
-      "gradedFields": [
-        "altCover",
-        "altSpreadReturn",
-        "altTrendCover",
-        "altTrendSpreadReturn",
-        "awayScore",
-        "homeScore",
-        "pickCover",
-        "pickSpreadReturn"
-      ]
+      }
     },
     {
       "altBlowoutCheck": "Neither team's most recent game was a win by 17+ (Miami won by 2 in 2OT; Utah won by 1). Check does not apply to either team.",
@@ -126,8 +115,8 @@
       "altBlowoutSpreadReturn": null,
       "altCategoryTally": "Utah 5-Miami 1 categories (3 neutral), no trend/blowout signal = net Utah +4",
       "altConfidence": "lean",
-      "altCorrect": null,
-      "altCover": null,
+      "altCorrect": true,
+      "altCover": true,
       "altPick": "Utah",
       "altReasons": [
         "Scoring margin: Miami +16.5 PD/g vs Utah +15.6 PD/g favors Miami",
@@ -137,8 +126,8 @@
         "Market: Spread has drifted from Miami -1.5/-120 (Dec 23) toward pick-em/Miami -1 (-102) by game day favors Utah",
         "Matchup splits: Utah's defense ranks 8th nationally in pass success rate vs Miami's defense at 97th in EPA per dropback and 83rd in pass success rate; Miami QB Mensah's average depth of target has shrunk in each of his last two biggest games favors Utah"
       ],
-      "altReturn": null,
-      "altSpreadReturn": null,
+      "altReturn": 102.0,
+      "altSpreadReturn": 94.34,
       "altTrendCheck": "Neither team's last game produced a qualifying pattern. Miami (W 35-33 in 2OT over Texas Tech, CFP round 1, Dec 19): 388 total net yards, 360 pass yds on 55 att (YPA 6.55, below 7.5), 33 rush att (rush/pass ratio 0.6 is <=1.0 but rush att 33 is just under the 34 threshold, so Pattern C narrowly misses; pass att 55>=41 but rush att 33<34, so Pattern D misses). Utah (W 34-33 over Texas Tech, Big 12 title, Dec 4): 523 total net yards, 401 pass yds on 40 att (YPA 10.03 is >=7.5, but overall YPP 523/81=6.46 is not <=5.15, so Pattern B misses), 41 rush att (rush/pass ratio 1.025, just above 1.0, so Pattern C misses). No patterns fire for either team.",
       "altTrendCorrect": null,
       "altTrendCover": null,
@@ -151,7 +140,7 @@
       "awayQB": "Darian Mensah",
       "awayQBEff": 177.1,
       "awayRank": 6,
-      "awayScore": null,
+      "awayScore": 18.0,
       "awaySpread": -1,
       "awaySpreadOdds": 106,
       "awayYPP": 6.3,
@@ -163,7 +152,7 @@
       "homeQB": "Devon Dampier",
       "homeQBEff": 167.2,
       "homeRank": 2,
-      "homeScore": null,
+      "homeScore": 35.0,
       "homeSpread": 1,
       "homeSpreadOdds": -106,
       "homeYPP": 6.5,
@@ -218,5 +207,6 @@
         "checked": "2026-12-31T00:07:29+00:00"
       }
     }
-  ]
+  ],
+  "scoredAt": "2026-12-31T04:40:41.069074+00:00"
 }

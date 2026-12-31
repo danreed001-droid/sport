@@ -973,7 +973,8 @@
           "pct": 53.9,
           "leans": "Philadelphia 76ers",
           "leanPct": 53.9,
-          "against": false
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -987,7 +988,8 @@
           "pct": 52.9,
           "leans": "Phoenix Suns",
           "leanPct": 52.9,
-          "against": false
+          "against": false,
+          "result": "hit"
         }
       ],
       "injuries": {
@@ -1303,7 +1305,14 @@
           "rlm": null
         },
         "checked": "2026-12-31T01:49:03+00:00"
-      }
+      },
+      "awayScore": 117.0,
+      "homeScore": 123.0,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "espnId": "401910224",
