@@ -927,13 +927,14 @@ footer b{color:var(--ink);}
 <body>
 
 <div class="topbar"><div class="wrap">
-  <div class="brand"><span class="chip"></span><b>Pick Sheet</b><span>Diamond Ledger</span></div>
+  <div class="brand"><span class="chip"></span><b>Pick Sheet</b></div>
   <nav class="navlinks" id="navlinks" aria-label="Other pages">
     <a class="manuallink" href="results.html">Results</a>
     <a class="manuallink" href="grading.html">My grading</a>
     <a class="manuallink" href="manual.html">Enter data by hand</a>
   </nav>
   <button type="button" class="refreshbtn" id="refreshbtn" title="Reload the latest published data, or run the workflows to grade finished games and get newer scores and lines">↻ Refresh</button>
+  <button type="button" class="refreshbtn" id="updatebtn" title="Get new scores, lines, injuries and picks for every sport">Update all</button>
   <div class="stamp" id="stamp"></div>
   <button type="button" class="themebtn" id="themebtn" aria-label="Switch to light mode"></button>
   <button type="button" class="menubtn" id="menubtn" aria-expanded="false" aria-controls="navlinks">Menu</button>
@@ -947,6 +948,7 @@ footer b{color:var(--ink);}
 <button type="button" class="tolive" id="tolive" aria-label="Back to live scores"><span class="lvdot"></span><span id="tolivet">Live</span></button>
 <button type="button" class="totop" id="totop" aria-label="Back to top">↑</button>
 
+<div class="wrap" id="updatewrap"></div>
 <div class="wrap" id="refreshwrap"></div>
 <main class="wrap" id="app" data-view="games"><p class="loading">Loading today's slate…</p></main>
 
@@ -2988,7 +2990,7 @@ footer b{color:var(--ink);}
       var tGap = n ? dayN(tonight) - dayN(rows[n-1][0]) : null;
       var units = gaps.map(function(gp){ return gp == null ? 0 : Math.max(gp, 1); }), tU = tGap == null ? 1 : Math.max(tGap, 1);
       // the team's next games after tonight (data/raw/schedule), on the same calendar
-      var NX = NXof(team);
+      var NX = NXof(team), tRec = ((DATA.atsNow || {})[sport] || {})[opp] || null;   // tonight's opponent: its record going in, colored like the past ones (the user's ask, 2026-12-30)
       var nGaps = NX.map(function(r, i){ return dayN(r[0]) - dayN(i ? NX[i-1][0] : tonight); });
       // x by calendar day on the shared range; a second game on one day (a doubleheader) sits half a slot on
       var total = 1.2 + (D1 - D0), uw = (W - L - R) / total, xOfDay = function(p){ return L + uw * (0.6 + p); };
@@ -3004,7 +3006,7 @@ footer b{color:var(--ink);}
       var fo = PH ? 13.5 : 9.5, fr = PH ? 12 : 8.5, fa = PH ? 11 : 8, lh = PH ? 15 : 11, MG = mxGames(sport, team), hasMx = rows.some(function(r){ return MG[r[0]]; }), mxH = hasMx ? (PH ? 140 : 84) : 0, mxGap = hasMx ? 10 : 0,
           rowsN = (PH ? 4 : 3) + (hasMx ? 1 : 0), bh = rowsN * lh + 4, MXS = ['guard', 'wing', 'big', 'bal.'], tTyp = hasMx ? mxNow(sport, opp) : null, tUse = hasMx ? mxType(sport, opp) : null;
       var blocks = rows.map(function(r, i){ return {x: xs[i], rest: restTxt(gaps[i]), b2b: gaps[i] === 1, at: r[4] === 2 ? 'neu' : r[4] ? 'vs' : '@', opp: (PH ? '' : (r[4] === 2 ? 'n\u00b7' : r[4]?'':'@'))+teamAbbr(r[1]), rec: r[6] || '', col: recShade(r[6]), k: hasMx ? mxThen(sport, r[1], MG[r[0]]) : null, kx: hasMx && mxThen(sport, r[1], MG[r[0]]) !== mxType(sport, r[1])}; });
-      blocks.push({x: tx, rest: restTxt(tGap), b2b: tGap === 1, at: g.neutral ? 'neu' : home ? 'vs' : '@', opp: (PH ? '' : (g.neutral ? 'n\u00b7' : home ? '' : '@'))+teamAbbr(opp), rec: 'tonight', col: null, next: 1, k: tTyp, kx: tTyp !== tUse});
+      blocks.push({x: tx, rest: restTxt(tGap), b2b: tGap === 1, at: g.neutral ? 'neu' : home ? 'vs' : '@', opp: (PH ? '' : (g.neutral ? 'n\u00b7' : home ? '' : '@'))+teamAbbr(opp), rec: tRec || 'tonight', col: tRec ? recShade(tRec) : null, next: !tRec, k: tTyp, kx: tTyp !== tUse});
       NX.forEach(function(r, i){ blocks.push({x: nxs[i], rest: restTxt(nGaps[i]), b2b: nGaps[i] === 1, at: r[2] === 2 ? 'neu' : r[2] ? 'vs' : '@', opp: (PH ? '' : (r[2] === 2 ? 'n\u00b7' : r[2]?'':'@'))+teamAbbr(r[1]), rec: r[3] || '', col: r[3] ? recShade(r[3]) : null, next: !r[3], k: hasMx ? mxType(sport, r[1]) : null}); });
       var levels = [];
       blocks.forEach(function(k){
@@ -3026,7 +3028,7 @@ footer b{color:var(--ink);}
         if(dt.getUTCDay() !== 1 || (wkStep === 14 && Math.floor(dd / 7) % 2)) continue;
         var xd = xOfDay(dd - D0);
         out += '<line class="wkline" x1="'+xd.toFixed(1)+'" x2="'+xd.toFixed(1)+'" y1="'+Tp+'" y2="'+(Tp+CH)+'"></line>';
-        if(xd - lastLab >= (PH ? 58 : 38) && xd < tx - (PH ? 40 : 26)){ out += '<text class="wklab" x="'+xd.toFixed(1)+'" y="'+(Tp - 4)+'" text-anchor="middle">'+(dt.getUTCMonth()+1)+'/'+dt.getUTCDate()+'</text>'; lastLab = xd; }
+        if(xd - lastLab >= (PH ? 58 : 38) && xd < tx - (PH ? 40 : 26) - (tRec ? 12 : 0)){ out += '<text class="wklab" x="'+xd.toFixed(1)+'" y="'+(Tp - 4)+'" text-anchor="middle">'+(dt.getUTCMonth()+1)+'/'+dt.getUTCDate()+'</text>'; lastLab = xd; }
       }
       // a dash on the zero line in each day not played (like the dashes on a team page)
       var tick = function(xa, xb, gp){ var o = '', dw = Math.min(uw * 0.55, 8) / 2; for(var d = 1; d < gp; d++){ var xx = xa + uw * d; o += '<line class="dayoff" x1="'+(xx-dw).toFixed(1)+'" x2="'+(xx+dw).toFixed(1)+'" y1="'+y0.toFixed(1)+'" y2="'+y0.toFixed(1)+'"></line>'; } return o; };
@@ -3084,7 +3086,7 @@ footer b{color:var(--ink);}
         }
       }
       // tonight: a gray placeholder, like a game not yet played
-      out += '<g><title>'+esc(team+' — tonight '+(home?'vs ':'@ ')+opp+(tGap ? ', '+(tGap === 1 ? 'second night of a back-to-back' : (tGap-1)+' day'+(tGap===2?'':'s')+' off') : ''))+'</title><rect class="bt'+(home && !g.neutral?' hm':'')+'" x="'+(tx-bw/2).toFixed(1)+'" y="'+(y0-CH/7).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+(CH/3.5).toFixed(1)+'" rx="2"></rect>'
+      out += '<g><title>'+esc(team+' — tonight '+(home?'vs ':'@ ')+opp+(tRec ? ' ('+tRec+')' : '')+(tGap ? ', '+(tGap === 1 ? 'second night of a back-to-back' : (tGap-1)+' day'+(tGap===2?'':'s')+' off') : ''))+'</title><rect class="bt'+(home && !g.neutral?' hm':'')+'" x="'+(tx-bw/2).toFixed(1)+'" y="'+(y0-CH/7).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+(CH/3.5).toFixed(1)+'" rx="2"></rect>'
         + label(blocks[n]) + '</g>';
       // the next games: empty dashed outlines, the opponent and its record under each
       NX.forEach(function(r, i){
@@ -3092,7 +3094,8 @@ footer b{color:var(--ink);}
         out += '<g><title>'+esc(team+' \u2014 next: '+fmtDay(r[0])+' '+(r[2]?'vs ':'@ ')+r[1]+(r[3]?' ('+r[3]+')':'')+(gp ? ', '+(gp === 1 ? 'second night of a back-to-back' : (gp-1)+' day'+(gp===2?'':'s')+' off') : ''))+'</title><rect class="bnx'+(r[2]===1?' hm':'')+'" x="'+(nxs[i]-bw/2).toFixed(1)+'" y="'+(y0-CH/7).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+(CH/3.5).toFixed(1)+'" rx="2"></rect>'
           + label(blocks[n+1+i]) + '</g>';
       });
-      if(NX.length) out += '<text class="nxh" x="'+((nxs[0] + nxs[NX.length-1]) / 2).toFixed(1)+'" y="'+(Tp - 4)+'" text-anchor="middle">next '+NX.length+'</text>';
+      if(tRec) out += '<text class="nxh" x="'+tx.toFixed(1)+'" y="'+(Tp - 4)+'" text-anchor="middle">'+'tonight'+'</text>';
+      if(NX.length) out += '<text class="nxh" x="'+Math.max((nxs[0] + nxs[NX.length-1]) / 2, tRec ? tx + (PH ? 40 : 34) : 0).toFixed(1)+'" y="'+(Tp - 4)+'" text-anchor="middle">next '+NX.length+'</text>';
       var w = 0, l = 0, p = 0, sum = 0, nn = 0; rows.forEach(function(r){ if(!num(r[2])) return; nn++; if(r[2]>0) w++; else if(r[2]<0) l++; else p++; sum += r[2]; });
       var head = '<div class="ab-h"><i style="background:'+color+'"></i>'+teamBadge(team,true)+' <b>'+esc(teamAbbr(team))+'</b> <span>'+(nn ? ((sport==='soccer'||sport==='epl') ? w+'-'+p+'-'+l+' (W-D-L)' : w+'-'+l+(p?'-'+p:''))+(WIN ? ', '+unit+' margin ' : (sport==='mlb' ? ' on the run line, ' : ' ATS, '))+fmt(sum)+' in '+nn+' (avg '+fmt(sum/nn)+')'+(nn < rows.length ? ' \u00b7 '+(rows.length-nn)+' with no line' : '') : (rows.length ? rows.length+' games, no line on any' : 'no graded games yet'))+(function(){ var k = rows.filter(function(r){ return otTag(sport, r); }).length; return k ? ' \u00b7 <b class="otk">'+k+' in '+(sport==='mlb' ? 'extra innings' : 'overtime')+'</b>' : ''; })()+'</span></div>';
       return head + '<svg class="abars" viewBox="0 0 '+W+' '+Hh+'" role="img" aria-label="'+esc(team)+(WIN ? ' win margins' : ' against the spread')+', last '+N+' games">'+out+'</svg>' + (hasMx ? mxLegend('Colored columns: points scored that game, from')+'<div class="lnhint">The outlined column is this game\u2019s likely split, with who is out taken into account. The word under each opponent is its type (guard, wing, big or balanced team) by who played that night'+(sport === 'nba' ? ', or for tonight who is expected to play' : '')+'. In [brackets] = not its usual style this season'+(tTyp != null && tTyp !== tUse ? ' (<b>'+esc(teamAbbr(opp))+' ['+MXS[tTyp]+']</b>, usually '+MXS[tUse]+')' : '')+(tTyp != null && tTyp !== 3 ? '; bold = the same type as '+esc(teamAbbr(opp))+(tTyp !== tUse ? ' tonight' : '') : '')+'.</div>' : '');
@@ -5048,7 +5051,7 @@ footer b{color:var(--ink);}
   }
   // ---- slate date picker: past slates (slates/<date>.json) shown view-only ----
   var LATEST = null, VIEW_PAST = false;
-  var SLATE_KEYS = ['slate','myPicks','myTotals','myCalls','myProps','myNotes','myScores','atsTrend','ouTrend','atsNext','pdCandles','h2h','back','news','research','newClaude','rosters','dvp','dvpNfl','dvpNcaab','dvpCfb','teamStr','succ','gaps'];
+  var SLATE_KEYS = ['slate','myPicks','myTotals','myCalls','myProps','myNotes','myScores','atsTrend','ouTrend','atsNext','atsNow','pdCandles','h2h','back','news','research','newClaude','rosters','dvp','dvpNfl','dvpNcaab','dvpCfb','teamStr','succ','gaps'];
   function slateDateLabel(d){ return new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric',timeZone:'UTC'}); }
   // The slate's date: the same calendar control as Live scores (2026-12-14, the user's ask). Any day can be
   // typed; a day without a slate shows the nearest earlier one (the first slate if it's before the season).
@@ -6470,13 +6473,64 @@ footer b{color:var(--ink);}
       var fresh = d.generatedAt !== before;
       DATA = d; VIEW_PAST = false; DAY = null; DAYWIDE = false; LIVE.date = null; LOG.day = null; applyStakes(); render(); reconcile(); Object.keys(GAMES).forEach(renderPickRow); renderSubmitBar();
       showRefreshNote((fresh ? 'Loaded newer data.' : 'You already have the latest published data.')
-        + ' To grade games that are already final and pull fresh scores, lines and injury news right now, <a href="'+refreshIssueUrl()+'" target="_blank" rel="noopener" id="runwf">run the workflows</a>'
-        + ' (GitHub opens: click <b>Submit new issue</b>; the sheet is rebuilt about 5\u201310 minutes later, then tap Refresh again).');
+        + ' For new scores, lines, injuries and picks right now, tap <b>Update all</b>.');
     }).catch(function(){
       showRefreshNote('Couldn\'t reload the data (offline?). Try again in a moment.');
     }).then(function(){ btn.disabled = false; btn.textContent = '\u21bb Refresh'; });
   }
   document.getElementById('refreshbtn').addEventListener('click', refreshData);
+
+  // ---- Update all: starts the scoring run through a "refresh" issue (a static page can't start a workflow itself),
+  // follows it on GitHub's public API (60 calls an hour without a login: two at most every 45 seconds, for 40 minutes) and loads the result.
+  var UPD = {t0: 0, timer: 0, busy: false, html: ''}, UPD_KEY = 'picksheet.update', UPD_MAX = 40*60000, UPD_EVERY = 45000;
+  function updSay(html, end){
+    if(html !== UPD.html){ UPD.html = html; document.getElementById('updatewrap').innerHTML = html ? '<div class="refreshnote" role="status">'+html+'</div>' : ''; }
+    if(end){ clearTimeout(UPD.timer); UPD.t0 = 0; try{ localStorage.removeItem(UPD_KEY); }catch(e){} }
+    document.getElementById('updatebtn').textContent = UPD.t0 ? 'Updating\u2026' : 'Update all';
+  }
+  function updRuns(wf){
+    return fetch('https://api.github.com/repos/'+DATA.repo+'/actions/workflows/'+wf+'/runs?per_page=10', {cache:'no-store'})
+      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(d){ return d.workflow_runs || []; });
+  }
+  function updCheck(){
+    clearTimeout(UPD.timer);
+    if(!UPD.t0 || UPD.busy || document.hidden || !DATA) return;   // coming back to the page checks again
+    if(Date.now() - UPD.t0 > UPD_MAX){ updSay('The update didn\'t finish in 40 minutes. Tap <b>Update all</b> to try again.', true); return; }
+    UPD.busy = true;
+    var link = ' <a href="'+refreshIssueUrl()+'" target="_blank" rel="noopener">Open GitHub again</a>';
+    updRuns('diamond-ledger.yml').then(function(R){
+      var run = R.filter(function(x){ return new Date(x.created_at) >= UPD.t0 - 5000; }).pop();   // the first one started since the tap
+      if(!run){ updSay('<b>Step 1 of 3:</b> on the GitHub page, tap the green button to submit the issue, then come back here. This page does the rest.'+link); return; }
+      if(run.status !== 'completed'){ updSay('<b>Step 2 of 3:</b> getting new scores, lines, injuries and picks. Usually about 6 minutes. You can keep using the page.'); return; }
+      if(run.conclusion !== 'success'){ updSay('The update stopped with a problem, so nothing changed here. Tap <b>Update all</b> to try again. <a href="'+esc(run.html_url)+'" target="_blank" rel="noopener">See what happened</a>', true); return; }
+      return updRuns('pages.yml').then(function(P){
+        var site = P.some(function(x){ return x.status === 'completed' && x.conclusion === 'success' && new Date(x.created_at) >= new Date(run.updated_at) - 5000; });
+        if(!site){ updSay('<b>Step 3 of 3:</b> the new data is in and the site is rebuilding. Usually 5 to 8 more minutes.'); return; }
+        return getSlate('data.json?t='+Date.now()).then(function(d){
+          if(new Date(d.generatedAt) < new Date(run.updated_at)) return;   // the old copy is still being served: look again
+          if(VIEW_PAST || DAY){ updSay('Everything is updated. Tap <b>Refresh</b> to see it.', true); return; }
+          BOOT.saved = false; var y = window.scrollY;
+          if(d.slate.date !== DATA.slate.date) firstShow(d);
+          else { DATA = d; applyStakes(); render(); reconcile(); Object.keys(GAMES).forEach(renderPickRow); renderSubmitBar(); window.scrollTo(0, y); }
+          updSay('Everything is updated, as of '+esc(slateAge())+'.', true);
+        });
+      });
+    }).catch(function(){ if(UPD.t0) updSay('Couldn\'t check on the update just now. Trying again in a minute.'); })
+      .then(function(){ UPD.busy = false; clearTimeout(UPD.timer); if(UPD.t0) UPD.timer = setTimeout(updCheck, UPD_EVERY); });
+  }
+  document.getElementById('updatebtn').addEventListener('click', function(){
+    if(!DATA){ loadSlate(); return; }
+    if(UPD.t0){ updCheck(); return; }   // one is already going: just look again
+    UPD.t0 = Date.now(); try{ localStorage.setItem(UPD_KEY, String(UPD.t0)); }catch(e){}
+    window.open(refreshIssueUrl(), '_blank', 'noopener');
+    updSay('<b>Step 1 of 3:</b> on the GitHub page, tap the green button to submit the issue, then come back here. This page does the rest. <a href="'+refreshIssueUrl()+'" target="_blank" rel="noopener">Open GitHub again</a>');
+    UPD.timer = setTimeout(updCheck, 20000);
+  });
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden && UPD.t0) setTimeout(updCheck, 1500); });
+  function updResume(){   // the page was closed or reloaded while one was going
+    if(UPD.t0) return; var t = 0; try{ t = +localStorage.getItem(UPD_KEY) || 0; }catch(e){}
+    if(t && Date.now() - t < UPD_MAX){ UPD.t0 = t; updSay('Checking on your update\u2026'); updCheck(); }
+  }
   document.addEventListener('change', function(e){ if(e.target && e.target.id === 'slatedate' && e.target.value) dayAll(e.target.value, 'slate', 'slatetop'); });
 
   var PAGE_VERSION = '__PAGE_VERSION__';
@@ -6497,6 +6551,7 @@ footer b{color:var(--ink);}
     return caches.match('data.json').then(function(r){ return r ? r.json() : null; }).catch(function(){ return null; });
   }
   function firstShow(d){
+    setTimeout(updResume, 0);
     DATA = d; applyStakes(); var lp = loadPending(); pending = lp.sides; pendingScores = lp.scores; pendingTotals = lp.totals; pendingAlt = lp.alts; pendingTotAlt = lp.totAlts; pendingProps = lp.props; pendingWhy = lp.why; pendingTotWhy = lp.totWhy; pendingUnits = lp.units; pendingTotUnits = lp.totUnits; pendingCalls = lp.calls; pendingNc = lp.nc; render(); if(!BOOT.saved) reconcile();   // an old copy must not clear unsent picks
      Object.keys(GAMES).forEach(renderPickRow); renderSubmitBar();
   }

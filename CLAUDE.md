@@ -445,7 +445,7 @@ how the site, rules or tasks work. An "above" or "below" that points to nothing 
   9-15, 17-19, 20-21) are one "family": several firing
   on a game don't make it "stacked" (`families()` in the rules files, `famCount`
   in `site/index.html`).
-- **Refresh button** (pick sheet's top bar): re-fetches `data.json` in place (pending picks kept) and offers a link that opens a `refresh` issue; `.github/workflows/refresh-intake.yml` (owner's issues only) starts `diamond-ledger.yml` and closes it, and `pages.yml` rebuilds when it finishes. It used to start `nba-gametime.yml` too; the two then collided pushing today's NBA slate and the scoring run failed (2026-11-12), so now both workflows' push steps retry a conflicted rebase with `-X theirs` (this run's lines win) and push only if the touched JSON still parses. Since 2026-11-14 the data JSON files merge field by field instead (`scripts/json_merge.py`, a git merge driver: `.gitattributes` `data/**/*.json merge=jsonmerge`, enabled by `git config merge.jsonmerge.driver ...` in the scoring, game-time, pick-intake and data-intake push steps): a field only one side changed keeps that change, a field both changed takes the run's value, games/entries are matched by identity, and each file keeps its layout. A line merge had let a scoring run's push undo a same-hour hand fix to two MLB slates (a whole game sits on one line); `-X theirs` now only applies to non-JSON files. Run the same `git config` in a local clone before rebasing data changes. A static page can't start a workflow without a token, hence the issue, as for picks and hand-entered data.
+- **Refresh button** (pick sheet's top bar): re-fetches `data.json` in place (pending picks kept). **Update all** (2026-12-30) beside it opens a `refresh` issue, then follows the scoring run and the Pages build on GitHub's public API and loads the new data itself (`updCheck`); `.github/workflows/refresh-intake.yml` (owner's issues only) starts `diamond-ledger.yml` and closes it, and `pages.yml` rebuilds when it finishes. It used to start `nba-gametime.yml` too; the two then collided pushing today's NBA slate and the scoring run failed (2026-11-12), so now both workflows' push steps retry a conflicted rebase with `-X theirs` (this run's lines win) and push only if the touched JSON still parses. Since 2026-11-14 the data JSON files merge field by field instead (`scripts/json_merge.py`, a git merge driver: `.gitattributes` `data/**/*.json merge=jsonmerge`, enabled by `git config merge.jsonmerge.driver ...` in the scoring, game-time, pick-intake and data-intake push steps): a field only one side changed keeps that change, a field both changed takes the run's value, games/entries are matched by identity, and each file keeps its layout. A line merge had let a scoring run's push undo a same-hour hand fix to two MLB slates (a whole game sits on one line); `-X theirs` now only applies to non-JSON files. Run the same `git config` in a local clone before rebasing data changes. A static page can't start a workflow without a token, hence the issue, as for picks and hand-entered data.
 - `.github/workflows/nba-gametime.yml` re-runs only `nba_stats_signals.py` and
   `nba_totals_signals.py` every 15 minutes, 4 PM-midnight ET, so injury-based
   rules (NBA Stats 18, NBA Totals 3) and totals lines are checked near
@@ -507,7 +507,8 @@ how the site, rules or tasks work. An "above" or "below" that points to nothing 
   Results" screenshot): the ATS trend is no longer a line -- `atsBars` draws
   one panel per team, a bar per game for how much it beat (green, up) or
   missed (red, down) the closing spread, oldest to newest, on a labelled scale,
-  then tonight's game as a gray dashed bar; under each bar the opponent (@ =
+  then tonight's game as a gray dashed bar (its opponent's record is colored
+  too since 2026-12-30: `atsNow`, `tonight_records` in build_site.py); under each bar the opponent (@ =
   away; phone puts @/vs on its own line) and its record going in, colored by
   it (`recShade`). Hovers give the spread and the quarters; `quarterTable`
   (bars=true) keeps the per-quarter averages. The totals trend is still the
@@ -1400,6 +1401,9 @@ how the site, rules or tasks work. An "above" or "below" that points to nothing 
   head/body. The service worker is network-first for this site's own files, so
   pages and data.json are always fresh online and the last copy opens offline;
   bump `CACHE` in sw.js only to clear old caches.
+  The first load never waits for good (2026-12-30, a stalled download on a weak
+  signal left "Loading today's slate" up): `loadSlate` gives each try 20 seconds,
+  shows the phone's saved copy after 4, and ends in a Try again button.
 - (Test results moved: docs/test_results.md, "NCAAB, NFL, CFB: totals models".)
 - **Storylines** (`scripts/nba_storylines.py`, each scoring and game-time run;
   `storylines` on each NBA game, repo-owned in `sync_ledger.py`): situations a

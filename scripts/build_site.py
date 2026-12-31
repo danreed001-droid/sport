@@ -377,6 +377,17 @@ _SCHED = {}
 NEXT_GAMES = 3
 
 
+def _schedule(sport):
+    """[(date, rows), ...] from data/raw/schedule/<sport>.json, read once."""
+    if sport not in _SCHED:
+        try:
+            with open(os.path.join(store.REPO_ROOT, "data", "raw", "schedule", f"{sport}.json"), encoding="utf-8") as f:
+                _SCHED[sport] = sorted((json.load(f).get("dates") or {}).items())
+        except (OSError, ValueError):
+            _SCHED[sport] = []
+    return _SCHED[sport]
+
+
 def next_games(slate_date, slate_sports):
     """{sport: {slate team: [[date, opponent, home (1/0), opponent's record], ...]}}:
     each slate team's next NEXT_GAMES games after the slate's date, from
@@ -388,13 +399,7 @@ def next_games(slate_date, slate_sports):
         today = (slate_sports.get(sport) or {}).get("games") or []
         if not today or not slate_date:
             continue
-        if sport not in _SCHED:
-            try:
-                with open(os.path.join(store.REPO_ROOT, "data", "raw", "schedule", f"{sport}.json"), encoding="utf-8") as f:
-                    _SCHED[sport] = sorted((json.load(f).get("dates") or {}).items())
-            except (OSError, ValueError):
-                _SCHED[sport] = []
-        later = [(d, rows) for d, rows in _SCHED[sport] if d > slate_date]
+        later = [(d, rows) for d, rows in _schedule(sport) if d > slate_date]
         res = {}
         full = {}
         for g in today:
@@ -415,6 +420,31 @@ def next_games(slate_date, slate_sports):
                     break
             if nxt:
                 res[t] = nxt
+        if res:
+            out[sport] = res
+    return out
+
+
+def tonight_records(slate_date, slate_sports):
+    """{sport: {slate team: its record going into its game on the slate's date}},
+    so the trend bars can color tonight's opponent like every past one. From the
+    same schedule files as next_games (soccer left off, as there)."""
+    out = {}
+    for sport in TREND_GAMES:
+        games = (slate_sports.get(sport) or {}).get("games") or []
+        if sport == "soccer" or not games or not slate_date:
+            continue
+        rows = dict(_schedule(sport)).get(slate_date) or []
+        res = {}
+        for g in games:
+            fa, fh = resolve_teams(sport, slate_date, g.get("away"), g.get("home"))
+            for row in rows:
+                if {row[0], row[1]} == {fa, fh}:   # a neutral-site game may list them the other way round
+                    recs = {row[0]: row[2], row[1]: row[3]}
+                    for name, full in ((g.get("away"), fa), (g.get("home"), fh)):
+                        if recs[full]:
+                            res[name] = recs[full]
+                    break
         if res:
             out[sport] = res
     return out
@@ -2959,6 +2989,7 @@ def slate_payload(all_docs, mypicks, slate_date, with_rosters=True):
         "atsTrend": ats_trends(all_docs, slate.get("date"), slate.get("sports") or {}),
         "ouTrend": ats_trends(all_docs, slate.get("date"), slate.get("sports") or {}, totals=True),
         "atsNext": next_games(slate.get("date"), slate.get("sports") or {}),
+        "atsNow": tonight_records(slate.get("date"), slate.get("sports") or {}),
         "pdCandles": pd_candles(slate.get("date"), slate.get("sports") or {}),
         "h2h": head_to_head(all_docs, slate.get("date"), slate.get("sports") or {}),
         "back": rematch_back(slate.get("date"), slate.get("sports") or {}),
@@ -3239,6 +3270,7 @@ def build():
         "atsTrend": cur["atsTrend"],
         "ouTrend": cur["ouTrend"],
         "atsNext": cur["atsNext"],
+        "atsNow": cur["atsNow"],
         "pdCandles": cur["pdCandles"],
         "h2h": cur["h2h"],
         "back": cur["back"],
