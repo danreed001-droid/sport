@@ -2,7 +2,7 @@
   "date": "2026-12-30",
   "weekday": "Wednesday",
   "sport": "nba",
-  "scored": false,
+  "scored": true,
   "autoSlate": true,
   "generatedAt": "2026-12-30T05:25:07Z",
   "games": [
@@ -358,12 +358,7 @@
       "gameTotalOverOdds": -110,
       "gameTotalUnderOdds": -110,
       "awayScore": 97.0,
-      "homeScore": 115.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "homeScore": 115.0
     },
     {
       "espnId": "401910221",
@@ -735,12 +730,7 @@
       "gameTotalOverOdds": -113,
       "gameTotalUnderOdds": -107,
       "awayScore": 100.0,
-      "homeScore": 113.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "homeScore": 113.0
     },
     {
       "espnId": "401910222",
@@ -948,12 +938,7 @@
       "gameTotalOverOdds": -115,
       "gameTotalUnderOdds": -105,
       "awayScore": 115.0,
-      "homeScore": 100.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "homeScore": 100.0
     },
     {
       "espnId": "401910223",
@@ -1307,12 +1292,7 @@
         "checked": "2026-12-31T01:49:03+00:00"
       },
       "awayScore": 117.0,
-      "homeScore": 123.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "homeScore": 123.0
     },
     {
       "espnId": "401910224",
@@ -1568,7 +1548,8 @@
           "pct": 53.9,
           "leans": "Utah Jazz",
           "leanPct": 53.9,
-          "against": false
+          "against": false,
+          "result": "hit"
         },
         {
           "weight": 0.5,
@@ -1582,9 +1563,12 @@
           "pct": 53.6,
           "leans": "Utah Jazz",
           "leanPct": 53.6,
-          "against": false
+          "against": false,
+          "result": "hit"
         }
-      ]
+      ],
+      "awayScore": 115.0,
+      "homeScore": 111.0
     },
     {
       "espnId": "401910225",
@@ -1916,9 +1900,15 @@
           "pct": 54.0,
           "leans": "Houston Rockets",
           "leanPct": 54.0,
-          "against": false
+          "against": false,
+          "result": "miss"
         }
-      ]
+      ],
+      "awayScore": 105.0,
+      "homeScore": 106.0,
+      "totalsCorrect": false,
+      "totalsReturn": -100.0
     }
-  ]
+  ],
+  "scoredAt": "2026-12-31T05:36:42.196600+00:00"
 }
