@@ -399,21 +399,23 @@
           "pct": 53.8,
           "leans": "Toronto Raptors",
           "leanPct": 53.8,
-          "against": false
+          "against": false,
+          "result": "hit"
         },
         {
           "weight": 1,
-          "live": "38-50",
+          "live": "39-50",
           "key": "lockdown",
           "name": "Lockdown at home",
           "team": "Toronto Raptors",
           "says": "back",
           "fact": "Toronto Raptors held New Orleans Pelicans to 95 and Orlando Magic to 94, 17.9 under the league's 112.4 a game, and is at home.",
-          "record": "829-721",
+          "record": "830-721",
           "pct": 53.5,
           "leans": "Toronto Raptors",
           "leanPct": 53.5,
-          "against": false
+          "against": false,
+          "result": "hit"
         },
         {
           "weight": 0.5,
@@ -427,7 +429,8 @@
           "pct": 49.3,
           "leans": "Toronto Raptors",
           "leanPct": 50.7,
-          "against": true
+          "against": true,
+          "result": "miss"
         }
       ],
       "injuries": {
@@ -730,7 +733,14 @@
       },
       "gameTotal": 218.5,
       "gameTotalOverOdds": -113,
-      "gameTotalUnderOdds": -107
+      "gameTotalUnderOdds": -107,
+      "awayScore": 100.0,
+      "homeScore": 113.0,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "espnId": "401910222",
@@ -766,7 +776,8 @@
           "pct": 53.0,
           "leans": "Chicago Bulls",
           "leanPct": 53.0,
-          "against": false
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -780,7 +791,8 @@
           "pct": 59.7,
           "leans": "Chicago Bulls",
           "leanPct": 59.7,
-          "against": false
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -794,7 +806,8 @@
           "pct": 57.8,
           "leans": "Chicago Bulls",
           "leanPct": 57.8,
-          "against": false
+          "against": false,
+          "result": "miss"
         }
       ],
       "injuries": {
@@ -933,7 +946,14 @@
       },
       "gameTotal": 225.5,
       "gameTotalOverOdds": -115,
-      "gameTotalUnderOdds": -105
+      "gameTotalUnderOdds": -105,
+      "awayScore": 115.0,
+      "homeScore": 100.0,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "espnId": "401910223",
