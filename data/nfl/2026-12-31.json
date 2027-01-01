@@ -2,7 +2,7 @@
   "date": "2026-12-31",
   "weekday": "Thursday",
   "sport": "nfl",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-31T13:21:33Z",
   "auditChanges": [
     "Ravens @ Bengals: Bengals' blended PD/g corrected from +0.16 to +0.34 (+5.27 this season, -4.59 last); no pick, tier or tally changes."
@@ -38,7 +38,7 @@
       "awayPDpg": -1,
       "awayQB": "Jacoby Brissett",
       "awayQBRating": 82.1,
-      "awayScore": null,
+      "awayScore": 30.0,
       "awaySpread": 8.5,
       "awaySpreadOdds": -110,
       "awayYPP": 5.5,
@@ -52,7 +52,7 @@
       "homePDpg": 0.34,
       "homeQB": "Joe Burrow",
       "homeQBRating": 108.8,
-      "homeScore": null,
+      "homeScore": 37.0,
       "homeSpread": -8.5,
       "homeSpreadOdds": -110,
       "homeYPP": 5.9,
@@ -131,7 +131,8 @@
           "says": "fade",
           "team": "Baltimore Ravens",
           "unit": "ATS",
-          "weight": 0.5
+          "weight": 0.5,
+          "result": "miss"
         },
         {
           "against": false,
@@ -146,7 +147,8 @@
           "says": "fade",
           "team": "Baltimore Ravens",
           "unit": "ATS",
-          "weight": 0.5
+          "weight": 0.5,
+          "result": "miss"
         }
       ],
       "thirdConfidence": "lean",
@@ -171,7 +173,16 @@
       ],
       "thirdReturn": null,
       "thirdSpreadReturn": null,
-      "time": "8:15 PM ET"
+      "time": "8:15 PM ET",
+      "altTrendCorrect": null,
+      "altTrendReturn": null,
+      "altTrendCover": null,
+      "altTrendSpreadReturn": null,
+      "altBlowoutCorrect": null,
+      "altBlowoutReturn": null,
+      "altBlowoutCover": true,
+      "altBlowoutSpreadReturn": 90.91
     }
-  ]
+  ],
+  "scoredAt": "2027-01-01T05:22:33.609024+00:00"
 }
