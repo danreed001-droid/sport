@@ -2310,3 +2310,15 @@ card strip next to the side pick and over/under, with the number now (`livePropN
 and halves / quarters come from the scoreboard; NBA and men's college player props and other team stats from that
 game's ESPN box score (`liveBox`, every 45 seconds, only for a game with a prop on it). Other sports' stats say
 "counted after the game". The record itself still comes from the scoring run.
+
+Live pace (2026-12-31, the user's ask: "on pace, under pace, over pace ... based on historical data ... a lot of points are scored in
+final 2 minutes", "all leagues and sports where we have this so football and basketball"): a second line under your
+over/unders and props on the live scores while the bet is undecided: "Over pace: heading for about 120 · about 85% to hit".
+NBA, men's college, NFL, CFB game totals, team points, halves and 1st quarter; NBA and men's college player points / rebounds /
+assists / threes and combos. `livePace` / `paceOdds` / `paceHtml` in site/index.html read DATA.pace = data/pace.json (made by
+scripts/pace/, see its README): points still to come = a x the line before the game (team: from total and spread; player: his season
+average, `avg` on the prop from `prop_avgs` in build_site.py, 3+ games) + b x the number so far + c x the margin, per moment of
+the game, with its spread; the chance counts scores one by one (football in 3s and 7s). "heading for" is the middle outcome;
+none in overtime, in the first 30 seconds, or for stats with no live number. Tested on games it did not see: NBA totals off
+by 7.7 points on average across the game against 12.2 for straight-line pace; chances within a few points of what happened.
+Last two minutes, overtime included: NBA 11.4 points a game (an even share is 9.5), men's college 11.8 (7.3).

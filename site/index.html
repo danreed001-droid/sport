@@ -156,6 +156,7 @@ h1,h2,h3{font-family:'Big Shoulders Display','Arial Narrow',system-ui,sans-serif
 .lvx{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--muted);}
 .lvnotes{display:flex;flex-direction:column;gap:3px;margin-top:4px;padding-top:5px;border-top:1px dashed var(--rule);}
 .lvpick{font-size:11.5px;line-height:1.35;} .lvpick b{color:var(--mine-ink);}
+.lvpace{display:block;color:var(--muted);} .lvpace.ok{color:var(--win);} .lvpace.bad{color:var(--loss);} .lvpacenote{color:var(--muted);font-size:11.5px;margin:10px 0 0;}
 .lvpick.ok{color:var(--win);} .lvpick.bad{color:var(--loss);} .lvpick.eq{color:var(--push);}
 .lvstrip{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;margin:-4px 0 12px;padding:7px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--surface-2);font-size:12.5px;}
 .lvstrip.on{border-color:color-mix(in srgb,var(--loss) 55%,var(--rule));}
@@ -5585,6 +5586,44 @@ footer b{color:var(--ink);}
     }
     return c.d;
   }
+  // ---- pace (2026-12-31, the user's ask: "on pace, under pace, over pace ... based on historical data", with the
+  // last two minutes in it). data/pace.json (scripts/pace/) holds, for points in the game so far, the average
+  // and spread of what is still to come: [seconds played, x expected before the game, x the number so far, x the
+  // margin, spread, spread^2]. The chance counts scores one by one (football in 3s, 7s ...), not a bell curve.
+  function livePace(sport, g, e, key, prior, now, margin){
+    var P = (DATA.pace||{})[sport], F = P && P.fit[key], S = e.status || {}, per = S.period || 0, np = sport === 'ncaab' ? 2 : 4;
+    if(!F || !num(prior) || !num(now) || !num(margin) || liveState(e) !== 'in' || per < 1 || per > np) return null;   // overtime: no pace
+    var clk = num(S.clock) ? S.clock : (function(m){ return m ? +m[1]*60 + +m[2] : NaN; })(/^(\d+):(\d+)/.exec(S.displayClock||''));
+    var t = P.secs/np*per - clk; if(isNaN(t) || t < 30 || P.secs - t < 5) return null;
+    var at = function(r){ var m = Math.max(0.02, r[1]*prior + r[2]*now + r[3]*margin); return [m, r[4]*m + r[5]*m*m]; }, i = 0;
+    while(i < F.length - 1 && F[i+1][0] <= t) i++;
+    var a = at(F[i]), n = F[i+1]; if(!n || t <= F[i][0]) return {m:a[0], v:a[1], jump:P.jump};
+    var b = at(n), w = (t - F[i][0])/(n[0] - F[i][0]);
+    return {m:a[0]*(1-w) + b[0]*w, v:a[1]*(1-w) + b[1]*w, jump:P.jump};
+  }
+  function livePropPace(sport, p, g, e, now, as, hs){
+    if(p.kind !== 'team') return livePace(sport, g, e, p.stat, p.avg, now, Math.abs(as - hs));
+    var k = {team_points:'team', team_h1:'team_h1', team_h2:'team_h2', team_q1:'team_q1'}[p.stat]; if(!k || !num(g.gameTotal) || !num(g.homeSpread)) return null;
+    var nm = p.team || p.player, home = nm === g.home; if(!home && nm !== g.away) return null;
+    return livePace(sport, g, e, k, (g.gameTotal + (home ? -1 : 1)*g.homeSpread)/2, now, home ? hs - as : as - hs);
+  }
+  // chances of each number still to come: how many scores (gamma-Poisson) times what each is worth (Panjer's recursion)
+  function paceOdds(x){
+    var J = x.jump || {1:1}, ks = Object.keys(J).map(Number), m1 = 0, m2 = 0; ks.forEach(function(k){ m1 += k*J[k]; m2 += k*k*J[k]; });
+    var m = x.m/m1, phi = Math.max((x.v - (m2 - m1*m1)*m)/(m1*m1)/m, 1.02), r = m/(phi-1), q = (phi-1)/phi, out = [Math.pow(phi, -r)], sum = out[0];
+    for(var k = 1; k < 400 && sum < 0.9995; k++){ var v = 0; ks.forEach(function(j){ if(j <= k) v += (q + (r-1)*q*j/k)*J[j]*out[k-j]; }); out.push(v); sum += v; }
+    return out;
+  }
+  function paceOf(x, side, line, now){
+    var o = paceOdds(x), c = 0, mid = null, win = 0, need = line - now;
+    o.forEach(function(v, k){ c += v; if(mid == null && c >= 0.5) mid = k; if(k < need) win += v; else if(k === need && side === 'over') win += v; });
+    return {end: now + (mid == null ? o.length : mid), ch: side === 'over' ? 1 - win : win};
+  }
+  function paceHtml(x, side, line, now){
+    if(!x) return ''; LIVE.paced = true;
+    var p = paceOf(x, side, line, now), d = Math.round((p.end - line)*10)/10, pc = Math.round(p.ch*20)*5;
+    return '<span class="lvpace '+(p.ch >= 0.6 ? 'ok' : p.ch <= 0.4 ? 'bad' : '')+'">'+(d > 0 ? 'Over pace' : d < 0 ? 'Under pace' : 'Right on pace')+': heading for about '+p.end+' \u00b7 '+(pc < 5 ? 'under 5' : pc > 95 ? 'over 95' : 'about '+pc)+'% to hit</span>';
+  }
   // your side pick, over/under and props on a slate game, against the score now (e: its ESPN event)
   function livePickNotes(sport, g, as, hs, state, T, e){
     T = T || liveToday(); var mp = (T.myPicks||{})[g.id], mt = (T.myTotals||{})[g.id], out = [];
@@ -5604,14 +5643,14 @@ footer b{color:var(--ink);}
     }
     if(mt && mt.side && num(mt.line)){
       var ou = go ? liveOU(mt.side, mt.line, as + hs, fin) : ['', ''];
-      out.push('<span class="lvpick '+ou[0]+'"><b>You</b> '+(mt.side === 'over' ? 'Over ' : 'Under ')+mt.line+(ou[1] ? ' · '+ou[1] : '')+'</span>');
+      out.push('<span class="lvpick '+ou[0]+'"><b>You</b> '+(mt.side === 'over' ? 'Over ' : 'Under ')+mt.line+(ou[1] ? ' · '+ou[1] : '')+(go && !fin && !ou[0] ? paceHtml(livePace(sport, g, e, 'tot', num(g.gameTotal) ? g.gameTotal : mt.line, as + hs, Math.abs(as - hs)), mt.side, mt.line, as + hs) : '')+'</span>');
     }
     livePropsOf(T, g, e).forEach(function(p){
       var v = go && e ? livePropNow(sport, p, e) : null, po = ['', ''];
       if(num(p.actual)) po = liveOU(p.side, p.line, p.actual, true);
       else if(p.result === 'void') po = ['eq', 'void, didn\'t play'];
       else if(v) po = v.t ? ['', v.t] : liveOU(p.side, p.line, v.n, fin || v.done);
-      out.push('<span class="lvpick '+po[0]+'"><b>You</b> '+esc(p.kind === 'team' ? teamAbbr(p.team || p.player) : p.player)+' '+(p.side === 'over' ? 'Over ' : 'Under ')+esc(String(p.line))+' '+esc(propStat(p.stat, p.sport || sport))+(po[1] ? ' · '+po[1] : '')+(num(p.units) && p.units !== 1 ? ' · '+p.units+'u' : '')+'</span>');
+      out.push('<span class="lvpick '+po[0]+'"><b>You</b> '+esc(p.kind === 'team' ? teamAbbr(p.team || p.player) : p.player)+' '+(p.side === 'over' ? 'Over ' : 'Under ')+esc(String(p.line))+' '+esc(propStat(p.stat, p.sport || sport))+(po[1] ? ' · '+po[1] : '')+(num(p.units) && p.units !== 1 ? ' · '+p.units+'u' : '')+(v && num(v.n) && !fin && !v.done && !po[0] ? paceHtml(livePropPace(sport, p, g, e, v.n, as, hs), p.side, p.line, v.n) : '')+'</span>');
     });
     return out.join('');
   }
@@ -6163,7 +6202,8 @@ footer b{color:var(--ink);}
       + '<button type="button" data-lscope="slate"'+(scope === 'slate' ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"')+(nSlate ? '' : ' disabled')+'>Our slate'+(nSlate ? ' ('+nSlate+')' : '')+'</button>'
       + '<button type="button" data-lscope="all"'+(scope === 'all' ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"')+'>All games ('+ev.length+')</button></span>'
       + '<button type="button" class="lvref" data-lref="1" title="Check ESPN again now">↻ Refresh</button>'+liveStamp()+'</div>';
-    return bar + tabs + ctl + (ev.length ? liveFilters(tab, list) : '') + '<div id="lvbody">'+liveBody(tab, list, hits)+'</div>';
+    return bar + tabs + ctl + (ev.length ? liveFilters(tab, list) : '') + '<div id="lvbody">'+liveBody(tab, list, hits)+'</div>'
+      + (LIVE.paced && DATA.pace && DATA.pace[tab] ? '<p class="lvpacenote">Pace comes from '+DATA.pace[tab].games.toLocaleString('en-US')+' past games at the same point, with the line before the game and the score so far. It counts late fouls and the last two minutes, so it isn\u2019t a straight line. No pace in overtime.</p>' : '');
   }
   function liveStamp(){
     if(LIVE.date){ var t = LIVE.dat[LIVE.date]; return t ? '<span class="lvstamp">ESPN · '+esc(LIVE.date)+' · read '+t.toLocaleTimeString('en-US', {hour:'numeric', minute:'2-digit'})+'</span>' : ''; }

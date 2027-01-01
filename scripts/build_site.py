@@ -1338,6 +1338,35 @@ def _box(sport):
     return _BOX[sport]
 
 
+PROP_COLS = {"points": [5], "rebounds": [6], "assists": [7], "threes": [8], "pra": [5, 6, 7], "pr": [5, 6], "pa": [5, 7], "ra": [6, 7]}
+
+
+def prop_avgs(props, day):
+    """Your basketball player props with the player's average in the stat going in (`avg`, 3+ games this season):
+    what the live pace on the page starts from (livePropPace in site/index.html)."""
+    out = {}
+    for key, p in props.items():
+        cols = PROP_COLS.get(p.get("stat")) if p.get("sport") in ("nba", "ncaab") and p.get("kind") != "team" else None
+        vals = []
+        if cols and day:
+            for b in _box(p["sport"]).values():
+                if (b.get("date") or "9") >= day:
+                    continue
+                for rows in (b.get("players") or {}).values():
+                    vals += [sum(r[c] or 0 for c in cols) for r in rows if str(r[0]) == str(p.get("playerId")) and r[4]]
+        out[key] = {**p, "avg": round(sum(vals) / len(vals), 1)} if len(vals) >= 3 else p
+    return out
+
+
+def pace_table():
+    """data/pace.json (scripts/pace/): how much scoring is still to come at each point of a game."""
+    try:
+        with open(os.path.join(store.REPO_ROOT, "data", "pace.json"), encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
 def _box_players(sport, b, team):
     """{athlete id: row} for one team in a saved box score, or None when the team isn't in it."""
     if not b:
@@ -2982,7 +3011,7 @@ def slate_payload(all_docs, mypicks, slate_date, with_rosters=True):
         "myPicks": committed,
         "myTotals": my_totals,
         "myCalls": my_calls,
-        "myProps": mypicks.get(slate_date, {}).get("props", {}),
+        "myProps": prop_avgs(mypicks.get(slate_date, {}).get("props", {}), slate_date),
         "myNotes": mypicks.get(slate_date, {}).get("notes") or {},
         "myScores": mypicks.get(slate_date, {}).get("scores", {}),
         "rosters": prop_rosters(slate) if with_rosters else {},
@@ -3251,6 +3280,7 @@ def build():
         "myCalls": cur["myCalls"],
         "callRows": sorted(call_rows, key=lambda r: r["d"]),
         "myProps": cur["myProps"],
+        "pace": pace_table(),
         "myNotes": cur["myNotes"],
         "noteRows": note_rows(all_docs, mypicks),
         "noteTags": [[k, label, list(sp) if sp else None, grp] for k, label, sp, grp in game_notes.TAGS],
