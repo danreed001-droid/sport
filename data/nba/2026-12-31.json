@@ -2375,7 +2375,8 @@
           "pct": 53.5,
           "leans": "Oklahoma City Thunder",
           "leanPct": 53.5,
-          "against": false
+          "against": false,
+          "result": "hit"
         },
         {
           "weight": 1,
@@ -2389,7 +2390,8 @@
           "pct": 53.3,
           "leans": "Miami Heat",
           "leanPct": 53.3,
-          "against": false
+          "against": false,
+          "result": "miss"
         }
       ],
       "injuries": {
@@ -2688,7 +2690,14 @@
       },
       "gameTotal": 224.5,
       "gameTotalOverOdds": -110,
-      "gameTotalUnderOdds": -110
+      "gameTotalUnderOdds": -110,
+      "awayScore": 109.0,
+      "homeScore": 114.0,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "espnId": "401910234",
