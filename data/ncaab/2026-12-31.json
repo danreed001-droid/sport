@@ -2,7 +2,7 @@
   "date": "2026-12-31",
   "weekday": "Thursday",
   "sport": "ncaab",
-  "scored": false,
+  "scored": true,
   "autoSlate": true,
   "generatedAt": "2026-12-31T05:36:38Z",
   "games": [
@@ -68,7 +68,8 @@
           "leans": "Butler Bulldogs",
           "leanPct": 52.1,
           "against": false,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         },
         {
           "weight": 0.5,
@@ -83,9 +84,13 @@
           "leans": "UConn Huskies",
           "leanPct": 52.7,
           "against": true,
-          "unit": "ATS"
+          "unit": "ATS",
+          "result": "miss"
         }
-      ]
+      ],
+      "awayScore": 72.0,
+      "homeScore": 60.0
     }
-  ]
+  ],
+  "scoredAt": "2027-01-01T02:36:43.876117+00:00"
 }
