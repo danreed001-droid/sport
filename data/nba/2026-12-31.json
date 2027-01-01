@@ -1998,8 +1998,8 @@
         "awaySpread": -11.5,
         "homeSpreadOdds": -114,
         "awaySpreadOdds": -106,
-        "homeMoneyline": 438,
-        "awayMoneyline": -589
+        "homeMoneyline": 451,
+        "awayMoneyline": -610
       },
       "totalsLine": 225.5,
       "storylines": [
@@ -2280,12 +2280,12 @@
         "homeSpread": 11.5,
         "awaySpreadOdds": -106,
         "homeSpreadOdds": -114,
-        "awayMoneyline": -589,
-        "homeMoneyline": 438,
+        "awayMoneyline": -610,
+        "homeMoneyline": 451,
         "total": 225.5,
         "overOdds": -114,
         "underOdds": -106,
-        "at": "2027-01-01T00:30:42+00:00"
+        "at": "2027-01-01T00:46:59+00:00"
       },
       "lineMove": {
         "spread": [
@@ -2299,19 +2299,19 @@
         "ml": {
           "home": [
             447.0,
-            438.0
+            451.0
           ],
           "away": [
             -610.0,
-            -589.0
+            -610.0
           ]
         },
         "public": {
-          "betsHome": 25,
-          "moneyHome": 38,
+          "betsHome": 24,
+          "moneyHome": 34,
           "rlm": null
         },
-        "checked": "2027-01-01T00:30:42+00:00"
+        "checked": "2027-01-01T00:46:59+00:00"
       },
       "gameTotal": 225.5,
       "gameTotalOverOdds": -114,
@@ -2334,8 +2334,8 @@
         "awaySpread": 2.5,
         "homeSpreadOdds": -106,
         "awaySpreadOdds": -114,
-        "homeMoneyline": -130,
-        "awayMoneyline": 110
+        "homeMoneyline": -135,
+        "awayMoneyline": 114
       },
       "totalsLine": 226.5,
       "storylines": [
@@ -2629,12 +2629,12 @@
         "homeSpread": -2.5,
         "awaySpreadOdds": -114,
         "homeSpreadOdds": -106,
-        "awayMoneyline": 110,
-        "homeMoneyline": -130,
+        "awayMoneyline": 114,
+        "homeMoneyline": -135,
         "total": 226.5,
-        "overOdds": -115,
-        "underOdds": -106,
-        "at": "2026-12-31T21:17:03+00:00"
+        "overOdds": -110,
+        "underOdds": -110,
+        "at": "2027-01-01T00:47:00+00:00"
       },
       "lineMove": {
         "spread": [
@@ -2648,23 +2648,23 @@
         "ml": {
           "home": [
             -126.0,
-            -130.0
+            -135.0
           ],
           "away": [
             106.0,
-            110.0
+            114.0
           ]
         },
         "public": {
           "betsHome": 58,
-          "moneyHome": 59,
+          "moneyHome": 56,
           "rlm": null
         },
-        "checked": "2026-12-31T23:34:04+00:00"
+        "checked": "2027-01-01T00:47:00+00:00"
       },
       "gameTotal": 226.5,
-      "gameTotalOverOdds": -115,
-      "gameTotalUnderOdds": -106
+      "gameTotalOverOdds": -110,
+      "gameTotalUnderOdds": -110
     },
     {
       "espnId": "401910234",
@@ -2681,10 +2681,10 @@
       "statsLine": {
         "homeSpread": 1.5,
         "awaySpread": -1.5,
-        "homeSpreadOdds": -111,
-        "awaySpreadOdds": -109,
-        "homeMoneyline": -101,
-        "awayMoneyline": -117
+        "homeSpreadOdds": -109,
+        "awaySpreadOdds": -110,
+        "homeMoneyline": 101,
+        "awayMoneyline": -119
       },
       "totalsLine": 214.5,
       "injuries": {
@@ -2696,13 +2696,14 @@
           "4838721": "day-to-day"
         },
         "home": {
+          "3907497": "day-to-day",
           "5041953": "out",
           "3155526": "out",
           "4701232": "out"
         }
       },
       "starterOut": {
-        "checked": "2027-01-01T00:04:27+00:00",
+        "checked": "2027-01-01T00:46:59+00:00",
         "line": {
           "open": 2.5,
           "now": 1.5
@@ -2865,20 +2866,98 @@
                 ]
               }
             ]
+          },
+          {
+            "player": "Dejounte Murray",
+            "pos": "SG",
+            "status": "Day-To-Day",
+            "out": false,
+            "lastGame": true,
+            "missed": 0,
+            "avg": [
+              11,
+              23.7,
+              11.3,
+              2.8,
+              3.1,
+              1.0
+            ],
+            "gainers": [
+              {
+                "player": "Luke Kennard",
+                "pos": "SG",
+                "with": [
+                  6,
+                  16.0,
+                  4.5,
+                  1.5,
+                  1.0,
+                  0.8
+                ],
+                "without": [
+                  21,
+                  17.2,
+                  7.3,
+                  1.7,
+                  1.5,
+                  1.6
+                ]
+              },
+              {
+                "player": "Pat Spencer",
+                "pos": "PG",
+                "with": [
+                  4,
+                  3.8,
+                  1.8,
+                  0.5,
+                  0.5,
+                  0.0
+                ],
+                "without": [
+                  5,
+                  4.0,
+                  1.0,
+                  1.0,
+                  0.8,
+                  0.2
+                ]
+              },
+              {
+                "player": "Collin Gillespie",
+                "pos": "PG",
+                "with": [
+                  6,
+                  26.2,
+                  13.0,
+                  2.0,
+                  4.3,
+                  3.2
+                ],
+                "without": [
+                  22,
+                  25.3,
+                  10.3,
+                  3.4,
+                  3.8,
+                  2.2
+                ]
+              }
+            ]
           }
         ]
       },
       "liveLine": {
         "awaySpread": -1.5,
         "homeSpread": 1.5,
-        "awaySpreadOdds": -109,
-        "homeSpreadOdds": -111,
-        "awayMoneyline": -117,
-        "homeMoneyline": -101,
+        "awaySpreadOdds": -110,
+        "homeSpreadOdds": -109,
+        "awayMoneyline": -119,
+        "homeMoneyline": 101,
         "total": 214.5,
         "overOdds": -112,
         "underOdds": -108,
-        "at": "2027-01-01T00:30:42+00:00"
+        "at": "2027-01-01T00:47:00+00:00"
       },
       "lineMove": {
         "spread": [
@@ -2892,19 +2971,19 @@
         "ml": {
           "home": [
             111.0,
-            -101.0
+            101.0
           ],
           "away": [
             -131.0,
-            -117.0
+            -119.0
           ]
         },
         "public": {
           "betsHome": 46,
-          "moneyHome": 61,
+          "moneyHome": 60,
           "rlm": null
         },
-        "checked": "2027-01-01T00:04:27+00:00"
+        "checked": "2027-01-01T00:47:00+00:00"
       },
       "gameTotal": 214.5,
       "gameTotalOverOdds": -112,
