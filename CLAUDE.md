@@ -1383,6 +1383,12 @@ how the site, rules or tasks work. An "above" or "below" that points to nothing 
   play-by-play on 50 of 50 team-games in 2025), saved once per game to data/raw/nfl_redzone.json
   ({event id: {"a": [TD, trips], "h": [...]}} or null; `save()` at the end of nfl_storylines.py).
   Backfilled 2026 (`--only=fg_win`): 20 games, 12-8 for the fade. Not in the lean-size backtest.
+  **Storyline "Held the ball, barely won"** (NFL, key `held_ball`, 2027-01-01, the user's ask: "a team
+  with a massive time of possession but wins narrowly"; check in `lib/nfl_held_ball.py`): fade a team
+  FAVORED now that had the ball 55%+ of its last game (overtime counted) and won by only 1-3. Backtest
+  64-40 (ESPN box scores and spreads 2012-2025 without 2020). Weight 1. Backfilled 2026
+  (`--only=held_ball`): 3-1 for the fade. Not in the lean-size backtest.
+  (Test results: docs/test_results.md, "NFL: held the ball, barely won".)
   (Test results moved: docs/test_results.md, "CFB: possession patterns".)
 - `site/index.html` builds its text inside single-quoted JavaScript strings:
   escape apostrophes (`\'`). `scripts/check_site_js.py` syntax-checks every

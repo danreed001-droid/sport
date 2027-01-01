@@ -255,6 +255,17 @@ Moved word for word from CLAUDE.md on 2026-12-24. Search this before running a n
   the market overrates. A shuffle of the 12-cell threshold grid gives a cell this strong 2% of the
   time (more cuts were tried around it).
 
+## NFL: held the ball, barely won
+
+  Test (2027-01-01, the user's ask: does a team with a massive time of possession that only wins narrowly flop
+  the next week -- home / away, good / bad team, points scored): ESPN box scores and the median sportsbook
+  spread, regular seasons 2012-2026, 7,314 team-games with a next game. Outright: no -- 35+ minutes (per 60) and won by
+  1-7 then won 141-112 (56%, the spread said 55%), 117-131-5 ATS; home next 60-72, away 57-59, .600+ teams 55-56,
+  .400- 13-19, scored 20 or less 38-29, 28+ 30-50, short week 10-22, underdog next 49-46. As a FAVORITE next: 33+
+  minutes and won by 1-7 122-159 ATS, by 1-3 43-76, by 8+ 275-275; 27-33 minutes and won by 1-7 271-233. Final cut
+  (55%+ share, won by 1-3, favored, no neutral sites, 2012-2025 without 2020): 64-40 for the fade, halves 31-19 /
+  33-21, 10 of 13 seasons; won by 4-7 72-70. Dozens of splits tried, so optimistic.
+
 ## CFB: possession patterns
 
   CFB possession test (2026-12-13, the user's ask: "test CFB possession trends with scenarios and

@@ -57,7 +57,7 @@ from zoneinfo import ZoneInfo
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from lib import storyline_live  # noqa: E402
-from lib import espn, manual, nfl_leaky_lead, nfl_lucky_fav, nfl_redzone_win, nfl_steady_control, store  # noqa: E402
+from lib import espn, manual, nfl_held_ball, nfl_leaky_lead, nfl_lucky_fav, nfl_redzone_win, nfl_steady_control, store  # noqa: E402
 from lib.dates import today_et_str  # noqa: E402
 from score_slate import _same_team  # noqa: E402
 
@@ -147,6 +147,12 @@ STORIES = {
     # 207-162 / 137-108; after a loss 357-357. Details in lib/nfl_redzone_win.py.
     "fg_win": ("Won on field goals", "fade", nfl_redzone_win.BACKTEST,
                "won its last game with 3+ red-zone trips and touchdowns on a third or fewer"),
+    # 2027-01-01, the user's ask ("a team with a massive time of possession but wins narrowly"):
+    # had the ball 55%+ of its last game, won by only 1-3, favored now -- fade it, 64-40
+    # (2012-2025 without 2020; ESPN has no spreads before 2012). Halves 31-19 / 33-21; won by
+    # 4-7 is 72-70. Details in lib/nfl_held_ball.py.
+    "held_ball": ("Held the ball, barely won", "fade", nfl_held_ball.BACKTEST,
+                  "favored after having the ball 55%+ of its last game but winning by only 1-3"),
 }
 
 CODE = {"Arizona Cardinals": "ARI", "Atlanta Falcons": "ATL", "Baltimore Ravens": "BAL", "Buffalo Bills": "BUF",
@@ -544,6 +550,9 @@ def storylines_for(session, games, date_str, g):
         fg = nfl_redzone_win.check(session, date_str, team)
         if fg:
             out.append(entry("fg_win", team, opp, fg["fact"]))
+        hb = nfl_held_ball.check(session, date_str, team, None if hs is None else (hs if team == home else -hs))
+        if hb:
+            out.append(entry("held_ball", team, opp, hb["fact"]))
     # A story that points at both teams in one game says nothing: drop it
     # (the backtest skipped those games).
     sides = {}
