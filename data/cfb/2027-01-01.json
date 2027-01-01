@@ -14,10 +14,10 @@
     {
       "altBlowoutCheck": "Notre Dame's last game (W 52-17 at Syracuse, 11/28) was a 35-point win, so the check applies. (1) Padded win -- YES (takeaway margin +3: 4 to 1). (2) Market bought in -- YES (favored -10.5). (3) Opponent takeaway/defense -- YES (Iowa #2 in points allowed). (4) Run-heavy win -- YES (33 rush attempts). (5) Turnover-prone -- NO (Carr 4 INTs on 342 attempts). 4 of 5 -- check fires: Iowa +6.",
       "altBlowoutCorrect": null,
-      "altBlowoutCover": null,
+      "altBlowoutCover": false,
       "altBlowoutFavors": "Iowa",
       "altBlowoutReturn": null,
-      "altBlowoutSpreadReturn": null,
+      "altBlowoutSpreadReturn": -100.0,
       "altCategoryTally": "Iowa 6 - Notre Dame 4 (incl. blowout-check swing)",
       "altConfidence": "pass",
       "altCorrect": null,
@@ -44,7 +44,7 @@
       "awayQB": "Hank Brown",
       "awayQBEff": 132.4,
       "awayRank": 11,
-      "awayScore": null,
+      "awayScore": 21.0,
       "awaySpread": 10.5,
       "awaySpreadOdds": -120,
       "awayYPP": 5.4,
@@ -59,7 +59,7 @@
       "homeQB": "CJ Carr",
       "homeQBEff": 164.1,
       "homeRank": 3,
-      "homeScore": null,
+      "homeScore": 34.0,
       "homeSpread": -10.5,
       "homeSpreadOdds": 100,
       "homeYPP": 6.7,
@@ -98,16 +98,25 @@
       },
       "offGap": 50.4,
       "pick": "Notre Dame",
-      "pickCover": null,
+      "pickCover": true,
       "pickReturn": null,
-      "pickSpreadReturn": null,
+      "pickSpreadReturn": 100.0,
       "statLines": [
         "#11 vs #3 \u00b7 Neutral site (Cotton Bowl)",
         "PD/g +15.6 vs +26.1 (2026 season)",
         "Yds/play 5.4 (rk71) vs 6.7 (rk4) \u00b7 50.4-pt gap",
         "QB eff 132.4 vs 164.1 (Brown vs Carr)"
       ],
-      "time": "12:00 PM ET"
+      "time": "12:00 PM ET",
+      "final": true,
+      "gradedFields": [
+        "altBlowoutCover",
+        "altBlowoutSpreadReturn",
+        "awayScore",
+        "homeScore",
+        "pickCover",
+        "pickSpreadReturn"
+      ]
     },
     {
       "altBlowoutCheck": "Georgia's last game (W 34-17 vs Texas, SEC Championship) was a 17-point win, so the check applies. (1) Padded win -- NO (led 24-10 at half; takeaway margin +1). (2) Market bought in -- YES (favored -17.5). (3) Opponent takeaway/defense -- NO (BYU 87th in takeaways, 20th in points allowed, 32nd in pass defense). (4) Run-heavy win -- YES (44 rush attempts). (5) Turnover-prone -- NO (Stockton 4 INTs on 294 attempts). 2 of 5 -- check does not fire.",
