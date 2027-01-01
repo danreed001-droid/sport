@@ -1442,7 +1442,8 @@
           "pct": 53.4,
           "leans": "Minnesota Timberwolves",
           "leanPct": 53.4,
-          "against": false
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -1456,7 +1457,8 @@
           "pct": 53.5,
           "leans": "Minnesota Timberwolves",
           "leanPct": 53.5,
-          "against": false
+          "against": false,
+          "result": "miss"
         }
       ],
       "injuries": {
@@ -1681,7 +1683,22 @@
       },
       "gameTotal": 229.5,
       "gameTotalOverOdds": -112,
-      "gameTotalUnderOdds": -107
+      "gameTotalUnderOdds": -107,
+      "awayScore": 123.0,
+      "homeScore": 114.0,
+      "statsCorrect": true,
+      "statsReturn": 71.43,
+      "statsCover": true,
+      "statsSpreadReturn": 90.09,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore",
+        "statsCorrect",
+        "statsCover",
+        "statsReturn",
+        "statsSpreadReturn"
+      ]
     },
     {
       "espnId": "401910231",
@@ -1975,16 +1992,16 @@
       "awaySpreadOdds": -106.0,
       "homeMoneyline": 493.0,
       "awayMoneyline": -680.0,
-      "statsSpread": 10.5,
+      "statsSpread": 11.5,
       "statsLine": {
-        "homeSpread": 10.5,
-        "awaySpread": -10.5,
+        "homeSpread": 11.5,
+        "awaySpread": -11.5,
         "homeSpreadOdds": -114,
         "awaySpreadOdds": -106,
-        "homeMoneyline": 398,
-        "awayMoneyline": -524
+        "homeMoneyline": 438,
+        "awayMoneyline": -589
       },
-      "totalsLine": 226.5,
+      "totalsLine": 225.5,
       "storylines": [
         {
           "weight": 1,
@@ -1993,7 +2010,7 @@
           "name": "Spotlight letdown",
           "team": "Los Angeles Lakers",
           "says": "fade",
-          "fact": "Los Angeles Lakers beat Houston Rockets 131-113 on national TV and is a -10.5 favorite tonight off national TV.",
+          "fact": "Los Angeles Lakers beat Houston Rockets 131-113 on national TV and is a -11.5 favorite tonight off national TV.",
           "record": "149-110",
           "pct": 57.5,
           "leans": "New Orleans Pelicans",
@@ -2007,17 +2024,17 @@
           "4702972": "day-to-day"
         },
         "home": {
-          "4277813": "day-to-day",
+          "4277813": "out",
+          "4278104": "out",
           "4395628": "out",
-          "4397136": "day-to-day",
-          "4278104": "day-to-day"
+          "4397136": "day-to-day"
         }
       },
       "starterOut": {
-        "checked": "2026-12-31T23:18:46+00:00",
+        "checked": "2027-01-01T00:30:40+00:00",
         "line": {
           "open": 12.5,
-          "now": 10.5
+          "now": 11.5
         },
         "away": [
           {
@@ -2181,8 +2198,8 @@
           {
             "player": "Michael Porter Jr.",
             "pos": "PF",
-            "status": "Day-To-Day",
-            "out": false,
+            "status": "Out",
+            "out": true,
             "lastGame": false,
             "missed": 1,
             "avg": [
@@ -2259,34 +2276,34 @@
         ]
       },
       "liveLine": {
-        "awaySpread": -10.5,
-        "homeSpread": 10.5,
+        "awaySpread": -11.5,
+        "homeSpread": 11.5,
         "awaySpreadOdds": -106,
         "homeSpreadOdds": -114,
-        "awayMoneyline": -524,
-        "homeMoneyline": 398,
-        "total": 226.5,
-        "overOdds": -108,
-        "underOdds": -112,
-        "at": "2027-01-01T00:04:27+00:00"
+        "awayMoneyline": -589,
+        "homeMoneyline": 438,
+        "total": 225.5,
+        "overOdds": -114,
+        "underOdds": -106,
+        "at": "2027-01-01T00:30:42+00:00"
       },
       "lineMove": {
         "spread": [
           12.5,
-          10.5
+          11.5
         ],
         "total": [
           227.5,
-          226.5
+          225.5
         ],
         "ml": {
           "home": [
             447.0,
-            398.0
+            438.0
           ],
           "away": [
             -610.0,
-            -524.0
+            -589.0
           ]
         },
         "public": {
@@ -2294,7 +2311,7 @@
           "moneyHome": 38,
           "rlm": null
         },
-        "checked": "2026-12-31T23:49:15+00:00"
+        "checked": "2027-01-01T00:30:42+00:00"
       },
       "gameTotal": 226.5,
       "gameTotalOverOdds": -108,
@@ -2664,8 +2681,8 @@
       "statsLine": {
         "homeSpread": 1.5,
         "awaySpread": -1.5,
-        "homeSpreadOdds": -113,
-        "awaySpreadOdds": -107,
+        "homeSpreadOdds": -111,
+        "awaySpreadOdds": -109,
         "homeMoneyline": -101,
         "awayMoneyline": -117
       },
@@ -2854,14 +2871,14 @@
       "liveLine": {
         "awaySpread": -1.5,
         "homeSpread": 1.5,
-        "awaySpreadOdds": -107,
-        "homeSpreadOdds": -113,
+        "awaySpreadOdds": -109,
+        "homeSpreadOdds": -111,
         "awayMoneyline": -117,
         "homeMoneyline": -101,
         "total": 214.5,
         "overOdds": -112,
         "underOdds": -108,
-        "at": "2027-01-01T00:20:04+00:00"
+        "at": "2027-01-01T00:30:42+00:00"
       },
       "lineMove": {
         "spread": [

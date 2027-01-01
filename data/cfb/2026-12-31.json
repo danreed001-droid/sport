@@ -2,7 +2,7 @@
   "date": "2026-12-31",
   "weekday": "Thursday",
   "sport": "cfb",
-  "scored": false,
+  "scored": true,
   "generatedAt": "2026-12-31T13:11:44Z",
   "auditChanges": [
     "SMU @ UCLA: PD/g corrected to 2026 season figures, so Scoring margin moves from SMU to UCLA; both teams are 0-3 in their last 3, so Form is neutral; tally 7-2 -> 7-1, strong UCLA unchanged.",
@@ -71,16 +71,7 @@
         "Yds/play 5.5 vs 5.4 \u00b7 off-gap 8.3pts (below 30 threshold)",
         "Florida missing leading rusher Jadan Baugh (opt-out); Nebraska thin at LB (Owen Chambliss declared for draft)"
       ],
-      "time": "12:00 PM ET",
-      "final": true,
-      "gradedFields": [
-        "altTrendCorrect",
-        "altTrendCover",
-        "altTrendReturn",
-        "altTrendSpreadReturn",
-        "awayScore",
-        "homeScore"
-      ]
+      "time": "12:00 PM ET"
     },
     {
       "altBlowoutCheck": "Neither team's most recent game was a win (SMU lost by 1 at Stanford, UCLA lost by 10 at Indiana) - blowout-win regression check does not apply to either team this cycle.",
@@ -182,20 +173,7 @@
         "Yds/play 6.48 vs 5.8 \u00b7 off-gap 11.3pts (below 30 threshold)",
         "SMU QB Kevin Jennings questionable (both ankles); backup Ty Hawkins could start"
       ],
-      "time": "2:00 PM ET",
-      "final": true,
-      "gradedFields": [
-        "altCorrect",
-        "altCover",
-        "altReturn",
-        "altSpreadReturn",
-        "altTrendCorrect",
-        "altTrendCover",
-        "altTrendReturn",
-        "altTrendSpreadReturn",
-        "awayScore",
-        "homeScore"
-      ]
+      "time": "2:00 PM ET"
     },
     {
       "altBlowoutCheck": "USC's last game was a 35-point win over UCLA. Sub-conditions: (1) padded win - met via +5 takeaway margin; (2) market bought in - fails, USC is a +3.5 underdog today; (3) opponent (Ole Miss) defensive ranks - fails, Ole Miss ranks #64 takeaways/#62 points allowed/#62 pass defense, none top-tier; (4) run-heavy win - met, 48 rush attempts; (5) turnover-prone history - not established. 2 of 5 conditions met, check does not fire. Ole Miss's last game was a 24-point win over Mississippi State. Sub-conditions: (1) padded win - met via trailing 10-6 at half before pulling away; (2) market bought in - met, Ole Miss favored -3.5 today; (3) opponent (USC) defensive ranks - fails, USC ranks #45 takeaways/#42 points allowed/#85 pass defense, none top-tier; (4) run-heavy win - not confirmed, estimated rush attempts below the 33+ threshold; (5) turnover-prone history - not established. 2 of 5 conditions met, check does not fire. Neither check fires; Mississippi State and UCLA are both full Power-conference opponents, not outmatched G5/FCS teams, so no discount adjustment applies.",
@@ -231,7 +209,7 @@
       "awayQB": "Trinidad Chambliss",
       "awayQBEff": 142.94,
       "awayRank": 24,
-      "awayScore": null,
+      "awayScore": 35.0,
       "awaySpread": -3.5,
       "awaySpreadOdds": -105,
       "awayYPP": 5.7,
@@ -243,7 +221,7 @@
       "homeQB": "Jayden Maiava",
       "homeQBEff": 151.54,
       "homeRank": 12,
-      "homeScore": null,
+      "homeScore": 24.0,
       "homeSpread": 3.5,
       "homeSpreadOdds": -115,
       "homeYPP": 6.1,
@@ -262,5 +240,6 @@
       ],
       "time": "3:45 PM ET"
     }
-  ]
+  ],
+  "scoredAt": "2027-01-01T00:29:55.984387+00:00"
 }
