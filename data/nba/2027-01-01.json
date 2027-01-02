@@ -2,7 +2,7 @@
   "date": "2027-01-01",
   "weekday": "Friday",
   "sport": "nba",
-  "scored": false,
+  "scored": true,
   "autoSlate": true,
   "generatedAt": "2027-01-01T05:22:28Z",
   "games": [
@@ -386,12 +386,7 @@
       "gameTotalOverOdds": -110,
       "gameTotalUnderOdds": -110,
       "awayScore": 120.0,
-      "homeScore": 101.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "homeScore": 101.0
     },
     {
       "espnId": "401910236",
@@ -768,16 +763,7 @@
       "statsCorrect": true,
       "statsReturn": 38.61,
       "statsCover": true,
-      "statsSpreadReturn": 89.29,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "statsCorrect",
-        "statsCover",
-        "statsReturn",
-        "statsSpreadReturn"
-      ]
+      "statsSpreadReturn": 89.29
     },
     {
       "espnId": "401910237",
@@ -1146,18 +1132,7 @@
       "statsCover": true,
       "statsSpreadReturn": 91.74,
       "totalsCorrect": true,
-      "totalsReturn": 90.91,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "statsCorrect",
-        "statsCover",
-        "statsReturn",
-        "statsSpreadReturn",
-        "totalsCorrect",
-        "totalsReturn"
-      ]
+      "totalsReturn": 90.91
     },
     {
       "espnId": "401910238",
@@ -1688,14 +1663,7 @@
       "statsCorrect": null,
       "statsReturn": null,
       "statsCover": true,
-      "statsSpreadReturn": 90.91,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore",
-        "statsCover",
-        "statsSpreadReturn"
-      ]
+      "statsSpreadReturn": 90.91
     },
     {
       "espnId": "401910239",
@@ -2106,12 +2074,7 @@
       "gameTotalOverOdds": -110,
       "gameTotalUnderOdds": -110,
       "awayScore": 114.0,
-      "homeScore": 104.0,
-      "final": true,
-      "gradedFields": [
-        "awayScore",
-        "homeScore"
-      ]
+      "homeScore": 104.0
     },
     {
       "espnId": "401910240",
@@ -2147,7 +2110,8 @@
           "pct": 52.5,
           "leans": "Utah Jazz",
           "leanPct": 52.5,
-          "against": false
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -2161,7 +2125,8 @@
           "pct": 58.6,
           "leans": "Utah Jazz",
           "leanPct": 58.6,
-          "against": false
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -2175,7 +2140,8 @@
           "pct": 46.0,
           "leans": "Boston Celtics",
           "leanPct": 54.0,
-          "against": true
+          "against": true,
+          "result": "miss"
         }
       ],
       "injuries": {
@@ -2456,7 +2422,10 @@
       },
       "gameTotal": 224.5,
       "gameTotalOverOdds": -113,
-      "gameTotalUnderOdds": -107
+      "gameTotalUnderOdds": -107,
+      "awayScore": 121.0,
+      "homeScore": 107.0
     }
-  ]
+  ],
+  "scoredAt": "2027-01-02T05:25:51.140210+00:00"
 }

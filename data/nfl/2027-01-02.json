@@ -1,0 +1,352 @@
+{
+  "date": "2027-01-02",
+  "weekday": "Saturday",
+  "sport": "nfl",
+  "scored": false,
+  "autoSlate": true,
+  "generatedAt": "2027-01-02T05:25:21Z",
+  "games": [
+    {
+      "espnId": "401873160",
+      "away": "Washington Commanders",
+      "home": "Jacksonville Jaguars",
+      "time": "4:30 PM ET",
+      "homeSpread": -6.5,
+      "awaySpread": 6.5,
+      "homeSpreadOdds": -110.0,
+      "awaySpreadOdds": -109.0,
+      "homeMoneyline": -311.0,
+      "awayMoneyline": 252.0,
+      "nflStatsFavors": "Jacksonville Jaguars",
+      "nflStatsRules": [
+        {
+          "rule": 2,
+          "name": "Fade a team that won its last game as a 7+ point underdog, 8 or fewer days ago (on trial)",
+          "backtest": "54.4% ATS, 93-78 (2010-2025 without 2020, upset 8 or fewer days ago); 2010-16 41-42, 2017-25 52-36 -- failed the seasons before it was found in the 2026-12-06 audit (on trial)",
+          "detail": "Fading Washington Commanders: won last game (2026-12-26, vs. Minnesota Vikings) as a 7-point underdog (7+) -- teams coming off an upset that big, 8 or fewer days earlier, were faded 54.4% of the time ATS in their next game, 2010-2025 without 2020 (93-78; on trial)."
+        },
+        {
+          "rule": 10,
+          "name": "Bet on the ATS record catching up: back a winning team covering under 40%, fade a losing team covering 60%+ (on trial)",
+          "backtest": "57.5% ATS, 154-114 (2010-2025 without 2020: back side 63-48, fade side 91-66 with 7+ games with a line); 2010-16 60-51 -- failed the seasons before it was found in the 2026-12-06 audit (on trial)",
+          "detail": "Fading Washington Commanders: 7-8 straight up but 9-6 against the spread (60%) -- a losing team that keeps covering was faded 58.0% of the time ATS in its next game, 2010-2025 without 2020 (91-66, 7+ games with a line; on trial)."
+        }
+      ],
+      "nflStatsCheck": "Rule 2: Fading Washington Commanders: won last game (2026-12-26, vs. Minnesota Vikings) as a 7-point underdog (7+) -- teams coming off an upset that big, 8 or fewer days earlier, were faded 54.4% of the time ATS in their next game, 2010-2025 without 2020 (93-78; on trial). Rule 10: Fading Washington Commanders: 7-8 straight up but 9-6 against the spread (60%) -- a losing team that keeps covering was faded 58.0% of the time ATS in its next game, 2010-2025 without 2020 (91-66, 7+ games with a line; on trial).",
+      "injuries": {
+        "away": {
+          "2976212": "questionable",
+          "4567156": "out",
+          "4360378": "out",
+          "4363097": "out",
+          "2576736": "questionable"
+        },
+        "home": {
+          "4685415": "questionable",
+          "5121433": "injured reserve",
+          "4431463": "out",
+          "3919512": "questionable",
+          "4240610": "questionable"
+        }
+      },
+      "starterOut": {
+        "checked": "2027-01-02T05:26:11+00:00",
+        "line": {
+          "open": -3.5,
+          "now": -6.5
+        },
+        "away": [
+          {
+            "player": "Stefon Diggs",
+            "pos": "WR",
+            "status": "Questionable",
+            "out": false,
+            "lastGame": true,
+            "missed": 0,
+            "avg": [
+              14,
+              6.4,
+              4.3,
+              46.9,
+              0.4
+            ],
+            "gainers": [
+              {
+                "player": "Dyami Brown",
+                "pos": "WR",
+                "with": [
+                  6,
+                  2.8,
+                  1.5,
+                  21.2,
+                  0.0
+                ],
+                "without": [
+                  1,
+                  2.0,
+                  1.0,
+                  2.0,
+                  0.0
+                ]
+              },
+              {
+                "player": "Terry McLaurin",
+                "pos": "WR",
+                "with": [
+                  4,
+                  5.8,
+                  2.8,
+                  42.0,
+                  0.2
+                ],
+                "without": [
+                  1,
+                  4.0,
+                  4.0,
+                  62.0,
+                  0.0
+                ]
+              },
+              {
+                "player": "Antonio Williams",
+                "pos": "WR",
+                "with": [
+                  12,
+                  5.3,
+                  3.9,
+                  49.8,
+                  0.3
+                ],
+                "without": [
+                  1,
+                  3.0,
+                  3.0,
+                  31.0,
+                  0.0
+                ]
+              }
+            ]
+          }
+        ],
+        "home": []
+      },
+      "liveLine": {
+        "awaySpread": 6.5,
+        "homeSpread": -6.5,
+        "awaySpreadOdds": -109,
+        "homeSpreadOdds": -110,
+        "awayMoneyline": 252,
+        "homeMoneyline": -311,
+        "total": 43.5,
+        "overOdds": -107,
+        "underOdds": -112,
+        "at": "2027-01-02T05:26:13+00:00"
+      },
+      "lineMove": {
+        "spread": [
+          -3.5,
+          -6.5
+        ],
+        "total": [
+          48.5,
+          43.5
+        ],
+        "ml": {
+          "home": [
+            -192.0,
+            -311.0
+          ],
+          "away": [
+            160.0,
+            252.0
+          ]
+        },
+        "checked": "2027-01-02T05:26:13+00:00"
+      }
+    },
+    {
+      "espnId": "401873158",
+      "away": "Kansas City Chiefs",
+      "home": "Los Angeles Chargers",
+      "time": "8:00 PM ET",
+      "homeSpread": 7.0,
+      "awaySpread": -7.0,
+      "homeSpreadOdds": -107.0,
+      "awaySpreadOdds": -112.0,
+      "homeMoneyline": 299.0,
+      "awayMoneyline": -375.0,
+      "nflStatsFavors": "Los Angeles Chargers",
+      "nflStatsRules": [
+        {
+          "rule": 1,
+          "name": "Back a home underdog of 7+ points (fade a road favorite of 7+) (on trial)",
+          "backtest": "55.4% ATS, 148-119 (2010-2025 without 2020); 2010-19 79-78, 2021-25 69-41 -- failed the seasons before it was found in the 2026-12-06 audit (on trial)",
+          "detail": "Backing Los Angeles Chargers: a 7-point home underdog (7+) -- home dogs this big covered 62.7% ATS in 2021-2025 but only 79-78 in 2010-2019 (on trial)."
+        }
+      ],
+      "nflStatsCheck": "Rule 1: Backing Los Angeles Chargers: a 7-point home underdog (7+) -- home dogs this big covered 62.7% ATS in 2021-2025 but only 79-78 in 2010-2019 (on trial).",
+      "storylines": [
+        {
+          "weight": 1,
+          "live": "4-1",
+          "key": "spoiler",
+          "name": "Playing spoiler at home",
+          "team": "Los Angeles Chargers",
+          "says": "back",
+          "fact": "Week 17: Los Angeles Chargers (3-12) hosts Kansas City Chiefs (10-5).",
+          "record": "40-46",
+          "pct": 46.5,
+          "leans": "Kansas City Chiefs",
+          "leanPct": 53.5,
+          "against": true,
+          "unit": "ATS"
+        },
+        {
+          "weight": 0.5,
+          "live": "16-12",
+          "key": "flag_help",
+          "name": "Help from the flags",
+          "team": "Kansas City Chiefs",
+          "says": "fade",
+          "fact": "Kansas City Chiefs beat San Francisco 49ers 20-9 last game while San Francisco 49ers was penalized 11 times for 91 yards (to 2 for 15).",
+          "record": "152-126",
+          "pct": 54.7,
+          "leans": "Los Angeles Chargers",
+          "leanPct": 54.7,
+          "against": false,
+          "unit": "ATS"
+        }
+      ],
+      "injuries": {
+        "away": {
+          "4591008": "injured reserve",
+          "4431561": "out",
+          "3055899": "out",
+          "4683062": "out",
+          "4710706": "out"
+        },
+        "home": {
+          "5084965": "out",
+          "4241597": "out",
+          "4686612": "questionable",
+          "3917668": "injured reserve",
+          "4685553": "injured reserve"
+        }
+      },
+      "starterOut": {
+        "checked": "2027-01-02T05:26:12+00:00",
+        "line": {
+          "open": -1.5,
+          "now": 7.0
+        },
+        "away": [],
+        "home": [
+          {
+            "player": "Tre' Harris",
+            "pos": "WR",
+            "status": "Questionable",
+            "out": false,
+            "lastGame": false,
+            "missed": 3,
+            "avg": [
+              11,
+              4.8,
+              3.3,
+              40.2,
+              0.0
+            ],
+            "gainers": [
+              {
+                "player": "Quentin Johnston",
+                "pos": "WR",
+                "with": [
+                  10,
+                  3.7,
+                  1.7,
+                  25.9,
+                  0.1
+                ],
+                "without": [
+                  4,
+                  6.8,
+                  4.5,
+                  72.2,
+                  0.5
+                ]
+              },
+              {
+                "player": "Theo Wease Jr.",
+                "pos": "WR",
+                "with": [
+                  2,
+                  1.0,
+                  0.5,
+                  8.0,
+                  0.0
+                ],
+                "without": [
+                  1,
+                  3.0,
+                  2.0,
+                  21.0,
+                  0.0
+                ]
+              },
+              {
+                "player": "Derius Davis",
+                "pos": "WR",
+                "with": [
+                  5,
+                  1.0,
+                  0.4,
+                  4.2,
+                  0.2
+                ],
+                "without": [
+                  4,
+                  2.0,
+                  1.2,
+                  14.5,
+                  0.2
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "liveLine": {
+        "awaySpread": -7,
+        "homeSpread": 7,
+        "awaySpreadOdds": -112,
+        "homeSpreadOdds": -107,
+        "awayMoneyline": -375,
+        "homeMoneyline": 299,
+        "total": 43.5,
+        "overOdds": -122,
+        "underOdds": 102,
+        "at": "2027-01-02T05:26:13+00:00"
+      },
+      "lineMove": {
+        "spread": [
+          -1.5,
+          7.0
+        ],
+        "total": [
+          45.5,
+          43.5
+        ],
+        "ml": {
+          "home": [
+            -125.0,
+            299.0
+          ],
+          "away": [
+            105.0,
+            -375.0
+          ]
+        },
+        "checked": "2027-01-02T05:26:13+00:00"
+      }
+    }
+  ]
+}
