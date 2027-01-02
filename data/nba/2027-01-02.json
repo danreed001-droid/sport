@@ -259,7 +259,10 @@
           "rlm": null
         },
         "checked": "2027-01-02T05:26:12+00:00"
-      }
+      },
+      "gameTotal": 217.5,
+      "gameTotalOverOdds": -107,
+      "gameTotalUnderOdds": -113
     },
     {
       "espnId": "401910242",
@@ -533,7 +536,10 @@
           "rlm": null
         },
         "checked": "2027-01-02T05:26:12+00:00"
-      }
+      },
+      "gameTotal": 225.5,
+      "gameTotalOverOdds": -113,
+      "gameTotalUnderOdds": -107
     },
     {
       "espnId": "401910243",
@@ -790,7 +796,10 @@
           "rlm": null
         },
         "checked": "2027-01-02T05:26:12+00:00"
-      }
+      },
+      "gameTotal": 226.5,
+      "gameTotalOverOdds": -110,
+      "gameTotalUnderOdds": -110
     },
     {
       "espnId": "401910244",
@@ -1163,7 +1172,10 @@
           "rlm": null
         },
         "checked": "2027-01-02T05:26:12+00:00"
-      }
+      },
+      "gameTotal": 230.5,
+      "gameTotalOverOdds": -113,
+      "gameTotalUnderOdds": -107
     },
     {
       "espnId": "401910245",
@@ -1655,7 +1667,10 @@
           ]
         },
         "checked": "2027-01-02T05:26:12+00:00"
-      }
+      },
+      "gameTotal": 225.5,
+      "gameTotalOverOdds": -110,
+      "gameTotalUnderOdds": -110
     },
     {
       "espnId": "401910246",
@@ -1971,7 +1986,10 @@
           "rlm": null
         },
         "checked": "2027-01-02T05:26:12+00:00"
-      }
+      },
+      "gameTotal": 233.5,
+      "gameTotalOverOdds": -105,
+      "gameTotalUnderOdds": -115
     },
     {
       "espnId": "401910247",
@@ -1997,23 +2015,23 @@
       "storylines": [
         {
           "weight": 0.5,
-          "live": "15-13",
+          "live": "15-14",
           "key": "fat_happy",
           "name": "Fat and happy",
           "team": "Oklahoma City Thunder",
           "says": "fade",
           "fact": "Oklahoma City Thunder has won 5 straight and is a -11.5 favorite.",
-          "record": "166-150",
-          "pct": 52.5,
+          "record": "166-151",
+          "pct": 52.4,
           "leans": "Utah Jazz",
-          "leanPct": 52.5,
+          "leanPct": 52.4,
           "against": false
         }
       ],
       "injuries": {
         "away": {
+          "4873138": "day-to-day",
           "4432811": "out",
-          "4873138": "out",
           "4397077": "out",
           "3102530": "out",
           "4590360": "day-to-day"
@@ -2027,90 +2045,12 @@
         }
       },
       "starterOut": {
-        "checked": "2027-01-02T05:26:11+00:00",
+        "checked": "2027-01-02T05:29:42+00:00",
         "line": {
           "open": -11.5,
           "now": -11.5
         },
         "away": [
-          {
-            "player": "Ace Bailey",
-            "pos": "SG",
-            "status": "Out",
-            "out": true,
-            "lastGame": false,
-            "missed": 1,
-            "avg": [
-              34,
-              30.8,
-              14.8,
-              5.4,
-              1.9,
-              1.8
-            ],
-            "gainers": [
-              {
-                "player": "Svi Mykhailiuk",
-                "pos": "SG",
-                "with": [
-                  29,
-                  20.8,
-                  7.4,
-                  2.2,
-                  1.7,
-                  1.8
-                ],
-                "without": [
-                  1,
-                  29.0,
-                  14.0,
-                  4.0,
-                  4.0,
-                  4.0
-                ]
-              },
-              {
-                "player": "Cam Thomas",
-                "pos": "PG",
-                "with": [
-                  13,
-                  16.3,
-                  10.7,
-                  1.9,
-                  2.7,
-                  1.2
-                ],
-                "without": [
-                  1,
-                  23.0,
-                  17.0,
-                  5.0,
-                  3.0,
-                  1.0
-                ]
-              },
-              {
-                "player": "Brice Sensabaugh",
-                "pos": "SF",
-                "with": [
-                  34,
-                  20.7,
-                  11.7,
-                  3.7,
-                  1.6,
-                  2.0
-                ],
-                "without": [
-                  1,
-                  27.0,
-                  9.0,
-                  6.0,
-                  3.0,
-                  1.0
-                ]
-              }
-            ]
-          },
           {
             "player": "Jusuf Nurkic",
             "pos": "C",
@@ -2185,6 +2125,84 @@
                   6.3,
                   2.0,
                   3.8
+                ]
+              }
+            ]
+          },
+          {
+            "player": "Ace Bailey",
+            "pos": "SG",
+            "status": "Day-To-Day",
+            "out": false,
+            "lastGame": false,
+            "missed": 1,
+            "avg": [
+              34,
+              30.8,
+              14.8,
+              5.4,
+              1.9,
+              1.8
+            ],
+            "gainers": [
+              {
+                "player": "Svi Mykhailiuk",
+                "pos": "SG",
+                "with": [
+                  29,
+                  20.8,
+                  7.4,
+                  2.2,
+                  1.7,
+                  1.8
+                ],
+                "without": [
+                  1,
+                  29.0,
+                  14.0,
+                  4.0,
+                  4.0,
+                  4.0
+                ]
+              },
+              {
+                "player": "Cam Thomas",
+                "pos": "PG",
+                "with": [
+                  13,
+                  16.3,
+                  10.7,
+                  1.9,
+                  2.7,
+                  1.2
+                ],
+                "without": [
+                  1,
+                  23.0,
+                  17.0,
+                  5.0,
+                  3.0,
+                  1.0
+                ]
+              },
+              {
+                "player": "Brice Sensabaugh",
+                "pos": "SF",
+                "with": [
+                  34,
+                  20.7,
+                  11.7,
+                  3.7,
+                  1.6,
+                  2.0
+                ],
+                "without": [
+                  1,
+                  27.0,
+                  9.0,
+                  6.0,
+                  3.0,
+                  1.0
                 ]
               }
             ]
@@ -2459,7 +2477,20 @@
           ]
         },
         "checked": "2027-01-02T05:26:12+00:00"
-      }
+      },
+      "gameTotal": 231.5,
+      "gameTotalOverOdds": -110,
+      "gameTotalUnderOdds": -110,
+      "statsFavors": "Oklahoma City Thunder",
+      "statsRules": [
+        {
+          "rule": 53,
+          "name": "Back a home favorite of 10+ vs. a team at .300 or worse on the second night of a back-to-back (on trial)",
+          "backtest": "66.7% ATS, 76-38 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 23-14; 2024-now 31-10",
+          "detail": "Fading Utah Jazz: 9-26 on the season, a +11.5 underdog on the road on the second night of a back-to-back (played vs Boston Celtics last night) -- 66.7% ATS, 76-38 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 23-14; 2024-now 31-10."
+        }
+      ],
+      "statsCheck": "Rule 53: Fading Utah Jazz: 9-26 on the season, a +11.5 underdog on the road on the second night of a back-to-back (played vs Boston Celtics last night) -- 66.7% ATS, 76-38 (2018-19 and 2021-22 to now); unseen 2018-19 + 2021-22: 23-14; 2024-now 31-10."
     },
     {
       "espnId": "401910248",
@@ -2792,7 +2823,10 @@
           "rlm": null
         },
         "checked": "2027-01-02T05:26:12+00:00"
-      }
+      },
+      "gameTotal": 226.5,
+      "gameTotalOverOdds": -106,
+      "gameTotalUnderOdds": -114
     },
     {
       "espnId": "401910249",
@@ -3048,7 +3082,10 @@
           "rlm": null
         },
         "checked": "2027-01-02T05:26:12+00:00"
-      }
+      },
+      "gameTotal": 225.5,
+      "gameTotalOverOdds": -108,
+      "gameTotalUnderOdds": -112
     },
     {
       "espnId": "401910250",
@@ -3062,15 +3099,9 @@
           "name": "Back a team that won its last two by 10+ vs. an opponent whose last game went over its total by 20+ (on trial)",
           "backtest": "61.7% ATS, 108-67 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 42-18; 2024-now 42-28",
           "detail": "Backing Boston Celtics: won its last two by 10+, and Portland Trail Blazers's last game (132-118 vs Brooklyn Nets) went over its total of 223.5 by 26.5 -- 61.7% ATS, 108-67 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 42-18; 2024-now 42-28."
-        },
-        {
-          "rule": 62,
-          "name": "Back a team that covered its last 3+ games vs. an opponent whose top scorer scored 10+ over his average last game, with at least a day off (on trial)",
-          "backtest": "63.9% ATS, 69-39 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 32-12; 2024-now 19-14",
-          "detail": "Backing Boston Celtics: covered its last 3 games, and Portland Trail Blazers's top scorer Deni Avdija scored 34 last game (22.9 a game this season) -- 63.9% ATS, 69-39 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 32-12; 2024-now 19-14."
         }
       ],
-      "statsCheck": "Rule 60: Backing Boston Celtics: won its last two by 10+, and Portland Trail Blazers's last game (132-118 vs Brooklyn Nets) went over its total of 223.5 by 26.5 -- 61.7% ATS, 108-67 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 42-18; 2024-now 42-28. Rule 62: Backing Boston Celtics: covered its last 3 games, and Portland Trail Blazers's top scorer Deni Avdija scored 34 last game (22.9 a game this season) -- 63.9% ATS, 69-39 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 32-12; 2024-now 19-14.",
+      "statsCheck": "Rule 60: Backing Boston Celtics: won its last two by 10+, and Portland Trail Blazers's last game (132-118 vs Brooklyn Nets) went over its total of 223.5 by 26.5 -- 61.7% ATS, 108-67 (2018-19 and 2021-22 to 2025-26, 2026-12-06 audit replay); unseen 2018-19 + 2021-22: 42-18; 2024-now 42-28.",
       "storylines": [
         {
           "weight": 1,
@@ -3084,6 +3115,48 @@
           "pct": 53.9,
           "leans": "Portland Trail Blazers",
           "leanPct": 53.9,
+          "against": false
+        },
+        {
+          "weight": 1,
+          "live": "4-7",
+          "key": "running_fumes",
+          "name": "Running on fumes",
+          "team": "Boston Celtics",
+          "says": "fade",
+          "fact": "Boston Celtics has won 15 straight, 3 of its last 10 by 5 or fewer.",
+          "record": "89-64",
+          "pct": 58.2,
+          "leans": "Portland Trail Blazers",
+          "leanPct": 58.2,
+          "against": false
+        },
+        {
+          "weight": 1,
+          "live": "34-37",
+          "key": "schedule_loss",
+          "name": "The schedule loss",
+          "team": "Boston Celtics",
+          "says": "fade",
+          "fact": "Boston Celtics' 4th game in 6 nights, on the road; Portland Trail Blazers has had 3 days off.",
+          "record": "896-797",
+          "pct": 52.9,
+          "leans": "Portland Trail Blazers",
+          "leanPct": 52.9,
+          "against": false
+        },
+        {
+          "weight": 0.5,
+          "live": "8-7",
+          "key": "steady",
+          "name": "Steady Eddie",
+          "team": "Boston Celtics",
+          "says": "back",
+          "fact": "Boston Celtics won its last three by 14, 15, 14.",
+          "record": "101-90",
+          "pct": 52.9,
+          "leans": "Boston Celtics",
+          "leanPct": 52.9,
           "against": false
         }
       ],
@@ -3102,8 +3175,11 @@
         }
       },
       "starterOut": {
-        "checked": "2027-01-02T05:26:11+00:00",
-        "line": null,
+        "checked": "2027-01-02T05:29:43+00:00",
+        "line": {
+          "open": 2.5,
+          "now": 2.5
+        },
         "away": [
           {
             "player": "Jayson Tatum",
@@ -3342,6 +3418,58 @@
             ]
           }
         ]
+      },
+      "gameTotal": 215.5,
+      "gameTotalOverOdds": -111,
+      "gameTotalUnderOdds": -109,
+      "homeSpread": 2.5,
+      "awaySpread": -2.5,
+      "homeSpreadOdds": -104.0,
+      "awaySpreadOdds": -116.0,
+      "homeMoneyline": 120.0,
+      "awayMoneyline": -143.0,
+      "statsSpread": 2.5,
+      "statsLine": {
+        "homeSpread": 2.5,
+        "awaySpread": -2.5,
+        "homeSpreadOdds": -104,
+        "awaySpreadOdds": -116,
+        "homeMoneyline": 120,
+        "awayMoneyline": -143
+      },
+      "totalsLine": 215.5,
+      "liveLine": {
+        "awaySpread": -2.5,
+        "homeSpread": 2.5,
+        "awaySpreadOdds": -116,
+        "homeSpreadOdds": -104,
+        "awayMoneyline": -143,
+        "homeMoneyline": 120,
+        "total": 215.5,
+        "overOdds": -111,
+        "underOdds": -109,
+        "at": "2027-01-02T05:29:43+00:00"
+      },
+      "lineMove": {
+        "spread": [
+          2.5,
+          2.5
+        ],
+        "total": [
+          215.5,
+          215.5
+        ],
+        "ml": {
+          "home": [
+            120.0,
+            120.0
+          ],
+          "away": [
+            -143.0,
+            -143.0
+          ]
+        },
+        "checked": "2027-01-02T05:29:43+00:00"
       }
     }
   ]
