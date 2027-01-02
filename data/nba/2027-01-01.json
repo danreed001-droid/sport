@@ -40,7 +40,8 @@
           "pct": 52.7,
           "leans": "Washington Wizards",
           "leanPct": 52.7,
-          "against": false
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -54,7 +55,8 @@
           "pct": 58.9,
           "leans": "Washington Wizards",
           "leanPct": 58.9,
-          "against": false
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -68,7 +70,8 @@
           "pct": 52.9,
           "leans": "Washington Wizards",
           "leanPct": 52.9,
-          "against": false
+          "against": false,
+          "result": "miss"
         },
         {
           "weight": 1,
@@ -82,7 +85,8 @@
           "pct": 46.2,
           "leans": "San Antonio Spurs",
           "leanPct": 53.8,
-          "against": true
+          "against": true,
+          "result": "miss"
         },
         {
           "weight": 0.5,
@@ -96,7 +100,8 @@
           "pct": 53.6,
           "leans": "Washington Wizards",
           "leanPct": 53.6,
-          "against": false
+          "against": false,
+          "result": "miss"
         }
       ],
       "injuries": {
@@ -379,7 +384,14 @@
       },
       "gameTotal": 216.5,
       "gameTotalOverOdds": -110,
-      "gameTotalUnderOdds": -110
+      "gameTotalUnderOdds": -110,
+      "awayScore": 120.0,
+      "homeScore": 101.0,
+      "final": true,
+      "gradedFields": [
+        "awayScore",
+        "homeScore"
+      ]
     },
     {
       "espnId": "401910236",
@@ -1189,7 +1201,7 @@
         }
       },
       "starterOut": {
-        "checked": "2027-01-02T00:21:19+00:00",
+        "checked": "2027-01-02T00:46:15+00:00",
         "line": {
           "open": 11.5,
           "now": 11.5
@@ -1432,84 +1444,6 @@
             ]
           },
           {
-            "player": "Ryan Rollins",
-            "pos": "PG",
-            "status": "Out",
-            "out": true,
-            "lastGame": false,
-            "missed": 2,
-            "avg": [
-              31,
-              26.2,
-              12.7,
-              4.2,
-              4.3,
-              1.8
-            ],
-            "gainers": [
-              {
-                "player": "Gary Trent Jr.",
-                "pos": "SG",
-                "with": [
-                  12,
-                  12.9,
-                  7.1,
-                  0.7,
-                  0.6,
-                  1.5
-                ],
-                "without": [
-                  2,
-                  23.0,
-                  9.5,
-                  1.5,
-                  0.5,
-                  2.0
-                ]
-              },
-              {
-                "player": "Brayden Burries",
-                "pos": "SG",
-                "with": [
-                  31,
-                  24.9,
-                  12.2,
-                  5.4,
-                  2.8,
-                  1.1
-                ],
-                "without": [
-                  4,
-                  32.0,
-                  20.8,
-                  5.8,
-                  3.5,
-                  3.0
-                ]
-              },
-              {
-                "player": "Kasparas Jakucionis",
-                "pos": "PG",
-                "with": [
-                  20,
-                  16.4,
-                  6.8,
-                  2.5,
-                  2.9,
-                  0.6
-                ],
-                "without": [
-                  4,
-                  22.2,
-                  16.8,
-                  3.8,
-                  3.2,
-                  2.8
-                ]
-              }
-            ]
-          },
-          {
             "player": "Myles Turner",
             "pos": "C",
             "status": "Out",
@@ -1586,6 +1520,84 @@
                 ]
               }
             ]
+          },
+          {
+            "player": "Ryan Rollins",
+            "pos": "PG",
+            "status": "Out",
+            "out": true,
+            "lastGame": false,
+            "missed": 2,
+            "avg": [
+              31,
+              26.2,
+              12.7,
+              4.2,
+              4.3,
+              1.8
+            ],
+            "gainers": [
+              {
+                "player": "Gary Trent Jr.",
+                "pos": "SG",
+                "with": [
+                  12,
+                  12.9,
+                  7.1,
+                  0.7,
+                  0.6,
+                  1.5
+                ],
+                "without": [
+                  2,
+                  23.0,
+                  9.5,
+                  1.5,
+                  0.5,
+                  2.0
+                ]
+              },
+              {
+                "player": "Brayden Burries",
+                "pos": "SG",
+                "with": [
+                  31,
+                  24.9,
+                  12.2,
+                  5.4,
+                  2.8,
+                  1.1
+                ],
+                "without": [
+                  4,
+                  32.0,
+                  20.8,
+                  5.8,
+                  3.5,
+                  3.0
+                ]
+              },
+              {
+                "player": "Kasparas Jakucionis",
+                "pos": "PG",
+                "with": [
+                  20,
+                  16.4,
+                  6.8,
+                  2.5,
+                  2.9,
+                  0.6
+                ],
+                "without": [
+                  4,
+                  22.2,
+                  16.8,
+                  3.8,
+                  3.2,
+                  2.8
+                ]
+              }
+            ]
           }
         ]
       },
@@ -1597,9 +1609,9 @@
         "awayMoneyline": -532,
         "homeMoneyline": 402,
         "total": 229.5,
-        "overOdds": -114,
-        "underOdds": -106,
-        "at": "2027-01-02T00:36:33+00:00"
+        "overOdds": -110,
+        "underOdds": -110,
+        "at": "2027-01-02T00:46:15+00:00"
       },
       "lineMove": {
         "spread": [
@@ -2028,11 +2040,11 @@
           ]
         },
         "public": {
-          "betsHome": 45,
-          "moneyHome": 44,
+          "betsHome": 46,
+          "moneyHome": 45,
           "rlm": null
         },
-        "checked": "2027-01-02T00:36:33+00:00"
+        "checked": "2027-01-02T00:46:15+00:00"
       },
       "gameTotal": 219.5,
       "gameTotalOverOdds": -105,
@@ -2055,8 +2067,8 @@
         "awaySpread": -8.5,
         "homeSpreadOdds": -109,
         "awaySpreadOdds": -111,
-        "homeMoneyline": 261,
-        "awayMoneyline": -324
+        "homeMoneyline": 270,
+        "awayMoneyline": -336
       },
       "totalsLine": 223.5,
       "storylines": [
@@ -2373,11 +2385,11 @@
           ]
         },
         "public": {
-          "betsHome": 27,
+          "betsHome": 29,
           "moneyHome": 37,
           "rlm": null
         },
-        "checked": "2027-01-02T00:36:33+00:00"
+        "checked": "2027-01-02T00:46:15+00:00"
       },
       "gameTotal": 223.5,
       "gameTotalOverOdds": -110,
